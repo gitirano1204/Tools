@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>벨소리 커터 · 삐클 에디션</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #181c24;
+    --card2: #202632;
+    --text: #f3f5f8;
+    --muted: #9aa3b2;
+    --accent: #ff7a2f;
+    --accent2: #ffb347;
+    --danger: #ff4d5e;
+    --ok: #2ecc71;
+    --border: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding: 16px 14px 40px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 1.25rem; margin: 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .badge {
+    font-size: 0.72rem; font-weight: 700;
+    padding: 3px 8px; border-radius: 999px;
+    background: rgba(255,122,47,0.16); color: var(--accent2);
+    border: 1px solid rgba(255,122,47,0.35);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .upload-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; padding: 22px 14px;
+    border: 2px dashed rgba(255,122,47,0.45);
+    border-radius: 14px;
+    background: rgba(255,122,47,0.06);
+    color: var(--text); cursor: pointer; text-align: center;
+    transition: background 0.15s;
+  }
+  .upload-btn:active { background: rgba(255,122,47,0.14); }
+  .upload-btn strong { font-size: 1rem; color: var(--accent2); }
+  .upload-btn span { font-size: 0.82rem; color: var(--muted); }
+  input[type="file"] { display: none; }
+
+  .meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;
+  }
+  .meta b { color: var(--text); }
+
+  .wave-box {
+    position: relative;
+    background: #0b0d11;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    margin-bottom: 12px;
+  }
+  canvas { display: block; width: 100%; height: 150px; }
+
+  .time-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .time-pill {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 8px 10px;
+  }
+  .time-pill label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+  .time-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .time-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.98rem; color: var(--accent2); }
+  .nudge {
+    display: flex; gap: 4px;
+  }
+  .nudge button {
+    background: rgba(255,255,255,0.08); color: var(--text);
+    border: none; border-radius: 6px; padding: 4px 7px; font-size: 0.75rem; cursor: pointer;
+  }
+  .nudge button:active { background: rgba(255,255,255,0.2); }
+
+  .range-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .range-line { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+  .range-line span { width: 28px; }
+  input[type="range"] {
+    flex: 1; accent-color: var(--accent); height: 28px; cursor: pointer;
+  }
+
+  .grid-btns {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .btn {
+    border: none; border-radius: 12px; padding: 12px 10px;
+    font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.08s, opacity 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-play { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+  .btn-keep { background: #27496d; color: #fff; }
+  .btn-cut { background: #7a2330; color: #ffd7dc; }
+  .btn-auto { background: rgba(255,122,47,0.16); color: var(--accent2); border: 1px solid rgba(255,122,47,0.35); grid-column: span 2; }
+  .btn-save { background: linear-gradient(135deg, var(--accent), #e65c19); color: #fff; grid-column: span 2; font-size: 1rem; padding: 14px; }
+  .btn-sub { background: rgba(255,255,255,0.06); color: var(--muted); font-size: 0.84rem; padding: 10px; }
+
+  .opt-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.84rem; color: var(--muted); padding: 4px 2px 10px;
+  }
+  .opt-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text); }
+  .status {
+    font-size: 0.82rem; color: var(--accent2); min-height: 1.2em; margin-top: 8px; text-align: center;
+  }
+  .hidden { display: none; }
+  .tip {
+    font-size: 0.78rem; color: var(--muted); line-height: 1.5; margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎵 벨소리 커터</h1>
+    <span class="badge">오프라인 · 광고 0%</span>
+  </header>
+
+  <div class="card">
+    <label class="upload-btn" for="fileInput">
+      <strong>📂 오디오 파일 선택하기</strong>
+      <span>MP3 · OPUS · M4A · WAV · OGG 지원</span>
+    </label>
+    <input type="file" id="fileInput" accept="audio/*" />
+  </div>
+
+  <div id="editor" class="hidden">
+    <div class="card">
+      <div class="meta">
+        <span>파일: <b id="fileName">-</b></span>
+        <span>현재 길이: <b id="totalDur">0.00초</b></span>
+      </div>
+
+      <div class="wave-box">
+        <canvas id="waveCanvas" width="900" height="220"></canvas>
+      </div>
+
+      <div class="time-row">
+        <div class="time-pill">
+          <label>시작점 (A)</label>
+          <div class="time-ctrl">
+            <span class="time-val" id="startLabel">0.00s</span>
+            <div class="nudge">
+              <button type="button" onclick="nudge('start', -0.1)">-0.1</button>
+              <button type="button" onclick="nudge('start', 0.1)">+0.1</button>
+            </div>
+          </div>
+        </div>
+        <div class="time-pill">
+          <label>끝점 (B)</label>
+          <div class="time-ctrl">
+            <span class="time-val" id="endLabel">0.00s</span>
+            <div class="nudge">
+              <button type="button" onclick="nudge('end', -0.1)">-0.1</button>
+              <button type="button" onclick="nudge('end', 0.1)">+0.1</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="range-wrap">
+        <div class="range-line">
+          <span>A</span>
+          <input type="range" id="startRange" min="0" max="1000" value="0" />
+        </div>
+        <div class="range-line">
+          <span>B</span>
+          <input type="range" id="endRange" min="0" max="1000" value="1000" />
+        </div>
+      </div>
+
+      <div class="grid-btns">
+        <button type="button" class="btn btn-play" id="btnPlayAll" onclick="playRange(0, audioBuf.duration)">▶ 전체 듣기</button>
+        <button type="button" class="btn btn-play" id="btnPlaySel" onclick="playSelection()">▶ 선택 구간 듣기</button>
+        <button type="button" class="btn btn-auto" onclick="detectSilence()">⚡ 중간 무음 구간 자동 찾기</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="opt-row">
+        <label><input type="checkbox" id="chkFade" checked /> 연결부 0.03초 부드럽게 잇기</label>
+        <span id="selLen">선택: 0.00초</span>
+      </div>
+      <div class="grid-btns">
+        <button type="button" class="btn btn-keep" onclick="keepSelection()">✂️ 선택만 남기기</button>
+        <button type="button" class="btn btn-cut" onclick="removeSelection()">🗑️ 선택만 도려내기</button>
+        <button type="button" class="btn btn-sub" id="btnUndo" onclick="undoEdit()" disabled>↩️ 되돌리기</button>
+        <button type="button" class="btn btn-sub" onclick="resetOriginal()">🔄 원본 복구</button>
+        <button type="button" class="btn btn-save" onclick="exportWav()">💾 완성본 저장하기 (.WAV)</button>
+      </div>
+      <div class="status" id="statusMsg"></div>
+    </div>
+
+    <div class="tip">
+      💡 <b>중간 무음 빼는 법:</b> [⚡ 중간 무음 구간 자동 찾기]를 누르거나 A~B로 무음 구간을 잡은 뒤 <b>[🗑️ 선택만 도려내기]</b>를 누르면 앞뒤가 바로 이어집니다! 여러 번 반복해서 자를 수도 있어요.
+    </div>
+  </div>
+</div>
+
+<script>
+let ctx = null;
+let origBuf = null;
+let audioBuf = null;
+let historyStack = [];
+let startSec = 0;
+let endSec = 0;
+let currentSrc = null;
+let playStartTime = 0;
+let playOffset = 0;
+let playEnd = 0;
+let animId = null;
+
+const fileInput = document.getElementById('fileInput');
+const editor = document.getElementById('editor');
+const canvas = document.getElementById('waveCanvas');
+const c2d = canvas.getContext('2d');
+const startRange = document.getElementById('startRange');
+const endRange = document.getElementById('endRange');
+
+function ensureCtx() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+}
+
+function setStatus(msg) {
+  document.getElementById('statusMsg').textContent = msg;
+}
+
+fileInput.addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  stopPlayback();
+  ensureCtx();
+  setStatus('오디오 불러오는 중...');
+  document.getElementById('fileName').textContent = file.name;
+  try {
+    const arr = await file.arrayBuffer();
+    origBuf = await ctx.decodeAudioData(arr);
+    audioBuf = origBuf;
+    historyStack = [];
+    startSec = 0;
+    endSec = audioBuf.duration;
+    editor.classList.remove('hidden');
+    syncUI();
+    setStatus('불러오기 완료! 구간을 선택해 보세요.');
+  } catch (err) {
+    alert('이 오디오 파일은 현재 브라우저에서 디코딩할 수 없어요: ' + err.message);
+  }
+});
+
+function syncUI() {
+  const dur = audioBuf.duration;
+  startSec = Math.max(0, Math.min(startSec, dur));
+  endSec = Math.max(startSec, Math.min(endSec, dur));
+  document.getElementById('totalDur').textContent = dur.toFixed(2) + '초';
+  document.getElementById('startLabel').textContent = startSec.toFixed(2) + 's';
+  document.getElementById('endLabel').textContent = endSec.toFixed(2) + 's';
+  document.getElementById('selLen').textContent = '선택: ' + (endSec - startSec).toFixed(2) + '초';
+  startRange.value = dur > 0 ? Math.round((startSec / dur) * 1000) : 0;
+  endRange.value = dur > 0 ? Math.round((endSec / dur) * 1000) : 1000;
+  document.getElementById('btnUndo').disabled = historyStack.length === 0;
+  drawWave();
+}
+
+startRange.addEventListener('input', () => {
+  if (!audioBuf) return;
+  startSec = (startRange.value / 1000) * audioBuf.duration;
+  if (startSec > endSec - 0.05) startSec = Math.max(0, endSec - 0.05);
+  syncUI();
+});
+
+endRange.addEventListener('input', () => {
+  if (!audioBuf) return;
+  endSec = (endRange.value / 1000) * audioBuf.duration;
+  if (endSec < startSec + 0.05) endSec = Math.min(audioBuf.duration, startSec + 0.05);
+  syncUI();
+});
+
+function nudge(which, delta) {
+  if (!audioBuf) return;
+  if (which === 'start') {
+    startSec = Math.max(0, Math.min(endSec - 0.05, startSec + delta));
+  } else {
+    endSec = Math.min(audioBuf.duration, Math.max(startSec + 0.05, endSec + delta));
+  }
+  syncUI();
+}
+
+// 터치/마우스로 캔버스 드래그 선택
+let dragging = false;
+function canvasXToSec(clientX) {
+  const rect = canvas.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+  return ratio * audioBuf.duration;
+}
+let dragAnchor = 0;
+canvas.addEventListener('pointerdown', (e) => {
+  if (!audioBuf) return;
+  dragging = true;
+  dragAnchor = canvasXToSec(e.clientX);
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (!dragging || !audioBuf) return;
+  const cur = canvasXToSec(e.clientX);
+  startSec = Math.min(dragAnchor, cur);
+  endSec = Math.max(dragAnchor, cur);
+  if (endSec - startSec < 0.05) endSec = Math.min(audioBuf.duration, startSec + 0.05);
+  syncUI();
+});
+canvas.addEventListener('pointerup', () => { dragging = false; });
+
+function drawWave(cursorSec = null) {
+  if (!audioBuf) return;
+  const w = canvas.width, h = canvas.height;
+  c2d.clearRect(0, 0, w, h);
+  c2d.fillStyle = '#0b0d11';
+  c2d.fillRect(0, 0, w, h);
+
+  const data = audioBuf.getChannelData(0);
+  const step = Math.max(1, Math.floor(data.length / w));
+  const mid = h / 2;
+
+  const sx = (startSec / audioBuf.duration) * w;
+  const ex = (endSec / audioBuf.duration) * w;
+
+  // 선택 영역 하이라이트
+  c2d.fillStyle = 'rgba(255, 122, 47, 0.18)';
+  c2d.fillRect(sx, 0, ex - sx, h);
+
+  // 파형 그리기
+  for (let x = 0; x < w; x++) {
+    let min = 1, max = -1;
+    const base = x * step;
+    for (let i = 0; i < step; i++) {
+      const v = data[base + i] || 0;
+      if (v < min) min = v;
+      if (v > max) max = v;
+    }
+    const inSel = x >= sx && x <= ex;
+    c2d.fillStyle = inSel ? '#ff8b42' : '#4a5568';
+    const top = mid + min * mid * 0.88;
+    const barH = Math.max(2, (max - min) * mid * 0.88);
+    c2d.fillRect(x, top, 1.5, barH);
+  }
+
+  // A, B 경계선
+  c2d.fillStyle = '#ffb347';
+  c2d.fillRect(sx - 1.5, 0, 3, h);
+  c2d.fillRect(ex - 1.5, 0, 3, h);
+
+  // 재생 커서
+  if (cursorSec !== null) {
+    const cx = (cursorSec / audioBuf.duration) * w;
+    c2d.fillStyle = '#ffffff';
+    c2d.fillRect(cx - 1, 0, 2, h);
+  }
+}
+
+function stopPlayback() {
+  if (currentSrc) {
+    try { currentSrc.stop(); } catch (_) {}
+    currentSrc = null;
+  }
+  if (animId) cancelAnimationFrame(animId);
+  animId = null;
+  if (audioBuf) drawWave();
+}
+
+function playRange(s, e) {
+  if (!audioBuf) return;
+  if (currentSrc) { stopPlayback(); return; }
+  ensureCtx();
+  const src = ctx.createBufferSource();
+  src.buffer = audioBuf;
+  src.connect(ctx.destination);
+  playOffset = s;
+  playEnd = e;
+  playStartTime = ctx.currentTime;
+  src.start(0, s, Math.max(0.01, e - s));
+  currentSrc = src;
+
+  src.onended = () => {
+    currentSrc = null;
+    if (animId) cancelAnimationFrame(animId);
+    drawWave();
+  };
+
+  function tick() {
+    if (!currentSrc) return;
+    const cur = playOffset + (ctx.currentTime - playStartTime);
+    if (cur >= playEnd) { drawWave(); return; }
+    drawWave(cur);
+    animId = requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+function playSelection() {
+  playRange(startSec, endSec);
+}
+
+function detectSilence() {
+  if (!audioBuf) return;
+  const data = audioBuf.getChannelData(0);
+  const sr = audioBuf.sampleRate;
+  const win = Math.floor(sr * 0.05); // 50ms 창
+  const thresh = 0.015; // 무음 기준 진폭
+  let bestLen = 0, bestS = 0, bestE = 0;
+  let curS = -1;
+
+  for (let i = 0; i < data.length; i += win) {
+    let peak = 0;
+    for (let j = i; j < i + win && j < data.length; j++) {
+      const a = Math.abs(data[j]);
+      if (a > peak) peak = a;
+    }
+    if (peak < thresh) {
+      if (curS < 0) curS = i;
+    } else {
+      if (curS >= 0) {
+        const len = i - curS;
+        // 맨 앞/뒤 무음보다 중간 무음 우선
+        if (curS > sr * 0.2 && len > bestLen) {
+          bestLen = len; bestS = curS; bestE = i;
+        }
+        curS = -1;
+      }
+    }
+  }
+  if (bestLen >= sr * 0.25) {
+    startSec = bestS / sr;
+    endSec = bestE / sr;
+    syncUI();
+    setStatus(`⚡ 무음 구간 발견! (${startSec.toFixed(2)}s ~ ${endSec.toFixed(2)}s)`);
+  } else {
+    setStatus('중간에 뚜렷한 무음(0.25초 이상)이 없어요.');
+  }
+}
+
+function pushHistory() {
+  historyStack.push(audioBuf);
+  if (historyStack.length > 10) historyStack.shift();
+}
+
+function keepSelection() {
+  if (!audioBuf) return;
+  stopPlayback();
+  const sr = audioBuf.sampleRate;
+  const sIdx = Math.floor(startSec * sr);
+  const eIdx = Math.floor(endSec * sr);
+  const len = eIdx - sIdx;
+  if (len < sr * 0.05) return setStatus('선택 구간이 너무 짧아요.');
+  pushHistory();
+
+  const chs = audioBuf.numberOfChannels;
+  const out = ctx.createBuffer(chs, len, sr);
+  const fade = document.getElementById('chkFade').checked ? Math.min(Math.floor(sr * 0.02), Math.floor(len / 4)) : 0;
+
+  for (let c = 0; c < chs; c++) {
+    const src = audioBuf.getChannelData(c);
+    const dst = out.getChannelData(c);
+    for (let i = 0; i < len; i++) {
+      let v = src[sIdx + i];
+      if (fade > 0) {
+        if (i < fade) v *= i / fade;
+        else if (i > len - fade) v *= (len - i) / fade;
+      }
+      dst[i] = v;
+    }
+  }
+  audioBuf = out;
+  startSec = 0;
+  endSec = audioBuf.duration;
+  syncUI();
+  setStatus('✂️ 선택 구간만 남겼어요!');
+}
+
+function removeSelection() {
+  if (!audioBuf) return;
+  stopPlayback();
+  const sr = audioBuf.sampleRate;
+  const sIdx = Math.floor(startSec * sr);
+  const eIdx = Math.floor(endSec * sr);
+  const len1 = sIdx;
+  const len2 = audioBuf.length - eIdx;
+  const totalLen = len1 + len2;
+  if (totalLen < sr * 0.1) return setStatus('남는 길이가 너무 짧아요.');
+  pushHistory();
+
+  const chs = audioBuf.numberOfChannels;
+  const out = ctx.createBuffer(chs, totalLen, sr);
+  const fade = document.getElementById('chkFade').checked ? Math.min(Math.floor(sr * 0.015), len1, len2) : 0;
+
+  for (let c = 0; c < chs; c++) {
+    const src = audioBuf.getChannelData(c);
+    const dst = out.getChannelData(c);
+    for (let i = 0; i < len1; i++) {
+      let v = src[i];
+      if (fade > 0 && i >= len1 - fade) v *= (len1 - i) / fade;
+      dst[i] = v;
+    }
+    for (let i = 0; i < len2; i++) {
+      let v = src[eIdx + i];
+      if (fade > 0 && i < fade) v *= i / fade;
+      dst[len1 + i] = v;
+    }
+  }
+  audioBuf = out;
+  startSec = 0;
+  endSec = audioBuf.duration;
+  syncUI();
+  setStatus('🗑️ 선택 구간을 도려내고 바로 이어 붙였어요!');
+}
+
+function undoEdit() {
+  if (historyStack.length === 0) return;
+  stopPlayback();
+  audioBuf = historyStack.pop();
+  startSec = 0;
+  endSec = audioBuf.duration;
+  syncUI();
+  setStatus('↩️ 직전 단계로 되돌렸어요.');
+}
+
+function resetOriginal() {
+  if (!origBuf) return;
+  stopPlayback();
+  pushHistory();
+  audioBuf = origBuf;
+  startSec = 0;
+  endSec = audioBuf.duration;
+  syncUI();
+  setStatus('🔄 원본 상태로 복구했어요.');
+}
+
+function exportWav() {
+  if (!audioBuf) return;
+  setStatus('WAV 파일 만드는 중...');
+  const chs = audioBuf.numberOfChannels;
+  const sr = audioBuf.sampleRate;
+  const len = audioBuf.length;
+  const bytesPerSample = 2;
+  const blockAlign = chs * bytesPerSample;
+  const dataSize = len * blockAlign;
+  const buf = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(buf);
+
+  function writeStr(off, s) {
+    for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+  }
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + dataSize, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, chs, true);
+  view.setUint32(24, sr, true);
+  view.setUint32(28, sr * blockAlign, true);
+  view.setUint16(32, blockAlign, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, dataSize, true);
+
+  let offset = 44;
+  const channels = [];
+  for (let c = 0; c < chs; c++) channels.push(audioBuf.getChannelData(c));
+  for (let i = 0; i < len; i++) {
+    for (let c = 0; c < chs; c++) {
+      let s = Math.max(-1, Math.min(1, channels[c][i]));
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      offset += 2;
+    }
+  }
+
+  const blob = new Blob([view], { type: 'audio/wav' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const baseName = (document.getElementById('fileName').textContent || 'ringtone').replace(/\.[^.]+$/, '');
+  a.href = url;
+  a.download = baseName + '_편집완료.wav';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  setStatus('✅ 저장 완료! 다운로드 폴더를 확인해 보세요.');
+}
+</script>
+</body>
+</html>
