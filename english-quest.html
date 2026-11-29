@@ -999,8 +999,14 @@ function celebrate(title, sub) {
 
 /* ---------- 코치 ---------- */
 function coachDef(key) { return COACHES[key] || COACHES.pikl; }
+/* '랜덤' 코치일 때는 판마다 새로 뽑되, 화면 표시는 마지막으로 뽑힌 코치로 고정한다 */
+let sessionCoach = COACH_ORDER[Math.floor(Math.random() * COACH_ORDER.length)];
+function rollCoach() {
+  sessionCoach = COACH_ORDER[Math.floor(Math.random() * COACH_ORDER.length)];
+  return sessionCoach;
+}
 function currentCoachKey() {
-  if (state.coach === 'random') return COACH_ORDER[Math.floor(Math.random() * COACH_ORDER.length)];
+  if (state.coach === 'random') return sessionCoach;
   return COACHES[state.coach] ? state.coach : 'pikl';
 }
 function coachLine(key, kind, n) {
@@ -1078,6 +1084,7 @@ function setCoach(id) {
   saveState();
   renderCoachBar();
   renderTop();
+  renderHUD();
   playTone('tap');
   if (id === 'random') toast('🎲 코치는 판마다 랜덤으로 정해져!');
   else {
@@ -1443,10 +1450,12 @@ function launchQuiz(mode, words, isSpeed) {
   });
   quiz = {
     mode: mode, isSpeed: isSpeed, qs: qs, idx: 0, ok: 0, combo: 0, maxCombo: 0,
-    pickedId: null, answered: false, timeLeft: 60, coach: currentCoachKey(),
+    pickedId: null, answered: false, timeLeft: 60,
+    coach: (state.coach === 'random' ? rollCoach() : currentCoachKey()),
     xpStart: state.xp, wrongWords: []
   };
   preloadCoachVideos(quiz.coach);
+  renderTop();
   document.getElementById('screenHome').style.display = 'none';
   document.getElementById('screenQuiz').style.display = 'block';
   document.getElementById('screenQuiz').scrollTop = 0;
