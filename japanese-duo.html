@@ -616,7 +616,7 @@
   <!-- ================= 퀴즈 / 실전대화 ================= -->
   <main id="screenQuiz" style="display:none;">
     <div class="quiz-head">
-      <button class="close-btn" onclick="exitQuiz('home')">✕</button>
+      <button class="close-btn" onclick="closeQuizScreen()">✕</button>
       <div class="progress-wrap"><div class="progress-bar" id="quizProgress"></div></div>
       <div class="stat-pill">❤️ <span id="quizHearts">5</span></div>
     </div>
@@ -1349,14 +1349,18 @@ function makeQuestion(type, it, unitId) {
 }
 
 function buildQuestions(items, unitId) {
-  const CYCLE = ['listen', 'ko_to_jp', 'build', 'situation', 'meaning', 'blank', 'ko_to_jp', 'listen', 'build', 'meaning'];
+  const CYCLE = ['listen', 'ko_to_jp', 'build', 'meaning', 'blank', 'ko_to_jp', 'listen', 'build', 'meaning'];
   let ci = 0;
+  let lastSit = -99;
   const out = [];
-  items.forEach(it => {
+  items.forEach((it, i) => {
     let type = null;
-    for (let k = 0; k < CYCLE.length; k++) {
-      const t = CYCLE[(ci + k) % CYCLE.length];
-      if (typeAllowed(it, t)) { type = t; ci = (ci + k + 1) % CYCLE.length; break; }
+    if (it.sit && (i - lastSit) >= 3) { type = 'situation'; lastSit = i; }
+    if (!type) {
+      for (let k = 0; k < CYCLE.length; k++) {
+        const t = CYCLE[(ci + k) % CYCLE.length];
+        if (typeAllowed(it, t)) { type = t; ci = (ci + k + 1) % CYCLE.length; break; }
+      }
     }
     out.push(makeQuestion(type || 'meaning', it, unitId));
   });
@@ -1445,7 +1449,7 @@ function startHiragana() {
   renderQuestion();
 }
 
-function exitQuiz(target) {
+function exitQuiz(target, tab) {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   flushStudyTime();
   saveP();
@@ -1455,7 +1459,20 @@ function exitQuiz(target) {
   renderAll();
   if (target === 'kids') { renderKids(); showScreen('screenKids'); }
   else if (target === 'start') { goStart(); }
-  else { showScreen('screenHome'); }
+  else { showScreen('screenHome'); switchTabByName(tab || 'stages'); }
+}
+
+function switchTabByName(name) {
+  const order = ['stages', 'roleplay', 'review', 'book'];
+  const idx = order.indexOf(name);
+  const tabs = document.querySelectorAll('.tab-btn');
+  if (idx >= 0 && tabs[idx]) switchTab(name, tabs[idx]);
+}
+
+function closeQuizScreen() {
+  const isHira = !!(currentQuiz && currentQuiz.mode === 'hira');
+  const isRp = !!currentRp;
+  exitQuiz(isHira ? 'kids' : 'home', isRp ? 'roleplay' : 'stages');
 }
 
 function submitBtnHTML(label, cls) {
@@ -1800,7 +1817,7 @@ function showResult() {
       '누적 <b>' + P.xp + ' XP</b> · 연속 학습 <b>' + P.streak + '일째</b> · 모은 문장 <b>' + P.words.length + '개</b></p>' +
     (justUnit ? '<div class="unit-clear">🎉 UNIT ' + justUnit.no + ' 완주! ' + justUnit.icon + ' ' + esc(justUnit.title) + '</div>' : '') +
     (isHira ? hiraLearnedHTML() : survivalHTML(found ? found.unit.id : null)) +
-    '<button class="primary-btn" onclick="exitQuiz(\'home\')">' + (isHira ? '🇯🇵 여행 일본어로 가기' : '학습 맵으로 돌아가기') + '</button>' +
+    '<button class="primary-btn" onclick="exitQuiz(\'home\', \'stages\')">' + (isHira ? '🇯🇵 여행 일본어로 가기' : '학습 맵으로 돌아가기') + '</button>' +
     (isHira ? '<button class="primary-btn blue" onclick="exitQuiz(\'kids\')">🎒 키즈 모드로</button>' : '') +
   '</div>';
 
@@ -1936,6 +1953,7 @@ function showSpeakBox(picked, turn) {
         '</div>' +
         '<div id="micStatus" class="mic-status">마이크를 누르고 점원처럼 따라 말해 보세요. (건너뛰어도 괜찮아요)</div>' +
         '<div id="micFallback" class="mic-fallback"></div>' +
+        '<div style="text-align:right;"><button class="link-dashed" onclick="finishSpeak(false)">건너뛰기 ›</button></div>' +
       '</div>';
   }
   const btn = $('submitBtn');
@@ -1944,12 +1962,6 @@ function showSpeakBox(picked, turn) {
     btn.disabled = true;
     btn.textContent = '다음 대화로 →';
   }
-  const skip = document.createElement('button');
-  skip.className = 'link-dashed';
-  skip.textContent = '건너뛰기 ›';
-  skip.onclick = () => { finishSpeak(false); };
-  const fb = $('fbBar');
-  if (fb && fb.parentNode) fb.parentNode.insertBefore(skip, fb.nextSibling);
 }
 
 function micFallback(msg) {
@@ -2029,8 +2041,7 @@ function startMic() {
     rec.onend = function () {
       if (mb) mb.classList.remove('listening');
       if (!got) {
-        if (st) st.textContent = '음성이 잘 안 들렸어요. 다시 시도해 보세요.';
-        micFallback('마이크가 소리를 못 잡았어요. 다시 시도하거나 자가 확인으로 넘어가요.');
+        micFallback('음성이 잘 안 들렸어요. 다시 시도하거나 자가 확인으로 넘어가요.');
       }
     };
     rec.start();
@@ -2076,14 +2087,9 @@ function showRpResult() {
       '<p class="result-msg"><b>' + esc(currentRp.rp.title) + '</b>를 막힘없이 끝냈어요!<br>' +
         '🎤 따라 말하기 ' + speakUsedInRp + '번 · 누적 <b>' + P.xp + ' XP</b> · 연속 <b>' + P.streak + '일째</b></p>' +
       '<div class="unit-clear">이제 일본 현지에서도 당황하지 않고 바로 말할 수 있어요!</div>' +
-      '<button class="primary-btn purple" onclick="exitQuiz(\'home\')">실전대화 목록으로</button>' +
-      '<button class="primary-btn blue" onclick="exitQuiz(\'home\') ; switchTabToRoleplay()">다른 대화 도전</button>' +
+      '<button class="primary-btn purple" onclick="exitQuiz(\'home\', \'roleplay\')">실전대화 목록으로</button>' +
+      '<button class="primary-btn blue" onclick="exitQuiz(\'home\', \'stages\')">🎯 학습 맵 보러 가기</button>' +
     '</div>';
-}
-
-function switchTabToRoleplay() {
-  const tabs = document.querySelectorAll('.tab-btn');
-  if (tabs && tabs[1]) switchTab('roleplay', tabs[1]);
 }
 
 /* =====================================================================
