@@ -3343,7 +3343,7 @@ function renderKids() {
         '<div class="node-inner" style="transform: translateX(' + x + 'px)">' +
           avatarMarkerHTML(lv.id, isCur, anim) +
           (boss ? '<span class="node-boss-tag ' + boss.cls + '">' + boss.label + '</span>' : '') +
-          '<button class="node-btn ' + (done ? 'done ' : '') + (boss ? 'boss ' + boss.cls + ' ' : '') + (isCur ? 'next-up' : '') + '" onclick="startKidsLevel(\'' + attr(lv.id) + '\')">' +
+          '<button class="node-btn ' + (done ? 'done ' : '') + (boss ? 'boss ' + boss.cls + ' ' : '') + (isCur ? 'next-up' : '') + '" title="⭐1성 클리어 · ⭐⭐정답률 80%+ · ⭐⭐⭐무오답" onclick="startKidsLevel(\'' + attr(lv.id) + '\')">' +
             lv.icon + (done ? '<span class="node-check">✓</span>' : '') +
           '</button>' +
           stars3HTML(st3) +
@@ -4275,7 +4275,7 @@ function renderStages() {
           '<div class="node-inner" style="transform: translateX(' + x + 'px)">' +
             avatarMarkerHTML(s.id, isCur, anim) +
             (boss ? '<span class="node-boss-tag ' + boss.cls + '">' + boss.label + '</span>' : '') +
-            '<button class="node-btn ' + (sd ? 'done ' : '') + (boss ? 'boss ' + boss.cls + ' ' : '') + (isCur ? 'next-up' : '') + '" onclick="startStage(\'' + attr(s.id) + '\')">' +
+            '<button class="node-btn ' + (sd ? 'done ' : '') + (boss ? 'boss ' + boss.cls + ' ' : '') + (isCur ? 'next-up' : '') + '" title="⭐1성 클리어 · ⭐⭐정답률 80%+ · ⭐⭐⭐무오답" onclick="startStage(\'' + attr(s.id) + '\')">' +
               u.icon + (sd ? '<span class="node-check">✓</span>' : '') +
             '</button>' +
             stars3HTML(stageStarsOf(s.id)) +
