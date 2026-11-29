@@ -1889,7 +1889,7 @@ function kidsQuestions(lv) {
       const opts = q.choices.map(function (txt, k) { return { id: 'o' + k, txt: txt }; });
       out.push({
         type: 'k_choice', kid: true, area: lv.area,
-        item: { id: id, kid: true, jp: q.jp || '', read: q.read || '', kr: q.choices[q.a], tip: q.ex || '' },
+        item: { id: id, kid: true, jp: q.jp || '', read: q.read || '', kr: q.mean || q.choices[q.a], tip: q.ex || '' },
         label: q.label, big: q.big || '', opts: shuffle(opts), answerId: 'o' + q.a,
         answerText: q.choices[q.a], speak: q.listen ? (q.jp || '') : '', autoSpeak: !!q.listen
       });
