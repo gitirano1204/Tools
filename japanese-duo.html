@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#58cc02" />
-  <title>🇯🇵 일본어 듀오 v3.0 Phase 2 · 여행 + 학습</title>
+  <title>🇯🇵 일본어 듀오 v3.1 Phase 3-A · 일본어 학습 RPG</title>
   <style>
     :root {
       --green: #58cc02;
@@ -641,6 +641,230 @@
       .stat-pill { padding: 4px 5px; font-size: 12px; }
       .q-jp { font-size: 20px; }
     }
+
+    /* =================================================================
+       Phase 3-A : 일본어 학습 RPG (HUD · 아바타 · 탐험맵 · 미션 · 출석 · 도감)
+       ================================================================= */
+    /* ---- 공용 아바타 ---- */
+    .avatar {
+      position: relative; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; background: #fff3e0; border: 3px solid #ffd9a8;
+      line-height: 1; user-select: none; vertical-align: middle;
+    }
+    .avatar .av-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+    .avatar .av-emoji { display: block; transform: translateY(1px); }
+    .avatar.fr-basic { border-color: #cbd5e1; box-shadow: 0 0 0 3px #eef2f7; }
+    .avatar.fr-sakura { border-color: #ff8fb1; box-shadow: 0 0 0 3px #ffe1ea, 0 0 12px rgba(255,143,177,0.5); background: linear-gradient(135deg,#ffe4ec,#fff6f9); }
+    .avatar.fr-gold { border-color: #ffc800; box-shadow: 0 0 0 3px #fff3c4, 0 0 14px rgba(255,200,0,0.55); background: linear-gradient(135deg,#fff7d6,#ffefb3); }
+    .avatar.fr-neon { border-color: #22d3ee; box-shadow: 0 0 0 3px #cffafe, 0 0 16px rgba(34,211,238,0.65); background: linear-gradient(135deg,#e0f2fe,#f5e8ff); }
+
+    /* ---- 게임 HUD ---- */
+    .hud {
+      display: flex; align-items: center; gap: 10px; padding: 10px 11px; margin-bottom: 10px;
+      border: 2px solid #d7ecc0; border-radius: 18px;
+      background: linear-gradient(135deg,#f8ffef 0%,#f2fbff 100%);
+      box-shadow: 0 3px 0 rgba(88,204,2,0.10);
+    }
+    .hud-av { position: relative; background: none; border: none; padding: 0; cursor: pointer; flex-shrink: 0; }
+    .hud-av .hud-lv {
+      position: absolute; left: 50%; transform: translateX(-50%); bottom: -7px;
+      background: var(--green); color: #fff; font-size: 9.5px; font-weight: 900;
+      padding: 1px 6px; border-radius: 999px; white-space: nowrap; border: 2px solid #fff;
+    }
+    .hud-main { flex: 1; min-width: 0; }
+    .hud-name { font-weight: 900; font-size: 14px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; line-height: 1.25; }
+    .hud-title { font-size: 10px; font-weight: 900; color: #7c3aed; background: #f3e8ff; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+    .hud-bar { height: 9px; border-radius: 999px; background: #e5e7eb; overflow: hidden; margin: 5px 0 3px; }
+    .hud-bar div { height: 100%; background: linear-gradient(90deg,#7ee24a,#58cc02); border-radius: 999px; transition: width .3s; }
+    .hud-xp { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+    .hud-chips { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; flex-shrink: 0; }
+    .hud-chip {
+      border: 1.5px solid var(--border); background: #fff; border-radius: 999px; padding: 2px 8px;
+      font-size: 11px; font-weight: 800; color: var(--muted); display: flex; align-items: center; gap: 3px;
+      font-family: inherit; cursor: pointer; white-space: nowrap; position: relative;
+    }
+    .hud-chip b { color: var(--text); font-size: 11.5px; }
+    .hud-chip.boost { border-color: #ffe08a; background: #fffdf2; color: #a16207; }
+    .hud-dot { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); display: none; }
+    .hud-dot.on { display: block; animation: dotPulse 1.2s infinite; }
+    @keyframes dotPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+    /* ---- 일일 미션 ---- */
+    .mission-box { border: 2px solid var(--border); border-radius: 18px; padding: 11px 12px; margin-bottom: 12px; background: #fff; }
+    .mission-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+    .mission-head b { font-size: 13.5px; font-weight: 900; }
+    .mission-head span { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+    .mission-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 12px; }
+    .m-ico { width: 22px; text-align: center; font-size: 14px; flex-shrink: 0; }
+    .m-txt { flex: 1; min-width: 0; font-weight: 700; }
+    .m-txt small { display: block; font-size: 10px; color: var(--muted); font-weight: 700; }
+    .m-bar { width: 54px; height: 7px; border-radius: 999px; background: #eef0f2; overflow: hidden; flex-shrink: 0; }
+    .m-bar i { display: block; height: 100%; background: var(--green); border-radius: 999px; }
+    .m-val { font-size: 10.5px; font-weight: 900; color: var(--muted); width: 34px; text-align: right; flex-shrink: 0; }
+    .mission-row.done .m-txt { color: var(--green-dark); }
+    .mission-row.done .m-val { color: var(--green-dark); }
+    .mission-box .primary-btn { margin-top: 9px; padding: 11px; font-size: 14px; }
+
+    /* ---- 탐험 지도 ---- */
+    .map-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 8px 10px; margin-bottom: 10px;
+    }
+    .map-legend { font-size: 10.5px; font-weight: 800; color: var(--muted); line-height: 1.5; }
+    .map-progress { font-size: 10.5px; font-weight: 900; color: var(--blue-dark); }
+    .map-path { position: relative; padding: 6px 0 18px; }
+    .map-rail {
+      position: absolute; left: 50%; top: 12px; bottom: 20px; width: 0;
+      border-left: 3px dashed #dbe3ea; transform: translateX(-1.5px); z-index: 0;
+    }
+    .camp-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; margin-bottom: 12px; }
+    .camp-flag {
+      width: 66px; height: 60px; border-radius: 20px 20px 16px 16px; background: #fff7e6;
+      border: 3px dashed #f5c56b; display: flex; align-items: center; justify-content: center; font-size: 28px;
+    }
+    .camp-txt { font-size: 11px; font-weight: 900; color: #a16207; margin-top: 5px; background: #fffdf2; border: 1.5px solid #f5e0b0; border-radius: 999px; padding: 2px 9px; }
+    .node-btn.boss { background: linear-gradient(135deg,#ff8a3d,#ff5a5a); border-bottom-color: #d13b3b; box-shadow: 0 6px 14px rgba(255,90,90,0.28); }
+    .node-btn.boss.done { background: linear-gradient(135deg,#ffc800,#ffa000); border-bottom-color: var(--gold-dark); }
+    .node-btn.boss.final { background: linear-gradient(135deg,#a855f7,#7c3aed); border-bottom-color: #5b21b6; }
+    .node-btn.boss.final.done { background: linear-gradient(135deg,#ffc800,#ff8a00); }
+    .node-boss-tag {
+      display: inline-block; font-size: 9.5px; font-weight: 900; color: #fff; background: #ef4444;
+      border-radius: 999px; padding: 2px 7px; margin-bottom: 4px; letter-spacing: 0.2px;
+    }
+    .node-boss-tag.mid { background: #f97316; }
+    .node-boss-tag.final { background: #7c3aed; }
+    .node-stars { font-size: 12px; letter-spacing: 1.5px; color: var(--gold); margin-top: 5px; min-height: 15px; }
+    .node-stars .off { color: #d8dee6; }
+    .map-av { display: flex; flex-direction: column; align-items: center; margin-bottom: -2px; position: relative; z-index: 2; }
+    .map-av-bubble {
+      background: #111827; color: #fff; font-size: 10.5px; font-weight: 900; padding: 3px 8px;
+      border-radius: 9px; margin-bottom: 3px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .map-av-bubble:after {
+      content: ''; position: absolute; left: 50%; transform: translateX(-50%); margin-top: 3px;
+      border: 5px solid transparent; border-top-color: #111827;
+    }
+    .map-av.hop { animation: avHop 1.1s ease; }
+    @keyframes avHop {
+      0% { transform: translateY(-26px) scale(0.8); opacity: 0.3; }
+      45% { transform: translateY(4px) scale(1.12); opacity: 1; }
+      70% { transform: translateY(-6px) scale(1.02); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .map-camp-hint { font-size: 11px; color: var(--muted); text-align: center; margin: 2px 0 8px; line-height: 1.5; }
+
+    /* ---- 출석판 ---- */
+    .attend-strip { display: flex; gap: 5px; justify-content: space-between; margin: 4px 0 12px; }
+    .stamp-cell { flex: 1; text-align: center; }
+    .stamp-day { font-size: 9.5px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+    .stamp-dot {
+      height: 34px; border-radius: 11px; border: 2px dashed #d7dee6; background: #f8fafc;
+      display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: #cbd5e1;
+    }
+    .stamp-dot.on { border-style: solid; border-color: var(--green); background: #dcfce7; color: var(--green-dark); }
+    .stamp-dot.today { border-color: var(--gold); background: #fffdf2; box-shadow: 0 0 0 3px #fef3c7; }
+    .stamp-dot.gift { border-color: #ffc800; background: #fff7d6; }
+    .attend-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 10px; }
+    .attend-meta .tk { background: #effaff; color: var(--blue-dark); border-radius: 999px; padding: 3px 9px; }
+    .week-choice { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .wc-opt {
+      display: flex; align-items: center; gap: 10px; text-align: left; width: 100%;
+      border: 2px solid var(--border); border-bottom-width: 5px; border-radius: 16px; background: #fff;
+      padding: 11px 12px; cursor: pointer; font-family: inherit; color: var(--text);
+    }
+    .wc-opt:active { transform: translateY(2px); }
+    .wc-opt .wci { font-size: 24px; }
+    .wc-opt b { display: block; font-size: 13.5px; }
+    .wc-opt span { font-size: 11px; color: var(--muted); font-weight: 700; line-height: 1.4; }
+    .week-box-ready { border: 2px dashed var(--gold-dark); background: #fffdf2; border-radius: 16px; padding: 11px 12px; margin-bottom: 10px; text-align: center; }
+    .week-box-ready b { font-size: 14px; color: #7c5a00; }
+
+    /* ---- 도감 ---- */
+    .dex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .dex-card { border: 2px solid var(--border); border-radius: 15px; padding: 10px; background: #f9fafb; text-align: center; position: relative; overflow: hidden; }
+    .dex-card .dc-ico { font-size: 27px; line-height: 1.2; }
+    .dex-card .dc-name { font-size: 11px; font-weight: 900; margin-top: 3px; line-height: 1.3; }
+    .dex-card .dc-sub { font-size: 9.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .dex-card.own { border-color: #b9e88a; background: #fbfff5; }
+    .dex-card.lock { opacity: 0.5; }
+    .dex-card.holo {
+      grid-column: 1 / -1; border-color: #c4b5fd; color: #fff; text-align: left; display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(120deg,#a855f7,#22d3ee,#f472b6,#a855f7); background-size: 300% 300%; animation: holoShift 6s linear infinite;
+    }
+    .dex-card.holo.lock { background: #eef0f2; color: var(--muted); animation: none; }
+    @keyframes holoShift { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    .dex-card.holo .dc-ico { font-size: 32px; }
+    .dex-card.holo .dc-name { font-size: 14px; }
+    .dex-card.holo .dc-sub { color: rgba(255,255,255,0.85); }
+    .dex-card.holo.lock .dc-sub { color: var(--muted); }
+    .dex-tools { display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 9px 11px; margin-bottom: 10px; font-size: 11.5px; font-weight: 800; }
+    .dex-tools .grow { flex: 1; }
+
+    /* ---- 보상 팝업 ---- */
+    .reward-pop {
+      position: fixed; inset: 0; z-index: 150; display: none; align-items: center; justify-content: center;
+      background: rgba(17,24,39,0.5); padding: 20px;
+    }
+    .reward-pop.show { display: flex; animation: fadeIn .18s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .reward-card {
+      background: #fff; width: 100%; max-width: 360px; border-radius: 22px; padding: 20px 18px 18px;
+      text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.22); animation: popCard .26s ease;
+    }
+    @keyframes popCard { 0% { transform: scale(0.86); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .reward-title { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+    .reward-sub { font-size: 12px; color: var(--muted); font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+    .reward-track { display: flex; align-items: center; gap: 6px; margin: 12px 0 8px; }
+    .rt-node { flex: 1; font-size: 10px; font-weight: 900; color: var(--muted); background: #f3f4f6; border-radius: 9px; padding: 5px 4px; line-height: 1.3; }
+    .reward-track .rt-line { position: relative; width: 78px; height: 24px; border-top: 3px dashed #cbd5e1; flex-shrink: 0; }
+    .reward-track .rt-av { position: absolute; left: 0; top: -13px; font-size: 20px; animation: rtMove 1.5s ease-in-out infinite alternate; }
+    @keyframes rtMove { 0% { left: 0; } 100% { left: 58px; } }
+    .reward-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0 4px; }
+    .reward-chip { background: #f0fdf4; color: #166534; border: 1.5px solid #86efac; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 900; }
+    .reward-card .primary-btn { margin-top: 12px; }
+
+    /* ---- 아바타 모달 ---- */
+    .av-preview-row { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .av-preview-info { font-size: 12px; color: var(--muted); font-weight: 700; line-height: 1.5; }
+    .char-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .char-btn {
+      border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 14px; background: #fff;
+      padding: 8px 4px; cursor: pointer; font-family: inherit; color: var(--text); text-align: center;
+    }
+    .char-btn.sel { border-color: var(--green); background: #f0fdf4; }
+    .char-btn .cb-ico { font-size: 25px; line-height: 1.2; }
+    .char-btn .cb-name { font-size: 11px; font-weight: 900; margin-top: 2px; }
+    .frame-list { display: flex; flex-direction: column; gap: 6px; }
+    .frame-item { display: flex; align-items: center; gap: 9px; border: 1.5px solid var(--border); border-radius: 13px; padding: 7px 9px; background: #fff; }
+    .frame-item.equipped { border-color: var(--green); background: #f6fff0; }
+    .frame-item .fi-name { font-size: 12.5px; font-weight: 900; }
+    .frame-item .fi-cost { font-size: 10.5px; color: var(--muted); font-weight: 800; }
+    .frame-item button { margin-left: auto; }
+    .mini-btn.green { border-color: var(--green); color: var(--green-dark); background: #f0fdf4; }
+    .mini-btn.gold { border-color: #ffc800; color: #a16207; background: #fffdf2; }
+    .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .title-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .title-chip {
+      border: 1.5px solid var(--border); background: #fff; border-radius: 999px; padding: 5px 10px;
+      font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit; color: var(--muted);
+    }
+    .title-chip.sel { border-color: #a855f7; background: #faf5ff; color: #7c3aed; }
+    .title-chip.lock { opacity: 0.45; cursor: not-allowed; }
+    .photo-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .file-btn { position: relative; overflow: hidden; display: inline-block; }
+    .file-btn input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+
+    /* ---- 세이브 백업 ---- */
+    .backup-box { border: 2px solid #bae6fd; background: #f7fdff; border-radius: 16px; padding: 11px 12px; margin-top: 12px; }
+    .backup-box .bk-title { font-size: 13px; font-weight: 900; margin-bottom: 3px; }
+    .backup-box .bk-sub { font-size: 11px; color: var(--muted); font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+    .bk-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .bk-row .mini-btn { padding: 7px 11px; font-size: 12px; }
+    .import-preview { margin-top: 9px; font-size: 11.5px; font-weight: 700; line-height: 1.55; color: #1e40af; background: #eff6ff; border-radius: 11px; padding: 8px 10px; display: none; }
+    .import-preview.show { display: block; }
+    .import-preview .primary-btn { margin-top: 8px; padding: 10px; font-size: 13px; }
+
+    .toast-top { z-index: 220; }
   </style>
 </head>
 <body>
@@ -648,7 +872,7 @@
   <header class="topbar">
     <div class="brand" onclick="goStart()" title="모드 선택으로">
       <a href="index.html" onclick="event.stopPropagation()" title="도구 모음으로">←</a>
-      <span class="txt">🇯🇵 일본어 듀오</span><span class="ver">v3.0 P2</span>
+      <span class="txt">🇯🇵 일본어 듀오</span><span class="ver">v3.1 P3-A</span>
     </div>
     <div class="stats">
       <div class="stat-pill clickable" id="soundToggleBtn" onclick="toggleSound()" title="효과음 켜기/끄기">🔊</div>
@@ -679,15 +903,15 @@
         <div class="mc-icon">🇯🇵</div>
         <div>
           <div class="mc-title">여행 일본어</div>
-          <div class="mc-sub">117문장 · 오답 카드 · 간격 반복 복습 · 약점 가중 출제 · ⭐ 여행 필수 복습</div>
-          <span class="mc-badge">Phase 2 학습 시스템</span>
+          <div class="mc-sub">탐험 지도 RPG · 보스 스테이지 · 3성 도전 · 일일 미션 · 7일 출석판 · 도감</div>
+          <span class="mc-badge">Phase 3-A 일본어 학습 RPG</span>
         </div>
       </button>
       <button class="mode-card kids" onclick="openKids()">
         <div class="mc-icon">🎒</div>
         <div>
           <div class="mc-title">어린이 · 청소년 일본어</div>
-          <div class="mc-sub">LEVEL 1~10 전체 오픈 · 히라가나부터 종합까지</div>
+          <div class="mc-sub">LEVEL 1~10 전체 오픈 · 탐험 지도 · 중간/최종 보스 · 3성 별</div>
           <span class="mc-badge">10레벨 전체 오픈</span>
         </div>
       </button>
@@ -701,6 +925,8 @@
   <!-- ================= 여행 일본어 홈 ================= -->
   <main id="screenHome" style="display:none;">
     <button class="link-btn" onclick="goStart()">← 모드 선택 · 프로필 바꾸기</button>
+    <div id="gameHud"></div>
+    <div id="dailyMissions"></div>
     <div class="review-bar" id="homeReviewBar"></div>
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('stages', this)">🎯 학습</button>
@@ -734,6 +960,7 @@
   <!-- ================= 키즈 모드 ================= -->
   <main id="screenKids" style="display:none;">
     <button class="link-btn" onclick="goStart()">← 모드 선택</button>
+    <div id="kidsHud"></div>
     <div class="kids-hero2">
       <h2>🎒 어린이 · 청소년 일본어</h2>
       <p>
@@ -781,6 +1008,57 @@
 </div>
 
 <div id="toast" class="toast"></div>
+
+<!-- ================= Phase 3-A : 아바타 · 출석판 · 도감 ================= -->
+<div id="avatarModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>🧑‍🚀 내 아바타</h3>
+      <button class="modal-x" onclick="closeAvatarModal()">✕</button>
+    </div>
+    <p class="modal-sub">캐릭터를 고르고, 셀카를 올리면 256×256 원형으로 잘라서 저장해요. 사진 원본은 저장하지 않아요.</p>
+    <div class="av-preview-row">
+      <div id="avatarPreview"></div>
+      <div class="av-preview-info" id="avatarPreviewInfo"></div>
+    </div>
+    <div class="field-label">셀카 아바타 (선택)</div>
+    <div class="photo-row">
+      <span class="mini-btn file-btn">📷 사진 올리기<input type="file" id="avatarPhotoInput" accept="image/*" onchange="handleAvatarPhoto(this)" /></span>
+      <button class="mini-btn" id="avatarPhotoClear" onclick="clearAvatarPhoto()">사진 지우기</button>
+      <span id="avatarPhotoMsg" style="font-size:11px;color:var(--muted);font-weight:700;"></span>
+    </div>
+    <div class="field-label">기본 캐릭터 6종</div>
+    <div class="char-grid" id="charGrid"></div>
+    <div class="field-label">아바타 프레임 (코인으로 해금)</div>
+    <div class="frame-list" id="frameList"></div>
+    <div class="field-label">칭호</div>
+    <div class="title-chips" id="titleChips"></div>
+    <p class="modal-sub" style="margin-top:10px;">프레임은 스테이지 보스·일일 보급 상자로 모은 🪙 코인으로 열 수 있어요.</p>
+  </div>
+</div>
+
+<div id="attendModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>🎁 7일 출석판</h3>
+      <button class="modal-x" onclick="closeAttendModal()">✕</button>
+    </div>
+    <p class="modal-sub">하루를 빠져도 0으로 돌아가지 않고 1단계만 감쇠해요. 학습 보상으로 받은 출석 구제권을 쓰면 한 단계를 되돌릴 수 있어요.</p>
+    <div id="attendBody"></div>
+  </div>
+</div>
+
+<div id="dexModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>📖 일본어 도감</h3>
+      <button class="modal-x" onclick="closeDex()">✕</button>
+    </div>
+    <div id="dexBody"></div>
+  </div>
+</div>
+
+<div id="rewardPop" class="reward-pop"></div>
 
 <script src="jp-travel.js?v=3.0.2"></script>
 <script src="jp-kids.js?v=3.0.2"></script>
@@ -1166,6 +1444,16 @@ function defaultProfileData() {
     reviewDays: {},
     coach: 'random',
     kids: { levels: {} },
+    /* Phase 3-A : RPG */
+    avatar: { char: 'explorer', photo: '', frame: 'basic', title: 'novice', frames: ['basic'], titles: ['novice'] },
+    coins: 0,
+    cardPieces: 0,
+    cards: [],
+    xpBoostUntil: '',
+    stageStars: {},
+    threeStarAwarded: [],
+    daily: { date: '', items: [], reviews: 0, plays: 0, boxClaimed: false },
+    attend: { step: 0, lastDate: '', cycle: 1, tickets: 0, decayed: 0, pendingBox: false, history: [] },
     createdAt: Date.now(),
     updatedAt: Date.now()
   };
@@ -1185,6 +1473,43 @@ function normalizeData(raw) {
   if (!out.kids || typeof out.kids !== 'object' || Array.isArray(out.kids)) out.kids = { levels: {} };
   if (!out.kids.levels || typeof out.kids.levels !== 'object') out.kids.levels = {};
   if (!out.coach || !COACHES[out.coach]) out.coach = 'random';
+  /* Phase 3-A 저장소 — 없으면 기본값으로 채워 Phase 2 데이터와 그대로 호환 */
+  const av = (raw && raw.avatar && typeof raw.avatar === 'object') ? raw.avatar : {};
+  out.avatar = {
+    char: CHARS.some(function (c) { return c.id === av.char; }) ? av.char : 'explorer',
+    photo: (typeof av.photo === 'string') ? av.photo : '',
+    frame: FRAMES.some(function (f) { return f.id === av.frame; }) ? av.frame : 'basic',
+    title: TITLES.some(function (t) { return t.id === av.title; }) ? av.title : 'novice',
+    frames: Array.isArray(av.frames) ? av.frames.filter(function (f) { return FRAMES.some(function (x) { return x.id === f; }); }) : ['basic'],
+    titles: Array.isArray(av.titles) ? av.titles.filter(function (t) { return TITLES.some(function (x) { return x.id === t; }); }) : ['novice']
+  };
+  if (out.avatar.frames.indexOf('basic') < 0) out.avatar.frames.push('basic');
+  if (!out.avatar.titles.length) out.avatar.titles.push('novice');
+  if (out.avatar.titles.indexOf(out.avatar.title) < 0) out.avatar.title = out.avatar.titles[0];
+  out.coins = Number(out.coins) || 0;
+  out.cardPieces = Number(out.cardPieces) || 0;
+  out.cards = Array.isArray(out.cards) ? out.cards.filter(function (id) { return CARDS.some(function (c) { return c.id === id; }); }) : [];
+  out.xpBoostUntil = (typeof out.xpBoostUntil === 'string') ? out.xpBoostUntil : '';
+  out.stageStars = (raw && typeof raw.stageStars === 'object' && !Array.isArray(raw.stageStars)) ? raw.stageStars : {};
+  out.threeStarAwarded = Array.isArray(out.threeStarAwarded) ? out.threeStarAwarded : [];
+  const dl = (raw && raw.daily && typeof raw.daily === 'object') ? raw.daily : {};
+  out.daily = {
+    date: (typeof dl.date === 'string') ? dl.date : '',
+    items: Array.isArray(dl.items) ? dl.items : [],
+    reviews: Number(dl.reviews) || 0,
+    plays: Number(dl.plays) || 0,
+    boxClaimed: !!dl.boxClaimed
+  };
+  const at = (raw && raw.attend && typeof raw.attend === 'object') ? raw.attend : {};
+  out.attend = {
+    step: Number(at.step) || 0,
+    lastDate: (typeof at.lastDate === 'string') ? at.lastDate : '',
+    cycle: Number(at.cycle) || 1,
+    tickets: Number(at.tickets) || 0,
+    decayed: Number(at.decayed) || 0,
+    pendingBox: !!at.pendingBox,
+    history: Array.isArray(at.history) ? at.history : []
+  };
   out.xp = Number(out.xp) || 0;
   out.hearts = (typeof out.hearts === 'number') ? out.hearts : 5;
   out.level = levelInfo(out.xp).lv;
@@ -1308,6 +1633,7 @@ function recordStudyToday() {
     P.lastDate = t;
   }
   if (!P.studyDates[t]) P.studyDates[t] = 0;
+  checkAttendance();
   saveP();
 }
 
@@ -1409,6 +1735,8 @@ function goStart() {
   const back = $('screenQuiz');
   if (back && back.style.display !== 'none') { currentQuiz = null; currentRp = null; }
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  checkAttendance();
+  renderGameHud();
   renderProfileBar();
   renderLevelCard();
   renderReviewBars();
@@ -1418,6 +1746,7 @@ function goStart() {
 }
 function openTravel() {
   playTone('tap');
+  checkAttendance();
   renderAll();
   showScreen('screenHome');
 }
@@ -1635,6 +1964,7 @@ function phraseCardHTML(it) {
 
 function renderAll() {
   renderTopbar();
+  renderGameHud();
   renderProfileBar();
   renderLevelCard();
   renderReviewBars();
@@ -2398,6 +2728,11 @@ function submitAnswer() {
     P.reviewDays[tk] = (P.reviewDays[tk] || 0) + 1;
   }
 
+  /* Phase 3-A : 일일 미션 진행 (오늘 문장 수 · 복습 수) */
+  ensureDaily();
+  if (P.daily.items.indexOf(it.id) < 0) P.daily.items.push(it.id);
+  if (wasDue) P.daily.reviews += 1;
+
   const fb = $('fbBar');
   const submitBtn = $('submitBtn');
 
@@ -2407,13 +2742,13 @@ function submitAnswer() {
     currentQuiz.combo += 1;
     if (currentQuiz.combo > currentQuiz.maxCombo) currentQuiz.maxCombo = currentQuiz.combo;
     const bonus = currentQuiz.combo >= 3 ? 5 : 0;
-    P.xp += (10 + bonus);
+    const gainedXP = addXP(10 + bonus);
     P.wrongIds = P.wrongIds.filter(x => x !== it.id);
     if (fb) {
       fb.className = 'feedback-bar ok';
       fb.innerHTML =
         coachRowHTML(currentQuiz.coach, currentQuiz.combo >= 3 ? 'combo' : 'ok') +
-        '<div class="fb-title">🎉 정답이에요! (+' + (10 + bonus) + ' XP' + (bonus ? ' · 콤보 보너스!' : '') + ')</div>' +
+        '<div class="fb-title">🎉 정답이에요! (+' + gainedXP + ' XP' + (bonus ? ' · 콤보 보너스!' : '') + (boostOn() ? ' · ⚡2배' : '') + ')</div>' +
         '<div class="fb-tip">' + esc(it.jp) + (it.read ? ' [' + esc(it.read) + ']' : '') +
           (it.tip ? '<br>💡 ' + esc(it.tip) : '') + '</div>' +
         '<div class="fb-tip" style="font-size:11.5px;">🔁 다음 복습: ' + nextReviewText(srs) + '</div>';
@@ -2441,6 +2776,7 @@ function submitAnswer() {
 
   saveP();
   renderTopbar();
+  renderGameHud();
   bindCoachVideos();
   speakJP(it.jp, 1.0);
 
@@ -2547,30 +2883,76 @@ function showResult() {
   const ok = currentQuiz.correctCount;
   const acc = total ? Math.round(ok / total * 100) : 0;
   const stars = acc >= 95 ? 5 : acc >= 85 ? 4 : acc >= 70 ? 3 : acc >= 50 ? 2 : 1;
+  const stars3 = acc >= 100 ? 3 : acc >= 80 ? 2 : 1;
   let justUnit = null;
+  let rewardCoins = 0, rewardPieces = 0, rewardTicket = 0;
+  let moveFrom = '', moveToLabel = '';
 
-  if (!isHira && !isKids && !isReview && currentQuiz.stageId !== 'review') {
-    if (P.completedStages.indexOf(currentQuiz.stageId) < 0) {
-      P.completedStages.push(currentQuiz.stageId);
-      P.xp += 20;
+  if (!isHira && !isReview && currentQuiz.stageId !== 'review' && !isKids) {
+    const sid = currentQuiz.stageId;
+    const first = P.completedStages.indexOf(sid) < 0;
+    if (first) {
+      P.completedStages.push(sid);
+      addXP(20);
+      rewardCoins += 15;
+      rewardPieces += 1;
+    } else {
+      rewardCoins += 4;
     }
-    const u = UNITS.find(x => x.stages.some(s => s.id === currentQuiz.stageId));
+    if (!P.stageStars) P.stageStars = {};
+    P.stageStars[sid] = Math.max(P.stageStars[sid] || 0, stars3);
+    if (stars3 === 3) {
+      if (!Array.isArray(P.threeStarAwarded)) P.threeStarAwarded = [];
+      if (P.threeStarAwarded.indexOf(sid) < 0) {
+        P.threeStarAwarded.push(sid);
+        rewardTicket = grantTicket(1);
+      }
+    }
+    const nx = nextStageOf(sid);
+    if (nx) {
+      justMovedTo = nx.stage.id;
+      moveFrom = stageLabel(sid);
+      moveToLabel = stageLabel(nx.stage.id);
+    } else {
+      justMovedTo = 'camp';
+      moveFrom = stageLabel(sid);
+      moveToLabel = '🏁 완주 캠프';
+    }
+    const u = UNITS.find(x => x.stages.some(s => s.id === sid));
     if (u && u.stages.every(s => P.completedStages.indexOf(s.id) >= 0)) justUnit = u;
   }
   if (isHira) P.hiraDone = true;
   if (isKids && currentQuiz.levelId) {
     if (!P.kids.levels) P.kids.levels = {};
     const prev = P.kids.levels[currentQuiz.levelId] || { best: 0, stars: 0 };
+    if (!prev.done) {
+      addXP(20);
+      rewardCoins += 12;
+      rewardPieces += 1;
+    } else {
+      rewardCoins += 3;
+    }
     P.kids.levels[currentQuiz.levelId] = {
       done: true,
       best: Math.max(prev.best || 0, acc),
       stars: Math.max(prev.stars || 0, stars),
+      stars3: Math.max(prev.stars3 || 0, stars3),
       at: Date.now()
     };
+    const lvDef = KIDS && KIDS.levels.find(function (l) { return l.id === currentQuiz.levelId; });
+    const nk = nextKidsLevelId(currentQuiz.levelId);
+    const nkDef = nk && KIDS.levels.find(function (l) { return l.id === nk; });
+    moveFrom = 'LEVEL ' + (lvDef ? lvDef.no : '') + ' ' + (lvDef ? lvDef.title : '');
+    moveToLabel = nkDef ? ('LEVEL ' + nkDef.no + ' ' + nkDef.title) : '🎒 키즈 완주';
+    justMovedTo = nk || 'camp';
   }
+  P.coins = (P.coins || 0) + rewardCoins;
+  P.cardPieces = (P.cardPieces || 0) + rewardPieces;
+  checkTitles();
 
   saveP();
   renderTopbar();
+  renderGameHud();
 
   const st = currentQuiz.stats || { newWords: 0, reviews: 0, weak: [], xp0: P.xp };
   const gained = Math.max(0, P.xp - (st.xp0 || 0));
@@ -2588,7 +2970,15 @@ function showResult() {
     coachRowHTML(currentQuiz.coach, mood, null, true) +
     '<div class="result-emoji">' + (ok === total ? '🏆' : '👏') + '</div>' +
     '<h2>' + esc(head) + '</h2>' +
-    '<div class="result-stars">' + starStr(isHira ? 5 : stars) + '</div>' +
+    '<div class="result-stars">' + (isHira ? starStr(5) : ('⭐'.repeat(stars3) + '☆'.repeat(3 - stars3))) + '</div>' +
+    (!isHira && !isReview ? '<div class="reward-chips" style="margin-top:0;">' +
+      '<span class="reward-chip">⭐ ' + stars3 + '성</span>' +
+      (rewardCoins ? '<span class="reward-chip">🪙 +' + rewardCoins + '</span>' : '') +
+      (rewardPieces ? '<span class="reward-chip">🧩 +' + rewardPieces + '</span>' : '') +
+      (rewardTicket ? '<span class="reward-chip">🎫 구제권 +1</span>' : '') +
+      (moveToLabel ? '<span class="reward-chip">🗺️ 아바타 이동</span>' : '') +
+    '</div>' : '') +
+    (!isHira && !isReview ? '<p class="result-msg" style="margin:4px 0 8px;font-size:11.5px;">3성 조건 · 1성 클리어 / 2성 정답률 80%+ / 3성 무오답</p>' : '') +
     '<p class="result-msg">최대 ' + currentQuiz.maxCombo + '콤보 · 연속 학습 <b>' + P.streak + '일째</b></p>' +
     '<div class="kpi-grid">' +
       kpi(total, '푼 문제') + kpi(acc + '%', '정답률') + kpi('+' + gained, '획득 XP') +
@@ -2612,6 +3002,24 @@ function showResult() {
 
   $('quizBody').innerHTML = html;
   bindCoachVideos();
+  const pendingAttend = !!(P.attend && P.attend.pendingBox);
+  if (rewardCoins + rewardPieces + rewardTicket > 0 || pendingAttend) {
+    setTimeout(function () {
+      showRewardPop({
+        title: isKids ? '🏅 레벨 클리어!' : '🏆 스테이지 클리어!',
+        sub: justUnit ? ('UNIT ' + justUnit.no + ' ' + justUnit.icon + ' ' + justUnit.title + ' 완주!') : (moveToLabel ? '아바타가 다음 스테이지로 이동했어요!' : '보상을 획득했어요!'),
+        move: moveFrom ? { from: moveFrom, to: moveToLabel } : null,
+        rewards: [
+          rewardCoins ? '🪙 +' + rewardCoins : '',
+          rewardPieces ? '🧩 +' + rewardPieces : '',
+          rewardTicket ? '🎫 구제권 +1' : '',
+          '⭐ ' + stars3 + '성'
+        ].filter(Boolean),
+        extra: pendingAttend ? '<button class="primary-btn blue" onclick="closeRewardPop();openAttendModal()">🎁 7일 완주 선택 상자 열기</button>' : '',
+        btn: '확인'
+      });
+    }, 320);
+  }
 }
 
 /* =====================================================================
@@ -2701,7 +3109,7 @@ function submitRpTurn() {
     playTone('ok');
     currentRp.answered = true;
     currentRp.history.push({ npc: turn.npc, me: picked.jp + (showReading ? ' [' + picked.read + ']' : '') });
-    P.xp += 10;
+    addXP(10);
     saveP();
     renderTopbar();
     if (fb) {
@@ -2773,7 +3181,7 @@ function finishSpeak(passed) {
   if (passed && !currentRp.speakPassed) {
     currentRp.speakPassed = true;
     speakUsedInRp += 1;
-    P.xp += 5;
+    addXP(5);
     saveP();
     renderTopbar();
   }
@@ -2863,12 +3271,20 @@ function showRpResult() {
   flushStudyTime();
   recordStudyToday();
   const first = P.completedRoleplays.indexOf(currentRp.rp.id) < 0;
+  let rpCoins = 5;
   if (first) {
     P.completedRoleplays.push(currentRp.rp.id);
-    P.xp += 25;
+    addXP(25);
+    rpCoins = 20;
   }
+  P.coins = (P.coins || 0) + rpCoins;
+  /* Phase 3-A : 일일 미션 ③ 실전대화 1회 도전 */
+  ensureDaily();
+  P.daily.plays += 1;
+  checkTitles();
   saveP();
   renderTopbar();
+  renderGameHud();
 
   $('quizBody').innerHTML =
     '<div class="result-box">' +
@@ -2876,10 +3292,23 @@ function showRpResult() {
       '<h2>실전 대화 성공!</h2>' +
       '<p class="result-msg"><b>' + esc(currentRp.rp.title) + '</b>를 막힘없이 끝냈어요!<br>' +
         '🎤 따라 말하기 ' + speakUsedInRp + '번 · 누적 <b>' + P.xp + ' XP</b> · 연속 <b>' + P.streak + '일째</b></p>' +
+      '<div class="kpi-grid">' + kpi('🪙 +' + rpCoins, '코인') + kpi('💬 1', '일일 미션 ③') + kpi('🗣️ ' + P.completedRoleplays.length, '완료 대화') + '</div>' +
       '<div class="unit-clear">이제 일본 현지에서도 당황하지 않고 바로 말할 수 있어요!</div>' +
       '<button class="primary-btn purple" onclick="exitQuiz(\'home\', \'roleplay\')">실전대화 목록으로</button>' +
-      '<button class="primary-btn blue" onclick="exitQuiz(\'home\', \'stages\')">🎯 학습 맵 보러 가기</button>' +
+      '<button class="primary-btn blue" onclick="exitQuiz(\'home\', \'stages\')">🎯 탐험 지도 보러 가기</button>' +
     '</div>';
+  const pendingAttend = !!(P.attend && P.attend.pendingBox);
+  if (pendingAttend) {
+    setTimeout(function () {
+      showRewardPop({
+        title: '🎁 7일 완주!',
+        sub: '선택 상자를 골라 주세요',
+        rewards: ['🪙 +' + rpCoins],
+        extra: '<button class="primary-btn blue" onclick="closeRewardPop();openAttendModal()">선택 상자 열기</button>',
+        btn: '닫기'
+      });
+    }, 320);
+  }
 }
 
 /* =====================================================================
@@ -2892,17 +3321,40 @@ function renderKids() {
     wrap.innerHTML = '<div class="empty-box">키즈 데이터(jp-kids.js)를 불러오지 못했어요.<br>새로고침해 주세요.</div>';
     return;
   }
-  wrap.innerHTML = KIDS.levels.map(function (lv) {
-    const rec = (P.kids.levels || {})[lv.id];
-    const done = !!(rec && rec.done);
-    return '<button class="lv-card ' + (done ? 'done' : '') + '" onclick="startKidsLevel(\'' + attr(lv.id) + '\')">' +
-      '<div class="lv-no">' + lv.icon + '</div>' +
-      '<div><div class="lv-title">LEVEL ' + lv.no + ' · ' + esc(lv.title) + '</div>' +
-        '<div class="lv-sub">' + esc(lv.sub) + '</div></div>' +
-      '<div class="lv-right"><div class="lv-stars">' + (done ? starStr(rec.stars || 0) : '') + '</div>' +
-        '<div class="lv-cnt">' + lv.qs.length + '문항' + (done ? ' · 완료 ✓' : '') + '</div></div>' +
-    '</button>';
-  }).join('');
+  const cur = kidsCurrentLevelId();
+  const offsets = [0, -40, -64, -32, 0, 40, 64, 32];
+  const anim = justMovedTo;
+  let html = '<div class="map-top">' +
+    '<div class="map-legend">🗺️ 키즈 탐험 지도 · ⭐1성 클리어 · ⭐⭐80%+ · ⭐⭐⭐무오답</div>' +
+    '<div class="map-progress">' + (KIDS.levels.filter(function (l) { return (P.kids.levels || {})[l.id] && (P.kids.levels || {})[l.id].done; }).length) + ' / ' + KIDS.levels.length + ' 레벨</div>' +
+  '</div>';
+  html += '<div class="map-path"><div class="map-rail"></div>';
+  html += '<div class="camp-node">' + (cur ? '' : avatarMarkerHTML('camp', true, anim)) +
+    '<div class="camp-flag">⛺</div><div class="camp-txt">' + (cur ? '출발 캠프' : '🏁 키즈 전 레벨 완주!') + '</div></div>';
+  KIDS.levels.forEach(function (lv, i) {
+    const rec = (P.kids.levels || {})[lv.id] || {};
+    const done = !!rec.done;
+    const st3 = Math.max(0, Math.min(3, rec.stars3 || 0));
+    const isCur = lv.id === cur;
+    const boss = (i === 4) ? { cls: 'mid', label: '👑 중간 보스' } : (i === 9) ? { cls: 'final', label: '👑 최종 보스' } : null;
+    const x = offsets[i % offsets.length];
+    html +=
+      '<div class="node-row" data-level="' + attr(lv.id) + '" data-avatar-at="' + (isCur ? attr(lv.id) : '') + '">' +
+        '<div class="node-inner" style="transform: translateX(' + x + 'px)">' +
+          avatarMarkerHTML(lv.id, isCur, anim) +
+          (boss ? '<span class="node-boss-tag ' + boss.cls + '">' + boss.label + '</span>' : '') +
+          '<button class="node-btn ' + (done ? 'done ' : '') + (boss ? 'boss ' + boss.cls + ' ' : '') + (isCur ? 'next-up' : '') + '" onclick="startKidsLevel(\'' + attr(lv.id) + '\')">' +
+            lv.icon + (done ? '<span class="node-check">✓</span>' : '') +
+          '</button>' +
+          stars3HTML(st3) +
+          '<div class="node-label">LEVEL ' + lv.no + ' · ' + esc(lv.title) + '</div>' +
+          '<div class="node-sub">' + esc(lv.sub) + ' (' + lv.qs.length + '문항)</div>' +
+        '</div>' +
+      '</div>';
+  });
+  html += '</div>';
+  wrap.innerHTML = html;
+  if (anim) setTimeout(function () { justMovedTo = null; }, 1600);
 
   const box = $('kidsHiraBox');
   if (box) {
@@ -2920,6 +3372,7 @@ function renderKids() {
       }).join('') + '</div>' +
       '<div style="font-size:12px;color:var(--muted);line-height:1.5;">LEVEL 1을 풀면 히라가나가 하나씩 칠해져요. LEVEL 2 가타카나도 같은 소리를 다른 모양으로 다시 만나는 놀이예요.</div>';
   }
+  renderGameHud();
 }
 
 /* =====================================================================
@@ -3023,8 +3476,10 @@ function renderStats() {
   }).join('');
 
   $('statsBody').innerHTML = rows +
+    rpgSummaryHTML(P) +
     '<div class="stats-total">👨‍👩‍👧 가족 합계 · 이번 주 <b>' + fmtDur(famWeek) + '</b> · 누적 <b>' + fmtDur(famTotal) + '</b> · 문장 <b>' + famWords + '개</b></div>' +
-    '<div class="stats-total" style="margin-top:8px;">복습 완료율 = 오늘 예약된 복습을 해낸 비율(오늘 한 복습 ÷ 오늘 할 복습)이에요. 취약 영역은 4문제 이상 푼 영역의 정답률이 75% 미만일 때 표시됩니다.</div>';
+    '<div class="stats-total" style="margin-top:8px;">복습 완료율 = 오늘 예약된 복습을 해낸 비율(오늘 한 복습 ÷ 오늘 할 복습)이에요. 취약 영역은 4문제 이상 푼 영역의 정답률이 75% 미만일 때 표시됩니다.</div>' +
+    backupHTML();
 }
 
 /* =====================================================================
@@ -3112,10 +3567,888 @@ function refillHeartsPrompt() {
 }
 
 /* =====================================================================
+   Phase 3-A : 일본어 학습 RPG
+   · 캐릭터 6종 · 셀카 아바타(Canvas 256 원형 크롭) · 프레임 · 칭호
+   · 탐험 지도(캠프 → 스테이지 → 중간/최종 보스) + 아바타 이동
+   · 게임 HUD · 일일 미션 3 · 보상 루프(코인/카드 조각/구제권)
+   · 7일 출석판 · 완주 선택 상자 · JSON 세이브 백업/복원
+   ===================================================================== */
+const AVATAR_SIZE = 256;
+const ATTEND_GOAL = 7;
+const CHARS = [
+  { id: 'explorer', name: '탐험가', emoji: '🤠', color: '#58cc02' },
+  { id: 'scientist', name: '과학자', emoji: '🧑‍🔬', color: '#1cb0f6' },
+  { id: 'knight', name: '기사', emoji: '🛡️', color: '#ce82ff' },
+  { id: 'ninja', name: '닌자', emoji: '🥷', color: '#374151' },
+  { id: 'mage', name: '마법사', emoji: '🧙', color: '#a55eea' },
+  { id: 'astro', name: '우주탐험가', emoji: '🧑‍🚀', color: '#ff9600' }
+];
+const FRAMES = [
+  { id: 'basic', name: '기본 프레임', cost: 0 },
+  { id: 'sakura', name: '사쿠라 프레임', cost: 80 },
+  { id: 'gold', name: '골드 프레임', cost: 150 },
+  { id: 'neon', name: '네온 프레임', cost: 260 }
+];
+const TITLES = [
+  { id: 'novice', name: '여행 새내기', icon: '🌱' },
+  { id: 'boss', name: '보스 헌터', icon: '👑' },
+  { id: 'perfect', name: '퍼펙트 여행자', icon: '✨' },
+  { id: 'legend7', name: '7일의 전설', icon: '🏆' }
+];
+const CARDS = [
+  { id: 'c_u1', emoji: '👋', name: 'UNIT 1 기본 카드', hint: 'UNIT 1 보스 클리어' },
+  { id: 'c_u2', emoji: '🍜', name: 'UNIT 2 식당 카드', hint: 'UNIT 2 보스 클리어' },
+  { id: 'c_u3', emoji: '☕', name: 'UNIT 3 카페 카드', hint: 'UNIT 3 보스 클리어' },
+  { id: 'c_u4', emoji: '🛍️', name: 'UNIT 4 쇼핑 카드', hint: 'UNIT 4 보스 클리어' },
+  { id: 'c_u5', emoji: '🐧', name: 'UNIT 5 돈키호테 카드', hint: 'UNIT 5 보스 클리어' },
+  { id: 'c_u6', emoji: '🚃', name: 'UNIT 6 이동 카드', hint: 'UNIT 6 보스 클리어' },
+  { id: 'c_u7', emoji: '🏨', name: 'UNIT 7 호텔 카드', hint: 'UNIT 7 보스 클리어' },
+  { id: 'c_u8', emoji: '🏥', name: 'UNIT 8 위기 카드', hint: 'UNIT 8 최종 보스 클리어' },
+  { id: 'c_pikl', emoji: '🧡', name: '삐클 코치 카드', hint: '보급 상자·카드 뽑기' },
+  { id: 'c_bora', emoji: '💜', name: '보라 코치 카드', hint: '보급 상자·카드 뽑기' },
+  { id: 'c_kiki', emoji: '🩵', name: '키키 코치 카드', hint: '보급 상자·카드 뽑기' },
+  { id: 'c_kyukyu', emoji: '💛', name: '뀨뀨 코치 카드', hint: '보급 상자·카드 뽑기' },
+  { id: 'c_ppu', emoji: '🩷', name: '뿌 코치 카드', hint: '보급 상자·카드 뽑기' },
+  { id: 'legend', emoji: '🌈', name: '전설 홀로그램 카드', hint: '7일 출석 완주 선택 상자에서만' }
+];
+const WEEK_BOX = [
+  { id: 'legend', icon: '🌈', title: '전설 홀로그램 카드', sub: '도감에 영구 보관 · 언제든 수집/열람', reward: '🌈 전설 홀로그램 카드', chip: '🌈 전설 카드' },
+  { id: 'boost', icon: '⚡', title: '3일 XP 2배 부스터', sub: '3일 동안 모든 학습 XP가 2배', reward: '⚡ XP 2배 3일', chip: '⚡ XP 2배' },
+  { id: 'title', icon: '🏆', title: '특별 칭호 「7일의 전설」', sub: 'HUD 닉네임 옆에 칭호 표시', reward: '🏆 칭호 「7일의 전설」', chip: '🏆 칭호' }
+];
+let justMovedTo = null;
+let pendingImport = null;
+
+/* ---------- 날짜 유틸 ---------- */
+function addDays(key, n) {
+  const d = new Date(key + 'T12:00:00');
+  d.setDate(d.getDate() + n);
+  return todayStr(d);
+}
+
+/* ---------- 아바타 ---------- */
+function avatarState() {
+  if (!P) return { char: 'explorer', photo: '', frame: 'basic', title: 'novice', frames: [], titles: ['novice'] };
+  if (!P.avatar || typeof P.avatar !== 'object') P.avatar = {};
+  const a = P.avatar;
+  if (!CHARS.some(c => c.id === a.char)) a.char = 'explorer';
+  if (!FRAMES.some(f => f.id === a.frame)) a.frame = 'basic';
+  if (!Array.isArray(a.frames)) a.frames = ['basic'];
+  if (a.frames.indexOf('basic') < 0) a.frames.push('basic');
+  if (!a.photo || typeof a.photo !== 'string') a.photo = '';
+  if (!Array.isArray(a.titles) || !a.titles.length) a.titles = ['novice'];
+  if (!a.title || a.titles.indexOf(a.title) < 0) a.title = a.titles[0];
+  return a;
+}
+function avatarInnerHTML() {
+  const a = avatarState();
+  if (a.photo) return '<img class="av-img" src="' + a.photo + '" alt="내 셀카 아바타" />';
+  const c = CHARS.find(x => x.id === a.char) || CHARS[0];
+  return '<span class="av-emoji">' + c.emoji + '</span>';
+}
+function avatarHTML(size, frameId) {
+  const a = avatarState();
+  const fid = frameId || a.frame;
+  const px = size || 44;
+  return '<div class="avatar fr-' + fid + '" data-avatar="' + a.char + '" style="width:' + px + 'px;height:' + px + 'px;font-size:' + Math.round(px * 0.54) + 'px;">' +
+    avatarInnerHTML() + '</div>';
+}
+/* 셀카 → 256×256 원형 크롭 + 압축 (원본 사진은 저장하지 않는다) */
+function cropAvatarFromImage(img) {
+  const s = AVATAR_SIZE;
+  const cv = document.createElement('canvas');
+  cv.width = s; cv.height = s;
+  const ctx = cv.getContext('2d');
+  const iw = img.naturalWidth || img.width || s;
+  const ih = img.naturalHeight || img.height || s;
+  const side = Math.min(iw, ih);
+  const sx = (iw - side) / 2, sy = (ih - side) / 2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(s / 2, s / 2, s / 2, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.clip();
+  ctx.drawImage(img, sx, sy, side, side, 0, 0, s, s);
+  ctx.restore();
+  let url = '';
+  try { url = cv.toDataURL('image/webp', 0.82); } catch (e) { url = ''; }
+  if (!url || url.indexOf('data:image/webp') !== 0) url = cv.toDataURL('image/jpeg', 0.82);
+  return url;
+}
+function avatarFromDataURL(dataUrl) {
+  return new Promise(function (resolve, reject) {
+    const img = new Image();
+    img.onload = function () {
+      try { resolve(cropAvatarFromImage(img)); } catch (e) { reject(e); }
+    };
+    img.onerror = function () { reject(new Error('이미지를 읽지 못했어요.')); };
+    img.src = dataUrl;
+  });
+}
+window.piklAvatar = {
+  size: AVATAR_SIZE,
+  crop: cropAvatarFromImage,
+  fromDataURL: avatarFromDataURL,
+  state: function () { return P ? avatarState() : null; }
+};
+
+function pickChar(id) {
+  if (!CHARS.some(c => c.id === id)) return;
+  playTone('tap');
+  const a = avatarState();
+  a.char = id;
+  a.photo = '';
+  saveP();
+  renderAvatarModal();
+  renderGameHud();
+  toast(CHARS.find(c => c.id === id).name + ' 캐릭터로 바꿨어요!');
+}
+function buyFrame(id) {
+  const f = FRAMES.find(x => x.id === id);
+  if (!f || !f.cost) return;
+  const a = avatarState();
+  if (a.frames.indexOf(id) >= 0) { equipFrame(id); return; }
+  if (P.coins < f.cost) { toast('코인이 ' + (f.cost - P.coins) + '개 부족해요. 보스·보급 상자로 모아 주세요!'); return; }
+  P.coins -= f.cost;
+  a.frames.push(id);
+  a.frame = id;
+  saveP();
+  playTone('win');
+  renderAvatarModal();
+  renderGameHud();
+  toast(f.name + ' 해금 완료! 🪙 -' + f.cost);
+}
+function equipFrame(id) {
+  const a = avatarState();
+  if (a.frames.indexOf(id) < 0) return;
+  a.frame = id;
+  saveP();
+  playTone('tap');
+  renderAvatarModal();
+  renderGameHud();
+}
+function setTitle(id) {
+  const a = avatarState();
+  if (a.titles.indexOf(id) < 0) return;
+  a.title = id;
+  saveP();
+  playTone('tap');
+  renderAvatarModal();
+  renderGameHud();
+}
+function titleDef(id) { return TITLES.find(t => t.id === id) || TITLES[0]; }
+function clearAvatarPhoto() {
+  const a = avatarState();
+  if (!a.photo) return;
+  a.photo = '';
+  saveP();
+  playTone('tap');
+  renderAvatarModal();
+  renderGameHud();
+  toast('셀카를 지우고 캐릭터로 돌아갔어요.');
+}
+function handleAvatarPhoto(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')) { toast('이미지 파일만 올릴 수 있어요.'); return; }
+  if (file.size > 12 * 1024 * 1024) { toast('12MB 이하 사진만 올릴 수 있어요.'); return; }
+  const msg = $('avatarPhotoMsg');
+  if (msg) msg.textContent = '✂️ 256×256 원형으로 자르는 중...';
+  const rd = new FileReader();
+  rd.onload = function () {
+    const src = String(rd.result || '');
+    /* 원본 dataURL은 저장하지 않고, 잘라낸 256 결과만 남긴다 */
+    avatarFromDataURL(src).then(function (out) {
+      const a = avatarState();
+      a.photo = out;
+      saveP();
+      playTone('ok');
+      renderAvatarModal();
+      renderGameHud();
+      renderStages();
+      renderKids();
+      const m = $('avatarPhotoMsg');
+      if (m) m.textContent = '✅ 256×256 원형 아바타로 저장했어요!';
+      toast('셀카 아바타 저장 완료!');
+    }).catch(function () {
+      toast('사진을 자르지 못했어요. 다른 사진으로 시도해 주세요.');
+    });
+  };
+  rd.onerror = function () { toast('사진을 읽지 못했어요.'); };
+  rd.readAsDataURL(file);
+  try { input.value = ''; } catch (e) {}
+}
+
+function openAvatarModal() {
+  playTone('tap');
+  renderAvatarModal();
+  $('avatarModal').style.display = 'flex';
+}
+function closeAvatarModal() { $('avatarModal').style.display = 'none'; }
+function renderAvatarModal() {
+  if (!P) return;
+  const a = avatarState();
+  const pv = $('avatarPreview');
+  if (pv) pv.innerHTML = avatarHTML(68);
+  const info = $('avatarPreviewInfo');
+  if (info) {
+    const me = profiles.find(p => p.id === activeId) || { name: '나' };
+    info.innerHTML = '<b style="font-size:14px;color:var(--text);">' + esc(me.name) + '</b>' +
+      '<br>' + titleDef(a.title).icon + ' ' + esc(titleDef(a.title).name) +
+      '<br>🪙 ' + P.coins + ' 코인';
+  }
+  const cg = $('charGrid');
+  if (cg) cg.innerHTML = CHARS.map(function (c) {
+    return '<button class="char-btn ' + (a.char === c.id && !a.photo ? 'sel' : '') + '" onclick="pickChar(\'' + attr(c.id) + '\')">' +
+      '<div class="cb-ico">' + c.emoji + '</div><div class="cb-name">' + esc(c.name) + '</div></button>';
+  }).join('');
+  const fl = $('frameList');
+  if (fl) fl.innerHTML = FRAMES.map(function (f) {
+    const owned = !f.cost || a.frames.indexOf(f.id) >= 0;
+    const eq = a.frame === f.id;
+    return '<div class="frame-item ' + (eq ? 'equipped' : '') + '">' + avatarHTML(34, f.id) +
+      '<div><div class="fi-name">' + esc(f.name) + '</div>' +
+      '<div class="fi-cost">' + (owned ? (eq ? '장착 중' : '보유 중') : '🪙 ' + f.cost) + '</div></div>' +
+      (owned
+        ? '<button class="mini-btn ' + (eq ? 'green' : '') + '" onclick="equipFrame(\'' + attr(f.id) + '\')" ' + (eq ? 'disabled' : '') + '>' + (eq ? '장착 중' : '장착') + '</button>'
+        : '<button class="mini-btn gold" onclick="buyFrame(\'' + attr(f.id) + '\')" ' + (P.coins >= f.cost ? '' : 'disabled') + '>해금 🪙' + f.cost + '</button>') +
+    '</div>';
+  }).join('');
+  const tc = $('titleChips');
+  if (tc) tc.innerHTML = TITLES.map(function (t) {
+    const has = a.titles.indexOf(t.id) >= 0;
+    return '<button class="title-chip ' + (has ? '' : 'lock ') + (a.title === t.id ? 'sel' : '') + '" ' +
+      (has ? 'onclick="setTitle(\'' + attr(t.id) + '\')"' : 'disabled') + '>' + t.icon + ' ' + esc(t.name) + (has ? '' : ' 🔒') + '</button>';
+  }).join('');
+  const msg = $('avatarPhotoMsg');
+  if (msg) msg.textContent = a.photo ? '셀카 아바타 사용 중 (256×256 원형)' : '사진을 올리면 캐릭터 대신 내 얼굴이 나와요';
+  const clr = $('avatarPhotoClear');
+  if (clr) clr.disabled = !a.photo;
+}
+
+/* ---------- 코인 · 카드 · 칭호 ---------- */
+function boostDaysLeft() {
+  if (!P || !P.xpBoostUntil) return 0;
+  const left = dayDiff(P.xpBoostUntil) + 1;
+  return left > 0 ? left : 0;
+}
+function boostOn() { return boostDaysLeft() > 0; }
+function addXP(n) {
+  if (!P) return 0;
+  const gain = Math.round((Number(n) || 0) * (boostOn() ? 2 : 1));
+  P.xp += gain;
+  return gain;
+}
+function grantTicket(n) {
+  ensureAttend();
+  if (P.attend.tickets >= 3) return 0;
+  P.attend.tickets = Math.min(3, P.attend.tickets + (n || 1));
+  return 1;
+}
+function checkTitles() {
+  const a = avatarState();
+  let bosses = 0;
+  UNITS.forEach(function (u) {
+    const last = u.stages[u.stages.length - 1];
+    if (P.completedStages.indexOf(last.id) >= 0) bosses++;
+  });
+  const perfect = Object.keys(P.stageStars || {}).filter(function (k) { return (P.stageStars[k] || 0) >= 3; }).length;
+  const newly = [];
+  if (bosses >= 4 && a.titles.indexOf('boss') < 0) { a.titles.push('boss'); newly.push('boss'); }
+  if (perfect >= 4 && a.titles.indexOf('perfect') < 0) { a.titles.push('perfect'); newly.push('perfect'); }
+  if (newly.length) {
+    saveP();
+    toast('새 칭호 획득! ' + titleDef(newly[0]).icon + ' ' + titleDef(newly[0]).name);
+  }
+}
+
+/* ---------- 일일 미션 ---------- */
+function ensureDaily() {
+  if (!P) return;
+  const t = dayKey(0);
+  if (!P.daily || typeof P.daily !== 'object' || P.daily.date !== t) {
+    P.daily = { date: t, items: [], reviews: 0, plays: 0, boxClaimed: false };
+    saveP();
+  }
+  if (!Array.isArray(P.daily.items)) P.daily.items = [];
+  if (typeof P.daily.reviews !== 'number') P.daily.reviews = 0;
+  if (typeof P.daily.plays !== 'number') P.daily.plays = 0;
+  if (typeof P.daily.boxClaimed !== 'boolean') P.daily.boxClaimed = false;
+}
+function missionState() {
+  ensureDaily();
+  return [
+    { id: 'learn', icon: '📚', title: '오늘 문장 10개 학습', hint: '지도에서 스테이지를 골라 문장을 익혀요', now: P.daily.items.length, goal: 10 },
+    { id: 'review', icon: '🔁', title: '오답·SRS 복습 5개', hint: '오늘의 복습·오답 노트로 다시 만나요', now: P.daily.reviews, goal: 5 },
+    { id: 'play', icon: '💬', title: '실전대화 1회 도전', hint: '실전대화 탭에서 점원과 3턴 대화', now: P.daily.plays, goal: 1 }
+  ];
+}
+function missionsAllDone() { return missionState().every(function (m) { return m.now >= m.goal; }); }
+function renderDailyMissions() {
+  const el = $('dailyMissions');
+  if (!el || !P) return;
+  const ms = missionState();
+  const all = ms.every(function (m) { return m.now >= m.goal; });
+  const claimed = !!P.daily.boxClaimed;
+  el.innerHTML = '<div class="mission-box">' +
+    '<div class="mission-head"><b>📋 오늘의 미션 3</b><span>' +
+      (claimed ? '보급 상자 수령 완료 · 내일 다시!' : all ? '모두 완료 · 상자를 열어요!' : ms.filter(function (m) { return m.now >= m.goal; }).length + ' / 3 완료') +
+    '</span></div>' +
+    ms.map(function (m) {
+      const done = m.now >= m.goal;
+      return '<div class="mission-row ' + (done ? 'done' : '') + '">' +
+        '<span class="m-ico">' + m.icon + '</span>' +
+        '<span class="m-txt">' + esc(m.title) + '<small>' + (done ? '달성 ✓' : esc(m.hint)) + '</small></span>' +
+        '<span class="m-bar"><i style="width:' + Math.min(100, Math.round(m.now / m.goal * 100)) + '%"></i></span>' +
+        '<span class="m-val">' + Math.min(m.now, m.goal) + '/' + m.goal + '</span>' +
+      '</div>';
+    }).join('') +
+    '<button class="primary-btn" id="dailyBoxBtn" onclick="claimDailyBox()" ' + ((!all || claimed) ? 'disabled' : '') + '>' +
+      (claimed ? '🎁 오늘의 보급 상자 수령 완료' : all ? '🎁 오늘의 보급 상자 열기' : '미션 3개를 모두 완료하면 열려요') +
+    '</button>' +
+  '</div>';
+}
+function claimDailyBox() {
+  ensureDaily();
+  if (!missionsAllDone()) { toast('미션 3개를 모두 완료하면 상자가 열려요!'); return; }
+  if (P.daily.boxClaimed) { toast('오늘 보급 상자는 이미 받았어요. 내일 다시 만나요!'); return; }
+  P.daily.boxClaimed = true;
+  P.coins += 40;
+  P.cardPieces += 3;
+  const xp = addXP(30);
+  saveP();
+  playTone('win');
+  renderGameHud();
+  showRewardPop({
+    title: '🎁 오늘의 보급 상자!',
+    sub: '미션 3개 완료 보상',
+    rewards: ['+' + xp + ' XP', '🪙 +40', '🧩 +3'],
+    btn: '좋아요'
+  });
+}
+
+/* ---------- HUD ---------- */
+function hudHTML() {
+  const me = profiles.find(function (p) { return p.id === activeId; }) || { name: '나' };
+  const L = levelInfo(P.xp);
+  const next = L.next;
+  const span = next ? (next.at - L.at) : 1;
+  const pct = next ? Math.min(100, Math.round((P.xp - L.at) / span * 100)) : 100;
+  const a = avatarState();
+  const left = boostDaysLeft();
+  ensureAttend();
+  return '<div class="hud" id="gameHudBox">' +
+    '<button class="hud-av" id="hudAvatarBtn" onclick="openAvatarModal()" title="아바타 바꾸기">' + avatarHTML(52) +
+      '<span class="hud-lv">Lv.' + L.lv + '</span></button>' +
+    '<div class="hud-main">' +
+      '<div class="hud-name">' + esc(me.name) + '<span class="hud-title">' + titleDef(a.title).icon + ' ' + esc(titleDef(a.title).name) + '</span></div>' +
+      '<div class="hud-bar"><div style="width:' + pct + '%"></div></div>' +
+      '<div class="hud-xp">⚡ ' + P.xp + ' XP · 다음 ' + (next ? (next.at - P.xp) + ' XP' : 'MAX 레벨') + '</div>' +
+    '</div>' +
+    '<div class="hud-chips">' +
+      '<button class="hud-chip" id="hudAttendBtn" onclick="openAttendModal()" title="7일 출석판">🔥 <b>' + P.streak + '</b>일' +
+        '<span class="hud-dot ' + (P.attend.pendingBox ? 'on' : '') + '"></span></button>' +
+      '<span class="hud-chip">🪙 <b>' + P.coins + '</b></span>' +
+      '<span class="hud-chip">🧩 <b>' + P.cardPieces + '</b></span>' +
+      '<button class="hud-chip" id="hudDexBtn" onclick="openDex()" title="도감 열기">📖 <b>' + P.cards.length + '</b>/' + CARDS.length + '</button>' +
+      (left ? '<span class="hud-chip boost">⚡ 2배 D-' + left + '</span>' : '') +
+    '</div>' +
+  '</div>';
+}
+function renderGameHud() {
+  if (!P) return;
+  ensureDaily();
+  ensureAttend();
+  const html = hudHTML();
+  const a = $('gameHud');
+  if (a) a.innerHTML = html;
+  const b = $('kidsHud');
+  if (b) b.innerHTML = html;
+  renderDailyMissions();
+}
+
+/* ---------- 7일 출석판 ---------- */
+function ensureAttend() {
+  if (!P) return;
+  if (!P.attend || typeof P.attend !== 'object') {
+    P.attend = { step: 0, lastDate: '', cycle: 1, tickets: 0, decayed: 0, pendingBox: false, history: [] };
+  }
+  const A = P.attend;
+  if (typeof A.step !== 'number') A.step = 0;
+  if (typeof A.lastDate !== 'string') A.lastDate = '';
+  if (typeof A.cycle !== 'number') A.cycle = 1;
+  if (typeof A.tickets !== 'number') A.tickets = 0;
+  if (typeof A.decayed !== 'number') A.decayed = 0;
+  if (typeof A.pendingBox !== 'boolean') A.pendingBox = false;
+  if (!Array.isArray(A.history)) A.history = [];
+}
+function checkAttendance() {
+  if (!P) return false;
+  ensureAttend();
+  const A = P.attend;
+  const t = dayKey(0);
+  if (A.lastDate === t) return false;
+  if (!A.lastDate) {
+    A.step = 1;
+    A.lastDate = t;
+    A.decayed = 0;
+    A.history.push(t);
+    if (A.step >= ATTEND_GOAL) A.pendingBox = true;
+    saveP();
+    return true;
+  }
+  const daysSince = -dayDiff(A.lastDate);
+  if (daysSince <= 0) { A.lastDate = t; saveP(); return false; }
+  let msg = '';
+  if (daysSince === 1) {
+    A.step = Math.min(ATTEND_GOAL, A.step + 1);
+    A.decayed = 0;
+  } else {
+    const missed = daysSince - 1;
+    A.step = Math.max(0, A.step - missed);
+    A.decayed = (A.decayed || 0) + missed;
+    A.step = Math.min(ATTEND_GOAL, A.step + 1);
+    msg = '출석을 ' + missed + '일 놓쳐서 ' + missed + '단계만 감쇠했어요. (0으로 초기화되지 않아요) ';
+  }
+  A.lastDate = t;
+  A.history.push(t);
+  if (A.history.length > 90) A.history = A.history.slice(-90);
+  if (A.step >= ATTEND_GOAL) A.pendingBox = true;
+  saveP();
+  if (msg) toast(msg + '출석 구제권으로 되돌릴 수 있어요.');
+  return true;
+}
+function useRescueTicket() {
+  ensureAttend();
+  const A = P.attend;
+  if (A.tickets <= 0) { toast('출석 구제권이 없어요. 3성 클리어로 모을 수 있어요!'); return; }
+  if (A.step >= ATTEND_GOAL) { toast('이미 7일을 채웠어요. 선택 상자를 골라 주세요!'); return; }
+  A.tickets -= 1;
+  A.step = Math.min(ATTEND_GOAL, A.step + 1);
+  A.decayed = Math.max(0, A.decayed - 1);
+  if (A.step >= ATTEND_GOAL) A.pendingBox = true;
+  saveP();
+  playTone('ok');
+  renderAttend();
+  renderGameHud();
+  toast('출석 구제권 사용! ' + A.step + '/7 단계로 올라갔어요.');
+}
+function openAttendModal() {
+  playTone('tap');
+  checkAttendance();
+  renderAttend();
+  $('attendModal').style.display = 'flex';
+}
+function closeAttendModal() { $('attendModal').style.display = 'none'; }
+function renderAttend() {
+  ensureAttend();
+  const body = $('attendBody');
+  if (!body || !P) return;
+  const A = P.attend;
+  const labels = ['1일', '2일', '3일', '4일', '5일', '6일', '7일'];
+  const strip = '<div class="attend-strip">' + labels.map(function (l, i) {
+    const on = A.step > i;
+    const gift = i === ATTEND_GOAL - 1;
+    const today = on && i === A.step - 1 && A.lastDate === dayKey(0);
+    return '<div class="stamp-cell"><div class="stamp-day">' + l + '</div>' +
+      '<div class="stamp-dot ' + (on ? 'on ' : '') + (gift ? 'gift ' : '') + (today ? 'today' : '') + '">' +
+      (on ? (gift ? '🎁' : '✓') : (gift ? '🎁' : '')) + '</div></div>';
+  }).join('') + '</div>';
+  const meta = '<div class="attend-meta">' +
+    '<span>현재 <b style="color:var(--green-dark)">' + A.step + ' / ' + ATTEND_GOAL + '일</b></span>' +
+    '<span class="tk">🎫 출석 구제권 ' + A.tickets + '장</span>' +
+    (A.decayed ? '<span>감쇠 ' + A.decayed + '단계</span>' : '') +
+    '<button class="mini-btn blue" style="border-color:var(--blue);color:var(--blue-dark);background:#effaff;" onclick="useRescueTicket()" ' + (A.tickets > 0 && A.step < ATTEND_GOAL ? '' : 'disabled') + '>구제권 사용</button>' +
+  '</div>';
+  let box = '';
+  if (A.pendingBox) {
+    box = '<div class="week-box-ready"><b>🎉 7일 완주! 원하는 상자를 하나 골라 주세요</b>' +
+      '<div class="week-choice">' + WEEK_BOX.map(function (o) {
+        return '<button class="wc-opt" data-weekbox="' + o.id + '" onclick="chooseWeekBox(\'' + o.id + '\')">' +
+          '<span class="wci">' + o.icon + '</span><span><b>' + esc(o.title) + '</b><span>' + esc(o.sub) + '</span></span></button>';
+      }).join('') + '</div></div>';
+  }
+  body.innerHTML = strip + meta + box +
+    '<p class="modal-sub" style="margin-top:4px;">앱을 열면 오늘 출석이 자동으로 찍혀요(하루 1번). 하루를 빠지면 0으로 돌아가지 않고 1단계만 감쇠하고, 출석 구제권(3성 클리어 보상)으로 되돌릴 수 있어요.</p>';
+}
+function chooseWeekBox(id) {
+  ensureAttend();
+  const A = P.attend;
+  if (!A.pendingBox) { toast('아직 7일을 채우지 않았어요.'); return; }
+  const opt = WEEK_BOX.find(function (o) { return o.id === id; });
+  if (!opt) return;
+  if (id === 'legend') {
+    if (P.cards.indexOf('legend') < 0) P.cards.push('legend');
+  } else if (id === 'boost') {
+    const base = boostOn() ? P.xpBoostUntil : dayKey(0);
+    P.xpBoostUntil = addDays(base, boostOn() ? 3 : 2);
+  } else if (id === 'title') {
+    const a = avatarState();
+    if (a.titles.indexOf('legend7') < 0) a.titles.push('legend7');
+    a.title = 'legend7';
+  }
+  A.pendingBox = false;
+  A.step = 0;
+  A.decayed = 0;
+  A.cycle = (A.cycle || 1) + 1;
+  A.completedAt = dayKey(0);
+  saveP();
+  playTone('win');
+  renderAttend();
+  renderGameHud();
+  renderDex();
+  showRewardPop({
+    title: '🎉 7일 완주 상자 개봉!',
+    sub: opt.title,
+    rewards: [opt.chip],
+    btn: '좋아요'
+  });
+}
+
+/* ---------- 도감 ---------- */
+function openDex() {
+  playTone('tap');
+  renderDex();
+  $('dexModal').style.display = 'flex';
+}
+function closeDex() { $('dexModal').style.display = 'none'; }
+function renderDex() {
+  const body = $('dexBody');
+  if (!body || !P) return;
+  if (!Array.isArray(P.cards)) P.cards = [];
+  const left = CARDS.filter(function (c) { return c.id !== 'legend' && P.cards.indexOf(c.id) < 0; }).length;
+  const canOpen = P.cardPieces >= 10 && left > 0;
+  body.innerHTML =
+    '<div class="dex-tools"><span>🧩 카드 조각 <b>' + P.cardPieces + '개</b></span>' +
+      '<span class="grow">10개 → 카드 1장</span>' +
+      '<button class="mini-btn ' + (canOpen ? 'green' : '') + '" id="openCardBtn" onclick="openCardPack()" ' + (canOpen ? '' : 'disabled') + '>카드 뽑기</button></div>' +
+    '<div class="dex-grid">' + (function () {
+      const ordered = CARDS.slice().sort(function (a, b) {
+        return (b.id === 'legend' ? 1 : 0) - (a.id === 'legend' ? 1 : 0);
+      });
+      return ordered.map(function (c) {
+      const has = P.cards.indexOf(c.id) >= 0;
+      if (c.id === 'legend') {
+        return '<div class="dex-card holo ' + (has ? '' : 'lock') + '"><div class="dc-ico">' + c.emoji + '</div>' +
+          '<div><div class="dc-name">' + esc(c.name) + '</div><div class="dc-sub">' +
+          (has ? '수집 완료 · 반짝이는 홀로그램 카드' : esc(c.hint)) + '</div></div></div>';
+      }
+      return '<div class="dex-card ' + (has ? 'own' : 'lock') + '"><div class="dc-ico">' + c.emoji + '</div>' +
+        '<div class="dc-name">' + esc(c.name) + '</div><div class="dc-sub">' + (has ? '수집 완료 ✓' : esc(c.hint)) + '</div></div>';
+      }).join('');
+    })() + '</div>' +
+    '<p class="modal-sub" style="margin-top:10px;">도감 ' + P.cards.length + ' / ' + CARDS.length + ' · 전설 홀로그램 카드는 7일 출석 완주 선택 상자에서만 나와요.</p>';
+}
+function openCardPack() {
+  if (!P) return;
+  if (P.cardPieces < 10) { toast('카드 조각이 10개 필요해요.'); return; }
+  const left = CARDS.filter(function (c) { return c.id !== 'legend' && P.cards.indexOf(c.id) < 0; });
+  if (!left.length) { toast('모든 카드를 모았어요! 대단해요 🏆'); return; }
+  const pick = left[Math.floor(Math.random() * left.length)];
+  P.cardPieces -= 10;
+  P.cards.push(pick.id);
+  saveP();
+  playTone('win');
+  renderDex();
+  renderGameHud();
+  showRewardPop({ title: '📖 새 카드 획득!', sub: pick.name, rewards: [pick.emoji + ' 도감 등록'], btn: '좋아요' });
+}
+
+/* ---------- 보상 팝업 ---------- */
+function showRewardPop(cfg) {
+  const el = $('rewardPop');
+  if (!el) return;
+  const c = cfg || {};
+  el.innerHTML = '<div class="reward-card">' +
+    '<div class="reward-title">' + esc(c.title || '보상!') + '</div>' +
+    (c.sub ? '<div class="reward-sub">' + esc(c.sub) + '</div>' : '') +
+    (c.move ? '<div class="reward-track"><span class="rt-node">' + esc(c.move.from) + '</span>' +
+      '<span class="rt-line"><i class="rt-av">' + avatarInnerHTML() + '</i></span>' +
+      '<span class="rt-node">' + esc(c.move.to) + '</span></div>' : '') +
+    '<div class="reward-chips">' + (c.rewards || []).map(function (r) { return '<span class="reward-chip">' + r + '</span>'; }).join('') + '</div>' +
+    (c.extra || '') +
+    '<button class="primary-btn" onclick="closeRewardPop()">' + esc(c.btn || '확인') + '</button>' +
+  '</div>';
+  el.classList.add('show');
+  playTone('win');
+}
+function closeRewardPop() {
+  const el = $('rewardPop');
+  if (el) el.classList.remove('show');
+}
+
+/* ---------- 탐험 지도 ---------- */
+function orderedStages() {
+  const out = [];
+  UNITS.forEach(function (u) { u.stages.forEach(function (s) { out.push({ unit: u, stage: s }); }); });
+  return out;
+}
+function currentStageId() {
+  const list = orderedStages();
+  for (let i = 0; i < list.length; i++) {
+    if (P.completedStages.indexOf(list[i].stage.id) < 0) return list[i].stage.id;
+  }
+  return null;
+}
+function nextStageOf(stageId) {
+  const list = orderedStages();
+  const i = list.findIndex(function (o) { return o.stage.id === stageId; });
+  if (i < 0 || i + 1 >= list.length) return null;
+  return list[i + 1];
+}
+function stageLabel(stageId) {
+  const o = orderedStages().find(function (x) { return x.stage.id === stageId; });
+  if (!o) return '완주';
+  const si = o.unit.stages.indexOf(o.stage);
+  return o.unit.no + '-' + (si + 1) + ' ' + o.stage.title;
+}
+function stageStarsOf(id) { return (P.stageStars && P.stageStars[id]) || 0; }
+function stars3HTML(n) {
+  const v = Math.max(0, Math.min(3, n || 0));
+  let out = '';
+  for (let i = 0; i < 3; i++) out += i < v ? '⭐' : '<span class="off">☆</span>';
+  return '<div class="node-stars">' + out + '</div>';
+}
+function bossOf(unit, stage) {
+  const last = unit.stages[unit.stages.length - 1];
+  if (stage.id !== last.id) return null;
+  if (unit.no === 8) return { cls: 'final', label: '👑 최종 보스' };
+  if (unit.no === 4) return { cls: 'mid', label: '👑 중간 보스' };
+  return { cls: '', label: '👑 UNIT 보스' };
+}
+function avatarMarkerHTML(id, isCur, anim) {
+  if (!isCur) return '';
+  return '<div class="map-av ' + (anim === id ? 'hop' : '') + '" id="mapAvatarMarker" data-at="' + attr(id) + '">' +
+    '<div class="map-av-bubble">' + (anim === id ? '다음 스테이지 도착!' : '여기부터 시작!') + '</div>' +
+    avatarHTML(42) + '</div>';
+}
+function renderStages() {
+  const wrap = $('tabStages');
+  if (!wrap || !P) return;
+  const offsets = [0, -42, -66, -34, 0, 42, 66, 34];
+  const list = orderedStages();
+  const curId = currentStageId();
+  const totalStages = list.length;
+  const totalStars = list.reduce(function (a, o) { return a + stageStarsOf(o.stage.id); }, 0);
+  const anim = justMovedTo;
+  let html = '<div class="map-top">' +
+    '<div class="map-legend">🗺️ 탐험 지도 · ⭐1성 클리어 · ⭐⭐정답률 80%+ · ⭐⭐⭐무오답</div>' +
+    '<div class="map-progress">' + P.completedStages.length + ' / ' + totalStages + ' 스테이지<br>⭐ ' + totalStars + ' / ' + (totalStages * 3) + '</div>' +
+  '</div>';
+  html += '<div class="map-path"><div class="map-rail"></div>';
+  html += '<div class="camp-node">' + (curId ? '' : avatarMarkerHTML('camp', true, anim)) +
+    '<div class="camp-flag">⛺</div><div class="camp-txt">' + (curId ? '출발 캠프' : '🏁 전 지역 완주!') + '</div></div>';
+
+  UNITS.forEach(function (u, ui) {
+    const done = u.stages.filter(function (s) { return P.completedStages.indexOf(s.id) >= 0; }).length;
+    const unitStar = u.stages.reduce(function (a, s) { return a + stageStarsOf(s.id); }, 0);
+    html +=
+      '<div class="unit-banner" style="background:linear-gradient(135deg,' + u.color + ',' + u.color2 + ')">' +
+        '<div><div class="ub-title">' + u.icon + ' UNIT ' + u.no + ' · ' + esc(u.title) + '</div>' +
+        '<div class="ub-sub">' + esc(u.sub) + '</div></div>' +
+        '<div class="ub-right"><div class="ub-prog">' + done + ' / ' + u.stages.length + ' 완료</div>' +
+        '<div class="ub-stars">⭐ ' + unitStar + ' / ' + (u.stages.length * 3) + '</div></div>' +
+      '</div>';
+    const sr = u.star;
+    html +=
+      '<div class="star-card">' +
+        '<div class="star-tag">⭐ 여행 필수 표현</div>' +
+        '<div class="star-main"><div>' +
+          '<div class="star-jp">' + esc(sr.jp) + '</div>' +
+          '<div class="star-read">[' + esc(sr.read) + ']</div>' +
+          '<div class="star-kr">' + esc(sr.kr) + '</div>' +
+        '</div><div style="display:flex;gap:4px;">' +
+          '<button class="tts-btn" onclick="speakJP(\'' + attr(sr.jp) + '\',1.0)">🔊</button>' +
+          '<button class="tts-btn" onclick="speakJP(\'' + attr(sr.jp) + '\',0.7)">🐢</button>' +
+        '</div></div>' +
+        '<div class="star-uses">👉 ' + sr.uses.map(esc).join(' · ') + '</div>' +
+        '<div class="star-tip">💡 ' + esc(sr.tip) + '</div>' +
+      '</div>';
+
+    u.stages.forEach(function (s, si) {
+      const sd = P.completedStages.indexOf(s.id) >= 0;
+      const isCur = s.id === curId;
+      const boss = bossOf(u, s);
+      const x = offsets[(ui * 2 + si) % offsets.length];
+      html +=
+        '<div class="node-row" data-stage="' + attr(s.id) + '" data-avatar-at="' + (isCur ? attr(s.id) : '') + '">' +
+          '<div class="node-inner" style="transform: translateX(' + x + 'px)">' +
+            avatarMarkerHTML(s.id, isCur, anim) +
+            (boss ? '<span class="node-boss-tag ' + boss.cls + '">' + boss.label + '</span>' : '') +
+            '<button class="node-btn ' + (sd ? 'done ' : '') + (boss ? 'boss ' + boss.cls + ' ' : '') + (isCur ? 'next-up' : '') + '" onclick="startStage(\'' + attr(s.id) + '\')">' +
+              u.icon + (sd ? '<span class="node-check">✓</span>' : '') +
+            '</button>' +
+            stars3HTML(stageStarsOf(s.id)) +
+            '<div class="node-label">' + u.no + '-' + (si + 1) + ' · ' + esc(s.title) + '</div>' +
+            '<div class="node-sub">' + esc(s.sub || '') + ' (' + s.items.length + '문장)</div>' +
+          '</div>' +
+        '</div>';
+    });
+  });
+  html += '</div>';
+  wrap.innerHTML = html;
+  if (anim) setTimeout(function () { justMovedTo = null; }, 1600);
+}
+function kidsCurrentLevelId() {
+  const lvls = (KIDS && KIDS.levels) || [];
+  for (let i = 0; i < lvls.length; i++) {
+    const rec = (P.kids.levels || {})[lvls[i].id];
+    if (!rec || !rec.done) return lvls[i].id;
+  }
+  return null;
+}
+function nextKidsLevelId(id) {
+  const lvls = (KIDS && KIDS.levels) || [];
+  const i = lvls.findIndex(function (l) { return l.id === id; });
+  return (i >= 0 && i + 1 < lvls.length) ? lvls[i + 1].id : null;
+}
+
+/* ---------- JSON 세이브 백업 / 복원 ---------- */
+function buildSave() {
+  const out = {
+    app: 'pikl-jp-duo',
+    version: '3.1',
+    schema: 'pikl_jp_v3',
+    exportedAt: new Date().toISOString(),
+    activeId: activeId,
+    profiles: profiles.map(function (p) { return { id: p.id, name: p.name, emoji: p.emoji, createdAt: p.createdAt }; }),
+    data: {}
+  };
+  profiles.forEach(function (p) {
+    out.data[p.id] = (p.id === activeId) ? P : loadProfileData(p.id);
+  });
+  return out;
+}
+function exportSave() {
+  const payload = buildSave();
+  const json = JSON.stringify(payload, null, 2);
+  try {
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'pikl-jp-save-' + todayStr() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  } catch (e) { console.warn('백업 실패', e); }
+  toast('💾 세이브 파일을 내려받았어요!');
+  return json;
+}
+window.exportSave = exportSave;
+window.buildSave = buildSave;
+function parseSaveText(text) {
+  let obj = null;
+  try { obj = JSON.parse(String(text || '')); } catch (e) { return { ok: false, error: 'JSON 파일이 아니에요.' }; }
+  if (!obj || !Array.isArray(obj.profiles) || !obj.profiles.length) return { ok: false, error: '프로필이 없는 파일이에요.' };
+  const profs = obj.profiles.filter(function (p) { return p && p.id && p.name; });
+  if (!profs.length) return { ok: false, error: '복원할 프로필을 찾지 못했어요.' };
+  return { ok: true, payload: { profiles: profs, activeId: obj.activeId, data: obj.data || {} } };
+}
+function pickImportFile() {
+  const inp = $('importFile');
+  if (inp) inp.click();
+}
+function handleImportFile(input) {
+  const file = input && input.files && input.files[0];
+  const pv = $('importPreview');
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = function () {
+    const res = parseSaveText(rd.result);
+    if (!res.ok) {
+      pendingImport = null;
+      if (pv) { pv.className = 'import-preview show'; pv.textContent = '❌ ' + res.error; }
+      toast('복원할 수 없는 파일이에요.');
+      return;
+    }
+    pendingImport = res.payload;
+    const names = res.payload.profiles.map(function (p) { return p.name; }).join(', ');
+    const dates = res.payload.profiles.map(function (p) {
+      const d = res.payload.data[p.id] || {};
+      return p.name + ' ' + (d.xp || 0) + 'XP';
+    }).join(' · ');
+    if (pv) {
+      pv.className = 'import-preview show';
+      pv.innerHTML = '📦 <b>' + esc(file.name) + '</b><br>프로필 ' + res.payload.profiles.length + '명: ' + esc(names) + '<br>' + esc(dates) +
+        '<br>복원하면 지금 진행도가 이 파일 내용으로 덮어써져요.' +
+        '<button class="primary-btn red" id="importApplyBtn" onclick="applyImport()">이 세이브로 복원하기</button>';
+    }
+    toast('세이브 파일을 확인했어요. 복원 버튼을 눌러 주세요.');
+  };
+  rd.onerror = function () { toast('파일을 읽지 못했어요.'); };
+  rd.readAsText(file);
+  try { input.value = ''; } catch (e) {}
+}
+function applyImport() {
+  const payload = pendingImport;
+  if (!payload) { toast('먼저 세이브 파일을 골라 주세요.'); return false; }
+  saveP();
+  writeJSON(PROFILES_KEY, payload.profiles);
+  payload.profiles.forEach(function (p) {
+    writeJSON(DATA_PREFIX + p.id, normalizeData(payload.data[p.id] || {}));
+  });
+  const act = (payload.activeId && payload.profiles.some(function (p) { return p.id === payload.activeId; }))
+    ? payload.activeId : payload.profiles[0].id;
+  try { localStorage.setItem(ACTIVE_KEY, act); } catch (e) {}
+  profiles = payload.profiles.map(function (p) { return { id: p.id, name: p.name, emoji: p.emoji || '🙂', createdAt: p.createdAt || Date.now() }; });
+  activeId = act;
+  P = loadProfileData(act);
+  soundOn = P.soundOn !== false;
+  showReading = P.showReading !== false;
+  const tgl = $('showReadingToggle');
+  if (tgl) tgl.checked = showReading;
+  ensureDaily();
+  ensureAttend();
+  saveP();
+  pendingImport = null;
+  closeStats();
+  renderAll();
+  goStart();
+  toast('✅ 세이브를 복원했어요!');
+  return true;
+}
+window.applyImport = applyImport;
+window.parseSaveText = parseSaveText;
+
+/* ---------- 설정/통계의 RPG 요약 ---------- */
+function rpgSummaryHTML(d) {
+  const data = d || P;
+  const stars = Object.keys(data.stageStars || {}).reduce(function (a, k) { return a + (data.stageStars[k] || 0); }, 0);
+  const av = data.avatar || {};
+  const t = titleDef(av.title);
+  return '<div class="pstat" style="border-color:#d7ecc0;background:#fbfff5;">' +
+    '<div class="pstat-top"><span style="font-size:20px;">' + (av.photo ? '📸' : (CHARS.find(function (c) { return c.id === av.char; }) || CHARS[0]).emoji) + '</span>' +
+      '<span>RPG 현황</span><span class="pstat-lv">' + t.icon + ' ' + esc(t.name) + '</span></div>' +
+    '<div class="pstat-grid two">' +
+      '<div><span>🪙 코인</span><b>' + (data.coins || 0) + '</b></div>' +
+      '<div><span>🧩 카드 조각</span><b>' + (data.cardPieces || 0) + '</b></div>' +
+      '<div><span>📖 도감</span><b>' + ((data.cards || []).length) + ' / ' + CARDS.length + '</b></div>' +
+      '<div><span>⭐ 스테이지 별</span><b>' + stars + ' / ' + (orderedStages().length * 3) + '</b></div>' +
+      '<div><span>🎁 7일 출석</span><b>' + ((data.attend && data.attend.step) || 0) + ' / 7</b></div>' +
+      '<div><span>🎫 구제권</span><b>' + ((data.attend && data.attend.tickets) || 0) + '장</b></div>' +
+    '</div></div>';
+}
+function backupHTML() {
+  return '<div class="backup-box">' +
+    '<div class="bk-title">💾 JSON 세이브 백업 · 복원</div>' +
+    '<div class="bk-sub">가족 프로필 · 학습 진행도 · SRS · 아바타 · RPG 보상을 JSON 한 파일로 내려받고, 다른 기기에서 그대로 되돌릴 수 있어요.</div>' +
+    '<div class="bk-row">' +
+      '<button class="mini-btn" onclick="exportSave()">📤 JSON 내보내기</button>' +
+      '<button class="mini-btn" onclick="pickImportFile()">📥 JSON 가져오기</button>' +
+      '<input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="handleImportFile(this)" />' +
+    '</div>' +
+    '<div class="import-preview" id="importPreview"></div>' +
+  '</div>';
+}
+
+/* =====================================================================
    시작
    ===================================================================== */
 initProfiles();
 $('showReadingToggle').checked = showReading;
+checkAttendance();
 renderAll();
 probeCoachVideos();
 showScreen('screenStart');
@@ -3123,7 +4456,10 @@ showScreen('screenStart');
 window.addEventListener('beforeunload', () => { flushStudyTime(); saveP(); });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') { flushStudyTime(); saveP(); }
-  else { studyTickAt = Date.now(); }
+  else {
+    studyTickAt = Date.now();
+    if (checkAttendance()) renderAll();
+  }
 });
 </script>
 </body>
