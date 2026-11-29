@@ -733,6 +733,11 @@ const PROFILES_KEY = 'pikl_jp_v3_profiles';
 const ACTIVE_KEY = 'pikl_jp_v3_active';
 const DATA_PREFIX = 'pikl_jp_v3_profile_';
 const LEGACY_KEYS = ['pikl_jp_duo_v2', 'pikl_jp_duo_v1'];
+/* v2의 8단계 → v3 유닛의 첫 단계로 이어받기 */
+const LEGACY_STAGE_MAP = {
+  basic: 'u1s1', food: 'u2s1', cafe: 'u3s1', shop: 'u4s1',
+  donki: 'u5s1', move: 'u6s1', hotel: 'u7s1', med: 'u8s1'
+};
 const EMOJIS = ['👨', '👩', '🧑', '👦', '👧', '👶', '🐯', '🐰', '🐼', '🐨', '⭐'];
 
 const LEVELS = [
@@ -880,9 +885,17 @@ function initProfiles() {
       d.xp = Number(legacy.xp) || 0;
       d.streak = Number(legacy.streak) || 0;
       d.lastDate = legacy.lastDate || '';
-      d.completedStages = Array.isArray(legacy.completedStages) ? legacy.completedStages.slice() : [];
-      d.completedRoleplays = Array.isArray(legacy.completedRoleplays) ? legacy.completedRoleplays.slice() : [];
-      d.wrongIds = Array.isArray(legacy.wrongIds) ? legacy.wrongIds.slice() : [];
+      /* 지난 단계·대화는 이름을 v3에 맞춰 옮기고, 모르는 id는 버린다 */
+      const mappedStages = [];
+      (Array.isArray(legacy.completedStages) ? legacy.completedStages : []).forEach(id => {
+        const to = LEGACY_STAGE_MAP[id] || id;
+        if (mappedStages.indexOf(to) < 0 && stageFind(to)) mappedStages.push(to);
+      });
+      d.completedStages = mappedStages;
+      d.completedRoleplays = (Array.isArray(legacy.completedRoleplays) ? legacy.completedRoleplays : [])
+        .filter(id => ROLEPLAYS.some(r => r.id === id));
+      d.wrongIds = (Array.isArray(legacy.wrongIds) ? legacy.wrongIds : [])
+        .filter(id => !!ITEM_BY_ID[id]);
       d.hearts = Number(legacy.hearts) || 5;
       d.showReading = legacy.showReading !== false;
       d.soundOn = legacy.soundOn !== false;
