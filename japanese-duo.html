@@ -2322,7 +2322,7 @@ function whyWrong(q) {
   }
   const chosen = ITEM_BY_ID[currentQuiz.selectedChoice];
   if (chosen && chosen.id !== it.id) {
-    return '고른 답은 「' + chosen.jp + '」(' + chosen.kr + ')였어요. 정답 표현과 헷갈리기 쉬운 짝이에요.';
+    return '고른 답은 「' + chosen.jp + '」(' + chosen.kr + ')였어요. 정답은 「' + it.jp + '」(' + it.kr + ')예요.';
   }
   return '정답과 달랐어요. 아래 카드로 한 번 정리하고 넘어가요.';
 }
@@ -2372,7 +2372,7 @@ function submitAnswer() {
     if (P.kids.words.indexOf(it.id) < 0) { P.kids.words.push(it.id); st.newWords += 1; }
   }
   if (q.isReview || srsOf(it.id)) st.reviews += 1;
-  if (q.unitId) {
+  if (q.unitId && !q.isReview && !q.kid && currentQuiz.mode !== 'review') {
     if (!P.unitStats[q.unitId]) P.unitStats[q.unitId] = { correct: 0, total: 0 };
     P.unitStats[q.unitId].total += 1;
     if (isOk) P.unitStats[q.unitId].correct += 1;
