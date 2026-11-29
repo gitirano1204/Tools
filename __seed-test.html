@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>v3 이관 테스트</title></head>
+<body style="font-family:sans-serif;padding:24px">
+<p>v2 데이터를 심고 v3로 이동합니다…</p>
+<script>
+try {
+  // 기존 v3 테스트 데이터 제거 (최초 실행 상태로 되돌림)
+  Object.keys(localStorage).forEach(function (k) {
+    if (k.indexOf('pikl_jp_v3') === 0) localStorage.removeItem(k);
+  });
+  // v2 앱이 남긴 데이터
+  localStorage.setItem('pikl_jp_duo_v2', JSON.stringify({
+    xp: 520, streak: 3, lastDate: '2026-11-28',
+    completedStages: ['basic', 'food', 'cafe'],
+    completedRoleplays: ['rp_conv'],
+    wrongIds: ['b1', 'f2'],
+    hearts: 4, showReading: false, soundOn: true
+  }));
+  // 더 오래된 v1 데이터 (v2가 우선이어야 함)
+  localStorage.setItem('pikl_jp_duo_v1', JSON.stringify({
+    xp: 111, streak: 1, lastDate: '2026-11-01',
+    completedStages: ['basic'], wrongIds: ['b1']
+  }));
+} catch (e) {}
+location.replace('japanese-duo.html');
+</script>
+</body></html>
