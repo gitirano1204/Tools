@@ -863,7 +863,9 @@ const USES = DATA.uses || {};
 const KIDS = (typeof window !== 'undefined' && window.JP_KIDS) ? window.JP_KIDS : null;
 
 const COACH_ORDER = ['pikl', 'bora', 'kiki', 'kyukyu', 'ppu'];
-let COACH_VIDEO_OK = { pikl: true }; /* pikl-ok.mp4 / pikl-no.mp4 는 assets에 있음 */
+/* 코치별 리액션 영상 접두사 — assets/{prefix}-ok.mp4 / assets/{prefix}-no.mp4 */
+const COACH_VIDEO_PREFIX = { pikl: 'pikl', bora: 'bora', kiki: 'kiki', kyukyu: 'kkyu', ppu: 'bbu' };
+let COACH_VIDEO_OK = { pikl: true, bora: true, kiki: true, kyukyu: true, ppu: true };
 const COACHES = {
   pikl: {
     id: 'pikl', name: '삐클', emoji: '🧡',
@@ -932,8 +934,9 @@ function coachLine(key, kind) {
 }
 function coachVideoSrc(key, mood) {
   if (!COACH_VIDEO_OK[key]) return '';
-  if (key === 'pikl' && (mood === 'bad' || mood === 'low')) return 'assets/pikl-no.mp4';
-  return 'assets/' + key + '-ok.mp4';
+  const prefix = COACH_VIDEO_PREFIX[key] || key;
+  const isNo = (mood === 'bad' || mood === 'low');
+  return 'assets/' + prefix + (isNo ? '-no.mp4' : '-ok.mp4');
 }
 function coachRowHTML(key, kind, text, big) {
   const c = coachDef(key);
@@ -958,10 +961,12 @@ function bindCoachVideos() {
 function probeCoachVideos() {
   for (let i = 0; i < COACH_ORDER.length; i++) {
     const key = COACH_ORDER[i];
-    if (key === 'pikl' || typeof fetch !== 'function') continue;
+    if (typeof fetch !== 'function') continue;
+    const prefix = COACH_VIDEO_PREFIX[key] || key;
     (function (k) {
-      fetch('assets/' + k + '-ok.mp4', { method: 'HEAD' }).then(function (r) {
-        if (r && r.ok) COACH_VIDEO_OK[k] = true;
+      fetch('assets/' + prefix + '-ok.mp4', { method: 'HEAD' }).then(function (r) {
+        if (r && r.body && r.status === 404) COACH_VIDEO_OK[k] = false;
+        else if (r && r.ok) COACH_VIDEO_OK[k] = true;
       }).catch(function () {});
     })(key);
   }
