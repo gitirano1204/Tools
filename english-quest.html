@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#6366f1" />
+  <title>🦉 아빠가 만든 중1 영단어 탐험대</title>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --blue: #1cb0f6;
+      --blue-dark: #1899d6;
+      --red: #ff4b4b;
+      --red-dark: #d93535;
+      --gold: #ffc800;
+      --gold-dark: #d9a600;
+      --purple: #a855f7;
+      --bg: #f3f5fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    .app {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      box-shadow: 0 0 28px rgba(0,0,0,0.06);
+    }
+    header.topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-bottom: 2px solid var(--border);
+      background: #fff; position: sticky; top: 0; z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14.5px; }
+    .brand a { text-decoration: none; color: var(--muted); font-size: 18px; padding: 2px 6px; border-radius: 8px; }
+    .stats { display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 12.5px; }
+    .stat-pill {
+      display: flex; align-items: center; gap: 3px; padding: 4px 8px;
+      border-radius: 12px; background: #f3f4f6; cursor: default;
+    }
+    .stat-pill.clickable { cursor: pointer; }
+    main { flex: 1; padding: 14px 16px 28px; overflow-y: auto; }
+
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 9px 4px; border: 2px solid var(--border); border-bottom-width: 4px;
+      border-radius: 13px; background: #fff; font-weight: 800; font-size: 12px;
+      color: var(--muted); cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn.active { border-color: var(--primary); color: var(--primary-dark); background: #eef2ff; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff; border-radius: 18px; padding: 14px 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: 0 5px 0 #4338ca;
+    }
+    .hero-title { font-weight: 900; font-size: 16px; margin-bottom: 3px; }
+    .hero-sub { font-size: 12px; opacity: 0.92; }
+    .hero-badge {
+      background: rgba(255,255,255,0.22); padding: 6px 10px; border-radius: 12px;
+      font-weight: 800; font-size: 12px; white-space: nowrap; text-align: center;
+    }
+
+    .unlock-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 12px; background: #f9fafb; border: 1.5px solid var(--border);
+      border-radius: 12px; margin-bottom: 14px; font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .unlock-btn {
+      border: 1.5px solid var(--border); background: #fff; border-radius: 8px;
+      padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; color: var(--text);
+    }
+
+    .lesson-head {
+      background: #eef2ff; border-left: 5px solid var(--primary);
+      padding: 9px 12px; border-radius: 10px; font-weight: 800; font-size: 14px;
+      color: var(--primary-dark); margin: 14px 0 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .stage-card {
+      border: 2px solid var(--border); border-bottom-width: 5px; border-radius: 16px;
+      padding: 13px 14px; margin-bottom: 10px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; background: #fff; cursor: pointer;
+    }
+    .stage-card:active { transform: translateY(2px); }
+    .stage-card.locked { opacity: 0.55; background: #f9fafb; cursor: not-allowed; }
+    .stage-card.done { border-color: #fde68a; background: #fffbeb; }
+    .stage-left { display: flex; align-items: center; gap: 11px; }
+    .stage-icon {
+      width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center;
+      justify-content: center; font-size: 22px; background: #eef2ff; flex-shrink: 0;
+    }
+    .stage-card.done .stage-icon { background: #fef3c7; }
+    .stage-title { font-weight: 800; font-size: 14.5px; margin-bottom: 2px; }
+    .stage-sub { font-size: 12px; color: var(--muted); }
+    .stage-right { text-align: right; flex-shrink: 0; }
+    .stars { font-size: 13px; letter-spacing: 1px; margin-bottom: 3px; }
+    .stage-pill {
+      display: inline-block; padding: 4px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; color: #fff; background: var(--primary);
+    }
+    .stage-card.done .stage-pill { background: var(--gold-dark); }
+    .stage-card.locked .stage-pill { background: #9ca3af; }
+
+    /* Speed Mini-game banner */
+    .minigame-card {
+      border: 2px solid #d8b4fe; border-bottom-width: 5px; border-radius: 18px;
+      background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+      padding: 14px 16px; margin-top: 16px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; cursor: pointer;
+    }
+    .minigame-card:active { transform: translateY(2px); }
+
+    /* Collection Grid (도감) */
+    .col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .col-card {
+      border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 16px;
+      padding: 12px 8px; text-align: center; background: #fff;
+    }
+    .col-card.unlocked { border-color: #fbbf24; background: linear-gradient(180deg, #fffbeb, #fff); }
+    .col-card.hidden-card.unlocked { border-color: #c084fc; background: linear-gradient(180deg, #faf5ff, #fff); }
+    .col-card.locked { background: #f3f4f6; opacity: 0.65; }
+    .col-emoji { font-size: 34px; margin-bottom: 6px; }
+    .col-name { font-weight: 800; font-size: 12.5px; margin-bottom: 3px; }
+    .col-desc { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+
+    /* Quiz */
+    .quiz-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .close-btn { background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; padding: 4px; }
+    .progress-wrap { flex: 1; height: 14px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; background: var(--green); width: 0%; transition: width .25s ease; border-radius: 999px; }
+    .combo-pill {
+      display: inline-block; background: linear-gradient(135deg, #ff9600, #ff5e00);
+      color: #fff; font-weight: 900; font-size: 12px; padding: 4px 10px;
+      border-radius: 999px; margin-bottom: 8px;
+    }
+    .q-type { font-size: 13px; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; }
+    .q-box {
+      border: 2px solid var(--border); border-radius: 18px; padding: 18px 16px;
+      margin-bottom: 14px; background: #fafafa; text-align: center;
+    }
+    .q-word { font-size: 26px; font-weight: 900; color: var(--text); margin-bottom: 6px; }
+    .q-meaning { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
+    .tts-btn {
+      border: 2px solid var(--border); border-bottom-width: 4px; background: #fff;
+      border-radius: 12px; padding: 7px 13px; font-weight: 700; font-size: 13px;
+      cursor: pointer; margin-top: 8px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .options { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 13px 15px;
+      border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 15px;
+      background: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .opt-btn.selected { border-color: var(--primary); background: #eef2ff; color: var(--primary-dark); }
+    .opt-btn.correct { border-color: var(--green); background: #dcfce7; color: #166534; }
+    .opt-btn.wrong { border-color: var(--red); background: #fee2e2; color: #991b1b; }
+
+    .spell-input {
+      width: 100%; padding: 13px 14px; border: 2px solid var(--border); border-radius: 14px;
+      font-size: 17px; font-weight: 800; text-align: center; outline: none;
+    }
+    .spell-input:focus { border-color: var(--primary); }
+
+    .feedback-bar { margin-top: 14px; padding: 13px 15px; border-radius: 15px; display: none; flex-direction: column; gap: 4px; }
+    .feedback-bar.ok { display: flex; background: #dcfce7; color: #166534; }
+    .feedback-bar.bad { display: flex; background: #fee2e2; color: #991b1b; }
+    .fb-title { font-weight: 800; font-size: 15.5px; }
+    .fb-tip { font-size: 13px; }
+
+    .primary-btn {
+      width: 100%; padding: 14px; margin-top: 14px; border: none;
+      border-bottom: 4px solid var(--green-dark); border-radius: 15px;
+      background: var(--green); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+    .primary-btn:disabled { background: #d1d5db; border-bottom-color: #9ca3af; cursor: not-allowed; }
+    .primary-btn.red { background: var(--red); border-bottom-color: var(--red-dark); }
+    .primary-btn.purple { background: var(--purple); border-bottom-color: #7e22ce; }
+
+    .filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .filter-chip {
+      border: 1.5px solid var(--border); background: #fff; border-radius: 999px;
+      padding: 6px 11px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .word-card {
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 11px 13px;
+      margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .word-en { font-weight: 900; font-size: 16px; color: var(--primary-dark); }
+    .word-ko { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+    .result-box { text-align: center; padding: 24px 12px; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <a href="index.html" title="도구 모음으로">←</a>
+      <span>🦉 중1 영단어 탐험대</span>
+    </div>
+    <div class="stats">
+      <div class="stat-pill clickable" id="soundBtn" onclick="toggleSound()">🔊</div>
+      <div class="stat-pill">⚡ <span id="xpNum">0</span></div>
+      <div class="stat-pill clickable" onclick="refillHearts()">❤️ <span id="heartNum">5</span></div>
+    </div>
+  </header>
+
+  <main id="screenHome">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('map', this)">🗺️ 탐험</button>
+      <button class="tab-btn" onclick="switchTab('dex', this)">🃏 도감 (<span id="dexCount">0</span>/12)</button>
+      <button class="tab-btn" onclick="switchTab('wrong', this)">🔁 오답 (<span id="wrongCount">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('book', this)">📖 단어장</button>
+    </div>
+
+    <div id="tabMap"></div>
+    <div id="tabDex" style="display:none;"></div>
+    <div id="tabWrong" style="display:none;"></div>
+    <div id="tabBook" style="display:none;"></div>
+  </main>
+
+  <main id="screenQuiz" style="display:none;">
+    <div class="quiz-head">
+      <button class="close-btn" onclick="exitQuiz()">✕</button>
+      <div class="progress-wrap"><div class="progress-bar" id="quizProgress"></div></div>
+      <div class="stat-pill" id="quizRightStat">❤️ <span id="quizHearts">5</span></div>
+    </div>
+    <div id="quizBody"></div>
+  </main>
+</div>
+
+<script>
+// 천재(이상기) 중1 Lesson 3, 4, 5 교과서 실전 어휘·숙어 전체 수록
+const STAGES = [
+  {
+    id: 'l3_1', lesson: 'Lesson 3 · 환경과 실천', icon: '🌱', title: '3과-1 · 기본 어휘 A~P',
+    cardId: 'c1',
+    words: [
+      { id: '301', en: 'action', ko: '행동, 조치' },
+      { id: '302', en: 'activity', ko: '활동' },
+      { id: '303', en: 'arrive', ko: '도착하다' },
+      { id: '304', en: 'backpack', ko: '배낭, 책가방' },
+      { id: '305', en: 'barrier', ko: '방벽, 장벽' },
+      { id: '306', en: 'before', ko: '이전에' },
+      { id: '307', en: 'both', ko: '양쪽의' },
+      { id: '308', en: 'bottle', ko: '병' },
+      { id: '309', en: 'careful', ko: '조심하는, 주의 깊은' },
+      { id: '310', en: 'cause', ko: '원인, 초래하다' },
+      { id: '311', en: 'change', ko: '변화, 변화하다' },
+      { id: '312', en: 'chase', ko: '뒤쫓다' },
+      { id: '313', en: 'choose', ko: '선택하다, 고르다' },
+      { id: '314', en: 'climate', ko: '기후' },
+      { id: '315', en: 'cloth', ko: '옷감, 천' },
+      { id: '316', en: 'coral reef', ko: '산호초' },
+      { id: '317', en: 'cover', ko: '뒤덮다' },
+      { id: '318', en: 'dangerous', ko: '위험한' },
+      { id: '319', en: 'difference', ko: '차이, 다름' },
+      { id: '320', en: 'dirty', ko: '더러운' },
+      { id: '321', en: 'dive', ko: '다이빙하다, 잠수하다' },
+      { id: '322', en: 'effect', ko: '결과, 영향' },
+      { id: '323', en: 'energy', ko: '에너지, 자원' },
+      { id: '324', en: 'exercise', ko: '운동하다, 운동' },
+      { id: '325', en: 'explore', ko: '탐색하다, 탐험하다' },
+      { id: '326', en: 'fact', ko: '사실' },
+      { id: '327', en: 'healthy', ko: '건강한' },
+      { id: '328', en: 'information', ko: '정보' },
+      { id: '329', en: 'island', ko: '섬' },
+      { id: '330', en: 'jellyfish', ko: '해파리' },
+      { id: '331', en: 'join', ko: '참여하다, 가입하다' },
+      { id: '332', en: 'mess', ko: '엉망인 상태, 엉망진창' },
+      { id: '333', en: 'original', ko: '원래의' },
+      { id: '334', en: 'patient', ko: '참을성 있는' },
+      { id: '335', en: 'plant', ko: '심다 / 식물, 화초' }
+    ]
+  },
+  {
+    id: 'l3_2', lesson: 'Lesson 3 · 환경과 실천', icon: '♻️', title: '3과-2 · 어휘 P~T',
+    cardId: 'c2',
+    words: [
+      { id: '336', en: 'plastic bag', ko: '비닐봉지' },
+      { id: '337', en: 'post', ko: '(정보나 사진을) 올리다' },
+      { id: '338', en: 'promise', ko: '약속하다, 약속' },
+      { id: '339', en: 'protect', ko: '보호하다' },
+      { id: '340', en: 'ready', ko: '준비가 된' },
+      { id: '341', en: 'recycle', ko: '재활용하다' },
+      { id: '342', en: 'safe', ko: '안전한' },
+      { id: '343', en: 'save', ko: '절약하다, 구하다' },
+      { id: '344', en: 'seat', ko: '좌석' },
+      { id: '345', en: 'shower', ko: '샤워, 샤워하다' },
+      { id: '346', en: 'side', ko: '면, 측면' },
+      { id: '347', en: 'solution', ko: '해결책, 해답' },
+      { id: '348', en: 'space', ko: '우주, 공간' },
+      { id: '349', en: 'stairs', ko: '계단' },
+      { id: '350', en: 'straw', ko: '빨대' },
+      { id: '351', en: 'sunscreen', ko: '자외선 차단제' },
+      { id: '352', en: 'swimwear', ko: '수영복' },
+      { id: '353', en: 'temperature', ko: '온도, 기온' },
+      { id: '354', en: 'title', ko: '제목' },
+      { id: '355', en: 'trash', ko: '쓰레기' }
+    ]
+  },
+  {
+    id: 'l3_3', lesson: 'Lesson 3 · 환경과 실천', icon: '🌍', title: '3과-3 · 핵심 숙어',
+    cardId: 'c3',
+    words: [
+      { id: '356', en: 'because of', ko: '~ 때문에' },
+      { id: '357', en: 'from now on', ko: '이제부터, 앞으로는' },
+      { id: '358', en: 'go green', ko: '친환경적이 되다' },
+      { id: '359', en: 'in danger', ko: '위험에 처한' },
+      { id: '360', en: 'in front of', ko: '~ 앞에' },
+      { id: '361', en: 'make a difference', ko: '변화를 가져오다' },
+      { id: '362', en: 'on time', ko: '시간을 어기지 않고, 제때에' },
+      { id: '363', en: 'slow down', ko: '~을 늦추다' },
+      { id: '364', en: "stand on one's hands", ko: '물구나무를 서다' },
+      { id: '365', en: 'take action', ko: '조치를 취하다' },
+      { id: '366', en: 'take out', ko: '~을 가지고 나가다' },
+      { id: '367', en: 'take care of', ko: '~을 돌보다' },
+      { id: '368', en: 'turn off', ko: '(전원 등을) 끄다, 잠그다' },
+      { id: '369', en: 'warm up', ko: '~을 따뜻하게 하다' }
+    ]
+  },
+  {
+    id: 'l4_1', lesson: 'Lesson 4 · 이야기와 교훈', icon: '🎭', title: '4과-1 · 기본 어휘 A~L',
+    cardId: 'c4',
+    words: [
+      { id: '401', en: 'acting', ko: '연기' },
+      { id: '402', en: 'adventure', ko: '모험' },
+      { id: '403', en: 'agree', ko: '동의하다' },
+      { id: '404', en: 'amazing', ko: '놀라운' },
+      { id: '405', en: 'bake', ko: '굽다' },
+      { id: '406', en: 'candle', ko: '양초' },
+      { id: '407', en: 'carry', ko: '나르다, 운반하다' },
+      { id: '408', en: 'classmate', ko: '반 친구' },
+      { id: '409', en: 'collect', ko: '모으다' },
+      { id: '410', en: 'diary', ko: '일기' },
+      { id: '411', en: 'double', ko: '두 배로 늘리다' },
+      { id: '412', en: 'each', ko: '각각의' },
+      { id: '413', en: 'elephant', ko: '코끼리' },
+      { id: '414', en: 'empty', ko: '비어 있는' },
+      { id: '415', en: 'enjoy', ko: '즐기다' },
+      { id: '416', en: 'fall', ko: '떨어지다' },
+      { id: '417', en: 'fantastic', ko: '환상적인' },
+      { id: '418', en: 'fill', ko: '채우다' },
+      { id: '419', en: 'finger', ko: '손가락' },
+      { id: '420', en: 'fold', ko: '접다' },
+      { id: '421', en: 'friendship', ko: '우정' },
+      { id: '422', en: 'genre', ko: '장르' },
+      { id: '423', en: 'grain', ko: '(곡물의) 낟알' },
+      { id: '424', en: 'greedy', ko: '욕심 많은' },
+      { id: '425', en: 'handful', ko: '줌, 움큼' },
+      { id: '426', en: 'hear', ko: '듣다' },
+      { id: '427', en: 'hungry', ko: '배고픈' },
+      { id: '428', en: 'kind', ko: '친절한' },
+      { id: '429', en: 'last', ko: '마지막의' },
+      { id: '430', en: 'laugh', ko: '웃다' }
+    ]
+  },
+  {
+    id: 'l4_2', lesson: 'Lesson 4 · 이야기와 교훈', icon: '👑', title: '4과-2 · 어휘 L~Y',
+    cardId: 'c5',
+    words: [
+      { id: '431', en: 'lesson', ko: '교훈' },
+      { id: '432', en: 'life', ko: '인생' },
+      { id: '433', en: 'million', ko: '100만' },
+      { id: '434', en: 'novel', ko: '소설' },
+      { id: '435', en: 'past', ko: '과거' },
+      { id: '436', en: 'play', ko: '연극' },
+      { id: '437', en: 'reward', ko: '보답하다' },
+      { id: '438', en: 'rice', ko: '쌀' },
+      { id: '439', en: 'rich', ko: '부유한' },
+      { id: '440', en: 'scene', ko: '(연극의) 장, 장면' },
+      { id: '441', en: 'servant', ko: '신하, 하인' },
+      { id: '442', en: 'share', ko: '나누다' },
+      { id: '443', en: 'should', ko: '~해야 하다' },
+      { id: '444', en: 'sick', ko: '아픈' },
+      { id: '445', en: 'special effect', ko: '특수효과' },
+      { id: '446', en: 'storehouse', ko: '창고' },
+      { id: '447', en: 'theater', ko: '극장' },
+      { id: '448', en: 'thirsty', ko: '목마른' },
+      { id: '449', en: 'touching', ko: '감동적인' },
+      { id: '450', en: 'wise', ko: '지혜로운' },
+      { id: '451', en: 'wonderful', ko: '훌륭한' },
+      { id: '452', en: 'Your Highness', ko: '(호칭) 폐하' }
+    ]
+  },
+  {
+    id: 'l4_3', lesson: 'Lesson 4 · 이야기와 교훈', icon: '✨', title: '4과-3 · 핵심 숙어',
+    cardId: 'c6',
+    words: [
+      { id: '453', en: 'ask for', ko: '~을 요청하다' },
+      { id: '454', en: 'at night', ko: '밤에' },
+      { id: '455', en: 'for a while', ko: '잠시 동안' },
+      { id: '456', en: 'give back to', ko: '~에게 돌려주다' },
+      { id: '457', en: 'go -ing', ko: '~하러 가다' },
+      { id: '458', en: 'in surprise', ko: '놀라서' },
+      { id: '459', en: 'in trouble', ko: '곤경에 처한' },
+      { id: '460', en: 'more than', ko: '~ 이상의' },
+      { id: '461', en: 'not anymore', ko: '더 이상 ~ 않다' },
+      { id: '462', en: 'one day', ko: '어느 날' },
+      { id: '463', en: 'set up', ko: '~을 설치하다' }
+    ]
+  },
+  {
+    id: 'l5_1', lesson: 'Lesson 5 · 여행과 문화', icon: '🐬', title: '5과-1 · 기본 어휘 A~P',
+    cardId: 'c7',
+    words: [
+      { id: '501', en: 'a bit', ko: '약간' },
+      { id: '502', en: 'admiral', ko: '해군 대장' },
+      { id: '503', en: 'around', ko: '~의 여기저기에' },
+      { id: '504', en: 'battle', ko: '전투' },
+      { id: '505', en: 'beach', ko: '해변' },
+      { id: '506', en: 'beauty', ko: '아름다움' },
+      { id: '507', en: 'cliff', ko: '절벽' },
+      { id: '508', en: 'coast', ko: '해안' },
+      { id: '509', en: 'country', ko: '국가, 나라' },
+      { id: '510', en: 'culture', ko: '문화' },
+      { id: '511', en: 'dolphin', ko: '돌고래' },
+      { id: '512', en: 'east', ko: '동쪽' },
+      { id: '513', en: 'excited', ko: '신난, 들뜬' },
+      { id: '514', en: 'experience', ko: '경험, 경험하다' },
+      { id: '515', en: 'famous', ko: '유명한' },
+      { id: '516', en: 'fresh', ko: '신선한' },
+      { id: '517', en: 'finally', ko: '결국' },
+      { id: '518', en: 'fisherman', ko: '어부' },
+      { id: '519', en: 'hike', ko: '하이킹을 가다' },
+      { id: '520', en: 'history', ko: '역사' },
+      { id: '521', en: 'holiday', ko: '휴일' },
+      { id: '522', en: 'huge', ko: '거대한' },
+      { id: '523', en: 'hundreds of', ko: '수백의' },
+      { id: '524', en: 'imagine', ko: '상상하다' },
+      { id: '525', en: 'inside', ko: '~의 안에' },
+      { id: '526', en: 'magician', ko: '마술사' },
+      { id: '527', en: 'mean', ko: '의미하다' },
+      { id: '528', en: 'museum', ko: '박물관, 미술관' },
+      { id: '529', en: 'nature', ko: '자연' },
+      { id: '530', en: 'nickname', ko: '별명' },
+      { id: '531', en: 'painting', ko: '그림' },
+      { id: '532', en: 'peaceful', ko: '평화로운' }
+    ]
+  },
+  {
+    id: 'l5_2', lesson: 'Lesson 5 · 여행과 문화', icon: '🏝️', title: '5과-2 · 어휘 P~W',
+    cardId: 'c8',
+    words: [
+      { id: '533', en: 'plan', ko: '계획, 계획하다' },
+      { id: '534', en: 'pond', ko: '연못' },
+      { id: '535', en: 'radish', ko: '무' },
+      { id: '536', en: 'ride', ko: '타다' },
+      { id: '537', en: 'seafood', ko: '해산물' },
+      { id: '538', en: 'spicy', ko: '매운' },
+      { id: '539', en: 'squid', ko: '오징어' },
+      { id: '540', en: 'statue', ko: '조각상' },
+      { id: '541', en: 'sunset', ko: '일몰' },
+      { id: '542', en: 'temple', ko: '사찰, 절' },
+      { id: '543', en: 'tourist', ko: '관광객' },
+      { id: '544', en: 'traditional', ko: '전통적인' },
+      { id: '545', en: 'trip', ko: '여행' },
+      { id: '546', en: 'try', ko: '먹어 보다, 시도하다' },
+      { id: '547', en: 'various', ko: '다양한' },
+      { id: '548', en: 'view', ko: '경치' },
+      { id: '549', en: 'village', ko: '마을' },
+      { id: '550', en: 'visit', ko: '방문하다' },
+      { id: '551', en: 'wall painting', ko: '벽화' },
+      { id: '552', en: 'weekend', ko: '주말' },
+      { id: '553', en: 'welcome', ko: '환영하다' }
+    ]
+  },
+  {
+    id: 'l5_3', lesson: 'Lesson 5 · 여행과 문화', icon: '🚠', title: '5과-3 · 핵심 숙어',
+    cardId: 'c9',
+    words: [
+      { id: '554', en: 'be famous for', ko: '~으로 유명하다' },
+      { id: '555', en: 'cable car', ko: '케이블카' },
+      { id: '556', en: 'get up', ko: '일어나다' },
+      { id: '557', en: 'go on a trip', ko: '여행 가다' },
+      { id: '558', en: 'long ago', ko: '오래전에' },
+      { id: '559', en: 'look around', ko: '둘러보다' },
+      { id: '560', en: 'out at sea', ko: '바다에서' },
+      { id: '561', en: 'right off', ko: '바로 앞에' },
+      { id: '562', en: 'street food', ko: '길거리 음식' },
+      { id: '563', en: 'take a walk', ko: '산책하다' },
+      { id: '564', en: 'try on', ko: '입어 보다' },
+      { id: '565', en: 'undersea tunnel', ko: '해저터널' }
+    ]
+  }
+];
+
+const CARDS = [
+  { id: 'c1', emoji: '🌱', name: '새싹 삐클', desc: '3과-1 클리어 보상', hidden: false },
+  { id: 'c2', emoji: '♻️', name: '리사이클 삐클', desc: '3과-2 클리어 보상', hidden: false },
+  { id: 'c3', emoji: '🌍', name: '지구의 수호자', desc: '3과-3 클리어 보상', hidden: false },
+  { id: 'c4', emoji: '🎭', name: '무대 위의 보라', desc: '4과-1 클리어 보상', hidden: false },
+  { id: 'c5', emoji: '👑', name: '폐하의 낟알', desc: '4과-2 클리어 보상', hidden: false },
+  { id: 'c6', emoji: '✨', name: '이야기 마법사', desc: '4과-3 클리어 보상', hidden: false },
+  { id: 'c7', emoji: '🐬', name: '통영 돌고래', desc: '5과-1 클리어 보상', hidden: false },
+  { id: 'c8', emoji: '🏝️', name: '해변의 뿌', desc: '5과-2 클리어 보상', hidden: false },
+  { id: 'c9', emoji: '🚠', name: '케이블카 탐험가', desc: '5과-3 클리어 보상', hidden: false },
+  { id: 'h1', emoji: '⚡', name: '스피드 번개왕', desc: '미니게임 7개 이상', hidden: true },
+  { id: 'h2', emoji: '🔥', name: '무적의 콤보신', desc: '미니게임 10개 이상', hidden: true },
+  { id: 'h3', emoji: '🏆', name: '아빠표 마스터', desc: '스페셜 올클리어', hidden: true }
+];
+
+const ALL_WORDS = STAGES.flatMap(s => s.words.map(w => ({ ...w, stageId: s.id, lesson: s.lesson })));
+const STORAGE_KEY = 'pikl_eng_quest_v1';
+let state = loadState();
+let soundOn = state.soundOn !== false;
+let audioCtx = null;
+let quiz = null;
+let speedTimer = null;
+let bookFilter = 'all';
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { xp: 0, hearts: 5, stars: {}, cards: [], wrongIds: [], unlockAll: false, soundOn: true };
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+function playTone(type) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const note = (f, s, d, w = 'triangle', v = 0.14) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = w; o.frequency.setValueAtTime(f, now + s);
+      g.gain.setValueAtTime(v, now + s);
+      g.gain.exponentialRampToValueAtTime(0.001, now + s + d);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + s); o.stop(now + s + d);
+    };
+    if (type === 'ok') { note(523, 0, 0.1); note(659, 0.08, 0.16); }
+    else if (type === 'bad') { note(240, 0, 0.14, 'sawtooth', 0.08); note(185, 0.11, 0.2, 'sawtooth', 0.08); }
+    else if (type === 'tap') { note(480, 0, 0.04, 'sine', 0.06); }
+    else if (type === 'win') { note(523, 0, 0.1); note(659, 0.09, 0.1); note(784, 0.18, 0.12); note(1046, 0.28, 0.28); }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn; state.soundOn = soundOn; saveState(); renderTop();
+  if (soundOn) playTone('tap');
+}
+function refillHearts() {
+  if (state.hearts >= 5) return alert('하트가 이미 가득 차 있어요! (5/5 ❤️)');
+  state.hearts = 5; saveState(); renderTop(); playTone('win');
+}
+function speakEN(txt) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt.replace("one's", "your").replace("-ing", ""));
+  u.lang = 'en-US'; u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function switchTab(name, btn) {
+  playTone('tap');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['map', 'dex', 'wrong', 'book'].forEach(t => {
+    document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = t === name ? 'block' : 'none';
+  });
+}
+
+function renderTop() {
+  document.getElementById('xpNum').textContent = state.xp;
+  document.getElementById('heartNum').textContent = state.hearts;
+  document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+  document.getElementById('dexCount').textContent = state.cards.length;
+  document.getElementById('wrongCount').textContent = state.wrongIds.length;
+}
+
+function isUnlocked(idx) {
+  if (state.unlockAll || idx === 0) return true;
+  return (state.stars[STAGES[idx - 1].id] || 0) >= 1;
+}
+
+function toggleUnlockAll() {
+  playTone('tap');
+  state.unlockAll = !state.unlockAll;
+  saveState(); renderMap();
+}
+
+function renderMap() {
+  const wrap = document.getElementById('tabMap');
+  const cleared = Object.values(state.stars).filter(v => v > 0).length;
+  let html = `
+    <div class="hero-banner">
+      <div>
+        <div class="hero-title">천재(이상기) 중1 · Lesson 3~5</div>
+        <div class="hero-sub">총 ${ALL_WORDS.length}개 교과서 핵심 어휘 & 숙어</div>
+      </div>
+      <div class="hero-badge">${cleared} / ${STAGES.length}<br>스테이지</div>
+    </div>
+    <div class="unlock-bar">
+      <span>${state.unlockAll ? '🔓 전체 스테이지 자유 모드' : '🔒 순서대로 깨며 도감 열기'}</span>
+      <button class="unlock-btn" onclick="toggleUnlockAll()">${state.unlockAll ? '순서대로 잠그기' : '전체 다 열기'}</button>
+    </div>
+  `;
+
+  let lastLesson = '';
+  STAGES.forEach((st, idx) => {
+    if (st.lesson !== lastLesson) {
+      lastLesson = st.lesson;
+      html += `<div class="lesson-head"><span>${st.lesson}</span></div>`;
+    }
+    const unlocked = isUnlocked(idx);
+    const stars = state.stars[st.id] || 0;
+    const starStr = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+    html += `
+      <div class="stage-card ${!unlocked ? 'locked' : stars > 0 ? 'done' : ''}" onclick="${unlocked ? `startStage('${st.id}')` : ''}">
+        <div class="stage-left">
+          <div class="stage-icon">${unlocked ? st.icon : '🔒'}</div>
+          <div>
+            <div class="stage-title">${st.title}</div>
+            <div class="stage-sub">${st.words.length}단어 수록 · 랜덤 10문제</div>
+          </div>
+        </div>
+        <div class="stage-right">
+          <div class="stars" style="color:${stars > 0 ? '#f59e0b' : '#d1d5db'}">${starStr}</div>
+          <span class="stage-pill">${!unlocked ? '잠김' : stars > 0 ? '복습' : '도전'}</span>
+        </div>
+      </div>
+    `;
+  });
+
+  html += `
+    <div class="minigame-card" onclick="startSpeedGame()">
+      <div class="stage-left">
+        <div class="stage-icon" style="background:#e9d5ff;">⚡</div>
+        <div>
+          <div class="stage-title" style="color:#6b21a8;">스피드 번개 미니게임 (60초)</div>
+          <div class="stage-sub">히든 도감 카드 3종 해금 챌린지!</div>
+        </div>
+      </div>
+      <span class="stage-pill" style="background:#9333ea;">시작!</span>
+    </div>
+  `;
+  wrap.innerHTML = html;
+}
+
+function renderDex() {
+  const wrap = document.getElementById('tabDex');
+  wrap.innerHTML = `
+    <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+      스테이지를 깨거나 미니게임을 이겨서 12장의 카드를 모두 모아 보세요!
+    </div>
+    <div class="col-grid">
+      ${CARDS.map(c => {
+        const has = state.cards.includes(c.id);
+        return `
+          <div class="col-card ${has ? 'unlocked' : 'locked'} ${c.hidden ? 'hidden-card' : ''}">
+            <div class="col-emoji">${has ? c.emoji : (c.hidden ? '🎁' : '❓')}</div>
+            <div class="col-name">${has ? c.name : (c.hidden ? '히든 카드' : '미획득')}</div>
+            <div class="col-desc">${c.desc}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderWrong() {
+  const wrap = document.getElementById('tabWrong');
+  const items = ALL_WORDS.filter(w => state.wrongIds.includes(w.id));
+  if (!items.length) {
+    wrap.innerHTML = `<div style="text-align:center;padding:36px 16px;color:var(--muted);">🎉 아직 틀린 단어가 없어요!</div>`;
+    return;
+  }
+  wrap.innerHTML = `
+    <button class="primary-btn" style="margin-top:0;margin-bottom:12px;" onclick="startWrongQuiz()">🔁 오답 ${items.length}개 복습하기</button>
+    ${items.map(w => wordRowHTML(w)).join('')}
+  `;
+}
+
+function renderBook() {
+  const wrap = document.getElementById('tabBook');
+  const lessons = ['all', 'Lesson 3 · 환경과 실천', 'Lesson 4 · 이야기와 교훈', 'Lesson 5 · 여행과 문화'];
+  const list = bookFilter === 'all' ? ALL_WORDS : ALL_WORDS.filter(w => w.lesson === bookFilter);
+  wrap.innerHTML = `
+    <div class="filter-row">
+      ${lessons.map(l => `<button class="filter-chip ${bookFilter === l ? 'active' : ''}" onclick="setBookFilter('${l}')">${l === 'all' ? '전체 (' + ALL_WORDS.length + ')' : l.split('·')[0].trim()}</button>`).join('')}
+    </div>
+    ${list.map(w => wordRowHTML(w)).join('')}
+  `;
+}
+function setBookFilter(l) { playTone('tap'); bookFilter = l; renderBook(); }
+function wordRowHTML(w) {
+  return `
+    <div class="word-card">
+      <div>
+        <div class="word-en">${w.en}</div>
+        <div class="word-ko">${w.ko}</div>
+      </div>
+      <button class="tts-btn" style="margin-top:0;" onclick="speakEN('${w.en.replace(/'/g, "\\'")}')">🔊</button>
+    </div>
+  `;
+}
+
+function shuffle(a) {
+  const c = [...a];
+  for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+  return c;
+}
+
+function startStage(stageId) {
+  playTone('tap');
+  const st = STAGES.find(s => s.id === stageId);
+  const picked = shuffle(st.words).slice(0, Math.min(10, st.words.length));
+  launchQuiz(stageId, picked, false);
+}
+function startWrongQuiz() {
+  playTone('tap');
+  const picked = shuffle(ALL_WORDS.filter(w => state.wrongIds.includes(w.id))).slice(0, 12);
+  launchQuiz('wrong', picked, false);
+}
+function startSpeedGame() {
+  playTone('tap');
+  const picked = shuffle(ALL_WORDS).slice(0, 20);
+  launchQuiz('speed', picked, true);
+}
+
+function launchQuiz(mode, words, isSpeed) {
+  if (state.hearts <= 0) state.hearts = 5;
+  const qs = words.map((w, i) => {
+    const others = shuffle(ALL_WORDS.filter(x => x.id !== w.id)).slice(0, 3);
+    const kind = isSpeed ? 'en_to_ko' : (i % 3 === 0 ? 'en_to_ko' : i % 3 === 1 ? 'ko_to_en' : (w.en.includes(' ') || w.en.includes("'") ? 'en_to_ko' : 'spell'));
+    return { word: w, kind, choices: shuffle([w, ...others]) };
+  });
+  quiz = { mode, isSpeed, qs, idx: 0, ok: 0, combo: 0, maxCombo: 0, pickedId: null, answered: false, timeLeft: 60 };
+  document.getElementById('screenHome').style.display = 'none';
+  document.getElementById('screenQuiz').style.display = 'block';
+  if (isSpeed) {
+    document.getElementById('quizRightStat').innerHTML = `⏱️ <span id="timerNum">60</span>s`;
+    speedTimer = setInterval(() => {
+      quiz.timeLeft--;
+      const el = document.getElementById('timerNum');
+      if (el) el.textContent = quiz.timeLeft;
+      if (quiz.timeLeft <= 0) { clearInterval(speedTimer); finishQuiz(); }
+    }, 1000);
+  } else {
+    document.getElementById('quizRightStat').innerHTML = `❤️ <span id="quizHearts">${state.hearts}</span>`;
+  }
+  renderQ();
+}
+
+function exitQuiz() {
+  if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  quiz = null;
+  document.getElementById('screenQuiz').style.display = 'none';
+  document.getElementById('screenHome').style.display = 'block';
+  renderAll();
+}
+
+function renderQ() {
+  const q = quiz.qs[quiz.idx];
+  const w = q.word;
+  document.getElementById('quizProgress').style.width = ((quiz.idx / quiz.qs.length) * 100) + '%';
+  const body = document.getElementById('quizBody');
+  const comboHTML = quiz.combo >= 2 ? `<div class="combo-pill">🔥 ${quiz.combo} COMBO!</div>` : '';
+
+  if (q.kind === 'en_to_ko') {
+    body.innerHTML = `
+      ${comboHTML}
+      <div class="q-type">${quiz.isSpeed ? '⚡ 빠르게 뜻을 고르세요!' : '🎧 영어 단어의 뜻은?'}</div>
+      <div class="q-box">
+        <div class="q-word">${w.en}</div>
+        <button class="tts-btn" onclick="speakEN('${w.en.replace(/'/g, "\\'")}')">🔊 발음 듣기</button>
+      </div>
+      <div class="options" id="optWrap">
+        ${q.choices.map(c => `<button class="opt-btn" onclick="pickOpt('${c.id}', this)">${c.ko}</button>`).join('')}
+      </div>
+      <div id="fbBar" class="feedback-bar"></div>
+      <button id="subBtn" class="primary-btn" style="display:${quiz.isSpeed ? 'none' : 'block'}" disabled onclick="submitQ()">확인하기</button>
+    `;
+    if (!quiz.isSpeed) setTimeout(() => speakEN(w.en), 150);
+  } else if (q.kind === 'ko_to_en') {
+    body.innerHTML = `
+      ${comboHTML}
+      <div class="q-type">💬 알맞은 영어 단어를 고르세요</div>
+      <div class="q-box"><div class="q-meaning">"${w.ko}"</div></div>
+      <div class="options" id="optWrap">
+        ${q.choices.map(c => `<button class="opt-btn" onclick="pickOpt('${c.id}', this)">${c.en}</button>`).join('')}
+      </div>
+      <div id="fbBar" class="feedback-bar"></div>
+      <button id="subBtn" class="primary-btn" disabled onclick="submitQ()">확인하기</button>
+    `;
+  } else {
+    body.innerHTML = `
+      ${comboHTML}
+      <div class="q-type">⌨️ 스펠링을 직접 입력해 보세요! (힌트: ${w.en[0]}___ · ${w.en.length}글자)</div>
+      <div class="q-box">
+        <div class="q-meaning">"${w.ko}"</div>
+        <button class="tts-btn" onclick="speakEN('${w.en.replace(/'/g, "\\'")}')">🔊 발음 힌트</button>
+      </div>
+      <input class="spell-input" id="spellInput" autocomplete="off" autocapitalize="none" placeholder="영단어 입력..." oninput="document.getElementById('subBtn').disabled = !this.value.trim()" onkeydown="if(event.key==='Enter' && this.value.trim()) submitQ()" />
+      <div id="fbBar" class="feedback-bar"></div>
+      <button id="subBtn" class="primary-btn" disabled onclick="submitQ()">확인하기</button>
+    `;
+    setTimeout(() => document.getElementById('spellInput')?.focus(), 100);
+  }
+}
+
+function pickOpt(id, btn) {
+  if (quiz.answered) return;
+  quiz.pickedId = id;
+  if (quiz.isSpeed) return submitQ();
+  playTone('tap');
+  document.querySelectorAll('#optWrap .opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('subBtn').disabled = false;
+  if (quiz.qs[quiz.idx].kind === 'ko_to_en') {
+    const chosen = ALL_WORDS.find(x => x.id === id);
+    if (chosen) speakEN(chosen.en);
+  }
+}
+
+function submitQ() {
+  if (quiz.answered) return nextQ();
+  const q = quiz.qs[quiz.idx];
+  const w = q.word;
+  let isOk = false;
+  if (q.kind === 'spell') {
+    const val = (document.getElementById('spellInput')?.value || '').trim().toLowerCase();
+    isOk = val === w.en.toLowerCase();
+  } else {
+    isOk = quiz.pickedId === w.id;
+  }
+
+  quiz.answered = true;
+  if (isOk) {
+    playTone('ok');
+    quiz.ok++; quiz.combo++;
+    if (quiz.combo > quiz.maxCombo) quiz.maxCombo = quiz.combo;
+    state.xp += 10 + (quiz.combo >= 3 ? 5 : 0);
+    state.wrongIds = state.wrongIds.filter(x => x !== w.id);
+  } else {
+    playTone('bad');
+    quiz.combo = 0;
+    if (!quiz.isSpeed) {
+      state.hearts = Math.max(0, state.hearts - 1);
+      const hEl = document.getElementById('quizHearts');
+      if (hEl) hEl.textContent = state.hearts;
+    }
+    if (!state.wrongIds.includes(w.id)) state.wrongIds.push(w.id);
+  }
+  saveState(); renderTop();
+
+  if (quiz.isSpeed) {
+    setTimeout(() => { quiz.idx++; if (quiz.idx >= quiz.qs.length) finishQuiz(); else { quiz.pickedId = null; quiz.answered = false; renderQ(); } }, 180);
+    return;
+  }
+
+  const fb = document.getElementById('fbBar');
+  const btn = document.getElementById('subBtn');
+  if (isOk) {
+    fb.className = 'feedback-bar ok';
+    fb.innerHTML = `<div class="fb-title">🎉 정답!</div><div class="fb-tip">${w.en} = ${w.ko}</div>`;
+    btn.className = 'primary-btn';
+  } else {
+    fb.className = 'feedback-bar bad';
+    fb.innerHTML = `<div class="fb-title">😅 아깝다! 정답은:</div><div class="fb-tip"><b>${w.en}</b> = ${w.ko}</div>`;
+    btn.className = 'primary-btn red';
+  }
+  speakEN(w.en);
+  btn.textContent = state.hearts <= 0 ? '❤️ 하트 충전하고 계속하기' : (quiz.idx + 1 < quiz.qs.length ? '다음 문제 →' : '결과 보기 🏆');
+}
+
+function nextQ() {
+  if (state.hearts <= 0) { state.hearts = 5; saveState(); renderTop(); }
+  quiz.idx++;
+  if (quiz.idx >= quiz.qs.length) finishQuiz();
+  else { quiz.pickedId = null; quiz.answered = false; renderQ(); }
+}
+
+function finishQuiz() {
+  if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+  playTone('win');
+  document.getElementById('quizProgress').style.width = '100%';
+
+  let newCards = [];
+  if (quiz.isSpeed) {
+    if (quiz.ok >= 7 && !state.cards.includes('h1')) { state.cards.push('h1'); newCards.push(CARDS.find(c => c.id === 'h1')); }
+    if (quiz.ok >= 10 && !state.cards.includes('h2')) { state.cards.push('h2'); newCards.push(CARDS.find(c => c.id === 'h2')); }
+  } else if (quiz.mode !== 'wrong') {
+    const ratio = quiz.ok / quiz.qs.length;
+    const starEarned = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0;
+    if (starEarned > (state.stars[quiz.mode] || 0)) state.stars[quiz.mode] = starEarned;
+    const st = STAGES.find(s => s.id === quiz.mode);
+    if (starEarned >= 1 && st && !state.cards.includes(st.cardId)) {
+      state.cards.push(st.cardId);
+      newCards.push(CARDS.find(c => c.id === st.cardId));
+    }
+    if (STAGES.every(s => (state.stars[s.id] || 0) >= 1) && !state.cards.includes('h3')) {
+      state.cards.push('h3');
+      newCards.push(CARDS.find(c => c.id === 'h3'));
+    }
+  }
+  saveState(); renderTop();
+
+  const cardMsg = newCards.length
+    ? `<div style="margin:14px 0;padding:12px;border-radius:14px;background:#fef3c7;font-weight:800;">🃏 새 도감 카드 획득! ${newCards.map(c => `${c.emoji} ${c.name}`).join(', ')}</div>`
+    : '';
+
+  document.getElementById('quizBody').innerHTML = `
+    <div class="result-box">
+      <div style="font-size:54px;">${quiz.ok >= 7 ? '🏆' : '👏'}</div>
+      <h2 style="margin:8px 0;">${quiz.isSpeed ? '스피드 챌린지 종료!' : '탐험 완료!'}</h2>
+      <p style="color:var(--muted);">
+        ${quiz.isSpeed ? `60초 동안 <b>${quiz.ok}문제</b> 정답!` : `${quiz.qs.length}문제 중 <b>${quiz.ok}개</b> 정답! (최대 ${quiz.maxCombo}콤보)`}
+      </p>
+      ${cardMsg}
+      <button class="primary-btn" onclick="exitQuiz()">탐험 지도로 돌아가기</button>
+    </div>
+  `;
+}
+
+function renderAll() { renderTop(); renderMap(); renderDex(); renderWrong(); renderBook(); }
+renderAll();
+</script>
+</body>
+</html>
