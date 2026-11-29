@@ -907,6 +907,7 @@ const COACHES = {
   }
 };
 function coachDef(key) { return COACHES[key] || COACHES.pikl; }
+const coachLastLine = {};
 function pickCoachKey() {
   if (P && P.coach && P.coach !== 'random' && COACHES[P.coach]) return P.coach;
   return COACH_ORDER[Math.floor(Math.random() * COACH_ORDER.length)];
@@ -918,7 +919,15 @@ function coachName() {
 function coachLine(key, kind) {
   const c = coachDef(key);
   const pool = c[kind] || c.ok;
-  const line = pool[Math.floor(Math.random() * pool.length)];
+  /* 같은 대사가 연달아 나오지 않게 방금 쓴 문장은 피한다 */
+  const lastKey = key + '|' + kind;
+  let pickFrom = pool;
+  if (pool.length > 1 && coachLastLine[lastKey]) {
+    pickFrom = pool.filter(function (l) { return l !== coachLastLine[lastKey]; });
+    if (!pickFrom.length) pickFrom = pool;
+  }
+  const line = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+  coachLastLine[lastKey] = line;
   return line.replace(/\{name\}/g, coachName());
 }
 function coachVideoSrc(key, mood) {
@@ -1143,6 +1152,7 @@ function defaultProfileData() {
     /* Phase 2 */
     srs: {},
     areas: {},
+    reviewDays: {},
     coach: 'random',
     kids: { levels: {} },
     createdAt: Date.now(),
@@ -1160,6 +1170,7 @@ function normalizeData(raw) {
   /* Phase 2 저장소 — 없으면 만들어 주어 Phase 1 데이터와 그대로 호환 */
   if (!out.srs || typeof out.srs !== 'object' || Array.isArray(out.srs)) out.srs = {};
   if (!out.areas || typeof out.areas !== 'object' || Array.isArray(out.areas)) out.areas = {};
+  if (!out.reviewDays || typeof out.reviewDays !== 'object') out.reviewDays = {};
   if (!out.kids || typeof out.kids !== 'object' || Array.isArray(out.kids)) out.kids = { levels: {} };
   if (!out.kids.levels || typeof out.kids.levels !== 'object') out.kids.levels = {};
   if (!out.coach || !COACHES[out.coach]) out.coach = 'random';
@@ -1874,7 +1885,7 @@ function kidsQuestions(lv) {
       out.push({
         type: 'k_choice', kid: true, area: lv.area,
         item: { id: id, kid: true, jp: q.jp || '', read: q.read || '', kr: q.choices[q.a], tip: q.ex || '' },
-        label: q.label, big: q.big || '', opts: opts, answerId: 'o' + q.a,
+        label: q.label, big: q.big || '', opts: shuffle(opts), answerId: 'o' + q.a,
         answerText: q.choices[q.a], speak: q.listen ? (q.jp || '') : '', autoSpeak: !!q.listen
       });
     }
@@ -2367,7 +2378,14 @@ function submitAnswer() {
     if (isOk) P.unitStats[q.unitId].correct += 1;
   }
   areaRecord(areaOfQ(q), isOk);
+  const prevSrs = srsOf(it.id);
+  const wasDue = !!(q.isReview || (prevSrs && (prevSrs.nextReviewAt || '') <= dayKey(0)));
   const srs = srsReview(it.id, isOk);
+  if (wasDue) {
+    if (!P.reviewDays) P.reviewDays = {};
+    const tk = dayKey(0);
+    P.reviewDays[tk] = (P.reviewDays[tk] || 0) + 1;
+  }
 
   const fb = $('fbBar');
   const submitBtn = $('submitBtn');
@@ -2877,11 +2895,17 @@ function renderKids() {
 
   const box = $('kidsHiraBox');
   if (box) {
-    const got = HIRAGANA.filter(function (h) { return P.words.indexOf(h.id) >= 0; }).length;
+    /* LEVEL 1 실제 문항(あいうえお·かきくけこ·さしすせそ)만 칠해 준다 */
+    const lv1 = KIDS.levels[0];
+    const seen = P.kids.words || [];
+    const chars = (lv1.qs || []).map(function (q, i) {
+      return { jp: q.jp || '', done: seen.indexOf(lv1.id + 'q' + (i + 1)) >= 0 };
+    });
+    const got = chars.filter(function (c) { return c.done; }).length;
     box.innerHTML =
-      '<div style="font-weight:900;font-size:15px;">✏️ 지금까지 만난 히라가나 ' + got + ' / ' + HIRAGANA.length + '자</div>' +
-      '<div class="hira-chars">' + HIRAGANA.map(function (h) {
-        return '<div class="hira-char ' + (P.words.indexOf(h.id) >= 0 ? 'got' : '') + '">' + h.jp + '</div>';
+      '<div style="font-weight:900;font-size:15px;">✏️ LEVEL 1에서 만난 히라가나 ' + got + ' / ' + chars.length + '자</div>' +
+      '<div class="hira-chars">' + chars.map(function (c) {
+        return '<div class="hira-char ' + (c.done ? 'got' : '') + '">' + c.jp + '</div>';
       }).join('') + '</div>' +
       '<div style="font-size:12px;color:var(--muted);line-height:1.5;">LEVEL 1을 풀면 히라가나가 하나씩 칠해져요. LEVEL 2 가타카나도 같은 소리를 다른 모양으로 다시 만나는 놀이예요.</div>';
   }
@@ -2944,8 +2968,11 @@ function renderStats() {
 
     const acc = d.total ? Math.round(d.correct / d.total * 100) : 0;
     const srsKeys = Object.keys(d.srs || {});
-    const reviewed = srsKeys.filter(function (k) { return (d.srs[k].reps || 0) >= 2; }).length;
-    const reviewRate = srsKeys.length ? Math.round(reviewed / srsKeys.length * 100) : 0;
+    const dueLeft = srsKeys.filter(function (id) {
+      return ITEM_BY_ID[id] && (d.srs[id].nextReviewAt || '') <= dayKey(0);
+    }).length;
+    const dueDone = (d.reviewDays || {})[dayKey(0)] || 0;
+    const reviewRate = (dueDone + dueLeft) ? Math.round(dueDone / (dueDone + dueLeft) * 100) : null;
     const weak = AREAS.filter(function (a) {
       const s = d.areas && d.areas[a];
       return s && s.total >= 4 && (s.correct / s.total) < 0.75;
@@ -2971,7 +2998,7 @@ function renderStats() {
         '<div><span>총 학습시간</span><b>' + fmtDur(d.studySeconds) + '</b></div>' +
         '<div><span>정답률</span><b>' + (d.total ? acc + '%' : '—') + '</b></div>' +
         '<div><span>새로 배운 단어</span><b>' + d.words.length + '개</b></div>' +
-        '<div><span>복습 완료율</span><b>' + (srsKeys.length ? reviewRate + '%' : '—') + '</b></div>' +
+        '<div><span>복습 완료율</span><b>' + (reviewRate === null ? '—' : reviewRate + '%') + '</b></div>' +
         '<div><span>연속 학습일</span><b>' + d.streak + '일</b></div>' +
         '<div class="wide"><span>취약 영역 · 오늘 복습 ' + due + '개</span>' +
           '<div class="area-wrap">' +
@@ -2986,7 +3013,7 @@ function renderStats() {
 
   $('statsBody').innerHTML = rows +
     '<div class="stats-total">👨‍👩‍👧 가족 합계 · 이번 주 <b>' + fmtDur(famWeek) + '</b> · 누적 <b>' + fmtDur(famTotal) + '</b> · 문장 <b>' + famWords + '개</b></div>' +
-    '<div class="stats-total" style="margin-top:8px;">복습 완료율 = 배운 표현을 두 번 이상 다시 맞힌 비율이에요. 취약 영역은 4문제 이상 푼 영역의 정답률이 75% 미만일 때 표시됩니다.</div>';
+    '<div class="stats-total" style="margin-top:8px;">복습 완료율 = 오늘 예약된 복습을 해낸 비율(오늘 한 복습 ÷ 오늘 할 복습)이에요. 취약 영역은 4문제 이상 푼 영역의 정답률이 75% 미만일 때 표시됩니다.</div>';
 }
 
 /* =====================================================================
