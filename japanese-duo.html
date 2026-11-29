@@ -1551,7 +1551,7 @@ function renderQuestion() {
   } else if (q.type === 'situation') {
     const opts = q.choices.map(c =>
       '<button class="opt-btn" onclick="pickChoice(\'' + attr(c.id) + '\', this)">' + esc(c.jp) +
-      (showReading ? '<span class="opt-sub">[' + esc(c.read) + '] · ' + esc(c.kr) + '</span>' : '<span class="opt-sub">' + esc(c.kr) + '</span>') + '</button>').join('');
+      (showReading ? '<span class="opt-sub">[' + esc(c.read) + ']</span>' : '') + '</button>').join('');
     html +=
       '<div class="q-type">🧭 이런 상황이에요. 뭐라고 말할까요?</div>' +
       '<div class="q-box"><div class="q-sit">' + esc(it.sit) + '</div>' +
