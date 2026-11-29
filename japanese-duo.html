@@ -943,7 +943,7 @@ function coachRowHTML(key, kind, text, big) {
   const t = text || coachLine(key, kind);
   const src = coachVideoSrc(key, kind);
   const av = src
-    ? '<div class="coach-av" data-emoji="' + c.emoji + '"><video autoplay loop muted playsinline src="' + src + '"></video></div>'
+    ? '<div class="coach-av" data-emoji="' + c.emoji + '"><video autoplay loop muted playsinline preload="auto" src="' + src + '"></video></div>'
     : '<div class="coach-av" data-emoji="' + c.emoji + '">' + c.emoji + '</div>';
   return '<div class="coach-row' + (big ? ' coach-big' : '') + '">' + av +
     '<div class="coach-bubble pop"><b>' + esc(c.name) + ' 코치</b>' + esc(t) + '</div></div>';
@@ -952,6 +952,12 @@ function bindCoachVideos() {
   const list = document.querySelectorAll('#quizBody .coach-av video');
   for (let i = 0; i < list.length; i++) {
     const v = list[i];
+    v.muted = true;
+    v.playsInline = true;
+    try {
+      const pr = v.play();
+      if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+    } catch (e) {}
     v.addEventListener('error', function () {
       const av = v.parentElement;
       if (av) av.innerHTML = av.getAttribute('data-emoji') || '🙂';
@@ -2743,8 +2749,8 @@ function showSpeakBox(picked, turn) {
   const btn = $('submitBtn');
   if (btn) {
     btn.className = 'primary-btn purple';
-    btn.disabled = true;
-    btn.textContent = '다음 대화로 →';
+    btn.disabled = false;
+    btn.textContent = (currentRp.turnIdx + 1 < currentRp.rp.turns.length) ? '다음 대화로 →' : '대화 완료! 🏆';
   }
 }
 
