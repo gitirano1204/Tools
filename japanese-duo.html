@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#58cc02" />
-  <title>🇯🇵 여행 일본어 듀오</title>
+  <title>🇯🇵 여행 일본어 듀오 v2.0</title>
   <style>
     :root {
       --green: #58cc02;
@@ -15,8 +15,11 @@
       --red: #ff4b4b;
       --red-dark: #d93535;
       --gold: #ffc800;
+      --gold-dark: #d9a600;
       --purple: #ce82ff;
-      --bg: #f7f8fa;
+      --purple-dark: #a55eea;
+      --orange: #ff9600;
+      --bg: #f3f6fa;
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
@@ -40,25 +43,25 @@
       display: flex;
       flex-direction: column;
       background: var(--card);
-      box-shadow: 0 0 24px rgba(0,0,0,0.05);
+      box-shadow: 0 0 28px rgba(0,0,0,0.06);
     }
     header.topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-bottom: 2px solid var(--border);
       background: #fff;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
     }
     .brand a {
       text-decoration: none;
@@ -70,39 +73,42 @@
     .stats {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
     }
     .stat-pill {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       padding: 4px 8px;
       border-radius: 12px;
       background: #f3f4f6;
+      cursor: default;
     }
+    .stat-pill.clickable { cursor: pointer; }
     main {
       flex: 1;
-      padding: 16px;
+      padding: 14px 16px 28px;
       overflow-y: auto;
     }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
     }
     .tab-btn {
-      padding: 10px 6px;
+      padding: 9px 4px;
       border: 2px solid var(--border);
       border-bottom-width: 4px;
-      border-radius: 14px;
+      border-radius: 13px;
       background: #fff;
-      font-weight: 700;
-      font-size: 14px;
+      font-weight: 800;
+      font-size: 12.5px;
       color: var(--muted);
       cursor: pointer;
+      white-space: nowrap;
     }
     .tab-btn.active {
       border-color: var(--blue);
@@ -113,18 +119,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
+      padding: 9px 13px;
       background: #f9fafb;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 14px;
       margin-bottom: 14px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .switch {
       position: relative;
-      width: 46px;
-      height: 26px;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
     }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
@@ -132,50 +139,163 @@
       background: #d1d5db; border-radius: 999px; cursor: pointer; transition: .2s;
     }
     .slider:before {
-      content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px;
+      content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
       background: #fff; border-radius: 50%; transition: .2s;
     }
     .switch input:checked + .slider { background: var(--green); }
     .switch input:checked + .slider:before { transform: translateX(20px); }
 
-    .stage-list {
+    /* Zigzag Duolingo Path */
+    .path-wrap {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      align-items: center;
+      padding: 8px 0 24px;
+      position: relative;
     }
-    .stage-card {
+    .unit-banner {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      color: #fff;
+      font-weight: 800;
+      margin: 6px 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+    }
+    .unit-banner.u1 { background: linear-gradient(135deg, #58cc02, #3fb000); }
+    .unit-banner.u2 { background: linear-gradient(135deg, #1cb0f6, #0d8ecf); }
+    .unit-banner .ub-sub { font-size: 12px; font-weight: 600; opacity: 0.92; margin-top: 2px; }
+    .unit-banner .ub-prog {
+      background: rgba(255,255,255,0.22);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .node-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 22px;
+      position: relative;
+      width: 100%;
+    }
+    .node-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform .15s;
+    }
+    .node-btn {
+      width: 78px;
+      height: 74px;
+      border-radius: 50%;
+      border: none;
+      border-bottom: 7px solid var(--green-dark);
+      background: var(--green);
+      color: #fff;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 6px 14px rgba(88, 204, 2, 0.25);
+    }
+    .node-btn:active { transform: translateY(3px); border-bottom-width: 4px; }
+    .node-btn.done {
+      background: var(--gold);
+      border-bottom-color: var(--gold-dark);
+      box-shadow: 0 6px 14px rgba(255, 200, 0, 0.28);
+    }
+    .node-btn.next-up {
+      animation: pulseRing 2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(88, 204, 2, 0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(88, 204, 2, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(88, 204, 2, 0); }
+    }
+    .start-bubble {
+      background: #fff;
+      border: 2px solid var(--green);
+      color: var(--green-dark);
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      animation: bob 1.4s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .node-label {
+      margin-top: 7px;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-align: center;
+    }
+    .node-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 2px;
+    }
+    .node-check {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--gold-dark);
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--gold-dark);
+    }
+
+    /* Roleplay list */
+    .rp-card {
       border: 2px solid var(--border);
       border-bottom-width: 5px;
       border-radius: 18px;
       padding: 14px 16px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      transition: transform .08s;
       background: #fff;
     }
-    .stage-card:active { transform: translateY(2px); }
-    .stage-card.done { border-color: #bbf7d0; background: #f0fdf4; }
-    .stage-left { display: flex; align-items: center; gap: 12px; }
-    .stage-icon {
+    .rp-card:active { transform: translateY(2px); }
+    .rp-card.done { border-color: #d8b4fe; background: #faf5ff; }
+    .rp-left { display: flex; align-items: center; gap: 12px; }
+    .rp-icon {
       width: 48px; height: 48px; border-radius: 14px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 24px; background: #f3f4f6;
+      font-size: 25px; background: #f3e8ff;
     }
-    .stage-title { font-weight: 800; font-size: 16px; margin-bottom: 3px; }
-    .stage-sub { font-size: 13px; color: var(--muted); }
-    .stage-badge {
+    .rp-badge {
       font-weight: 800; font-size: 12px;
       padding: 6px 10px; border-radius: 999px;
-      background: var(--green); color: #fff; white-space: nowrap;
+      background: var(--purple-dark); color: #fff; white-space: nowrap;
     }
-    .stage-badge.retry { background: var(--blue); }
 
     /* Quiz screen */
     .quiz-head {
-      display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
     }
     .close-btn {
       background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; padding: 4px;
@@ -186,6 +306,21 @@
     .progress-bar {
       height: 100%; background: var(--green); width: 0%; transition: width .25s ease; border-radius: 999px;
     }
+    .combo-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff9600, #ff5e00);
+      color: #fff;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      animation: popIn .25s ease;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
     .q-type {
       font-size: 13px; font-weight: 800; color: var(--blue-dark); margin-bottom: 8px;
     }
@@ -193,12 +328,12 @@
       border: 2px solid var(--border);
       border-radius: 18px;
       padding: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: #fafafa;
     }
     .q-jp { font-size: 22px; font-weight: 800; line-height: 1.35; margin-bottom: 6px; }
     .q-ko-read { font-size: 16px; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
-    .q-kr { font-size: 19px; font-weight: 800; line-height: 1.4; }
+    .q-kr { font-size: 18px; font-weight: 800; line-height: 1.4; }
     .tts-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .tts-btn {
       border: 2px solid var(--border); border-bottom-width: 4px;
@@ -208,10 +343,10 @@
     }
     .tts-btn:active { transform: translateY(1px); }
 
-    .options { display: flex; flex-direction: column; gap: 10px; }
+    .options { display: flex; flex-direction: column; gap: 9px; }
     .opt-btn {
       text-align: left; width: 100%;
-      padding: 14px 16px;
+      padding: 13px 15px;
       border: 2px solid var(--border); border-bottom-width: 4px;
       border-radius: 16px; background: #fff;
       font-size: 15px; font-weight: 700; cursor: pointer;
@@ -224,20 +359,48 @@
 
     /* Tile builder */
     .answer-slot {
-      min-height: 58px; border: 2px dashed #cbd5e1; border-radius: 16px;
-      padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+      min-height: 56px; border: 2px dashed #cbd5e1; border-radius: 16px;
+      padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
       background: #f8fafc;
     }
     .tile-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .tile {
-      padding: 10px 14px; border: 2px solid var(--border); border-bottom-width: 4px;
+      padding: 9px 14px; border: 2px solid var(--border); border-bottom-width: 4px;
       border-radius: 12px; background: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
     }
     .tile.used { opacity: 0.25; pointer-events: none; }
 
+    /* Chat bubbles for Roleplay */
+    .chat-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bubble-npc {
+      align-self: flex-start;
+      max-width: 88%;
+      background: #f3f4f6;
+      border: 1.5px solid var(--border);
+      border-radius: 16px 16px 16px 4px;
+      padding: 12px 14px;
+    }
+    .bubble-me {
+      align-self: flex-end;
+      max-width: 85%;
+      background: #dcfce7;
+      border: 1.5px solid #86efac;
+      border-radius: 16px 16px 4px 16px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #166534;
+    }
+    .npc-name { font-size: 11px; font-weight: 800; color: var(--purple-dark); margin-bottom: 4px; }
+
     .feedback-bar {
-      margin-top: 16px; padding: 14px 16px; border-radius: 16px;
-      display: none; flex-direction: column; gap: 6px;
+      margin-top: 14px; padding: 13px 15px; border-radius: 16px;
+      display: none; flex-direction: column; gap: 5px;
     }
     .feedback-bar.ok { display: flex; background: #dcfce7; color: #166534; }
     .feedback-bar.bad { display: flex; background: #fee2e2; color: #991b1b; }
@@ -253,8 +416,17 @@
     .primary-btn:disabled { background: #d1d5db; border-bottom-color: #9ca3af; cursor: not-allowed; }
     .primary-btn.blue { background: var(--blue); border-bottom-color: var(--blue-dark); }
     .primary-btn.red { background: var(--red); border-bottom-color: var(--red-dark); }
+    .primary-btn.purple { background: var(--purple-dark); border-bottom-color: #7e22ce; }
 
     /* Phrasebook */
+    .stage-filter {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .filter-chip {
+      border: 1.5px solid var(--border); background: #fff; border-radius: 999px;
+      padding: 6px 11px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .filter-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
     .phrase-card {
       border: 1.5px solid var(--border); border-radius: 14px;
       padding: 12px 14px; margin-bottom: 10px; background: #fff;
@@ -281,28 +453,31 @@
       <span>🇯🇵 여행 일본어 듀오</span>
     </div>
     <div class="stats">
+      <div class="stat-pill clickable" id="soundToggleBtn" onclick="toggleSound()" title="효과음 켜기/끄기">🔊</div>
       <div class="stat-pill" title="연속 학습일">🔥 <span id="streakNum">0</span></div>
       <div class="stat-pill" title="누적 경험치">⚡ <span id="xpNum">0</span></div>
-      <div class="stat-pill" title="하트">❤️ <span id="heartNum">5</span></div>
+      <div class="stat-pill clickable" onclick="refillHeartsPrompt()" title="하트">❤️ <span id="heartNum">5</span></div>
     </div>
   </header>
 
   <main id="screenHome">
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('stages', this)">🎯 학습</button>
+      <button class="tab-btn" onclick="switchTab('roleplay', this)">💬 실전대화</button>
       <button class="tab-btn" onclick="switchTab('review', this)">🔁 오답 (<span id="wrongCount">0</span>)</button>
       <button class="tab-btn" onclick="switchTab('book', this)">📖 단어장</button>
     </div>
 
     <div class="toggle-row">
-      <span>한글 발음 표시 (히라가나 못 읽어도 OK!)</span>
+      <span>한글 발음 표시 (히라가나 몰라도 OK!)</span>
       <label class="switch">
         <input type="checkbox" id="showReadingToggle" checked onchange="toggleReading()" />
         <span class="slider"></span>
       </label>
     </div>
 
-    <div id="tabStages" class="stage-list"></div>
+    <div id="tabStages"></div>
+    <div id="tabRoleplay" style="display:none;"></div>
     <div id="tabReview" style="display:none;"></div>
     <div id="tabBook" style="display:none;"></div>
   </main>
@@ -320,111 +495,385 @@
 <script>
 const STAGES = [
   {
-    id: 'basic', icon: '👋', title: '1단계 · 인사 & 기본', sub: '부르기, 감사, 네/아니오',
+    id: 'basic', unit: 1, icon: '👋', title: '1단계 · 인사 & 기본', sub: '부르기, 감사, 거절, 기다림',
     items: [
       { id: 'b1', jp: 'すみません', read: '스미마센', kr: '저기요 / 죄송합니다', tokens: ['스미마센'], tip: '직원 부를 때, 길 비켜달라 할 때 만능!' },
       { id: 'b2', jp: 'ありがとうございます', read: '아리가토 고자이마스', kr: '감사합니다', tokens: ['아리가토', '고자이마스'], tip: '계산 끝날 때 웃으면서 한마디!' },
       { id: 'b3', jp: 'おはようございます', read: '오하요 고자이마스', kr: '안녕하세요 (아침)', tokens: ['오하요', '고자이마스'], tip: '호텔 조식당이나 아침 인사 기본!' },
-      { id: 'b4', jp: 'はい', read: '하이', kr: '네 (알겠습니다)', tokens: ['하이'], tip: '직원이 물어볼 때 고개 끄덕이며 하이!' },
-      { id: 'b5', jp: 'いいえ、だいじょうぶです', read: '이이에, 다이조부데스', kr: '아니요, 괜찮습니다', tokens: ['이이에', '다이조부데스'], tip: '봉투나 영수증 거절할 때도 아주 유용해요.' },
-      { id: 'b6', jp: 'ちょっと まって ください', read: '촛토 맛테 쿠다사이', kr: '잠시만 기다려 주세요', tokens: ['촛토', '맛테', '쿠다사이'], tip: '돈 꺼내거나 번역기 켤 때 딱!' }
+      { id: 'b4', jp: 'こんにちは', read: '콘니치와', kr: '안녕하세요 (낮)', tokens: ['콘니치와'], tip: '낮 시간 가게 들어갈 때 가볍게!' },
+      { id: 'b5', jp: 'はい', read: '하이', kr: '네 (알겠습니다)', tokens: ['하이'], tip: '직원이 물어볼 때 고개 끄덕이며 하이!' },
+      { id: 'b6', jp: 'いいえ、だいじょうぶです', read: '이이에, 다이조부데스', kr: '아니요, 괜찮습니다', tokens: ['이이에', '다이조부데스'], tip: '봉투나 영수증 거절할 때도 아주 유용해요.' },
+      { id: 'b7', jp: 'ちょっと まって ください', read: '촛토 맛테 쿠다사이', kr: '잠시만 기다려 주세요', tokens: ['촛토', '맛테', '쿠다사이'], tip: '돈 꺼내거나 번역기 켤 때 딱!' },
+      { id: 'b8', jp: 'わかりました', read: '와카리마시타', kr: '알겠습니다', tokens: ['와카리마시타'], tip: '직원 안내를 이해했을 때 자연스럽게!' }
     ]
   },
   {
-    id: 'food', icon: '🍜', title: '2단계 · 식당 & 주문', sub: '주문하기, 물, 계산하기',
+    id: 'food', unit: 1, icon: '🍜', title: '2단계 · 식당 & 라멘집', sub: '인원수, 주문, 물, 계산',
     items: [
-      { id: 'f1', jp: 'これ ください', read: '코레 쿠다사이', kr: '이거 주세요', tokens: ['코레', '쿠다사이'], tip: '메뉴판 손가락으로 짚고 말하면 끝!' },
-      { id: 'f2', jp: 'おかいけい おねがいします', read: '오카이케이 오네가이시마스', kr: '계산 부탁합니다', tokens: ['오카이케이', '오네가이시마스'], tip: '다 먹고 자리나 카운터에서 계산할 때!' },
+      { id: 'f1', jp: 'ふたりです', read: '후타리데스', kr: '두 명입니다', tokens: ['후타리', '데스'], tip: '식당 입장 시 손가락 2개 + 후타리데스! (4명은 요닌데스)' },
+      { id: 'f2', jp: 'これ ください', read: '코레 쿠다사이', kr: '이거 주세요', tokens: ['코레', '쿠다사이'], tip: '메뉴판 손가락으로 짚고 말하면 끝!' },
       { id: 'f3', jp: 'おすすめは なんですか', read: '오스스메와 난데스카', kr: '추천 메뉴가 뭐예요?', tokens: ['오스스메와', '난데스카'], tip: '뭐 먹을지 고민될 때 실패 없는 질문!' },
-      { id: 'f4', jp: 'おみず ください', read: '오미즈 쿠다사이', kr: '물 좀 주세요', tokens: ['오미즈', '쿠다사이'], tip: '일본 식당은 물 셀프인 곳도 많아요.' },
-      { id: 'f5', jp: 'おいしいです！', read: '오이시이데스!', kr: '맛있어요!', tokens: ['오이시이데스'], tip: '사장님 미소 짓게 만드는 마법의 한마디.' },
-      { id: 'f6', jp: 'ごちそうさまでした', read: '고치소우사마데시타', kr: '잘 먹었습니다', tokens: ['고치소우사마', '데시타'], tip: '나올 때 말하면 진짜 일본 여행 고수 느낌!' }
+      { id: 'f4', jp: 'おみず ください', read: '오미즈 쿠다사이', kr: '물 좀 주세요', tokens: ['오미즈', '쿠다사이'], tip: '일본 식당은 얼음물을 기본으로 주는 곳이 많아요.' },
+      { id: 'f5', jp: 'おいしいです！', read: '오이시이데스!', kr: '맛있어요!', tokens: ['오이시이', '데스'], tip: '사장님 미소 짓게 만드는 마법의 한마디.' },
+      { id: 'f6', jp: 'おかいけい おねがいします', read: '오카이케이 오네가이시마스', kr: '계산 부탁합니다', tokens: ['오카이케이', '오네가이시마스'], tip: '다 먹고 자리나 카운터에서 계산할 때!' },
+      { id: 'f7', jp: 'ごちそうさまでした', read: '고치소우사마데시타', kr: '잘 먹었습니다', tokens: ['고치소우사마', '데시타'], tip: '나올 때 말하면 진짜 일본 여행 고수 느낌!' },
+      { id: 'f8', jp: 'かんこくごの メニュー ありますか', read: '칸코쿠고노 메뉴 아리마스카', kr: '한국어 메뉴판 있나요?', tokens: ['칸코쿠고노 메뉴', '아리마스카'], tip: '후쿠오카 식당엔 한국어 메뉴판 있는 곳이 많아요!' }
     ]
   },
   {
-    id: 'shop', icon: '🛍️', title: '3단계 · 쇼핑 & 편의점', sub: '가격, 봉투, 카드, 면세',
+    id: 'cafe', unit: 1, icon: '🍺', title: '3단계 · 이자카야 & 카페', sub: '생맥주, 포장, 얼음, 좌석',
+    items: [
+      { id: 'c1', jp: 'なまビール ふたつ ください', read: '나마비루 후타쓰 쿠다사이', kr: '생맥주 두 잔 주세요', tokens: ['나마비루', '후타쓰', '쿠다사이'], tip: '한 잔은 히토쓰, 두 잔은 후타쓰!' },
+      { id: 'c2', jp: 'アイスコーヒー ひとつ ください', read: '아이스코히 히토쓰 쿠다사이', kr: '아이스 커피 한 잔 주세요', tokens: ['아이스코히', '히토쓰', '쿠다사이'], tip: '카페 주문 기본 공식!' },
+      { id: 'c3', jp: 'テイクアウト おねがいします', read: '테이쿠아우토 오네가이시마스', kr: '포장(테이크아웃) 해주세요', tokens: ['테이쿠아우토', '오네가이시마스'], tip: '매장 식사보다 테이크아웃이 세금 8%로 더 싸요!' },
+      { id: 'c4', jp: 'こおり なしで おねがいします', read: '코오리 나시데 오네가이시마스', kr: '얼음 빼고 주세요', tokens: ['코오리 나시데', '오네가이시마스'], tip: '애들 음료나 추울 때 얼음 뺄 때 유용해요.' },
+      { id: 'c5', jp: 'きんえんせき ありますか', read: '킨엔세키 아리마스카', kr: '금연석 있나요?', tokens: ['킨엔세키', '아리마스카'], tip: '일본 이자카야/카페는 흡연 가능한 곳이 아직 있어요.' },
+      { id: 'c6', jp: 'ちゅうもん おねがいします', read: '츄몬 오네가이시마스', kr: '주문할게요', tokens: ['츄몬', '오네가이시마스'], tip: '벨이 없는 가게에서 손 들면서 한마디!' },
+      { id: 'c7', jp: 'レシート ください', read: '레시토 쿠다사이', kr: '영수증 주세요', tokens: ['레시토', '쿠다사이'], tip: '가계부 정리나 면세 확인용 영수증!' }
+    ]
+  },
+  {
+    id: 'shop', unit: 1, icon: '🏪', title: '4단계 · 편의점 & 결제', sub: '가격, 봉투, 데우기, 카드',
     items: [
       { id: 's1', jp: 'いくらですか', read: '이쿠라데스카', kr: '얼마예요?', tokens: ['이쿠라', '데스카'], tip: '가격표 안 보일 때 물건 들고 물어보기!' },
       { id: 's2', jp: 'ふくろ いりません', read: '후쿠로 이리마센', kr: '봉투 필요 없어요', tokens: ['후쿠로', '이리마센'], tip: '직원이 "후쿠로 이리마스카?" 물으면 이렇게 답해요!' },
-      { id: 's3', jp: 'カード つかえますか', read: '카도 쓰카에마스카', kr: '카드 쓸 수 있나요?', tokens: ['카도', '쓰카에마스카'], tip: '현금만 받는 라멘집/시장에서 필수 확인!' },
-      { id: 's4', jp: 'めんぜい できますか', read: '멘제이 데키마스카', kr: '면세 되나요?', tokens: ['멘제이', '데키마스카'], tip: '드럭스토어·돈키호테 5,500엔 이상일 때 여권 챙기기!' },
-      { id: 's5', jp: 'ふくろ おねがいします', read: '후쿠로 오네가이시마스', kr: '봉투 주세요', tokens: ['후쿠로', '오네가이시마스'], tip: '편의점 비닐봉투는 3~5엔 유료예요.' },
-      { id: 's6', jp: 'もう いちど おねがいします', read: '모우 이치도 오네가이시마스', kr: '다시 한 번 말해 주세요', tokens: ['모우 이치도', '오네가이시마스'], tip: '일본어가 너무 빠를 때 침착하게 쓰기!' }
+      { id: 's3', jp: 'ふくろ おねがいします', read: '후쿠로 오네가이시마스', kr: '봉투 주세요', tokens: ['후쿠로', '오네가이시마스'], tip: '편의점 비닐봉투는 3~5엔 유료예요.' },
+      { id: 's4', jp: 'あたためて ください', read: '아타타메테 쿠다사이', kr: '데워 주세요', tokens: ['아타타메테', '쿠다사이'], tip: '도시락 살 때 직원이 "아타타메마스카?" 물으면 하이! 해도 돼요.' },
+      { id: 's5', jp: 'おはし ください', read: '오하시 쿠다사이', kr: '젓가락 주세요', tokens: ['오하시', '쿠다사이'], tip: '숙소에서 야식 먹을 때 꼭 챙기기! (스푼은 스프운)' },
+      { id: 's6', jp: 'カード つかえますか', read: '카도 쓰카에마스카', kr: '카드 쓸 수 있나요?', tokens: ['카도', '쓰카에마스카'], tip: '현금만 받는 라멘집/시장에서 필수 확인!' },
+      { id: 's7', jp: 'いっかつばらいで おねがいします', read: '잇카쓰바라이데 오네가이시마스', kr: '일시불로 해주세요', tokens: ['잇카쓰바라이데', '오네가이시마스'], tip: '카드 결제 시 할부 여부 물으면 "잇카쓰!"' },
+      { id: 's8', jp: 'もう いちど おねがいします', read: '모우 이치도 오네가이시마스', kr: '다시 한 번 말해 주세요', tokens: ['모우 이치도', '오네가이시마스'], tip: '일본어가 너무 빠를 때 침착하게 쓰기!' }
     ]
   },
   {
-    id: 'move', icon: '🚃', title: '4단계 · 길찾기 & 교통', sub: '역, 화장실, 방향 묻기',
+    id: 'donki', unit: 2, icon: '🐧', title: '5단계 · 돈키호테 & 쇼핑', sub: '면세, 새상품, 사이즈, 선물',
+    items: [
+      { id: 'd1', jp: 'めんぜい できますか', read: '멘제이 데키마스카', kr: '면세 되나요?', tokens: ['멘제이', '데키마스카'], tip: '드럭스토어·돈키호테 5,500엔 이상일 때 여권 챙기기!' },
+      { id: 'd2', jp: 'めんぜい カウンターは どこですか', read: '멘제이 카운타와 도코데스카', kr: '면세 카운터가 어디예요?', tokens: ['멘제이 카운타와', '도코데스카'], tip: '돈키호테는 일반 계산대랑 면세 줄이 다른 경우가 많아요!' },
+      { id: 'd3', jp: 'あたらしいもの ありますか', read: '아타라시이모노 아리마스카', kr: '새 상품 있나요?', tokens: ['아타라시이모노', '아리마스카'], tip: '진열된 마지막 상품 말고 창고 새 제품 원할 때!' },
+      { id: 'd4', jp: 'べつの サイズ ありますか', read: '베쓰노 사이즈 아리마스카', kr: '다른 사이즈 있나요?', tokens: ['베쓰노 사이즈', '아리마스카'], tip: '옷이나 신발 살 때 필수!' },
+      { id: 'd5', jp: 'しちゃく しても いいですか', read: '시챠쿠 시테모 이이데스카', kr: '입어 봐도 될까요?', tokens: ['시챠쿠 시테모', '이이데스카'], tip: '피팅룸 들어가기 전에 직원에게!' },
+      { id: 'd6', jp: 'プレゼントよう に できますか', read: '푸레젠토요니 데키마스카', kr: '선물용 포장 되나요?', tokens: ['푸레젠토요니', '데키마스카'], tip: '지인 선물 살 때 예쁘게 포장 부탁하기!' },
+      { id: 'd7', jp: 'これ だけ ください', read: '코레 다케 쿠다사이', kr: '이것만 주세요', tokens: ['코레 다케', '쿠다사이'], tip: '더 고를 게 없을 때 깔끔하게 마무리!' }
+    ]
+  },
+  {
+    id: 'move', unit: 2, icon: '🚃', title: '6단계 · 길찾기 & 교통', sub: '화장실, 역, 직진, 내리기',
     items: [
       { id: 'm1', jp: 'トイレは どこですか', read: '토이레와 도코데스카', kr: '화장실이 어디예요?', tokens: ['토이레와', '도코데스카'], tip: '어디서든 가장 급하게 쓰는 표현 1위!' },
       { id: 'm2', jp: 'えきは どこですか', read: '에키와 도코데스카', kr: '역이 어디예요?', tokens: ['에키와', '도코데스카'], tip: '하카타역은 "하카타에키와 도코데스카?"' },
       { id: 'm3', jp: 'まっすぐ いって ください', read: '마쓰구 잇테 쿠다사이', kr: '쭉 직진해 주세요', tokens: ['마쓰구', '잇테 쿠다사이'], tip: '택시 기사님한테 직진 요청할 때!' },
       { id: 'm4', jp: 'みぎ / ひだり', read: '미기 / 히다리', kr: '오른쪽 / 왼쪽', tokens: ['미기', '히다리'], tip: '길 안내 들을 때 방향 단어 두 개만 기억!' },
       { id: 'm5', jp: 'ここで おります', read: '코코데 오리마스', kr: '여기서 내립니다', tokens: ['코코데', '오리마스'], tip: '택시나 버스에서 내릴 때 한마디!' },
-      { id: 'm6', jp: 'とおいですか', read: '토오이데스카', kr: '먼가요?', tokens: ['토오이', '데스카'], tip: '걸어갈 만한 거리인지 물을 때 좋아요.' }
+      { id: 'm6', jp: 'とおいですか', read: '토오이데스카', kr: '먼가요?', tokens: ['토오이', '데스카'], tip: '걸어갈 만한 거리인지 물을 때 좋아요.' },
+      { id: 'm7', jp: 'あるいて いけますか', read: '아루이테 이케마스카', kr: '걸어서 갈 수 있나요?', tokens: ['아루이테', '이케마스카'], tip: '구글맵 보기 애매할 때 현지인에게 바로 묻기!' },
+      { id: 'm8', jp: 'きっぷ うりばは どこですか', read: '킵푸 우리바와 도코데스카', kr: '매표소가 어디예요?', tokens: ['킵푸 우리바와', '도코데스카'], tip: '기차나 특급열차 표 살 때!' }
     ]
   },
   {
-    id: 'hotel', icon: '🏨', title: '5단계 · 호텔 & 긴급', sub: '체크인, 사진, 도움 요청',
+    id: 'hotel', unit: 2, icon: '🏨', title: '7단계 · 호텔 & 숙소', sub: '체크인, 짐보관, 와이파이, 사진',
     items: [
       { id: 'h1', jp: 'チェックイン おねがいします', read: '체크인 오네가이시마스', kr: '체크인 부탁합니다', tokens: ['체크인', '오네가이시마스'], tip: '여권이랑 예약 바우처 같이 보여주면 끝!' },
-      { id: 'h2', jp: 'にもつを あずけられますか', read: '니모쓰오 아즈케라레마스카', kr: '짐을 맡길 수 있나요?', tokens: ['니모쓰오', '아즈케라레마스카'], tip: '체크인 전·체크아웃 후 짐 보관 요청!' },
-      { id: 'h3', jp: 'しゃしんを とっても いいですか', read: '샤신오 톳테모 이이데스카', kr: '사진 찍어도 될까요?', tokens: ['샤신오', '톳테모 이이데스카'], tip: '매장이나 음식 사진 찍기 전 매너!' },
-      { id: 'h4', jp: 'かんこくごの メニュー ありますか', read: '칸코쿠고노 메뉴 아리마스카', kr: '한국어 메뉴판 있나요?', tokens: ['칸코쿠고노 메뉴', '아리마스카'], tip: '후쿠오카 식당엔 한국어 메뉴판 있는 곳이 많아요!' },
-      { id: 'h5', jp: 'たすけて ください', read: '타스케테 쿠다사이', kr: '도와주세요!', tokens: ['타스케테', '쿠다사이'], tip: '위급할 때 큰 소리로!' },
-      { id: 'h6', jp: 'かんこくじんです', read: '칸코쿠진데스', kr: '한국 사람입니다', tokens: ['칸코쿠진', '데스'], tip: '일본어를 못할 때 자연스럽게 알리기 좋아요.' }
+      { id: 'h2', jp: 'チェックアウト おねがいします', read: '체크아우토 오네가이시마스', kr: '체크아웃 부탁합니다', tokens: ['체크아우토', '오네가이시마스'], tip: '카드키 반납하면서 한마디!' },
+      { id: 'h3', jp: 'にもつを あずけられますか', read: '니모쓰오 아즈케라레마스카', kr: '짐을 맡길 수 있나요?', tokens: ['니모쓰오', '아즈케라레마스카'], tip: '체크인 전·체크아웃 후 짐 보관 요청!' },
+      { id: 'h4', jp: 'Wi-Fiの パスワードは なんですか', read: '와이파이노 파스와도와 난데스카', kr: '와이파이 비밀번호가 뭐예요?', tokens: ['와이파이노 파스와도와', '난데스카'], tip: '방에 안내문이 안 보일 때 프런트에서!' },
+      { id: 'h5', jp: 'しゃしんを とっても いいですか', read: '샤신오 톳테모 이이데스카', kr: '사진 찍어도 될까요?', tokens: ['샤신오', '톳테모 이이데스카'], tip: '매장이나 음식 사진 찍기 전 매너!' },
+      { id: 'h6', jp: 'タオルを もう ひとつ ください', read: '타오루오 모우 히토쓰 쿠다사이', kr: '수건 하나 더 주세요', tokens: ['타오루오', '모우 히토쓰 쿠다사이'], tip: '가족 여행 시 수건 부족할 때!' },
+      { id: 'h7', jp: 'かんこくじんです', read: '칸코쿠진데스', kr: '한국 사람입니다', tokens: ['칸코쿠진', '데스'], tip: '일본어를 못할 때 자연스럽게 알리기 좋아요.' }
+    ]
+  },
+  {
+    id: 'med', unit: 2, icon: '💊', title: '8단계 · 약국 & 긴급', sub: '약, 통증, 분실, 도움 요청',
+    items: [
+      { id: 'e1', jp: 'かぜぐすり ください', read: '카제구스리 쿠다사이', kr: '감기약 주세요', tokens: ['카제구스리', '쿠다사이'], tip: '드럭스토어 약사 코너에서 바로!' },
+      { id: 'e2', jp: 'あたまが いたいです', read: '아타마가 이타이데스', kr: '머리가 아파요', tokens: ['아타마가', '이타이데스'], tip: '배가 아플 땐 "오나카가 이타이데스"!' },
+      { id: 'e3', jp: 'おなかが いたいです', read: '오나카가 이타이데스', kr: '배가 아파요', tokens: ['오나카가', '이타이데스'], tip: '과식하거나 물갈이할 때 위장약 요청용!' },
+      { id: 'e4', jp: 'ばんそうこう ありますか', read: '반소우코우 아리마스카', kr: '반창고 있나요?', tokens: ['반소우코우', '아리마스카'], tip: '많이 걸어서 발 까졌을 때 필수!' },
+      { id: 'e5', jp: 'シップ ありますか', read: '십푸 아리마스카', kr: '파스 있나요?', tokens: ['십푸', '아리마스카'], tip: '일본 여행 필수 쇼핑템이자 피로 회복템 동전파스!' },
+      { id: 'e6', jp: 'パスポートを なくしました', read: '파스포토오 나쿠시마시타', kr: '여권을 잃어버렸어요', tokens: ['파스포토오', '나쿠시마시타'], tip: '가까운 파출소(코방)나 호텔 프런트에 바로 알리기!' },
+      { id: 'e7', jp: 'たすけて ください', read: '타스케테 쿠다사이', kr: '도와주세요!', tokens: ['타스케테', '쿠다사이'], tip: '위급할 때 큰 소리로!' }
+    ]
+  }
+];
+
+const ROLEPLAYS = [
+  {
+    id: 'rp_conv', icon: '🏪', title: '편의점 계산대 3턴 챌린지', sub: '봉투 · 도시락 데우기 · 카드 결제',
+    turns: [
+      {
+        npc: 'いらっしゃいませ！ おべんとう あたためますか？',
+        read: '이랏샤이마세! 오벤토우 아타타메마스카?',
+        kr: '어서 오세요! 도시락 데워 드릴까요?',
+        choices: [
+          { jp: 'はい、おねがいします', read: '하이, 오네가이시마스', kr: '네, 부탁합니다', ok: true },
+          { jp: 'チェックイン おねがいします', read: '체크인 오네가이시마스', kr: '체크인 부탁합니다', ok: false },
+          { jp: 'トイレは どこですか', read: '토이레와 도코데스카', kr: '화장실이 어디예요?', ok: false }
+        ],
+        tip: '도시락 데우기 질문엔 "하이, 오네가이시마스!"가 정답!'
+      },
+      {
+        npc: 'ふくろは ごりようですか？ (5えん)',
+        read: '후쿠로와 고리요우데스카?',
+        kr: '봉투 필요하신가요? (유료 5엔)',
+        choices: [
+          { jp: 'いいえ、ふくろ いりません', read: '이이에, 후쿠로 이리마센', kr: '아니요, 봉투 필요 없어요', ok: true },
+          { jp: 'おみず ください', read: '오미즈 쿠다사이', kr: '물 좀 주세요', ok: false },
+          { jp: 'おいしいです', read: '오이시이데스', kr: '맛있어요', ok: false }
+        ],
+        tip: '가방이 있거나 손에 들 거면 "후쿠로 이리마센!"'
+      },
+      {
+        npc: 'おしはらい ほうほうは いかがなさいますか？',
+        read: '오시하라이 호우호우와 이카가나사이마스카?',
+        kr: '결제는 어떻게 하시겠어요?',
+        choices: [
+          { jp: 'カード つかえますか？', read: '카도 쓰카에마스카?', kr: '카드 쓸 수 있나요?', ok: true },
+          { jp: 'まっすぐ いって ください', read: '마쓰구 잇테 쿠다사이', kr: '쭉 직진해 주세요', ok: false },
+          { jp: 'かぜぐすり ください', read: '카제구스리 쿠다사이', kr: '감기약 주세요', ok: false }
+        ],
+        tip: '신용카드/트래블월렛 카드 쓰려면 "카도!" 하고 보여주면 끝!'
+      }
+    ]
+  },
+  {
+    id: 'rp_ramen', icon: '🍜', title: '라멘·이자카야 주문 챌린지', sub: '인원수 · 메뉴 추천 · 계산',
+    turns: [
+      {
+        npc: 'いらっしゃいませ！ なんめいさまですか？',
+        read: '이랏샤이마세! 난메이사마데스카?',
+        kr: '어서 오세요! 몇 분이세요?',
+        choices: [
+          { jp: 'ふたりです', read: '후타리데스', kr: '두 명입니다', ok: true },
+          { jp: 'いくらですか', read: '이쿠라데스카', kr: '얼마예요?', ok: false },
+          { jp: 'めんぜい できますか', read: '멘제이 데키마스카', kr: '면세 되나요?', ok: false }
+        ],
+        tip: '두 명은 후타리데스, 세 명은 산닌데스, 네 명은 요닌데스!'
+      },
+      {
+        npc: 'ごちゅうもんは おきまりですか？',
+        read: '고츄몬와 오키마리데스카?',
+        kr: '주문하시겠어요?',
+        choices: [
+          { jp: 'おすすめは なんですか？', read: '오스스메와 난데스카?', kr: '추천 메뉴가 뭐예요?', ok: true },
+          { jp: 'パスポートを なくしました', read: '파스포토오 나쿠시마시타', kr: '여권을 잃어버렸어요', ok: false },
+          { jp: 'ここで おります', read: '코코데 오리마스', kr: '여기서 내립니다', ok: false }
+        ],
+        tip: '추천 메뉴를 물은 뒤 "코레 쿠다사이"로 주문하면 완벽!'
+      },
+      {
+        npc: 'おまちどおさま！ ほかになにか ございますか？',
+        read: '오마치도오사마! 호카니 나니카 고자이마스카?',
+        kr: '기다리셨죠! 더 필요하신 게 있나요?',
+        choices: [
+          { jp: 'おみず ください', read: '오미즈 쿠다사이', kr: '물 좀 주세요', ok: true },
+          { jp: 'チェックアウト おねがいします', read: '체크아우토 오네가이시마스', kr: '체크아웃 부탁합니다', ok: false },
+          { jp: 'えきは どこですか', read: '에키와 도코데스카', kr: '역이 어디예요?', ok: false }
+        ],
+        tip: '물이나 젓가락이 필요할 때 망설이지 말고 말하기!'
+      }
+    ]
+  },
+  {
+    id: 'rp_donki', icon: '🐧', title: '돈키호테 면세 쇼핑 챌린지', sub: '면세 카운터 · 새상품 · 일시불',
+    turns: [
+      {
+        npc: 'いらっしゃいませ！ なにか おさがしですか？',
+        read: '이랏샤이마세! 나니카 오사가시데스카?',
+        kr: '어서 오세요! 찾으시는 게 있나요?',
+        choices: [
+          { jp: 'シップ ありますか？', read: '십푸 아리마스카?', kr: '파스 있나요?', ok: true },
+          { jp: 'なまビール ふたつ ください', read: '나마비루 후타쓰 쿠다사이', kr: '생맥주 두 잔 주세요', ok: false },
+          { jp: 'みぎ / ひだり', read: '미기 / 히다리', kr: '오른쪽 / 왼쪽', ok: false }
+        ],
+        tip: '파스(십푸)나 감기약(카제구스리) 코너 찾을 때 딱!'
+      },
+      {
+        npc: '5,500えん いじょうなので めんぜい できますよ。',
+        read: '고센고햐쿠엔 이죠나노데 멘제이 데키마스요.',
+        kr: '5,500엔 이상이라 면세 가능해요.',
+        choices: [
+          { jp: 'めんぜい カウンターは どこですか？', read: '멘제이 카운타와 도코데스카?', kr: '면세 카운터가 어디예요?', ok: true },
+          { jp: 'あたためて ください', read: '아타타메테 쿠다사이', kr: '데워 주세요', ok: false },
+          { jp: 'ごちそうさまでした', read: '고치소우사마데시타', kr: '잘 먹었습니다', ok: false }
+        ],
+        tip: '여권을 꺼내 들고 면세 카운터 위치를 물어보세요!'
+      },
+      {
+        npc: 'クレジットカードは 1かいで よろしいですか？',
+        read: '쿠레짓토카도와 잇카이데 요로시이데스카?',
+        kr: '신용카드 일시불로 해드릴까요?',
+        choices: [
+          { jp: 'はい、いっかつばらいで おねがいします', read: '하이, 잇카쓰바라이데 오네가이시마스', kr: '네, 일시불로 해주세요', ok: true },
+          { jp: 'たすけて ください', read: '타스케테 쿠다사이', kr: '도와주세요!', ok: false },
+          { jp: 'きんえんせき ありますか', read: '킨엔세키 아리마스카', kr: '금연석 있나요?', ok: false }
+        ],
+        tip: '일본 카드 결제는 대부분 일시불(잇카쓰바라이)입니다!'
+      }
+    ]
+  },
+  {
+    id: 'rp_hotel', icon: '🏨', title: '호텔 체크인 & 짐 보관 챌린지', sub: '체크인 · 짐 보관 · 와이파이',
+    turns: [
+      {
+        npc: 'ホテルへ ようこそ！ どのような ごようけんですか？',
+        read: '호테루에 요우코소! 도노요우나 고요우켄데스카?',
+        kr: '호텔에 오신 걸 환영합니다! 어떤 용무신가요?',
+        choices: [
+          { jp: 'チェックイン おねがいします', read: '체크인 오네가이시마스', kr: '체크인 부탁합니다', ok: true },
+          { jp: 'これ だけ ください', read: '코레 다케 쿠다사이', kr: '이것만 주세요', ok: false },
+          { jp: 'おはし ください', read: '오하시 쿠다사이', kr: '젓가락 주세요', ok: false }
+        ],
+        tip: '도착하자마자 여권 주면서 체크인 오네가이시마스!'
+      },
+      {
+        npc: '15じから おへやに はいれます。それまで おにもつは…',
+        read: '주고지카라 오헤야니 하이레마스.',
+        kr: '오후 3시부터 입실 가능해요. 그전까지 짐은…',
+        choices: [
+          { jp: 'にもつを あずけられますか？', read: '니모쓰오 아즈케라레마스카?', kr: '짐을 맡길 수 있나요?', ok: true },
+          { jp: 'おかいけい おねがいします', read: '오카이케이 오네가이시마스', kr: '계산 부탁합니다', ok: false },
+          { jp: 'あたまが いたいです', read: '아타마가 이타이데스', kr: '머리가 아파요', ok: false }
+        ],
+        tip: '짐 맡기면 번호표를 주니 사진 찍어 두면 안전해요!'
+      },
+      {
+        npc: 'はい、おあずかりします！ なにか しつもんは ありますか？',
+        read: '하이, 오아즈카리시마스! 나니카 시쓰몬와 아리마스카?',
+        kr: '네, 맡아 드리겠습니다! 더 궁금한 점 있나요?',
+        choices: [
+          { jp: 'Wi-Fiの パスワードは なんですか？', read: '와이파이노 파스와도와 난데스카?', kr: '와이파이 비밀번호가 뭐예요?', ok: true },
+          { jp: 'テイクアウト おねがいします', read: '테이쿠아우토 오네가이시마스', kr: '포장해 주세요', ok: false },
+          { jp: 'ここで おります', read: '코코데 오리마스', kr: '여기서 내립니다', ok: false }
+        ],
+        tip: '로비 와이파이 물어보고 가볍게 외출하면 완벽!'
+      }
     ]
   }
 ];
 
 const ALL_ITEMS = STAGES.flatMap(s => s.items.map(it => ({ ...it, stageId: s.id, stageTitle: s.title })));
 
-const STORAGE_KEY = 'pikl_jp_duo_v1';
+const STORAGE_KEY = 'pikl_jp_duo_v2';
+const LEGACY_KEY = 'pikl_jp_duo_v1';
 let state = loadState();
 let showReading = state.showReading !== false;
+let soundOn = state.soundOn !== false;
 let currentQuiz = null;
+let currentRp = null;
+let bookFilter = 'all';
+let audioCtx = null;
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) return JSON.parse(raw);
+    const oldRaw = localStorage.getItem(LEGACY_KEY);
+    if (oldRaw) {
+      const old = JSON.parse(oldRaw);
+      return {
+        xp: old.xp || 0,
+        streak: old.streak || 0,
+        lastDate: old.lastDate || '',
+        completedStages: old.completedStages || [],
+        completedRoleplays: [],
+        wrongIds: old.wrongIds || [],
+        hearts: 5,
+        showReading: old.showReading !== false,
+        soundOn: true
+      };
+    }
   } catch (e) {}
-  return { xp: 0, streak: 0, lastDate: '', completedStages: [], wrongIds: [], showReading: true };
+  return { xp: 0, streak: 0, lastDate: '', completedStages: [], completedRoleplays: [], wrongIds: [], hearts: 5, showReading: true, soundOn: true };
 }
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function playTone(type) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const playNote = (freq, start, dur, wave = 'sine', vol = 0.14) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, now + start);
+      gain.gain.setValueAtTime(vol, now + start);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + start);
+      osc.stop(now + start + dur);
+    };
+    if (type === 'ok') {
+      playNote(523.25, 0, 0.12, 'triangle', 0.16);
+      playNote(659.25, 0.08, 0.18, 'triangle', 0.18);
+    } else if (type === 'bad') {
+      playNote(260, 0, 0.14, 'sawtooth', 0.09);
+      playNote(195, 0.12, 0.22, 'sawtooth', 0.09);
+    } else if (type === 'tap') {
+      playNote(480, 0, 0.05, 'sine', 0.07);
+    } else if (type === 'win') {
+      playNote(523.25, 0, 0.12, 'triangle', 0.15);
+      playNote(659.25, 0.1, 0.12, 'triangle', 0.15);
+      playNote(783.99, 0.2, 0.14, 'triangle', 0.16);
+      playNote(1046.5, 0.32, 0.32, 'triangle', 0.18);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  state.soundOn = soundOn;
+  saveState();
+  renderTopbar();
+  if (soundOn) playTone('tap');
+}
+
+function refillHeartsPrompt() {
+  if (state.hearts >= 5) {
+    alert('하트가 이미 가득 차 있어요! (5 / 5 ❤️)');
+    return;
+  }
+  state.hearts = 5;
+  saveState();
+  renderTopbar();
+  playTone('win');
 }
 
 function todayStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
+
 function recordStudyToday() {
-  const today = todayStr();
-  if (state.lastDate === today) return;
-  const y = new Date(); y.setDate(y.getDate() - 1);
-  const yStr = `${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;
-  state.streak = (state.lastDate === yStr) ? (state.streak + 1) : 1;
-  state.lastDate = today;
-  saveState();
+  const t = todayStr();
+  if (state.lastDate !== t) {
+    const yesterday = new Date(Date.now() - 86400000);
+    const yStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth()+1).padStart(2,'0')}-${String(yesterday.getDate()).padStart(2,'0')}`;
+    state.streak = (state.lastDate === yStr) ? (state.streak + 1) : 1;
+    state.lastDate = t;
+    saveState();
+  }
 }
 
 function speakJP(text, rate = 1.0) {
-  if (!('speechSynthesis' in window)) {
-    alert('이 브라우저에서는 음성 재생을 지원하지 않아요.');
-    return;
-  }
+  if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'ja-JP';
   u.rate = rate;
-  const voices = window.speechSynthesis.getVoices();
-  const jpVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
-  const female = jpVoices.find(v => /kyoko|nanami|haruka|ayumi|o-ren|female|여성/i.test(v.name));
+  const voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+  const female = voices.find(v => /female|kyoko|o-ren|haruka|nanami|sayaka|ayumi|mizuki|google/i.test(v.name));
   if (female) u.voice = female;
-  else if (jpVoices[0]) u.voice = jpVoices[0];
+  else if (voices[0]) u.voice = voices[0];
   window.speechSynthesis.speak(u);
 }
+
 if ('speechSynthesis' in window) {
+  window.speechSynthesis.getVoices();
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
@@ -436,63 +885,136 @@ function toggleReading() {
 }
 
 function switchTab(name, btn) {
+  playTone('tap');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('tabStages').style.display = name === 'stages' ? 'flex' : 'none';
+  document.getElementById('tabStages').style.display = name === 'stages' ? 'block' : 'none';
+  document.getElementById('tabRoleplay').style.display = name === 'roleplay' ? 'block' : 'none';
   document.getElementById('tabReview').style.display = name === 'review' ? 'block' : 'none';
   document.getElementById('tabBook').style.display = name === 'book' ? 'block' : 'none';
-  if (name === 'review') renderReview();
-  if (name === 'book') renderBook();
 }
 
 function renderTopbar() {
   document.getElementById('streakNum').textContent = state.streak;
   document.getElementById('xpNum').textContent = state.xp;
+  document.getElementById('heartNum').textContent = state.hearts ?? 5;
   document.getElementById('wrongCount').textContent = state.wrongIds.length;
-  document.getElementById('showReadingToggle').checked = showReading;
+  document.getElementById('soundToggleBtn').textContent = soundOn ? '🔊' : '🔇';
 }
 
 function renderStages() {
-  const el = document.getElementById('tabStages');
-  el.innerHTML = STAGES.map(s => {
-    const done = state.completedStages.includes(s.id);
-    return `
-      <div class="stage-card ${done ? 'done' : ''}" onclick="startStage('${s.id}')">
-        <div class="stage-left">
-          <div class="stage-icon">${s.icon}</div>
+  const wrap = document.getElementById('tabStages');
+  const firstUndone = STAGES.find(s => !state.completedStages.includes(s.id));
+  const offsets = [0, -48, -70, -42, 0, 48, 70, 42];
+
+  const u1Done = STAGES.filter(s => s.unit === 1 && state.completedStages.includes(s.id)).length;
+  const u2Done = STAGES.filter(s => s.unit === 2 && state.completedStages.includes(s.id)).length;
+
+  let html = `<div class="path-wrap">`;
+  html += `
+    <div class="unit-banner u1">
+      <div>
+        <div>유닛 1 · 먹고 마시고 결제하기</div>
+        <div class="ub-sub">인사 · 라멘집 · 이자카야 · 편의점</div>
+      </div>
+      <div class="ub-prog">${u1Done} / 4 완료</div>
+    </div>
+  `;
+
+  STAGES.forEach((st, idx) => {
+    if (idx === 4) {
+      html += `
+        <div class="unit-banner u2">
           <div>
-            <div class="stage-title">${s.title}</div>
-            <div class="stage-sub">${s.sub} · ${s.items.length}문장</div>
+            <div>유닛 2 · 쇼핑 · 이동 · 응급</div>
+            <div class="ub-sub">돈키호테 · 길찾기 · 호텔 · 약국</div>
+          </div>
+          <div class="ub-prog">${u2Done} / 4 완료</div>
+        </div>
+      `;
+    }
+    const done = state.completedStages.includes(st.id);
+    const isNext = firstUndone && firstUndone.id === st.id;
+    const xShift = offsets[idx % offsets.length];
+    html += `
+      <div class="node-row">
+        <div class="node-inner" style="transform: translateX(${xShift}px)">
+          ${isNext ? `<div class="start-bubble">여기부터 시작!</div>` : ''}
+          <button class="node-btn ${done ? 'done' : ''} ${isNext ? 'next-up' : ''}" onclick="startStage('${st.id}')">
+            ${st.icon}
+            ${done ? `<span class="node-check">✓</span>` : ''}
+          </button>
+          <div class="node-label">${st.title}</div>
+          <div class="node-sub">${st.sub} (${st.items.length}문장)</div>
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+  wrap.innerHTML = html;
+}
+
+function renderRoleplayList() {
+  const wrap = document.getElementById('tabRoleplay');
+  wrap.innerHTML = `
+    <div style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5;">
+      실제 일본 점원이 말을 걸면 3턴 동안 알맞은 대답을 골라 받아치는 미니 시뮬레이션이에요! (완료 시 +25 ⚡)
+    </div>
+  ` + ROLEPLAYS.map(rp => {
+    const done = (state.completedRoleplays || []).includes(rp.id);
+    return `
+      <div class="rp-card ${done ? 'done' : ''}" onclick="startRoleplay('${rp.id}')">
+        <div class="rp-left">
+          <div class="rp-icon">${rp.icon}</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;margin-bottom:3px;">${rp.title}</div>
+            <div style="font-size:12.5px;color:var(--muted);">${rp.sub}</div>
           </div>
         </div>
-        <div class="stage-badge ${done ? 'retry' : ''}">${done ? '복습하기' : '시작'}</div>
+        <div class="rp-badge">${done ? '클리어 ✓' : '도전!'}</div>
       </div>
     `;
   }).join('');
 }
 
 function renderReview() {
-  const el = document.getElementById('tabReview');
-  if (!state.wrongIds.length) {
-    el.innerHTML = `<div class="empty-box">🎉 아직 틀린 문제가 없어요!<br/>학습을 진행하다 틀리면 여기에 자동으로 모여서 다시 풀 수 있어요.</div>`;
+  const wrap = document.getElementById('tabReview');
+  const wrongItems = ALL_ITEMS.filter(it => state.wrongIds.includes(it.id));
+  if (!wrongItems.length) {
+    wrap.innerHTML = `<div class="empty-box">🎉 아직 틀린 문장이 없어요!<br>학습 탭에서 스테이지를 진행해 보세요.</div>`;
     return;
   }
-  const list = ALL_ITEMS.filter(it => state.wrongIds.includes(it.id));
-  el.innerHTML = `
-    <button class="primary-btn blue" style="margin-top:0;margin-bottom:14px;" onclick="startWrongReview()">🔁 오답 ${list.length}문제 바로 복습하기</button>
-    ${list.map(it => phraseCardHTML(it)).join('')}
+  wrap.innerHTML = `
+    <button class="primary-btn blue" style="margin-top:0;margin-bottom:14px;" onclick="startWrongReview()">
+      🔁 오답 ${wrongItems.length}문제 집중 복습하기
+    </button>
+    ${wrongItems.map(it => phraseCardHTML(it)).join('')}
   `;
 }
 
 function renderBook() {
-  const el = document.getElementById('tabBook');
-  el.innerHTML = STAGES.map(s => `
-    <h3 style="margin:14px 0 8px;font-size:15px;">${s.icon} ${s.title}</h3>
-    ${s.items.map(it => phraseCardHTML(it)).join('')}
-  `).join('');
+  const wrap = document.getElementById('tabBook');
+  const chips = [
+    { id: 'all', label: `전체 (${ALL_ITEMS.length})` },
+    ...STAGES.map(s => ({ id: s.id, label: `${s.icon} ${s.title.split('·')[1].trim()}` }))
+  ];
+  const filtered = bookFilter === 'all' ? ALL_ITEMS : ALL_ITEMS.filter(it => it.stageId === bookFilter);
+  wrap.innerHTML = `
+    <div class="stage-filter">
+      ${chips.map(c => `<button class="filter-chip ${bookFilter === c.id ? 'active' : ''}" onclick="setBookFilter('${c.id}')">${c.label}</button>`).join('')}
+    </div>
+    ${filtered.map(it => phraseCardHTML(it)).join('')}
+  `;
+}
+
+function setBookFilter(id) {
+  playTone('tap');
+  bookFilter = id;
+  renderBook();
 }
 
 function phraseCardHTML(it) {
+  const safeJp = it.jp.replace(/'/g, "\\'");
   return `
     <div class="phrase-card">
       <div class="phrase-top">
@@ -501,9 +1023,9 @@ function phraseCardHTML(it) {
           <div class="phrase-jp">${it.jp}</div>
           ${showReading ? `<div class="phrase-read">[${it.read}]</div>` : ''}
         </div>
-        <div style="display:flex;gap:6px;">
-          <button class="tts-btn" onclick="speakJP('${it.jp}', 1.0)">🔊</button>
-          <button class="tts-btn" onclick="speakJP('${it.jp}', 0.72)">🐢</button>
+        <div style="display:flex;gap:4px;">
+          <button class="tts-btn" onclick="speakJP('${safeJp}', 1.0)">🔊</button>
+          <button class="tts-btn" onclick="speakJP('${safeJp}', 0.72)">🐢</button>
         </div>
       </div>
       <div class="phrase-tip">💡 ${it.tip}</div>
@@ -512,61 +1034,65 @@ function phraseCardHTML(it) {
 }
 
 function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  return a;
+  return copy;
 }
 
 function buildQuestions(items) {
-  return items.map((it, idx) => {
+  const questions = [];
+  items.forEach((it, idx) => {
     const others = shuffle(ALL_ITEMS.filter(x => x.id !== it.id)).slice(0, 3);
-    if (idx % 3 === 2 && it.tokens.length >= 2) {
-      // 문장 조립 문제
-      const distractors = ['데스카', '쿠다사이', '아리가토', '이이에'].filter(t => !it.tokens.includes(t)).slice(0, 2);
-      return {
-        type: 'build',
-        item: it,
-        bank: shuffle([...it.tokens, ...distractors])
-      };
-    } else if (idx % 2 === 0) {
-      // 일본어 -> 한국어 뜻 고르기
-      return {
-        type: 'jp2kr',
+    if (idx % 3 === 0) {
+      questions.push({
+        type: 'listen_meaning',
         item: it,
         choices: shuffle([it, ...others])
-      };
+      });
+    } else if (idx % 3 === 1 && it.tokens.length >= 2) {
+      const decoy = shuffle(ALL_ITEMS.filter(x => x.id !== it.id))[0].tokens[0];
+      questions.push({
+        type: 'build_read',
+        item: it,
+        bank: shuffle([...it.tokens, decoy])
+      });
     } else {
-      // 한국어 상황 -> 일본어 고르기
-      return {
-        type: 'kr2jp',
+      questions.push({
+        type: 'kr_to_jp',
         item: it,
         choices: shuffle([it, ...others])
-      };
+      });
     }
   });
+  return questions;
 }
 
 function startStage(stageId) {
-  const stage = STAGES.find(s => s.id === stageId);
-  if (!stage) return;
-  launchQuiz(stage.id, stage.items);
+  playTone('tap');
+  if ((state.hearts ?? 5) <= 0) state.hearts = 5;
+  const st = STAGES.find(s => s.id === stageId);
+  launchQuiz(stageId, st.items);
 }
+
 function startWrongReview() {
+  playTone('tap');
   const items = ALL_ITEMS.filter(it => state.wrongIds.includes(it.id));
   if (!items.length) return;
-  launchQuiz('__review__', items);
+  launchQuiz('review', items);
 }
 
 function launchQuiz(stageId, items) {
+  currentRp = null;
   currentQuiz = {
     stageId,
     questions: buildQuestions(items),
-    index: 0,
-    hearts: 5,
+    idx: 0,
     correctCount: 0,
+    combo: 0,
+    maxCombo: 0,
     selectedChoice: null,
     builtTokens: [],
     answered: false
@@ -578,85 +1104,99 @@ function launchQuiz(stageId, items) {
 
 function exitQuiz() {
   window.speechSynthesis && window.speechSynthesis.cancel();
+  currentQuiz = null;
+  currentRp = null;
   document.getElementById('screenQuiz').style.display = 'none';
   document.getElementById('screenHome').style.display = 'block';
-  renderTopbar();
-  renderStages();
+  renderAllHome();
 }
 
 function renderQuestion() {
-  const q = currentQuiz.questions[currentQuiz.index];
-  const pct = Math.round((currentQuiz.index / currentQuiz.questions.length) * 100);
-  document.getElementById('quizProgress').style.width = `${pct}%`;
-  document.getElementById('quizHearts').textContent = currentQuiz.hearts;
-  currentQuiz.selectedChoice = null;
-  currentQuiz.builtTokens = [];
-  currentQuiz.answered = false;
+  const q = currentQuiz.questions[currentQuiz.idx];
+  const pct = (currentQuiz.idx / currentQuiz.questions.length) * 100;
+  document.getElementById('quizProgress').style.width = pct + '%';
+  document.getElementById('quizHearts').textContent = state.hearts ?? 5;
 
   const body = document.getElementById('quizBody');
-  if (q.type === 'jp2kr') {
+  const it = q.item;
+  const safeJp = it.jp.replace(/'/g, "\\'");
+  const comboHTML = currentQuiz.combo >= 2 ? `<div class="combo-pill">🔥 ${currentQuiz.combo} COMBO!</div>` : '';
+
+  if (q.type === 'listen_meaning') {
     body.innerHTML = `
-      <div class="q-type">🔊 일본어를 듣고 알맞은 뜻을 고르세요</div>
+      ${comboHTML}
+      <div class="q-type">🎧 듣고 무슨 뜻인지 고르세요</div>
       <div class="q-box">
-        <div class="q-jp">${q.item.jp}</div>
-        ${showReading ? `<div class="q-ko-read">[${q.item.read}]</div>` : ''}
+        <div class="q-jp">${it.jp}</div>
+        ${showReading ? `<div class="q-ko-read">[${it.read}]</div>` : ''}
         <div class="tts-row">
-          <button class="tts-btn" onclick="speakJP('${q.item.jp}', 1.0)">🔊 듣기</button>
-          <button class="tts-btn" onclick="speakJP('${q.item.jp}', 0.72)">🐢 천천히</button>
+          <button class="tts-btn" onclick="speakJP('${safeJp}', 1.0)">🔊 다시 듣기</button>
+          <button class="tts-btn" onclick="speakJP('${safeJp}', 0.7)">🐢 천천히</button>
         </div>
       </div>
-      <div class="options">
-        ${q.choices.map(c => `<button class="opt-btn" onclick="pickChoice('${c.id}', this)">${c.kr}</button>`).join('')}
-      </div>
-      <div class="feedback-bar" id="fbBar"></div>
-      <button class="primary-btn" id="checkBtn" disabled onclick="submitAnswer()">정답 확인</button>
-    `;
-    setTimeout(() => speakJP(q.item.jp, 1.0), 150);
-  } else if (q.type === 'kr2jp') {
-    body.innerHTML = `
-      <div class="q-type">💬 이럴 때 일본어로 뭐라고 할까요?</div>
-      <div class="q-box">
-        <div class="q-kr">"${q.item.kr}"</div>
-      </div>
-      <div class="options">
+      <div class="options" id="optWrap">
         ${q.choices.map(c => `
-          <button class="opt-btn" onclick="pickChoice('${c.id}', this); speakJP('${c.jp}', 1.0);">
+          <button class="opt-btn" onclick="pickChoice('${c.id}', this)">${c.kr}</button>
+        `).join('')}
+      </div>
+      <div id="fbBar" class="feedback-bar"></div>
+      <button id="submitBtn" class="primary-btn" disabled onclick="submitAnswer()">확인하기</button>
+    `;
+    setTimeout(() => speakJP(it.jp, 1.0), 180);
+  } else if (q.type === 'kr_to_jp') {
+    body.innerHTML = `
+      ${comboHTML}
+      <div class="q-type">💬 일본어로 어떻게 말할까요?</div>
+      <div class="q-box">
+        <div class="q-kr">"${it.kr}"</div>
+      </div>
+      <div class="options" id="optWrap">
+        ${q.choices.map(c => `
+          <button class="opt-btn" onclick="pickChoice('${c.id}', this)">
             ${c.jp}
             ${showReading ? `<span class="opt-sub">[${c.read}]</span>` : ''}
-          </button>`).join('')}
+          </button>
+        `).join('')}
       </div>
-      <div class="feedback-bar" id="fbBar"></div>
-      <button class="primary-btn" id="checkBtn" disabled onclick="submitAnswer()">정답 확인</button>
+      <div id="fbBar" class="feedback-bar"></div>
+      <button id="submitBtn" class="primary-btn" disabled onclick="submitAnswer()">확인하기</button>
     `;
   } else {
     body.innerHTML = `
+      ${comboHTML}
       <div class="q-type">🧩 발음 조각을 순서대로 눌러 문장을 완성하세요</div>
       <div class="q-box">
-        <div class="q-kr">"${q.item.kr}"</div>
+        <div class="q-kr">"${it.kr}"</div>
         <div class="tts-row">
-          <button class="tts-btn" onclick="speakJP('${q.item.jp}', 0.85)">🔊 힌트 듣기</button>
+          <button class="tts-btn" onclick="speakJP('${safeJp}', 1.0)">🔊 정답 발음 힌트</button>
         </div>
       </div>
       <div class="answer-slot" id="answerSlot"></div>
       <div class="tile-bank" id="tileBank">
-        ${q.bank.map((t, i) => `<button class="tile" data-idx="${i}" onclick="tapTile(${i}, '${t}', this)">${t}</button>`).join('')}
+        ${q.bank.map((tok, i) => `<button class="tile" id="tile_${i}" onclick="tapTile(${i}, '${tok.replace(/'/g, "\\'")}', this)">${tok}</button>`).join('')}
       </div>
-      <div class="feedback-bar" id="fbBar"></div>
-      <button class="primary-btn" id="checkBtn" disabled onclick="submitAnswer()">정답 확인</button>
+      <div id="fbBar" class="feedback-bar"></div>
+      <button id="submitBtn" class="primary-btn" disabled onclick="submitAnswer()">확인하기</button>
     `;
   }
 }
 
 function pickChoice(id, btn) {
   if (currentQuiz.answered) return;
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
-  btn.classList.add('selected');
+  playTone('tap');
   currentQuiz.selectedChoice = id;
-  document.getElementById('checkBtn').disabled = false;
+  document.querySelectorAll('#optWrap .opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('submitBtn').disabled = false;
+  const chosen = ALL_ITEMS.find(x => x.id === id);
+  if (chosen && currentQuiz.questions[currentQuiz.idx].type === 'kr_to_jp') {
+    speakJP(chosen.jp, 1.0);
+  }
 }
 
 function tapTile(idx, text, btn) {
   if (currentQuiz.answered) return;
+  playTone('tap');
   btn.classList.add('used');
   currentQuiz.builtTokens.push({ idx, text });
   renderBuildSlot();
@@ -664,9 +1204,10 @@ function tapTile(idx, text, btn) {
 
 function removeBuilt(pos) {
   if (currentQuiz.answered) return;
+  playTone('tap');
   const removed = currentQuiz.builtTokens.splice(pos, 1)[0];
-  const bankBtn = document.querySelector(`.tile[data-idx="${removed.idx}"]`);
-  if (bankBtn) bankBtn.classList.remove('used');
+  const btn = document.getElementById('tile_' + removed.idx);
+  if (btn) btn.classList.remove('used');
   renderBuildSlot();
 }
 
@@ -675,82 +1216,253 @@ function renderBuildSlot() {
   slot.innerHTML = currentQuiz.builtTokens.map((t, pos) =>
     `<button class="tile" onclick="removeBuilt(${pos})">${t.text}</button>`
   ).join('');
-  document.getElementById('checkBtn').disabled = currentQuiz.builtTokens.length === 0;
+  document.getElementById('submitBtn').disabled = currentQuiz.builtTokens.length === 0;
 }
 
 function submitAnswer() {
-  const btn = document.getElementById('checkBtn');
   if (currentQuiz.answered) {
     nextQuestion();
     return;
   }
-  const q = currentQuiz.questions[currentQuiz.index];
+  const q = currentQuiz.questions[currentQuiz.idx];
+  const it = q.item;
   let isOk = false;
-  if (q.type === 'build') {
-    const userStr = currentQuiz.builtTokens.map(t => t.text).join(' ');
-    isOk = userStr === q.item.tokens.join(' ');
+
+  if (q.type === 'build_read') {
+    isOk = currentQuiz.builtTokens.map(t => t.text).join(' ') === it.tokens.join(' ');
   } else {
-    isOk = currentQuiz.selectedChoice === q.item.id;
+    isOk = currentQuiz.selectedChoice === it.id;
   }
 
   currentQuiz.answered = true;
   const fb = document.getElementById('fbBar');
+  const submitBtn = document.getElementById('submitBtn');
 
   if (isOk) {
+    playTone('ok');
     currentQuiz.correctCount++;
-    state.xp += 10;
-    state.wrongIds = state.wrongIds.filter(id => id !== q.item.id);
+    currentQuiz.combo++;
+    if (currentQuiz.combo > currentQuiz.maxCombo) currentQuiz.maxCombo = currentQuiz.combo;
+    const bonus = currentQuiz.combo >= 3 ? 5 : 0;
+    state.xp += (10 + bonus);
+    state.wrongIds = state.wrongIds.filter(x => x !== it.id);
     fb.className = 'feedback-bar ok';
-    fb.innerHTML = `<div class="fb-title">🎉 정답이에요! (+10 XP)</div><div class="fb-tip">${q.item.jp} [${q.item.read}] · ${q.item.tip}</div>`;
-    btn.className = 'primary-btn';
-    speakJP(q.item.jp, 1.0);
+    fb.innerHTML = `
+      <div class="fb-title">🎉 정답이에요! (+${10 + bonus} XP${bonus ? ' · 콤보 보너스!' : ''})</div>
+      <div class="fb-tip">${it.jp} [${it.read}]<br>💡 ${it.tip}</div>
+    `;
+    submitBtn.className = 'primary-btn';
   } else {
-    currentQuiz.hearts = Math.max(0, currentQuiz.hearts - 1);
-    document.getElementById('quizHearts').textContent = currentQuiz.hearts;
-    if (!state.wrongIds.includes(q.item.id)) state.wrongIds.push(q.item.id);
+    playTone('bad');
+    currentQuiz.combo = 0;
+    state.hearts = Math.max(0, (state.hearts ?? 5) - 1);
+    document.getElementById('quizHearts').textContent = state.hearts;
+    if (!state.wrongIds.includes(it.id)) state.wrongIds.push(it.id);
     fb.className = 'feedback-bar bad';
-    fb.innerHTML = `<div class="fb-title">💡 정답: ${q.item.jp} [${q.item.read}]</div><div class="fb-tip">뜻: ${q.item.kr} · ${q.item.tip}</div>`;
-    btn.className = 'primary-btn red';
-    speakJP(q.item.jp, 0.85);
+    fb.innerHTML = `
+      <div class="fb-title">😅 아깝다! 정답은:</div>
+      <div class="fb-tip"><b>${it.jp}</b> [${it.read}] (${it.kr})<br>💡 ${it.tip}</div>
+    `;
+    submitBtn.className = 'primary-btn red';
   }
+
   saveState();
-  btn.textContent = (currentQuiz.hearts === 0 || currentQuiz.index === currentQuiz.questions.length - 1) ? '결과 보기' : '다음 문제 →';
+  renderTopbar();
+  speakJP(it.jp, 1.0);
+
+  if (state.hearts <= 0) {
+    submitBtn.textContent = '❤️ 하트 충전하고 계속하기';
+  } else {
+    submitBtn.textContent = (currentQuiz.idx + 1 < currentQuiz.questions.length) ? '다음 문제 →' : '결과 보기 🏆';
+  }
 }
 
 function nextQuestion() {
-  if (currentQuiz.hearts === 0 || currentQuiz.index + 1 >= currentQuiz.questions.length) {
-    showResult();
-    return;
+  if (state.hearts <= 0) {
+    state.hearts = 5;
+    saveState();
+    renderTopbar();
+    playTone('win');
   }
-  currentQuiz.index++;
-  renderQuestion();
+  currentQuiz.idx++;
+  if (currentQuiz.idx >= currentQuiz.questions.length) {
+    showResult();
+  } else {
+    currentQuiz.selectedChoice = null;
+    currentQuiz.builtTokens = [];
+    currentQuiz.answered = false;
+    renderQuestion();
+  }
 }
 
 function showResult() {
+  playTone('win');
   document.getElementById('quizProgress').style.width = '100%';
+  recordStudyToday();
+  if (currentQuiz.stageId !== 'review' && !state.completedStages.includes(currentQuiz.stageId)) {
+    state.completedStages.push(currentQuiz.stageId);
+    state.xp += 20;
+  }
+  saveState();
+  renderTopbar();
+
   const total = currentQuiz.questions.length;
   const ok = currentQuiz.correctCount;
-  const passed = currentQuiz.hearts > 0;
-  if (passed) {
-    recordStudyToday();
-    if (currentQuiz.stageId !== '__review__' && !state.completedStages.includes(currentQuiz.stageId)) {
-      state.completedStages.push(currentQuiz.stageId);
-      state.xp += 20;
-      saveState();
-    }
-  }
   document.getElementById('quizBody').innerHTML = `
     <div class="result-box">
-      <div class="result-emoji">${passed ? '🏆' : '💪'}</div>
-      <h2 style="margin:0 0 8px;">${passed ? '스테이지 완료!' : '아깝다! 하트가 다 떨어졌어요'}</h2>
-      <p style="color:var(--muted);margin:0 0 20px;">${total}문제 중 <b>${ok}문제</b> 정답 · 누적 <b>${state.xp} XP</b> · 연속 <b>${state.streak}일</b></p>
-      <button class="primary-btn" onclick="exitQuiz()">홈으로 돌아가기</button>
+      <div class="result-emoji">${ok === total ? '🏆' : '👏'}</div>
+      <h2 style="margin:0 0 8px;">스테이지 클리어!</h2>
+      <p style="color:var(--muted);margin:0 0 18px;">
+        ${total}문제 중 <b>${ok}개</b> 맞혔어요! (최대 ${currentQuiz.maxCombo}콤보)<br>
+        누적 경험치 <b>${state.xp} XP</b> · 연속 학습 <b>${state.streak}일째</b>
+      </p>
+      <button class="primary-btn" onclick="exitQuiz()">학습 맵으로 돌아가기</button>
     </div>
   `;
 }
 
-renderTopbar();
-renderStages();
+/* Roleplay Engine */
+function startRoleplay(rpId) {
+  playTone('tap');
+  const rp = ROLEPLAYS.find(r => r.id === rpId);
+  currentQuiz = null;
+  currentRp = {
+    rp,
+    turnIdx: 0,
+    history: [],
+    selectedIdx: null,
+    answered: false,
+    shuffledChoices: shuffle(rp.turns[0].choices)
+  };
+  document.getElementById('screenHome').style.display = 'none';
+  document.getElementById('screenQuiz').style.display = 'block';
+  renderRoleplayTurn();
+}
+
+function renderRoleplayTurn() {
+  const { rp, turnIdx, history, shuffledChoices } = currentRp;
+  const turn = rp.turns[turnIdx];
+  const pct = (turnIdx / rp.turns.length) * 100;
+  document.getElementById('quizProgress').style.width = pct + '%';
+  document.getElementById('quizHearts').textContent = state.hearts ?? 5;
+
+  const safeNpc = turn.npc.replace(/'/g, "\\'");
+  const histHTML = history.map(h => `
+    <div class="bubble-npc">
+      <div class="npc-name">일본인 점원</div>
+      <div style="font-weight:800;font-size:14px;">${h.npc}</div>
+    </div>
+    <div class="bubble-me">나: ${h.me}</div>
+  `).join('');
+
+  document.getElementById('quizBody').innerHTML = `
+    <div class="q-type" style="color:var(--purple-dark);">💬 ${rp.title} (${turnIdx + 1}/${rp.turns.length}턴)</div>
+    <div class="chat-thread">
+      ${histHTML}
+      <div class="bubble-npc">
+        <div class="npc-name">일본인 점원</div>
+        <div class="q-jp" style="font-size:18px;margin-bottom:4px;">${turn.npc}</div>
+        ${showReading ? `<div class="q-ko-read" style="font-size:14px;margin-bottom:4px;">[${turn.read}]</div>` : ''}
+        <div style="font-size:13px;color:var(--muted);margin-bottom:6px;">(${turn.kr})</div>
+        <button class="tts-btn" onclick="speakJP('${safeNpc}', 0.95)">🔊 점원 말 다시 듣기</button>
+      </div>
+    </div>
+    <div class="options" id="rpOptWrap">
+      ${shuffledChoices.map((c, i) => `
+        <button class="opt-btn" onclick="pickRpChoice(${i}, this)">
+          ${c.jp}
+          ${showReading ? `<span class="opt-sub">[${c.read}] · ${c.kr}</span>` : `<span class="opt-sub">${c.kr}</span>`}
+        </button>
+      `).join('')}
+    </div>
+    <div id="fbBar" class="feedback-bar"></div>
+    <button id="submitBtn" class="primary-btn purple" disabled onclick="submitRpTurn()">대답하기</button>
+  `;
+  setTimeout(() => speakJP(turn.npc, 0.95), 200);
+}
+
+function pickRpChoice(i, btn) {
+  if (currentRp.answered) return;
+  playTone('tap');
+  currentRp.selectedIdx = i;
+  document.querySelectorAll('#rpOptWrap .opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('submitBtn').disabled = false;
+  speakJP(currentRp.shuffledChoices[i].jp, 1.0);
+}
+
+function submitRpTurn() {
+  if (currentRp.answered) {
+    currentRp.turnIdx++;
+    if (currentRp.turnIdx >= currentRp.rp.turns.length) {
+      showRpResult();
+    } else {
+      currentRp.selectedIdx = null;
+      currentRp.answered = false;
+      currentRp.shuffledChoices = shuffle(currentRp.rp.turns[currentRp.turnIdx].choices);
+      renderRoleplayTurn();
+    }
+    return;
+  }
+
+  const turn = currentRp.rp.turns[currentRp.turnIdx];
+  const picked = currentRp.shuffledChoices[currentRp.selectedIdx];
+  const fb = document.getElementById('fbBar');
+  const btn = document.getElementById('submitBtn');
+
+  if (picked.ok) {
+    playTone('ok');
+    currentRp.answered = true;
+    currentRp.history.push({ npc: turn.npc, me: `${picked.jp} [${picked.read}]` });
+    state.xp += 10;
+    saveState();
+    renderTopbar();
+    fb.className = 'feedback-bar ok';
+    fb.innerHTML = `<div class="fb-title">👏 완벽한 응대예요!</div><div class="fb-tip">💡 ${turn.tip}</div>`;
+    btn.className = 'primary-btn purple';
+    btn.textContent = (currentRp.turnIdx + 1 < currentRp.rp.turns.length) ? '다음 대화로 →' : '대화 완료! 🏆';
+  } else {
+    playTone('bad');
+    fb.className = 'feedback-bar bad';
+    fb.innerHTML = `<div class="fb-title">😅 다른 표현을 골라 볼까요?</div><div class="fb-tip">점원이 한 말: "${turn.kr}"</div>`;
+  }
+}
+
+function showRpResult() {
+  playTone('win');
+  document.getElementById('quizProgress').style.width = '100%';
+  recordStudyToday();
+  if (!state.completedRoleplays) state.completedRoleplays = [];
+  if (!state.completedRoleplays.includes(currentRp.rp.id)) {
+    state.completedRoleplays.push(currentRp.rp.id);
+    state.xp += 25;
+  }
+  saveState();
+  renderTopbar();
+
+  document.getElementById('quizBody').innerHTML = `
+    <div class="result-box">
+      <div class="result-emoji">🗣️</div>
+      <h2 style="margin:0 0 8px;">실전 대화 성공!</h2>
+      <p style="color:var(--muted);margin:0 0 18px;">
+        <b>${currentRp.rp.title}</b>를 막힘없이 끝냈어요!<br>
+        이제 일본 현지에서도 당황하지 않고 바로 말할 수 있어요!
+      </p>
+      <button class="primary-btn purple" onclick="exitQuiz()">실전대화 목록으로</button>
+    </div>
+  `;
+}
+
+function renderAllHome() {
+  renderTopbar();
+  renderStages();
+  renderRoleplayList();
+  renderReview();
+  renderBook();
+}
+
+document.getElementById('showReadingToggle').checked = showReading;
+renderAllHome();
 </script>
 </body>
 </html>
