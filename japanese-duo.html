@@ -2651,7 +2651,7 @@ function renderRoleplayTurn() {
 
   const opts = currentRp.shuffled.map((c, i) =>
     '<button class="opt-btn" onclick="pickRpChoice(' + i + ', this)">' + esc(c.jp) +
-      '<span class="opt-sub">' + (showReading ? '[' + esc(c.read) + '] · ' : '') + esc(c.kr) + '</span></button>').join('');
+      (showReading ? '<span class="opt-sub">[' + esc(c.read) + ']</span>' : '') + '</button>').join('');
 
   $('quizBody').innerHTML =
     '<div class="q-type" style="color:var(--purple-dark);">💬 ' + esc(rp.title) + ' (' + (currentRp.turnIdx + 1) + '/' + rp.turns.length + '턴)</div>' +
