@@ -1851,7 +1851,7 @@ function finishQuiz() {
           '<button class="rw-tts" onclick="speakEN(\'' + jsq(w.en) + '\')">🔊</button></div>').join('') +
         '<button class="primary-btn purple" onclick="retryWrong()">🔁 틀린 단어만 다시 풀기</button>' +
       '</div>'
-    : '<div class="rw-none">🎉 이번 판은 전부 정답이야! 완벽해!</div>';
+    : '<div class="rw-none">' + (isSpeed ? '⚡ 60초 종료! 다음 판엔 한 문제만 더 잡아보자!' : '🎉 이번 판은 전부 정답이야! 완벽해!') + '</div>';
 
   const body = document.getElementById('quizBody');
   body.innerHTML =
