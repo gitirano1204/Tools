@@ -804,7 +804,7 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+  toastTimer = setTimeout(() => { t.classList.remove('show'); setTimeout(() => { if (!t.classList.contains('show')) t.textContent = ''; }, 400); }, 2300);
 }
 function writeJSON(key, val) {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { console.warn('저장 실패', e); }
@@ -1352,10 +1352,11 @@ function buildQuestions(items, unitId) {
   const CYCLE = ['listen', 'ko_to_jp', 'build', 'meaning', 'blank', 'ko_to_jp', 'listen', 'build', 'meaning'];
   let ci = 0;
   let lastSit = -99;
+  let sitCount = 0;
   const out = [];
   items.forEach((it, i) => {
     let type = null;
-    if (it.sit && (i - lastSit) >= 3) { type = 'situation'; lastSit = i; }
+    if (it.sit && sitCount < 2 && (i - lastSit) >= 2) { type = 'situation'; lastSit = i; sitCount += 1; }
     if (!type) {
       for (let k = 0; k < CYCLE.length; k++) {
         const t = CYCLE[(ci + k) % CYCLE.length];
@@ -1555,7 +1556,6 @@ function renderQuestion() {
       '<div class="q-box">' +
         '<div class="q-kr" style="margin-bottom:8px;">"' + esc(it.kr) + '"</div>' +
         '<div class="q-jp">' + body + '</div>' +
-        (showReading ? '<div class="q-ko-read">[' + esc(it.read) + ']</div>' : '') +
         '<div class="tts-row"><button class="tts-btn" onclick="speakJP(\'' + jpA + '\',1.0)">🔊 문장 듣기</button></div>' +
       '</div>' +
       '<div class="options" id="optWrap">' + opts + '</div>' +
