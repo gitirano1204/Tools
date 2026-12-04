@@ -456,6 +456,239 @@
       width: 100%; margin-top: 12px; padding: 11px; border: none; border-radius: 12px;
       background: #f3f4f6; font-weight: 800; cursor: pointer; font-family: inherit; font-size: 13px;
     }
+    /* ================= 🎴 포켓몬 카드 (TCG) ================= */
+    #partnerStrip { margin-bottom: 10px; }
+    .partner-strip {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      border: 2px solid #c7d2fe; border-radius: 16px; padding: 8px 10px;
+      background: linear-gradient(120deg, #eef2ff, #fdf2f8); box-shadow: 0 3px 0 #c7d2fe;
+    }
+    .partner-strip:active { transform: translateY(2px); }
+    .ps-img {
+      width: 48px; height: 48px; border-radius: 13px; flex-shrink: 0; overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #fff, #e0e7ff);
+      display: flex; align-items: center; justify-content: center; border: 1.5px solid #c7d2fe;
+    }
+    .ps-img img { width: 108%; height: 108%; object-fit: contain; }
+    .ps-k { font-size: 9.5px; font-weight: 900; color: #6366f1; letter-spacing: .3px; }
+    .ps-n { font-size: 14px; font-weight: 900; }
+    .ps-n span { font-size: 10px; color: #fff; background: #f43f5e; border-radius: 6px; padding: 1px 5px; vertical-align: 2px; }
+    .ps-go { margin-left: auto; font-size: 11px; font-weight: 800; color: #6366f1; flex-shrink: 0; }
+
+    .gacha-card {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+      border: 2px solid #fcd34d; border-bottom-width: 5px; border-radius: 18px;
+      padding: 12px 14px; background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    }
+    .gc-title { font-size: 14px; font-weight: 900; color: #92400e; }
+    .gc-sub { font-size: 11px; font-weight: 700; color: #b45309; margin-top: 2px; line-height: 1.45; }
+    .gc-sub b { font-size: 13px; }
+    .gc-btn {
+      margin-left: auto; flex-shrink: 0; border: none; cursor: pointer; font-family: inherit;
+      background: linear-gradient(160deg, #f59e0b, #d97706); color: #fff;
+      font-weight: 900; font-size: 13px; padding: 11px 14px; border-radius: 14px;
+      box-shadow: 0 3px 0 #b45309;
+    }
+    .gc-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b45309; }
+    .gc-btn.ready { animation: gcPulse 1.7s ease-in-out infinite; }
+    @keyframes gcPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+
+    .pcard {
+      container-type: inline-size; position: relative; width: 100%; aspect-ratio: 63 / 88;
+      border-radius: 4.6cqw; padding: 1.7cqw;
+      background: linear-gradient(150deg, var(--g1), var(--g2) 55%, var(--g1));
+      box-shadow: 0 3px 10px rgba(15,23,42,.22), inset 0 0 0 .6cqw rgba(255,255,255,.28);
+      overflow: hidden;
+    }
+    .pc-in {
+      position: relative; height: 100%; border-radius: 3.4cqw; overflow: hidden;
+      background: linear-gradient(170deg, #ffffff, #f4f6fb 55%, #e9edf6);
+      display: flex; flex-direction: column; padding: 2.4cqw;
+      border: .5cqw solid rgba(255,255,255,.85);
+    }
+    .pc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1cqw; }
+    .pc-name { font-weight: 900; font-size: 11px; font-size: 6.6cqw; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pc-hp { font-size: 10px; font-size: 5.4cqw; font-weight: 900; color: #b91c1c; white-space: nowrap; }
+    .pc-hp i { font-style: normal; font-size: .78em; color: #ef4444; margin-right: .5cqw; }
+    .pc-typerow { display: flex; align-items: center; gap: 1.2cqw; margin: 1.2cqw 0 1.6cqw; }
+    .tchip {
+      font-size: 8px; font-size: 4.4cqw; font-weight: 900; color: #fff; padding: .5cqw 1.8cqw;
+      border-radius: 999px; background: linear-gradient(160deg, var(--a), var(--b));
+      text-shadow: 0 1px 1px rgba(0,0,0,.25); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+      white-space: nowrap;
+    }
+    .tchip.t-unknown { background: #cbd5e1; color: #475569; text-shadow: none; }
+    .pc-art {
+      position: relative; flex: 1; min-height: 0; border-radius: 2.6cqw; overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef3ff 55%, #dbe4f7 100%);
+      box-shadow: inset 0 0 0 1px rgba(100,116,139,.18);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pc-art img {
+      width: 94%; height: 94%; object-fit: contain; position: relative; z-index: 2;
+      filter: drop-shadow(0 4px 6px rgba(15,23,42,.18));
+    }
+    .pc-aura {
+      position: absolute; inset: -22%; z-index: 1; opacity: 0; filter: blur(9px);
+      background: conic-gradient(from 210deg, rgba(255,0,128,.55), rgba(255,200,0,.55), rgba(0,255,180,.5), rgba(0,140,255,.55), rgba(180,0,255,.55), rgba(255,0,128,.55));
+    }
+    .is-shiny .pc-aura, .g-ur .pc-aura { opacity: .55; animation: auraSpin 14s linear infinite; }
+    @keyframes auraSpin { to { transform: rotate(360deg); } }
+    .pc-holo {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+      background: repeating-linear-gradient(112deg,
+        rgba(255,255,255,0) 0 6%, rgba(255,0,150,.55) 8%, rgba(255,220,0,.55) 11%,
+        rgba(0,255,190,.5) 14%, rgba(0,130,255,.55) 17%, rgba(175,0,255,.5) 20%, rgba(255,255,255,0) 23%);
+      background-size: 260% 260%;
+    }
+    .is-shiny .pc-holo { opacity: .48; animation: holoSweep 6s linear infinite; }
+    .g-ssr .pc-holo { opacity: .36; animation: holoSweep 7s linear infinite; }
+    .g-ur .pc-holo { opacity: .62; animation: holoSweep 4.5s linear infinite; }
+    @keyframes holoSweep { 0% { background-position: 0% 0%; } 100% { background-position: 250% 180%; } }
+    .pc-glare {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; mix-blend-mode: soft-light;
+      background: radial-gradient(circle at var(--gx,50%) var(--gy,40%), rgba(255,255,255,.9), rgba(255,255,255,0) 46%);
+    }
+    .pc-no {
+      position: absolute; left: 1.6cqw; bottom: 1.4cqw; z-index: 5;
+      font-size: 7.5px; font-size: 3.9cqw; font-weight: 900; color: #fff;
+      background: rgba(15,23,42,.58); padding: .4cqw 1.6cqw; border-radius: 999px;
+    }
+    .pc-grade {
+      position: absolute; right: 1.6cqw; top: 1.4cqw; z-index: 5;
+      font-size: 8px; font-size: 3.9cqw; font-weight: 900; color: #fff; letter-spacing: .3px;
+      padding: .4cqw 1.6cqw; border-radius: 999px; background: linear-gradient(135deg, var(--g2), var(--g1));
+      box-shadow: 0 1px 4px rgba(0,0,0,.35); text-shadow: 0 1px 1px rgba(0,0,0,.25);
+    }
+    .pc-moves { display: flex; flex-direction: column; gap: .9cqw; margin-top: 1.6cqw; }
+    .pc-move { display: flex; align-items: center; gap: 1.4cqw; }
+    .pc-cost {
+      width: 4.6cqw; height: 4.6cqw; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(160deg, var(--a,#94a3b8), var(--b,#64748b));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.5);
+    }
+    .pc-mn { font-size: 8.6px; font-size: 4.7cqw; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pc-dmg { margin-left: auto; font-size: 9px; font-size: 5.2cqw; font-weight: 900; color: #334155; }
+    .pc-foot { margin-top: 1.2cqw; font-size: 7px; font-size: 3.6cqw; font-weight: 800; color: #64748b; letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .g-c .pc-in { background: linear-gradient(170deg,#fff,#f1f5f9 60%,#e2e8f0); }
+    .g-r .pc-in { background: linear-gradient(170deg,#f8fbff,#eaf2ff 60%,#dbeafe); }
+    .g-sr .pc-in { background: linear-gradient(170deg,#fdf8ff,#f3e8ff 60%,#e9d5ff); }
+    .g-ssr .pc-in { background: linear-gradient(170deg,#fffdf2,#fef3c7 55%,#fde68a); }
+    .g-ur .pc-in { background: linear-gradient(170deg,#1e1b4b,#312e81 45%,#4c1d95 100%); border-color: rgba(253,224,71,.8); }
+    .g-ur .pc-name, .g-ur .pc-mn { color: #fef3c7; }
+    .g-ur .pc-dmg { color: #fde68a; }
+    .g-ur .pc-foot { color: #c7d2fe; }
+    .g-ur .pc-hp { color: #fda4af; }
+    .g-ur .pc-art { box-shadow: inset 0 0 0 1px rgba(253,224,71,.5); }
+
+    .is-locked { filter: saturate(.12); }
+    .is-locked .pc-art { background: radial-gradient(circle at 50% 42%, #eef2f7, #cbd5e1); }
+    .is-locked .pc-art img { filter: brightness(0) opacity(.42); }
+    .is-locked .pc-holo, .is-locked .pc-aura { display: none; }
+
+    .bind-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .bcell { cursor: pointer; transition: transform .15s ease; }
+    .bcell:active { transform: scale(.97); }
+    .bind-draw {
+      float: right; font-family: inherit; font-size: 11px; font-weight: 900; border: none;
+      background: #f59e0b; color: #fff; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 2px 0 #b45309;
+    }
+    .dex-sec .sec-count { color: var(--muted); font-weight: 800; margin-left: 4px; }
+
+    .pack-ov {
+      position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center;
+      flex-direction: column; padding: 20px; overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #312e81 0%, #0f172a 62%, #020617 100%);
+    }
+    .pack-ov.show { display: flex; animation: fadeIn .25s ease; }
+    .pack-ov.lit { background: radial-gradient(circle at 50% 34%, #4c1d95 0%, #1e1b4b 45%, #020617 100%); }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    #packStage { position: relative; width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .pack-hint { color: #fde68a; font-size: 12.5px; font-weight: 900; letter-spacing: .3px; animation: hintBlink 1.6s ease-in-out infinite; }
+    @keyframes hintBlink { 0%,100%{opacity:.55} 50%{opacity:1} }
+    .pack {
+      position: relative; width: 62%; max-width: 190px; aspect-ratio: 63/88; border-radius: 12px; overflow: hidden;
+      cursor: pointer; background: linear-gradient(155deg, #7c3aed, #4338ca 45%, #1e1b4b); border: 2px solid #fbbf24;
+      box-shadow: 0 14px 34px rgba(0,0,0,.55), inset 0 0 40px rgba(255,255,255,.14);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      animation: packFloat 2.6s ease-in-out infinite;
+    }
+    @keyframes packFloat { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-8px) rotate(1deg)} }
+    .pack.shaking { animation: packShake .62s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes packShake {
+      0%{transform:rotate(0) scale(1)} 15%{transform:rotate(-7deg) scale(1.03)} 30%{transform:rotate(7deg) scale(1.05)}
+      45%{transform:rotate(-6deg) scale(1.06)} 60%{transform:rotate(6deg) scale(1.08)} 75%{transform:rotate(-3deg) scale(1.12)}
+      100%{transform:rotate(0) scale(1.16); filter: brightness(1.7)}
+    }
+    .pack-top { font-size: 11px; font-weight: 900; letter-spacing: 3px; color: #fde68a; }
+    .pack-bot { font-size: 9.5px; font-weight: 800; color: #c7d2fe; letter-spacing: 1px; }
+    .pack-shine { position: absolute; inset: -30%; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%); animation: shineSweep 2.8s linear infinite; }
+    @keyframes shineSweep { 0%{transform:translateX(-45%)} 100%{transform:translateX(45%)} }
+    .pball {
+      width: 62px; height: 62px; border-radius: 50%; position: relative; border: 3px solid #111827;
+      background: linear-gradient(180deg, #ef4444 0 47%, #111827 47% 54%, #ffffff 54% 100%);
+      box-shadow: inset -7px -7px 14px rgba(0,0,0,.28), 0 6px 14px rgba(0,0,0,.4);
+    }
+    .pball::after {
+      content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px;
+      transform: translate(-50%,-50%); border-radius: 50%; background: #fff; border: 3px solid #111827;
+    }
+    .pack-foot { color: #e2e8f0; font-size: 12px; font-weight: 800; }
+    .pack-x {
+      margin-top: 2px; border: 1.5px solid rgba(226,232,240,.35); background: transparent; color: #cbd5e1;
+      font-family: inherit; font-size: 12px; font-weight: 800; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+    }
+
+    .rev-rays {
+      position: absolute; top: 50%; left: 50%; width: 470px; height: 470px; margin: -235px 0 0 -235px;
+      background: repeating-conic-gradient(from 0deg, var(--rc, rgba(255,214,120,.6)) 0deg 5deg, transparent 5deg 17deg);
+      -webkit-mask: radial-gradient(circle, #000 22%, transparent 68%); mask: radial-gradient(circle, #000 22%, transparent 68%);
+      animation: raysSpin 16s linear infinite; opacity: .75; pointer-events: none;
+    }
+    @keyframes raysSpin { to { transform: rotate(360deg); } }
+    .rev-flip {
+      position: relative; width: 70vw; max-width: 250px; aspect-ratio: 63/88;
+      transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2,.8,.2,1); transform: rotateY(0deg); cursor: pointer;
+    }
+    .rev-flip.open { transform: rotateY(180deg); }
+    .rev-back, .rev-front { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; overflow: hidden; }
+    .rev-back { background: linear-gradient(155deg,#4c1d95,#1e1b4b); border: 2px solid #fbbf24; display: flex; align-items: center; justify-content: center; }
+    .revb-mark { font-size: 62px; opacity: .92; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+    .rev-front { transform: rotateY(180deg); }
+    .rev-info { width: 100%; max-width: 320px; text-align: center; transition: opacity .3s ease; }
+    .rev-badge {
+      display: inline-block; font-size: 12px; font-weight: 900; color: #fff; padding: 4px 12px; border-radius: 999px;
+      letter-spacing: .6px; margin-bottom: 8px; background: linear-gradient(135deg, var(--g2,#f59e0b), var(--g1,#fcd34d));
+      text-shadow: 0 1px 2px rgba(0,0,0,.3);
+    }
+    .rev-name { color: #fff; font-size: 20px; font-weight: 900; }
+    .rev-new { color: #fde047; font-size: 13px; margin-left: 4px; animation: hintBlink 1.2s infinite; }
+    .rev-sub { color: #cbd5e1; font-size: 12px; font-weight: 700; margin-top: 3px; }
+    .rev-dup { color: #fca5a5; font-size: 11.5px; font-weight: 800; margin-top: 6px; }
+    .rev-btns { display: flex; gap: 8px; margin-top: 12px; }
+    .rev-btn {
+      flex: 1; border: none; font-family: inherit; font-size: 13px; font-weight: 900; padding: 12px 10px;
+      border-radius: 14px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer;
+    }
+    .rev-btn.gold { background: linear-gradient(160deg,#fbbf24,#d97706); color: #3b1a00; box-shadow: 0 3px 0 #b45309; }
+    .rev-btn:disabled { opacity: .45; }
+
+    .view-ov {
+      position: fixed; inset: 0; z-index: 125; display: none; align-items: center; justify-content: center;
+      flex-direction: column; gap: 14px; background: rgba(2,6,23,.88); padding: 20px;
+    }
+    .cv-wrap { width: 74vw; max-width: 300px; perspective: 900px; }
+    .cv-wrap .pcard { transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform .12s ease; will-change: transform; }
+    .cv-wrap .pcard .pc-glare { opacity: .9; }
+    .cv-btns { display: flex; gap: 8px; width: 100%; max-width: 300px; }
+    .cv-btn {
+      flex: 1; border: none; font-family: inherit; font-size: 12.5px; font-weight: 900; padding: 12px 8px;
+      border-radius: 14px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer;
+    }
+    .cv-btn.gold { background: linear-gradient(160deg,#fbbf24,#d97706); color: #3b1a00; }
+    .cv-cap { color: #cbd5e1; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.5; max-width: 300px; }
   </style>
 </head>
 <body>
@@ -475,7 +708,9 @@
   </header>
 
   <main id="screenHome">
+    <div id="partnerStrip"></div>
     <div id="hud"></div>
+    <div id="gachaHome"></div>
     <div id="stampBoard"></div>
     <div id="speedBadge"></div>
     <div class="setting-row">
@@ -507,6 +742,8 @@
     <div id="quizBody"></div>
   </main>
 
+  <div id="packOverlay" class="pack-ov" style="display:none;"><div id="packStage"></div></div>
+  <div id="cardView" class="view-ov" style="display:none;" onclick="if(event.target===this)closeCardView()"><div id="cardViewInner" style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:320px;"></div></div>
   <div id="coachModal" class="modal" style="display:none;" onclick="if(event.target===this)closeCoachModal()"></div>
 </div>
 <script>
@@ -853,7 +1090,8 @@ function defaultState() {
     xp: 0, hearts: 5, stars: {}, cards: [], wrongIds: [], unlockAll: false, soundOn: true,
     coach: 'pikl', autoNext: true,
     stats: {}, att: { dates: [], best: 0 }, daily: { date: '', answered: 0, correct: 0 },
-    speedBest: 0, speedDate: ''
+    speedBest: 0, speedDate: '',
+    gacha: { tickets: 0, owned: {}, partner: null, pityUR: 0, total: 0, lastGoal: '' }
   };
 }
 function loadState() {
@@ -874,6 +1112,22 @@ function loadState() {
   if (typeof s.speedBest !== 'number') s.speedBest = 0;
   if (COACH_ORDER.indexOf(s.coach) < 0 && s.coach !== 'random') s.coach = 'pikl';
   if (typeof s.autoNext !== 'boolean') s.autoNext = true;
+  /* 카드 뽑기 데이터 마이그레이션 (기존 세이브 보존) */
+  if (!s.gacha || typeof s.gacha !== 'object') s.gacha = {};
+  const gg = s.gacha;
+  gg.owned = (gg.owned && typeof gg.owned === 'object') ? gg.owned : {};
+  if (typeof gg.tickets !== 'number' || isNaN(gg.tickets)) gg.tickets = 0;
+  if (typeof gg.pityUR !== 'number' || isNaN(gg.pityUR)) gg.pityUR = 0;
+  if (typeof gg.total !== 'number' || isNaN(gg.total)) gg.total = 0;
+  if (typeof gg.partner !== 'string') gg.partner = null;
+  if (typeof gg.lastGoal !== 'string') gg.lastGoal = '';
+  /* 첫 접속 웰컴 무료 뽑기권 1장 (중복 지급 방지용 별도 키) */
+  let welcomed = false;
+  try { welcomed = localStorage.getItem('pikl_eng_gacha_welcome_v1') === '1'; } catch (e) {}
+  if (!welcomed) {
+    gg.tickets += 1;
+    try { localStorage.setItem('pikl_eng_gacha_welcome_v1', '1'); } catch (e) {}
+  }
   return s;
 }
 let state = loadState();
@@ -942,6 +1196,8 @@ function playTone(type) {
     else if (type === 'tap') { note(480, 0, 0.04, 'sine', 0.06); }
     else if (type === 'win') { note(523, 0, 0.1); note(659, 0.09, 0.1); note(784, 0.18, 0.12); note(1046, 0.28, 0.28); }
     else if (type === 'stamp') { note(784, 0, 0.09); note(1046, 0.08, 0.14); note(1318, 0.16, 0.2); }
+    else if (type === 'pack') { note(190, 0, 0.1, 'square', 0.05); note(260, 0.1, 0.14, 'square', 0.05); }
+    else if (type === 'flip') { note(660, 0, 0.05, 'sine', 0.06); note(990, 0.05, 0.08, 'sine', 0.05); }
   } catch (e) {}
 }
 function toggleSound() {
@@ -1351,7 +1607,8 @@ function renderDex() {
     '<div class="dex-sec">🎭 삐크루 코치 카드 (' + coachCards.filter(c => state.cards.indexOf(c.id) >= 0).length + '/' + coachCards.length + ')</div>' +
     '<div class="col-grid">' + coachCards.map(cardHTML).join('') + '</div>' +
     '<div class="dex-sec">🎁 히든 카드</div>' +
-    '<div class="col-grid">' + hiddenCards.map(cardHTML).join('') + '</div>';
+    '<div class="col-grid">' + hiddenCards.map(cardHTML).join('') + '</div>' +
+    renderPokeBinderHTML();
 }
 function cardHTML(c) {
   const has = state.cards.indexOf(c.id) >= 0;
@@ -1659,6 +1916,15 @@ function submitQ() {
     if (!quiz.isSpeed) state.hearts = Math.max(0, state.hearts - 1);
   }
   stampToday({ quiet: true });
+  /* 🎯 일일 목표 달성 → 뽑기권 +1 (하루 1회) */
+  if (d.answered >= DAILY_GOAL && state.gacha.lastGoal !== todayStr()) {
+    state.gacha.lastGoal = todayStr();
+    state.gacha.tickets = (state.gacha.tickets || 0) + 1;
+    setTimeout(function () {
+      if (soundOn) playTone('stamp');
+      toast('🎯 오늘 목표 ' + DAILY_GOAL + '단어 달성! 🎟️ 뽑기권 +1');
+    }, 450);
+  }
   saveState();
   renderTop();
   syncQuizStats();
@@ -1826,6 +2092,12 @@ function finishQuiz() {
     state.cards.push(coachCard.id);
     newCards.push(coachCard);
   }
+  /* 🎟️ 카드 뽑기권 보상 — 스테이지 클리어 / 10콤보 / 스피드 10문제 */
+  let tk = 0;
+  if (isSpeed) { if (q.ok >= 10) tk += 1; }
+  else if (q.mode !== 'wrong' && (state.stars[q.mode] || 0) >= 1) tk += 1;
+  if (q.maxCombo >= 10) tk += 1;
+  if (tk) state.gacha.tickets = (state.gacha.tickets || 0) + tk;
   saveState();
   renderTop();
   renderAll();
@@ -1841,6 +2113,10 @@ function finishQuiz() {
 
   const cardMsg = newCards.length
     ? '<div class="card-get">🃏 새 도감 카드 획득! ' + newCards.map(c => c.emoji + ' ' + esc(c.name)).join(', ') + '</div>'
+    : '';
+
+  const ticketMsg = tk
+    ? '<div class="card-get" style="border-color:#fcd34d;background:#fffbeb;color:#92400e;">🎟️ 카드 뽑기권 +' + tk + '장! 카드 팩을 열어 봐!</div>'
     : '';
 
   const wrongHTML = wrong.length
@@ -1866,6 +2142,7 @@ function finishQuiz() {
       '</p>' +
       '<div class="result-xp">+' + gained + ' XP</div>' +
       cardMsg +
+      ticketMsg +
       wrongHTML +
       '<button class="primary-btn" onclick="exitQuiz()">탐험 지도로 돌아가기</button>' +
       (isSpeed ? '<button class="primary-btn purple" onclick="startSpeedGame()">⚡ 다시 도전</button>' : '') +
@@ -1880,6 +2157,441 @@ function retryWrong() {
   launchQuiz('wrong', weightedPick(shuffle(words), Math.min(12, words.length)), false);
 }
 
+/* ================= 🎴 포켓몬 카드 도감 & 뽑기 ================= */
+const TYPE_COLORS = {
+  '노말': ['#ded9c8', '#9c9782'], '불꽃': ['#f8a25c', '#e2560c'], '물': ['#86bdf7', '#2f6fd0'],
+  '풀': ['#93d963', '#3f952b'], '전기': ['#f8e05e', '#d4a70a'], '얼음': ['#aee8ee', '#4fa9b8'],
+  '격투': ['#e58b78', '#a82b1c'], '독': ['#c98bd0', '#7a2f86'], '땅': ['#ecd392', '#a8873b'],
+  '비행': ['#bcb0f2', '#6f5cc4'], '에스퍼': ['#f9a6bd', '#c22e5b'], '벌레': ['#cdd967', '#7f8c11'],
+  '고스트': ['#ab98cb', '#5b4381'], '드래곤': ['#b0a0f4', '#5535c9'], '악': ['#a89382', '#4f3d2f'],
+  '강철': ['#d4d9e3', '#7c8494'], '페어리': ['#f9c1d6', '#cf5a86']
+};
+const GRADES = {
+  C:   { key: 'C',   label: 'C',   stars: '★',     c1: '#cbd5e1', c2: '#7f8b9c', glow: 'rgba(148,163,184,.55)', weight: 40, xp: 10 },
+  R:   { key: 'R',   label: 'R',   stars: '★★',    c1: '#93c5fd', c2: '#2563eb', glow: 'rgba(37,99,235,.6)',   weight: 30, xp: 20 },
+  SR:  { key: 'SR',  label: 'SR',  stars: '★★★',   c1: '#e9d5ff', c2: '#a855f7', glow: 'rgba(168,85,247,.65)', weight: 18, xp: 40 },
+  SSR: { key: 'SSR', label: 'SSR', stars: '★★★★',  c1: '#fde68a', c2: '#f59e0b', glow: 'rgba(245,158,11,.7)',  weight: 8,  xp: 80 },
+  UR:  { key: 'UR',  label: 'UR',  stars: '★★★★★', c1: '#fda4af', c2: '#7c3aed', glow: 'rgba(236,72,153,.75)', weight: 4,  xp: 150 }
+};
+const POKEDEX = [
+  /* ===== 작은애 픽 11종 (UR·SSR) ===== */
+  { slug: 'koraidon-shiny', ko: '코라이돈', no: 1007, type: ['격투', '드래곤'], hp: 340, grade: 'UR', shiny: true, legend: true,
+    moves: [{ n: '액셀브레이크', d: 160 }, { n: '드래곤클로', d: 80 }], flavor: '고대의 날개로 하늘을 가르는 전설의 라이드 포켓몬.' },
+  { slug: 'regidrago-shiny', ko: '레지드래고', no: 895, type: ['드래곤'], hp: 330, grade: 'UR', shiny: true, legend: true,
+    moves: [{ n: '드래곤에너지', d: 170 }, { n: '역린', d: 90 }], flavor: '용의 에너지를 모아 만든 고대의 왕.' },
+  { slug: 'mega-metagross-shiny', ko: '메가메타그로스', no: 376, type: ['강철', '에스퍼'], hp: 350, grade: 'UR', shiny: true, mega: true,
+    moves: [{ n: '코멧펀치', d: 150 }, { n: '사이코키네시스', d: 90 }], flavor: '네 개의 다리로 모든 것을 계산하는 메가진화.' },
+  { slug: 'mega-sceptile-shiny', ko: '메가나무킹', no: 254, type: ['풀', '드래곤'], hp: 330, grade: 'UR', shiny: true, mega: true,
+    moves: [{ n: '리프블레이드', d: 140 }, { n: '드래곤크루', d: 80 }], flavor: '숲의 왕, 꼬리에 번개를 닮은 칼날을 담았다.' },
+  { slug: 'aegislash-shiny', ko: '킬가르도', no: 681, type: ['강철', '고스트'], hp: 300, grade: 'UR', shiny: true,
+    moves: [{ n: '킹실드', d: 0 }, { n: '섀도클로', d: 90 }], flavor: '왕을 지키는 검과 방패, 형태를 자유자재로.' },
+  { slug: 'mewtwo', ko: '뮤츠', no: 150, type: ['에스퍼'], hp: 340, grade: 'UR', legend: true,
+    moves: [{ n: '사이코브레이크', d: 160 }, { n: '섀도볼', d: 90 }], flavor: '유전자 조작으로 태어난 최강의 에스퍼.' },
+  { slug: 'miraidon', ko: '미라이돈', no: 1008, type: ['전기', '드래곤'], hp: 340, grade: 'UR', legend: true,
+    moves: [{ n: '일렉트로드라이브', d: 160 }, { n: '드래곤클로', d: 80 }], flavor: '미래에서 온 라이드 포켓몬.' },
+  { slug: 'arceus', ko: '아르세우스', no: 493, type: ['노말'], hp: 360, grade: 'UR', legend: true,
+    moves: [{ n: '심판', d: 170 }, { n: '신속', d: 60 }], flavor: '모든 것을 창조했다고 전해지는 신.' },
+  { slug: 'mega-camerupt', ko: '메가폭타', no: 323, type: ['불꽃', '땅'], hp: 330, grade: 'SSR', mega: true,
+    moves: [{ n: '분화', d: 150 }, { n: '지진', d: 100 }], flavor: '몸속 화산이 터져 나오는 메가진화.' },
+  { slug: 'talonflame-shiny', ko: '파이어로', no: 663, type: ['불꽃', '비행'], hp: 290, grade: 'SSR', shiny: true,
+    moves: [{ n: '브레이브버드', d: 140 }, { n: '플레어드라이브', d: 90 }], flavor: '시속 500km로 먹잇감을 덮치는 매.' },
+  { slug: 'ditto-shiny', ko: '메타몽', no: 132, type: ['노말'], hp: 220, grade: 'SSR', shiny: true,
+    moves: [{ n: '변신', d: 0 }, { n: '이판사판태클', d: 90 }], flavor: '무엇이든 변신하는 세포 덩어리.' },
+  { slug: 'scizor', ko: '핫삼', no: 212, type: ['벌레', '강철'], hp: 280, grade: 'SSR',
+    moves: [{ n: '불릿펀치', d: 90 }, { n: '시저크로스', d: 120 }], flavor: '강철 날개를 가진 집게 사냥꾼.' },
+  { slug: 'swampert', ko: '대짱이', no: 260, type: ['물', '땅'], hp: 320, grade: 'SSR',
+    moves: [{ n: '지진', d: 100 }, { n: '하이드로캐논', d: 130 }], flavor: '물과 땅을 자유롭게 누비는 든든한 파트너.' },
+  { slug: 'chandelure', ko: '샹델라', no: 609, type: ['고스트', '불꽃'], hp: 290, grade: 'SSR',
+    moves: [{ n: '섀도볼', d: 90 }, { n: '오버히트', d: 140 }], flavor: '혼을 태워버리는 보랏빛 샹들리에.' },
+  { slug: 'charizard', ko: '리자몽', no: 6, type: ['불꽃', '비행'], hp: 330, grade: 'SSR',
+    moves: [{ n: '화염방사', d: 90 }, { n: '에어슬래시', d: 80 }], flavor: '하늘을 나는 불꽃 드래곤.' },
+  /* ===== 추가 인기 포켓몬 (SR·R·C) ===== */
+  { slug: 'dragonite', ko: '망나뇽', no: 149, type: ['드래곤', '비행'], hp: 320, grade: 'SR',
+    moves: [{ n: '역린', d: 120 }, { n: '폭풍', d: 110 }], flavor: '바다를 건너 길 잃은 배를 인도한다.' },
+  { slug: 'garchomp', ko: '한카리아스', no: 445, type: ['드래곤', '땅'], hp: 330, grade: 'SR',
+    moves: [{ n: '지진', d: 100 }, { n: '드래곤크루', d: 80 }], flavor: '모래 속을 헤엄치듯 달리는 드래곤.' },
+  { slug: 'lucario', ko: '루카리오', no: 448, type: ['격투', '강철'], hp: 280, grade: 'SR',
+    moves: [{ n: '파동탄', d: 90 }, { n: '인파이트', d: 120 }], flavor: '파동을 읽어 상대를 꿰뚫는 격투가.' },
+  { slug: 'greninja', ko: '개굴닌자', no: 658, type: ['물', '악'], hp: 290, grade: 'SR',
+    moves: [{ n: '수리검', d: 80 }, { n: '야습', d: 70 }], flavor: '물 수리검을 던지는 그림자 닌자.' },
+  { slug: 'gardevoir', ko: '가디안', no: 282, type: ['에스퍼', '페어리'], hp: 290, grade: 'SR',
+    moves: [{ n: '사이코키네시스', d: 90 }, { n: '문포스', d: 130 }], flavor: '미래를 읽고 트레이너를 지키는 수호자.' },
+  { slug: 'sylveon', ko: '님피아', no: 700, type: ['페어리'], hp: 300, grade: 'SR',
+    moves: [{ n: '문포스', d: 130 }, { n: '매지컬샤인', d: 80 }], flavor: '리본으로 마음을 잇는 요정 포켓몬.' },
+  { slug: 'umbreon', ko: '블래키', no: 197, type: ['악'], hp: 300, grade: 'SR',
+    moves: [{ n: '물기', d: 60 }, { n: '검은눈빛', d: 0 }], flavor: '달빛 아래 고리 모양이 빛난다.' },
+  { slug: 'mimikyu', ko: '따라큐', no: 778, type: ['고스트', '페어리'], hp: 260, grade: 'SR',
+    moves: [{ n: '그림자찌르기', d: 80 }, { n: '우드해머', d: 120 }], flavor: '정체를 숨긴 채 친구를 기다리는 그림자.' },
+  { slug: 'snorlax', ko: '잠만보', no: 143, type: ['노말'], hp: 350, grade: 'R',
+    moves: [{ n: '누르기', d: 120 }, { n: '잠자기', d: 0 }], flavor: '먹고 자는 것이 일과인 거대한 잠꾸러기.' },
+  { slug: 'lapras', ko: '라프라스', no: 131, type: ['물', '얼음'], hp: 330, grade: 'R',
+    moves: [{ n: '냉동빔', d: 90 }, { n: '하이드로펌프', d: 110 }], flavor: '사람을 태우고 바다를 건너는 다정한 등.' },
+  { slug: 'gengar', ko: '팬텀', no: 94, type: ['고스트', '독'], hp: 280, grade: 'R',
+    moves: [{ n: '섀도볼', d: 90 }, { n: '오물폭탄', d: 90 }], flavor: '그림자 속에서 키득키득 웃는 장난꾸러기.' },
+  { slug: 'pikachu', ko: '피카츄', no: 25, type: ['전기'], hp: 120, grade: 'C',
+    moves: [{ n: '10만볼트', d: 80 }, { n: '전기쇼크', d: 30 }], flavor: '볼에 전기를 담은 최고의 파트너.' },
+  { slug: 'eevee', ko: '이브이', no: 133, type: ['노말'], hp: 130, grade: 'C',
+    moves: [{ n: '이판사판태클', d: 80 }, { n: '애교부리기', d: 0 }], flavor: '어떤 모습으로든 진화할 수 있는 가능성.' },
+  { slug: 'charmander', ko: '파이리', no: 4, type: ['불꽃'], hp: 130, grade: 'C',
+    moves: [{ n: '화염방사', d: 70 }, { n: '할퀴기', d: 20 }], flavor: '꼬리 끝 불꽃이 곧 생명.' }
+];
+const POKE_BY_SLUG = {};
+POKEDEX.forEach(function (p) { POKE_BY_SLUG[p.slug] = p; });
+const PITY_SOFT = 5;    /* 5연속 UR 미등장 → SR 이상 확정 */
+const PITY_HARD = 30;   /* 30뽑 → UR 확정(천장) */
+let packBusy = false, revFlipped = false, rolling = false, currentReveal = null;
+
+function ownedCount() { return Object.keys(state.gacha.owned || {}).length; }
+
+function cardFaceHTML(p, o) {
+  o = o || {};
+  const locked = !!o.locked;
+  const gradeKey = locked ? 'C' : p.grade;
+  const g = GRADES[gradeKey];
+  const primary = locked ? ['#cbd5e1', '#94a3b8'] : (TYPE_COLORS[p.type[0]] || ['#cbd5e1', '#94a3b8']);
+  const cls = 'pcard g-' + gradeKey.toLowerCase() + ((p.shiny && !locked) ? ' is-shiny' : '') + (locked ? ' is-locked' : '');
+  const style = '--g1:' + g.c1 + ';--g2:' + g.c2 + ';--a:' + primary[0] + ';--b:' + primary[1];
+  const tags = [];
+  if (!locked) {
+    if (p.shiny) tags.push('이로치');
+    if (p.mega) tags.push('메가진화');
+    if (p.legend) tags.push('전설');
+    tags.push(p.grade);
+  }
+  const moves = locked
+    ? [{ n: '???', d: -1, a: primary, c: 1 }, { n: '???', d: -1, a: primary, c: 1 }]
+    : p.moves.map(function (m, i) {
+        return { n: m.n, d: m.d, c: i === 0 ? 2 : 1, a: TYPE_COLORS[p.type[i] || p.type[0]] || primary };
+      });
+  let h = '<div class="' + cls + '" style="' + style + '"><div class="pc-in">';
+  h += '<div class="pc-head"><span class="pc-name">' + esc(locked ? '???' : p.ko) + '</span>';
+  h += '<span class="pc-hp"><i>HP</i>' + (locked ? '???' : p.hp) + '</span></div>';
+  h += '<div class="pc-typerow">';
+  if (locked) h += '<span class="tchip t-unknown">???</span>';
+  else p.type.forEach(function (t) {
+    const c = TYPE_COLORS[t] || primary;
+    h += '<span class="tchip" style="--a:' + c[0] + ';--b:' + c[1] + '">' + t + '</span>';
+  });
+  h += '</div>';
+  h += '<div class="pc-art"><span class="pc-aura"></span>';
+  h += '<img src="assets/pokemon/' + p.slug + '.png" alt="' + esc(locked ? '미획득 카드' : p.ko) + '" loading="lazy" decoding="async">';
+  h += '<span class="pc-holo"></span><span class="pc-glare"></span>';
+  h += '<span class="pc-grade">' + (locked ? '???' : g.stars) + '</span>';
+  h += '<span class="pc-no">' + (locked ? 'No.???' : 'No.' + String(p.no).padStart(4, '0')) + '</span>';
+  h += '</div><div class="pc-moves">';
+  moves.forEach(function (m) {
+    const dmg = m.d < 0 ? '???' : (m.d > 0 ? m.d : '—');
+    h += '<div class="pc-move"><span class="pc-cost" style="--a:' + m.a[0] + ';--b:' + m.a[1] + '"></span>';
+    h += '<span class="pc-mn">' + esc(m.n) + '</span><span class="pc-dmg">' + dmg + '</span></div>';
+  });
+  h += '</div>';
+  h += '<div class="pc-foot">' + (locked ? '아직 얻지 못한 카드' : tags.join(' · ')) + '</div>';
+  h += '</div></div>';
+  return h;
+}
+
+function pickGrade(weights) {
+  let total = 0, k;
+  for (k in weights) total += weights[k];
+  let r = Math.random() * total;
+  for (k in weights) { r -= weights[k]; if (r <= 0) return k; }
+  return 'C';
+}
+
+function rollCard() {
+  const g = state.gacha;
+  const pity = g.pityUR || 0;
+  let grade;
+  if (pity >= PITY_HARD - 1) grade = 'UR';
+  else if (pity >= PITY_SOFT) grade = pickGrade({ SR: 55, SSR: 32, UR: 13 });
+  else grade = pickGrade({ C: 40, R: 30, SR: 18, SSR: 8, UR: 4 });
+  const pool = POKEDEX.filter(function (p) { return p.grade === grade; });
+  const p = pool[Math.floor(Math.random() * pool.length)] || POKEDEX[0];
+  const own = g.owned[p.slug];
+  let isNew = false, lv = 1, bonus = 0;
+  if (own) {
+    own.count = (own.count || 1) + 1;
+    lv = Math.min(5, (own.lv || 1) + 1);
+    own.lv = lv;
+    bonus = GRADES[grade].xp;
+    state.xp += bonus;
+  } else {
+    g.owned[p.slug] = { count: 1, lv: 1, at: Date.now() };
+    isNew = true;
+  }
+  g.pityUR = (grade === 'UR') ? 0 : pity + 1;
+  return { p: p, grade: grade, isNew: isNew, lv: lv, bonus: bonus };
+}
+
+function addTickets(n, why, silent) {
+  if (!n) return;
+  state.gacha.tickets = (state.gacha.tickets || 0) + n;
+  saveState();
+  renderGachaHome();
+  if (!silent) { playTone('stamp'); toast('🎟️ 카드 뽑기권 +' + n + (why ? ' · ' + why : '')); }
+}
+
+function gachaFanfare(grade) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t0 = audioCtx.currentTime;
+    const note = function (f, s, d) {
+      const o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(f, t0 + s);
+      gn.gain.setValueAtTime(0.13, t0 + s);
+      gn.gain.exponentialRampToValueAtTime(0.001, t0 + s + d);
+      o.connect(gn); gn.connect(audioCtx.destination);
+      o.start(t0 + s); o.stop(t0 + s + d);
+    };
+    const seq = grade === 'UR' ? [523, 659, 784, 1046, 1318, 1568]
+      : grade === 'SSR' ? [523, 659, 784, 1046]
+      : grade === 'SR' ? [523, 659, 784]
+      : [523, 659];
+    seq.forEach(function (f, i) { note(f, i * 0.09, 0.3); });
+    if (grade === 'UR') [523, 659, 784].forEach(function (f) { note(f, 0.64, 0.75); });
+  } catch (e) {}
+}
+
+function renderGachaHome() {
+  const el = document.getElementById('gachaHome');
+  if (!el) return;
+  const g = state.gacha;
+  const t = g.tickets || 0;
+  const left = Math.max(0, PITY_HARD - (g.pityUR || 0));
+  el.innerHTML =
+    '<div class="gacha-card">' +
+      '<div><div class="gc-title">🎴 포켓몬 카드 뽑기</div>' +
+      '<div class="gc-sub">🎟️ <b>' + t + '</b>장 · 도감 <b>' + ownedCount() + '</b>/' + POKEDEX.length + ' · UR 확정까지 ' + left + '뽑</div></div>' +
+      '<button class="gc-btn' + (t > 0 ? ' ready' : '') + '" onclick="openPack()">팩 열기</button>' +
+    '</div>';
+}
+
+function renderPartner() {
+  const el = document.getElementById('partnerStrip');
+  if (!el) return;
+  const p = state.gacha.partner ? POKE_BY_SLUG[state.gacha.partner] : null;
+  if (!p) { el.innerHTML = ''; return; }
+  const g = GRADES[p.grade];
+  el.innerHTML =
+    '<div class="partner-strip" onclick="openCardView(\'' + p.slug + '\')">' +
+      '<div class="ps-img"><img src="assets/pokemon/' + p.slug + '.png" alt="' + esc(p.ko) + '"></div>' +
+      '<div><div class="ps-k">오늘의 파트너</div>' +
+      '<div class="ps-n">' + esc(p.ko) + ' <span style="background:' + g.c2 + '">' + g.label + '</span></div></div>' +
+      '<div class="ps-go">카드 보기 →</div>' +
+    '</div>';
+}
+
+function renderPokeBinderHTML() {
+  const g = state.gacha;
+  const order = { UR: 0, SSR: 1, SR: 2, R: 3, C: 4 };
+  const list = POKEDEX.slice().sort(function (a, b) {
+    if (order[a.grade] !== order[b.grade]) return order[a.grade] - order[b.grade];
+    return a.no - b.no;
+  });
+  return '<div class="dex-sec" id="bindSec">🎴 포켓몬 카드 도감' +
+      '<span class="sec-count">' + ownedCount() + '/' + POKEDEX.length + '</span>' +
+      '<button class="bind-draw" onclick="openPack()">🎟️ 뽑기</button></div>' +
+    '<div class="dex-note">스테이지를 깨면 뽑기권 +1장! 10콤보·오늘 목표 달성에도 보너스 티켓이 와. 모은 카드는 터치해서 확대해 볼 수 있어.</div>' +
+    '<div class="bind-grid">' +
+    list.map(function (p) {
+      const has = !!(g.owned || {})[p.slug];
+      return '<div class="bcell' + (has ? '' : ' locked') + '" onclick="openCardView(\'' + p.slug + '\')">' +
+        cardFaceHTML(p, { locked: !has }) + '</div>';
+    }).join('') +
+    '</div>';
+}
+
+function renderPackIntro() {
+  const st = document.getElementById('packStage');
+  if (!st) return;
+  const t = state.gacha.tickets || 0;
+  st.innerHTML =
+    '<div class="pack-hint">' + (t > 0 ? '카드 팩을 터치해서 열어 봐!' : '뽑기권이 없어요') + '</div>' +
+    '<div class="pack" onclick="openPackNow()">' +
+      '<div class="pack-shine"></div>' +
+      '<div class="pack-top">POKÉMON</div>' +
+      '<div class="pball"></div>' +
+      '<div class="pack-bot">CARD PACK · 1장입</div>' +
+    '</div>' +
+    '<div class="pack-foot">🎟️ 남은 뽑기권 <b>' + t + '</b>장</div>' +
+    '<button class="pack-x" onclick="closePack()">닫기</button>';
+}
+
+function openPack() {
+  if (packBusy) return;
+  if ((state.gacha.tickets || 0) <= 0) {
+    playTone('bad');
+    toast('🎟️ 뽑기권이 없어! 스테이지를 클리어하면 한 장씩 받아.');
+    return;
+  }
+  const ov = document.getElementById('packOverlay');
+  if (!ov) return;
+  packBusy = true; revFlipped = false; rolling = false; currentReveal = null;
+  ov.style.display = 'flex';
+  ov.classList.add('show');
+  ov.classList.remove('lit');
+  renderPackIntro();
+  playTone('pack');
+}
+
+function openPackNow() {
+  if (!packBusy || rolling) return;
+  if ((state.gacha.tickets || 0) <= 0) { closePack(); return; }
+  rolling = true;
+  state.gacha.tickets -= 1;
+  state.gacha.total = (state.gacha.total || 0) + 1;
+  const res = rollCard();
+  saveState();
+  renderGachaHome();
+  renderTop();
+  const pk = document.querySelector('#packStage .pack');
+  if (pk) pk.classList.add('shaking');
+  playTone('pack');
+  setTimeout(function () { rolling = false; showReveal(res); }, 700);
+}
+
+function showReveal(res) {
+  currentReveal = res;
+  revFlipped = false;
+  const p = res.p, g = GRADES[res.grade];
+  const st = document.getElementById('packStage');
+  if (!st) return;
+  st.innerHTML =
+    '<div class="rev-rays" style="--rc:' + g.glow + '"></div>' +
+    '<div class="rev-flip" id="revFlip" onclick="flipReveal()">' +
+      '<div class="rev-back"><div class="revb-mark">🎴</div></div>' +
+      '<div class="rev-front">' + cardFaceHTML(p) + '</div>' +
+    '</div>' +
+    '<div class="rev-info" id="revInfo" style="opacity:0">' +
+      '<div class="rev-badge" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '">' + g.stars + ' ' + g.label + '</div>' +
+      '<div class="rev-name">' + esc(p.ko) + (res.isNew ? '<span class="rev-new">NEW!</span>' : '') + '</div>' +
+      '<div class="rev-sub">' + (p.shiny ? '이로치 · ' : '') + (p.mega ? '메가진화 · ' : '') + p.type.join('/') + ' · HP ' + p.hp + '</div>' +
+      (res.isNew ? '' : '<div class="rev-dup">중복 획득! 강화 Lv.' + res.lv + ' · 보너스 +' + res.bonus + ' XP</div>') +
+      '<div class="rev-btns">' +
+        '<button class="rev-btn gold" onclick="drawAgain()">한 장 더 (🎟️ ' + (state.gacha.tickets || 0) + ')</button>' +
+        '<button class="rev-btn" onclick="closePack(true)">도감에 넣기</button>' +
+      '</div>' +
+    '</div>';
+  setTimeout(flipReveal, 480);
+}
+
+function flipReveal() {
+  if (revFlipped) return;
+  revFlipped = true;
+  const f = document.getElementById('revFlip');
+  if (f) f.classList.add('open');
+  playTone('flip');
+  const res = currentReveal;
+  setTimeout(function () {
+    const ov = document.getElementById('packOverlay');
+    if (ov) ov.classList.add('lit');
+    if (res) gachaFanfare(res.grade);
+    const info = document.getElementById('revInfo');
+    if (info) { info.style.opacity = '1'; info.classList.add('pop'); }
+  }, 640);
+}
+
+function drawAgain() {
+  if ((state.gacha.tickets || 0) <= 0) { toast('🎟️ 뽑기권이 없어! 스테이지를 깨서 모아 봐'); return; }
+  revFlipped = false; currentReveal = null;
+  const ov = document.getElementById('packOverlay');
+  if (ov) ov.classList.remove('lit');
+  renderPackIntro();
+  setTimeout(openPackNow, 140);
+}
+
+function closePack(gotoDex) {
+  const ov = document.getElementById('packOverlay');
+  if (ov) { ov.style.display = 'none'; ov.classList.remove('show', 'lit'); }
+  const st = document.getElementById('packStage');
+  if (st) st.innerHTML = '';
+  packBusy = false; revFlipped = false; rolling = false; currentReveal = null;
+  renderAll();
+  if (gotoDex) {
+    const btns = document.querySelectorAll('.tab-btn');
+    let dexBtn = null;
+    for (let i = 0; i < btns.length; i++) { if (btns[i].textContent.indexOf('도감') >= 0) { dexBtn = btns[i]; break; } }
+    switchTab('dex', dexBtn);
+    const b = document.getElementById('bindSec');
+    if (b && b.scrollIntoView) setTimeout(function () { b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+  }
+}
+
+function openCardView(slug) {
+  const p = POKE_BY_SLUG[slug];
+  if (!p) return;
+  const own = state.gacha.owned[slug];
+  if (!own) { playTone('bad'); toast('아직 얻지 못한 카드야! 뽑기로 도전해 봐 🎴'); return; }
+  const el = document.getElementById('cardView');
+  const inner = document.getElementById('cardViewInner');
+  if (!el || !inner) return;
+  const g = GRADES[p.grade];
+  const isPartner = state.gacha.partner === slug;
+  const tags = [];
+  if (p.shiny) tags.push('이로치');
+  if (p.mega) tags.push('메가진화');
+  if (p.legend) tags.push('전설');
+  inner.innerHTML =
+    '<div class="cv-wrap" id="cvWrap">' + cardFaceHTML(p) + '</div>' +
+    '<div class="cv-cap">' + esc(p.flavor || '') + '<br>' +
+      g.stars + ' ' + g.label + ' · 보유 ' + own.count + '장 · 강화 Lv.' + (own.lv || 1) + (tags.length ? ' · ' + tags.join(' ') : '') + '</div>' +
+    '<div class="cv-btns">' +
+      '<button class="cv-btn' + (isPartner ? '' : ' gold') + '" onclick="togglePartner(\'' + slug + '\')">' +
+        (isPartner ? '✔ 파트너 해제' : '⭐ 오늘의 파트너로 장착') + '</button>' +
+      '<button class="cv-btn" onclick="closeCardView()">닫기</button>' +
+    '</div>';
+  el.style.display = 'flex';
+  playTone('tap');
+  bindCardTilt();
+}
+
+function bindCardTilt() {
+  const wrap = document.getElementById('cvWrap');
+  if (!wrap) return;
+  const card = wrap.querySelector('.pcard');
+  if (!card) return;
+  const move = function (e) {
+    const r = card.getBoundingClientRect();
+    const pt = e.touches ? e.touches[0] : e;
+    if (!pt) return;
+    const x = Math.max(0, Math.min(1, (pt.clientX - r.left) / r.width));
+    const y = Math.max(0, Math.min(1, (pt.clientY - r.top) / r.height));
+    card.style.setProperty('--ry', ((x - 0.5) * 18).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((0.5 - y) * 16).toFixed(2) + 'deg');
+    card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+    card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+  };
+  const reset = function () {
+    card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg');
+  };
+  wrap.addEventListener('mousemove', move);
+  wrap.addEventListener('touchmove', move, { passive: true });
+  wrap.addEventListener('mouseleave', reset);
+  wrap.addEventListener('touchend', reset);
+}
+
+function closeCardView() {
+  const el = document.getElementById('cardView');
+  if (!el) return;
+  el.style.display = 'none';
+  const inner = document.getElementById('cardViewInner');
+  if (inner) inner.innerHTML = '';
+}
+
+function togglePartner(slug) {
+  const p = POKE_BY_SLUG[slug];
+  if (!p) return;
+  const wasPartner = state.gacha.partner === slug;
+  state.gacha.partner = wasPartner ? null : slug;
+  saveState();
+  renderPartner();
+  playTone('tap');
+  toast(wasPartner ? '파트너를 해제했어' : '⭐ ' + p.ko + ' 파트너 장착!');
+  openCardView(slug);
+}
+
 function renderAll() {
   renderTop();
   renderHUD();
@@ -1887,6 +2599,8 @@ function renderAll() {
   renderSpeedBadge();
   renderAutoChip();
   renderCoachBar();
+  renderPartner();
+  renderGachaHome();
   renderMap();
   renderDex();
   renderWrong();
