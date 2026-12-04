@@ -622,6 +622,12 @@
     }
     @keyframes packFloat { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-8px) rotate(1deg)} }
     .pack.shaking { animation: packShake .62s cubic-bezier(.36,.07,.19,.97) both; }
+    .pack.shaking .pball { animation: ballWobble .5s ease-in-out; }
+    @keyframes ballWobble {
+      0%,100% { transform: rotate(0); }
+      20% { transform: rotate(-16deg); } 40% { transform: rotate(14deg); }
+      60% { transform: rotate(-10deg); } 80% { transform: rotate(7deg); }
+    }
     @keyframes packShake {
       0%{transform:rotate(0) scale(1)} 15%{transform:rotate(-7deg) scale(1.03)} 30%{transform:rotate(7deg) scale(1.05)}
       45%{transform:rotate(-6deg) scale(1.06)} 60%{transform:rotate(6deg) scale(1.08)} 75%{transform:rotate(-3deg) scale(1.12)}
