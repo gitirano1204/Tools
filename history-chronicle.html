@@ -549,7 +549,7 @@ body.in-quiz .rail{display:none}
         <span class="rk-xp" id="xpNum">0 XP</span>
       </div>
       <div class="rk-bar"><div class="rk-fill" id="xpFill"></div></div>
-      <div class="rk-next" id="rankNext">다음 등급까지 200 XP</div>
+      <div class="rk-next" id="rankNext">다음 등급까지 160 XP</div>
     </div>
     <button class="icon-btn" id="soundBtn" aria-label="소리 전환"><svg class="ic"><use href="#i-sound"/></svg></button>
   </header>
@@ -582,11 +582,11 @@ body.in-quiz .rail{display:none}
 var DATA = {
   ranks: [
     { n:'견습 서기관', xp:0 },
-    { n:'예문관 검열', xp:200 },
-    { n:'홍문관 수찬', xp:550 },
-    { n:'어사', xp:1050 },
-    { n:'대제학', xp:1800 },
-    { n:'연대기 수호자', xp:2900 }
+    { n:'예문관 검열', xp:160 },
+    { n:'홍문관 수찬', xp:480 },
+    { n:'어사', xp:950 },
+    { n:'대제학', xp:1650 },
+    { n:'연대기 수호자', xp:2600 }
   ],
   titles: [
     { id:'t_first', n:'첫 장을 넘긴 자', cond:'clear:ch01', condText:'Chapter 01 정복' },
@@ -1428,7 +1428,7 @@ var DATA = {
     { id:'cheuk', g:'B', name:'측우기', sub:'1441 · 세종', cond:'combo:5', condText:'5콤보 달성',
       key:'세종 대 과학 기술, 서양보다 약 200년 앞섰다.',
       p:['빗물의 깊이를 재어 가뭄과 홍수를 대비했다.','서양보다 약 200년 앞선 과학 행정의 증거.'] },
-    { id:'brush', g:'B', name:'사관의 붓', sub:'조선 · 사초', cond:'xp:550', condText:'홍문관 수찬 등급 도달',
+    { id:'brush', g:'B', name:'사관의 붓', sub:'조선 · 사초', cond:'rank:2', condText:'홍문관 수찬 등급 도달',
       key:'사초는 왕도 함부로 열람할 수 없었다.',
       p:['임금의 말과 행동을 그 자리에서 기록했다.','사초는 왕도 함부로 열람할 수 없었다.'] },
     { id:'beacon', g:'B', name:'봉화대', sub:'조선 · 통신', cond:'fixed:5', condText:'오답 5개 해소',
