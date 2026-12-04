@@ -1614,13 +1614,14 @@ function renderDex() {
   const coachCards = CARDS.filter(c => c.coach);
   const hiddenCards = CARDS.filter(c => c.hidden);
   wrap.innerHTML =
+    renderPokeBinderHTML() +
+    '<div class="dex-sec" style="margin-top:22px;">🏅 탐험 업적 카드 <span class="sec-count">' + state.cards.length + '/' + CARDS.length + '</span></div>' +
     '<div class="dex-note">스테이지를 깨고, 코치와 한 판 끝내면 카드가 열려요. 모두 ' + CARDS.length + '장!</div>' +
     '<div class="col-grid">' + stageCards.map(cardHTML).join('') + '</div>' +
     '<div class="dex-sec">🎭 삐크루 코치 카드 (' + coachCards.filter(c => state.cards.indexOf(c.id) >= 0).length + '/' + coachCards.length + ')</div>' +
     '<div class="col-grid">' + coachCards.map(cardHTML).join('') + '</div>' +
     '<div class="dex-sec">🎁 히든 카드</div>' +
-    '<div class="col-grid">' + hiddenCards.map(cardHTML).join('') + '</div>' +
-    renderPokeBinderHTML();
+    '<div class="col-grid">' + hiddenCards.map(cardHTML).join('') + '</div>';
 }
 function cardHTML(c) {
   const has = state.cards.indexOf(c.id) >= 0;
