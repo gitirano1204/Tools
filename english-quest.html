@@ -653,14 +653,14 @@
     }
 
     .rev-rays {
-      position: absolute; top: 50%; left: 50%; width: 470px; height: 470px; margin: -235px 0 0 -235px;
+      position: absolute; top: 50%; left: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px;
       background: repeating-conic-gradient(from 0deg, var(--rc, rgba(255,214,120,.6)) 0deg 5deg, transparent 5deg 17deg);
       -webkit-mask: radial-gradient(circle, #000 22%, transparent 68%); mask: radial-gradient(circle, #000 22%, transparent 68%);
       animation: raysSpin 16s linear infinite; opacity: .75; pointer-events: none;
     }
     @keyframes raysSpin { to { transform: rotate(360deg); } }
     .rev-flip {
-      position: relative; width: 70vw; max-width: 250px; aspect-ratio: 63/88;
+      position: relative; width: 64vw; max-width: 230px; aspect-ratio: 63/88;
       transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2,.8,.2,1); transform: rotateY(0deg); cursor: pointer;
     }
     .rev-flip.open { transform: rotateY(180deg); }
@@ -688,12 +688,12 @@
 
     .view-ov {
       position: fixed; inset: 0; z-index: 125; display: none; align-items: center; justify-content: center;
-      flex-direction: column; gap: 14px; background: rgba(2,6,23,.88); padding: 20px;
+      flex-direction: column; gap: 12px; background: rgba(2,6,23,.88); padding: 18px; overflow-y: auto;
     }
-    .cv-wrap { width: 74vw; max-width: 300px; perspective: 900px; }
+    .cv-wrap { width: 68vw; max-width: 280px; perspective: 900px; margin: auto 0 0; }
     .cv-wrap .pcard { transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform .12s ease; will-change: transform; }
     .cv-wrap .pcard .pc-glare { opacity: .9; }
-    .cv-btns { display: flex; gap: 8px; width: 100%; max-width: 300px; }
+    .cv-btns { display: flex; gap: 8px; width: 100%; max-width: 300px; margin-bottom: auto; }
     .cv-btn {
       flex: 1; border: none; font-family: inherit; font-size: 12px; font-weight: 900; padding: 12px 6px;
       border-radius: 14px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; white-space: nowrap;
