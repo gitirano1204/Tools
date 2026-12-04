@@ -536,7 +536,8 @@
       position: absolute; inset: -22%; z-index: 1; opacity: 0; filter: blur(9px);
       background: conic-gradient(from 210deg, rgba(255,0,128,.55), rgba(255,200,0,.55), rgba(0,255,180,.5), rgba(0,140,255,.55), rgba(180,0,255,.55), rgba(255,0,128,.55));
     }
-    .is-shiny .pc-aura, .g-ur .pc-aura { opacity: .55; animation: auraSpin 14s linear infinite; }
+    .is-shiny .pc-aura { opacity: .34; animation: auraSpin 16s linear infinite; }
+    .g-ur .pc-aura { opacity: .3; animation: auraSpin 16s linear infinite; }
     @keyframes auraSpin { to { transform: rotate(360deg); } }
     .pc-holo {
       position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: screen;
@@ -545,9 +546,9 @@
         rgba(0,255,190,.5) 14%, rgba(0,130,255,.55) 17%, rgba(175,0,255,.5) 20%, rgba(255,255,255,0) 23%);
       background-size: 260% 260%;
     }
-    .is-shiny .pc-holo { opacity: .48; animation: holoSweep 6s linear infinite; }
-    .g-ssr .pc-holo { opacity: .36; animation: holoSweep 7s linear infinite; }
-    .g-ur .pc-holo { opacity: .62; animation: holoSweep 4.5s linear infinite; }
+    .is-shiny .pc-holo { opacity: .26; animation: holoSweep 6s linear infinite; }
+    .g-ssr .pc-holo { opacity: .2; animation: holoSweep 7s linear infinite; }
+    .g-ur .pc-holo { opacity: .34; animation: holoSweep 4.5s linear infinite; }
     @keyframes holoSweep { 0% { background-position: 0% 0%; } 100% { background-position: 250% 180%; } }
     .pc-glare {
       position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; mix-blend-mode: soft-light;
