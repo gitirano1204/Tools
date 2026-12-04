@@ -688,8 +688,8 @@
     .cv-wrap .pcard .pc-glare { opacity: .9; }
     .cv-btns { display: flex; gap: 8px; width: 100%; max-width: 300px; }
     .cv-btn {
-      flex: 1; border: none; font-family: inherit; font-size: 12.5px; font-weight: 900; padding: 12px 8px;
-      border-radius: 14px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer;
+      flex: 1; border: none; font-family: inherit; font-size: 12px; font-weight: 900; padding: 12px 6px;
+      border-radius: 14px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; white-space: nowrap;
     }
     .cv-btn.gold { background: linear-gradient(160deg,#fbbf24,#d97706); color: #3b1a00; }
     .cv-cap { color: #cbd5e1; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.5; max-width: 300px; }
@@ -2544,7 +2544,7 @@ function openCardView(slug) {
       g.stars + ' ' + g.label + ' · 보유 ' + own.count + '장 · 강화 Lv.' + (own.lv || 1) + (tags.length ? ' · ' + tags.join(' ') : '') + '</div>' +
     '<div class="cv-btns">' +
       '<button class="cv-btn' + (isPartner ? '' : ' gold') + '" onclick="togglePartner(\'' + slug + '\')">' +
-        (isPartner ? '✔ 파트너 해제' : '⭐ 오늘의 파트너로 장착') + '</button>' +
+        (isPartner ? '✔ 파트너 해제' : '⭐ 파트너 장착') + '</button>' +
       '<button class="cv-btn" onclick="closeCardView()">닫기</button>' +
     '</div>';
   el.style.display = 'flex';
