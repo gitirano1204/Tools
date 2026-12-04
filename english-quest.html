@@ -491,10 +491,14 @@
     }
     .gc-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b45309; }
     .gc-btn.ready { animation: gcPulse 1.7s ease-in-out infinite; }
-    @keyframes gcPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+    @keyframes gcPulse {
+      0%,100% { box-shadow: 0 3px 0 #b45309, 0 0 0 0 rgba(245,158,11,.5); }
+      50% { box-shadow: 0 3px 0 #b45309, 0 0 0 9px rgba(245,158,11,0); }
+    }
 
+    .pcwrap { container-type: inline-size; width: 100%; }
     .pcard {
-      container-type: inline-size; position: relative; width: 100%; aspect-ratio: 63 / 88;
+      position: relative; width: 100%; aspect-ratio: 63 / 88;
       border-radius: 4.6cqw; padding: 1.7cqw;
       background: linear-gradient(150deg, var(--g1), var(--g2) 55%, var(--g1));
       box-shadow: 0 3px 10px rgba(15,23,42,.22), inset 0 0 0 .6cqw rgba(255,255,255,.28);
@@ -2263,7 +2267,7 @@ function cardFaceHTML(p, o) {
     : p.moves.map(function (m, i) {
         return { n: m.n, d: m.d, c: i === 0 ? 2 : 1, a: TYPE_COLORS[p.type[i] || p.type[0]] || primary };
       });
-  let h = '<div class="' + cls + '" style="' + style + '"><div class="pc-in">';
+  let h = '<div class="pcwrap"><div class="' + cls + '" style="' + style + '"><div class="pc-in">';
   h += '<div class="pc-head"><span class="pc-name">' + esc(locked ? '???' : p.ko) + '</span>';
   h += '<span class="pc-hp"><i>HP</i>' + (locked ? '???' : p.hp) + '</span></div>';
   h += '<div class="pc-typerow">';
@@ -2286,7 +2290,7 @@ function cardFaceHTML(p, o) {
   });
   h += '</div>';
   h += '<div class="pc-foot">' + (locked ? '아직 얻지 못한 카드' : tags.join(' · ')) + '</div>';
-  h += '</div></div>';
+  h += '</div></div></div>';
   return h;
 }
 
