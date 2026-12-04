@@ -1125,16 +1125,17 @@ function loadState() {
   if (typeof gg.total !== 'number' || isNaN(gg.total)) gg.total = 0;
   if (typeof gg.partner !== 'string') gg.partner = null;
   if (typeof gg.lastGoal !== 'string') gg.lastGoal = '';
-  /* 첫 접속 웰컴 무료 뽑기권 1장 (중복 지급 방지용 별도 키) */
-  let welcomed = false;
-  try { welcomed = localStorage.getItem('pikl_eng_gacha_welcome_v1') === '1'; } catch (e) {}
-  if (!welcomed) {
-    gg.tickets += 1;
-    try { localStorage.setItem('pikl_eng_gacha_welcome_v1', '1'); } catch (e) {}
-  }
   return s;
 }
 let state = loadState();
+/* 첫 접속 웰컴 무료 뽑기권 1장 — 세이브에 바로 반영(새로고침해도 안 사라짐) */
+try {
+  if (!localStorage.getItem('pikl_eng_gacha_welcome_v2')) {
+    state.gacha.tickets = (state.gacha.tickets || 0) + 1;
+    localStorage.setItem('pikl_eng_gacha_welcome_v2', '1');
+    saveState();
+  }
+} catch (e) {}
 let soundOn = state.soundOn !== false;
 let audioCtx = null;
 let quiz = null;
