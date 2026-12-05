@@ -2483,7 +2483,7 @@ function showReveal(res) {
       '<div class="rev-sub">' + (p.shiny ? '이로치 · ' : '') + (p.mega ? '메가진화 · ' : '') + p.type.join('/') + ' · HP ' + p.hp + '</div>' +
       (res.isNew ? '' : '<div class="rev-dup">중복 획득! 강화 Lv.' + res.lv + ' · 보너스 +' + res.bonus + ' XP</div>') +
       '<div class="rev-btns">' +
-        '<button class="rev-btn gold" onclick="drawAgain()">한 장 더 (🎟️ ' + (state.gacha.tickets || 0) + ')</button>' +
+        '<button class="rev-btn gold" ' + ((state.gacha.tickets || 0) <= 0 ? 'disabled ' : '') + 'onclick="drawAgain()">한 장 더 (🎟️ ' + (state.gacha.tickets || 0) + ')</button>' +
         '<button class="rev-btn" onclick="closePack(true)">도감에 넣기</button>' +
       '</div>' +
     '</div>';
