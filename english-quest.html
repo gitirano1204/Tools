@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#6366f1" />
-  <title>🦉 아빠가 만든 중1 영단어 탐험대</title>
+  <title>🦉 영단어 탐험대 (초등 기초~중1)</title>
   <style>
     :root {
       --primary: #6366f1;
@@ -202,6 +202,10 @@
     .stage-card:active { transform: translateY(2px); }
     .stage-card.locked { opacity: 0.55; background: #f9fafb; cursor: not-allowed; }
     .stage-card.done { border-color: #fde68a; background: #fffbeb; }
+    .stage-card.gentle { border-color: #bbf7d0; }
+    .stage-card.gentle .stage-icon { background: #dcfce7; }
+    .stage-card.gentle .stage-pill { background: #10b981; }
+    .stage-card.gentle.done .stage-pill { background: var(--gold-dark); }
     .stage-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .stage-icon {
       width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center;
@@ -261,6 +265,20 @@
       margin-bottom: 14px; background: #fafafa; text-align: center;
     }
     .q-word { font-size: 26px; font-weight: 900; color: var(--text); margin-bottom: 6px; }
+    .q-pr {
+      display: inline-block; margin: 2px 0 4px; padding: 3px 10px; border-radius: 999px;
+      background: #f5f3ff; border: 1.5px dashed #c4b5fd; color: #6d28d9; font-size: 13px; font-weight: 900;
+    }
+    .pr-tag { color: #6d28d9; font-weight: 900; }
+    .fb-ex {
+      margin-top: 7px; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.72);
+      border: 1.5px solid rgba(0,0,0,.06); text-align: left;
+    }
+    .fb-ex b { display: block; font-size: 13px; }
+    .fb-ex span { font-size: 11.5px; font-weight: 700; opacity: .8; }
+    .word-ex { margin-top: 4px; font-size: 11.5px; font-weight: 700; color: #6b7280; }
+    .word-ex b { display: block; color: #4b5563; font-size: 12.5px; }
+    .word-pr { font-size: 11.5px; font-weight: 900; color: #7c3aed; }
     .q-meaning { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
     .tts-btn {
       border: 2px solid var(--border); border-bottom-width: 4px; background: #fff;
@@ -708,7 +726,7 @@
   <header class="topbar">
     <div class="brand">
       <a href="index.html" title="도구 모음으로">←</a>
-      <span class="brand-t">🦉 중1 영단어 탐험대</span>
+      <span class="brand-t">🦉 영단어 탐험대 (기초~중1)</span>
     </div>
     <div class="stats">
       <button class="stat-pill coach-mini" id="coachMiniBtn" onclick="openCoachModal()" title="코치 바꾸기">🧡</button>
@@ -732,7 +750,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('map', this)">🗺️ 탐험</button>
-      <button class="tab-btn" onclick="switchTab('dex', this)">🃏 도감 (<span id="dexCount">0</span>/<span id="dexTotal">17</span>)</button>
+      <button class="tab-btn" onclick="switchTab('dex', this)">🃏 도감 (<span id="dexCount">0</span>/<span id="dexTotal">29</span>)</button>
       <button class="tab-btn" onclick="switchTab('wrong', this)">🔁 오답 (<span id="wrongCount">0</span>)</button>
       <button class="tab-btn" onclick="switchTab('book', this)">📖 단어장</button>
     </div>
@@ -759,6 +777,155 @@
 </div>
 <script>
 const STAGES = [
+  /* ================= 🌱 기초 다지기 트랙 (초등 4~6학년) ================= */
+  /* gentle:true → 하트 소모 없음 · 스펠링 문제 없음 · 문제 수 = 단어 수(5~7) */
+  {
+    id: 'e1', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '👨‍👩‍👦', title: '기초 1 · 가족과 사람',
+    cardId: 'eb1', gentle: true, round: 6,
+    words: [
+      { id: 'e101', en: 'mom', ko: '엄마', pr: '맘', ex: 'My mom is kind.', exKo: '우리 엄마는 친절하세요.' },
+      { id: 'e102', en: 'dad', ko: '아빠', pr: '대드', ex: 'My dad cooks dinner.', exKo: '우리 아빠는 저녁을 만들어요.' },
+      { id: 'e103', en: 'family', ko: '가족', pr: '패밀리', ex: 'I love my family.', exKo: '나는 우리 가족을 사랑해요.' },
+      { id: 'e104', en: 'friend', ko: '친구', pr: '프렌드', ex: 'She is my best friend.', exKo: '그녀는 내 가장 친한 친구예요.' },
+      { id: 'e105', en: 'teacher', ko: '선생님', pr: '티처', ex: 'My teacher is nice.', exKo: '우리 선생님은 다정하세요.' },
+      { id: 'e106', en: 'student', ko: '학생', pr: '스튜던트', ex: 'I am a student.', exKo: '나는 학생이에요.' }
+    ]
+  },
+  {
+    id: 'e2', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '🔢', title: '기초 2 · 숫자',
+    cardId: 'eb2', gentle: true, round: 6,
+    words: [
+      { id: 'e201', en: 'one', ko: '하나, 1', pr: '원', ex: 'I have one brother.', exKo: '나는 남동생이 한 명 있어요.' },
+      { id: 'e202', en: 'two', ko: '둘, 2', pr: '투', ex: 'Two cats are sleeping.', exKo: '고양이 두 마리가 자고 있어요.' },
+      { id: 'e203', en: 'three', ko: '셋, 3', pr: '쓰리', ex: 'I have three apples.', exKo: '사과가 세 개 있어요.' },
+      { id: 'e204', en: 'four', ko: '넷, 4', pr: '포', ex: 'A dog has four legs.', exKo: '개는 다리가 네 개예요.' },
+      { id: 'e205', en: 'five', ko: '다섯, 5', pr: '파이브', ex: 'Give me five!', exKo: '손바닥을 마주쳐요! (하이파이브)' },
+      { id: 'e206', en: 'ten', ko: '열, 10', pr: '텐', ex: 'I can count to ten.', exKo: '나는 열까지 셀 수 있어요.' }
+    ]
+  },
+  {
+    id: 'e3', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '🎨', title: '기초 3 · 색깔',
+    cardId: 'eb3', gentle: true, round: 6,
+    words: [
+      { id: 'e301', en: 'red', ko: '빨간, 빨강', pr: '레드', ex: 'The apple is red.', exKo: '그 사과는 빨개요.' },
+      { id: 'e302', en: 'blue', ko: '파란, 파랑', pr: '블루', ex: 'The sky is blue.', exKo: '하늘이 파래요.' },
+      { id: 'e303', en: 'green', ko: '초록(의)', pr: '그린', ex: 'The tree is green.', exKo: '나무가 초록색이에요.' },
+      { id: 'e304', en: 'yellow', ko: '노란, 노랑', pr: '옐로우', ex: 'The sun looks yellow.', exKo: '해가 노랗게 보여요.' },
+      { id: 'e305', en: 'black', ko: '검은, 검정', pr: '블랙', ex: 'My cat is black.', exKo: '우리 고양이는 검은색이에요.' },
+      { id: 'e306', en: 'white', ko: '흰, 흰색', pr: '화이트', ex: 'Snow is white.', exKo: '눈은 하얘요.' }
+    ]
+  },
+  {
+    id: 'e4', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '📅', title: '기초 4 · 요일',
+    cardId: 'eb4', gentle: true, round: 7,
+    words: [
+      { id: 'e401', en: 'Sunday', ko: '일요일', pr: '선데이', ex: 'I rest on Sunday.', exKo: '나는 일요일에 쉬어요.' },
+      { id: 'e402', en: 'Monday', ko: '월요일', pr: '먼데이', ex: 'School starts on Monday.', exKo: '월요일에 학교가 시작돼요.' },
+      { id: 'e403', en: 'Tuesday', ko: '화요일', pr: '튜즈데이', ex: 'I swim on Tuesday.', exKo: '나는 화요일에 수영해요.' },
+      { id: 'e404', en: 'Wednesday', ko: '수요일', pr: '웬즈데이', ex: 'We meet on Wednesday.', exKo: '우리는 수요일에 만나요.' },
+      { id: 'e405', en: 'Thursday', ko: '목요일', pr: '써즈데이', ex: 'It is Thursday today.', exKo: '오늘은 목요일이에요.' },
+      { id: 'e406', en: 'Friday', ko: '금요일', pr: '프라이데이', ex: 'Friday is my favorite day.', exKo: '금요일이 내가 제일 좋아하는 날이에요.' },
+      { id: 'e407', en: 'Saturday', ko: '토요일', pr: '새터데이', ex: 'I play with my friend on Saturday.', exKo: '토요일에는 친구와 놀아요.' }
+    ]
+  },
+  {
+    id: 'e5', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '🍎', title: '기초 5 · 음식과 맛',
+    cardId: 'eb5', gentle: true, round: 6,
+    words: [
+      { id: 'e501', en: 'eat', ko: '먹다', pr: '이트', ex: 'I eat breakfast at seven.', exKo: '나는 7시에 아침을 먹어요.' },
+      { id: 'e502', en: 'drink', ko: '마시다', pr: '드링크', ex: 'I drink water.', exKo: '나는 물을 마셔요.' },
+      { id: 'e503', en: 'water', ko: '물', pr: '워터', ex: 'Drink water every day.', exKo: '매일 물을 마셔요.' },
+      { id: 'e504', en: 'bread', ko: '빵', pr: '브레드', ex: 'I like bread.', exKo: '나는 빵을 좋아해요.' },
+      { id: 'e505', en: 'apple', ko: '사과', pr: '애플', ex: 'I like apples.', exKo: '나는 사과를 좋아해요.' },
+      { id: 'e506', en: 'sweet', ko: '달콤한, 단', pr: '스위트', ex: 'This candy is sweet.', exKo: '이 사탕은 달아요.' }
+    ]
+  },
+  {
+    id: 'e6', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '👐', title: '기초 6 · 동사 1',
+    cardId: 'eb6', gentle: true, round: 6,
+    words: [
+      { id: 'e601', en: 'go', ko: '가다', pr: '고우', ex: 'I go to school.', exKo: '나는 학교에 가요.' },
+      { id: 'e602', en: 'come', ko: '오다', pr: '컴', ex: 'Come here, please.', exKo: '이쪽으로 와 주세요.' },
+      { id: 'e603', en: 'see', ko: '보다, 알게 되다', pr: '씨', ex: 'I see a bird.', exKo: '새가 보여요.' },
+      { id: 'e604', en: 'look', ko: '바라보다', pr: '룩', ex: 'Look at the sky.', exKo: '하늘을 봐요.' },
+      { id: 'e605', en: 'like', ko: '좋아하다', pr: '라이크', ex: 'I like dogs.', exKo: '나는 강아지를 좋아해요.' },
+      { id: 'e606', en: 'love', ko: '사랑하다, 아주 좋아하다', pr: '러브', ex: 'I love my family.', exKo: '나는 우리 가족을 사랑해요.' }
+    ]
+  },
+  {
+    id: 'e7', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '🏃', title: '기초 7 · 동사 2',
+    cardId: 'eb7', gentle: true, round: 6,
+    words: [
+      { id: 'e701', en: 'run', ko: '달리다', pr: '런', ex: 'I run in the park.', exKo: '나는 공원에서 달려요.' },
+      { id: 'e702', en: 'walk', ko: '걷다', pr: '워크', ex: 'We walk to school.', exKo: '우리는 걸어서 학교에 가요.' },
+      { id: 'e703', en: 'sit', ko: '앉다', pr: '싯', ex: 'Please sit down.', exKo: '앉아 주세요.' },
+      { id: 'e704', en: 'sleep', ko: '자다', pr: '슬립', ex: 'I sleep at ten.', exKo: '나는 10시에 자요.' },
+      { id: 'e705', en: 'read', ko: '읽다', pr: '리드', ex: 'I read a book every night.', exKo: '나는 매일 밤 책을 읽어요.' },
+      { id: 'e706', en: 'write', ko: '쓰다', pr: '라이트', ex: 'Write your name here.', exKo: '여기에 이름을 쓰세요.' }
+    ]
+  },
+  {
+    id: 'e8', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '😊', title: '기초 8 · 형용사와 기분',
+    cardId: 'eb8', gentle: true, round: 6,
+    words: [
+      { id: 'e801', en: 'happy', ko: '행복한, 기쁜', pr: '해피', ex: 'I am happy today.', exKo: '오늘 나는 행복해요.' },
+      { id: 'e802', en: 'sad', ko: '슬픈', pr: '새드', ex: 'The movie is sad.', exKo: '그 영화는 슬퍼요.' },
+      { id: 'e803', en: 'big', ko: '큰', pr: '빅', ex: 'That is a big dog.', exKo: '저건 큰 개예요.' },
+      { id: 'e804', en: 'small', ko: '작은', pr: '스몰', ex: 'I have a small bag.', exKo: '나는 작은 가방이 있어요.' },
+      { id: 'e805', en: 'hot', ko: '뜨거운, 더운', pr: '핫', ex: 'The soup is hot.', exKo: '수프가 뜨거워요.' },
+      { id: 'e806', en: 'cold', ko: '차가운, 추운', pr: '콜드', ex: 'The water is cold.', exKo: '물이 차가워요.' }
+    ]
+  },
+  {
+    id: 'e9', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '🎒', title: '기초 9 · 학교와 교실',
+    cardId: 'eb9', gentle: true, round: 6,
+    words: [
+      { id: 'e901', en: 'book', ko: '책', pr: '북', ex: 'This is my book.', exKo: '이것은 내 책이에요.' },
+      { id: 'e902', en: 'desk', ko: '책상', pr: '데스크', ex: 'My desk is clean.', exKo: '내 책상은 깨끗해요.' },
+      { id: 'e903', en: 'pen', ko: '펜', pr: '펜', ex: 'I have a red pen.', exKo: '나는 빨간 펜이 있어요.' },
+      { id: 'e904', en: 'bag', ko: '가방', pr: '백', ex: 'My bag is heavy.', exKo: '내 가방은 무거워요.' },
+      { id: 'e905', en: 'school', ko: '학교', pr: '스쿨', ex: 'I go to school by bus.', exKo: '나는 버스로 학교에 가요.' },
+      { id: 'e906', en: 'class', ko: '반, 수업', pr: '클래스', ex: 'Our class is fun.', exKo: '우리 반은 재미있어요.' }
+    ]
+  },
+  {
+    id: 'e10', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '🌤️', title: '기초 10 · 날씨와 자연',
+    cardId: 'eb10', gentle: true, round: 6,
+    words: [
+      { id: 'e1001', en: 'sun', ko: '해, 태양', pr: '썬', ex: 'The sun is bright.', exKo: '해가 밝아요.' },
+      { id: 'e1002', en: 'rain', ko: '비, 비가 오다', pr: '레인', ex: 'I like the rain.', exKo: '나는 비 오는 날이 좋아요.' },
+      { id: 'e1003', en: 'wind', ko: '바람', pr: '윈드', ex: 'The wind is cool.', exKo: '바람이 시원해요.' },
+      { id: 'e1004', en: 'sky', ko: '하늘', pr: '스카이', ex: 'The sky is clear.', exKo: '하늘이 맑아요.' },
+      { id: 'e1005', en: 'tree', ko: '나무', pr: '트리', ex: 'The tree is tall.', exKo: '나무 키가 커요.' },
+      { id: 'e1006', en: 'flower', ko: '꽃', pr: '플라워', ex: 'I picked a flower.', exKo: '나는 꽃을 하나 꺾었어요.' }
+    ]
+  },
+  {
+    id: 'e11', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '🏠', title: '기초 11 · 집과 생활',
+    cardId: 'eb11', gentle: true, round: 6,
+    words: [
+      { id: 'e1101', en: 'room', ko: '방', pr: '룸', ex: 'My room is small.', exKo: '내 방은 작아요.' },
+      { id: 'e1102', en: 'bed', ko: '침대', pr: '베드', ex: 'I go to bed at ten.', exKo: '나는 10시에 잠자리에 들어요.' },
+      { id: 'e1103', en: 'door', ko: '문', pr: '도어', ex: 'Please close the door.', exKo: '문을 닫아 주세요.' },
+      { id: 'e1104', en: 'clock', ko: '시계', pr: '클락', ex: 'The clock is on the wall.', exKo: '시계가 벽에 걸려 있어요.' },
+      { id: 'e1105', en: 'phone', ko: '전화기, 휴대폰', pr: '폰', ex: 'My phone is in my bag.', exKo: '내 휴대폰은 가방에 있어요.' },
+      { id: 'e1106', en: 'clean', ko: '깨끗한', pr: '클린', ex: 'My hands are clean.', exKo: '내 손은 깨끗해요.' }
+    ]
+  },
+  {
+    id: 'e12', lesson: '🌱 기초 다지기 (초등 4~6학년)', icon: '👋', title: '기초 12 · 시간과 인사',
+    cardId: 'eb12', gentle: true, round: 6,
+    words: [
+      { id: 'e1201', en: 'today', ko: '오늘', pr: '투데이', ex: 'Today is Monday.', exKo: '오늘은 월요일이에요.' },
+      { id: 'e1202', en: 'tomorrow', ko: '내일', pr: '투모로우', ex: 'See you tomorrow.', exKo: '내일 만나요.' },
+      { id: 'e1203', en: 'always', ko: '항상', pr: '올웨이즈', ex: 'I always eat breakfast.', exKo: '나는 항상 아침을 먹어요.' },
+      { id: 'e1204', en: 'morning', ko: '아침', pr: '모닝', ex: 'Good morning!', exKo: '좋은 아침이에요!' },
+      { id: 'e1205', en: 'thank', ko: '고마워하다', pr: '땡크', ex: 'Thank you for your help.', exKo: '도와줘서 고마워요.' },
+      { id: 'e1206', en: 'sorry', ko: '미안한', pr: '소리', ex: 'I am sorry.', exKo: '미안해요.' }
+    ]
+  },
+
+  /* ================= 중1 (천재 이상기) Lesson 3~5 ================= */
   {
     id: 'l3_1', lesson: 'Lesson 3 · 환경과 실천', icon: '🌱', title: '3과-1 · 기본 어휘 A~P',
     cardId: 'c1',
@@ -1011,8 +1178,20 @@ const STAGES = [
     ]
   }
 ];
-/* ===== 도감 카드 (기존 12장 + 삐크루 코치 카드 5장) ===== */
+/* ===== 도감 카드 (기초 12장 + 기존 9장 + 코치 5장 + 히든 3장) ===== */
 const CARDS = [
+  { id: 'eb1', emoji: '👨‍👩‍👦', name: '우리 가족 삐클', desc: '기초 1 클리어 보상', hidden: false, basic: true },
+  { id: 'eb2', emoji: '🔢', name: '숫자 삐클', desc: '기초 2 클리어 보상', hidden: false, basic: true },
+  { id: 'eb3', emoji: '🎨', name: '색깔 삐클', desc: '기초 3 클리어 보상', hidden: false, basic: true },
+  { id: 'eb4', emoji: '📅', name: '요일 삐클', desc: '기초 4 클리어 보상', hidden: false, basic: true },
+  { id: 'eb5', emoji: '🍎', name: '냠냠 삐클', desc: '기초 5 클리어 보상', hidden: false, basic: true },
+  { id: 'eb6', emoji: '👐', name: '움직임 삐클', desc: '기초 6 클리어 보상', hidden: false, basic: true },
+  { id: 'eb7', emoji: '🏃', name: '하루 삐클', desc: '기초 7 클리어 보상', hidden: false, basic: true },
+  { id: 'eb8', emoji: '😊', name: '기분 삐클', desc: '기초 8 클리어 보상', hidden: false, basic: true },
+  { id: 'eb9', emoji: '🎒', name: '학교 삐클', desc: '기초 9 클리어 보상', hidden: false, basic: true },
+  { id: 'eb10', emoji: '🌤️', name: '자연 삐클', desc: '기초 10 클리어 보상', hidden: false, basic: true },
+  { id: 'eb11', emoji: '🏠', name: '우리 집 삐클', desc: '기초 11 클리어 보상', hidden: false, basic: true },
+  { id: 'eb12', emoji: '👋', name: '인사 삐클', desc: '기초 12 클리어 보상', hidden: false, basic: true },
   { id: 'c1', emoji: '🌱', name: '새싹 삐클', desc: '3과-1 클리어 보상', hidden: false },
   { id: 'c2', emoji: '♻️', name: '리사이클 삐클', desc: '3과-2 클리어 보상', hidden: false },
   { id: 'c3', emoji: '🌍', name: '지구의 수호자', desc: '3과-3 클리어 보상', hidden: false },
@@ -1232,6 +1411,24 @@ function speakEN(txt) {
   const u = new SpeechSynthesisUtterance(txt.replace("one's", "your").replace("-ing", ""));
   u.lang = 'en-US'; u.rate = 0.92;
   window.speechSynthesis.speak(u);
+}
+function speakEx(txt) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'en-US'; u.rate = 0.88;
+  window.speechSynthesis.speak(u);
+}
+/* 기초 트랙: 단어를 또박또박 읽고 바로 예문을 이어서 들려준다 */
+function speakWordThenEx(en, ex) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const a = new SpeechSynthesisUtterance(en); a.lang = 'en-US'; a.rate = 0.82;
+  window.speechSynthesis.speak(a);
+  if (ex) {
+    const b = new SpeechSynthesisUtterance(ex); b.lang = 'en-US'; b.rate = 0.85;
+    window.speechSynthesis.speak(b);
+  }
 }
 
 /* ---------- FX (손맛) ---------- */
@@ -1550,7 +1747,10 @@ function switchTab(name, btn) {
 
 function isUnlocked(idx) {
   if (state.unlockAll || idx === 0) return true;
-  return (state.stars[STAGES[idx - 1].id] || 0) >= 1;
+  const st = STAGES[idx], prev = STAGES[idx - 1];
+  /* 기초 트랙과 중1 트랙은 각각 첫 스테이지가 처음부터 열려 있어요 */
+  if (!!prev.gentle !== !!st.gentle) return true;
+  return (state.stars[prev.id] || 0) >= 1;
 }
 function toggleUnlockAll() {
   playTone('tap');
@@ -1562,10 +1762,11 @@ function renderMap() {
   const wrap = document.getElementById('tabMap');
   if (!wrap) return;
   const cleared = Object.values(state.stars).filter(v => v > 0).length;
+  const basicN = STAGES.filter(s => s.gentle).length;
   let html =
     '<div class="hero-banner">' +
-      '<div><div class="hero-title">천재(이상기) 중1 · Lesson 3~5</div>' +
-      '<div class="hero-sub">총 ' + ALL_WORDS.length + '개 교과서 핵심 어휘 & 숙어</div></div>' +
+      '<div><div class="hero-title">영단어 탐험대 (초등 기초~중1)</div>' +
+      '<div class="hero-sub">총 ' + ALL_WORDS.length + '개 핵심 어휘 · 기초 ' + basicN + ' + 중1 ' + (STAGES.length - basicN) + ' 스테이지</div></div>' +
       '<div class="hero-badge">' + cleared + ' / ' + STAGES.length + '<br>스테이지</div>' +
     '</div>' +
     '<div class="unlock-bar">' +
@@ -1583,12 +1784,13 @@ function renderMap() {
     const stars = state.stars[st.id] || 0;
     const starStr = '★'.repeat(stars) + '☆'.repeat(3 - stars);
     const weak = st.words.filter(w => state.wrongIds.indexOf(w.id) >= 0).length;
+    const rounds = Math.min(st.round || 10, st.words.length);
     html +=
-      '<div class="stage-card ' + (!unlocked ? 'locked' : stars > 0 ? 'done' : '') + '" onclick="' + (unlocked ? "startStage('" + st.id + "')" : '') + '">' +
+      '<div class="stage-card ' + (!unlocked ? 'locked' : stars > 0 ? 'done' : '') + (st.gentle ? ' gentle' : '') + '" onclick="' + (unlocked ? "startStage('" + st.id + "')" : '') + '">' +
         '<div class="stage-left">' +
           '<div class="stage-icon">' + (unlocked ? st.icon : '🔒') + '</div>' +
           '<div><div class="stage-title">' + st.title + '</div>' +
-          '<div class="stage-sub">' + st.words.length + '단어 · 랜덤 10문제' + (weak ? ' · 🔁 오답 ' + weak : '') + '</div></div>' +
+          '<div class="stage-sub">' + st.words.length + '단어 · ' + rounds + '문제' + (st.gentle && unlocked ? ' · 🌱 하트 부담 없음' : '') + (weak ? ' · 🔁 오답 ' + weak : '') + '</div></div>' +
         '</div>' +
         '<div class="stage-right">' +
           '<div class="stars" style="color:' + (stars > 0 ? '#f59e0b' : '#d1d5db') + '">' + starStr + '</div>' +
@@ -1610,12 +1812,17 @@ function renderMap() {
 function renderDex() {
   const wrap = document.getElementById('tabDex');
   if (!wrap) return;
-  const stageCards = CARDS.filter(c => !c.coach && !c.hidden);
+  const stageCards = CARDS.filter(c => !c.coach && !c.hidden && !c.basic);
+  const basicCards = CARDS.filter(c => c.basic);
   const coachCards = CARDS.filter(c => c.coach);
   const hiddenCards = CARDS.filter(c => c.hidden);
+  const has = id => state.cards.indexOf(id) >= 0;
   wrap.innerHTML =
     renderPokeBinderHTML() +
-    '<div class="dex-sec" style="margin-top:22px;">🏅 탐험 업적 카드 <span class="sec-count">' + state.cards.length + '/' + CARDS.length + '</span></div>' +
+    '<div class="dex-sec" style="margin-top:22px;">🌱 기초 다지기 카드 <span class="sec-count">' + basicCards.filter(c => has(c.id)).length + '/' + basicCards.length + '</span></div>' +
+    '<div class="dex-note">초등 기초 스테이지를 하나 깰 때마다 카드 한 장이 열려요.</div>' +
+    '<div class="col-grid">' + basicCards.map(cardHTML).join('') + '</div>' +
+    '<div class="dex-sec" style="margin-top:22px;">🏅 중1 탐험 업적 카드 <span class="sec-count">' + stageCards.filter(c => has(c.id)).length + '/' + stageCards.length + '</span></div>' +
     '<div class="dex-note">스테이지를 깨고, 코치와 한 판 끝내면 카드가 열려요. 모두 ' + CARDS.length + '장!</div>' +
     '<div class="col-grid">' + stageCards.map(cardHTML).join('') + '</div>' +
     '<div class="dex-sec">🎭 삐크루 코치 카드 (' + coachCards.filter(c => state.cards.indexOf(c.id) >= 0).length + '/' + coachCards.length + ')</div>' +
@@ -1648,18 +1855,22 @@ function renderWrong() {
 function renderBook() {
   const wrap = document.getElementById('tabBook');
   if (!wrap) return;
-  const lessons = ['all', 'Lesson 3 · 환경과 실천', 'Lesson 4 · 이야기와 교훈', 'Lesson 5 · 여행과 문화'];
+  const lessons = ['all'].concat(STAGES.map(s => s.lesson).filter((v, i, a) => a.indexOf(v) === i));
   const list = bookFilter === 'all' ? ALL_WORDS : ALL_WORDS.filter(w => w.lesson === bookFilter);
   wrap.innerHTML =
     '<div class="filter-row">' +
-      lessons.map(l => '<button class="filter-chip ' + (bookFilter === l ? 'active' : '') + '" onclick="setBookFilter(\'' + jsq(l) + '\')">' + (l === 'all' ? '전체 (' + ALL_WORDS.length + ')' : l.split('·')[0].trim()) + '</button>').join('') +
+      lessons.map(l => '<button class="filter-chip ' + (bookFilter === l ? 'active' : '') + '" onclick="setBookFilter(\'' + jsq(l) + '\')">' + (l === 'all' ? '전체 (' + ALL_WORDS.length + ')' : (l.indexOf('🌱') === 0 ? '🌱 기초' : l.split('·')[0].trim())) + '</button>').join('') +
     '</div>' +
     list.map(w => wordRowHTML(w)).join('');
 }
 function setBookFilter(l) { playTone('tap'); bookFilter = l; renderBook(); }
 function wordRowHTML(w) {
+  const ex = w.ex
+    ? '<div class="word-ex"><b>' + esc(w.ex) + '</b><span>' + esc(w.exKo || '') + '</span>' +
+      '<button class="mini-tts" style="margin-left:4px;border-color:#bfdbfe;color:#1d4ed8;" onclick="speakEx(\'' + jsq(w.ex) + '\')">🔉 예문</button></div>'
+    : '';
   return '<div class="word-card"><div><div class="word-en">' + esc(w.en) + '</div>' +
-    '<div class="word-ko">' + esc(w.ko) + '</div></div>' +
+    '<div class="word-ko">' + esc(w.ko) + (w.pr ? ' <span class="word-pr">[' + esc(w.pr) + ']</span>' : '') + '</div>' + ex + '</div>' +
     '<button class="tts-btn" style="margin-top:0;" onclick="speakEN(\'' + jsq(w.en) + '\')">🔊</button></div>';
 }
 
@@ -1693,7 +1904,7 @@ function startStage(stageId) {
   playTone('tap');
   const st = STAGES.find(s => s.id === stageId);
   if (!st) return;
-  launchQuiz(stageId, weightedPick(st.words, Math.min(10, st.words.length)), false);
+  launchQuiz(stageId, weightedPick(st.words, Math.min(st.round || 10, st.words.length)), false);
 }
 function startWrongQuiz() {
   playTone('tap');
@@ -1711,15 +1922,21 @@ function launchQuiz(mode, words, isSpeed) {
   clearAuto();
   if (!words || !words.length) { toast('출제할 단어가 없어요!'); return; }
   if (state.hearts <= 0) state.hearts = 5;
+  const stageInfo = STAGES.find(s => s.id === mode);
+  /* 기초 스테이지 + 기초 단어만 모은 오답 복습은 '부담 없이' 모드 */
+  const gentle = !!(stageInfo && stageInfo.gentle) ||
+    (mode === 'wrong' && words.length > 0 && words.every(w => !!w.pr));
   const qs = words.map((w, i) => {
     const others = shuffle(ALL_WORDS.filter(x => x.id !== w.id)).slice(0, 3);
     const kind = isSpeed
       ? 'en_to_ko'
-      : (i % 3 === 0 ? 'en_to_ko' : i % 3 === 1 ? 'ko_to_en' : ((w.en.indexOf(' ') >= 0 || w.en.indexOf("'") >= 0) ? 'en_to_ko' : 'spell'));
+      : (gentle
+        ? (i % 2 === 0 ? 'en_to_ko' : 'ko_to_en')
+        : (i % 3 === 0 ? 'en_to_ko' : i % 3 === 1 ? 'ko_to_en' : ((w.en.indexOf(' ') >= 0 || w.en.indexOf("'") >= 0) ? 'en_to_ko' : 'spell')));
     return { word: w, kind: kind, choices: shuffle([w].concat(others)) };
   });
   quiz = {
-    mode: mode, isSpeed: isSpeed, qs: qs, idx: 0, ok: 0, combo: 0, maxCombo: 0,
+    mode: mode, isSpeed: isSpeed, gentle: gentle, qs: qs, idx: 0, ok: 0, combo: 0, maxCombo: 0,
     pickedId: null, answered: false, timeLeft: 60,
     coach: (state.coach === 'random' ? rollCoach() : currentCoachKey()),
     xpStart: state.xp, wrongWords: []
@@ -1739,7 +1956,9 @@ function launchQuiz(mode, words, isSpeed) {
       if (quiz.timeLeft <= 0) { clearInterval(speedTimer); speedTimer = null; finishQuiz(); }
     }, 1000);
   } else {
-    document.getElementById('quizRightStat').innerHTML = '❤️ <span id="quizHearts">' + state.hearts + '</span>';
+    document.getElementById('quizRightStat').innerHTML = gentle
+      ? '🌱 <span>부담 없이</span>'
+      : '❤️ <span id="quizHearts">' + state.hearts + '</span>';
   }
   syncQuizStats();
   renderQ();
@@ -1785,6 +2004,7 @@ function renderQ() {
       comboHTML +
       '<div class="q-type">' + (quiz.isSpeed ? '⚡ 빠르게 뜻을 고르세요!' : '🎧 영어 단어의 뜻은?') + '</div>' +
       '<div class="q-box"><div class="q-word">' + esc(w.en) + '</div>' +
+      (w.pr ? '<div class="q-pr">[ ' + esc(w.pr) + ' ]</div>' : '') +
       '<button class="tts-btn" onclick="speakEN(\'' + jsq(w.en) + '\')">🔊 발음 듣기</button></div>' +
       '<div class="options" id="optWrap">' +
         q.choices.map(c => '<button class="opt-btn" onclick="pickOpt(\'' + c.id + '\', this)">' + esc(c.ko) + '</button>').join('') +
@@ -1926,7 +2146,7 @@ function submitQ() {
   } else {
     playTone('bad');
     quiz.combo = 0;
-    if (!quiz.isSpeed) state.hearts = Math.max(0, state.hearts - 1);
+    if (!quiz.isSpeed && !quiz.gentle) state.hearts = Math.max(0, state.hearts - 1);
   }
   stampToday({ quiet: true });
   /* 🎯 일일 목표 달성 → 뽑기권 +1 (하루 1회) */
@@ -1958,22 +2178,28 @@ function showFeedback(isOk, w) {
     bindCoachVideos(cz);
   }
   const fb = document.getElementById('fbBar');
+  const prTag = w.pr ? ' <span class="pr-tag">[' + esc(w.pr) + ']</span>' : '';
+  const exHTML = w.ex
+    ? '<div class="fb-ex"><b>' + esc(w.ex) + '</b><span>' + esc(w.exKo || '') + '</span>' +
+      '<button class="mini-tts" style="border-color:#bfdbfe;color:#1d4ed8;" onclick="speakEx(\'' + jsq(w.ex) + '\')">🔉 예문</button></div>'
+    : '';
   if (fb) {
     if (isOk) {
       fb.className = 'feedback-bar ok';
-      fb.innerHTML = '<div class="fb-title">🎉 정답!</div><div class="fb-tip">' + esc(w.en) + ' = ' + esc(w.ko) + '</div>';
+      fb.innerHTML = '<div class="fb-title">🎉 정답!</div><div class="fb-tip">' + esc(w.en) + ' <b>=</b> ' + esc(w.ko) + prTag + '</div>' + exHTML;
     } else {
       fb.className = 'feedback-bar bad';
       fb.innerHTML = '<div class="fb-title">😅 아깝다! 정답은:</div>' +
-        '<div class="fb-tip"><b>' + esc(w.en) + '</b> = ' + esc(w.ko) + ' ' +
-        '<button class="mini-tts" onclick="speakEN(\'' + jsq(w.en) + '\')">🔊 발음 듣기</button></div>';
+        '<div class="fb-tip"><b>' + esc(w.en) + '</b> = ' + esc(w.ko) + prTag + ' ' +
+        '<button class="mini-tts" onclick="speakEN(\'' + jsq(w.en) + '\')">🔊 발음 듣기</button></div>' + exHTML;
     }
   }
-  speakEN(w.en);
+  if (quiz.gentle && w.ex) speakWordThenEx(w.en, w.ex);
+  else speakEN(w.en);
 
   const btn = document.getElementById('subBtn');
   const last = quiz.idx + 1 >= quiz.qs.length;
-  const empty = state.hearts <= 0;
+  const empty = !quiz.gentle && state.hearts <= 0;
   const hint = document.getElementById('autoHint');
 
   if (empty) {
@@ -2031,7 +2257,7 @@ function chargeHearts() {
 function nextQ() {
   clearAuto();
   if (!quiz || quiz.done) return;
-  if (state.hearts <= 0 && !quiz.isSpeed) { showHeartPanel(); return; }
+  if (state.hearts <= 0 && !quiz.isSpeed && !quiz.gentle) { showHeartPanel(); return; }
   quiz.idx++;
   if (quiz.idx >= quiz.qs.length) { finishQuiz(); return; }
   quiz.pickedId = null;
@@ -2079,6 +2305,7 @@ function finishQuiz() {
   if (prog) prog.style.width = '100%';
 
   const newCards = [];
+  let prevStars = 0;
   if (isSpeed) {
     if (q.ok > (state.speedBest || 0)) state.speedBest = q.ok;
     state.speedDate = todayStr();
@@ -2086,6 +2313,7 @@ function finishQuiz() {
     if (q.ok >= 10 && state.cards.indexOf('h2') < 0) { state.cards.push('h2'); newCards.push(CARDS.find(c => c.id === 'h2')); }
   } else {
     if (q.mode !== 'wrong') {
+      prevStars = state.stars[q.mode] || 0;
       const starEarned = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0;
       if (starEarned > (state.stars[q.mode] || 0)) state.stars[q.mode] = starEarned;
       const st = STAGES.find(s => s.id === q.mode);
@@ -2105,10 +2333,15 @@ function finishQuiz() {
     state.cards.push(coachCard.id);
     newCards.push(coachCard);
   }
-  /* 🎟️ 카드 뽑기권 보상 — 스테이지 클리어 / 10콤보 / 스피드 10문제 */
+  /* 🎟️ 카드 뽑기권 보상 — 스테이지 클리어 / 10콤보 / 스피드 10문제
+     기초 스테이지는 짧아서 반복 클리어 악용을 막고 '첫 클리어'에만 1장 지급. 중1 스테이지는 기존과 동일. */
   let tk = 0;
   if (isSpeed) { if (q.ok >= 10) tk += 1; }
-  else if (q.mode !== 'wrong' && (state.stars[q.mode] || 0) >= 1) tk += 1;
+  else if (q.mode !== 'wrong') {
+    const stc = STAGES.find(s => s.id === q.mode);
+    if (stc && stc.gentle) { if (prevStars === 0 && (state.stars[q.mode] || 0) >= 1) tk += 1; }
+    else if ((state.stars[q.mode] || 0) >= 1) tk += 1;
+  }
   if (q.maxCombo >= 10) tk += 1;
   if (tk) state.gacha.tickets = (state.gacha.tickets || 0) + tk;
   saveState();
@@ -2130,7 +2363,9 @@ function finishQuiz() {
 
   const ticketMsg = tk
     ? '<div class="card-get" style="border-color:#fcd34d;background:#fffbeb;color:#92400e;">🎟️ 카드 뽑기권 +' + tk + '장! 카드 팩을 열어 봐!</div>'
-    : '';
+    : (q.gentle && q.mode !== 'wrong' && prevStars > 0
+      ? '<div class="rw-none" style="color:#4b5563;">🌱 기초 복습 완료! 뽑기권은 첫 클리어에 1장, 그 뒤엔 10콤보·오늘 목표에서 모아요.</div>'
+      : '');
 
   const wrongHTML = wrong.length
     ? '<div class="result-wrong">' +
