@@ -3550,7 +3550,7 @@ const PACKS = [
   { id: 'mid', tag: '중1 전용', name: '교과서 마스터 팩', emoji: '📘', tint: ['#93c5fd', '#1d4ed8'], card: ['#bfdbfe', '#1d4ed8'],
     desc: '중1 교과서 45종', condText: '중1 3판 클리어 · XP 300 중 하나' },
   { id: 'wrong', tag: '오답 전용', name: '어둠의 복습 팩', emoji: '🔁', tint: ['#c4b5fd', '#4c1d95'], card: ['#ddd6fe', '#4c1d95'],
-    desc: '오답 복습 45종', condText: '오답 3개 이상 쌓이면' }
+    desc: '오답 복습 45종', condText: '오답 3개 이상 쌓기 · 복습 1회' }
 ];
 function packById(id) { for (let i = 0; i < PACKS.length; i++) if (PACKS[i].id === id) return PACKS[i]; return PACKS[0]; }
 function packCards(pk) { return POKEDEX.filter(function (p) { return p.pack === pk.id; }); }
@@ -3566,12 +3566,15 @@ function packConds(pk) {
     { label: 'XP', cur: state.xp, need: 300 }
   ];
   if (pk.id === 'wrong') return [
-    { label: '오답 단어', cur: (state.wrongIds || []).length, need: 3 }
+    { label: '오답 단어', cur: Math.max((state.wrongIds || []).length, (state.gacha.wrongClears || 0) > 0 ? 3 : 0), need: 3 }
   ];
   return [];
 }
 function packUnlocked(pk) {
   if (!pk || pk.id === 'elem') return true;
+  /* 오답 팩: 오답이 쌓였거나, 복습을 한 번이라도 마쳤거나, 전용 티켓을 이미 받았다면 열려 있어요
+     (복습을 모두 맞혀 오답이 0개가 되어도 방금 받은 티켓을 쓸 수 있어야 해요) */
+  if (pk.id === 'wrong') return (state.wrongIds || []).length >= 3 || (state.gacha.wrongClears || 0) > 0 || packTickets('wrong') > 0;
   return packConds(pk).some(function (c) { return c.cur >= c.need; });
 }
 function packRatio(pk) {

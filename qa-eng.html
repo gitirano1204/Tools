@@ -9,7 +9,7 @@ const RICH = {"xp": 4200, "hearts": 5, "stars": {"e1": 3, "e2": 3, "e3": 3, "e4"
 const seed = new URLSearchParams(location.search).get('seed');
 if (seed === '1') { localStorage.setItem('pikl_eng_quest_v1', JSON.stringify(LEGACY)); localStorage.removeItem('pikl_eng_gacha_welcome_v2'); }
 if (seed === '2') { localStorage.setItem('pikl_eng_quest_v1', JSON.stringify(RICH)); localStorage.removeItem('pikl_eng_gacha_welcome_v2'); }
-document.write('<iframe id="app" src="_qa-app.html?qa=' + (seed||'0') + '"></iframe>' +
+document.write('<iframe id="app" src="qa-app.html?qa=' + (seed||'0') + '"></iframe>' +
  '<div class="side"><b>QA</b> seed=' + (seed||'none') + '<pre id="log">loading…</pre></div>');
 const fr = document.getElementById('app');
 fr.addEventListener('load', function () {
