@@ -925,6 +925,47 @@
     .revb-ball.master { background: linear-gradient(180deg, #7e22ce 0 47%, #111827 47% 54%, #fff 54% 100%); box-shadow: inset -8px -8px 16px rgba(0,0,0,.3), 0 0 26px rgba(244,114,182,.8); }
     .revb-tag { color: #fde68a; font-size: 11px; font-weight: 900; margin-top: 8px; }
     .rev-back { flex-direction: column; gap: 4px; }
+    /* ===== 🍬 사탕 상점 ===== */
+    .pz-shop {
+      margin-top: 6px; border: 1.5px dashed #fbbf24; background: #fffbeb; color: #92400e;
+      border-radius: 999px; padding: 4px 10px; font-family: inherit; font-size: 10.5px; font-weight: 900; cursor: pointer;
+    }
+    .shop-bar-btn {
+      width: 100%; margin-top: 10px; border: 1.5px dashed #fbbf24; background: #fffbeb; color: #92400e;
+      font-family: inherit; font-weight: 900; font-size: 12px; padding: 11px 10px; border-radius: 14px; cursor: pointer;
+    }
+    .shop-panel {
+      width: 100%; max-width: 330px; margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 9px;
+      background: linear-gradient(180deg, #0f172a, #111827); border: 1.5px solid #334155; border-radius: 22px;
+      padding: 15px 12px 13px; box-shadow: 0 18px 40px rgba(0,0,0,.55);
+    }
+    .shop-wrap { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .shop-candy {
+      width: 100%; text-align: center; font-size: 16px; font-weight: 900; color: #fde68a;
+      background: rgba(251,191,36,.13); border: 1.5px solid rgba(253,230,138,.45); border-radius: 14px; padding: 9px;
+    }
+    .shop-candy span { font-size: 10.5px; font-weight: 800; color: #fcd34d; }
+    .shop-item {
+      display: flex; align-items: center; gap: 9px; background: rgba(255,255,255,.07);
+      border: 1.5px solid rgba(255,255,255,.18); border-radius: 14px; padding: 9px 10px;
+    }
+    .shop-item.on { border-color: rgba(52,211,153,.65); background: rgba(52,211,153,.09); }
+    .shop-em { font-size: 22px; flex-shrink: 0; }
+    .shop-main { flex: 1; min-width: 0; }
+    .shop-nm { font-size: 12.5px; font-weight: 900; color: #f1f5f9; }
+    .shop-ds { font-size: 10.5px; font-weight: 700; color: #a7b3c6; margin-top: 2px; line-height: 1.35; }
+    .shop-btn {
+      flex-shrink: 0; border: none; border-bottom: 3px solid #b45309; border-radius: 11px;
+      background: linear-gradient(135deg,#fbbf24,#f59e0b); color: #422006; font-family: inherit;
+      font-size: 11px; font-weight: 900; padding: 7px 9px; cursor: pointer; white-space: nowrap;
+    }
+    .shop-btn:disabled { background: #334155; border-bottom-color: #1e293b; color: #94a3b8; cursor: default; }
+    /* 💡 파트너 힌트 */
+    .phint-btn {
+      width: 100%; margin-top: 8px; border: 1.5px dashed #a78bfa; background: #f5f3ff; color: #5b21b6;
+      font-family: inherit; font-size: 12px; font-weight: 900; padding: 9px; border-radius: 12px; cursor: pointer;
+    }
+    .phint-btn.used { border-style: solid; border-color: #e5e7eb; background: #f9fafb; color: #9ca3af; cursor: default; }
   </style>
 </head>
 <body>
@@ -2061,7 +2102,8 @@ function defaultState() {
     gacha: {
       tickets: 0, elemTickets: 0, midTickets: 0, wrongTickets: 0,
       owned: {}, partner: null, pityHigh: 0, pityMyth: 0, pityUR: 0, total: 0,
-      lastGoal: '', pack: 'elem', packsSeen: ['elem'], wrongClears: 0, bonds: {}
+      lastGoal: '', pack: 'elem', packsSeen: ['elem'], wrongClears: 0, bonds: {},
+      dupCount: 0, giftPatch1: false
     }
   };
 }
@@ -2097,6 +2139,8 @@ function loadState() {
   gg.pityUR = num(gg.pityUR);            /* 예전 천장 카운터는 기록만 보존 */
   gg.total = num(gg.total);
   gg.wrongClears = num(gg.wrongClears);
+  gg.dupCount = num(gg.dupCount);          /* 🃏 중복 카드 게이지 (3회마다 만능 티켓 +1) */
+  if (typeof gg.giftPatch1 !== 'boolean') gg.giftPatch1 = false;
   /* 🐾 파트너 친밀도·사탕 (기존 파트너는 0에서 시작) */
   if (!gg.bonds || typeof gg.bonds !== 'object') gg.bonds = {};
   Object.keys(gg.bonds).forEach(function (k) {
@@ -2105,6 +2149,10 @@ function loadState() {
     if (typeof b.c !== 'number' || isNaN(b.c)) b.c = 0;
     if (typeof b.a !== 'number' || isNaN(b.a)) b.a = 0;
     if (typeof b.lv !== 'number' || isNaN(b.lv)) b.lv = 1;
+    /* 🍬 사탕을 상점에서 써도 CP가 떨어지지 않도록 '누적 사탕'을 따로 기록 */
+    if (typeof b.earned !== 'number' || isNaN(b.earned)) b.earned = b.c;
+    if (typeof b.bonusCp !== 'number' || isNaN(b.bonusCp)) b.bonusCp = 0;
+    if (typeof b.hyper !== 'number' || isNaN(b.hyper)) b.hyper = 0;   /* 👑 하이퍼 트레이닝 횟수 */
   });
   if (typeof gg.partner !== 'string') gg.partner = null;
   if (typeof gg.lastGoal !== 'string') gg.lastGoal = '';
@@ -2692,7 +2740,7 @@ function renderWrong() {
     '<div class="wrong-reward">' +
       '<div class="wr-ic">🃏</div>' +
       '<div><div class="wr-t">오답 복습 → 오답 전용 포켓몬!</div>' +
-      '<div class="wr-s">오답 복습을 60% 이상 맞히면 🎟️ 오답 전용 티켓 +1<br>보유 ' + wt + '장 · 오답 전용 도감 ' + ownedWrong + '/' + wrongPack.length + '종</div></div>' +
+      '<div class="wr-s">오답 복습을 60% 이상 맞히면 🎟️ 오답 전용 티켓 <b>+2</b> (전부 정답이면 <b>+3</b>)<br>보유 ' + wt + '장 · 오답 전용 도감 ' + ownedWrong + '/' + wrongPack.length + '종</div></div>' +
       '<button class="wr-btn" onclick="openPack(\'wrong\')">팩 보기</button>' +
     '</div>';
   if (!items.length) {
@@ -2792,7 +2840,7 @@ function launchQuiz(mode, words, isSpeed) {
   });
   quiz = {
     mode: mode, isSpeed: isSpeed, gentle: gentle, blankMode: blankMode, qs: qs, idx: 0, ok: 0, combo: 0, maxCombo: 0,
-    pickedId: null, answered: false, timeLeft: 60,
+    pickedId: null, answered: false, timeLeft: 60, hintUsed: false, buddyXp: 0,
     coach: (state.coach === 'random' ? rollCoach() : currentCoachKey()),
     xpStart: state.xp, wrongWords: []
   };
@@ -2839,10 +2887,52 @@ function exitQuiz() {
   if (pendingLevelUp) { const t = levelUpText(pendingLevelUp); pendingLevelUp = null; celebrate(t[0], t[1]); }
 }
 
+function partnerXpBonus() {
+  const p = partnerMon();
+  if (!p) return 0;
+  const b = buddyOf(p.slug);
+  return Math.min(10, Math.max(0, ((b.lv || 1) - 1) * 2));   /* Lv.2 +2 · Lv.3 +4 · Lv.4 +6 … */
+}
+function partnerHintReady() {
+  const p = partnerMon();
+  if (!p) return false;
+  const b = buddyOf(p.slug);
+  return (b.lv || 1) >= 2 || (b.hyper || 0) >= 1;   /* 친밀도 Lv.2 이상 또는 하이퍼 트레이닝 1회 이상 */
+}
+function hintHTML() {
+  if (typeof quiz === 'undefined' || !quiz || quiz.isSpeed || quiz.done) return '';
+  const q = quiz.qs[quiz.idx];
+  if (!q || q.kind === 'spell') return '';
+  if (!partnerHintReady()) return '';
+  if (quiz.hintUsed) return '<button class="phint-btn used" disabled>💡 파트너 힌트 사용 완료 (판당 1회)</button>';
+  return '<button class="phint-btn" id="phintBtn" onclick="usePartnerHint()">💡 파트너 힌트 · 오답 보기 1개 지우기</button>';
+}
+function usePartnerHint() {
+  if (typeof quiz === 'undefined' || !quiz || quiz.done || quiz.answered) return;
+  const q = quiz.qs[quiz.idx];
+  if (!q || q.kind === 'spell') return;
+  if (!partnerHintReady()) { playTone('bad'); toast('💡 파트너 힌트는 친밀도 Lv.2부터 쓸 수 있어!'); return; }
+  if (quiz.hintUsed) return;
+  const w = q.word;
+  const btns = Array.prototype.slice.call(document.querySelectorAll('#optWrap .opt-btn'));
+  const wrongs = btns.filter(function (b) {
+    const oc = b.getAttribute('onclick') || '';
+    return oc.indexOf("'" + w.id + "'") < 0 && b.style.display !== 'none';
+  });
+  if (!wrongs.length) return;
+  const victim = wrongs[Math.floor(Math.random() * wrongs.length)];
+  victim.style.display = 'none';
+  quiz.hintUsed = true;
+  playTone('tap');
+  toast('💡 파트너 힌트! 오답 보기 1개를 지웠어 (판당 1회)');
+  const hb = document.getElementById('phintBtn');
+  if (hb) { hb.disabled = true; hb.textContent = '💡 파트너 힌트 사용 완료 (판당 1회)'; hb.classList.add('used'); }
+}
 function tailHTML(isSpeed) {
   return '<div id="coachZone"></div>' +
     '<div id="fbBar" class="feedback-bar"></div>' +
     '<div id="heartPanel" style="display:none;"></div>' +
+    (isSpeed ? '' : hintHTML()) +
     '<button id="subBtn" class="primary-btn" ' + (isSpeed ? 'style="display:none"' : 'disabled') + ' onclick="submitQ()">확인하기</button>' +
     (isSpeed ? '' : '<div id="autoHint" class="auto-hint" style="display:none;">⏭️ 1초 뒤 자동으로 넘어가요 · <a href="javascript:void(0)" onclick="toggleAutoNext()">자동 끄기</a></div>');
 }
@@ -3019,8 +3109,12 @@ function submitQ() {
     quiz.combo++;
     if (quiz.combo > quiz.maxCombo) quiz.maxCombo = quiz.combo;
     const gain = 10 + (quiz.combo >= 3 ? 5 : 0);
-    state.xp += gain;
-    floatFX('+' + gain + ' XP', '');
+    /* 🐾 파트너 친밀도 Lv 버프 — 정답마다 추가 XP */
+    const buddyXp = partnerXpBonus();
+    if (buddyXp) quiz.buddyXp = (quiz.buddyXp || 0) + buddyXp;
+    state.xp += gain + buddyXp;
+    floatFX('+' + (gain + buddyXp) + ' XP', '');
+    if (buddyXp) setTimeout(() => floatFX('🐾 +' + buddyXp + ' XP', 'combo'), 90);
     if (quiz.combo >= 3) setTimeout(() => floatFX(quiz.combo + ' COMBO!', 'combo'), 120);
     const pill = document.getElementById('xpPill');
     if (pill) { pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
@@ -3038,13 +3132,14 @@ function submitQ() {
     if (partnerMon()) setTimeout(function () { updatePartnerStrip('bad'); }, 60);
   }
   try { stampToday({ quiet: true }); } catch (e) { if (window.console) console.error('stamp', e); }
-  /* 🎯 일일 목표 달성 → 뽑기권 +1 (하루 1회) */
+  /* 🎯 일일 목표(오늘의 도전) 달성 → 만능 뽑기권 +2 (하루 1회) */
   if (d.answered >= DAILY_GOAL && state.gacha.lastGoal !== todayStr()) {
     state.gacha.lastGoal = todayStr();
-    state.gacha.tickets = (state.gacha.tickets || 0) + 1;
+    state.gacha.tickets = (state.gacha.tickets || 0) + 2;
     setTimeout(function () {
       if (soundOn) playTone('stamp');
-      toast('🎯 오늘 목표 ' + DAILY_GOAL + '단어 달성! 🎟️ 만능 뽑기권 +1');
+      toast('🎯 오늘 목표 ' + DAILY_GOAL + '단어 달성! 🎟️ 만능 뽑기권 +2');
+      renderGachaHome();
     }, 450);
   }
   saveState();
@@ -3195,6 +3290,7 @@ function finishQuiz() {
 
   const newCards = [];
   let prevStars = 0;
+  let starEarned = 0;
   if (isSpeed) {
     if (q.ok > (state.speedBest || 0)) state.speedBest = q.ok;
     state.speedDate = todayStr();
@@ -3203,7 +3299,7 @@ function finishQuiz() {
   } else {
     if (q.mode !== 'wrong') {
       prevStars = state.stars[q.mode] || 0;
-      const starEarned = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0;
+      starEarned = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0;
       if (starEarned > (state.stars[q.mode] || 0)) state.stars[q.mode] = starEarned;
       const st = STAGES.find(s => s.id === q.mode);
       if (starEarned >= 1 && st && state.cards.indexOf(st.cardId) < 0) {
@@ -3228,10 +3324,9 @@ function finishQuiz() {
   if (openedPacks.length) {
     state.gacha.packsSeen = seenPacks.concat(openedPacks.map(function (pk) { return pk.id; }));
   }
-  /* 🎟️ 티켓 보상
-     · 초등 스테이지 첫 클리어 → 초등 전용 티켓 1장
-     · 중1 스테이지 클리어 → 중1 전용 티켓 1장
-     · 오답 복습 60% 이상 → 오답 전용 티켓 1장
+  /* 🎟️ 티켓 보상 (v2 — 훨씬 후하게)
+     · 초등·중1 스테이지 클리어(반복 포함) → 그 팩 전용 티켓 1장, 만점(별 3개/무오답) 클리어 → 2장
+     · 오답 복습 60% 이상 → 오답 전용 티켓 2장, 전부 정답 → 3장
      · 10콤보 / 스피드 10문제 / 오늘 목표 → 만능 뽑기권 */
   let tk = 0;
   let award = null;
@@ -3239,14 +3334,19 @@ function finishQuiz() {
     if (q.ok >= 10) tk += 1;
   } else if (q.mode === 'wrong') {
     const need = Math.max(1, Math.ceil(total * 0.6));
-    if (q.ok >= need) { state.gacha.wrongTickets = (state.gacha.wrongTickets || 0) + 1; award = { id: 'wrong', n: 1 }; }
+    const allRight = q.ok === total && total > 0;
+    if (allRight) { state.gacha.wrongTickets = (state.gacha.wrongTickets || 0) + 3; award = { id: 'wrong', n: 3, perfect: true }; }
+    else if (q.ok >= need) { state.gacha.wrongTickets = (state.gacha.wrongTickets || 0) + 2; award = { id: 'wrong', n: 2 }; }
     state.gacha.wrongClears = (state.gacha.wrongClears || 0) + 1;
   } else {
     const stc = STAGES.find(s => s.id === q.mode);
-    if (stc && stc.gentle) {
-      if (prevStars === 0 && (state.stars[q.mode] || 0) >= 1) { state.gacha.elemTickets = (state.gacha.elemTickets || 0) + 1; award = { id: 'elem', n: 1 }; }
-    } else if ((state.stars[q.mode] || 0) >= 1) {
-      state.gacha.midTickets = (state.gacha.midTickets || 0) + 1; award = { id: 'mid', n: 1 };
+    if (stc && starEarned >= 1) {
+      const packId = stagePackOf(stc);
+      const perfect = (q.ok === total) || starEarned >= 3;
+      const n = perfect ? 2 : 1;
+      if (packId === 'mid') state.gacha.midTickets = (state.gacha.midTickets || 0) + n;
+      else state.gacha.elemTickets = (state.gacha.elemTickets || 0) + n;
+      award = { id: packId, n: n, perfect: perfect };
     }
   }
   if (q.maxCombo >= 10) tk += 1;
@@ -3279,6 +3379,7 @@ function finishQuiz() {
     const hot = award.id === 'wrong';
     ticketMsg = '<div class="card-get" style="border-color:' + pk.card[0] + ';background:' + pk.card[0] + '22;color:' + pk.card[1] + ';">' +
       (hot ? '🃏 오답 전용 포켓몬 티켓 +' + award.n + '장! ' : '🎟️ [' + pk.tag + '] 티켓 +' + award.n + '장! ') +
+      (award.perfect ? '<b>' + (hot ? '전부 정답 보너스!' : '만점 클리어 보너스!') + '</b> ' : '') +
       '<b>' + esc(pk.name) + '</b>에서 전용 포켓몬을 뽑아 봐!' +
       (hot ? '<div style="margin-top:8px;"><button class="primary-btn purple" style="margin-top:0;" onclick="openPack(\'wrong\')">🔁 오답 전용 팩 열기</button></div>' : '') +
     '</div>';
@@ -3286,16 +3387,20 @@ function finishQuiz() {
   if (tk) {
     ticketMsg += '<div class="card-get" style="border-color:#fcd34d;background:#fffbeb;color:#92400e;">🎟️ 만능 뽑기권 +' + tk + '장! 어느 팩에나 쓸 수 있어.</div>';
   }
-  if (!ticketMsg && !isSpeed && q.mode !== 'wrong' && q.gentle && prevStars > 0) {
-    ticketMsg = '<div class="rw-none" style="color:#4b5563;">🌱 초등 복습 완료! 전용 티켓은 첫 클리어에 1장, 그 뒤엔 10콤보·오늘 목표에서 모아요.</div>';
+  if (!ticketMsg && !isSpeed && q.mode !== 'wrong') {
+    ticketMsg = '<div class="rw-none" style="color:#4b5563;">🌱 이번 판은 별을 못 받았어. 별 1개부터 전용 티켓이 와! (반복 클리어 1장 · 만점 2장)</div>';
   }
   /* 🐾 파트너와 한 판 마무리 → 사탕·친밀도 보너스 */
   let buddyMsg = '';
   const pm = partnerMon();
+  if (q.buddyXp) {
+    buddyMsg += '<div class="card-get" style="border-color:#ddd6fe;background:#f5f3ff;color:#5b21b6;">🐾 파트너 보너스 <b>+' + q.buddyXp + ' XP</b>' +
+      (pm ? ' · 친밀도 Lv.' + buddyOf(pm.slug).lv + ' 버프' : '') + '</div>';
+  }
   if (pm && !isSpeed && q.ok >= Math.ceil(total * 0.5)) {
     const candyGain = 3 + (q.maxCombo >= 5 ? 2 : 0);
     addBond(candyGain);
-    buddyMsg = '<div class="card-get" style="border-color:#6ee7b7;background:#ecfdf5;color:#065f46;">🐾 ' + esc(pm.ko) + '와(과) 사탕 +' + candyGain +
+    buddyMsg += '<div class="card-get" style="border-color:#6ee7b7;background:#ecfdf5;color:#065f46;">🐾 ' + esc(pm.ko) + '와(과) 사탕 +' + candyGain +
       ' · 친밀도 UP! CP ' + cpOf(pm, buddyOf(pm.slug)).toLocaleString('en-US') + '</div>';
   }
 
@@ -3418,7 +3523,7 @@ const POKEDEX = [
     moves: [{ n: '10만볼트', d: 90 }, { n: '전기쇼크', d: 40 }], flavor: "온몸의 털이 전기 바늘이 되어 쏟아진다." },
   { slug: "ampharos", ko: "전룡", no: 181, type: ["전기"], hp: 310, grade: "epic", pack: "elem",
     moves: [{ n: '번개', d: 90 }, { n: '용의파동', d: 95 }], flavor: "꼬리 빛으로 바다까지 신호를 보내는 등대." },
-  { slug: "tinkaton", ko: "타부자고", no: 959, type: ["페어리", "강철"], hp: 290, grade: "epic", pack: "elem",
+  { slug: "tinkaton", ko: "두드리짱", no: 959, type: ["페어리", "강철"], hp: 290, grade: "epic", pack: "elem",
     moves: [{ n: '자이언트해머', d: 140 }, { n: '치근거리기', d: 70 }], flavor: "거대한 망치를 휘두르는 작은 대장장이." },
   /* ===== [초등 전용 팩] 레전더리 ===== */
   { slug: "talonflame-shiny", ko: "파이어로", no: 663, type: ["불꽃", "비행"], hp: 290, grade: "legend", pack: "elem", shiny: true,
@@ -3475,9 +3580,9 @@ const POKEDEX = [
   { slug: "sobble", ko: "울머기", no: 816, type: ["물"], hp: 120, grade: "normal", pack: "mid",
     moves: [{ n: '물대포', d: 60 }, { n: '눈물눈물', d: 0 }], flavor: "겁이 많아 눈물을 글썽이는 물 도마뱀." },
   /* ===== [중1 교과서 팩] 레어 ===== */
-  { slug: "fuecoco", ko: "뜨거가", no: 909, type: ["불꽃"], hp: 150, grade: "rare", pack: "mid",
+  { slug: "fuecoco", ko: "뜨아거", no: 909, type: ["불꽃"], hp: 150, grade: "rare", pack: "mid",
     moves: [{ n: '불꽃세례', d: 60 }, { n: '물기', d: 70 }], flavor: "따뜻한 배를 가진 느긋한 불꽃 악어." },
-  { slug: "weavile", ko: "포푸니크", no: 461, type: ["악", "얼음"], hp: 280, grade: "rare", pack: "mid",
+  { slug: "weavile", ko: "포푸니라", no: 461, type: ["악", "얼음"], hp: 280, grade: "rare", pack: "mid",
     moves: [{ n: '냉동펀치', d: 100 }, { n: '야습', d: 80 }], flavor: "얼음 바위로 눈사태를 만드는 냉혹한 사냥꾼." },
   { slug: "rotom", ko: "로토무", no: 479, type: ["전기", "고스트"], hp: 250, grade: "rare", pack: "mid",
     moves: [{ n: '전기쇼크', d: 70 }, { n: '이상한빛', d: 0 }], flavor: "전기 기계를 타고 장난치는 영혼." },
@@ -3514,7 +3619,7 @@ const POKEDEX = [
     moves: [{ n: '수리검', d: 80 }, { n: '야습', d: 70 }], flavor: "물 수리검을 던지는 그림자 닌자." },
   { slug: "mega-greninja", ko: "메가개굴닌자", no: 658, type: ["물", "악"], hp: 320, grade: "epic", pack: "mid", mega: true,
     moves: [{ n: '수리검', d: 110 }, { n: '야습', d: 100 }], flavor: "거대한 물 수리검을 등에 메고 어둠을 가르는 닌자." },
-  { slug: "baxcalibur", ko: "드래빌", no: 998, type: ["드래곤", "얼음"], hp: 170, grade: "epic", pack: "mid",
+  { slug: "baxcalibur", ko: "드닐레이브", no: 998, type: ["드래곤", "얼음"], hp: 170, grade: "epic", pack: "mid",
     moves: [{ n: '드래곤크루', d: 90 }, { n: '얼음숨결', d: 80 }], flavor: "등의 칼날로 얼음 산을 베어 내는 냉룡." },
   /* ===== [중1 교과서 팩] 레전더리 ===== */
   { slug: "charizard", ko: "리자몽", no: 6, type: ["불꽃", "비행"], hp: 330, grade: "legend", pack: "mid",
@@ -3681,9 +3786,10 @@ function packConds(pk) {
 }
 function packUnlocked(pk) {
   if (!pk || pk.id === 'elem') return true;
-  /* 오답 팩: 오답이 쌓였거나, 복습을 한 번이라도 마쳤거나, 전용 티켓을 이미 받았다면 열려 있어요
-     (복습을 모두 맞혀 오답이 0개가 되어도 방금 받은 티켓을 쓸 수 있어야 해요) */
-  if (pk.id === 'wrong') return (state.wrongIds || []).length >= 3 || (state.gacha.wrongClears || 0) > 0 || packTickets('wrong') > 0;
+  /* 전용 티켓을 이미 손에 들었으면 팩은 열려 있어요 (업데이트 선물·상점 교환 티켓도 바로 사용)
+     — 복습을 모두 맞혀 오답이 0개가 되어도 받은 티켓을 쓸 수 있어야 해요 */
+  if (packTickets(pk.id) > 0) return true;
+  if (pk.id === 'wrong') return (state.wrongIds || []).length >= 3 || (state.gacha.wrongClears || 0) > 0;
   return packConds(pk).some(function (c) { return c.cur >= c.need; });
 }
 function packRatio(pk) {
@@ -3804,13 +3910,20 @@ function rollCard(packId) {
   const pool = POKEDEX.filter(function (p) { return p.pack === pid && p.grade === grade; });
   const p = pool[Math.floor(Math.random() * pool.length)] || packCards(packById(pid))[0] || POKEDEX[0];
   const own = g.owned[p.slug];
-  let isNew = false, lv = 1, bonus = 0;
+  let isNew = false, lv = 1, bonus = 0, dupPayback = 0;
   if (own) {
     own.count = (own.count || 1) + 1;
     lv = Math.min(5, (own.lv || 1) + 1);
     own.lv = lv;
     bonus = GRADES[p.grade].xp;
     state.xp += bonus;
+    /* 🃏 중복 카드 3회 누적 → 만능 티켓 +1 자동 지급 */
+    g.dupCount = (g.dupCount || 0) + 1;
+    if (g.dupCount >= 3) {
+      g.dupCount -= 3;
+      g.tickets = (g.tickets || 0) + 1;
+      dupPayback = 1;
+    }
   } else {
     g.owned[p.slug] = { count: 1, lv: 1, at: Date.now() };
     isNew = true;
@@ -3819,7 +3932,7 @@ function rollCard(packId) {
   const top = (p.grade === 'myth' || p.grade === 'secret');
   g.pityHigh = high ? 0 : pityH + 1;
   g.pityMyth = top ? 0 : pityM + 1;
-  return { p: p, grade: p.grade, isNew: isNew, lv: lv, bonus: bonus };
+  return { p: p, grade: p.grade, isNew: isNew, lv: lv, bonus: bonus, dupPayback: dupPayback, dupCount: g.dupCount || 0 };
 }
 
 function addTickets(n, why, silent) {
@@ -3864,7 +3977,7 @@ function renderGachaHome() {
   let h = '<div class="gacha-card">' +
       '<div><div class="gc-title">🎴 포켓몬 카드 뽑기</div>' +
       '<div class="gc-sub">🎟️ 만능 <b>' + t + '</b>장 · 도감 <b>' + ownedAll + '</b>/' + POKEDEX.length +
-      '<br>신화 확정까지 ' + left + '뽑 · 시크릿은 0.8%</div></div>' +
+      '<br>🃏 중복 <b>' + (g.dupCount || 0) + '</b>/3 → 만능 +1 · 신화 확정까지 ' + left + '뽑</div></div>' +
       '<button class="gc-btn' + (canDrawPack(g.pack) ? ' ready' : '') + '" onclick="openPackNearest()">팩 열기</button>' +
     '</div>';
   h += '<div class="pk-list">';
@@ -3890,6 +4003,8 @@ function renderGachaHome() {
     '</div>';
   });
   h += '</div>';
+  const pm = partnerMon();
+  h += '<button class="shop-bar-btn" onclick="openCandyShop()">🍬 파트너 사탕 상점 · 보유 ' + (pm ? (buddyOf(pm.slug).c || 0) : 0) + '개 → 하트·파워업·만능 티켓</button>';
   el.innerHTML = h;
 }
 
@@ -3904,7 +4019,8 @@ function renderPartner() {
       '<div class="ps-img"><img src="assets/pokemon/' + p.slug + '.png" alt="' + esc(p.ko) + '"></div>' +
       '<div><div class="ps-k">오늘의 파트너 · [' + packTag(p.pack) + ']</div>' +
       '<div class="ps-n">' + esc(p.ko) + ' <span style="background:' + g.c2 + '">' + g.label + '</span></div>' +
-      '<div class="ps-meta">🍬 사탕 ' + buddyOf(p.slug).c + ' · 💖 친밀도 ' + buddyOf(p.slug).a + '/10 · CP ' + cpOf(p, buddyOf(p.slug)).toLocaleString('en-US') + '</div></div>' +
+      '<div class="ps-meta">🍬 사탕 ' + buddyOf(p.slug).c + ' · 💖 친밀도 Lv.' + buddyOf(p.slug).lv + ' (' + buddyOf(p.slug).a + '/10) · CP ' + cpOf(p, buddyOf(p.slug)).toLocaleString('en-US') +
+      (partnerXpBonus() ? ' · 🐾 +' + partnerXpBonus() + ' XP' : '') + '</div></div>' +
       '<div class="ps-go">카드 보기 →</div>' +
     '</div>';
 }
@@ -3933,7 +4049,7 @@ function renderPokeBinderHTML() {
   let h = '<div class="dex-sec" id="bindSec">🎴 포켓몬 카드 도감' +
       '<span class="sec-count">' + ownedAll + '/' + POKEDEX.length + '</span>' +
       '<button class="bind-draw" onclick="openPackNearest()">🎟️ 뽑기</button></div>' +
-    '<div class="dex-note">스테이지를 깨면 그 트랙의 전용 티켓이 와요. 오답 복습을 60% 이상 맞히면 <b>오답 전용 티켓</b>! 카드는 터치해서 확대해 볼 수 있어.</div>';
+    '<div class="dex-note">스테이지를 깨면 그 트랙의 전용 티켓이 와요 — <b>반복 클리어도 1장, 만점이면 2장</b>! 오답 복습은 60% 이상 <b>+2장</b>(전부 정답 +3장), 중복 카드 3회마다 만능 +1장. 카드는 터치해서 확대해 볼 수 있어.</div>';
 
   /* 팩 필터 */
   h += '<div class="dex-filter">';
@@ -4035,7 +4151,7 @@ function openPack(packId) {
   saveState();
   if (!canDrawPack(pk.id)) {
     playTone('bad');
-    const how = pk.id === 'elem' ? '초등 스테이지를 처음 깨면 1장!' : pk.id === 'mid' ? '중1 스테이지를 깨면 1장!' : '오답 복습을 60% 이상 맞히면 1장!';
+    const how = pk.id === 'elem' ? '초등 스테이지를 깨면 1장(만점 2장)!' : pk.id === 'mid' ? '중1 스테이지를 깨면 1장(만점 2장)!' : '오답 복습을 60% 이상 맞히면 2장!';
     toast('🎟️ [' + pk.tag + '] 티켓이 없어! ' + how + ' (만능 뽑기권 ' + universalTickets() + '장도 쓸 수 있어)');
     return;
   }
@@ -4094,13 +4210,15 @@ function showReveal(res) {
       '<div class="rev-badge" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '">' + g.label + '</div>' +
       '<div class="rev-name">' + esc(p.ko) + (res.isNew ? '<span class="rev-new">NEW!</span>' : '') + '</div>' +
       '<div class="rev-sub">[' + pk.tag + '] · ' + (p.shiny ? '이로치 · ' : '') + (p.mega ? '메가진화 · ' : '') + p.type.join('/') + ' · HP ' + p.hp + '</div>' +
-      (res.isNew ? '' : '<div class="rev-dup">중복 획득! 강화 Lv.' + res.lv + ' · 보너스 +' + res.bonus + ' XP</div>') +
+      (res.isNew ? '' : '<div class="rev-dup">중복 획득! 강화 Lv.' + res.lv + ' · 보너스 +' + res.bonus + ' XP<br>' +
+        (res.dupPayback ? '🎟️ 중복 3회 보너스! <b>만능 뽑기권 +1</b>' : '🎟️ 중복 게이지 ' + (res.dupCount || 0) + '/3') + '</div>') +
       '<div class="rev-btns">' +
         '<button class="rev-btn gold" ' + (left <= 0 ? 'disabled ' : '') + 'onclick="drawAgain()">한 장 더 (🎟️ ' + left + ')</button>' +
         '<button class="rev-btn" onclick="closePack(true)">도감에 넣기</button>' +
       '</div>' +
     '</div>';
   setTimeout(flipReveal, 480);
+  if (res.dupPayback) setTimeout(function () { playTone('win'); toast('🎟️ 중복 3회 보너스! 만능 뽑기권 +1장'); }, 950);
 }
 
 function flipReveal() {
@@ -4233,6 +4351,9 @@ function buddyOf(slug) {
   if (typeof b.c !== 'number' || isNaN(b.c)) b.c = 0;
   if (typeof b.a !== 'number' || isNaN(b.a)) b.a = 0;
   if (typeof b.lv !== 'number' || isNaN(b.lv)) b.lv = 1;
+  if (typeof b.earned !== 'number' || isNaN(b.earned)) b.earned = b.c;   /* 누적 사탕 — 상점에서 써도 CP 유지 */
+  if (typeof b.bonusCp !== 'number' || isNaN(b.bonusCp)) b.bonusCp = 0;  /* 🍬 상점 파워업으로 얻은 영구 CP */
+  if (typeof b.hyper !== 'number' || isNaN(b.hyper)) b.hyper = 0;        /* 👑 하이퍼 트레이닝 횟수 */
   return b;
 }
 function partnerMon() {
@@ -4241,7 +4362,8 @@ function partnerMon() {
 }
 function cpOf(p, b) {
   const gi = Math.max(0, GRADE_ORDER.indexOf(p.grade));
-  return Math.round(p.hp * 2 + (b.c || 0) * 3 + (b.a || 0) * 4 + gi * 45 + ((b.lv || 1) - 1) * 30);
+  const earned = (typeof b.earned === 'number' && !isNaN(b.earned)) ? Math.max(b.earned, b.c || 0) : (b.c || 0);
+  return Math.round(p.hp * 2 + earned * 3 + (b.a || 0) * 4 + gi * 45 + ((b.lv || 1) - 1) * 30 + (b.bonusCp || 0));
 }
 function partnerCP() { const p = partnerMon(); return p ? cpOf(p, buddyOf(p.slug)) : 0; }
 function partnerCheer(kind) {
@@ -4259,6 +4381,7 @@ function addBond(n) {
   if (!p || !n) return null;
   const b = buddyOf(p.slug);
   b.c += n;
+  b.earned = (b.earned || 0) + n;
   b.a += 1;
   let up = false;
   if (b.a >= 10) { b.a = 0; b.lv += 1; up = true; }
@@ -4298,7 +4421,11 @@ function partnerZoneHTML() {
         '<span class="pz-cp">CP ' + cpOf(p, b).toLocaleString('en-US') + '</span></div>' +
       '<div class="pz-cheer">"' + esc(partnerCheer('idle')) + '"</div>' +
       '<div class="pz-meta">🍬 사탕 ' + b.c + ' · 💖 친밀도 Lv.' + b.lv + ' (' + b.a + '/10)</div>' +
+      '<div class="pz-meta" style="color:#7c3aed;">' + (partnerHintReady()
+        ? (partnerXpBonus() ? '🐾 정답 +' + partnerXpBonus() + ' XP · 💡 파트너 힌트 준비 완료' : '💡 파트너 힌트 준비 완료 · Lv.2부터 정답 +2 XP')
+        : '🐾 Lv.2부터 정답 +2 XP · 💡 파트너 힌트 해금') + '</div>' +
       '<div class="pz-bar"><i style="width:' + (b.a * 10) + '%"></i></div>' +
+      '<button class="pz-shop" onclick="event.stopPropagation();openCandyShop()">🍬 사탕 상점 (보유 ' + b.c + '개)</button>' +
     '</div>' +
     '<button class="pz-btn" onclick="event.stopPropagation();openPartnerPicker()">교체</button></div>';
 }
@@ -4307,7 +4434,8 @@ function partnerQHTML() {
   if (!p) return '';
   const b = buddyOf(p.slug);
   return '<div class="pq-strip"><div class="pq-av"><img src="assets/pokemon/' + p.slug + '.png" alt=""></div>' +
-    '<div class="pq-txt"><div class="pq-nm">' + esc(p.ko) + ' <span class="pq-cp" id="pqCp">CP ' + cpOf(p, b).toLocaleString('en-US') + '</span></div>' +
+    '<div class="pq-txt"><div class="pq-nm">' + esc(p.ko) + ' <span class="pq-cp" id="pqCp">CP ' + cpOf(p, b).toLocaleString('en-US') + '</span>' +
+    (partnerXpBonus() ? '<span class="pq-cp" style="color:#7c3aed;">🐾 +' + partnerXpBonus() + ' XP</span>' : '') + '</div>' +
     '<div class="pq-cheer" id="pqCheer">' + esc(partnerCheer('idle')) + '</div></div>' +
     '<div class="pq-candy" id="pqCandy">🍬 ' + b.c + '</div></div>';
 }
@@ -4342,6 +4470,83 @@ function equipPartner(slug) {
   playTone('win');
   toast('🐾 ' + p.ko + ' 파트너 장착! 이제 지도와 퀴즈에서 같이 응원해');
 }
+/* ================= 🍬 파트너 사탕 상점 ================= */
+const CANDY_SHOP = [
+  { id: 'heart', emoji: '❤️', name: '하트 1개 회복', cost: 5, desc: '퀴즈 한 판 더 달릴 힘! 하트 5/5로 풀충전 (이미 가득이면 교환 불가)' },
+  { id: 'power', emoji: '⚡', name: '파트너 파워업', cost: 10, desc: 'CP +150 · 친밀도 +2. Lv.2 부터 정답 XP 보너스 +2, 💡파트너 힌트 해금!' },
+  { id: 'ticket', emoji: '🎟️', name: '만능 뽑기권 1장', cost: 15, desc: '어느 팩에나 쓰는 뽑기권으로 교환' },
+  { id: 'hyper', emoji: '👑', name: '하이퍼 트레이닝', cost: 25, desc: 'CP +450 · 친밀도 Lv.UP. 레벨이 오를수록 정답 XP 보너스가 커져요' }
+];
+function openCandyShop() {
+  const el = document.getElementById('cardView');
+  if (!el) return;
+  renderCandyShop();
+  el.style.display = 'flex';
+  playTone('tap');
+}
+function renderCandyShop() {
+  const inner = document.getElementById('cardViewInner');
+  if (!inner) return;
+  const p = partnerMon();
+  const b = p ? buddyOf(p.slug) : null;
+  const c = b ? (b.c || 0) : 0;
+  let h = '<div class="shop-panel">' +
+    '<div class="gv-head">🍬 파트너 사탕 상점</div>' +
+    '<div class="shop-candy">🍬 ' + c + '개 <span>· ' + (p ? esc(p.ko) + '의 사탕' : '파트너를 먼저 골라 줘') + '</span></div>' +
+    '<div class="shop-wrap">';
+  CANDY_SHOP.forEach(function (it) {
+    const full = it.id === 'heart' && state.hearts >= 5;
+    const ok = !!p && !full && c >= it.cost;
+    const label = full ? '하트 가득' : (ok ? '🍬 ' + it.cost + '개' : it.cost + '개 필요');
+    h += '<div class="shop-item' + (ok ? ' on' : '') + '">' +
+      '<div class="shop-em">' + it.emoji + '</div>' +
+      '<div class="shop-main"><div class="shop-nm">' + it.name + '</div><div class="shop-ds">' + it.desc + '</div></div>' +
+      '<button class="shop-btn" ' + (ok ? '' : 'disabled ') + 'onclick="buyCandy(\'' + it.id + '\')">' + label + '</button>' +
+    '</div>';
+  });
+  h += '</div>' +
+    '<div class="pp-note">🍬 사탕은 정답·스테이지 클리어로 모여요. 친밀도 Lv.2부터 💡파트너 힌트(오답 보기 1개 지우기, 판당 1회), 정답마다 🐾 추가 XP! 상점에서 써도 누적 사탕 기록은 그대로라 CP가 떨어지지 않아요.</div>' +
+    '<button class="cv-btn" onclick="closeCardView()" style="max-width:300px;">닫기</button>' +
+    '</div>';
+  inner.innerHTML = h;
+}
+function buyCandy(itemId) {
+  const p = partnerMon();
+  if (!p) { playTone('bad'); toast('먼저 파트너 포켓몬을 골라 줘!'); return; }
+  const it = CANDY_SHOP.find(function (x) { return x.id === itemId; });
+  if (!it) return;
+  const b = buddyOf(p.slug);
+  if (it.id === 'heart' && state.hearts >= 5) { playTone('bad'); toast('❤️ 하트가 이미 가득 차 있어! (5/5)'); return; }
+  if ((b.c || 0) < it.cost) { playTone('bad'); toast('🍬 사탕이 부족해! ' + it.name + '은 ' + it.cost + '개 필요 (보유 ' + b.c + '개)'); return; }
+  b.c -= it.cost;
+  let msg = '', lvUp = false;
+  if (it.id === 'heart') {
+    state.hearts = 5;
+    msg = '❤️ 하트 5개 충전 완료!';
+  } else if (it.id === 'power') {
+    b.bonusCp = (b.bonusCp || 0) + 150;
+    b.a += 2;
+    if (b.a >= 10) { b.a -= 10; b.lv += 1; lvUp = true; }
+    msg = '⚡ ' + p.ko + ' 파워업! CP +150 · 친밀도 +2';
+  } else if (it.id === 'ticket') {
+    state.gacha.tickets = (state.gacha.tickets || 0) + 1;
+    msg = '🎟️ 만능 뽑기권 +1장! 어느 팩에나 써 봐';
+  } else if (it.id === 'hyper') {
+    b.bonusCp = (b.bonusCp || 0) + 450;
+    b.hyper = (b.hyper || 0) + 1;
+    b.lv += 1;
+    b.a = 0;
+    lvUp = true;
+    msg = '👑 하이퍼 트레이닝 완료! CP +450 · 친밀도 Lv.' + b.lv + ' · 정답 XP +' + ((b.lv - 1) * 2);
+  }
+  saveState();
+  playTone('win');
+  renderAll();
+  renderCandyShop();
+  toast(msg);
+  if (lvUp) setTimeout(function () { celebrate('💖 친밀도 Lv.' + b.lv + '!', p.ko + '와(과) 더 가까워졌어!'); }, 350);
+  else setTimeout(function () { celebrate('🍬 교환 완료!', it.name + ' · 남은 사탕 ' + b.c + '개'); }, 300);
+}
 function nextStageId() {
   for (let i = 0; i < STAGES.length; i++) {
     const s = STAGES[i];
@@ -4370,7 +4575,27 @@ function renderAll() {
   renderWrong();
   renderBook();
 }
+/* 🎁 티켓 수급 개선 기념 1회 선물 — giftPatch1 플래그가 없는 유저에게만 */
+function grantTicketGiftPatch1() {
+  const g = state.gacha;
+  if (g.giftPatch1) return false;
+  g.giftPatch1 = true;
+  g.elemTickets = (g.elemTickets || 0) + 2;
+  g.midTickets = (g.midTickets || 0) + 2;
+  g.wrongTickets = (g.wrongTickets || 0) + 2;
+  g.tickets = (g.tickets || 0) + 2;
+  saveState();
+  return true;
+}
+const gotPatchGift = grantTicketGiftPatch1();
 renderAll();
+if (gotPatchGift) {
+  setTimeout(function () {
+    try { playTone('win'); } catch (e) {}
+    toast('🎁 티켓 업그레이드 기념 선물! 초등 2 · 중1 2 · 오답 2 · 만능 2장 도착 🎟️');
+    setTimeout(function () { toast('이제 스테이지를 깰 때마다 전용 티켓이 와 (만점 2장) 🎉'); }, 1700);
+  }, 800);
+}
 </script>
 </body>
 </html>
