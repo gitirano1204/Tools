@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe9d1">
+<meta name="color-scheme" content="light">
+<title>쿠키런 킹덤 수학 퀘스트</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍪</text></svg>">
+<style>
+:root{
+  --bg:#fff6e9; --bg2:#ffe4c8; --card:#fffdf8; --card2:#fff8ee;
+  --ink:#4a3227; --ink2:#8a7565; --ink3:#b3a294;
+  --line:#f0ddc8; --line2:#e6cbb0;
+  --pink:#ff7fa8; --pink-d:#e85c88; --pink-l:#ffe3ec;
+  --caramel:#f0a04b; --caramel-d:#d8862f;
+  --choco:#6b4a35; --mint:#4fbfa8; --mint-l:#e2f7f2;
+  --gold:#f7c948; --gold-d:#d9a51f; --sky:#63b8ec; --purple:#a273d6;
+  --ok:#3fae74; --ok-l:#e3f7ec; --no:#ef6b6b; --no-l:#ffe9e9;
+  --r:20px; --r2:16px;
+  --shadow:0 2px 0 rgba(107,74,53,.10), 0 8px 22px rgba(196,146,101,.13);
+  --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{background:var(--bg)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); font-size:16px; line-height:1.5;
+  min-height:100dvh; overflow-x:hidden; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
+}
+body::before{
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(70% 40% at 50% 0%, #ffe2c0 0%, rgba(255,226,192,0) 62%),
+    radial-gradient(60% 40% at 12% 22%, rgba(255,182,204,.30), transparent 70%),
+    radial-gradient(60% 40% at 92% 62%, rgba(126,214,194,.24), transparent 70%),
+    linear-gradient(180deg,#fff8ee 0%, #fff3e2 55%, #ffeede 100%);
+}
+body::after{
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.45;
+  background-image:
+    radial-gradient(circle at 12px 24px, rgba(240,160,75,.20) 1.6px, transparent 2px),
+    radial-gradient(circle at 58px 8px, rgba(255,127,168,.18) 1.8px, transparent 2.2px),
+    radial-gradient(circle at 84px 68px, rgba(126,214,194,.22) 1.5px, transparent 2px);
+  background-size:110px 88px;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+img{display:block}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- shell ---------- */
+.shell{max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
+.tabpage{display:none;animation:fadeIn .22s ease}
+.tabpage.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:center;gap:8px;margin-bottom:12px;
+}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.brand .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#ffd79b,#ffb073);
+  display:grid;place-items:center;font-size:21px;box-shadow:0 2px 0 #d98d4a;flex:none}
+.brand h1{font-size:16px;font-weight:900;line-height:1.15;margin:0;letter-spacing:-.02em}
+.brand .lv{font-size:11px;font-weight:800;color:var(--ink2)}
+.chips{display:flex;gap:5px;flex:none}
+.chip{display:flex;align-items:center;gap:3px;background:#fff;border:2px solid var(--line);
+  border-radius:999px;padding:4px 8px 4px 6px;font-size:12.5px;font-weight:900;box-shadow:0 2px 0 rgba(107,74,53,.06)}
+.chip b{color:var(--ink);font-variant-numeric:tabular-nums}
+.chip .e{font-size:13px}
+
+.lvbar{position:relative;height:9px;border-radius:99px;background:#f1e0cd;margin:0 0 14px;overflow:hidden;
+  border:1px solid #e8d2ba}
+.lvbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffbe63,#ff8fb2);
+  transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px}
+.card+.card{margin-top:12px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.sec-t{font-size:17px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.sec-s{font-size:12.5px;color:var(--ink2);font-weight:700}
+.linkbtn{font-size:12.5px;font-weight:800;color:var(--caramel-d);background:#fff3e2;border:2px solid #f5dcbd;
+  padding:5px 10px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff3e0,#ffe6ef 60%,#e9fbf6);
+  border-color:#f3d9c0;padding:0}
+.hero-in{display:flex;align-items:center;gap:12px;padding:12px 14px;position:relative;z-index:2}
+.hero-art{width:108px;height:108px;flex:none;position:relative;display:grid;place-items:center}
+.hero-art img{max-width:104px;max-height:104px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(107,74,53,.18));
+  animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hero-meta{min-width:0;flex:1}
+.hero-name{font-size:15.5px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hero-tier{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;color:#fff}
+.bubble{position:relative;margin-top:7px;background:#fff;border:2.5px solid var(--line2);border-radius:14px;
+  padding:9px 11px;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--ink2);min-height:44px}
+.bubble::before{content:'';position:absolute;left:16px;top:-9px;width:14px;height:14px;background:#fff;
+  border-left:2.5px solid var(--line2);border-top:2.5px solid var(--line2);transform:rotate(45deg);border-radius:3px 0 0 0}
+
+/* daily goal */
+.goalbox{display:flex;align-items:center;gap:10px}
+.goalbar{flex:1;height:14px;background:#f3e3d1;border-radius:99px;overflow:hidden;border:1px solid #e8d2ba}
+.goalbar i{display:block;height:100%;background:linear-gradient(90deg,#7fd6c2,#4fbfa8);border-radius:99px;transition:width .4s}
+.goalnum{font-size:12.5px;font-weight:900;color:var(--ink2);flex:none}
+
+/* banner */
+.banner{display:flex;align-items:center;gap:12px;border-radius:var(--r);padding:13px 14px;color:#fff;
+  box-shadow:var(--shadow);border:2.5px solid rgba(255,255,255,.5);width:100%;text-align:left}
+.banner.magic{background:linear-gradient(135deg,#8f6bd6,#c07ad6 55%,#ff9bc2)}
+.banner .b-e{font-size:30px;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+.banner .b-t{font-size:15px;font-weight:900;letter-spacing:-.01em}
+.banner .b-d{font-size:12px;font-weight:700;opacity:.92;margin-top:1px}
+.banner .b-n{margin-left:auto;font-size:11px;font-weight:900;background:rgba(255,255,255,.28);
+  border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 9px;flex:none}
+
+/* units */
+.unit{margin-top:12px;border-radius:var(--r);background:var(--card);border:2.5px solid var(--line);
+  box-shadow:var(--shadow);overflow:hidden}
+.unit-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(180deg,#fff9f0,#fffdf8);
+  border-bottom:2px dashed var(--line)}
+.unit-no{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;color:#fff;
+  font-weight:900;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.13)}
+.unit-t{font-size:15px;font-weight:900;letter-spacing:-.02em}
+.unit-d{font-size:11.5px;color:var(--ink2);font-weight:700;margin-top:1px}
+.unit-prog{margin-left:auto;font-size:11px;font-weight:900;color:var(--ink3);flex:none}
+.stages{padding:10px 12px 12px;display:grid;gap:8px}
+.stage{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--line);border-radius:14px;
+  padding:9px 10px;width:100%;text-align:left;transition:transform .08s}
+.stage:active{transform:scale(.985)}
+.stage .s-e{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;flex:none;
+  background:#fff5e8;border:1.5px solid #f0ddc8}
+.stage .s-t{font-size:13.5px;font-weight:900;line-height:1.25}
+.stage .s-m{font-size:10.5px;color:var(--ink2);font-weight:800;margin-top:2px;display:flex;align-items:center;gap:4px}
+.dots{display:inline-flex;gap:2px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#eadbc9;display:block}
+.dots i.on{background:var(--ok)}
+.stage .s-go{margin-left:auto;flex:none;font-size:11px;font-weight:900;color:#fff;background:var(--caramel);
+  border-radius:999px;padding:5px 10px;box-shadow:0 2px 0 var(--caramel-d)}
+.stage.done .s-go{background:var(--mint);box-shadow:0 2px 0 #3ba48e}
+
+/* generic buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:14.5px;
+  border-radius:14px;padding:12px 16px;transition:transform .08s;border:2.5px solid transparent;line-height:1.2}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:linear-gradient(180deg,#ffa0bd,#ff7fa8);color:#fff;border-color:#ff6c9c;
+  box-shadow:0 3px 0 #d94e78}
+.btn-gold{background:linear-gradient(180deg,#ffd977,#f7c145);color:#5c3d17;border-color:#e5ac2c;
+  box-shadow:0 3px 0 #c78f1d}
+.btn-mint{background:linear-gradient(180deg,#8fdccd,#5ec9b3);color:#0d4f43;border-color:#45b39b;
+  box-shadow:0 3px 0 #35917d}
+.btn-ghost{background:#fff;color:var(--ink2);border-color:var(--line2);box-shadow:0 3px 0 #e6d3bd}
+.btn-full{width:100%}
+.btn:disabled{opacity:.45;filter:saturate(.5);box-shadow:none}
+.btn-sm{padding:8px 12px;font-size:12.5px;border-radius:11px}
+
+/* ---------- tabbar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;
+  background:rgba(255,252,246,.94);backdrop-filter:blur(10px);border-top:2px solid var(--line);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar .tb{flex:1;max-width:104px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:5px 2px;border-radius:14px;color:var(--ink3);font-weight:900;font-size:10.5px}
+.tabbar .tb .i{font-size:20px;line-height:1;filter:grayscale(.5) opacity(.65);transition:transform .15s}
+.tabbar .tb.on{color:var(--pink-d);background:var(--pink-l)}
+.tabbar .tb.on .i{filter:none;transform:translateY(-1px) scale(1.12)}
+.tabbar .tb .n{position:absolute;transform:translate(14px,-6px);background:var(--no);color:#fff;
+  font-size:9px;min-width:15px;height:15px;border-radius:99px;display:grid;place-items:center;padding:0 4px;font-weight:900}
+
+/* ---------- gacha ---------- */
+.gacha-hero{background:linear-gradient(160deg,#a98aec,#c98bd8 45%,#ffa8c4);border-radius:22px;padding:14px;
+  color:#fff;box-shadow:var(--shadow);border:2.5px solid rgba(255,255,255,.55);position:relative;overflow:hidden}
+.gacha-hero::after{content:'';position:absolute;inset:-40% -10% auto -10%;height:70%;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.35), transparent 60%)}
+.gacha-hero .gh-t{font-size:16px;font-weight:900;position:relative}
+.gacha-hero .gh-d{font-size:12px;font-weight:700;opacity:.95;margin-top:2px;position:relative}
+.freebox{display:flex;align-items:center;gap:10px;margin-top:12px;background:rgba(255,255,255,.20);
+  border:2px solid rgba(255,255,255,.55);border-radius:16px;padding:10px 12px;position:relative}
+.freebox .fb-t{font-size:13px;font-weight:900}
+.freebox .fb-d{font-size:11px;font-weight:700;opacity:.9}
+.packs{display:grid;gap:10px;margin-top:12px}
+.pack{display:flex;gap:11px;align-items:center;background:var(--card);border:2.5px solid var(--line);
+  border-radius:18px;padding:12px;box-shadow:var(--shadow);text-align:left;width:100%}
+.pack .p-art{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;font-size:27px;flex:none;
+  border:2px solid rgba(255,255,255,.7);box-shadow:inset 0 -6px 12px rgba(0,0,0,.06)}
+.pack .p-t{font-size:14px;font-weight:900}
+.pack .p-d{font-size:11px;color:var(--ink2);font-weight:700;line-height:1.35;margin-top:2px}
+.pack .p-cost{margin-left:auto;flex:none;text-align:right}
+.pack .p-cost .pc{font-size:12.5px;font-weight:900;color:var(--choco);background:#fff2dd;border:2px solid #f3dcbb;
+  border-radius:999px;padding:4px 9px;display:inline-block}
+.ratepill{display:inline-block;font-size:10px;font-weight:900;padding:2px 6px;border-radius:999px;margin-right:3px}
+
+/* gacha result */
+.pull-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pull-wrap.one{grid-template-columns:1fr;justify-items:center}
+.pull-wrap.one .pcard{width:168px}
+.pull-wrap.one .pcard img{max-width:140px;margin:0 auto}
+.pcard{position:relative;border-radius:15px;padding:7px;border:2.5px solid;background:#fff;overflow:hidden;
+  animation:pop .34s cubic-bezier(.2,1.4,.5,1) both}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.pcard img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.pcard .pc-n{font-size:10.5px;font-weight:900;text-align:center;line-height:1.2;margin-top:2px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.pcard .pc-new{position:absolute;top:5px;left:5px;font-size:8.5px;font-weight:900;color:#fff;background:var(--no);
+  padding:1px 5px;border-radius:999px}
+.pcard .pc-dup{position:absolute;top:5px;right:5px;font-size:8.5px;font-weight:900;color:#fff;background:#9a8b7d;
+  padding:1px 5px;border-radius:999px}
+.pcard.beast{box-shadow:0 0 0 2px rgba(0,0,0,.06),0 0 22px rgba(150,90,220,.55)}
+.pcard .pc-tier{font-size:8.5px;font-weight:900;text-align:center;letter-spacing:.02em}
+
+/* ---------- codex ---------- */
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{flex:none;font-size:12px;font-weight:900;padding:6px 11px;border-radius:999px;background:#fff;
+  border:2px solid var(--line);color:var(--ink2)}
+.fchip.on{background:var(--choco);color:#fff;border-color:var(--choco)}
+.dex{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.dexcard{position:relative;border-radius:16px;background:#fff;border:2.5px solid var(--line);padding:7px 6px 8px;
+  text-align:center;overflow:hidden;box-shadow:0 2px 0 rgba(107,74,53,.06)}
+.dexcard .artbox{height:86px;display:grid;place-items:center}
+.dexcard .artbox img{max-width:86px;max-height:86px;object-fit:contain}
+.dexcard .n{font-size:10.5px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dexcard .t{font-size:8.5px;font-weight:900;margin-top:1px}
+.dexcard .cnt{position:absolute;right:5px;top:4px;font-size:9px;font-weight:900;color:#fff;background:rgba(107,74,53,.55);
+  padding:1px 5px;border-radius:99px}
+.dexcard.lock{background:#f6efe6;border-color:#eadcc9}
+.dexcard.lock .artbox img{filter:brightness(0) opacity(.14)}
+.dexcard.lock .n,.dexcard.lock .t{color:#c3b3a2}
+.dexcard.lead{box-shadow:0 0 0 3px var(--gold),0 4px 14px rgba(247,201,72,.4)}
+
+/* skin chip on cards */
+.skin-wrap{position:relative;border-radius:50%}
+.sk-dots{display:flex;gap:2px;justify-content:center;margin-top:3px}
+
+/* ---------- skins ---------- */
+.skins{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.skcard{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.skcard .sk-prev{position:relative;height:96px;display:grid;place-items:center;border-radius:14px;overflow:hidden;background:#fdf3e6}
+.skcard .sk-prev img{max-width:88px;max-height:88px;object-fit:contain}
+.skcard.lock .sk-prev .sk-frame img{filter:grayscale(1) brightness(1.35) opacity(.75)}
+.skcard .sk-n{font-size:12.5px;font-weight:900;margin-top:7px;display:flex;align-items:center;gap:4px}
+.skcard .sk-d{font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.3;margin-top:2px}
+.skcard .sk-b{margin-top:7px;display:flex;gap:5px}
+
+.skcard.on{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink-l),var(--shadow)}
+
+/* skin effect classes (applied on a .sk-* wrapper) */
+.sk-frame{position:relative;display:grid;place-items:center}
+.sk-frame::before{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.sk-santa::before{inset:-4px;background:radial-gradient(circle at 50% 120%, rgba(120,200,255,.55), transparent 62%);
+  box-shadow:inset 0 0 0 3px #dff0ff}
+.sk-santa .sk-badge{position:absolute;top:-4px;right:-2px;font-size:22px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2));animation:bob 2.6s ease-in-out infinite}
+.sk-sakura::before{background:
+  radial-gradient(circle at 22% 18%, rgba(255,183,205,.65) 12%, transparent 13%),
+  radial-gradient(circle at 78% 30%, rgba(255,183,205,.55) 10%, transparent 11%),
+  radial-gradient(circle at 62% 76%, rgba(255,183,205,.6) 9%, transparent 10%),
+  radial-gradient(circle at 30% 82%, rgba(255,183,205,.45) 8%, transparent 9%),
+  linear-gradient(180deg,#fff0f5,#ffe0ec)}
+.sk-summer::before{background:linear-gradient(180deg,#bfeaff,#e9fbff 55%,#fff2c4)}
+.sk-summer .sk-badge{position:absolute;top:-2px;right:-2px;font-size:21px}
+.sk-rainbow::before{inset:-7px;background:conic-gradient(from 0deg,#ff9db8,#ffd28a,#b9e88a,#8fdcff,#bda8ff,#ff9db8);
+  mask:radial-gradient(circle, transparent 58%, #000 60%);-webkit-mask:radial-gradient(circle, transparent 58%, #000 60%);
+  animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sk-gold::before{inset:-5px;background:radial-gradient(circle at 50% 42%, rgba(255,226,140,.65), transparent 62%);
+  box-shadow:inset 0 0 0 3px #f2c94c,0 0 20px rgba(242,201,76,.55)}
+.sk-gold .sk-badge{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:21px}
+.sk-neon::before{inset:-5px;background:radial-gradient(circle at 50% 50%, rgba(120,90,200,.55), rgba(20,10,40,.85) 72%);
+  box-shadow:inset 0 0 0 2px #9b7bd4,0 0 18px rgba(160,120,255,.6)}
+.sk-neon img{filter:drop-shadow(0 0 9px rgba(180,150,255,.9)) brightness(1.06)}
+.sk-star::before{background:
+  radial-gradient(circle at 24% 26%, #fff 1.5px, transparent 2px),
+  radial-gradient(circle at 72% 40%, #fff 1.4px, transparent 2px),
+  radial-gradient(circle at 44% 74%, #fff 1.6px, transparent 2px),
+  radial-gradient(circle at 86% 80%, #fff 1.2px, transparent 1.8px),
+  radial-gradient(circle at 14% 66%, #fff 1.3px, transparent 2px),
+  linear-gradient(180deg,#2b2a55,#4b3f7d 60%,#6b4b93)}
+.sk-star img{filter:drop-shadow(0 0 8px rgba(255,240,180,.8))}
+.sk-cake::before{background:repeating-linear-gradient(45deg,#fff3e6 0 8px,#ffe6f0 8px 16px);box-shadow:inset 0 0 0 3px #ffd0e0}
+.sk-cake .sk-badge{position:absolute;bottom:-2px;right:-2px;font-size:20px}
+.sk-crown::before{box-shadow:inset 0 0 0 4px #ffe08a,0 0 0 3px #f6c94f inset}
+.sk-halo::before{inset:-6px;background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.9), transparent 62%);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),0 0 24px rgba(255,255,255,.9)}
+.sk-halo .sk-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:18px}
+/* pose variants */
+.pose-jump img{animation:jump 1.9s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px) scale(1.02)}}
+.pose-wink img{animation:wink 3.4s ease-in-out infinite}
+@keyframes wink{0%,88%,100%{transform:scale(1)}92%{transform:scale(1.06) rotate(-3deg)}}
+.pose-spin img{animation:spin2 6s ease-in-out infinite}
+.sk-frame img{position:relative;z-index:2}
+.sk-frame .sk-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none}
+@keyframes spin2{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+
+/* ---------- shop ---------- */
+.shopsel{display:flex;gap:6px;margin-bottom:10px}
+.shopsel .sbtn{flex:1;font-size:12px;font-weight:900;padding:8px 4px;border-radius:12px;border:2px solid var(--line);
+  background:#fff;color:var(--ink2)}
+.shopsel .sbtn.on{background:var(--choco);color:#fff;border-color:var(--choco)}
+.item{display:flex;gap:11px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;
+  padding:11px;margin-bottom:9px}
+.item .it-e{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;flex:none;
+  background:#fff5e8;border:1.5px solid #f0ddc8}
+.item .it-t{font-size:13.5px;font-weight:900}
+.item .it-d{font-size:10.5px;color:var(--ink2);font-weight:700;line-height:1.3;margin-top:1px}
+.item .it-b{margin-left:auto;flex:none}
+.price{font-size:12px;font-weight:900;color:#7a4f10;background:#ffeec9;border:2px solid #f3dca8;
+  border-radius:999px;padding:6px 10px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.price.no{color:#b04141;background:#ffe9e9;border-color:#f6c7c7}
+
+/* ---------- quiz overlay ---------- */
+.sheet{position:fixed;inset:0;z-index:80;display:none;background:#fff8ee}
+.sheet.on{display:flex;flex-direction:column;animation:fadeIn .18s ease}
+.qhead{display:flex;align-items:center;gap:9px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;flex:none}
+.qclose{width:34px;height:34px;border-radius:11px;background:#fff;border:2px solid var(--line);
+  display:grid;place-items:center;font-size:17px;font-weight:900;color:var(--ink2);flex:none}
+.qprog{flex:1;height:11px;background:#f1e0cd;border-radius:99px;overflow:hidden;border:1px solid #e8d2ba}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,#ffbe63,#ff8fb2);border-radius:99px;transition:width .3s}
+.qstep{font-size:12px;font-weight:900;color:var(--ink2);flex:none}
+.qbody{flex:1;overflow-y:auto;padding:4px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.qcard{background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:15px;box-shadow:var(--shadow)}
+.qtopic{font-size:11px;font-weight:900;color:var(--caramel-d);background:#fff2e0;border-radius:999px;
+  padding:3px 9px;display:inline-block;margin-bottom:8px}
+.qtext{font-size:20px;font-weight:900;line-height:1.42;letter-spacing:-.02em;word-break:keep-all}
+.qvis{margin-top:11px;display:flex;justify-content:center}
+.qvis svg{max-width:100%;height:auto}
+.opts{display:grid;gap:8px;margin-top:2px}
+.opt{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--line);border-radius:15px;
+  padding:12px 13px;font-size:19px;font-weight:900;text-align:left;width:100%;min-height:58px;
+  box-shadow:0 2px 0 rgba(107,74,53,.07);transition:transform .08s,background .15s,border-color .15s}
+.opt:active{transform:scale(.99)}
+.opt .num{width:26px;height:26px;border-radius:9px;background:#f6ece0;color:var(--ink2);display:grid;place-items:center;
+  font-size:13px;font-weight:900;flex:none}
+.opt .ov{flex:1}
+.opt.correct{background:var(--ok-l);border-color:#8fd6b0}
+.opt.correct .num{background:#bfe9d1;color:#1f7a4d}
+.opt.wrong{background:var(--no-l);border-color:#f3b4b4;animation:shake .32s}
+.opt.wrong .num{background:#fbd5d5;color:#a83a3a}
+.opt.dim{opacity:.34}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hintbox{background:#fff9e6;border:2px dashed #f0d79a;border-radius:15px;padding:11px 12px;font-size:13.5px;
+  font-weight:800;color:#7a5c1e;line-height:1.5}
+.hintbox b{color:#b3741a}
+.coach{display:flex;gap:9px;align-items:flex-start;background:#fff;border:2.5px solid var(--line);
+  border-radius:16px;padding:10px 11px}
+.coach img{width:44px;height:44px;object-fit:contain;flex:none;border-radius:50%;background:#fff6ec;
+  border:2px solid var(--line);padding:2px}
+.coach .c-n{font-size:10.5px;font-weight:900;color:var(--caramel-d)}
+.coach .c-t{font-size:13.5px;font-weight:800;line-height:1.45;margin-top:1px}
+.coach.ok{border-color:#b8e6cd;background:#f4fdf8}
+.coach.no{border-color:#f6c7c7;background:#fff7f7}
+.qfoot{flex:none;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(255,248,238,.96);
+  border-top:2px solid var(--line);display:flex;gap:8px}
+.qfoot .btn{flex:1}
+.auto{font-size:11.5px;font-weight:900;color:var(--ink2);text-align:center;margin-top:2px}
+
+/* result */
+.result{background:#fff;border:2.5px solid var(--line);border-radius:22px;padding:20px 16px;text-align:center;
+  box-shadow:var(--shadow)}
+.result .r-e{font-size:52px;line-height:1}
+.result .r-t{font-size:20px;font-weight:900;margin-top:6px}
+.result .r-s{font-size:13px;font-weight:800;color:var(--ink2);margin-top:4px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.rgrid .rg{background:#fff8ee;border:2px solid var(--line);border-radius:14px;padding:9px 6px}
+.rgrid .rg b{display:block;font-size:17px;font-weight:900}
+.rgrid .rg span{font-size:10.5px;font-weight:800;color:var(--ink2)}
+
+/* modal */
+.mask{position:fixed;inset:0;z-index:90;background:rgba(58,38,26,.42);display:none;align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(2px)}
+.mask.on{display:flex;animation:fadeIn .16s}
+.modal{width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;background:var(--card);
+  border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  animation:up .24s cubic-bezier(.2,.9,.3,1);border-top:3px solid var(--line)}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.modal-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.modal-t{font-size:17px;font-weight:900;flex:1}
+.modal-x{width:32px;height:32px;border-radius:10px;background:#f6ece0;display:grid;place-items:center;font-size:16px;
+  color:var(--ink2);font-weight:900;flex:none}
+
+/* toast */
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(-14px);bottom:calc(88px + env(safe-area-inset-bottom));
+  z-index:120;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:100%;max-width:440px;padding:0 14px}
+.toast{background:rgba(74,50,39,.94);color:#fff;font-size:13px;font-weight:800;padding:9px 14px;border-radius:999px;
+  box-shadow:0 6px 18px rgba(0,0,0,.2);animation:tin .25s ease both;max-width:100%}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* floating reward */
+.floaty{position:fixed;z-index:130;font-size:16px;font-weight:900;color:#e0651b;pointer-events:none;
+  text-shadow:0 2px 0 #fff,0 0 8px #fff;animation:fup 1s ease-out forwards}
+@keyframes fup{0%{opacity:0;transform:translateY(0) scale(.8)}20%{opacity:1;transform:translateY(-6px) scale(1.05)}
+  100%{opacity:0;transform:translateY(-42px) scale(1)}}
+
+/* confetti */
+.confetti{position:fixed;inset:0;z-index:125;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;width:9px;height:9px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(-10px) rotate(0)}100%{opacity:0;transform:translateY(70vh) rotate(540deg)}}
+
+/* misc */
+.empty{text-align:center;padding:26px 14px;color:var(--ink3);font-weight:800;font-size:13.5px;line-height:1.6}
+.mini-stat{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mini-stat:last-child{border-bottom:0}
+.mini-stat span{font-size:12.5px;font-weight:800;color:var(--ink2)}
+.mini-stat b{font-size:15px;font-weight:900}
+.tierbar{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.tierbar .tb2{font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;color:#fff}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.05;font-size:.86em}
+.frac .num2{border-bottom:2px solid currentColor;padding:0 3px}
+.frac .den2{padding:0 3px}
+.mixednum{display:inline-flex;align-items:center;gap:2px}
+@media (max-width:359px){
+  .qtext{font-size:18px}
+  .opt{font-size:17px}
+  .hero-art{width:92px;height:92px}
+  .dex{grid-template-columns:repeat(3,1fr);gap:7px}
+}
+@media (min-width:560px){
+  .shell{max-width:560px}
+  .skins{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">🍪</div>
+      <div>
+        <h1>쿠키런 킹덤 수학 퀘스트</h1>
+        <div class="lv" id="lvTxt">오븐 Lv.1</div>
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip"><span class="e">🍬</span><b id="coinTxt">0</b></div>
+      <div class="chip"><span class="e">🎟️</span><b id="ticketTxt">0</b></div>
+    </div>
+  </div>
+  <div class="lvbar"><i id="lvFill" style="width:0%"></i></div>
+
+  <!-- ===== 학습 ===== -->
+  <section class="tabpage on" id="page-home">
+    <div class="card hero" id="heroBox"></div>
+    <div class="card" style="padding:12px 14px">
+      <div class="sec-h" style="margin:0 0 8px">
+        <div class="sec-t" style="font-size:15px">🎯 오늘의 목표</div>
+        <div class="goalnum" id="goalNum">0 / 20문제</div>
+      </div>
+      <div class="goalbox">
+        <div class="goalbar"><i id="goalFill" style="width:0%"></i></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:9px">
+        <div style="font-size:11.5px;font-weight:800;color:var(--ink2);flex:1" id="goalReward">20문제를 풀면 만능 커터 2장!</div>
+        <button class="btn btn-sm btn-gold" id="goalClaim" style="display:none">🎁 받기</button>
+      </div>
+    </div>
+    <div id="memoryBoard" style="margin-top:12px"></div>
+    <button class="banner magic" id="ovenBanner" style="margin-top:12px">
+      <span class="b-e">🔮</span>
+      <span>
+        <span class="b-t">어둠마녀의 오븐</span>
+        <span class="b-d" style="display:block">틀린 문제만 모아 다시 푸는 복습 스테이지</span>
+      </span>
+      <span class="b-n" id="ovenCount">0문제</span>
+    </button>
+    <div id="unitList"></div>
+    <div style="text-align:center;font-size:11px;font-weight:700;color:var(--ink3);margin:16px 0 4px;line-height:1.6">
+      쿠키 이미지는 쿠키런: 킹덤 팬 위키의 공식 일러스트를 사용했어요.<br>학습용으로만 써 주세요.
+    </div>
+  </section>
+
+  <!-- ===== 뽑기 ===== -->
+  <section class="tabpage" id="page-gacha">
+    <div id="pickupBox"></div>
+    <div class="gacha-hero">
+      <div class="gh-t">🍪 쿠키 소환 오븐</div>
+      <div class="gh-d">티켓으로 쿠키를 뽑아 도감을 채워요!</div>
+      <div class="freebox">
+        <span style="font-size:26px">🎁</span>
+        <span style="flex:1">
+          <span class="fb-t" style="display:block">오늘의 무료 뽑기 <span id="freeBadge" style="font-size:11px;background:rgba(255,255,255,.35);border-radius:99px;padding:1px 6px;margin-left:3px">1/1</span></span>
+          <span class="fb-d" id="freeSub">하루에 한 번, 공짜!</span>
+        </span>
+        <button class="btn btn-sm btn-gold" id="freePull">뽑기</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;position:relative">
+        <button class="btn btn-sm btn-ghost" id="pull1" style="flex:1">1회 뽑기</button>
+        <button class="btn btn-sm btn-primary" id="pull10" style="flex:1">10연 뽑기</button>
+      </div>
+    </div>
+    <div class="sec-h" style="margin-top:16px"><div class="sec-t">🎪 오븐 고르기</div><div class="sec-s" id="packHint">티켓 1장 = 1회</div></div>
+    <div class="packs" id="packList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="mini-stat"><span>🎟️ 가진 티켓</span><b id="gTicket">0</b></div>
+      <div class="mini-stat"><span>🍬 가진 코인</span><b id="gCoin">0</b></div>
+      <div class="mini-stat"><span>📖 도감</span><b id="gDex">0 / 0</b></div>
+      <div style="font-size:11px;font-weight:700;color:var(--ink3);margin-top:8px;line-height:1.5">
+        같은 쿠키가 3번 나오면 만능 커터 1장을 돌려줘요. 중복 쿠키는 코인으로 바뀌어요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 상점 ===== -->
+  <section class="tabpage" id="page-shop">
+    <div class="card" style="display:flex;align-items:center;gap:11px;background:linear-gradient(150deg,#fff6e4,#ffeaf1)">
+      <div style="font-size:30px">🏪</div>
+      <div style="flex:1">
+        <div style="font-size:16px;font-weight:900">마녀의 잡화점</div>
+        <div style="font-size:11.5px;font-weight:800;color:var(--ink2)">코인으로 사고, 바로 써요.</div>
+      </div>
+      <div class="chip" style="font-size:13px"><span class="e">🍬</span><b id="sCoin">0</b></div>
+    </div>
+    <div class="shopsel" style="margin-top:12px" id="shopSel">
+      <button class="sbtn on" data-shop="use">🍬 소모품</button>
+      <button class="sbtn" data-shop="pack">🎟️ 카드팩</button>
+      <button class="sbtn" data-shop="skin">👗 스킨</button>
+    </div>
+    <div id="shopBody"></div>
+    <div class="card" style="margin-top:12px">
+      <div class="sec-h" style="margin:0 0 6px"><div class="sec-t" style="font-size:14px">🍬 코인 모으는 법</div></div>
+      <div class="mini-stat"><span>문제 정답</span><b>+5</b></div>
+      <div class="mini-stat"><span>다시 풀어서 정답</span><b>+7</b></div>
+      <div class="mini-stat"><span>스테이지 완료</span><b>+30 (만점 +50)</b></div>
+      <div class="mini-stat"><span>하루 목표 달성</span><b>+100 · 티켓 2장</b></div>
+      <div class="mini-stat"><span>중복 쿠키</span><b>등급별 코인</b></div>
+    </div>
+  </section>
+
+  <!-- ===== 도감 ===== -->
+  <section class="tabpage" id="page-codex">
+    <div class="card" style="padding:12px 14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="font-size:26px">📖</div>
+        <div style="flex:1">
+          <div style="font-size:16px;font-weight:900">쿠키 도감 <span id="dexRate" style="font-size:12px;color:var(--ink2)">0/63</span></div>
+          <div style="font-size:11px;font-weight:800;color:var(--ink2)">모은 쿠키를 눌러 대표로 세울 수 있어요.</div>
+        </div>
+      </div>
+      <div class="tierbar" id="tierBar"></div>
+    </div>
+    <div class="filters" id="dexFilters" style="margin-top:12px"></div>
+    <div class="dex" id="dexGrid"></div>
+  </section>
+
+  <!-- ===== 스킨 ===== -->
+  <section class="tabpage" id="page-skin">
+    <div class="card" id="skinHero"></div>
+    <div class="sec-h" style="margin-top:14px"><div class="sec-t">👗 스킨 컬렉션</div><div class="sec-s" id="skinCount">0 / 0</div></div>
+    <div class="skins" id="skinGrid"></div>
+    <div class="card" style="margin-top:14px">
+      <div style="font-size:12px;font-weight:800;color:var(--ink2);line-height:1.6">
+        스킨은 한 번 사면 계속 써요. 쿠키마다 다른 스킨을 입힐 수 있고, 도감에서 쿠키를 눌러 바꿀 수도 있어요.
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tb on" data-tab="home"><span class="i">🍪</span><span>학습</span></button>
+  <button class="tb" data-tab="gacha"><span class="i">🎁</span><span>뽑기</span></button>
+  <button class="tb" data-tab="shop"><span class="i">🏪</span><span>상점</span></button>
+  <button class="tb" data-tab="codex"><span class="i">📖</span><span>도감</span></button>
+  <button class="tb" data-tab="skin"><span class="i">👗</span><span>스킨</span></button>
+</nav>
+
+<!-- 퀴즈 -->
+<div class="sheet" id="quizSheet">
+  <div class="qhead">
+    <button class="qclose" id="qClose">✕</button>
+    <div class="qprog"><i id="qFill" style="width:0%"></i></div>
+    <div class="qstep" id="qStep">1/6</div>
+  </div>
+  <div class="qbody" id="qBody"></div>
+  <div class="qfoot" id="qFoot"></div>
+</div>
+
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   쿠키런 킹덤 수학 퀘스트 — 데이터 & 문제 생성기
+   ========================================================= */
+
+/* ---------------- 등급 ---------------- */
+const TIERS = {
+  common:  { ko: '커먼',     order: 1, color: '#9aa7b2', soft: '#eef1f4', ink: '#5f6b75' },
+  rare:    { ko: '레어',     order: 2, color: '#4f9fe0', soft: '#e6f2fd', ink: '#2c6ea3' },
+  epic:    { ko: '에픽',     order: 3, color: '#a86fd6', soft: '#f4ebfd', ink: '#7a45a8' },
+  legend:  { ko: '레전더리', order: 4, color: '#f0a92c', soft: '#fff4dd', ink: '#a97210' },
+  ancient: { ko: '에인션트', order: 5, color: '#e0487f', soft: '#ffe9f1', ink: '#b12b5d' },
+  beast:   { ko: '비스트',   order: 6, color: '#4a3a66', soft: '#efe9f7', ink: '#3b2c55' }
+};
+const TIER_ORDER = ['common', 'rare', 'epic', 'legend', 'ancient', 'beast'];
+
+/* ---------------- 쿠키 63종 ---------------- */
+/* [id, 한글명, 등급, 소개, 큰그림여부] */
+const RAW_COOKIES = [
+  /* 비스트 (시크릿) */
+  ['shadow-milk', '쉐도우밀크 쿠키', 'beast', '거짓과 그림자의 비스트. 상엽이 최애 쿠키!', 1],
+  ['burning-spice', '불꽃정향 쿠키', 'beast', '불꽃과 투지의 비스트.', 1],
+  ['mystic-flour', '신비한밀가루 쿠키', 'beast', '허무와 고요의 비스트.', 1],
+  ['eternal-sugar', '영원한설탕 쿠키', 'beast', '달콤한 파멸의 비스트.', 1],
+  ['silent-salt', '고요한소금 쿠키', 'beast', '침묵의 비스트.', 1],
+  /* 에인션트 */
+  ['pure-vanilla', '퓨어바닐라 쿠키', 'ancient', '빛과 치유의 고대 영웅.', 1],
+  ['hollyberry', '홀리베리 쿠키', 'ancient', '용기와 방패의 고대 영웅.', 1],
+  ['dark-cacao', '다크카카오 쿠키', 'ancient', '인내와 절개의 고대 영웅.', 1],
+  ['golden-cheese', '골드치즈 쿠키', 'ancient', '풍요와 황금의 고대 영웅.', 1],
+  ['white-lily', '화이트릴리 쿠키', 'ancient', '진실과 지혜의 고대 영웅.', 1],
+  /* 레전더리 */
+  ['sea-fairy', '바다요정 쿠키', 'legend', '푸른 바다의 전설.', 1],
+  ['moonlight', '달빛 쿠키', 'legend', '달빛으로 꿈을 빚는 전설.', 1],
+  ['black-pearl', '흑진주 쿠키', 'legend', '심해의 전설.', 1],
+  ['frost-queen', '서리여왕 쿠키', 'legend', '얼음 왕국의 전설.', 1],
+  ['wind-archer', '바람궁수 쿠키', 'legend', '숲과 바람의 전설.', 1],
+  ['fire-spirit', '불의정령 쿠키', 'legend', '불꽃의 전설.', 1],
+  ['millennial-tree', '천년나무 쿠키', 'legend', '천 년을 지킨 나무의 전설.', 1],
+  ['stormbringer', '폭풍의지배자 쿠키', 'legend', '폭풍을 부르는 전설.', 1],
+  /* 에픽 */
+  ['dark-choco', '다크초코 쿠키', 'epic', '검은 검의 기사.', 1],
+  ['espresso', '에스프레소 쿠키', 'epic', '진한 커피 마법사.', 1],
+  ['latte', '라떼 쿠키', 'epic', '부드러운 커피 마법사.', 0],
+  ['madeleine', '마들렌 쿠키', 'epic', '빛나는 성기사.', 0],
+  ['mint-choco', '민트초코 쿠키', 'epic', '음악을 연주하는 쿠키.', 0],
+  ['cocoa', '코코아 쿠키', 'epic', '따뜻한 코코아 한 잔.', 0],
+  ['cream-puff', '슈크림 쿠키', 'epic', '마법 학교의 쫑긋 귀.', 0],
+  ['black-raisin', '블랙레이즌 쿠키', 'epic', '건포도 마을의 리더.', 0],
+  ['chili-pepper', '고추 쿠키', 'epic', '재빠른 도둑 쿠키.', 0],
+  ['licorice', '감초 쿠키', 'epic', '어둠 마법 연구가.', 0],
+  ['pomegranate', '석류 쿠키', 'epic', '붉은 예언자.', 0],
+  ['red-velvet', '레드벨벳 쿠키', 'epic', '케이크 군단 사령관.', 0],
+  ['werewolf', '늑대인간 쿠키', 'epic', '달빛에 우는 쿠키.', 0],
+  ['vampire', '뱀파이어 쿠키', 'epic', '붉은 주스 애호가.', 0],
+  ['rye', '라이 쿠키', 'epic', '와일드 웨스트의 명사수.', 0],
+  ['sparkling', '스파클링 쿠키', 'epic', '반짝이는 바텐더.', 0],
+  ['cherry-blossom', '벚꽃 쿠키', 'epic', '소풍을 좋아하는 쿠키.', 0],
+  ['moon-rabbit', '달토끼 쿠키', 'epic', '떡을 구워요.', 0],
+  ['caramel-arrow', '카라멜애로우 쿠키', 'epic', '사막을 지키는 궁수.', 1],
+  ['wildberry', '와일드베리 쿠키', 'epic', '듬직한 방패 전사.', 0],
+  ['crunchy-chip', '크런치칩 쿠키', 'epic', '칩 덩어리 수호자.', 0],
+  ['financier', '피낭시에 쿠키', 'epic', '충직한 기사.', 0],
+  ['macaron', '마카롱 쿠키', 'epic', '알록달록 마법사.', 0],
+  ['pastry', '페이스트리 쿠키', 'epic', '빛의 수녀.', 0],
+  ['sorbet-shark', '셔벗상어 쿠키', 'epic', '하늘을 나는 상어.', 0],
+  ['milky-way', '은하수 쿠키', 'epic', '기차를 모는 쿠키.', 0],
+  ['cotton', '솜사탕 쿠키', 'epic', '구름을 만드는 쿠키.', 0],
+  ['snow-sugar', '눈설탕 쿠키', 'epic', '눈송이 친구들.', 0],
+  /* 레어 */
+  ['princess', '공주 쿠키', 'rare', '당당한 성의 공주.', 0],
+  ['cherry', '체리 쿠키', 'rare', '체리 폭탄!', 0],
+  ['custard-iii', '커스터드 3세 쿠키', 'rare', '어린 왕자님.', 0],
+  ['knight', '기사 쿠키', 'rare', '한 번 더! 기사.', 0],
+  ['pancake', '팬케이크 쿠키', 'rare', '날아다니는 팬케이크.', 0],
+  ['devil', '악마 쿠키', 'rare', '장난꾸러기 악마.', 0],
+  ['alchemist', '연금술사 쿠키', 'rare', '실험을 좋아해요.', 0],
+  ['blackberry', '블랙베리 쿠키', 'rare', '성의 메이드장.', 0],
+  ['carrot', '당근 쿠키', 'rare', '농장의 일꾼.', 0],
+  ['onion', '양파 쿠키', 'rare', '수줍은 유령 친구.', 0],
+  /* 커먼 */
+  ['gingerbrave', '용감한 쿠키', 'common', '모험을 떠난 첫 쿠키.', 0],
+  ['strawberry', '딸기 쿠키', 'common', '게임을 좋아하는 딸기.', 0],
+  ['ninja', '닌자 쿠키', 'common', '닌자의 길.', 0],
+  ['angel', '천사 쿠키', 'common', '동글동글 천사.', 0],
+  ['muscle', '근육 쿠키', 'common', '운동이 최고!', 0],
+  ['wizard', '마법사 쿠키', 'common', '신비한 마법 지팡이.', 0],
+  ['beet', '비트 쿠키', 'common', '마법을 배우는 새내기.', 0]
+];
+const COOKIES = RAW_COOKIES.map(function (r) {
+  return {
+    id: r[0], ko: r[1], tier: r[2], desc: r[3],
+    head: 'assets/cookies/' + r[0] + '-head.png',
+    full: r[4] ? 'assets/cookies/' + r[0] + '-full.webp' : null
+  };
+});
+const COOKIE_BY_ID = {};
+COOKIES.forEach(function (c) { COOKIE_BY_ID[c.id] = c; });
+const POOL = {};
+TIER_ORDER.forEach(function (t) { POOL[t] = COOKIES.filter(function (c) { return c.tier === t; }); });
+
+/* ---------------- 스킨(코스튬) ----------------
+   새 커스텀 스킨을 넣고 싶으면:
+   1) Tools/assets/skins/ 폴더에 PNG를 넣고
+   2) 아래 SKINS 배열에 { id:'my-skin', name:'이름', emoji:'🎨', price:500,
+      cls:'sk-cake', desc:'설명', img:'assets/skins/내파일.png' } 를 추가
+   img가 있으면 쿠키 위에 그 이미지가 겹쳐 그려집니다.
+   cls는 아래 CSS의 효과 클래스(sk-*, pose-*)를 조합해도 됩니다. */
+const SKINS = [
+  { id: 'plain',   name: '오리지널', emoji: '🍪', price: 0,   cls: '',              desc: '있는 그대로도 충분히 귀여워요.' },
+  { id: 'santa',   name: '산타 모자', emoji: '🎅', price: 300, cls: 'sk-santa',      desc: '겨울 한정, 눈 내리는 오븐.' },
+  { id: 'sakura',  name: '벚꽃 나들이', emoji: '🌸', price: 400, cls: 'sk-sakura',   desc: '분홍 꽃잎이 흩날려요.' },
+  { id: 'summer',  name: '여름 바다', emoji: '🌊', price: 400, cls: 'sk-summer',     desc: '파도와 선글라스.' },
+  { id: 'cake',    name: '케이크 파티', emoji: '🎂', price: 500, cls: 'sk-cake',     desc: '체크무늬 식탁보 위에서.' },
+  { id: 'rainbow', name: '무지개 링', emoji: '🌈', price: 600, cls: 'sk-rainbow',    desc: '돌아가는 무지개 고리.' },
+  { id: 'neon',    name: '네온 나이트', emoji: '🌙', price: 700, cls: 'sk-neon',     desc: '보랏빛 밤의 조명.' },
+  { id: 'star',    name: '별빛 무대', emoji: '✨', price: 700, cls: 'sk-star',      desc: '별이 쏟아지는 무대.' },
+  { id: 'gold',    name: '황금 왕관', emoji: '👑', price: 800, cls: 'sk-gold',      desc: '반짝반짝 금빛 왕관.' },
+  { id: 'halo',    name: '천사 링', emoji: '😇', price: 900, cls: 'sk-halo',        desc: '머리 위에 빛나는 고리.' },
+  { id: 'pose-jump', name: '점프 포즈', emoji: '🦘', price: 350, cls: 'pose-jump', desc: '폴짝폴짝 뛰는 포즈.' },
+  { id: 'pose-wink', name: '윙크 포즈', emoji: '😉', price: 350, cls: 'pose-wink', desc: '가끔 윙크하는 포즈.' },
+  { id: 'pose-spin', name: '흔들 포즈', emoji: '💫', price: 350, cls: 'pose-spin', desc: '좌우로 흔들흔들.' }
+];
+const SKIN_BY_ID = {};
+SKINS.forEach(function (s) { SKIN_BY_ID[s.id] = s; });
+
+/* ---------------- 단원 · 스테이지 ---------------- */
+const UNITS = [
+  {
+    n: 1, name: '사칙연산 · 혼합계산', emoji: '➕', color: '#f0874b', desc: '받아올림·받아내림부터 계산 순서까지',
+    stages: [
+      { id: 'u1s1', name: '덧셈과 뺄셈', emoji: '🧮', skills: ['add', 'sub'], tip: '자리끼리 나눠서 더하고 빼면 쉬워요.' },
+      { id: 'u1s2', name: '곱셈과 나눗셈', emoji: '✖️', skills: ['mul', 'div'], tip: '곱셈은 묶음 세기, 나눗셈은 똑같이 나누기예요.' },
+      { id: 'u1s3', name: '혼합계산', emoji: '🌀', skills: ['mixed'], tip: '곱셈·나눗셈이 덧셈·뺄셈보다 먼저!' },
+      { id: 'u1s4', name: '사칙연산 종합', emoji: '🏅', skills: ['add', 'sub', 'mul', 'div'], tip: '네 가지를 섞어서 풀어 봐요.' }
+    ]
+  },
+  {
+    n: 2, name: '약수와 배수', emoji: '🔢', color: '#59a7e0', desc: '약수 · 배수 · 최대공약수 · 최소공배수',
+    stages: [
+      { id: 'u2s1', name: '약수 찾기', emoji: '🧩', skills: ['divisor'], tip: '짝을 지어 곱해서 그 수가 되는지 봐요.' },
+      { id: 'u2s2', name: '배수와 소수', emoji: '🔍', skills: ['multiple', 'prime'], tip: '배수는 그 수씩 커지는 수예요.' },
+      { id: 'u2s3', name: '최대공약수', emoji: '🤝', skills: ['gcd'], tip: '두 수를 같이 나눌 수 있는 가장 큰 수!' },
+      { id: 'u2s4', name: '최소공배수', emoji: '🎯', skills: ['lcm', 'gcd'], tip: '두 수의 배수가 처음 만나는 곳!' }
+    ]
+  },
+  {
+    n: 3, name: '분수', emoji: '🍰', color: '#f06f9c', desc: '분수의 뜻 · 약분 · 통분 · 덧셈과 뺄셈',
+    stages: [
+      { id: 'u3s1', name: '분수의 뜻', emoji: '🔪', skills: ['frac_convert', 'frac_compare'], tip: '분모는 몇 조각인지, 분자는 몇 조각을 가졌는지!' },
+      { id: 'u3s2', name: '약분과 통분', emoji: '⚖️', skills: ['reduce', 'common_denom'], tip: '약분은 나누기, 통분은 곱하기로 분모를 맞춰요.' },
+      { id: 'u3s3', name: '분모가 같은 덧셈', emoji: '➕', skills: ['frac_add_same'], tip: '분모는 그대로, 분자만 계산!' },
+      { id: 'u3s4', name: '분모가 다른 덧셈', emoji: '🌈', skills: ['frac_add_diff'], tip: '먼저 통분하고 나서 계산!' }
+    ]
+  },
+  {
+    n: 4, name: '소수', emoji: '💧', color: '#4fbfa8', desc: '소수의 덧셈 · 뺄셈 · 곱셈',
+    stages: [
+      { id: 'u4s1', name: '소수의 덧셈', emoji: '➕', skills: ['dec_add'], tip: '소수점을 딱 맞춰 세로로 놓아요.' },
+      { id: 'u4s2', name: '소수의 뺄셈', emoji: '➖', skills: ['dec_sub'], tip: '빈 자리는 0으로 채우고 빼요.' },
+      { id: 'u4s3', name: '소수 × 자연수', emoji: '✖️', skills: ['dec_muln'], tip: '소수점을 잠깐 빼고 곱한 뒤 되돌려요.' },
+      { id: 'u4s4', name: '소수 × 소수', emoji: '🌟', skills: ['dec_mul'], tip: '소수점 아래 자리 수를 세어 붙여요.' }
+    ]
+  },
+  {
+    n: 5, name: '도형 · 각도', emoji: '📐', color: '#b07fd8', desc: '둘레 · 넓이 · 삼각형 · 각도',
+    stages: [
+      { id: 'u5s1', name: '둘레', emoji: '🔲', skills: ['rect_perim'], tip: '둘레는 테두리를 한 바퀴 돈 길이!' },
+      { id: 'u5s2', name: '넓이', emoji: '🟧', skills: ['rect_area'], tip: '넓이는 가로 × 세로!' },
+      { id: 'u5s3', name: '삼각형 · 평행사변형', emoji: '🔺', skills: ['tri_area', 'para_area'], tip: '삼각형은 ÷2를 잊지 마요.' },
+      { id: 'u5s4', name: '각도', emoji: '📏', skills: ['angle_tri', 'angle_line'], tip: '삼각형 세 각의 합은 180°!' }
+    ]
+  },
+  {
+    n: 6, name: '비와 비율', emoji: '⚖️', color: '#e0a63c', desc: '비 · 비율 · 백분율 · 할인',
+    stages: [
+      { id: 'u6s1', name: '비', emoji: '🔗', skills: ['ratio'], tip: '비는 두 양을 : 로 나란히 쓴 것!' },
+      { id: 'u6s2', name: '비율', emoji: '📊', skills: ['rate'], tip: '비율 = 앞 수 ÷ 뒤 수!' },
+      { id: 'u6s3', name: '백분율', emoji: '💯', skills: ['percent_conv'], tip: '백분율은 전체를 100으로 볼 때의 크기!' },
+      { id: 'u6s4', name: '생활 속 백분율', emoji: '🏷️', skills: ['percent_apply'], tip: '할인은 원래 가격 × 할인율!' }
+    ]
+  }
+];
+const STAGES = [];
+UNITS.forEach(function (u) {
+  u.stages.forEach(function (s, i) {
+    s.unit = u; s.idx = i; s.tip = s.tip || '';
+    STAGES.push(s);
+  });
+});
+const STAGE_BY_ID = {};
+STAGES.forEach(function (s) { STAGE_BY_ID[s.id] = s; });
+
+/* ---------------- 유틸 ---------------- */
+function rng(seed) {
+  let a = seed >>> 0;
+  function next() {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  return {
+    next: next,
+    int: function (lo, hi) { return lo + Math.floor(next() * (hi - lo + 1)); },
+    pick: function (arr) { return arr[Math.floor(next() * arr.length)]; },
+    chance: function (p) { return next() < p; }
+  };
+}
+function shuffle(R, arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(R.next() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function gcd(a, b) { while (b) { const t = a % b; a = b; b = t; } return a; }
+function lcm(a, b) { return a * b / gcd(a, b); }
+function fr(n, d) {
+  if (d === 1) return String(n);
+  return '<span class="frac"><span class="num2">' + n + '</span><span class="den2">' + d + '</span></span>';
+}
+function mix(w, n, d) { return '<span class="mixednum">' + w + fr(n, d) + '</span>'; }
+function fmt1(x) { return (Math.round(x * 10) / 10).toString(); }
+function fmt2(x) { return (Math.round(x * 100) / 100).toString(); }
+function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+
+/* 정답+오답 보기를 섞어 4지선다로 */
+function opt(R, correct, wrongs) {
+  const out = [correct];
+  for (let i = 0; i < wrongs.length && out.length < 4; i++) {
+    const w = wrongs[i];
+    if (out.indexOf(w) === -1) out.push(w);
+  }
+  let guard = 0;
+  while (out.length < 4 && guard++ < 40) {
+    const c = String(correct).replace(/[^0-9.-]/g, '');
+    const base = parseFloat(c);
+    if (!isNaN(base)) {
+      const delta = R.pick([1, 2, 3, 5, 10, 20, 100]) * (R.chance(0.5) ? 1 : -1);
+      const cand = String(Math.round((base + delta) * 100) / 100);
+      if (out.indexOf(cand) === -1) out.push(cand);
+    } else if (out.indexOf('없음') === -1) out.push('없음');
+    else break;
+  }
+  shuffle(R, out);
+  return { opts: out, a: out.indexOf(correct) };
+}
+
+/* 자리별로 나눠 더하기 설명 */
+function addWhy(a, b) {
+  const parts = placeParts(b);
+  let cur = a, lines = [];
+  parts.forEach(function (p) {
+    cur = Math.round((cur + p.v) * 100) / 100;
+    lines.push(p.v + '을 더하면 ' + cur);
+  });
+  return a + '에서 ' + b + '을 자리끼리 나눠 더해요. ' + lines.join(', ') + '. 그래서 답은 ' + (a + b) + '.';
+}
+function subWhy(a, b) {
+  const parts = placeParts(b);
+  let cur = a, lines = [];
+  parts.forEach(function (p) {
+    cur = Math.round((cur - p.v) * 100) / 100;
+    lines.push(p.v + '을 빼면 ' + cur);
+  });
+  return a + '에서 ' + b + '을 자리끼리 나눠 빼요. ' + lines.join(', ') + '. 그래서 답은 ' + (a - b) + '.';
+}
+function placeParts(b) {
+  const s = String(b), out = [];
+  const names = { 1: '일', 2: '십', 3: '백', 4: '천' };
+  for (let i = 0; i < s.length; i++) {
+    const d = +s[i];
+    if (!d) continue;
+    const v = d * Math.pow(10, s.length - 1 - i);
+    out.push({ v: v, name: names[s.length - i] });
+  }
+  return out;
+}
+
+/* 도형 그림 */
+function svgRect(w, h, labelW, labelH) {
+  const k = Math.min(150 / w, 92 / h, 18);
+  const rw = Math.round(w * k), rh = Math.round(h * k);
+  const x = 82, y = 18;
+  return '<svg width="240" height="' + (rh + 62) + '" viewBox="0 0 240 ' + (rh + 62) + '" role="img" aria-label="직사각형">' +
+    '<rect x="' + x + '" y="' + y + '" width="' + rw + '" height="' + rh + '" rx="5" fill="#ffe3c2" stroke="#d8862f" stroke-width="3"/>' +
+    '<text x="' + (x + rw / 2) + '" y="' + (y + rh + 26) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#6b4a35">' + labelW + '</text>' +
+    '<text x="' + (x - 10) + '" y="' + (y + rh / 2 + 5) + '" text-anchor="end" font-size="15" font-weight="800" fill="#6b4a35">' + labelH + '</text>' +
+    '</svg>';
+}
+function svgTriangle(b, h, unit) {
+  const k = Math.min(150 / b, 96 / h, 18);
+  const bb = Math.round(b * k), hh = Math.round(h * k);
+  const x = 60, y = 20;
+  return '<svg width="240" height="' + (hh + 70) + '" viewBox="0 0 240 ' + (hh + 70) + '" role="img" aria-label="삼각형">' +
+    '<polygon points="' + x + ',' + (y + hh) + ' ' + (x + bb) + ',' + (y + hh) + ' ' + (x + bb / 2) + ',' + y + '" fill="#ffe3c2" stroke="#d8862f" stroke-width="3" stroke-linejoin="round"/>' +
+    '<line x1="' + (x + bb / 2) + '" y1="' + y + '" x2="' + (x + bb / 2) + '" y2="' + (y + hh) + '" stroke="#c98a3f" stroke-width="2" stroke-dasharray="5 4"/>' +
+    '<text x="' + (x + bb / 2 + 8) + '" y="' + (y + hh / 2 + 5) + '" font-size="14" font-weight="800" fill="#a86a25">' + h + unit + '</text>' +
+    '<text x="' + (x + bb / 2) + '" y="' + (y + hh + 26) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#6b4a35">밑변 ' + b + unit + '</text>' +
+    '</svg>';
+}
+function svgPara(b, h, unit) {
+  const k = Math.min(140 / b, 90 / h, 18);
+  const bb = Math.round(b * k), hh = Math.round(h * k);
+  const x = 78, y = 20, sk = 24;
+  return '<svg width="240" height="' + (hh + 70) + '" viewBox="0 0 240 ' + (hh + 70) + '" role="img" aria-label="평행사변형">' +
+    '<polygon points="' + (x + sk) + ',' + y + ' ' + (x + sk + bb) + ',' + y + ' ' + (x + bb) + ',' + (y + hh) + ' ' + x + ',' + (y + hh) + '" fill="#ffe3c2" stroke="#d8862f" stroke-width="3" stroke-linejoin="round"/>' +
+    '<line x1="' + (x + sk) + '" y1="' + y + '" x2="' + (x + sk) + '" y2="' + (y + hh) + '" stroke="#c98a3f" stroke-width="2" stroke-dasharray="5 4"/>' +
+    '<text x="' + (x + sk - 6) + '" y="' + (y + hh / 2 + 5) + '" text-anchor="end" font-size="14" font-weight="800" fill="#a86a25">' + h + unit + '</text>' +
+    '<text x="' + (x + bb / 2 + 10) + '" y="' + (y + hh + 26) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#6b4a35">밑변 ' + b + unit + '</text>' +
+    '</svg>';
+}
+function svgFracBar(n, d, color) {
+  const w = 210, seg = w / d, y = 14, h = 26;
+  let bars = '';
+  for (let i = 0; i < d; i++) {
+    bars += '<rect x="' + (10 + i * seg) + '" y="' + y + '" width="' + seg + '" height="' + h + '" fill="' + (i < n ? (color || '#ffb0c8') : '#f7ece0') + '" stroke="#b07f5e" stroke-width="1.6"/>';
+  }
+  return '<svg width="230" height="56" viewBox="0 0 230 56" role="img" aria-label="분수 막대">' + bars +
+    '<text x="115" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#8a7565">' + d + '조각 중 ' + n + '조각</text></svg>';
+}
+function svgPercent(p) {
+  return '<svg width="230" height="46" viewBox="0 0 230 46" role="img" aria-label="백분율 막대">' +
+    '<rect x="10" y="12" width="210" height="18" rx="9" fill="#f3e6d6" stroke="#e0cdb6"/>' +
+    '<rect x="10" y="12" width="' + (210 * p / 100) + '" height="18" rx="9" fill="#ff9fbb"/>' +
+    '<text x="' + (10 + 210 * p / 100) + '" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#c2486f">' + p + '%</text></svg>';
+}
+function svgAngle(deg, label) {
+  return '<svg width="200" height="120" viewBox="0 0 200 120" role="img" aria-label="각">' +
+    '<path d="M30 100 L170 100" stroke="#d8862f" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M30 100 L' + (30 + 130 * Math.cos(-deg * Math.PI / 180)) + ' ' + (100 + 130 * Math.sin(-deg * Math.PI / 180)) + '" stroke="#d8862f" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M30 100 m 34 0 a 34 34 0 0 0 -' + (34 - 34 * Math.cos(deg * Math.PI / 180)) + ' -' + (34 * Math.sin(deg * Math.PI / 180)) + '" fill="none" stroke="#9b7bd4" stroke-width="2"/>' +
+    '<text x="76" y="92" font-size="14" font-weight="800" fill="#7a45a8">' + (label || deg + '°') + '</text></svg>';
+}
+
+/* =========================================================
+   문제 생성기
+   ========================================================= */
+const SKILLS = {
+  /* ---- 1. 사칙연산 ---- */
+  add: {
+    name: '덧셈', fn: function (R, lv) {
+      let a, b;
+      if (lv <= 1) { a = R.int(23, 88); b = R.int(15, 79); }
+      else if (lv === 2) { a = R.int(126, 789); b = R.int(113, 694); }
+      else { a = R.int(1204, 4890); b = R.int(1108, 3895); }
+      const s = a + b;
+      const o = opt(R, String(s), [String(s + 10), String(s - 10), String(s + 100), String(s - 1), String(s + 9)]);
+      return {
+        q: a + ' + ' + b + ' = ?', opts: o.opts, a: o.a,
+        hint: '일의 자리부터 차례로 더해 봐. ' + (a % 10) + ' + ' + (b % 10) + '부터!',
+        why: addWhy(a, b)
+      };
+    }
+  },
+  sub: {
+    name: '뺄셈', fn: function (R, lv) {
+      let a, b;
+      if (lv <= 1) { a = R.int(45, 98); b = R.int(11, 38); }
+      else if (lv === 2) { a = R.int(320, 950); b = R.int(105, 310); }
+      else { a = R.int(2100, 8900); b = R.int(1200, 2050); }
+      const s = a - b;
+      const o = opt(R, String(s), [String(s + 10), String(s - 10), String(s + 100), String(s + 1), String(s + 9)]);
+      return {
+        q: a + ' − ' + b + ' = ?', opts: o.opts, a: o.a,
+        hint: '큰 자리부터 천천히 빼 봐. ' + a + '에서 ' + b + '만큼!',
+        why: subWhy(a, b)
+      };
+    }
+  },
+  mul: {
+    name: '곱셈', fn: function (R, lv) {
+      let a, b;
+      if (lv <= 1) { a = R.int(12, 49); b = R.int(2, 6); }
+      else if (lv === 2) { a = R.int(24, 98); b = R.int(3, 9); }
+      else { a = R.int(112, 498); b = R.int(3, 9); }
+      const s = a * b;
+      const t = Math.floor(a / 10) * 10, u = a % 10;
+      const o = opt(R, String(s), [String(s + b), String(s - b), String(s + 10), String(a + b)]);
+      return {
+        q: a + ' × ' + b + ' = ?', opts: o.opts, a: o.a,
+        hint: a + '을 ' + t + '과 ' + u + '로 나눠서 각각 ' + b + '을 곱해 봐.',
+        why: a + ' × ' + b + ' = (' + t + ' × ' + b + ') + (' + u + ' × ' + b + ') = ' + (t * b) + ' + ' + (u * b) + ' = ' + s + '.'
+      };
+    }
+  },
+  div: {
+    name: '나눗셈', fn: function (R, lv) {
+      let d, q;
+      if (lv <= 1) { d = R.int(2, 6); q = R.int(4, 9); }
+      else if (lv === 2) { d = R.int(3, 9); q = R.int(11, 29); }
+      else { d = R.int(11, 19); q = R.int(6, 19); }
+      const a = d * q;
+      const o = opt(R, String(q), [String(q + 1), String(q - 1), String(q + 10), String(q + 2)]);
+      return {
+        q: a + ' ÷ ' + d + ' = ?', opts: o.opts, a: o.a,
+        hint: d + '에 무엇을 곱하면 ' + a + '이 되는지 생각해 봐.',
+        why: a + ' ÷ ' + d + ' = ' + q + '. 왜냐하면 ' + d + ' × ' + q + ' = ' + a + '이기 때문이에요.'
+      };
+    }
+  },
+  mixed: {
+    name: '혼합계산', fn: function (R, lv) {
+      let q, ans, hint, why;
+      if (lv <= 1) {
+        const a = R.int(5, 20), b = R.int(2, 6), c = R.int(2, 5);
+        ans = a + b * c;
+        q = a + ' + ' + b + ' × ' + c + ' = ?';
+        hint = '곱셈을 먼저 계산해! ' + b + ' × ' + c + '부터.';
+        why = '곱셈이 먼저! ' + b + ' × ' + c + ' = ' + (b * c) + ', 그다음 ' + a + ' + ' + (b * c) + ' = ' + ans + '.';
+      } else if (lv === 2) {
+        const form = R.int(0, 2);
+        if (form === 0) {
+          const a = R.int(20, 60), b = R.int(2, 6), c = R.int(3, 8);
+          ans = (a + b) * c; q = '(' + a + ' + ' + b + ') × ' + c + ' = ?';
+          hint = '괄호가 있으면 괄호 안부터!';
+          why = '괄호 먼저! ' + a + ' + ' + b + ' = ' + (a + b) + ', 그리고 × ' + c + ' = ' + ans + '.';
+        } else if (form === 1) {
+          const b = R.int(3, 9), c = R.int(2, 8), a = R.int(10, 40);
+          ans = a * b - c; q = a + ' × ' + b + ' − ' + c + ' = ?';
+          hint = '곱셈을 먼저, 뺄셈은 그다음!';
+          why = '곱셈 먼저! ' + a + ' × ' + b + ' = ' + (a * b) + ', 거기서 ' + c + '을 빼면 ' + ans + '.';
+        } else {
+          const d = R.int(2, 8), qq = R.int(3, 9), a = R.int(3, 20);
+          ans = qq * d + a > 0 ? a + qq : a; // placeholder
+          const val = d * qq;
+          ans = val + a; q = d + ' × ' + qq + ' + ' + a + ' = ?';
+          hint = '곱셈 먼저! ' + d + ' × ' + qq + '부터.';
+          why = '곱셈 먼저! ' + d + ' × ' + qq + ' = ' + val + ', ' + val + ' + ' + a + ' = ' + ans + '.';
+        }
+      } else {
+        const a = R.int(2, 9), b = R.int(2, 9), c = R.int(2, 12);
+        if (R.chance(0.5)) {
+          ans = a * (b + c); q = a + ' × (' + b + ' + ' + c + ') = ?';
+          hint = '괄호 안을 먼저 더하고 곱해!';
+          why = '괄호 먼저! ' + b + ' + ' + c + ' = ' + (b + c) + ', ' + a + ' × ' + (b + c) + ' = ' + ans + '.';
+        } else {
+          const total = a * b + c * a;
+          ans = a * b + c; q = a + ' × ' + b + ' + ' + c + ' = ?';
+          hint = '곱셈을 먼저 계산해!';
+          why = '곱셈 먼저! ' + a + ' × ' + b + ' = ' + (a * b) + ', ' + (a * b) + ' + ' + c + ' = ' + ans + '.';
+        }
+      }
+      const o = opt(R, String(ans), [String(ans + 1), String(ans + 5), String(ans - 2), String(ans + 10)]);
+      return { q: q, opts: o.opts, a: o.a, hint: hint, why: why };
+    }
+  },
+
+  /* ---- 2. 약수와 배수 ---- */
+  divisor: {
+    name: '약수', fn: function (R, lv) {
+      const n = R.pick(lv <= 1 ? [8, 10, 12, 15, 16, 18, 20] : lv === 2 ? [18, 20, 24, 28, 30] : [24, 28, 32, 36, 40, 45]);
+      const divs = [];
+      for (let i = 1; i <= n; i++) if (n % i === 0) divs.push(i);
+      const ans = divs.join(', ');
+      const wrongs = [
+        divs.filter(function (d) { return d !== n; }).concat([n + 1]).join(', '),
+        divs.concat([n + 2]).join(', '),
+        divs.slice(0, -1).join(', '),
+        divs.filter(function (d) { return d !== 1; }).join(', ')
+      ].filter(function (s) { return s !== ans; });
+      const o = opt(R, ans, wrongs);
+      const pairs = [];
+      for (let i = 1; i * i <= n; i++) if (n % i === 0) pairs.push(i + '×' + (n / i));
+      return {
+        q: n + '의 약수를 모두 고른 것은?', opts: o.opts, a: o.a,
+        hint: '1부터 차례로 ' + n + '을 나눠 보고, 나누어떨어지면 약수예요.',
+        why: n + ' = ' + pairs.join(' = ') + '. 그래서 약수는 ' + ans + '.'
+      };
+    }
+  },
+  multiple: {
+    name: '배수', fn: function (R, lv) {
+      const k = R.int(3, 9);
+      if (lv <= 1 || R.chance(0.5)) {
+        const right = k * R.int(3, 9);
+        const wrongs = [right + 1, right - 1, right + 2, right + 3].map(String);
+        const o = opt(R, String(right), wrongs);
+        return {
+          q: '다음 중 ' + k + '의 배수는?', opts: o.opts, a: o.a,
+          hint: k + '의 배수는 ' + k + ', ' + k * 2 + ', ' + k * 3 + '… 처럼 ' + k + '씩 커져요.',
+          why: k + ' × ' + (right / k) + ' = ' + right + '이므로 ' + right + '은 ' + k + '의 배수예요. 나머지 수는 ' + k + '로 나누면 나머지가 생겨요.'
+        };
+      }
+      const nth = R.int(4, 8);
+      const ans = k * nth;
+      const o = opt(R, String(ans), [String(k * (nth + 1)), String(k * (nth - 1)), String(ans + k), String(ans - 1)]);
+      return {
+        q: k + '의 배수를 작은 것부터 셀 때, ' + nth + '번째 수는?', opts: o.opts, a: o.a,
+        hint: k + ' × ' + nth + '을 계산하면 돼요.',
+        why: k + '의 ' + nth + '번째 배수는 ' + k + ' × ' + nth + ' = ' + ans + '.'
+      };
+    }
+  },
+  prime: {
+    name: '소수', fn: function (R, lv) {
+      const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43];
+      const p = R.pick(primes);
+      const comps = [p + 2, p + 4, p - 2, p + 6].filter(function (x) {
+        if (x < 4) return false;
+        for (let i = 2; i * i <= x; i++) if (x % i === 0) return true;
+        return x !== p;
+      });
+      const wrongs = comps.slice(0, 3).map(String);
+      const o = opt(R, String(p), wrongs);
+      return {
+        q: '다음 중 소수는?', opts: o.opts, a: o.a,
+        hint: '소수는 1과 자기 자신만으로 나누어지는 수예요. 1은 소수가 아니에요!',
+        why: p + '은 1과 ' + p + ' 말고는 나누어떨어지는 수가 없어서 소수예요. ' + wrongs.join(', ') + '은 다른 수로도 나누어져요.'
+      };
+    }
+  },
+  gcd: {
+    name: '최대공약수', fn: function (R, lv) {
+      let a, b;
+      if (lv <= 1) { a = R.pick([4, 6, 8, 9, 10, 12]); b = R.pick([6, 8, 12, 15, 16, 18]); }
+      else if (lv === 2) { a = R.pick([12, 15, 18, 20, 24]); b = R.pick([18, 20, 24, 30, 36]); }
+      else { a = R.pick([24, 30, 36, 40, 48]); b = R.pick([36, 42, 48, 60, 72]); }
+      if (a === b) b = a * 2;
+      const g = gcd(a, b);
+      const o = opt(R, String(g), [String(g * 2), String(g + 1), String(Math.max(2, g - 2)), String(a * b)]);
+      return {
+        q: a + '와 ' + b + '의 최대공약수는?', opts: o.opts, a: o.a,
+        hint: '두 수를 모두 나누어떨어지게 하는 수 중 가장 큰 수를 찾아요.',
+        why: a + '의 약수와 ' + b + '의 약수 중에서 같이 들어 있는 가장 큰 수가 ' + g + '이에요. ' + a + '=' + a / g + '×' + g + ', ' + b + '=' + b / g + '×' + g + '.'
+      };
+    }
+  },
+  lcm: {
+    name: '최소공배수', fn: function (R, lv) {
+      let a, b;
+      if (lv <= 1) { a = R.pick([2, 3, 4, 5, 6]); b = R.pick([3, 4, 5, 6, 8]); }
+      else if (lv === 2) { a = R.pick([4, 6, 8, 9, 10]); b = R.pick([6, 8, 9, 12, 15]); }
+      else { a = R.pick([8, 10, 12, 15, 18]); b = R.pick([12, 14, 15, 20, 24]); }
+      if (a === b) b = a + 2;
+      const l = lcm(a, b);
+      const o = opt(R, String(l), [String(a * b === l ? l * 2 : a * b), String(l + a), String(Math.abs(a - b) || l + 1), String(l * 2)]);
+      return {
+        q: a + '와 ' + b + '의 최소공배수는?', opts: o.opts, a: o.a,
+        hint: a + '의 배수와 ' + b + '의 배수를 하나씩 적어 보면 처음 만나는 수가 답!',
+        why: a + '의 배수: ' + a + ', ' + a * 2 + ', ' + a * 3 + '… / ' + b + '의 배수: ' + b + ', ' + b * 2 + ', ' + b * 3 + '… 처음 같이 나오는 수가 ' + l + '.'
+      };
+    }
+  },
+
+  /* ---- 3. 분수 ---- */
+  frac_convert: {
+    name: '분수의 뜻', fn: function (R, lv) {
+      if (R.chance(0.5)) {
+        const d = R.int(3, 9), w = R.int(1, 3), n = R.int(1, d - 1);
+        const top = w * d + n;
+        const ans = fr(top, d);
+        const o = opt(R, ans, [fr(top + 1, d), fr(top - 1, d), fr(top, d + 1), fr(w * d - n, d)]);
+        return {
+          q: '대분수 ' + mix(w, n, d) + ' 을 가분수로 바꾸면?', opts: o.opts, a: o.a,
+          hint: '(정수 × 분모) + 분자 를 분자에 써요.',
+          why: w + ' × ' + d + ' + ' + n + ' = ' + top + ' 이므로 분자는 ' + top + ', 분모는 그대로 ' + d + '.'
+        };
+      }
+      const d = R.int(2, 9);
+      let top = R.int(d + 1, d * 3);
+      if (top % d === 0) top += 1;
+      const w = Math.floor(top / d), n = top % d;
+      const ans = mix(w, n, d);
+      const o = opt(R, ans, [mix(w, n === 1 ? 2 : n - 1, d), mix(w + 1, n, d), mix(w, Math.min(d - 1, n + 1), d), fr(top, d + 1)]);
+      return {
+        q: '가분수 ' + fr(top, d) + ' 을 대분수로 바꾸면?', opts: o.opts, a: o.a,
+        hint: '분자를 분모로 나눠요. 몫이 자연수, 나머지가 분자!',
+        why: top + ' ÷ ' + d + ' = ' + w + ' 나머지 ' + n + ' 이므로 ' + w + '과 ' + fr(n, d) + ' 이에요.'
+      };
+    }
+  },
+  frac_compare: {
+    name: '분수 비교', fn: function (R, lv) {
+      const d1 = R.int(2, 6), n1 = R.int(1, d1 - 1);
+      let d2 = R.int(2, 6), n2 = R.int(1, d2 - 1);
+      if (n1 * d2 === n2 * d1) { n2 = n2 >= d2 - 1 ? Math.max(1, n2 - 1) : n2 + 1; }
+      const L = lcm(d1, d2);
+      const firstBig = n1 * d2 > n2 * d1;
+      const ans = firstBig ? fr(n1, d1) + ' 이 더 커요' : fr(n2, d2) + ' 이 더 커요';
+      const o = opt(R, ans, [(firstBig ? fr(n2, d2) : fr(n1, d1)) + ' 이 더 커요', '두 분수는 같아요', '비교할 수 없어요']);
+      return {
+        q: fr(n1, d1) + ' 와 ' + fr(n2, d2) + ' 중 어느 것이 더 클까요?', opts: o.opts, a: o.a,
+        hint: '분모가 다르면 통분해서 분자를 비교해요.',
+        why: '분모를 ' + L + '로 맞추면 ' + fr(n1 * (L / d1), L) + ' 와 ' + fr(n2 * (L / d2), L) + '. 분자가 큰 쪽이 더 커요.',
+        vis: svgFracBar(n1, d1, '#ffb0c8') + svgFracBar(n2, d2, '#a8d8ff')
+      };
+    }
+  },
+  reduce: {
+    name: '약분', fn: function (R, lv) {
+      let g = R.int(2, lv <= 1 ? 4 : 7), a = R.int(1, 6), b = R.int(a + 1, 9);
+      const n = a * g, d = b * g;
+      const gn = gcd(n, d);
+      const ans = fr(n / gn, d / gn);
+      const wrongs = [fr(n - 1, d), fr(n, d - 1), fr(n / gn + 1, d / gn), fr(n, d)];
+      const o = opt(R, ans, wrongs);
+      return {
+        q: fr(n, d) + ' 을 약분하면?', opts: o.opts, a: o.a,
+        hint: '분자와 분모를 같이 나눌 수 있는 가장 큰 수로 나눠요.',
+        why: n + '과 ' + d + '의 최대공약수는 ' + gn + '. 분자와 분모를 ' + gn + '으로 나누면 ' + fr(n / gn, d / gn) + '.',
+        vis: svgFracBar(n, d)
+      };
+    }
+  },
+  common_denom: {
+    name: '통분', fn: function (R, lv) {
+      let d1 = R.int(2, 5), d2 = R.int(3, 7);
+      if (d1 === d2) d2++;
+      const n1 = R.int(1, d1 - 1), n2 = R.int(1, d2 - 1);
+      const L = lcm(d1, d2);
+      const ans = fr(n1 * (L / d1), L) + ', ' + fr(n2 * (L / d2), L);
+      const o = opt(R, ans, [
+        fr(n1 * d2, d1 * d2) + ', ' + fr(n2 * d1, d2 * d1),
+        fr(n1, L) + ', ' + fr(n2, L),
+        fr(n1 + n2, L) + ', ' + fr(n1 + n2, L),
+        fr(n1 * (L / d1) + 1, L) + ', ' + fr(n2 * (L / d2), L)
+      ]);
+      return {
+        q: fr(n1, d1) + ' 와 ' + fr(n2, d2) + ' 을 분모가 ' + L + '인 분수로 통분하면?', opts: o.opts, a: o.a,
+        hint: '분모 ' + d1 + '에 무엇을 곱하면 ' + L + '이 될까? 분자에도 똑같이 곱해요.',
+        why: d1 + ' × ' + (L / d1) + ' = ' + L + ' 이므로 분자에도 ' + (L / d1) + '을 곱해 ' + fr(n1 * (L / d1), L) + '. ' + d2 + '도 같은 방법으로 ' + fr(n2 * (L / d2), L) + '.'
+      };
+    }
+  },
+  frac_add_same: {
+    name: '분수의 덧셈', fn: function (R, lv) {
+      const d = R.int(3, 12);
+      const isAdd = R.chance(0.6);
+      let n1, n2, n, q, why;
+      if (isAdd) {
+        n1 = R.int(1, d - 2); n2 = R.int(1, d - 1 - n1);
+        n = n1 + n2; q = fr(n1, d) + ' + ' + fr(n2, d) + ' = ?';
+        why = '분모는 그대로! 분자끼리 더해요. ' + n1 + ' + ' + n2 + ' = ' + n + ' 이므로 ' + fr(n, d) + '.';
+      } else {
+        n1 = R.int(2, d - 1); n2 = R.int(1, n1 - 1);
+        n = n1 - n2; q = fr(n1, d) + ' − ' + fr(n2, d) + ' = ?';
+        why = '분모는 그대로! 분자끼리 빼요. ' + n1 + ' − ' + n2 + ' = ' + n + ' 이므로 ' + fr(n, d) + '.';
+      }
+      const g = gcd(n, d);
+      const ans = fr(n, d);
+      const simplified = g > 1 ? fr(n / g, d / g) : null;
+      const wrongs = [fr(n, d * 2), fr(n + 1, d), fr(Math.max(1, n - 1), d), fr(n, d + 1)];
+      const o = opt(R, ans, wrongs);
+      return {
+        q: q, opts: o.opts, a: o.a,
+        hint: '분모는 건드리지 말고 분자만 계산해요.',
+        why: why + (simplified ? ' (약분하면 ' + simplified + ')' : ''),
+        vis: svgFracBar(isAdd ? n : Math.max(n1, n2), d)
+      };
+    }
+  },
+  frac_add_diff: {
+    name: '분모가 다른 분수', fn: function (R, lv) {
+      const d1 = R.pick([2, 3, 4, 5]), d2 = R.pick([3, 4, 6, 8]);
+      if (d1 === d2) return SKILLS.frac_add_diff.fn(R, lv + 1 > 3 ? 3 : lv + 1);
+      const n1 = R.int(1, d1 - 1), n2 = R.int(1, d2 - 1);
+      const L = lcm(d1, d2);
+      const num = n1 * (L / d1) + n2 * (L / d2);
+      const g = gcd(num, L);
+      const ans = fr(num, L);
+      const o = opt(R, ans, [fr(n1 + n2, L), fr(num, d1 + d2), fr(num + 1, L), fr(n1 * n2, L)]);
+      return {
+        q: fr(n1, d1) + ' + ' + fr(n2, d2) + ' = ?', opts: o.opts, a: o.a,
+        hint: '먼저 통분! 분모 ' + d1 + '과 ' + d2 + '의 최소공배수는 ' + L + '.',
+        why: '통분하면 ' + fr(n1 * (L / d1), L) + ' + ' + fr(n2 * (L / d2), L) + ' = ' + fr(num, L) + (g > 1 ? ' = ' + fr(num / g, L / g) : '') + '.'
+      };
+    }
+  },
+
+  /* ---- 4. 소수 ---- */
+  dec_add: {
+    name: '소수의 덧셈', fn: function (R, lv) {
+      let a, b;
+      if (lv <= 1) { a = R.int(11, 89) / 10; b = R.int(11, 89) / 10; }
+      else if (lv === 2) { a = R.int(105, 890) / 100; b = R.int(105, 890) / 100; }
+      else { a = R.int(105, 890) / 100; b = R.int(11, 89) / 10; }
+      const s = Math.round((a + b) * 100) / 100;
+      const o = opt(R, String(s), [String(Math.round((s + 0.1) * 100) / 100), String(Math.round((s - 0.1) * 100) / 100), String(Math.round((s + 1) * 100) / 100), String(Math.round((s - 0.01) * 100) / 100)]);
+      return {
+        q: fmt2(a) + ' + ' + fmt2(b) + ' = ?', opts: o.opts, a: o.a,
+        hint: '소수점을 아래위로 딱 맞춰 놓고 더해요. 빈 자리는 0으로 생각!',
+        why: '소수점을 맞추면 ' + fmt2(a) + ' + ' + fmt2(b) + '. 일의 자리부터 더하면 ' + fmt2(s) + '.'
+      };
+    }
+  },
+  dec_sub: {
+    name: '소수의 뺄셈', fn: function (R, lv) {
+      let a, b;
+      if (lv <= 1) { a = R.int(40, 95) / 10; b = R.int(11, 35) / 10; }
+      else { a = R.int(300, 950) / 100; b = R.int(105, 290) / 100; }
+      const s = Math.round((a - b) * 100) / 100;
+      const o = opt(R, String(s), [String(Math.round((s + 0.1) * 100) / 100), String(Math.round((s - 0.1) * 100) / 100), String(Math.round((s + 1) * 100) / 100), String(Math.round((s + 0.01) * 100) / 100)]);
+      return {
+        q: fmt2(a) + ' − ' + fmt2(b) + ' = ?', opts: o.opts, a: o.a,
+        hint: '소수점을 맞추고, 없는 자리는 0으로 채워서 빼요.',
+        why: '소수점을 맞추면 ' + fmt2(a) + ' − ' + fmt2(b) + ' = ' + fmt2(s) + '.'
+      };
+    }
+  },
+  dec_muln: {
+    name: '소수 × 자연수', fn: function (R, lv) {
+      const a = R.int(11, 89) / 10, b = R.int(2, 9);
+      const s = Math.round(a * b * 10) / 10;
+      const o = opt(R, String(s), [String(Math.round(a * b * 100) / 100), String(Math.round(s + 1) * 10 / 10), String(Math.round((s / 10) * 100) / 100), String(Math.round(a * b * 10 + 1) / 10)]);
+      return {
+        q: fmt2(a) + ' × ' + b + ' = ?', opts: o.opts, a: o.a,
+        hint: '소수점을 잠깐 빼고 ' + Math.round(a * 10) + ' × ' + b + '을 계산한 뒤, 소수점을 한 칸 되돌려요.',
+        why: Math.round(a * 10) + ' × ' + b + ' = ' + (Math.round(a * 10) * b) + ' 이고, 소수점을 한 칸 옮겼으니 ' + fmt2(s) + '.'
+      };
+    }
+  },
+  dec_mul: {
+    name: '소수 × 소수', fn: function (R, lv) {
+      const a = R.int(11, 49) / 10, b = R.pick([0.2, 0.3, 0.4, 0.5, 0.6]);
+      const s = Math.round(a * b * 100) / 100;
+      const o = opt(R, String(s), [String(Math.round(s * 10 * 100) / 100), String(Math.round(s * 100 * 100) / 100), String(Math.round((s + 0.1) * 100) / 100), String(Math.round((s / 10) * 100) / 100)]);
+      return {
+        q: fmt2(a) + ' × ' + fmt2(b) + ' = ?', opts: o.opts, a: o.a,
+        hint: '소수점을 뺀 두 수를 곱하고, 소수점 아래 자리 수만큼 왼쪽으로 옮겨요.',
+        why: Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + (Math.round(a * 10) * Math.round(b * 10)) + ' 이고, 소수점 아래가 두 자리라서 ' + fmt2(s) + '.'
+      };
+    }
+  },
+
+  /* ---- 5. 도형 ---- */
+  rect_perim: {
+    name: '둘레', fn: function (R, lv) {
+      const w = R.int(3, 12), h = R.int(2, 9);
+      const ans = 2 * (w + h);
+      const o = opt(R, String(ans) + 'cm', [String(w * h) + 'cm', String(w + h) + 'cm', String(ans + 2) + 'cm', String(w * h + 2) + 'cm']);
+      return {
+        q: '가로 ' + w + 'cm, 세로 ' + h + 'cm인 직사각형의 둘레는?', opts: o.opts, a: o.a,
+        hint: '둘레는 네 변의 길이를 모두 더한 것!',
+        why: '(가로 + 세로) × 2 = (' + w + ' + ' + h + ') × 2 = ' + ans + 'cm. 넓이(' + w * h + 'cm²)와 헷갈리지 마세요!',
+        vis: svgRect(w, h, '가로 ' + w + 'cm', '세로 ' + h + 'cm')
+      };
+    }
+  },
+  rect_area: {
+    name: '넓이', fn: function (R, lv) {
+      const w = R.int(3, 12), h = R.int(2, 9);
+      const ans = w * h;
+      const o = opt(R, String(ans) + 'cm²', [String(2 * (w + h)) + 'cm²', String(w + h) + 'cm²', String(ans + w) + 'cm²', String(ans - 1) + 'cm²']);
+      return {
+        q: '가로 ' + w + 'cm, 세로 ' + h + 'cm인 직사각형의 넓이는?', opts: o.opts, a: o.a,
+        hint: '넓이는 가로 × 세로!',
+        why: w + ' × ' + h + ' = ' + ans + 'cm². 단위는 cm²(제곱센티미터)예요.',
+        vis: svgRect(w, h, '가로 ' + w + 'cm', '세로 ' + h + 'cm')
+      };
+    }
+  },
+  tri_area: {
+    name: '삼각형 넓이', fn: function (R, lv) {
+      const b = R.int(2, 12), h = R.int(2, 10);
+      const ans = b * h / 2;
+      const o = opt(R, String(ans) + 'cm²', [String(b * h) + 'cm²', String(ans + 1) + 'cm²', String(b + h) + 'cm²', String(ans * 2 + 1) + 'cm²']);
+      return {
+        q: '밑변 ' + b + 'cm, 높이 ' + h + 'cm인 삼각형의 넓이는?', opts: o.opts, a: o.a,
+        hint: '삼각형은 직사각형의 반! 밑변 × 높이 ÷ 2.',
+        why: b + ' × ' + h + ' ÷ 2 = ' + ans + 'cm². ÷2를 빼먹으면 ' + b * h + '가 되니 조심!',
+        vis: svgTriangle(b, h, 'cm')
+      };
+    }
+  },
+  para_area: {
+    name: '평행사변형 넓이', fn: function (R, lv) {
+      const b = R.int(3, 12), h = R.int(2, 9);
+      const ans = b * h;
+      const o = opt(R, String(ans) + 'cm²', [String(b * h / 2) + 'cm²', String(2 * (b + h)) + 'cm²', String(ans + b) + 'cm²', String(b + h) + 'cm²']);
+      return {
+        q: '밑변 ' + b + 'cm, 높이 ' + h + 'cm인 평행사변형의 넓이는?', opts: o.opts, a: o.a,
+        hint: '평행사변형은 직사각형처럼 밑변 × 높이!',
+        why: b + ' × ' + h + ' = ' + ans + 'cm². 삼각형처럼 ÷2 하지 않아요!',
+        vis: svgPara(b, h, 'cm')
+      };
+    }
+  },
+  angle_tri: {
+    name: '삼각형의 각', fn: function (R, lv) {
+      const a = R.int(30, 80), b = R.int(30, 150 - a > 30 ? 80 : 60);
+      const c = 180 - a - b;
+      if (c <= 0) return SKILLS.angle_tri.fn(R, lv);
+      const o = opt(R, String(c) + '°', [String(180 - a) + '°', String(a + b) + '°', String(c + 10) + '°', String(c - 10) + '°']);
+      return {
+        q: '삼각형의 두 각이 ' + a + '°와 ' + b + '°일 때, 나머지 한 각은?', opts: o.opts, a: o.a,
+        hint: '삼각형 세 각을 모두 더하면 180°!',
+        why: '180° − ' + a + '° − ' + b + '° = ' + c + '°. 삼각형 세 각의 합은 언제나 180°예요.'
+      };
+    }
+  },
+  angle_line: {
+    name: '직선의 각', fn: function (R, lv) {
+      const a = R.int(20, 160);
+      const c = 180 - a;
+      const o = opt(R, String(c) + '°', [String(a) + '°', String(360 - a) + '°', String(c + 10) + '°', String(c - 10) + '°']);
+      return {
+        q: '직선 위의 한 점에서 각을 만들었어요. 한 각이 ' + a + '°이면, 옆 각은?', opts: o.opts, a: o.a,
+        hint: '직선은 180°! 두 각을 더하면 180°가 돼요.',
+        why: '180° − ' + a + '° = ' + c + '°. 직선의 각은 180°예요.',
+        vis: svgAngle(a, a + '°')
+      };
+    }
+  },
+
+  /* ---- 6. 비와 비율 ---- */
+  ratio: {
+    name: '비', fn: function (R, lv) {
+      const a = R.int(2, 9), b = R.int(2, 9);
+      const items = [['사과', '배'], ['딸기', '포도'], ['쿠키', '우유'], ['빨간 공', '파란 공'], ['남자', '여자']];
+      const it = R.pick(items);
+      const ans = a + ' : ' + b;
+      const o = opt(R, ans, [b + ' : ' + a, (a + b) + ' : ' + b, a + ' : ' + (a + b), (a * 2) + ' : ' + b]);
+      return {
+        q: it[0] + ' ' + a + '개와 ' + it[1] + ' ' + b + '개가 있어요. ' + it[0] + '와 ' + it[1] + '의 비는?',
+        opts: o.opts, a: o.a,
+        hint: '비는 두 양을 : 로 나란히 써요. 기준이 되는 쪽을 앞에!',
+        why: it[0] + ' ' + a + '개 : ' + it[1] + ' ' + b + '개 이므로 ' + a + ' : ' + b + '예요. 순서를 바꾸면 다른 비가 돼요.'
+      };
+    }
+  },
+  rate: {
+    name: '비율', fn: function (R, lv) {
+      const a = R.pick([1, 2, 3, 4, 5, 6]), b = R.pick([2, 4, 5, 8, 10, 20]);
+      const v = Math.round(a / b * 1000) / 1000;
+      const o = opt(R, String(v), [String(Math.round(b / a * 1000) / 1000), String(Math.round((a + b) / b * 100) / 100), String(Math.round(a / b * 100) / 100 + 0.1), String(v + 1)]);
+      return {
+        q: '비 ' + a + ' : ' + b + '의 비율은?', opts: o.opts, a: o.a,
+        hint: '비율 = 앞 수 ÷ 뒤 수',
+        why: a + ' ÷ ' + b + ' = ' + v + '. 비율은 기준이 되는 수로 나눈 값이에요.'
+      };
+    }
+  },
+  percent_conv: {
+    name: '백분율', fn: function (R, lv) {
+      if (R.chance(0.5)) {
+        const p = R.pick([5, 10, 15, 20, 25, 35, 40, 50, 75, 80, 90]);
+        const ans = (p / 100).toString();
+        const o = opt(R, ans, [(p / 10).toString(), (p / 1000).toString(), (p + 1) / 100 + '', (100 - p) / 100 + '']);
+        return {
+          q: p + '%를 소수로 나타내면?', opts: o.opts, a: o.a,
+          hint: '100으로 나누면 돼요. 소수점을 왼쪽으로 두 칸!',
+          why: p + '% = ' + p + ' ÷ 100 = ' + ans + '.'
+        };
+      }
+      const d = R.pick([0.03, 0.07, 0.12, 0.25, 0.35, 0.6, 0.8]);
+      const ans = Math.round(d * 100) + '%';
+      const o = opt(R, ans, [Math.round(d * 10) + '%', Math.round(d * 1000) + '%', Math.round(d * 100 + 1) + '%', Math.round((1 - d) * 100) + '%']);
+      return {
+        q: '소수 ' + d + '를 백분율로 나타내면?', opts: o.opts, a: o.a,
+        hint: '100을 곱하면 돼요. 소수점을 오른쪽으로 두 칸!',
+        why: d + ' × 100 = ' + (Math.round(d * 100)) + ' 이므로 ' + ans + '예요.',
+        vis: svgPercent(Math.round(d * 100))
+      };
+    }
+  },
+  percent_apply: {
+    name: '할인 계산', fn: function (R, lv) {
+      const price = R.pick([2000, 3000, 4000, 5000, 8000, 10000, 12000]);
+      const p = R.pick([10, 20, 25, 30, 50]);
+      const off = price * p / 100;
+      const ans = price - off;
+      const o = opt(R, won(ans), [won(price - off / 10), won(off), won(price), won(ans + 1000)]);
+      return {
+        q: won(price) + '짜리 쿠키 세트를 ' + p + '% 할인하면 얼마예요?', opts: o.opts, a: o.a,
+        hint: '할인 금액 = 원래 가격 × ' + p + '% . 그리고 원래 가격에서 빼요.',
+        why: won(price) + '의 ' + p + '% = ' + won(off) + ' 할인. ' + won(price) + ' − ' + won(off) + ' = ' + won(ans) + '.',
+        vis: svgPercent(p)
+      };
+    }
+  }
+};
+
+function makeQuestion(skill, seed, lv) {
+  const R = rng(seed);
+  const def = SKILLS[skill];
+  const d = def.fn(R, lv);
+  return { skill: skill, seed: seed, lv: lv, topic: def.name, q: d.q, opts: d.opts, a: d.a, hint: d.hint, why: d.why, vis: d.vis || '' };
+}
+
+'use strict';
+/* =========================================================
+   쿠키런 킹덤 수학 퀘스트 — 게임 로직 & 화면
+   ========================================================= */
+
+const SAVE_KEY = 'pikl_math_quest_v1';
+const GOAL_N = 20;
+const HEART_MAX = 5;
+const HEART_MS = 6 * 60 * 1000;
+const DUP_COIN = { common: 10, rare: 20, epic: 40, legend: 80, ancient: 150, beast: 300 };
+const SKIN_BADGE = { santa: '🎅', summer: '🕶️', cake: '🍰', gold: '👑', halo: '😇', star: '✨', sakura: '🌸', rainbow: '🌈' };
+
+const PACKS = [
+  { id: 'basic',   name: '기본의 오븐',  emoji: '🍪', bg: 'linear-gradient(150deg,#ffe9cd,#ffd9b3)', desc: '처음 시작할 때 딱 좋아요', rates: { common: 50, rare: 32, epic: 15, legend: 3 } },
+  { id: 'sweet',   name: '달콤한 오븐',  emoji: '🍰', bg: 'linear-gradient(150deg,#ffe1ee,#ffc9dd)', desc: '달콤한 쿠키가 한가득', rates: { rare: 50, epic: 36, legend: 13, ancient: 1 } },
+  { id: 'ancient', name: '고대의 오븐',  emoji: '👑', bg: 'linear-gradient(150deg,#fff0c4,#ffe2a0)', desc: '고대 영웅이 기다려요', rates: { epic: 55, legend: 30, ancient: 13, beast: 2 } },
+  { id: 'dark',    name: '어둠의 오븐',  emoji: '🌑', bg: 'linear-gradient(150deg,#e7e0f7,#d3c7ee)', desc: '비스트를 노려 볼까?', rates: { epic: 40, legend: 34, ancient: 16, beast: 10 } }
+];
+const PACK_BY_ID = {};
+PACKS.forEach(function (p) { PACK_BY_ID[p.id] = p; });
+
+const SHOP_USE = [
+  { id: 'heart',  e: '❤️', name: '하트 회복',        d: '하트를 5개까지 가득 채워요.',           price: 60 },
+  { id: 'ticket', e: '🎟️', name: '만능 쿠키 커터',   d: '뽑기 티켓 1장. 어떤 오븐이든 쓸 수 있어요.', price: 300 },
+  { id: 'boost',  e: '⏫', name: '경험치 부스트',     d: '다음 스테이지 3판 동안 XP 2배!',        price: 150 }
+];
+const SHOP_PACK = [
+  { id: 't5',      e: '🎟️', name: '티켓 5장 묶음',      d: '뽑기 5회분.',                 price: 1200 },
+  { id: 'ancient5', e: '👑', name: '고대의 오븐 5연',   d: '에픽 이상 확정 5장!',         price: 1400 },
+  { id: 'dark5',   e: '🌑', name: '어둠의 오븐 5연',    d: '비스트 10% 확률 5장!',         price: 1800 }
+];
+
+/* ---------------- 상태 ---------------- */
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function freshDaily() { return { date: todayStr(), free: 0, solved: 0, goalClaimed: false }; }
+function defaultState() {
+  return {
+    v: 1, coins: 300, tickets: 3, xp: 0, level: 1,
+    owned: { gingerbrave: 1 }, lead: 'gingerbrave',
+    skins: { plain: 1 }, equip: {},
+    mastery: {}, wrong: [], dup: 0, skillStats: {},
+    daily: freshDaily(),
+    hearts: { n: HEART_MAX, t: Date.now() },
+    boost: 0, sound: true, welcome: false, firstGift: false,
+    stats: { solved: 0, correct: 0, stages: 0, perfect: 0 }
+  };
+}
+let state = defaultState();
+
+function save() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function load() {
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { raw = null; }
+  if (!raw || typeof raw !== 'object') return;
+  const base = defaultState();
+  Object.keys(base).forEach(function (k) { if (raw[k] === undefined) raw[k] = base[k]; });
+  if (!raw.daily || raw.daily.date !== todayStr()) raw.daily = freshDaily();
+  if (!raw.hearts) raw.hearts = base.hearts;
+  state = raw;
+  // 하트 자연 회복
+  refillHearts(false);
+}
+
+/* ---------------- 작은 도구 ---------------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+function toast(msg, ms) {
+  const box = $('toast');
+  const d = document.createElement('div');
+  d.className = 'toast'; d.textContent = msg;
+  box.appendChild(d);
+  setTimeout(function () { d.style.transition = 'opacity .3s'; d.style.opacity = '0'; }, (ms || 2200) - 300);
+  setTimeout(function () { if (d.parentNode) d.remove(); }, ms || 2200);
+}
+function floaty(txt) {
+  const d = document.createElement('div');
+  d.className = 'floaty'; d.textContent = txt;
+  d.style.left = (window.innerWidth / 2 - 30) + 'px';
+  d.style.top = (window.innerHeight * 0.52) + 'px';
+  document.body.appendChild(d);
+  setTimeout(function () { d.remove(); }, 1050);
+}
+function confetti(n) {
+  const box = document.createElement('div');
+  box.className = 'confetti';
+  const colors = ['#ff7fa8', '#f7c948', '#5ec9b3', '#63b8ec', '#a273d6', '#ffb073'];
+  for (let i = 0; i < (n || 26); i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = '0px';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDelay = (Math.random() * 0.35) + 's';
+    p.style.transform = 'rotate(' + Math.random() * 180 + 'deg)';
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(function () { box.remove(); }, 2000);
+}
+let ACCTX = null;
+function beep(freq, dur, type, vol) {
+  if (!state.sound) return;
+  try {
+    ACCTX = ACCTX || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ACCTX.createOscillator(), g = ACCTX.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.value = vol || 0.05;
+    o.connect(g); g.connect(ACCTX.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, ACCTX.currentTime + (dur || 0.14));
+    o.stop(ACCTX.currentTime + (dur || 0.14));
+  } catch (e) {}
+}
+function sfxOk() { beep(880, 0.10, 'sine', 0.05); setTimeout(function () { beep(1320, 0.13, 'sine', 0.04); }, 90); }
+function sfxNo() { beep(210, 0.18, 'triangle', 0.05); }
+function sfxWin() { [660, 880, 1100, 1320].forEach(function (f, i) { setTimeout(function () { beep(f, 0.12, 'sine', 0.045); }, i * 95); }); }
+
+/* ---------------- 레벨/재화 ---------------- */
+function xpNeed(lv) { return 90 + (lv - 1) * 55; }
+function addXp(n) {
+  state.xp += n;
+  let up = 0;
+  while (state.xp >= xpNeed(state.level) && state.level < 30) {
+    state.xp -= xpNeed(state.level);
+    state.level++; up++;
+  }
+  if (up) {
+    state.coins += 50 * up; state.tickets += 1 * up;
+    confetti(30); sfxWin();
+    toast('🎉 오븐 Lv.' + state.level + ' 달성! 코인 +' + (50 * up) + ', 티켓 +' + up);
+  }
+}
+function addCoin(n, why) {
+  state.coins += n;
+  if (why) floaty('🍬 +' + n);
+  renderHeader();
+}
+function heartsNow() {
+  const h = state.hearts;
+  const gained = Math.floor((Date.now() - h.t) / HEART_MS);
+  if (gained > 0) {
+    h.n = Math.min(HEART_MAX, h.n + gained);
+    h.t = Date.now() - ((Date.now() - h.t) % HEART_MS);
+    if (h.n >= HEART_MAX) h.t = Date.now();
+  }
+  return h.n;
+}
+function refillHearts(full) {
+  const h = state.hearts;
+  heartsNow();
+  if (full) { h.n = HEART_MAX; h.t = Date.now(); }
+  return h.n;
+}
+function spendHeart() {
+  heartsNow();
+  if (state.hearts.n <= 0) {
+    // 막지 않는다: 비어 있으면 그냥 무료로 채워 준다 (오답 패널티 없음)
+    state.hearts.n = HEART_MAX; state.hearts.t = Date.now();
+    toast('❤️ 하트가 비어서 마녀가 몰래 채워 줬어!');
+  }
+  state.hearts.n = Math.max(0, state.hearts.n - 1);
+  state.hearts.t = Date.now();
+  save();
+  return true;
+}
+
+/* ---------------- 이미지/스킨 ---------------- */
+function skinOf(cookieId) { return state.equip[cookieId] || 'plain'; }
+function art(c, opts) {
+  opts = opts || {};
+  const size = opts.size || 64;
+  const skin = SKIN_BY_ID[opts.skin || skinOf(c.id)] || SKIN_BY_ID.plain;
+  const useFull = opts.full && c.full;
+  const src = useFull ? c.full : c.head;
+  const badge = SKIN_BADGE[skin.id] ? '<span class="sk-badge">' + SKIN_BADGE[skin.id] + '</span>' : '';
+  const overlay = skin.img ? '<img class="sk-overlay" src="' + skin.img + '" alt="">' : '';
+  return '<span class="sk-frame ' + skin.cls + '" style="width:' + size + 'px;height:' + size + 'px">' +
+    '<img src="' + src + '" alt="' + esc(c.ko) + '" width="' + size + '" height="' + size + '"' +
+    ' style="width:auto;height:auto;max-width:' + size + 'px;max-height:' + size + 'px;object-fit:contain;position:relative;z-index:2">' +
+    badge + overlay + '</span>';
+}
+function tierChip(t) {
+  const T = TIERS[t];
+  return '<span style="font-size:10px;font-weight:900;color:#fff;background:' + T.color + ';border-radius:999px;padding:2px 7px">' + T.ko + '</span>';
+}
+function leadCookie() {
+  return COOKIE_BY_ID[state.lead] && state.owned[state.lead] ? COOKIE_BY_ID[state.lead] : (COOKIE_BY_ID[Object.keys(state.owned)[0]] || COOKIE_BY_ID.gingerbrave);
+}
+function ownedCount() { return Object.keys(state.owned).length; }
+
+/* ---------------- 헤더 ---------------- */
+function renderHeader() {
+  $('coinTxt').textContent = state.coins.toLocaleString('ko-KR');
+  $('ticketTxt').textContent = state.tickets;
+  const need = xpNeed(state.level);
+  $('lvTxt').textContent = '오븐 Lv.' + state.level + ' · ' + state.xp + ' / ' + need + ' XP';
+  $('lvFill').style.width = Math.min(100, Math.round(state.xp / need * 100)) + '%';
+}
+function renderTopStats() {
+  renderHeader();
+}
+
+/* ---------------- 홈 ---------------- */
+function weakSkill() {
+  let worst = null;
+  Object.keys(state.skillStats || {}).forEach(function (k) {
+    const st = state.skillStats[k];
+    const n = st.r + st.w;
+    if (n < 6) return;
+    const rate = st.r / n;
+    if (rate < 0.6 && (!worst || rate < worst.rate)) worst = { skill: k, rate: rate };
+  });
+  return worst;
+}
+function coachLine() {
+  const w = state.wrong.length;
+  const solvedToday = state.daily.solved;
+  if (!state.welcome) return '안녕! 나는 ' + leadCookie().ko + '! 같이 수학 오븐을 열어 볼까?';
+  if (w >= 5) return '어둠마녀의 오븐에 틀린 문제가 ' + w + '개 쌓였어. 복습하면 티켓을 더 줘!';
+  const wk = weakSkill();
+  if (wk && solvedToday > 0 && w < 5) {
+    const stage = STAGES.find(function (s) { return s.skills.indexOf(wk.skill) > -1 && (state.mastery[s.id] || { lvl: 0 }).lvl < 3; });
+    if (stage) return '요즘 ' + SKILLS[wk.skill].name + ' 문제가 조금 어려워 보여. ' + stage.unit.n + '단원 「' + stage.name + '」을 다시 풀어 볼까?';
+  }
+  if (state.daily.goalClaimed) return '오늘 목표 완료! 내일도 같이 하자. 지금은 스테이지에 도전해 볼까?';
+  if (solvedToday === 0) return '오늘은 아직 0문제야. 한 판만 풀면 감이 와!';
+  if (solvedToday < GOAL_N) return '오늘 ' + solvedToday + '문제 풀었어. ' + (GOAL_N - solvedToday) + '문제만 더!';
+  return '오늘 목표 달성! 보상을 받아 가자!';
+}
+function renderHome() {
+  const c = leadCookie();
+  const hearts = heartsNow();
+  $('heroBox').innerHTML =
+    '<div class="hero-in">' +
+      '<div class="hero-art">' + art(c, { size: 108, full: true }) + '</div>' +
+      '<div class="hero-meta">' +
+        '<div class="hero-name">' + esc(c.ko) + ' ' + tierChip(c.tier) + '</div>' +
+        '<div style="font-size:11px;font-weight:800;color:var(--ink2);margin-top:2px">대표 쿠키 · ' +
+          (SKIN_BY_ID[skinOf(c.id)].id === 'plain' ? '오리지널' : esc(SKIN_BY_ID[skinOf(c.id)].name)) + '</div>' +
+        '<div class="bubble">' + esc(coachLine()) + '</div>' +
+      '</div>' +
+      '<button id="soundBtn" style="position:absolute;right:10px;top:10px;font-size:15px;background:#fff;border:2px solid var(--line);border-radius:999px;width:32px;height:32px;display:grid;place-items:center" aria-label="소리 켜기/끄기">' + (state.sound ? '🔊' : '🔇') + '</button>' +
+    '</div>' +
+    '<div style="display:flex;gap:10px;padding:0 14px 12px;font-size:12px;font-weight:900;color:var(--ink2)">' +
+      '<span>❤️ ' + hearts + '/' + HEART_MAX + '</span>' +
+      '<span>🏅 ' + state.stats.solved + '문제 해결</span>' +
+      '<span style="margin-left:auto">🎯 ' + state.daily.solved + '/' + GOAL_N + '</span>' +
+    '</div>';
+
+  const solved = state.daily.solved;
+  const pct = Math.min(100, Math.round(solved / GOAL_N * 100));
+  $('goalNum').textContent = solved + ' / ' + GOAL_N + '문제';
+  $('goalFill').style.width = pct + '%';
+  const claimed = state.daily.goalClaimed;
+  $('goalReward').textContent = claimed ? '오늘 목표 보상 완료! 내일 또 만나요.' : (solved >= GOAL_N ? '목표 달성! 보상을 받아요.' : (GOAL_N - solved) + '문제를 더 풀면 만능 커터 2장!');
+  $('goalClaim').style.display = (!claimed && solved >= GOAL_N) ? 'inline-flex' : 'none';
+
+  $('ovenCount').textContent = state.wrong.length + '문제';
+
+  // 기억 현황판
+  const lvlColor = ['#eadbc9', '#ffc36b', '#8fd8a8', '#4fbfa8'];
+  let perfect = 0, learning = 0;
+  const cells = STAGES.map(function (s) {
+    const m = state.mastery[s.id] || { lvl: 0 };
+    if (m.lvl >= 3) perfect++; else if (m.lvl > 0) learning++;
+    return '<button data-stage="' + s.id + '" aria-label="' + s.name + '" style="flex:1;height:16px;border-radius:5px;background:' + lvlColor[m.lvl || 0] + ';border:1px solid rgba(107,74,53,.10)"></button>';
+  }).join('');
+  $('memoryBoard').innerHTML =
+    '<div class="card" style="padding:11px 13px">' +
+      '<div style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:900">🧠 기억 현황판' +
+        '<span style="margin-left:auto;font-size:11px;font-weight:800;color:var(--ink2)">완벽 ' + perfect + ' · 익히는 중 ' + learning + ' · 시작 전 ' + (STAGES.length - perfect - learning) + '</span>' +
+      '</div>' +
+      '<div style="display:flex;gap:3px;margin-top:8px">' + cells + '</div>' +
+    '</div>';
+
+  let h = '';
+  UNITS.forEach(function (u) {
+    let done = 0;
+    u.stages.forEach(function (s) { if ((state.mastery[s.id] || {}).lvl >= 3) done++; });
+    h += '<div class="unit"><div class="unit-h">' +
+      '<div class="unit-no" style="background:' + u.color + '">' + u.n + '</div>' +
+      '<div style="min-width:0"><div class="unit-t">' + u.name + '</div><div class="unit-d">' + u.desc + '</div></div>' +
+      '<div class="unit-prog">' + done + '/' + u.stages.length + ' 완성</div>' +
+      '</div><div class="stages">';
+    u.stages.forEach(function (s) {
+      const m = state.mastery[s.id] || { lvl: 0, plays: 0 };
+      let dots = '';
+      for (let i = 0; i < 3; i++) dots += '<i class="' + (i < m.lvl ? 'on' : '') + '"></i>';
+      h += '<button class="stage ' + (m.lvl >= 3 ? 'done' : '') + '" data-stage="' + s.id + '">' +
+        '<span class="s-e">' + s.emoji + '</span>' +
+        '<span style="min-width:0;flex:1"><span class="s-t" style="display:block">' + s.name + '</span>' +
+        '<span class="s-m"><span class="dots">' + dots + '</span>' + (m.lvl >= 3 ? ' 완벽!' : (m.plays ? '숙련도 ' + m.lvl + '/3' : '6문제')) + '</span></span>' +
+        '<span class="s-go">' + (m.plays ? '다시' : '시작') + '</span></button>';
+    });
+    h += '</div></div>';
+  });
+  $('unitList').innerHTML = h;
+}
+
+/* ---------------- 스테이지 소개 ---------------- */
+function openStageIntro(stageId) {
+  const s = STAGE_BY_ID[stageId];
+  if (!s) return;
+  const m = state.mastery[s.id] || { lvl: 0, plays: 0, right: 0, wrong: 0 };
+  heartsNow();
+  openModal(
+    '<div class="modal-h"><div class="modal-t">' + s.emoji + ' ' + s.name + '</div>' +
+    '<button class="modal-x" data-close="1">✕</button></div>' +
+    '<div style="font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:10px">' + s.unit.name + ' · 6문제 · 목숨 걱정 없음!</div>' +
+    '<div style="background:#fff8ee;border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;font-size:13px;font-weight:800;color:#7a5c1e;line-height:1.55">💡 ' + s.tip + '</div>' +
+    '<div class="mini-stat"><span>내 숙련도</span><b>' + '●'.repeat(Math.max(1, m.lvl)) + '○'.repeat(3 - m.lvl) + ' ' + m.lvl + '/3</b></div>' +
+    '<div class="mini-stat"><span>지금 하트</span><b>❤️ ' + state.hearts.n + ' / ' + HEART_MAX + '</b></div>' +
+    '<div class="mini-stat"><span>정답 시 코인</span><b>🍬 5개 (+복습 7개)</b></div>' +
+    '<div style="font-size:11.5px;font-weight:800;color:var(--ink3);margin:10px 0 14px;line-height:1.5">틀려도 하트가 줄지 않아요. 천천히 다시 풀면 돼요!</div>' +
+    '<button class="btn btn-primary btn-full" data-start="' + s.id + '">오븐 열기 (하트 1개)</button>'
+  );
+}
+
+/* ---------------- 뽑기 ---------------- */
+let SEL_PACK = 'basic';
+function ratePills(rates) {
+  return TIER_ORDER.filter(function (t) { return rates[t]; }).map(function (t) {
+    return '<span class="ratepill" style="background:' + TIERS[t].soft + ';color:' + TIERS[t].ink + '">' + TIERS[t].ko + ' ' + rates[t] + '%</span>';
+  }).join('');
+}
+function renderGacha() {
+  const freeLeft = state.daily.free < 1;
+  const sm = COOKIE_BY_ID['shadow-milk'];
+  $('pickupBox').innerHTML =
+    '<div style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#2c2440,#4b3a6e 55%,#7b5aa6);border-radius:18px;padding:10px 12px;margin-bottom:10px;border:2.5px solid rgba(255,255,255,.28);box-shadow:var(--shadow);overflow:hidden">' +
+      '<div style="width:66px;height:66px;flex:none;display:grid;place-items:center">' + art(sm, { size: 64, full: true, skin: 'plain' }) + '</div>' +
+      '<div style="min-width:0;flex:1">' +
+        '<div style="font-size:10px;font-weight:900;color:#ffd9f0;letter-spacing:.08em">★ 비스트 픽업 ★</div>' +
+        '<div style="font-size:15px;font-weight:900;color:#fff;margin-top:1px">쉐도우밀크 쿠키</div>' +
+        '<div style="font-size:11px;font-weight:800;color:#e3d7f5;margin-top:1px">어둠의 오븐에서 만날 수 있어요 · 비스트 10%</div>' +
+      '</div>' +
+      '<span style="font-size:10px;font-weight:900;color:#fff;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:3px 8px;flex:none">비스트</span>' +
+    '</div>';
+  $('freeBadge').textContent = (freeLeft ? 1 : 0) + '/1';
+  $('freeSub').textContent = freeLeft ? '하루에 한 번, 공짜!' : '오늘 몫을 다 썼어요. 내일 또!';
+  $('freePull').disabled = !freeLeft;
+  $('freePull').textContent = freeLeft ? '뽑기' : '완료';
+  $('gTicket').textContent = state.tickets + '장';
+  $('gCoin').textContent = state.coins.toLocaleString('ko-KR');
+  $('gDex').textContent = ownedCount() + ' / ' + COOKIES.length;
+
+  let h = '';
+  PACKS.forEach(function (p) {
+    h += '<button class="pack" data-pack="' + p.id + '" style="' + (SEL_PACK === p.id ? 'border-color:var(--pink);box-shadow:0 0 0 2px var(--pink-l),var(--shadow)' : '') + '">' +
+      '<span class="p-art" style="background:' + p.bg + '">' + p.emoji + '</span>' +
+      '<span style="min-width:0;flex:1"><span class="p-t" style="display:flex;align-items:center;gap:5px">' + p.name + (SEL_PACK === p.id ? '<span style="font-size:9px;color:#fff;background:var(--pink);border-radius:99px;padding:1px 5px">선택</span>' : '') + '</span>' +
+      '<span class="p-d" style="display:block">' + p.desc + '</span>' +
+      '<span style="display:block;margin-top:5px">' + ratePills(p.rates) + '</span></span>' +
+      '<span class="p-cost"><span class="pc">🎟️ 1</span></span></button>';
+  });
+  $('packList').innerHTML = h;
+  $('packHint').textContent = (PACK_BY_ID[SEL_PACK] || {}).name + ' 선택됨';
+}
+function rollTier(rates) {
+  const r = Math.random() * 100;
+  let acc = 0;
+  for (let i = 0; i < TIER_ORDER.length; i++) {
+    const t = TIER_ORDER[i];
+    if (!rates[t]) continue;
+    acc += rates[t];
+    if (r < acc) return t;
+  }
+  return TIER_ORDER.filter(function (t) { return rates[t]; })[0];
+}
+function pickCookie(tier) {
+  const pool = POOL[tier];
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function doPull(packId, n, free) {
+  const pack = PACK_BY_ID[packId];
+  if (!free) {
+    if (state.tickets < n) { toast('🎟️ 티켓이 부족해요. 상점에서 살 수 있어요!'); setTab('shop'); return; }
+    state.tickets -= n;
+  }
+  const results = [];
+  for (let i = 0; i < n; i++) {
+    let tier = rollTier(pack.rates);
+    if (n >= 5 && i === n - 1 && TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf('epic')) tier = 'epic';
+    const c = pickCookie(tier);
+    const isNew = !state.owned[c.id];
+    let coins = 0, ticket = 0;
+    if (isNew) { state.owned[c.id] = 1; }
+    else {
+      state.owned[c.id]++;
+      state.dup++;
+      coins = DUP_COIN[c.tier] || 10;
+      state.coins += coins;
+      if (state.dup % 3 === 0) { state.tickets += 1; ticket = 1; }
+    }
+    results.push({ c: c, isNew: isNew, coins: coins, ticket: ticket });
+  }
+  if (free) state.daily.free = 1;
+  save();
+  renderHeader();
+  renderGacha();
+  showPullResult(results, pack);
+}
+function showPullResult(results, pack) {
+  const best = results.reduce(function (a, b) { return TIER_ORDER.indexOf(b.c.tier) > TIER_ORDER.indexOf(a.c.tier) ? b : a; }, results[0]);
+  const coins = results.reduce(function (s, r) { return s + r.coins; }, 0);
+  const tks = results.reduce(function (s, r) { return s + r.ticket; }, 0);
+  const news = results.filter(function (r) { return r.isNew; }).length;
+  const html =
+    '<div class="modal-h"><div class="modal-t">🍪 ' + pack.name + ' 결과</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<div class="pull-wrap ' + (results.length === 1 ? 'one' : '') + '">' +
+      results.map(function (r, i) {
+        const T = TIERS[r.c.tier];
+        return '<div class="pcard ' + (r.c.tier === 'beast' ? 'beast' : '') + '" style="border-color:' + T.color + ';background:' + T.soft + ';animation-delay:' + (i * 60) + 'ms">' +
+          (r.isNew ? '<span class="pc-new">NEW</span>' : '<span class="pc-dup">+' + r.coins + '</span>') +
+          '<img src="' + r.c.head + '" alt="' + esc(r.c.ko) + '">' +
+          '<div class="pc-n">' + esc(r.c.ko.replace(' 쿠키', '')) + '</div>' +
+          '<div class="pc-tier" style="color:' + T.ink + '">' + T.ko + '</div></div>';
+      }).join('') +
+    '</div>' +
+    '<div style="margin-top:12px;background:#fff8ee;border:2px solid var(--line);border-radius:14px;padding:11px;font-size:12.5px;font-weight:800;color:var(--ink2);line-height:1.6">' +
+      '새 쿠키 <b style="color:var(--ok)">' + news + '</b>마리 · 중복 코인 <b>🍬 ' + coins + '</b>' +
+      (tks ? ' · 만능 커터 <b>🎟️ +' + tks + '</b>' : '') +
+      '<br><span style="font-size:11px;color:var(--ink3)">중복 게이지 ' + (state.dup % 3) + '/3 — 3번째 중복마다 만능 커터 1장!</span>' +
+    '</div>' +
+    '<div style="display:flex;gap:8px;margin-top:12px">' +
+      '<button class="btn btn-ghost" style="flex:1" data-close="1">확인</button>' +
+      '<button class="btn btn-primary" style="flex:1" data-again="' + pack.id + '">한 번 더</button>' +
+    '</div>';
+  openModal(html);
+  if (TIER_ORDER.indexOf(best.c.tier) >= 4) { confetti(40); sfxWin(); }
+  else { sfxOk(); }
+}
+
+/* ---------------- 상점 ---------------- */
+let SHOP_TAB = 'use';
+function renderShop() {
+  $('sCoin').textContent = state.coins.toLocaleString('ko-KR');
+  document.querySelectorAll('#shopSel .sbtn').forEach(function (b) {
+    b.classList.toggle('on', b.getAttribute('data-shop') === SHOP_TAB);
+  });
+  let h = '';
+  if (SHOP_TAB === 'use') {
+    SHOP_USE.forEach(function (it) {
+      const can = state.coins >= it.price;
+      h += '<div class="item"><span class="it-e">' + it.e + '</span>' +
+        '<span style="min-width:0;flex:1"><span class="it-t" style="display:block">' + it.name + '</span><span class="it-d" style="display:block">' + it.d + '</span></span>' +
+        '<span class="it-b"><button class="btn btn-sm ' + (can ? 'btn-gold' : 'btn-ghost') + '" data-buy="' + it.id + '">🍬 ' + it.price + '</button></span></div>';
+    });
+    h += '<div style="font-size:11.5px;font-weight:800;color:var(--ink3);margin-top:8px;line-height:1.6">🍬 코인은 문제를 맞히면 쌓여요. 정답 5개, 복습 정답 7개, 스테이지 완료 30개!</div>';
+  } else if (SHOP_TAB === 'pack') {
+    SHOP_PACK.forEach(function (it) {
+      const can = state.coins >= it.price;
+      h += '<div class="item"><span class="it-e">' + it.e + '</span>' +
+        '<span style="min-width:0;flex:1"><span class="it-t" style="display:block">' + it.name + '</span><span class="it-d" style="display:block">' + it.d + '</span></span>' +
+        '<span class="it-b"><button class="btn btn-sm ' + (can ? 'btn-gold' : 'btn-ghost') + '" data-buy="' + it.id + '">🍬 ' + it.price + '</button></span></div>';
+    });
+  } else {
+    SKINS.forEach(function (s) {
+      if (!s.price) return;
+      const own = !!state.skins[s.id];
+      const can = state.coins >= s.price;
+      h += '<div class="item"><span class="it-e">' + s.emoji + '</span>' +
+        '<span style="min-width:0;flex:1"><span class="it-t" style="display:block">' + s.name + '</span><span class="it-d" style="display:block">' + s.desc + '</span></span>' +
+        '<span class="it-b">' + (own
+          ? '<span class="price" style="color:var(--ok);background:var(--ok-l);border-color:#bfe9d1">보유중</span>'
+          : '<button class="btn btn-sm ' + (can ? 'btn-gold' : 'btn-ghost') + '" data-buy="skin:' + s.id + '">🍬 ' + s.price + '</button>') +
+        '</span></div>';
+    });
+    h += '<button class="btn btn-ghost btn-full" style="margin-top:6px" data-tab="skin">👗 스킨 탭에서 입히기</button>';
+  }
+  $('shopBody').innerHTML = h;
+}
+function buy(id) {
+  if (id.indexOf('skin:') === 0) {
+    const sid = id.slice(5), s = SKIN_BY_ID[sid];
+    if (!s) return;
+    if (state.skins[sid]) { toast('이미 가지고 있어요.'); return; }
+    if (state.coins < s.price) { toast('🍬 코인이 부족해요. 문제를 더 풀어 볼까요?'); return; }
+    state.coins -= s.price; state.skins[sid] = 1;
+    save(); renderHeader(); renderShop(); confetti(18); sfxWin();
+    toast('👗 ' + s.name + ' 스킨을 샀어요! 스킨 탭에서 입힐 수 있어요.');
+    return;
+  }
+  if (id === 'heart') {
+    if (state.coins < 60) return toast('코인이 부족해요.');
+    state.coins -= 60; refillHearts(true); save(); renderHeader(); renderShop();
+    toast('❤️ 하트를 가득 채웠어요!'); sfxOk(); return;
+  }
+  if (id === 'ticket') {
+    if (state.coins < 300) return toast('코인이 부족해요.');
+    state.coins -= 300; state.tickets += 1; save(); renderHeader(); renderShop();
+    toast('🎟️ 만능 쿠키 커터 +1'); sfxOk(); return;
+  }
+  if (id === 'boost') {
+    if (state.coins < 150) return toast('코인이 부족해요.');
+    state.coins -= 150; state.boost += 3; save(); renderHeader(); renderShop();
+    toast('⏫ 다음 스테이지 3판 XP 2배!'); sfxOk(); return;
+  }
+  if (id === 't5') {
+    if (state.coins < 1200) return toast('코인이 부족해요.');
+    state.coins -= 1200; state.tickets += 5; save(); renderHeader(); renderShop();
+    toast('🎟️ 티켓 5장을 받았어요!'); sfxWin(); return;
+  }
+  if (id === 'ancient5') {
+    if (state.coins < 1400) return toast('코인이 부족해요. ');
+    state.coins -= 1400; save(); renderHeader();
+    const pack = PACK_BY_ID.ancient;
+    const results = [];
+    for (let i = 0; i < 5; i++) {
+      let tier = rollTier(pack.rates);
+      if (i === 4 && TIER_ORDER.indexOf(tier) < 3) tier = 'epic';
+      results.push(applyPull(pickCookie(tier)));
+    }
+    save(); renderHeader(); showPullResult(results, pack); return;
+  }
+  if (id === 'dark5') {
+    if (state.coins < 1800) return toast('코인이 부족해요.');
+    state.coins -= 1800; save(); renderHeader();
+    const pack = PACK_BY_ID.dark;
+    const results = [];
+    for (let i = 0; i < 5; i++) {
+      let tier = rollTier(pack.rates);
+      if (i === 4 && TIER_ORDER.indexOf(tier) < 3) tier = 'epic';
+      results.push(applyPull(pickCookie(tier)));
+    }
+    save(); renderHeader(); showPullResult(results, pack); return;
+  }
+}
+function applyPull(c) {
+  const isNew = !state.owned[c.id];
+  let coins = 0, ticket = 0;
+  if (isNew) state.owned[c.id] = 1;
+  else {
+    state.owned[c.id]++; state.dup++;
+    coins = DUP_COIN[c.tier] || 10; state.coins += coins;
+    if (state.dup % 3 === 0) { state.tickets += 1; ticket = 1; }
+  }
+  return { c: c, isNew: isNew, coins: coins, ticket: ticket };
+}
+
+/* ---------------- 도감 ---------------- */
+let DEX_FILTER = 'all';
+function renderCodex() {
+  const own = ownedCount();
+  $('dexRate').textContent = own + '/' + COOKIES.length;
+  $('tierBar').innerHTML = TIER_ORDER.map(function (t) {
+    return '<span class="tb2" style="background:' + TIERS[t].color + '">' + TIERS[t].ko + ' ' + COOKIES.filter(function (c) { return c.tier === t && state.owned[c.id]; }).length + '/' + POOL[t].length + '</span>';
+  }).join('');
+  const filters = ['all'].concat(TIER_ORDER);
+  $('dexFilters').innerHTML = filters.map(function (f) {
+    const label = f === 'all' ? '전체' : TIERS[f].ko;
+    return '<button class="fchip ' + (DEX_FILTER === f ? 'on' : '') + '" data-dex="' + f + '">' + label + '</button>';
+  }).join('');
+  const list = COOKIES.filter(function (c) { return DEX_FILTER === 'all' || c.tier === DEX_FILTER; })
+    .sort(function (a, b) { return TIERS[b.tier].order - TIERS[a.tier].order; });
+  $('dexGrid').innerHTML = list.map(function (c) {
+    const n = state.owned[c.id] || 0;
+    const T = TIERS[c.tier];
+    if (!n) {
+      return '<div class="dexcard lock"><div class="artbox"><img src="' + c.head + '" alt=""></div><div class="n">???</div><div class="t" style="color:' + T.color + '">' + T.ko + '</div></div>';
+    }
+    return '<button class="dexcard ' + (state.lead === c.id ? 'lead' : '') + '" data-cookie="' + c.id + '" style="border-color:' + T.color + '55">' +
+      (n > 1 ? '<span class="cnt">×' + n + '</span>' : '') +
+      '<div class="artbox">' + art(c, { size: 84, skin: skinOf(c.id) }) + '</div>' +
+      '<div class="n">' + esc(c.ko.replace(' 쿠키', '')) + '</div>' +
+      '<div class="t" style="color:' + T.ink + '">' + T.ko + '</div></button>';
+  }).join('');
+}
+function openCookie(id) {
+  const c = COOKIE_BY_ID[id];
+  if (!c) return;
+  const n = state.owned[id] || 0;
+  if (!n) { toast('아직 만나지 못한 쿠키예요. 뽑기로 만나 보자!'); return; }
+  const T = TIERS[c.tier];
+  openModal(
+    '<div class="modal-h"><div class="modal-t">' + esc(c.ko) + '</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<div style="display:flex;gap:14px;align-items:center;background:' + T.soft + ';border:2px solid ' + T.color + '44;border-radius:18px;padding:12px">' +
+      '<div style="width:120px;height:120px;display:grid;place-items:center;flex:none">' + art(c, { size: 116, full: true, skin: skinOf(id) }) + '</div>' +
+      '<div style="min-width:0">' + tierChip(c.tier) +
+        '<div style="font-size:13px;font-weight:800;color:var(--ink2);margin-top:7px;line-height:1.5">' + esc(c.desc) + '</div>' +
+        '<div style="font-size:11.5px;font-weight:800;color:var(--ink3);margin-top:6px">보유 ' + n + '마리 · 스킨 ' + esc(SKIN_BY_ID[skinOf(id)].name) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div style="display:flex;gap:8px;margin-top:12px">' +
+      '<button class="btn btn-primary" style="flex:1" data-setlead="' + id + '">⭐ 대표로 세우기</button>' +
+      '<button class="btn btn-ghost" style="flex:1" data-openskin="' + id + '">👗 스킨</button>' +
+    '</div>'
+  );
+}
+
+/* ---------------- 스킨 탭 ---------------- */
+function renderSkin() {
+  const lead = leadCookie();
+  const sk = SKIN_BY_ID[skinOf(lead.id)];
+  $('skinHero').innerHTML =
+    '<div style="display:flex;align-items:center;gap:12px">' +
+      '<div style="width:104px;height:104px;flex:none;display:grid;place-items:center">' + art(lead, { size: 100, full: true }) + '</div>' +
+      '<div style="min-width:0">' +
+        '<div style="font-size:11px;font-weight:900;color:var(--caramel-d)">대표 쿠키가 입고 있어요</div>' +
+        '<div style="font-size:16px;font-weight:900;margin-top:2px">' + sk.emoji + ' ' + esc(sk.name) + '</div>' +
+        '<div style="font-size:11.5px;font-weight:800;color:var(--ink2);margin-top:3px">' + esc(lead.ko) + ' · ' + esc(sk.desc) + '</div>' +
+      '</div>' +
+    '</div>';
+  const owned = SKINS.filter(function (s) { return state.skins[s.id]; }).length;
+  $('skinCount').textContent = owned + ' / ' + SKINS.length;
+  $('skinGrid').innerHTML = SKINS.map(function (s) {
+    const have = !!state.skins[s.id];
+    const wearing = skinOf(lead.id) === s.id;
+    return '<div class="skcard ' + (have ? '' : 'locked ') + (wearing ? 'on' : '') + '">' +
+      '<div class="sk-prev" style="position:relative">' + art(lead, { size: 78, skin: s.id }) + '</div>' +
+      '<div class="sk-n">' + s.emoji + ' ' + esc(s.name) + (wearing ? ' <span style="font-size:9px;color:#fff;background:var(--pink);border-radius:99px;padding:1px 5px">착용중</span>' : '') + '</div>' +
+      '<div class="sk-d">' + esc(s.desc) + '</div>' +
+      '<div class="sk-b">' + (have
+        ? '<button class="btn btn-sm ' + (wearing ? 'btn-ghost' : 'btn-mint') + ' btn-full" data-equip="' + s.id + '">' + (wearing ? '입는 중' : '입히기') + '</button>'
+        : '<button class="btn btn-sm btn-gold btn-full" data-buyskin="' + s.id + '">🍬 ' + s.price + '</button>') +
+      '</div></div>';
+  }).join('');
+}
+function openSkinPicker(cookieId) {
+  const ownedList = COOKIES.filter(function (c) { return state.owned[c.id]; });
+  openModal(
+    '<div class="modal-h"><div class="modal-t">👗 스킨 고르기</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<div style="font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:10px">' + esc(COOKIE_BY_ID[cookieId].ko) + '에게 입힐 스킨을 골라요.</div>' +
+    '<div class="skins" style="grid-template-columns:repeat(2,1fr)">' +
+      SKINS.map(function (s) {
+        const have = !!state.skins[s.id];
+        const on = skinOf(cookieId) === s.id;
+        return '<div class="skcard ' + (have ? '' : 'locked ') + (on ? 'on' : '') + '">' +
+          '<div class="sk-prev">' + art(COOKIE_BY_ID[cookieId], { size: 66, skin: s.id }) + '</div>' +
+          '<div class="sk-n">' + s.emoji + ' ' + esc(s.name) + '</div>' +
+          (have
+            ? '<button class="btn btn-sm ' + (on ? 'btn-ghost' : 'btn-mint') + ' btn-full" style="margin-top:6px" data-wear="' + cookieId + '|' + s.id + '">' + (on ? '입는 중' : '입히기') + '</button>'
+            : '<button class="btn btn-sm btn-gold btn-full" style="margin-top:6px" data-buyskin="' + s.id + '">🍬 ' + s.price + '</button>') +
+        '</div>';
+      }).join('') +
+    '</div>'
+  );
+}
+function openSkinTarget(skinId) {
+  const s = SKIN_BY_ID[skinId];
+  const list = COOKIES.filter(function (c) { return state.owned[c.id]; });
+  openModal(
+    '<div class="modal-h"><div class="modal-t">' + s.emoji + ' ' + esc(s.name) + '</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<div style="font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:10px">누구에게 입힐까요?</div>' +
+    '<div class="dex" style="grid-template-columns:repeat(4,1fr)">' +
+      list.map(function (c) {
+        return '<button class="dexcard" data-wear="' + c.id + '|' + skinId + '" style="border-color:' + TIERS[c.tier].color + '55">' +
+          art(c, { size: 58, skin: skinId }) +
+          '<div class="n">' + esc(c.ko.replace(' 쿠키', '')) + '</div></button>';
+      }).join('') +
+    '</div>'
+  );
+}
+
+/* ---------------- 퀴즈 ---------------- */
+let QUIZ = null;
+
+function buildItems(stage, count) {
+  const m = state.mastery[stage.id] || { lvl: 0 };
+  const items = [];
+  const lastTwoWrong = function () { return QUIZ && QUIZ.wrongStreak >= 2; };
+  for (let i = 0; i < count; i++) {
+    const skill = stage.skills[(i + Math.floor(Math.random() * stage.skills.length)) % stage.skills.length];
+    let lv;
+    if (lastTwoWrong()) lv = 1;
+    else {
+      const base = Math.min(3, Math.max(1, (m.lvl || 0) + (i < 2 ? 0 : 1)));
+      lv = Math.max(1, Math.min(3, base + (Math.random() < 0.25 ? 1 : 0)));
+    }
+    items.push(makeQuestion(skill, Math.floor(Math.random() * 1e9), lv));
+  }
+  return items;
+}
+
+function startStage(stageId) {
+  const s = STAGE_BY_ID[stageId];
+  if (!s) return;
+  spendHeart();
+  QUIZ = {
+    stage: s, items: buildItems(s, 6), i: 0, right: 0, wrongCount: 0, retries: 0,
+    wrongStreak: 0, locked: false, retry: false, hintShown: false, mode: 'stage'
+  };
+  closeModal();
+  openQuizSheet();
+  renderQ();
+  save();
+}
+function startReview() {
+  if (!state.wrong.length) { toast('복습할 문제가 없어요. 먼저 스테이지를 풀어 봐요!'); return; }
+  spendHeart();
+  const picks = state.wrong.slice(0, 6).sort(function () { return Math.random() - 0.5; });
+  QUIZ = {
+    stage: { id: 'review', name: '어둠마녀의 오븐', emoji: '🔮', tip: '틀렸던 문제만 다시!', unit: { name: '오답 복습' } },
+    items: picks.map(function (w) { return makeQuestion(w.skill, w.seed, w.lv); }),
+    i: 0, right: 0, wrongCount: 0, retries: 0, wrongStreak: 0,
+    locked: false, retry: false, hintShown: false, mode: 'review'
+  };
+  closeModal();
+  openQuizSheet();
+  renderQ();
+}
+function openQuizSheet() { $('quizSheet').classList.add('on'); document.body.classList.add('in-quiz'); }
+function closeQuizSheet() { $('quizSheet').classList.remove('on'); document.body.classList.remove('in-quiz'); if (QUIZ) { clearTimeout(QUIZ.timer); clearInterval(QUIZ.iv); } }
+
+function renderQ() {
+  const q = QUIZ.items[QUIZ.i];
+  const total = QUIZ.items.length;
+  $('qFill').style.width = Math.round((QUIZ.i + 1) / total * 100) + '%';
+  $('qStep').textContent = (QUIZ.i + 1) + '/' + total;
+  const lead = leadCookie();
+  const hearts = heartsNow();
+
+  const optsHtml = q.opts.map(function (o, idx) {
+    return '<button class="opt" data-opt="' + idx + '"><span class="num">' + (idx + 1) + '</span><span class="ov">' + o + '</span></button>';
+  }).join('');
+
+  $('qBody').innerHTML =
+    '<div class="qcard">' +
+      '<div class="qtopic">' + q.topic + ' · ' + (q.lv === 1 ? '기본' : q.lv === 2 ? '보통' : '도전') + '</div>' +
+      '<div class="qtext">' + q.q + '</div>' +
+      (q.vis ? '<div class="qvis">' + q.vis + '</div>' : '') +
+    '</div>' +
+    '<div class="opts" id="optWrap">' + optsHtml + '</div>' +
+    '<div id="hintSlot"></div>' +
+    '<div class="coach" id="coachBox"><img src="' + lead.head + '" alt=""><div><div class="c-n">' + esc(lead.ko) + ' 코치</div>' +
+      '<div class="c-t" id="coachTxt">천천히 읽고 골라 봐. 틀려도 괜찮아!</div></div></div>' +
+    '<div style="height:2px"></div>';
+  $('qFoot').innerHTML =
+    '<button class="btn btn-ghost" id="hintBtn">💡 힌트</button>' +
+    '<button class="btn btn-ghost" id="retryBtn" style="display:none">🔄 다시</button>' +
+    '<button class="btn btn-primary" id="nextBtn" disabled>다음 문제 →</button>';
+
+  // 이벤트
+  document.querySelectorAll('#optWrap .opt').forEach(function (b) {
+    b.addEventListener('click', function () { pickOpt(+b.getAttribute('data-opt')); });
+  });
+  $('hintBtn').addEventListener('click', showHint);
+  $('nextBtn').addEventListener('click', function () {
+    if ($('nextBtn').disabled) return;
+    clearTimeout(QUIZ.timer); clearInterval(QUIZ.iv); nextQ();
+  });
+  $('retryBtn').addEventListener('click', doRetry);
+  $('qBody').scrollTop = 0;
+}
+
+function showHint() {
+  const q = QUIZ.items[QUIZ.i];
+  if ($('hintSlot').innerHTML) { $('hintSlot').innerHTML = ''; return; }
+  $('hintSlot').innerHTML = '<div class="hintbox" style="margin-top:2px">💡 <b>힌트</b> · ' + q.hint + '</div>';
+  beep(660, 0.08, 'sine', 0.04);
+}
+
+function pickOpt(idx) {
+  if (!QUIZ || QUIZ.locked) return;
+  const q = QUIZ.items[QUIZ.i];
+  const btns = document.querySelectorAll('#optWrap .opt');
+  if (!btns.length) return;
+  if (idx === q.a) {
+    QUIZ.locked = true;
+    btns[idx].classList.add('correct');
+    const isRetry = QUIZ.retry;
+    if (isRetry) { QUIZ.right++; QUIZ.retries++; state.wrong = state.wrong.filter(function (w) { return !(w.skill === q.skill && w.seed === q.seed); }); }
+    else { QUIZ.right++; }
+    QUIZ.wrongStreak = 0;
+    state.daily.solved++;
+    state.stats.solved++;
+    state.stats.correct++;
+    if (!state.skillStats) state.skillStats = {};
+    const ss = state.skillStats[q.skill] || { r: 0, w: 0 };
+    ss.r++; state.skillStats[q.skill] = ss;
+    addCoin(isRetry ? 7 : 5);
+    addXp((isRetry ? 6 : 10) * (state.boost > 0 ? 2 : 1));
+    save();
+    sfxOk();
+    const box = $('coachBox');
+    box.className = 'coach ok';
+    $('coachTxt').innerHTML = '<b>정답 포인트!</b> ' + q.why;
+    ['hintBtn', 'retryBtn'].forEach(function (id) { const e = $(id); if (e) e.style.display = 'none'; });
+    $('nextBtn').disabled = false;
+    $('nextBtn').textContent = '다음 문제 →';
+    autoNext(3000);
+  } else {
+    btns[idx].classList.add('wrong');
+    QUIZ.wrongStreak++;
+    if (!QUIZ.retry) {
+      QUIZ.wrongCount++;
+      if (!state.skillStats) state.skillStats = {};
+      const sw = state.skillStats[q.skill] || { r: 0, w: 0 };
+      sw.w++; state.skillStats[q.skill] = sw;
+      const exists = state.wrong.some(function (w) { return w.skill === q.skill && w.seed === q.seed; });
+      if (!exists) state.wrong.unshift({ skill: q.skill, seed: q.seed, lv: q.lv, t: Date.now() });
+      if (state.wrong.length > 40) state.wrong.length = 40;
+      save();
+    }
+    sfxNo();
+    const box = $('coachBox');
+    box.className = 'coach no';
+    if (QUIZ.retry) {
+      QUIZ.locked = true;
+      btns[q.a].classList.add('correct');
+      btns[idx].classList.remove('wrong');
+      $('coachTxt').innerHTML = '<b>정답은 이거야!</b> ' + q.why;
+      $('retryBtn').style.display = 'none';
+      $('nextBtn').disabled = false;
+      $('nextBtn').textContent = '다음 문제 →';
+      $('hintBtn').disabled = true;
+    } else {
+      $('coachTxt').innerHTML = '<b>아쉽다!</b> ' + q.why + '<br><span style="color:var(--ink3);font-size:12px">힌트를 보고 한 번 더 풀어 봐. 하트는 그대로야!</span>';
+      $('retryBtn').style.display = '';
+      $('nextBtn').disabled = false;
+      $('nextBtn').textContent = '건너뛰기 →';
+    }
+  }
+}
+function doRetry() {
+  const q = QUIZ.items[QUIZ.i];
+  const btns = document.querySelectorAll('#optWrap .opt');
+  QUIZ.retry = true; QUIZ.locked = false;
+  btns.forEach(function (b, i) {
+    b.classList.remove('wrong');
+    if (i !== q.a) { b.classList.add('dim'); }
+  });
+  // 오답 보기 두 개 숨기기
+  let hidden = 0;
+  btns.forEach(function (b, i) {
+    if (i !== q.a && hidden < 2) { b.style.visibility = 'hidden'; hidden++; }
+  });
+  $('hintSlot').innerHTML = '<div class="hintbox" style="margin-top:2px">💡 <b>힌트</b> · ' + q.hint + '</div>';
+  $('retryBtn').style.display = 'none';
+  $('nextBtn').disabled = true;
+  $('nextBtn').textContent = '다음 문제 →';
+  $('coachTxt').innerHTML = '두 개를 지웠어! 남은 보기 중에서 다시 골라 봐.';
+  $('coachBox').className = 'coach';
+}
+function autoNext(ms) {
+  clearTimeout(QUIZ.timer); clearInterval(QUIZ.iv);
+  const t = $('nextBtn');
+  let left = Math.ceil(ms / 1000);
+  if (t) { t.disabled = false; t.textContent = left + '초 뒤 다음 문제 →'; }
+  QUIZ.iv = setInterval(function () {
+    left--;
+    const e = $('nextBtn');
+    if (e) e.textContent = (left > 0 ? left + '초 뒤 다음 문제 →' : '다음 문제 →');
+  }, 1000);
+  QUIZ.timer = setTimeout(function () { clearInterval(QUIZ.iv); nextQ(); }, ms);
+}
+function nextQ() {
+  QUIZ.i++;
+  QUIZ.locked = false; QUIZ.retry = false; QUIZ.hintShown = false;
+  if (QUIZ.i >= QUIZ.items.length) finishQuiz();
+  else renderQ();
+}
+
+function finishQuiz() {
+  const total = QUIZ.items.length;
+  const right = QUIZ.right;
+  const perfect = QUIZ.wrongCount === 0;
+  const isReview = QUIZ.mode === 'review';
+  const coins = 30 + (perfect ? 50 : 0);
+  const tickets = isReview ? (perfect ? 3 : 2) : (perfect ? 2 : 1);
+  state.coins += coins;
+  state.tickets += tickets;
+  state.stats.stages++;
+  if (perfect) state.stats.perfect++;
+  if (state.boost > 0) state.boost--;
+  addXp(30 + (perfect ? 40 : 0));
+
+  let lvlTxt = '';
+  if (!isReview) {
+    const m = state.mastery[QUIZ.stage.id] || { lvl: 0, right: 0, wrong: 0, plays: 0 };
+    m.plays++; m.right += right; m.wrong += QUIZ.wrongCount;
+    const ratio = right / total;
+    if (ratio >= 0.84) m.lvl = Math.min(3, (m.lvl || 0) + 1);
+    else if (ratio <= 0.34) m.lvl = Math.max(0, (m.lvl || 0) - 1);
+    state.mastery[QUIZ.stage.id] = m;
+    lvlTxt = '숙련도 ' + m.lvl + '/3';
+  }
+  save();
+  renderHeader();
+
+  const emoji = perfect ? '🏆' : right >= total * 0.7 ? '🎉' : right >= total * 0.4 ? '💪' : '🌱';
+  const title = perfect ? '완벽해! 오븐이 반짝반짝!' : right >= total * 0.7 ? '아주 잘했어!' : right >= total * 0.4 ? '좋아, 절반 넘었어!' : '괜찮아, 하나씩 가자!';
+  $('qFill').style.width = '100%';
+  const lead = leadCookie();
+  $('qBody').innerHTML =
+    '<div class="result">' +
+      '<div style="display:flex;justify-content:center;margin-bottom:2px">' + art(lead, { size: 96, full: true }) + '</div>' +
+      '<div class="r-t">' + emoji + ' ' + title + '</div>' +
+      '<div class="r-s">' + esc(QUIZ.stage.name) + ' · ' + (isReview ? '오답 복습' : lvlTxt) + '</div>' +
+      '<div class="rgrid">' +
+        '<div class="rg"><b>' + right + '/' + total + '</b><span>정답</span></div>' +
+        '<div class="rg"><b>' + QUIZ.wrongCount + '</b><span>틀린 수</span></div>' +
+        '<div class="rg"><b>' + QUIZ.retries + '</b><span>다시 풀어 맞힘</span></div>' +
+      '</div>' +
+      '<div style="background:#fff8ee;border:2px solid var(--line);border-radius:14px;padding:11px;font-size:13px;font-weight:800;color:var(--ink2);text-align:left;line-height:1.7">' +
+        '🍬 코인 +' + coins + ' · 🎟️ 티켓 +' + tickets + ' · ⭐ XP +' + (30 + (perfect ? 40 : 0)) +
+        (state.boost > 0 ? '<br><span style="color:var(--caramel-d)">⏫ 부스트 남은 판: ' + state.boost + '</span>' : '') +
+      '</div>' +
+      '<div style="font-size:11.5px;font-weight:800;color:var(--ink3);margin-top:10px">' +
+        (QUIZ.wrongCount ? '틀린 문제는 🔮 어둠마녀의 오븐에 모였어요. 다음에 다시 풀어 봐!' : '오답 없이 깔끔하게 끝났어! 정말 대단해.') +
+      '</div>' +
+    '</div>';
+  $('qFoot').innerHTML =
+    '<button class="btn btn-ghost" data-close-quiz="1" style="flex:1">홈으로</button>' +
+    (isReview
+      ? '<button class="btn btn-primary" data-again-review="1" style="flex:1">한 번 더</button>'
+      : '<button class="btn btn-primary" data-again-stage="' + QUIZ.stage.id + '" style="flex:1">한 번 더</button>');
+  if (perfect) { confetti(34); sfxWin(); } else sfxOk();
+  renderHome();
+}
+
+/* ---------------- 모달 ---------------- */
+function openModal(html) {
+  $('modal').innerHTML = html;
+  $('mask').classList.add('on');
+}
+function closeModal() { $('mask').classList.remove('on'); }
+
+/* ---------------- 탭 ---------------- */
+let TAB = 'home';
+function setTab(t) {
+  TAB = t;
+  document.querySelectorAll('.tabpage').forEach(function (p) { p.classList.toggle('on', p.id === 'page-' + t); });
+  document.querySelectorAll('#tabbar .tb').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === t); });
+  if (t === 'home') renderHome();
+  if (t === 'gacha') renderGacha();
+  if (t === 'shop') renderShop();
+  if (t === 'codex') renderCodex();
+  if (t === 'skin') renderSkin();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------------- 이벤트 ---------------- */
+function bindEvents() {
+  document.addEventListener('click', function (ev) {
+    const t = ev.target;
+    const hit = function (sel) { return t.closest ? t.closest(sel) : null; };
+
+    const tabBtn = hit('[data-tab]');
+    if (tabBtn) { setTab(tabBtn.getAttribute('data-tab')); return; }
+
+    const stg = hit('[data-stage]');
+    if (stg) { openStageIntro(stg.getAttribute('data-stage')); return; }
+
+    const start = hit('[data-start]');
+    if (start) { startStage(start.getAttribute('data-start')); return; }
+
+    const pack = hit('[data-pack]');
+    if (pack) { SEL_PACK = pack.getAttribute('data-pack'); renderGacha(); return; }
+
+    const buyBtn = hit('[data-buy]');
+    if (buyBtn) { buy(buyBtn.getAttribute('data-buy')); return; }
+
+    const buySkin = hit('[data-buyskin]');
+    if (buySkin) { buy('skin:' + buySkin.getAttribute('data-buyskin')); if (document.querySelector('.mask.on')) { closeModal(); } return; }
+
+    const dex = hit('[data-dex]');
+    if (dex) { DEX_FILTER = dex.getAttribute('data-dex'); renderCodex(); return; }
+
+    const ck = hit('[data-cookie]');
+    if (ck) { openCookie(ck.getAttribute('data-cookie')); return; }
+
+    const setLead = hit('[data-setlead]');
+    if (setLead) { state.lead = setLead.getAttribute('data-setlead'); save(); closeModal(); renderHome(); renderCodex(); renderSkin(); toast('⭐ 대표 쿠키를 바꿨어요!'); return; }
+
+    const openSkin = hit('[data-openskin]');
+    if (openSkin) { openSkinPicker(openSkin.getAttribute('data-openskin')); return; }
+
+    const wear = hit('[data-wear]');
+    if (wear) {
+      const p = wear.getAttribute('data-wear').split('|');
+      state.equip[p[0]] = p[1]; save(); closeModal();
+      if (p[0] === state.lead) renderHome();
+      renderSkin(); renderCodex();
+      toast('👗 ' + SKIN_BY_ID[p[1]].name + ' 착용!'); sfxOk(); return;
+    }
+
+    const equip = hit('[data-equip]');
+    if (equip) {
+      const sid = equip.getAttribute('data-equip');
+      state.equip[state.lead] = sid; save(); renderSkin(); renderHome();
+      toast('👗 ' + SKIN_BY_ID[sid].name + ' 착용!'); sfxOk(); return;
+    }
+
+    if (hit('[data-close]') || t.id === 'mask') { closeModal(); return; }
+
+    const again = hit('[data-again]');
+    if (again) { closeModal(); doPull(again.getAttribute('data-again'), 1); return; }
+
+    const againStage = hit('[data-again-stage]');
+    if (againStage) { closeQuizSheet(); startStage(againStage.getAttribute('data-again-stage')); return; }
+
+    if (hit('[data-again-review]')) { closeQuizSheet(); startReview(); return; }
+
+    if (hit('[data-close-quiz]')) { closeQuizSheet(); setTab('home'); return; }
+
+    const shopSel = hit('[data-shop]');
+    if (shopSel) { SHOP_TAB = shopSel.getAttribute('data-shop'); renderShop(); return; }
+
+    if (t.id === 'qClose' || (t.closest && t.closest('#qClose'))) {
+      closeQuizSheet(); return;
+    }
+  });
+
+  $('tabbar').addEventListener('click', function (ev) {
+    const b = ev.target.closest('.tb');
+    if (b) setTab(b.getAttribute('data-tab'));
+  });
+
+  $('freePull').addEventListener('click', function () {
+    if (state.daily.free >= 1) return;
+    doPull('sweet', 1, true);
+  });
+  $('pull1').addEventListener('click', function () { doPull(SEL_PACK, 1); });
+  $('pull10').addEventListener('click', function () { doPull(SEL_PACK, 10); });
+
+  $('goalClaim').addEventListener('click', function () {
+    if (state.daily.goalClaimed || state.daily.solved < GOAL_N) return;
+    state.daily.goalClaimed = true;
+    state.tickets += 2; state.coins += 100;
+    save(); renderHeader(); renderHome(); confetti(26); sfxWin();
+    toast('🎁 오늘의 목표 완료! 만능 커터 2장 + 코인 100');
+  });
+
+  $('ovenBanner').addEventListener('click', function () {
+    if (!state.wrong.length) { toast('지금은 복습할 문제가 없어요. 스테이지를 풀면 자동으로 모여요!'); return; }
+    startReview();
+  });
+
+  document.addEventListener('click', function (ev) {
+    if (ev.target && ev.target.id === 'soundBtn') {
+      state.sound = !state.sound; save(); renderHome();
+      toast(state.sound ? '🔊 소리 켜짐' : '🔇 소리 꺼짐');
+    }
+  });
+
+  // 하트 자동 회복 표시
+  setInterval(function () {
+    if (TAB === 'home') {
+      const before = heartsNow();
+      renderHeader();
+      const e = document.querySelector('#heroBox .hero-meta');
+      if (e) { /* 가벼운 갱신은 생략 */ }
+    }
+  }, 60000);
+}
+
+/* ---------------- 첫 실행 ---------------- */
+function welcome() {
+  if (state.welcome) return;
+  state.welcome = true;
+  state.tickets += 3; state.coins += 300;
+  save();
+  openModal(
+    '<div class="modal-h"><div class="modal-t">🍪 오븐에 오신 걸 환영해요!</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<div style="text-align:center;font-size:52px;line-height:1">🍪✨</div>' +
+    '<div style="font-size:13.5px;font-weight:800;color:var(--ink2);line-height:1.7;margin-top:8px">' +
+      '안녕! 나는 쿠키런 킹덤 수학 퀘스트야.<br>스테이지를 풀면 코인과 티켓이 쌓이고, 티켓으로 쿠키를 뽑을 수 있어.<br>' +
+      '<b style="color:var(--pink-d)">틀려도 하트가 줄지 않아!</b> 천천히 다시 풀면 돼.' +
+    '</div>' +
+    '<div style="background:#fff8ee;border:2px solid var(--line);border-radius:14px;padding:11px;margin-top:12px;font-size:13px;font-weight:900;text-align:center">' +
+      '🎁 첫 선물 · 🎟️ 티켓 3장 + 🍬 코인 300' +
+    '</div>' +
+    '<button class="btn btn-primary btn-full" style="margin-top:12px" data-close="1">좋아, 시작할게!</button>'
+  );
+}
+
+/* ---------------- 시작 ---------------- */
+function init() {
+  load();
+  bindEvents();
+  renderHeader();
+  renderHome();
+  renderGacha();
+  renderShop();
+  renderCodex();
+  renderSkin();
+  if (!state.welcome) setTimeout(welcome, 380);
+  // 디버그/테스트용
+  window.MQ = {
+    get state() { return state; },
+    save: save, renderHome: renderHome, renderGacha: renderGacha, renderShop: renderShop,
+    renderCodex: renderCodex, renderSkin: renderSkin, setTab: setTab,
+    startStage: startStage, pickOpt: pickOpt, nextQ: nextQ, finishQuiz: finishQuiz,
+    get quiz() { return QUIZ; }, closeQuiz: closeQuizSheet, buy: buy, doPull: doPull,
+    openCookie: openCookie, startReview: startReview, closeModal: closeModal, renderHeader: renderHeader,
+    makeQuestion: makeQuestion, SKILLS: SKILLS, STAGES: STAGES, COOKIES: COOKIES,
+    setState: function (s) { state = s; save(); renderHeader(); renderHome(); }
+  };
+}
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>
