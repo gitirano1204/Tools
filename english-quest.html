@@ -1844,6 +1844,10 @@ function dailyCount() {
 
 /* ---------- 화면 렌더 ---------- */
 let lastShownLv = null;
+let pendingLevelUp = null; /* 퀴즈 중에 오른 레벨은 퀴즈를 나갈 때 축하 카드로 보여준다 */
+function levelUpText(p) {
+  return ['🎉 Lv.' + p.lv + ' 달성!', p.title + (p.nextTitle ? ' · 다음 칭호 ' + p.nextTitle + '까지 ' + p.left + ' XP' : ' · 최고 칭호! 🏆')];
+}
 function renderTop() {
   const li = levelInfo(state.xp);
   const lvEl = document.getElementById('lvNum');
@@ -1851,7 +1855,16 @@ function renderTop() {
   if (lastShownLv !== null && li.lv > lastShownLv) {
     const pill = document.getElementById('xpPill');
     if (pill) { pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
-    celebrate('🎉 Lv.' + li.lv + ' 달성!', li.title + (li.nextTitle ? ' · 다음 칭호 ' + li.nextTitle + '까지 ' + li.left + ' XP' : ' · 최고 칭호! 🏆'));
+    const p = { lv: li.lv, title: li.title, nextTitle: li.nextTitle, left: li.left };
+    if (quiz) pendingLevelUp = p;
+    else {
+      /* 다른 축하 배너(출석 도장 등)가 먼저 뜨는 경우가 있어 잠깐 뒤에 겹침을 확인하고 띄운다 */
+      setTimeout(() => {
+        const layer = document.getElementById('fxLayer');
+        const showLv = () => { const t = levelUpText(p); celebrate(t[0], t[1]); };
+        if (layer && layer.querySelector('.celebrate')) setTimeout(showLv, 2300); else showLv();
+      }, 80);
+    }
   }
   lastShownLv = li.lv;
   const hEl = document.getElementById('heartNum');
@@ -2198,6 +2211,7 @@ function exitQuiz() {
   document.getElementById('screenQuiz').style.display = 'none';
   document.getElementById('screenHome').style.display = 'block';
   renderAll();
+  if (pendingLevelUp) { const t = levelUpText(pendingLevelUp); pendingLevelUp = null; celebrate(t[0], t[1]); }
 }
 
 function tailHTML(isSpeed) {
