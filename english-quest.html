@@ -252,6 +252,9 @@
     .progress-wrap { flex: 1; height: 14px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
     .progress-bar { height: 100%; background: var(--green); width: 0%; transition: width .25s ease; border-radius: 999px; }
     .stat-pill.xp-live { background: #fffbeb; color: #b45309; font-size: 11px; padding: 4px 6px; }
+    .stat-pill.xp-live #quizXpNum { font-size: 12.5px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .stat-pill.lv-pill { background: #eef2ff; color: #4338ca; border: 1.5px solid #c7d2fe; padding: 3px 8px; }
+    .stat-pill.lv-pill #lvNum { font-size: 13.5px; font-weight: 900; }
     .combo-pill {
       display: inline-block; background: linear-gradient(135deg, #ff9600, #ff5e00);
       color: #fff; font-weight: 900; font-size: 12px; padding: 4px 10px;
@@ -772,7 +775,7 @@
     <div class="stats">
       <button class="stat-pill coach-mini" id="coachMiniBtn" onclick="openCoachModal()" title="코치 바꾸기">🧡</button>
       <div class="stat-pill clickable" id="soundBtn" onclick="toggleSound()">🔊</div>
-      <div class="stat-pill" id="xpPill">⚡ <span id="xpNum">0</span></div>
+      <button class="stat-pill clickable lv-pill" id="xpPill" onclick="xpPillTap()" title="내 레벨 · XP 보기"><span>⭐ Lv.<span id="lvNum">1</span></span></button>
       <div class="stat-pill clickable" onclick="refillHearts()" title="하트 충전">❤️ <span id="heartNum">5</span></div>
     </div>
   </header>
@@ -806,7 +809,7 @@
     <div class="quiz-head">
       <button class="close-btn" onclick="exitQuiz()">✕</button>
       <div class="progress-wrap"><div class="progress-bar" id="quizProgress"></div></div>
-      <div class="stat-pill xp-live">⚡ <span id="quizXpNum">0</span></div>
+      <div class="stat-pill xp-live" id="quizXpPill" title="이번 판에서 얻은 XP"><span>⚡ <span id="quizXpNum">+0</span> XP</span></div>
       <div class="stat-pill" id="quizRightStat">❤️ <span id="quizHearts">5</span></div>
     </div>
     <div id="quizBody"></div>
@@ -1603,6 +1606,14 @@ function refillHearts() {
   }
   toast('❤️ 하트 5개 충전 완료!');
 }
+function xpPillTap() {
+  playTone('tap');
+  const li = levelInfo(state.xp);
+  toast('⭐ Lv.' + li.lv + ' ' + li.title + ' · ' + state.xp + ' XP' +
+    (li.nextTitle ? ' (다음 칭호까지 ' + li.left + ' XP)' : ' · 최고 칭호! 🏆'));
+  const hud = document.getElementById('hud');
+  if (hud && hud.scrollIntoView) hud.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function speakEN(txt) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
@@ -1832,9 +1843,17 @@ function dailyCount() {
 }
 
 /* ---------- 화면 렌더 ---------- */
+let lastShownLv = null;
 function renderTop() {
-  const xpEl = document.getElementById('xpNum');
-  if (xpEl) xpEl.textContent = state.xp;
+  const li = levelInfo(state.xp);
+  const lvEl = document.getElementById('lvNum');
+  if (lvEl) lvEl.textContent = li.lv;
+  if (lastShownLv !== null && li.lv > lastShownLv) {
+    const pill = document.getElementById('xpPill');
+    if (pill) { pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
+    celebrate('🎉 Lv.' + li.lv + ' 달성!', li.title + (li.nextTitle ? ' · 다음 칭호 ' + li.nextTitle + '까지 ' + li.left + ' XP' : ' · 최고 칭호! 🏆'));
+  }
+  lastShownLv = li.lv;
   const hEl = document.getElementById('heartNum');
   if (hEl) hEl.textContent = state.hearts;
   const sEl = document.getElementById('soundBtn');
@@ -2167,7 +2186,7 @@ function clearAuto() {
 }
 function syncQuizStats() {
   const x = document.getElementById('quizXpNum');
-  if (x) x.textContent = state.xp;
+  if (x) x.textContent = '+' + (quiz ? Math.max(0, state.xp - (quiz.xpStart || 0)) : 0);
   const h = document.getElementById('quizHearts');
   if (h) h.textContent = state.hearts;
 }
@@ -2341,6 +2360,8 @@ function submitQ() {
     if (quiz.combo >= 3) setTimeout(() => floatFX(quiz.combo + ' COMBO!', 'combo'), 120);
     const pill = document.getElementById('xpPill');
     if (pill) { pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
+    const qPill = document.getElementById('quizXpPill');
+    if (qPill) { qPill.classList.remove('bump'); void qPill.offsetWidth; qPill.classList.add('bump'); }
   } else {
     playTone('bad');
     quiz.combo = 0;
