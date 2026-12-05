@@ -207,34 +207,6 @@ body.in-quiz .rail{display:none}
   background:rgba(212,175,55,.06); font-size:13px; color:#ddd3bd}
 .res-btns{display:grid; gap:9px}
 
-/* codex */
-.codex{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
-@media (min-width:560px){ .codex{grid-template-columns:repeat(3,1fr)} }
-@media (min-width:1000px){ .codex{grid-template-columns:repeat(3,1fr)} }
-.cx{border:1px solid var(--line); border-radius:13px; background:linear-gradient(165deg,#171822,#111219);
-  padding:12px 10px 11px; text-align:center; cursor:pointer; position:relative; overflow:hidden;
-  color:inherit; font:inherit; transition:border-color .2s, transform .2s}
-.cx:active{transform:scale(.985)}
-.cx.open{border-color:rgba(212,175,55,.34)}
-.cx.open:hover{border-color:rgba(212,175,55,.6)}
-.cx.fresh{animation:freshglow 1.8s ease-out 2}
-@keyframes freshglow{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}45%{box-shadow:0 0 22px -4px rgba(212,175,55,.55)}}
-.cx-img{width:100%;height:62px;object-fit:cover;border-radius:8px;display:block}
-.cx-art{display:block; height:66px; position:relative; color:var(--gold); margin-bottom:6px}
-.cx-art svg{width:62px;height:62px;display:block;margin:2px auto 0;filter:drop-shadow(0 0 8px rgba(212,175,55,.22))}
-.cx.lock .cx-art{color:#3c3d49}
-.cx.lock .cx-art svg{filter:none}
-.cx-g{position:absolute; top:8px; right:8px; font-family:var(--mono); font-size:9px; letter-spacing:.06em;
-  padding:2px 5px; border-radius:4px; color:var(--gold); border:1px solid rgba(212,175,55,.34); background:rgba(13,13,17,.7)}
-.cx-g.S{color:#1a1508; background:linear-gradient(180deg,#f0c969,#c9a233); border-color:transparent}
-.cx-g.A{color:#f0d9a8; border-color:rgba(212,175,55,.5)}
-.cx-g.B{color:#a9a394}
-.cx-n{display:block; font-family:var(--title); font-size:12.6px; line-height:1.35; margin:0; font-weight:500}
-.cx.lock .cx-n{color:#5f5a52}
-.cx-s{display:block; font-family:var(--mono); font-size:8.5px; letter-spacing:.05em; color:#6f6a5f; margin-top:3px}
-.cx-cond{display:block; font-size:10px; color:#7d776c; margin-top:6px; line-height:1.4}
-.cx-cnt{font-family:var(--mono); font-size:10px; color:var(--gold-dim); margin-top:2px}
-
 /* dial */
 .dial-wrap{border:1px solid var(--line); border-radius:16px; background:
   radial-gradient(70% 70% at 50% 40%, rgba(212,175,55,.07), transparent 70%), linear-gradient(170deg,#171822,#0f1016);
