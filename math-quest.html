@@ -460,7 +460,7 @@ img{display:block}
       <span class="b-e">🔮</span>
       <span>
         <span class="b-t">어둠마녀의 오븐</span>
-        <span class="b-d" style="display:block">틀린 문제만 모아 다시 푸는 복습 스테이지</span>
+        <span class="b-d" style="display:block">틀린 문제만 모아 다시 푸는 복습 스테이지 (최대 20문제)</span>
       </span>
       <span class="b-n" id="ovenCount">0문제</span>
     </button>
@@ -521,7 +521,8 @@ img{display:block}
       <div class="sec-h" style="margin:0 0 6px"><div class="sec-t" style="font-size:14px">🍬 코인 모으는 법</div></div>
       <div class="mini-stat"><span>문제 정답</span><b>+5</b></div>
       <div class="mini-stat"><span>다시 풀어서 정답</span><b>+7</b></div>
-      <div class="mini-stat"><span>스테이지 완료</span><b>+30 (만점 +50)</b></div>
+      <div class="mini-stat"><span>스테이지 완료</span><b>+40 · 정답 1개당 +3</b></div>
+      <div class="mini-stat"><span>만점 보너스</span><b>+40 · 티켓 +2</b></div>
       <div class="mini-stat"><span>하루 목표 달성</span><b>+100 · 티켓 2장</b></div>
       <div class="mini-stat"><span>중복 쿠키</span><b>등급별 코인</b></div>
     </div>
@@ -569,7 +570,7 @@ img{display:block}
   <div class="qhead">
     <button class="qclose" id="qClose">✕</button>
     <div class="qprog"><i id="qFill" style="width:0%"></i></div>
-    <div class="qstep" id="qStep">1/6</div>
+    <div class="qstep" id="qStep">1/20</div>
   </div>
   <div class="qbody" id="qBody"></div>
   <div class="qfoot" id="qFoot"></div>
@@ -797,6 +798,15 @@ function shuffle(R, arr) {
 }
 function gcd(a, b) { while (b) { const t = a % b; a = b; b = t; } return a; }
 function lcm(a, b) { return a * b / gcd(a, b); }
+function isPrimeNum(n) {
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+  return true;
+}
+function smallestFactor(n) {
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return i;
+  return n;
+}
 function fr(n, d) {
   if (d === 1) return String(n);
   return '<span class="frac"><span class="num2">' + n + '</span><span class="den2">' + d + '</span></span>';
@@ -805,6 +815,15 @@ function mix(w, n, d) { return '<span class="mixednum">' + w + fr(n, d) + '</spa
 function fmt1(x) { return (Math.round(x * 10) / 10).toString(); }
 function fmt2(x) { return (Math.round(x * 100) / 100).toString(); }
 function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+/* 숫자 뒤 조사: 14는 / 31은, 6으로 / 3으로 */
+function korEun(n) { return [0, 1, 3, 6, 7, 8].indexOf(Math.abs(n) % 10) > -1 ? '은' : '는'; }
+function korRo(n) { return [0, 3, 6].indexOf(Math.abs(n) % 10) > -1 ? '으로' : '로'; }
+function hasBatchim(s) {
+  const t = String(s);
+  const c = t.charCodeAt(t.length - 1);
+  return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 !== 0 : false;
+}
+function korWa(s) { return hasBatchim(s) ? '과' : '와'; }
 
 /* 정답+오답 보기를 섞어 4지선다로 */
 function opt(R, correct, wrongs) {
@@ -814,12 +833,16 @@ function opt(R, correct, wrongs) {
     if (out.indexOf(w) === -1) out.push(w);
   }
   let guard = 0;
-  while (out.length < 4 && guard++ < 40) {
+  const unitMatch = String(correct).match(/(cm²|cm|원|개|°|%)\s*$/);
+  const unit = unitMatch ? unitMatch[1] : '';
+  const numeric = /^-?[\d,]+(\.\d+)?\s*(cm²|cm|원|개|°|%)?$/.test(String(correct));
+  while (numeric && out.length < 4 && guard++ < 40) {
     const c = String(correct).replace(/[^0-9.-]/g, '');
     const base = parseFloat(c);
     if (!isNaN(base)) {
       const delta = R.pick([1, 2, 3, 5, 10, 20, 100]) * (R.chance(0.5) ? 1 : -1);
-      const cand = String(Math.round((base + delta) * 100) / 100);
+      const val = Math.max(1, Math.round((base + delta) * 100) / 100);
+      const cand = String(val) + unit;
       if (out.indexOf(cand) === -1) out.push(cand);
     } else if (out.indexOf('없음') === -1) out.push('없음');
     else break;
@@ -1031,9 +1054,18 @@ const SKILLS = {
   /* ---- 2. 약수와 배수 ---- */
   divisor: {
     name: '약수', fn: function (R, lv) {
-      const n = R.pick(lv <= 1 ? [8, 10, 12, 15, 16, 18, 20] : lv === 2 ? [18, 20, 24, 28, 30] : [24, 28, 32, 36, 40, 45]);
+      const n = R.pick(lv <= 1 ? [6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21] : lv === 2 ? [18, 20, 22, 24, 26, 27, 28, 30, 32, 33, 34, 35] : [24, 28, 32, 36, 40, 42, 45, 48, 50, 54, 56, 60]);
       const divs = [];
       for (let i = 1; i <= n; i++) if (n % i === 0) divs.push(i);
+      if (lv >= 2 && R.chance(0.35)) {
+        const cnt = divs.length;
+        const o = opt(R, cnt + '개', [(cnt + 1) + '개', (cnt - 1) + '개', Math.round(n / 2) + '개', (cnt + 2) + '개']);
+        return {
+          q: n + '의 약수는 모두 몇 개일까요?', opts: o.opts, a: o.a,
+          hint: '1부터 ' + n + '까지 하나씩 나눠 보고, 나누어떨어지는 수를 세어 봐요.',
+          why: n + '의 약수는 ' + divs.join(', ') + '. 그래서 모두 ' + cnt + '개예요.'
+        };
+      }
       const ans = divs.join(', ');
       const wrongs = [
         divs.filter(function (d) { return d !== n; }).concat([n + 1]).join(', '),
@@ -1054,14 +1086,33 @@ const SKILLS = {
   multiple: {
     name: '배수', fn: function (R, lv) {
       const k = R.int(3, 9);
+      if (R.chance(0.3)) {
+        const limit = R.pick([30, 40, 50, 60, 80, 100]);
+        const cnt = Math.floor(limit / k);
+        const o = opt(R, cnt + '개', [(cnt + 1) + '개', (cnt - 1) + '개', (cnt + 2) + '개', limit + '개']);
+        return {
+          q: '1부터 ' + limit + '까지 자연수 중 ' + k + '의 배수는 모두 몇 개일까요?', opts: o.opts, a: o.a,
+          hint: limit + '을 ' + k + '로 나눠 보면 몇 개인지 알 수 있어요.',
+          why: k + '의 배수는 ' + k + ', ' + k * 2 + ', ' + k * 3 + '… ' + (k * cnt) + '까지 있어요. ' + limit + ' ÷ ' + k + ' = ' + cnt + ' 이므로 ' + cnt + '개예요.'
+        };
+      }
       if (lv <= 1 || R.chance(0.5)) {
         const right = k * R.int(3, 9);
+        if (R.chance(0.35)) {
+          const not = right + 1;
+          const arr = shuffle(R, [right, right + k, right + 2 * k, not].map(String));
+          return {
+            q: '다음 중 ' + k + '의 배수가 아닌 것은?', opts: arr, a: arr.indexOf(String(not)),
+            hint: k + '의 배수는 ' + k + '씩 커지는 수예요. ' + k + '로 나누어떨어지는지 봐요.',
+            why: '배수인 수: ' + right + ', ' + (right + k) + ', ' + (right + 2 * k) + '. ' + not + korEun(not) + ' ' + k + korRo(k) + ' 나누면 나머지가 생겨서 배수가 아니에요.'
+          };
+        }
         const wrongs = [right + 1, right - 1, right + 2, right + 3].map(String);
         const o = opt(R, String(right), wrongs);
         return {
           q: '다음 중 ' + k + '의 배수는?', opts: o.opts, a: o.a,
           hint: k + '의 배수는 ' + k + ', ' + k * 2 + ', ' + k * 3 + '… 처럼 ' + k + '씩 커져요.',
-          why: k + ' × ' + (right / k) + ' = ' + right + '이므로 ' + right + '은 ' + k + '의 배수예요. 나머지 수는 ' + k + '로 나누면 나머지가 생겨요.'
+          why: k + ' × ' + (right / k) + ' = ' + right + '이므로 ' + right + korEun(right) + ' ' + k + '의 배수예요. 나머지 수는 ' + k + korRo(k) + ' 나누면 나머지가 생겨요.'
         };
       }
       const nth = R.int(4, 8);
@@ -1076,12 +1127,23 @@ const SKILLS = {
   },
   prime: {
     name: '소수', fn: function (R, lv) {
-      const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43];
+      const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59];
       const p = R.pick(primes);
+      if (R.chance(0.4)) {
+        let c = p + 2;
+        while (isPrimeNum(c)) c++;
+        const wrongs = shuffle(R, primes.filter(function (x) { return x !== c; })).slice(0, 3).map(String);
+        const arr = shuffle(R, wrongs.concat([String(c)]));
+        const f = smallestFactor(c);
+        return {
+          q: '다음 중 소수가 아닌 것은?', opts: arr, a: arr.indexOf(String(c)),
+          hint: '소수는 1과 자기 자신만으로 나누어지는 수예요. 4, 6, 9처럼 다른 수로도 나누어지면 소수가 아니에요!',
+          why: c + ' = ' + f + ' × ' + (c / f) + ' 이므로 1과 ' + c + ' 말고도 ' + f + korRo(f) + ' 나누어져요. 그래서 ' + c + korEun(c) + ' 소수가 아니에요.'
+        };
+      }
       const comps = [p + 2, p + 4, p - 2, p + 6].filter(function (x) {
         if (x < 4) return false;
-        for (let i = 2; i * i <= x; i++) if (x % i === 0) return true;
-        return x !== p;
+        return !isPrimeNum(x) && x !== p;
       });
       const wrongs = comps.slice(0, 3).map(String);
       const o = opt(R, String(p), wrongs);
@@ -1154,9 +1216,15 @@ const SKILLS = {
   },
   frac_compare: {
     name: '분수 비교', fn: function (R, lv) {
-      const d1 = R.int(2, 6), n1 = R.int(1, d1 - 1);
-      let d2 = R.int(2, 6), n2 = R.int(1, d2 - 1);
-      if (n1 * d2 === n2 * d1) { n2 = n2 >= d2 - 1 ? Math.max(1, n2 - 1) : n2 + 1; }
+      const d1 = R.int(2, 9), n1 = R.int(1, d1 - 1);
+      let d2 = R.int(2, 9), n2 = R.int(1, d2 - 1), guard = 0;
+      while (n1 * d2 === n2 * d1 && guard++ < 40) {
+        d2 = R.int(2, 9); n2 = R.int(1, d2 - 1);
+      }
+      if (n1 * d2 === n2 * d1) {
+        d2 = d1 === 2 ? 3 : 2; n2 = 1;
+        if (n1 * d2 === n2 * d1) n2 = d2 - 1;
+      }
       const L = lcm(d1, d2);
       const firstBig = n1 * d2 > n2 * d1;
       const ans = firstBig ? fr(n1, d1) + ' 이 더 커요' : fr(n2, d2) + ' 이 더 커요';
@@ -1240,7 +1308,7 @@ const SKILLS = {
       const L = lcm(d1, d2);
       const num = n1 * (L / d1) + n2 * (L / d2);
       const g = gcd(num, L);
-      const ans = fr(num, L);
+      const ans = fr(num / g, L / g);
       const o = opt(R, ans, [fr(n1 + n2, L), fr(num, d1 + d2), fr(num + 1, L), fr(n1 * n2, L)]);
       return {
         q: fr(n1, d1) + ' + ' + fr(n2, d2) + ' = ?', opts: o.opts, a: o.a,
@@ -1309,6 +1377,16 @@ const SKILLS = {
   rect_perim: {
     name: '둘레', fn: function (R, lv) {
       const w = R.int(3, 12), h = R.int(2, 9);
+      if (R.chance(0.3)) {
+        const p = 2 * (w + h);
+        const o = opt(R, String(h) + 'cm', [String(w) + 'cm', String(p) + 'cm', String(h + 1) + 'cm', String(Math.max(1, h - 1)) + 'cm']);
+        return {
+          q: '둘레가 ' + p + 'cm인 직사각형의 가로가 ' + w + 'cm일 때, 세로는?', opts: o.opts, a: o.a,
+          hint: '(가로 + 세로) × 2 = 둘레예요. 둘레 ÷ 2에서 가로를 빼요.',
+          why: p + ' ÷ 2 = ' + (p / 2) + ' 이고, ' + (p / 2) + ' − ' + w + ' = ' + h + 'cm. 가로와 세로를 더한 값의 2배가 둘레예요.',
+          vis: svgRect(w, h, '가로 ' + w + 'cm', '세로 ?cm')
+        };
+      }
       const ans = 2 * (w + h);
       const o = opt(R, String(ans) + 'cm', [String(w * h) + 'cm', String(w + h) + 'cm', String(ans + 2) + 'cm', String(w * h + 2) + 'cm']);
       return {
@@ -1322,6 +1400,16 @@ const SKILLS = {
   rect_area: {
     name: '넓이', fn: function (R, lv) {
       const w = R.int(3, 12), h = R.int(2, 9);
+      if (R.chance(0.25)) {
+        const a = w * h;
+        const o = opt(R, String(h) + 'cm', [String(w) + 'cm', String(a) + 'cm', String(h + 1) + 'cm', String(2 * (w + h)) + 'cm']);
+        return {
+          q: '넓이가 ' + a + 'cm²인 직사각형의 가로가 ' + w + 'cm일 때, 세로는?', opts: o.opts, a: o.a,
+          hint: '넓이는 가로 × 세로! 넓이 ÷ 가로를 하면 세로가 나와요.',
+          why: a + ' ÷ ' + w + ' = ' + h + 'cm. ' + w + ' × ' + h + ' = ' + a + 'cm²로 확인할 수 있어요.',
+          vis: svgRect(w, h, '가로 ' + w + 'cm', '세로 ?cm')
+        };
+      }
       const ans = w * h;
       const o = opt(R, String(ans) + 'cm²', [String(2 * (w + h)) + 'cm²', String(w + h) + 'cm²', String(ans + w) + 'cm²', String(ans - 1) + 'cm²']);
       return {
@@ -1334,7 +1422,19 @@ const SKILLS = {
   },
   tri_area: {
     name: '삼각형 넓이', fn: function (R, lv) {
-      const b = R.int(2, 12), h = R.int(2, 10);
+      const b = R.int(2, 12);
+      let h = R.int(2, 10);
+      if ((b * h) % 2) h += 1;
+      if (R.chance(0.25)) {
+        const a = b * h / 2;
+        const o = opt(R, String(h) + 'cm', [String(b) + 'cm', String(a) + 'cm', String(h + 2) + 'cm', String(2 * (b + h)) + 'cm']);
+        return {
+          q: '넓이가 ' + a + 'cm²이고 밑변이 ' + b + 'cm인 삼각형의 높이는?', opts: o.opts, a: o.a,
+          hint: '삼각형의 넓이 = 밑변 × 높이 ÷ 2. 거꾸로 넓이 × 2 ÷ 밑변!',
+          why: a + ' × 2 = ' + (a * 2) + ', ' + (a * 2) + ' ÷ ' + b + ' = ' + h + 'cm. 밑변 × 높이 ÷ 2 = ' + a + 'cm²예요.',
+          vis: svgTriangle(b, h, 'cm')
+        };
+      }
       const ans = b * h / 2;
       const o = opt(R, String(ans) + 'cm²', [String(b * h) + 'cm²', String(ans + 1) + 'cm²', String(b + h) + 'cm²', String(ans * 2 + 1) + 'cm²']);
       return {
@@ -1388,13 +1488,15 @@ const SKILLS = {
   /* ---- 6. 비와 비율 ---- */
   ratio: {
     name: '비', fn: function (R, lv) {
-      const a = R.int(2, 9), b = R.int(2, 9);
+      const a = R.int(2, 9);
+      let b = R.int(2, 9);
+      if (b === a) b = a === 9 ? 8 : a + 1;
       const items = [['사과', '배'], ['딸기', '포도'], ['쿠키', '우유'], ['빨간 공', '파란 공'], ['남자', '여자']];
       const it = R.pick(items);
       const ans = a + ' : ' + b;
       const o = opt(R, ans, [b + ' : ' + a, (a + b) + ' : ' + b, a + ' : ' + (a + b), (a * 2) + ' : ' + b]);
       return {
-        q: it[0] + ' ' + a + '개와 ' + it[1] + ' ' + b + '개가 있어요. ' + it[0] + '와 ' + it[1] + '의 비는?',
+        q: it[0] + ' ' + a + '개와 ' + it[1] + ' ' + b + '개가 있어요. ' + it[0] + korWa(it[1]) + ' ' + it[1] + '의 비는?',
         opts: o.opts, a: o.a,
         hint: '비는 두 양을 : 로 나란히 써요. 기준이 되는 쪽을 앞에!',
         why: it[0] + ' ' + a + '개 : ' + it[1] + ' ' + b + '개 이므로 ' + a + ' : ' + b + '예요. 순서를 바꾸면 다른 비가 돼요.'
@@ -1403,7 +1505,7 @@ const SKILLS = {
   },
   rate: {
     name: '비율', fn: function (R, lv) {
-      const a = R.pick([1, 2, 3, 4, 5, 6]), b = R.pick([2, 4, 5, 8, 10, 20]);
+      const a = R.pick([1, 2, 3, 4, 5, 6, 7, 8, 9]), b = R.pick([2, 4, 5, 8, 10, 12, 15, 16, 20, 25]);
       const v = Math.round(a / b * 1000) / 1000;
       const o = opt(R, String(v), [String(Math.round(b / a * 1000) / 1000), String(Math.round((a + b) / b * 100) / 100), String(Math.round(a / b * 100) / 100 + 0.1), String(v + 1)]);
       return {
@@ -1416,7 +1518,7 @@ const SKILLS = {
   percent_conv: {
     name: '백분율', fn: function (R, lv) {
       if (R.chance(0.5)) {
-        const p = R.pick([5, 10, 15, 20, 25, 35, 40, 50, 75, 80, 90]);
+        const p = R.pick([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95]);
         const ans = (p / 100).toString();
         const o = opt(R, ans, [(p / 10).toString(), (p / 1000).toString(), (p + 1) / 100 + '', (100 - p) / 100 + '']);
         return {
@@ -1425,7 +1527,7 @@ const SKILLS = {
           why: p + '% = ' + p + ' ÷ 100 = ' + ans + '.'
         };
       }
-      const d = R.pick([0.03, 0.07, 0.12, 0.25, 0.35, 0.6, 0.8]);
+      const d = R.pick([0.03, 0.07, 0.09, 0.12, 0.15, 0.25, 0.35, 0.45, 0.55, 0.6, 0.7, 0.75, 0.8, 0.9]);
       const ans = Math.round(d * 100) + '%';
       const o = opt(R, ans, [Math.round(d * 10) + '%', Math.round(d * 1000) + '%', Math.round(d * 100 + 1) + '%', Math.round((1 - d) * 100) + '%']);
       return {
@@ -1467,6 +1569,8 @@ function makeQuestion(skill, seed, lv) {
 
 const SAVE_KEY = 'pikl_math_quest_v1';
 const GOAL_N = 20;
+const QUESTIONS_PER_STAGE = 20;   // 스테이지 한 판 문제 수
+const PASS_RATIO = 0.6;           // 스테이지 통과 기준 (20문제 중 12문제)
 const HEART_MAX = 5;
 const HEART_MS = 6 * 60 * 1000;
 const DUP_COIN = { common: 10, rare: 20, epic: 40, legend: 80, ancient: 150, beast: 300 };
@@ -1755,7 +1859,7 @@ function renderHome() {
       h += '<button class="stage ' + (m.lvl >= 3 ? 'done' : '') + '" data-stage="' + s.id + '">' +
         '<span class="s-e">' + s.emoji + '</span>' +
         '<span style="min-width:0;flex:1"><span class="s-t" style="display:block">' + s.name + '</span>' +
-        '<span class="s-m"><span class="dots">' + dots + '</span>' + (m.lvl >= 3 ? ' 완벽!' : (m.plays ? '숙련도 ' + m.lvl + '/3' : '6문제')) + '</span></span>' +
+        '<span class="s-m"><span class="dots">' + dots + '</span>' + (m.lvl >= 3 ? ' 완벽!' : (m.plays ? '숙련도 ' + m.lvl + '/3' : QUESTIONS_PER_STAGE + '문제')) + '</span></span>' +
         '<span class="s-go">' + (m.plays ? '다시' : '시작') + '</span></button>';
     });
     h += '</div></div>';
@@ -1772,13 +1876,14 @@ function openStageIntro(stageId) {
   openModal(
     '<div class="modal-h"><div class="modal-t">' + s.emoji + ' ' + s.name + '</div>' +
     '<button class="modal-x" data-close="1">✕</button></div>' +
-    '<div style="font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:10px">' + s.unit.name + ' · 6문제 · 목숨 걱정 없음!</div>' +
+    '<div style="font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:10px">' + s.unit.name + ' · ' + QUESTIONS_PER_STAGE + '문제 · 목숨 걱정 없음!</div>' +
     '<div style="background:#fff8ee;border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;font-size:13px;font-weight:800;color:#7a5c1e;line-height:1.55">💡 ' + s.tip + '</div>' +
     '<div class="mini-stat"><span>내 숙련도</span><b>' + '●'.repeat(Math.max(1, m.lvl)) + '○'.repeat(3 - m.lvl) + ' ' + m.lvl + '/3</b></div>' +
+    '<div class="mini-stat"><span>통과 기준</span><b>' + Math.ceil(QUESTIONS_PER_STAGE * PASS_RATIO) + ' / ' + QUESTIONS_PER_STAGE + '문제</b></div>' +
     '<div class="mini-stat"><span>지금 하트</span><b>❤️ ' + state.hearts.n + ' / ' + HEART_MAX + '</b></div>' +
     '<div class="mini-stat"><span>정답 시 코인</span><b>🍬 5개 (+복습 7개)</b></div>' +
     '<div style="font-size:11.5px;font-weight:800;color:var(--ink3);margin:10px 0 14px;line-height:1.5">틀려도 하트가 줄지 않아요. 천천히 다시 풀면 돼요!</div>' +
-    '<button class="btn btn-primary btn-full" data-start="' + s.id + '">오븐 열기 (하트 1개)</button>'
+    '<button class="btn btn-primary btn-full" data-start="' + s.id + '">오븐 열기 · ' + QUESTIONS_PER_STAGE + '문제 (하트 1개)</button>'
   );
 }
 
@@ -2123,17 +2228,32 @@ let QUIZ = null;
 
 function buildItems(stage, count) {
   const m = state.mastery[stage.id] || { lvl: 0 };
+  const base = Math.min(3, Math.max(1, m.lvl || 0));
+  const skills = stage.skills.slice();
+  // 스테이지의 유형을 고르게 섞어서 순서를 만든다
+  const queue = [];
+  while (queue.length < count) {
+    const block = shuffle({ next: Math.random }, skills.slice());
+    for (let i = 0; i < block.length && queue.length < count; i++) queue.push(block[i]);
+  }
   const items = [];
-  const lastTwoWrong = function () { return QUIZ && QUIZ.wrongStreak >= 2; };
+  const seen = {};
+  const qSeen = {};
   for (let i = 0; i < count; i++) {
-    const skill = stage.skills[(i + Math.floor(Math.random() * stage.skills.length)) % stage.skills.length];
-    let lv;
-    if (lastTwoWrong()) lv = 1;
-    else {
-      const base = Math.min(3, Math.max(1, (m.lvl || 0) + (i < 2 ? 0 : 1)));
-      lv = Math.max(1, Math.min(3, base + (Math.random() < 0.25 ? 1 : 0)));
+    const progress = count > 1 ? i / (count - 1) : 0;
+    const ramp = progress < 0.25 ? 0 : progress < 0.7 ? 1 : 2;   // 앞은 기본, 뒤로 갈수록 도전
+    const want = Math.max(1, Math.min(3, base + ramp + (Math.random() < 0.18 ? 1 : 0)));
+    const skill = queue[i];
+    let picked = null;
+    for (let t = 0; t < 18; t++) {
+      const lvTry = 1 + ((want - 1 + Math.floor(t / 3)) % 3);
+      const cand = makeQuestion(skill, Math.floor(Math.random() * 1e9), lvTry);
+      const key = cand.q + '||' + cand.opts.join('|');
+      const sameQ = qSeen[cand.q] || 0;
+      if (!seen[key] && sameQ < 3) { seen[key] = 1; qSeen[cand.q] = sameQ + 1; picked = cand; break; }
     }
-    items.push(makeQuestion(skill, Math.floor(Math.random() * 1e9), lv));
+    if (!picked) picked = makeQuestion(skill, Math.floor(Math.random() * 1e9), want);
+    items.push(picked);
   }
   return items;
 }
@@ -2143,7 +2263,7 @@ function startStage(stageId) {
   if (!s) return;
   spendHeart();
   QUIZ = {
-    stage: s, items: buildItems(s, 6), i: 0, right: 0, wrongCount: 0, retries: 0,
+    stage: s, items: buildItems(s, QUESTIONS_PER_STAGE), i: 0, right: 0, wrongCount: 0, retries: 0,
     wrongStreak: 0, locked: false, retry: false, hintShown: false, mode: 'stage'
   };
   closeModal();
@@ -2154,7 +2274,7 @@ function startStage(stageId) {
 function startReview() {
   if (!state.wrong.length) { toast('복습할 문제가 없어요. 먼저 스테이지를 풀어 봐요!'); return; }
   spendHeart();
-  const picks = state.wrong.slice(0, 6).sort(function () { return Math.random() - 0.5; });
+  const picks = shuffle({ next: Math.random }, state.wrong.slice()).slice(0, QUESTIONS_PER_STAGE);
   QUIZ = {
     stage: { id: 'review', name: '어둠마녀의 오븐', emoji: '🔮', tip: '틀렸던 문제만 다시!', unit: { name: '오답 복습' } },
     items: picks.map(function (w) { return makeQuestion(w.skill, w.seed, w.lv); }),
@@ -2164,6 +2284,7 @@ function startReview() {
   closeModal();
   openQuizSheet();
   renderQ();
+  if (picks.length < QUESTIONS_PER_STAGE) toast('모은 오답 ' + picks.length + '문제로 복습해요!');
 }
 function openQuizSheet() { $('quizSheet').classList.add('on'); document.body.classList.add('in-quiz'); }
 function closeQuizSheet() { $('quizSheet').classList.remove('on'); document.body.classList.remove('in-quiz'); if (QUIZ) { clearTimeout(QUIZ.timer); clearInterval(QUIZ.iv); } }
@@ -2320,46 +2441,52 @@ function nextQ() {
 function finishQuiz() {
   const total = QUIZ.items.length;
   const right = QUIZ.right;
+  const ratio = total ? right / total : 0;
   const perfect = QUIZ.wrongCount === 0;
   const isReview = QUIZ.mode === 'review';
-  const coins = 30 + (perfect ? 50 : 0);
+  const coins = 40 + right * 3 + (perfect ? 40 : 0);
   const tickets = isReview ? (perfect ? 3 : 2) : (perfect ? 2 : 1);
+  const xp = 30 + Math.round(ratio * 20) + (perfect ? 40 : 0);
   state.coins += coins;
   state.tickets += tickets;
   state.stats.stages++;
   if (perfect) state.stats.perfect++;
   if (state.boost > 0) state.boost--;
-  addXp(30 + (perfect ? 40 : 0));
+  addXp(xp);
 
   let lvlTxt = '';
   if (!isReview) {
     const m = state.mastery[QUIZ.stage.id] || { lvl: 0, right: 0, wrong: 0, plays: 0 };
     m.plays++; m.right += right; m.wrong += QUIZ.wrongCount;
-    const ratio = right / total;
-    if (ratio >= 0.84) m.lvl = Math.min(3, (m.lvl || 0) + 1);
-    else if (ratio <= 0.34) m.lvl = Math.max(0, (m.lvl || 0) - 1);
+    if (ratio >= 0.8) m.lvl = Math.min(3, (m.lvl || 0) + 1);
+    else if (ratio <= 0.3) m.lvl = Math.max(0, (m.lvl || 0) - 1);
     state.mastery[QUIZ.stage.id] = m;
     lvlTxt = '숙련도 ' + m.lvl + '/3';
   }
   save();
   renderHeader();
 
-  const emoji = perfect ? '🏆' : right >= total * 0.7 ? '🎉' : right >= total * 0.4 ? '💪' : '🌱';
-  const title = perfect ? '완벽해! 오븐이 반짝반짝!' : right >= total * 0.7 ? '아주 잘했어!' : right >= total * 0.4 ? '좋아, 절반 넘었어!' : '괜찮아, 하나씩 가자!';
+  const passMark = Math.ceil(total * PASS_RATIO);
+  const passed = ratio >= PASS_RATIO;
+  const emoji = perfect ? '🏆' : ratio >= 0.8 ? '🎉' : passed ? '💪' : '🌱';
+  const title = perfect ? '완벽해! 오븐이 반짝반짝!' : ratio >= 0.8 ? '아주 잘했어!' : passed ? (isReview ? '복습 통과!' : '스테이지 통과!') : ratio >= 0.4 ? '좋아, 절반 넘었어!' : '괜찮아, 하나씩 가자!';
   $('qFill').style.width = '100%';
   const lead = leadCookie();
   $('qBody').innerHTML =
     '<div class="result">' +
       '<div style="display:flex;justify-content:center;margin-bottom:2px">' + art(lead, { size: 96, full: true }) + '</div>' +
       '<div class="r-t">' + emoji + ' ' + title + '</div>' +
-      '<div class="r-s">' + esc(QUIZ.stage.name) + ' · ' + (isReview ? '오답 복습' : lvlTxt) + '</div>' +
+      '<div class="r-s">' + esc(QUIZ.stage.name) + ' · ' + (isReview ? '오답 복습 ' + right + '/' + total : lvlTxt) + '</div>' +
       '<div class="rgrid">' +
         '<div class="rg"><b>' + right + '/' + total + '</b><span>정답</span></div>' +
         '<div class="rg"><b>' + QUIZ.wrongCount + '</b><span>틀린 수</span></div>' +
         '<div class="rg"><b>' + QUIZ.retries + '</b><span>다시 풀어 맞힘</span></div>' +
       '</div>' +
       '<div style="background:#fff8ee;border:2px solid var(--line);border-radius:14px;padding:11px;font-size:13px;font-weight:800;color:var(--ink2);text-align:left;line-height:1.7">' +
-        '🍬 코인 +' + coins + ' · 🎟️ 티켓 +' + tickets + ' · ⭐ XP +' + (30 + (perfect ? 40 : 0)) +
+        '🍬 코인 +' + coins + ' · 🎟️ 티켓 +' + tickets + ' · ⭐ XP +' + xp +
+        '<br><span style="color:' + (passed ? '#1f7a4d' : 'var(--ink3)') + '">' +
+          (passed ? '✅ ' + (isReview ? '복습' : '스테이지') + ' 통과! (' + passMark + '문제 이상)' : '통과는 ' + passMark + '문제부터! ' + (passMark - right) + '문제만 더 맞히면 돼요.') +
+        '</span>' +
         (state.boost > 0 ? '<br><span style="color:var(--caramel-d)">⏫ 부스트 남은 판: ' + state.boost + '</span>' : '') +
       '</div>' +
       '<div style="font-size:11.5px;font-weight:800;color:var(--ink3);margin-top:10px">' +
