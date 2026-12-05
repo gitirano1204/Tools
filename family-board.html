@@ -312,6 +312,7 @@
     padding:0 5px;
     font-weight:900;
   }
+  .tab-badge[hidden]{display:none}
 
   /* ══════════════════════════════════════════
      본문
@@ -2494,8 +2495,9 @@
   function hoursHTML(w) {
     if (!w || !w.hourly || !w.hourly.time || !w.hourly.time.length) return '';
     var slots = [8, 12, 16, 20];
-    var nowH = new Date().getHours();
-    var todayStr = ymd(new Date());
+    var nowH = Number(String((w.current && w.current.time) || '').slice(11, 13));
+    if (isNaN(nowH)) nowH = new Date().getHours();
+    var todayStr = String((w.current && w.current.time) || ymd(new Date())).slice(0, 10);
     var out = [];
     for (var i = 0; i < slots.length; i++) {
       var h = slots[i];
