@@ -514,6 +514,47 @@
       50% { box-shadow: 0 3px 0 #b45309, 0 0 0 9px rgba(245,158,11,0); }
     }
 
+    /* ===== 3단계 카드팩 선택 ===== */
+    .pk-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .pk-item {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      border: 2px solid #cbd5e1; border-radius: 16px; padding: 10px 12px;
+      background: #f8fafc; box-shadow: 0 3px 0 #cbd5e1; transition: transform .1s ease;
+    }
+    .pk-item:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .pk-item.on { border-color: #f59e0b; background: linear-gradient(135deg, #fffbeb, #fef3c7); box-shadow: 0 3px 0 #f59e0b; }
+    .pk-item.locked { background: #f1f5f9; }
+    .pk-em {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 13px; font-size: 21px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, var(--a, #e2e8f0), var(--b, #94a3b8));
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
+    }
+    .pk-main { min-width: 0; flex: 1; }
+    .pk-nm { font-size: 13px; font-weight: 900; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pk-ds { font-size: 10.5px; font-weight: 700; color: #64748b; margin-top: 1px; }
+    .pk-cond { font-size: 9.5px; font-weight: 800; color: #64748b; margin-top: 4px; line-height: 1.4; }
+    .pk-cond .pk-near { color: #7c3aed; }
+    .pk-bar { height: 6px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin-top: 5px; }
+    .pk-bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #a78bfa, #7c3aed); }
+    .pk-rt { flex-shrink: 0; }
+    .pk-st {
+      display: inline-block; font-size: 10px; font-weight: 900; color: #fff; white-space: nowrap;
+      background: linear-gradient(150deg, #f59e0b, #d97706); border-radius: 999px; padding: 4px 9px;
+    }
+    .pk-item.locked .pk-st { background: #94a3b8; }
+    .pk-head {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin: 18px 0 8px; font-size: 13px; font-weight: 900; color: #1e293b;
+    }
+    .pk-head-em {
+      width: 24px; height: 24px; border-radius: 8px; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, var(--a, #e2e8f0), var(--b, #94a3b8));
+    }
+    .pk-head .sec-count { color: var(--muted); font-weight: 800; font-size: 11px; }
+    .pk-head-lock { width: 100%; font-size: 10px; font-weight: 800; color: #94a3b8; }
+
     .pcwrap { container-type: inline-size; width: 100%; }
     .pcard {
       position: relative; width: 100%; aspect-ratio: 63 / 88;
@@ -633,7 +674,7 @@
     @keyframes hintBlink { 0%,100%{opacity:.55} 50%{opacity:1} }
     .pack {
       position: relative; width: 62%; max-width: 190px; aspect-ratio: 63/88; border-radius: 12px; overflow: hidden;
-      cursor: pointer; background: linear-gradient(155deg, #7c3aed, #4338ca 45%, #1e1b4b); border: 2px solid #fbbf24;
+      cursor: pointer; background: linear-gradient(155deg, var(--pc1, #7c3aed), var(--pc2, #4338ca) 45%, #1e1b4b); border: 2px solid #fbbf24;
       box-shadow: 0 14px 34px rgba(0,0,0,.55), inset 0 0 40px rgba(255,255,255,.14);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
       animation: packFloat 2.6s ease-in-out infinite;
@@ -925,290 +966,444 @@ const STAGES = [
     ]
   },
 
-  /* ================= 중1 (천재 이상기) Lesson 3~5 ================= */
+  /* ================= 중1 · 천재(이상기) Lesson 1~8 ================= */
+  /* --- Lesson 1 · Finding Me (나를 찾아서) --- */
   {
-    id: 'l3_1', lesson: 'Lesson 3 · 환경과 실천', icon: '🌱', title: '3과-1 · 기본 어휘 A~P',
-    cardId: 'c1',
+    id: "l1_1", lesson: "Lesson 1 · Finding Me (나를 찾아서)", icon: "🍭", title: "1과-1 · 내가 좋아하는 것",
+    cardId: "c10", round: 9,
     words: [
-      { id: '301', en: 'action', ko: '행동, 조치' },
-      { id: '302', en: 'activity', ko: '활동' },
-      { id: '303', en: 'arrive', ko: '도착하다' },
-      { id: '304', en: 'backpack', ko: '배낭, 책가방' },
-      { id: '305', en: 'barrier', ko: '방벽, 장벽' },
-      { id: '306', en: 'before', ko: '이전에' },
-      { id: '307', en: 'both', ko: '양쪽의' },
-      { id: '308', en: 'bottle', ko: '병' },
-      { id: '309', en: 'careful', ko: '조심하는, 주의 깊은' },
-      { id: '310', en: 'cause', ko: '원인, 초래하다' },
-      { id: '311', en: 'change', ko: '변화, 변화하다' },
-      { id: '312', en: 'chase', ko: '뒤쫓다' },
-      { id: '313', en: 'choose', ko: '선택하다, 고르다' },
-      { id: '314', en: 'climate', ko: '기후' },
-      { id: '315', en: 'cloth', ko: '옷감, 천' },
-      { id: '316', en: 'coral reef', ko: '산호초' },
-      { id: '317', en: 'cover', ko: '뒤덮다' },
-      { id: '318', en: 'dangerous', ko: '위험한' },
-      { id: '319', en: 'difference', ko: '차이, 다름' },
-      { id: '320', en: 'dirty', ko: '더러운' },
-      { id: '321', en: 'dive', ko: '다이빙하다, 잠수하다' },
-      { id: '322', en: 'effect', ko: '결과, 영향' },
-      { id: '323', en: 'energy', ko: '에너지, 자원' },
-      { id: '324', en: 'exercise', ko: '운동하다, 운동' },
-      { id: '325', en: 'explore', ko: '탐색하다, 탐험하다' },
-      { id: '326', en: 'fact', ko: '사실' },
-      { id: '327', en: 'healthy', ko: '건강한' },
-      { id: '328', en: 'information', ko: '정보' },
-      { id: '329', en: 'island', ko: '섬' },
-      { id: '330', en: 'jellyfish', ko: '해파리' },
-      { id: '331', en: 'join', ko: '참여하다, 가입하다' },
-      { id: '332', en: 'mess', ko: '엉망인 상태, 엉망진창' },
-      { id: '333', en: 'original', ko: '원래의' },
-      { id: '334', en: 'patient', ko: '참을성 있는' },
-      { id: '335', en: 'plant', ko: '심다 / 식물, 화초' }
+      { id: "w101", en: "cotton candy", ko: "솜사탕", ex: "I love cotton candy.", exKo: "나는 솜사탕을 정말 좋아해." },
+      { id: "w102", en: "sweet", ko: "달콤한, 상냥한", ex: "This candy is very sweet.", exKo: "이 사탕은 아주 달콤해." },
+      { id: "w103", en: "a lot", ko: "많이", ex: "I like comics a lot.", exKo: "나는 만화를 많이 좋아해." },
+      { id: "415", en: "enjoy", ko: "즐기다", ex: "I enjoy drawing pictures.", exKo: "나는 그림 그리기를 즐겨." },
+      { id: "w105", en: "conversation", ko: "대화", ex: "We had a long conversation.", exKo: "우리는 긴 대화를 나눴어." },
+      { id: "442", en: "share", ko: "공유하다, 나누다", ex: "I share my thoughts with my friends.", exKo: "나는 친구들과 생각을 나눠." },
+      { id: "w107", en: "liar", ko: "거짓말쟁이", ex: "A liar cannot be trusted.", exKo: "거짓말쟁이는 믿을 수 없어." },
+      { id: "w108", en: "thought", ko: "생각", ex: "That is a good thought.", exKo: "그건 좋은 생각이야." },
+      { id: "w109", en: "easily", ko: "쉽게", ex: "I make friends easily.", exKo: "나는 친구를 쉽게 사귀어." },
     ]
   },
   {
-    id: 'l3_2', lesson: 'Lesson 3 · 환경과 실천', icon: '♻️', title: '3과-2 · 어휘 P~T',
-    cardId: 'c2',
+    id: "l1_2", lesson: "Lesson 1 · Finding Me (나를 찾아서)", icon: "🙋", title: "1과-2 · 나를 소개하는 말",
+    cardId: "c11", round: 9,
     words: [
-      { id: '336', en: 'plastic bag', ko: '비닐봉지' },
-      { id: '337', en: 'post', ko: '(정보나 사진을) 올리다' },
-      { id: '338', en: 'promise', ko: '약속하다, 약속' },
-      { id: '339', en: 'protect', ko: '보호하다' },
-      { id: '340', en: 'ready', ko: '준비가 된' },
-      { id: '341', en: 'recycle', ko: '재활용하다' },
-      { id: '342', en: 'safe', ko: '안전한' },
-      { id: '343', en: 'save', ko: '절약하다, 구하다' },
-      { id: '344', en: 'seat', ko: '좌석' },
-      { id: '345', en: 'shower', ko: '샤워, 샤워하다' },
-      { id: '346', en: 'side', ko: '면, 측면' },
-      { id: '347', en: 'solution', ko: '해결책, 해답' },
-      { id: '348', en: 'space', ko: '우주, 공간' },
-      { id: '349', en: 'stairs', ko: '계단' },
-      { id: '350', en: 'straw', ko: '빨대' },
-      { id: '351', en: 'sunscreen', ko: '자외선 차단제' },
-      { id: '352', en: 'swimwear', ko: '수영복' },
-      { id: '353', en: 'temperature', ko: '온도, 기온' },
-      { id: '354', en: 'title', ko: '제목' },
-      { id: '355', en: 'trash', ko: '쓰레기' }
+      { id: "w131", en: "in harmony with", ko: "~와 조화롭게", ex: "We sing in harmony with each other.", exKo: "우리는 서로 조화롭게 노래해." },
+      { id: "w132", en: "friendly", ko: "친절한, 다정한", ex: "My new neighbor is friendly.", exKo: "새로 온 이웃은 다정해." },
+      { id: "w133", en: "really", ko: "정말로", ex: "I really like this song.", exKo: "나는 이 노래를 정말 좋아해." },
+      { id: "w134", en: "subject", ko: "과목, 주제", ex: "My favorite subject is science.", exKo: "내가 가장 좋아하는 과목은 과학이야." },
+      { id: "w135", en: "cartoon", ko: "만화", ex: "I watch a cartoon after school.", exKo: "나는 방과 후에 만화를 봐." },
+      { id: "w136", en: "character", ko: "캐릭터, 인물", ex: "My favorite character is a robot.", exKo: "내가 좋아하는 캐릭터는 로봇이야." },
+      { id: "w137", en: "perfect", ko: "완벽한", ex: "Nobody is perfect.", exKo: "완벽한 사람은 없어." },
+      { id: "w138", en: "poster", ko: "포스터", ex: "I made a poster for the class.", exKo: "나는 반을 위한 포스터를 만들었어." },
+      { id: "w139", en: "then", ko: "그때, 그러면", ex: "I was ten then.", exKo: "그때 나는 열 살이었어." },
     ]
   },
   {
-    id: 'l3_3', lesson: 'Lesson 3 · 환경과 실천', icon: '🌍', title: '3과-3 · 핵심 숙어',
-    cardId: 'c3',
+    id: "l1_3", lesson: "Lesson 1 · Finding Me (나를 찾아서)", icon: "💡", title: "1과-3 · 나의 성격과 관심",
+    cardId: "c12", round: 9,
     words: [
-      { id: '356', en: 'because of', ko: '~ 때문에' },
-      { id: '357', en: 'from now on', ko: '이제부터, 앞으로는' },
-      { id: '358', en: 'go green', ko: '친환경적이 되다' },
-      { id: '359', en: 'in danger', ko: '위험에 처한' },
-      { id: '360', en: 'in front of', ko: '~ 앞에' },
-      { id: '361', en: 'make a difference', ko: '변화를 가져오다' },
-      { id: '362', en: 'on time', ko: '시간을 어기지 않고, 제때에' },
-      { id: '363', en: 'slow down', ko: '~을 늦추다' },
-      { id: '364', en: "stand on one's hands", ko: '물구나무를 서다' },
-      { id: '365', en: 'take action', ko: '조치를 취하다' },
-      { id: '366', en: 'take out', ko: '~을 가지고 나가다' },
-      { id: '367', en: 'take care of', ko: '~을 돌보다' },
-      { id: '368', en: 'turn off', ko: '(전원 등을) 끄다, 잠그다' },
-      { id: '369', en: 'warm up', ko: '~을 따뜻하게 하다' }
+      { id: "w161", en: "honeybee", ko: "꿀벌", ex: "A honeybee is on the flower.", exKo: "꿀벌이 꽃 위에 있어." },
+      { id: "w162", en: "creative", ko: "창의적인", ex: "My sister is very creative.", exKo: "내 여동생은 아주 창의적이야." },
+      { id: "w163", en: "interesting", ko: "흥미로운", ex: "This book is interesting.", exKo: "이 책은 흥미로워." },
+      { id: "w164", en: "horror", ko: "공포", ex: "I don't watch horror movies.", exKo: "나는 공포 영화를 보지 않아." },
+      { id: "w165", en: "smart", ko: "똑똑한", ex: "My dog is smart.", exKo: "우리 개는 똑똑해." },
+      { id: "w166", en: "spy", ko: "스파이, 염탐하다", ex: "The spy hid in the dark.", exKo: "스파이가 어둠 속에 숨었어." },
+      { id: "334", en: "patient", ko: "참을성 있는, 환자", ex: "Be patient and wait here.", exKo: "참을성 있게 여기서 기다려." },
+      { id: "w168", en: "turtle", ko: "거북이", ex: "A turtle walks slowly.", exKo: "거북이는 느리게 걸어." },
+      { id: "w169", en: "common", ko: "흔한, 공통의", ex: "Kim is a common family name.", exKo: "김은 흔한 성이야." },
+    ]
+  },
+  /* --- Lesson 2 · I Love My School (우리 학교) --- */
+  {
+    id: "l2_1", lesson: "Lesson 2 · I Love My School (우리 학교)", icon: "🧭", title: "2과-1 · 학교를 둘러보다",
+    cardId: "c13", round: 10,
+    words: [
+      { id: "w201", en: "tour", ko: "견학, 견학하다", ex: "We went on a school tour.", exKo: "우리는 학교 견학을 갔어." },
+      { id: "w202", en: "follow", ko: "따라가다", ex: "Please follow me.", exKo: "저를 따라오세요." },
+      { id: "w203", en: "rock climbing", ko: "암벽 등반", ex: "I tried rock climbing once.", exKo: "나는 암벽 등반을 한 번 해 봤어." },
+      { id: "w204", en: "special", ko: "특별한", ex: "Today is a special day.", exKo: "오늘은 특별한 날이야." },
+      { id: "w205", en: "section", ko: "부분, 구역", ex: "This section is for flowers.", exKo: "이 구역은 꽃을 위한 곳이야." },
+      { id: "w206", en: "poem", ko: "시", ex: "She wrote a short poem.", exKo: "그녀는 짧은 시를 썼어." },
+      { id: "w207", en: "lettuce", ko: "상추", ex: "We grow lettuce in the garden.", exKo: "우리는 정원에서 상추를 길러." },
+      { id: "w208", en: "even", ko: "심지어", ex: "Even my dad can dance.", exKo: "심지어 우리 아빠도 춤을 출 수 있어." },
+      { id: "w209", en: "dust", ko: "먼지", ex: "There is dust on the desk.", exKo: "책상 위에 먼지가 있어." },
+      { id: "513", en: "excited", ko: "들뜬, 신난", ex: "I am excited about the trip.", exKo: "나는 여행이 기대돼." },
     ]
   },
   {
-    id: 'l4_1', lesson: 'Lesson 4 · 이야기와 교훈', icon: '🎭', title: '4과-1 · 기본 어휘 A~L',
-    cardId: 'c4',
+    id: "l2_2", lesson: "Lesson 2 · I Love My School (우리 학교)", icon: "🎈", title: "2과-2 · 학교 행사",
+    cardId: "c14", round: 10,
     words: [
-      { id: '401', en: 'acting', ko: '연기' },
-      { id: '402', en: 'adventure', ko: '모험' },
-      { id: '403', en: 'agree', ko: '동의하다' },
-      { id: '404', en: 'amazing', ko: '놀라운' },
-      { id: '405', en: 'bake', ko: '굽다' },
-      { id: '406', en: 'candle', ko: '양초' },
-      { id: '407', en: 'carry', ko: '나르다, 운반하다' },
-      { id: '408', en: 'classmate', ko: '반 친구' },
-      { id: '409', en: 'collect', ko: '모으다' },
-      { id: '410', en: 'diary', ko: '일기' },
-      { id: '411', en: 'double', ko: '두 배로 늘리다' },
-      { id: '412', en: 'each', ko: '각각의' },
-      { id: '413', en: 'elephant', ko: '코끼리' },
-      { id: '414', en: 'empty', ko: '비어 있는' },
-      { id: '415', en: 'enjoy', ko: '즐기다' },
-      { id: '416', en: 'fall', ko: '떨어지다' },
-      { id: '417', en: 'fantastic', ko: '환상적인' },
-      { id: '418', en: 'fill', ko: '채우다' },
-      { id: '419', en: 'finger', ko: '손가락' },
-      { id: '420', en: 'fold', ko: '접다' },
-      { id: '421', en: 'friendship', ko: '우정' },
-      { id: '422', en: 'genre', ko: '장르' },
-      { id: '423', en: 'grain', ko: '(곡물의) 낟알' },
-      { id: '424', en: 'greedy', ko: '욕심 많은' },
-      { id: '425', en: 'handful', ko: '줌, 움큼' },
-      { id: '426', en: 'hear', ko: '듣다' },
-      { id: '427', en: 'hungry', ko: '배고픈' },
-      { id: '428', en: 'kind', ko: '친절한' },
-      { id: '429', en: 'last', ko: '마지막의' },
-      { id: '430', en: 'laugh', ko: '웃다' }
+      { id: "w231", en: "soon", ko: "곧", ex: "The bus will come soon.", exKo: "버스가 곧 올 거야." },
+      { id: "w232", en: "practice", ko: "연습하다, 연습", ex: "I practice the piano every day.", exKo: "나는 매일 피아노를 연습해." },
+      { id: "w233", en: "prepare", ko: "준비하다", ex: "We prepare for the contest.", exKo: "우리는 대회를 준비해." },
+      { id: "w234", en: "contest", ko: "대회", ex: "Our team won the contest.", exKo: "우리 팀이 대회에서 이겼어." },
+      { id: "w235", en: "gym", ko: "체육관", ex: "We play basketball in the gym.", exKo: "우리는 체육관에서 농구를 해." },
+      { id: "w236", en: "prize", ko: "상, 상품", ex: "She got first prize.", exKo: "그녀는 1등 상을 받았어." },
+      { id: "w237", en: "stage", ko: "무대", ex: "I sang on the stage.", exKo: "나는 무대에서 노래했어." },
+      { id: "w238", en: "balloon", ko: "풍선", ex: "The balloon flew into the sky.", exKo: "풍선이 하늘로 날아갔어." },
+      { id: "w239", en: "cafeteria", ko: "구내식당", ex: "We eat lunch in the cafeteria.", exKo: "우리는 구내식당에서 점심을 먹어." },
+      { id: "w240", en: "event", ko: "행사", ex: "The sports event starts at ten.", exKo: "체육 행사는 10시에 시작해." },
     ]
   },
   {
-    id: 'l4_2', lesson: 'Lesson 4 · 이야기와 교훈', icon: '👑', title: '4과-2 · 어휘 L~Y',
-    cardId: 'c5',
+    id: "l2_3", lesson: "Lesson 2 · I Love My School (우리 학교)", icon: "♟️", title: "2과-3 · 동아리와 놀이",
+    cardId: "c15", round: 11,
     words: [
-      { id: '431', en: 'lesson', ko: '교훈' },
-      { id: '432', en: 'life', ko: '인생' },
-      { id: '433', en: 'million', ko: '100만' },
-      { id: '434', en: 'novel', ko: '소설' },
-      { id: '435', en: 'past', ko: '과거' },
-      { id: '436', en: 'play', ko: '연극' },
-      { id: '437', en: 'reward', ko: '보답하다' },
-      { id: '438', en: 'rice', ko: '쌀' },
-      { id: '439', en: 'rich', ko: '부유한' },
-      { id: '440', en: 'scene', ko: '(연극의) 장, 장면' },
-      { id: '441', en: 'servant', ko: '신하, 하인' },
-      { id: '442', en: 'share', ko: '나누다' },
-      { id: '443', en: 'should', ko: '~해야 하다' },
-      { id: '444', en: 'sick', ko: '아픈' },
-      { id: '445', en: 'special effect', ko: '특수효과' },
-      { id: '446', en: 'storehouse', ko: '창고' },
-      { id: '447', en: 'theater', ko: '극장' },
-      { id: '448', en: 'thirsty', ko: '목마른' },
-      { id: '449', en: 'touching', ko: '감동적인' },
-      { id: '450', en: 'wise', ko: '지혜로운' },
-      { id: '451', en: 'wonderful', ko: '훌륭한' },
-      { id: '452', en: 'Your Highness', ko: '(호칭) 폐하' }
+      { id: "335", en: "plant", ko: "식물, 심다", ex: "I plant a tree every spring.", exKo: "나는 매년 봄에 나무를 심어." },
+      { id: "w262", en: "raise", ko: "키우다, 들어올리다", ex: "We raise flowers in our classroom.", exKo: "우리는 교실에서 꽃을 길러." },
+      { id: "w263", en: "bubble", ko: "거품, 방울", ex: "She blows big bubbles.", exKo: "그녀는 큰 거품을 불어." },
+      { id: "434", en: "novel", ko: "소설", ex: "I read a novel every week.", exKo: "나는 매주 소설을 한 권 읽어." },
+      { id: "w265", en: "chess", ko: "체스", ex: "My brother plays chess well.", exKo: "우리 형은 체스를 잘 둬." },
+      { id: "w266", en: "magic", ko: "마술", ex: "The show was full of magic.", exKo: "그 공연은 마술로 가득했어." },
+      { id: "536", en: "ride", ko: "타다, 탑승", ex: "I ride my bike to school.", exKo: "나는 자전거를 타고 학교에 가." },
+      { id: "w268", en: "through", ko: "~을 통해", ex: "We walked through the tunnel.", exKo: "우리는 터널을 지나 걸었어." },
+      { id: "w269", en: "tunnel", ko: "터널", ex: "The tunnel is very long.", exKo: "그 터널은 아주 길어." },
+      { id: "511", en: "dolphin", ko: "돌고래", ex: "A dolphin jumped out of the water.", exKo: "돌고래가 물 밖으로 뛰어올랐어." },
+      { id: "w271", en: "zone", ko: "구역", ex: "This is a quiet zone.", exKo: "여기는 조용한 구역이에요." },
+    ]
+  },
+  /* --- Lesson 3 · Let's Go Green! (지구를 지켜요) --- */
+  {
+    id: "l3_1", lesson: "Lesson 3 · Let's Go Green! (지구를 지켜요)", icon: "🌍", title: "3과-1 · 지구를 지키는 말",
+    cardId: "c1", round: 10,
+    words: [
+      { id: "314", en: "climate", ko: "기후", ex: "The climate is changing fast.", exKo: "기후가 빠르게 변하고 있어." },
+      { id: "320", en: "dirty", ko: "더러운", ex: "The river was dirty.", exKo: "그 강은 더러웠어." },
+      { id: "321", en: "dive", ko: "잠수하다", ex: "We dive into the sea.", exKo: "우리는 바다로 잠수해." },
+      { id: "352", en: "swimwear", ko: "수영복", ex: "Bring your swimwear to the beach.", exKo: "해변에 수영복을 가져와." },
+      { id: "325", en: "explore", ko: "탐험하다", ex: "Let's explore the island.", exKo: "그 섬을 탐험해 보자." },
+      { id: "333", en: "original", ko: "원래의", ex: "The original plan was different.", exKo: "원래 계획은 달랐어." },
+      { id: "319", en: "difference", ko: "차이", ex: "Small actions make a difference.", exKo: "작은 행동이 차이를 만들어." },
+      { id: "341", en: "recycle", ko: "재활용하다", ex: "We recycle bottles and cans.", exKo: "우리는 병과 캔을 재활용해." },
+      { id: "350", en: "straw", ko: "빨대", ex: "I don't use plastic straws.", exKo: "나는 플라스틱 빨대를 쓰지 않아." },
+      { id: "349", en: "stairs", ko: "계단", ex: "Take the stairs, not the elevator.", exKo: "엘리베이터 대신 계단을 이용해." },
     ]
   },
   {
-    id: 'l4_3', lesson: 'Lesson 4 · 이야기와 교훈', icon: '✨', title: '4과-3 · 핵심 숙어',
-    cardId: 'c6',
+    id: "l3_2", lesson: "Lesson 3 · Let's Go Green! (지구를 지켜요)", icon: "🐠", title: "3과-2 · 바다와 환경",
+    cardId: "c2", round: 10,
     words: [
-      { id: '453', en: 'ask for', ko: '~을 요청하다' },
-      { id: '454', en: 'at night', ko: '밤에' },
-      { id: '455', en: 'for a while', ko: '잠시 동안' },
-      { id: '456', en: 'give back to', ko: '~에게 돌려주다' },
-      { id: '457', en: 'go -ing', ko: '~하러 가다' },
-      { id: '458', en: 'in surprise', ko: '놀라서' },
-      { id: '459', en: 'in trouble', ko: '곤경에 처한' },
-      { id: '460', en: 'more than', ko: '~ 이상의' },
-      { id: '461', en: 'not anymore', ko: '더 이상 ~ 않다' },
-      { id: '462', en: 'one day', ko: '어느 날' },
-      { id: '463', en: 'set up', ko: '~을 설치하다' }
+      { id: "355", en: "trash", ko: "쓰레기", ex: "Please pick up the trash.", exKo: "쓰레기를 주워 주세요." },
+      { id: "315", en: "cloth", ko: "천, 옷감", ex: "This bag is made of cloth.", exKo: "이 가방은 천으로 만들어졌어." },
+      { id: "328", en: "information", ko: "정보", ex: "I found good information online.", exKo: "나는 온라인에서 좋은 정보를 찾았어." },
+      { id: "330", en: "jellyfish", ko: "해파리", ex: "A jellyfish can sting you.", exKo: "해파리는 너를 쏠 수 있어." },
+      { id: "w335", en: "online", ko: "온라인으로", ex: "We had a class online.", exKo: "우리는 온라인으로 수업을 했어." },
+      { id: "316", en: "coral reef", ko: "산호초", ex: "Coral reefs are in danger.", exKo: "산호초가 위험에 처해 있어." },
+      { id: "353", en: "temperature", ko: "온도, 기온", ex: "The temperature is high today.", exKo: "오늘 기온이 높아." },
+      { id: "327", en: "healthy", ko: "건강한", ex: "Fish need a healthy sea.", exKo: "물고기는 건강한 바다가 필요해." },
+      { id: "339", en: "protect", ko: "보호하다", ex: "We must protect the sea.", exKo: "우리는 바다를 보호해야 해." },
+      { id: "351", en: "sunscreen", ko: "자외선 차단제", ex: "Put on sunscreen before you swim.", exKo: "수영하기 전에 자외선 차단제를 발라." },
     ]
   },
   {
-    id: 'l5_1', lesson: 'Lesson 5 · 여행과 문화', icon: '🐬', title: '5과-1 · 기본 어휘 A~P',
-    cardId: 'c7',
+    id: "l3_3", lesson: "Lesson 3 · Let's Go Green! (지구를 지켜요)", icon: "♻️", title: "3과-3 · 문제와 해결",
+    cardId: "c3", round: 10,
     words: [
-      { id: '501', en: 'a bit', ko: '약간' },
-      { id: '502', en: 'admiral', ko: '해군 대장' },
-      { id: '503', en: 'around', ko: '~의 여기저기에' },
-      { id: '504', en: 'battle', ko: '전투' },
-      { id: '505', en: 'beach', ko: '해변' },
-      { id: '506', en: 'beauty', ko: '아름다움' },
-      { id: '507', en: 'cliff', ko: '절벽' },
-      { id: '508', en: 'coast', ko: '해안' },
-      { id: '509', en: 'country', ko: '국가, 나라' },
-      { id: '510', en: 'culture', ko: '문화' },
-      { id: '511', en: 'dolphin', ko: '돌고래' },
-      { id: '512', en: 'east', ko: '동쪽' },
-      { id: '513', en: 'excited', ko: '신난, 들뜬' },
-      { id: '514', en: 'experience', ko: '경험, 경험하다' },
-      { id: '515', en: 'famous', ko: '유명한' },
-      { id: '516', en: 'fresh', ko: '신선한' },
-      { id: '517', en: 'finally', ko: '결국' },
-      { id: '518', en: 'fisherman', ko: '어부' },
-      { id: '519', en: 'hike', ko: '하이킹을 가다' },
-      { id: '520', en: 'history', ko: '역사' },
-      { id: '521', en: 'holiday', ko: '휴일' },
-      { id: '522', en: 'huge', ko: '거대한' },
-      { id: '523', en: 'hundreds of', ko: '수백의' },
-      { id: '524', en: 'imagine', ko: '상상하다' },
-      { id: '525', en: 'inside', ko: '~의 안에' },
-      { id: '526', en: 'magician', ko: '마술사' },
-      { id: '527', en: 'mean', ko: '의미하다' },
-      { id: '528', en: 'museum', ko: '박물관, 미술관' },
-      { id: '529', en: 'nature', ko: '자연' },
-      { id: '530', en: 'nickname', ko: '별명' },
-      { id: '531', en: 'painting', ko: '그림' },
-      { id: '532', en: 'peaceful', ko: '평화로운' }
+      { id: "310", en: "cause", ko: "야기하다, 원인", ex: "Plastic can cause problems.", exKo: "플라스틱은 문제를 일으킬 수 있어." },
+      { id: "322", en: "effect", ko: "영향, 결과", ex: "The effect was very big.", exKo: "그 영향은 아주 컸어." },
+      { id: "347", en: "solution", ko: "해결책", ex: "We need a better solution.", exKo: "우리는 더 나은 해결책이 필요해." },
+      { id: "329", en: "island", ko: "섬", ex: "The island is far away.", exKo: "그 섬은 멀리 있어." },
+      { id: "344", en: "seat", ko: "좌석", ex: "Please take your seat.", exKo: "자리에 앉아 주세요." },
+      { id: "345", en: "shower", ko: "샤워", ex: "I take a short shower.", exKo: "나는 짧게 샤워해." },
+      { id: "w367", en: "dear", ko: "친애하는", ex: "Dear Minsu, how are you?", exKo: "친애하는 민수에게, 잘 지내니?" },
+      { id: "332", en: "mess", ko: "엉망", ex: "The beach was a mess.", exKo: "해변은 엉망이었어." },
+      { id: "338", en: "promise", ko: "약속하다, 약속", ex: "I promise to clean my room.", exKo: "나는 방을 치우기로 약속해." },
+      { id: "354", en: "title", ko: "제목", ex: "The title of the poster is Save Water.", exKo: "포스터 제목은 '물을 아껴요'야." },
+    ]
+  },
+  /* --- Lesson 4 · Words of Wisdom (지혜의 말) --- */
+  {
+    id: "l4_1", lesson: "Lesson 4 · Words of Wisdom (지혜의 말)", icon: "🎭", title: "4과-1 · 이야기 속 장면",
+    cardId: "c4", round: 10,
+    words: [
+      { id: "440", en: "scene", ko: "장면", ex: "My favorite scene is the last one.", exKo: "내가 좋아하는 장면은 마지막 장면이야." },
+      { id: "427", en: "hungry", ko: "배고픈", ex: "I am hungry after school.", exKo: "나는 방과 후에 배고파." },
+      { id: "455", en: "for a while", ko: "잠시", ex: "Let's rest for a while.", exKo: "잠시 쉬자." },
+      { id: "437", en: "reward", ko: "보상하다, 보상", ex: "The king rewarded the farmer.", exKo: "왕은 농부에게 상을 주었어." },
+      { id: "453", en: "ask for", ko: "~을 요청하다", ex: "I asked for some water.", exKo: "나는 물을 좀 달라고 했어." },
+      { id: "412", en: "each", ko: "각각의", ex: "Each student has a book.", exKo: "각 학생에게 책이 한 권씩 있어." },
+      { id: "430", en: "laugh", ko: "웃다, 웃음", ex: "The story made us laugh.", exKo: "그 이야기는 우리를 웃게 했어." },
+      { id: "425", en: "handful", ko: "한 줌, 움큼", ex: "He brought a handful of rice.", exKo: "그는 한 줌의 쌀을 가져왔어." },
+      { id: "460", en: "more than", ko: "~보다 많은", ex: "I ate more than ten cookies.", exKo: "나는 쿠키를 열 개 넘게 먹었어." },
+      { id: "433", en: "million", ko: "백만", ex: "A million people watched the show.", exKo: "백만 명의 사람들이 그 공연을 봤어." },
     ]
   },
   {
-    id: 'l5_2', lesson: 'Lesson 5 · 여행과 문화', icon: '🏝️', title: '5과-2 · 어휘 P~W',
-    cardId: 'c8',
+    id: "l4_2", lesson: "Lesson 4 · Words of Wisdom (지혜의 말)", icon: "👑", title: "4과-2 · 지혜의 말",
+    cardId: "c5", round: 10,
     words: [
-      { id: '533', en: 'plan', ko: '계획, 계획하다' },
-      { id: '534', en: 'pond', ko: '연못' },
-      { id: '535', en: 'radish', ko: '무' },
-      { id: '536', en: 'ride', ko: '타다' },
-      { id: '537', en: 'seafood', ko: '해산물' },
-      { id: '538', en: 'spicy', ko: '매운' },
-      { id: '539', en: 'squid', ko: '오징어' },
-      { id: '540', en: 'statue', ko: '조각상' },
-      { id: '541', en: 'sunset', ko: '일몰' },
-      { id: '542', en: 'temple', ko: '사찰, 절' },
-      { id: '543', en: 'tourist', ko: '관광객' },
-      { id: '544', en: 'traditional', ko: '전통적인' },
-      { id: '545', en: 'trip', ko: '여행' },
-      { id: '546', en: 'try', ko: '먹어 보다, 시도하다' },
-      { id: '547', en: 'various', ko: '다양한' },
-      { id: '548', en: 'view', ko: '경치' },
-      { id: '549', en: 'village', ko: '마을' },
-      { id: '550', en: 'visit', ko: '방문하다' },
-      { id: '551', en: 'wall painting', ko: '벽화' },
-      { id: '552', en: 'weekend', ko: '주말' },
-      { id: '553', en: 'welcome', ko: '환영하다' }
+      { id: "458", en: "in surprise", ko: "놀라서", ex: "She looked at me in surprise.", exKo: "그녀는 놀라서 나를 봤어." },
+      { id: "446", en: "storehouse", ko: "창고", ex: "The storehouse was full of rice.", exKo: "창고는 쌀로 가득했어." },
+      { id: "414", en: "empty", ko: "비어 있는", ex: "The room was empty.", exKo: "그 방은 비어 있었어." },
+      { id: "459", en: "in trouble", ko: "곤경에 처한", ex: "The crow was in trouble.", exKo: "까마귀가 곤경에 처했어." },
+      { id: "w435", en: "wisdom", ko: "지혜", ex: "The old man has great wisdom.", exKo: "그 노인은 큰 지혜를 지녔어." },
+      { id: "417", en: "fantastic", ko: "환상적인", ex: "What a fantastic idea!", exKo: "정말 환상적인 생각이야!" },
+      { id: "451", en: "wonderful", ko: "훌륭한", ex: "We had a wonderful time.", exKo: "우리는 즐거운 시간을 보냈어." },
+      { id: "410", en: "diary", ko: "일기", ex: "I write in my diary every night.", exKo: "나는 매일 밤 일기를 써." },
+      { id: "426", en: "hear", ko: "듣다", ex: "I can hear a bird singing.", exKo: "새가 노래하는 소리가 들려." },
+      { id: "447", en: "theater", ko: "극장", ex: "We watched a play at the theater.", exKo: "우리는 극장에서 연극을 봤어." },
     ]
   },
   {
-    id: 'l5_3', lesson: 'Lesson 5 · 여행과 문화', icon: '🚠', title: '5과-3 · 핵심 숙어',
-    cardId: 'c9',
+    id: "l4_3", lesson: "Lesson 4 · Words of Wisdom (지혜의 말)", icon: "📚", title: "4과-3 · 이야기의 종류",
+    cardId: "c6", round: 11,
     words: [
-      { id: '554', en: 'be famous for', ko: '~으로 유명하다' },
-      { id: '555', en: 'cable car', ko: '케이블카' },
-      { id: '556', en: 'get up', ko: '일어나다' },
-      { id: '557', en: 'go on a trip', ko: '여행 가다' },
-      { id: '558', en: 'long ago', ko: '오래전에' },
-      { id: '559', en: 'look around', ko: '둘러보다' },
-      { id: '560', en: 'out at sea', ko: '바다에서' },
-      { id: '561', en: 'right off', ko: '바로 앞에' },
-      { id: '562', en: 'street food', ko: '길거리 음식' },
-      { id: '563', en: 'take a walk', ko: '산책하다' },
-      { id: '564', en: 'try on', ko: '입어 보다' },
-      { id: '565', en: 'undersea tunnel', ko: '해저터널' }
+      { id: "423", en: "grain", ko: "곡물, 낟알", ex: "The bird picked up a grain of rice.", exKo: "새가 쌀알 하나를 주웠어." },
+      { id: "424", en: "greedy", ko: "탐욕스러운", ex: "The greedy man wanted more.", exKo: "욕심 많은 남자는 더 원했어." },
+      { id: "438", en: "rice", ko: "쌀", ex: "We eat rice every day.", exKo: "우리는 매일 쌀밥을 먹어." },
+      { id: "441", en: "servant", ko: "하인", ex: "The servant brought the rice.", exKo: "하인이 쌀을 가져왔어." },
+      { id: "450", en: "wise", ko: "현명한", ex: "The wise king shared his rice.", exKo: "현명한 왕은 쌀을 나눴어." },
+      { id: "406", en: "candle", ko: "양초", ex: "The candle gave a warm light.", exKo: "양초가 따뜻한 빛을 냈어." },
+      { id: "420", en: "fold", ko: "접다", ex: "Please fold the paper in half.", exKo: "종이를 반으로 접어 주세요." },
+      { id: "402", en: "adventure", ko: "모험", ex: "The story is about an adventure.", exKo: "그 이야기는 모험에 대한 거야." },
+      { id: "w469", en: "animation", ko: "애니메이션", ex: "I like animation movies.", exKo: "나는 애니메이션 영화를 좋아해." },
+      { id: "435", en: "past", ko: "과거, 지난", ex: "In the past, people used candles.", exKo: "과거에 사람들은 양초를 썼어." },
+      { id: "422", en: "genre", ko: "장르", ex: "My favorite genre is comedy.", exKo: "내가 좋아하는 장르는 코미디야." },
     ]
-  }
+  },
+  /* --- Lesson 5 · Walk into Korea (한국으로의 여행) --- */
+  {
+    id: "l5_1", lesson: "Lesson 5 · Walk into Korea (한국으로의 여행)", icon: "🦑", title: "5과-1 · 통영의 맛",
+    cardId: "c7", round: 10,
+    words: [
+      { id: "535", en: "radish", ko: "무", ex: "Chungmu gimbap comes with radish.", exKo: "충무김밥에는 무가 함께 나와." },
+      { id: "539", en: "squid", ko: "오징어", ex: "We ate spicy squid.", exKo: "우리는 매운 오징어를 먹었어." },
+      { id: "518", en: "fisherman", ko: "어부", ex: "The fisherman went out to sea.", exKo: "어부는 바다로 나갔어." },
+      { id: "501", en: "a bit", ko: "약간", ex: "This soup is a bit spicy.", exKo: "이 국은 약간 매워." },
+      { id: "538", en: "spicy", ko: "매운", ex: "I like spicy food.", exKo: "나는 매운 음식을 좋아해." },
+      { id: "522", en: "huge", ko: "거대한", ex: "A huge statue stands here.", exKo: "거대한 동상이 여기 서 있어." },
+      { id: "540", en: "statue", ko: "동상, 조각상", ex: "The statue is next to the sea.", exKo: "그 동상은 바다 옆에 있어." },
+      { id: "502", en: "admiral", ko: "제독, 장군", ex: "Admiral Yi was a great leader.", exKo: "이순신 제독은 위대한 지도자였어." },
+      { id: "524", en: "imagine", ko: "상상하다", ex: "Imagine you are on a boat.", exKo: "네가 배 위에 있다고 상상해 봐." },
+      { id: "504", en: "battle", ko: "전투", ex: "The battle was long ago.", exKo: "그 전투는 오래전 일이야." },
+    ]
+  },
+  {
+    id: "l5_2", lesson: "Lesson 5 · Walk into Korea (한국으로의 여행)", icon: "🌅", title: "5과-2 · 바다와 역사",
+    cardId: "c8", round: 9,
+    words: [
+      { id: "508", en: "coast", ko: "해안", ex: "We walked along the coast.", exKo: "우리는 해안을 따라 걸었어." },
+      { id: "541", en: "sunset", ko: "일몰", ex: "The sunset over the sea is beautiful.", exKo: "바다 위 일몰이 아름다워." },
+      { id: "523", en: "hundreds of", ko: "수백의", ex: "Hundreds of birds flew over us.", exKo: "수백 마리의 새가 우리 위로 날았어." },
+      { id: "517", en: "finally", ko: "마침내", ex: "Finally, we reached the top.", exKo: "마침내 우리는 정상에 도착했어." },
+      { id: "527", en: "mean", ko: "의미하다", ex: "What does this word mean?", exKo: "이 단어는 무슨 뜻이야?" },
+      { id: "507", en: "cliff", ko: "절벽", ex: "Be careful near the cliff.", exKo: "절벽 근처에서는 조심해." },
+      { id: "530", en: "nickname", ko: "별명", ex: "My nickname is Bunny.", exKo: "내 별명은 버니야." },
+      { id: "526", en: "magician", ko: "마술사", ex: "The magician made a flower appear.", exKo: "마술사가 꽃을 나타나게 했어." },
+      { id: "547", en: "various", ko: "다양한", ex: "The museum has various paintings.", exKo: "그 박물관에는 다양한 그림이 있어." },
+    ]
+  },
+  {
+    id: "l5_3", lesson: "Lesson 5 · Walk into Korea (한국으로의 여행)", icon: "🏝️", title: "5과-3 · 여행과 문화",
+    cardId: "c9", round: 9,
+    words: [
+      { id: "514", en: "experience", ko: "경험, 경험하다", ex: "The trip was a great experience.", exKo: "그 여행은 좋은 경험이었어." },
+      { id: "557", en: "go on a trip", ko: "여행을 가다", ex: "We go on a trip every summer.", exKo: "우리는 매년 여름 여행을 가." },
+      { id: "555", en: "cable car", ko: "케이블카", ex: "We took a cable car to the top.", exKo: "우리는 케이블카를 타고 정상에 갔어." },
+      { id: "528", en: "museum", ko: "박물관", ex: "The museum opens at nine.", exKo: "박물관은 9시에 문을 열어." },
+      { id: "532", en: "peaceful", ko: "평화로운", ex: "The sea is peaceful in the morning.", exKo: "아침의 바다는 평화로워." },
+      { id: "548", en: "view", ko: "경치", ex: "The view from the hill is great.", exKo: "언덕에서 보는 경치가 멋져." },
+      { id: "534", en: "pond", ko: "연못", ex: "There are fish in the pond.", exKo: "연못에 물고기가 있어." },
+      { id: "542", en: "temple", ko: "사원", ex: "We visited an old temple.", exKo: "우리는 오래된 사원을 방문했어." },
+      { id: "544", en: "traditional", ko: "전통적인", ex: "We ate traditional food.", exKo: "우리는 전통 음식을 먹었어." },
+    ]
+  },
+  /* --- Lesson 6 · The Beauty of Art (예술의 아름다움) --- */
+  {
+    id: "l6_1", lesson: "Lesson 6 · The Beauty of Art (예술의 아름다움)", icon: "🖌️", title: "6과-1 · 마음을 표현하는 말",
+    cardId: "c16", round: 10,
+    words: [
+      { id: "w601", en: "strange", ko: "이상한", ex: "This painting looks strange.", exKo: "이 그림은 이상해 보여." },
+      { id: "w602", en: "express", ko: "표현하다", ex: "I express my feelings with color.", exKo: "나는 색으로 내 감정을 표현해." },
+      { id: "w603", en: "emotion", ko: "감정", ex: "Art shows many emotions.", exKo: "예술은 많은 감정을 보여 줘." },
+      { id: "w604", en: "at first", ko: "처음에는", ex: "At first, I didn't like it.", exKo: "처음에는 그게 마음에 안 들었어." },
+      { id: "w605", en: "beast", ko: "짐승, 야수", ex: "The beast in the painting is wild.", exKo: "그림 속 야수는 사나워." },
+      { id: "w606", en: "shape", ko: "모양, 형태", ex: "Cut out a star shape.", exKo: "별 모양을 오려 내세요." },
+      { id: "w607", en: "trace", ko: "따라 그리다, 추적하다", ex: "I trace the lines with my finger.", exKo: "나는 손가락으로 선을 따라 그려." },
+      { id: "w608", en: "look like", ko: "~처럼 보이다", ex: "It looks like a red heart.", exKo: "그건 빨간 하트처럼 보여." },
+      { id: "w609", en: "snail", ko: "달팽이", ex: "The snail moves very slowly.", exKo: "달팽이는 아주 느리게 움직여." },
+      { id: "w610", en: "shell", ko: "껍데기", ex: "The snail lives in a shell.", exKo: "달팽이는 껍데기 속에 살아." },
+    ]
+  },
+  {
+    id: "l6_2", lesson: "Lesson 6 · The Beauty of Art (예술의 아름다움)", icon: "🖼️", title: "6과-2 · 작품을 보는 눈",
+    cardId: "c17", round: 9,
+    words: [
+      { id: "w631", en: "unique", ko: "독특한", ex: "Every person's art is unique.", exKo: "모든 사람의 예술은 독특해." },
+      { id: "w632", en: "give up", ko: "포기하다", ex: "Don't give up on your picture.", exKo: "네 그림을 포기하지 마." },
+      { id: "w633", en: "artwork", ko: "예술 작품", ex: "This artwork is made of paper.", exKo: "이 작품은 종이로 만들어졌어." },
+      { id: "w634", en: "wild", ko: "야생의, 거친", ex: "The painting shows a wild horse.", exKo: "그 그림은 야생마를 보여 줘." },
+      { id: "w635", en: "boring", ko: "지루한", ex: "The long movie was boring.", exKo: "그 긴 영화는 지루했어." },
+      { id: "w636", en: "cute", ko: "귀여운", ex: "Her drawing is very cute.", exKo: "그녀의 그림은 아주 귀여워." },
+      { id: "w637", en: "expensive", ko: "비싼", ex: "That painting is too expensive.", exKo: "그 그림은 너무 비싸." },
+      { id: "w638", en: "price", ko: "가격", ex: "The price of the art book is high.", exKo: "미술 책 가격이 비싸." },
+      { id: "w639", en: "scary", ko: "무서운", ex: "The beast in the story is scary.", exKo: "이야기 속 야수는 무서워." },
+    ]
+  },
+  {
+    id: "l6_3", lesson: "Lesson 6 · The Beauty of Art (예술의 아름다움)", icon: "🏛️", title: "6과-3 · 미술관에서",
+    cardId: "c18", round: 9,
+    words: [
+      { id: "w661", en: "simple", ko: "단순한", ex: "I like simple pictures.", exKo: "나는 단순한 그림을 좋아해." },
+      { id: "w662", en: "exhibition", ko: "전시회", ex: "The art exhibition starts today.", exKo: "미술 전시회가 오늘 시작해." },
+      { id: "w663", en: "gallery", ko: "미술관", ex: "We went to the gallery together.", exKo: "우리는 함께 미술관에 갔어." },
+      { id: "w664", en: "own", ko: "자신의", ex: "I made my own poster.", exKo: "나는 내 포스터를 직접 만들었어." },
+      { id: "w665", en: "cut-outs", ko: "오려낸 조각", ex: "We put paper cut-outs on the wall.", exKo: "우리는 벽에 오려낸 종이 조각을 붙였어." },
+      { id: "w666", en: "success", ko: "성공", ex: "Her first exhibition was a success.", exKo: "그녀의 첫 전시회는 성공이었어." },
+      { id: "w667", en: "person", ko: "사람", ex: "One person chose blue.", exKo: "한 사람이 파란색을 골랐어." },
+      { id: "w668", en: "nap", ko: "낮잠, 낮잠 자다", ex: "I take a nap after lunch.", exKo: "나는 점심 후에 낮잠을 자." },
+      { id: "w669", en: "compete", ko: "경쟁하다", ex: "Ten students competed in the art contest.", exKo: "열 명의 학생이 미술 대회에서 겨뤘어." },
+    ]
+  },
+  /* --- Lesson 7 · Tasty World (맛있는 세상) --- */
+  {
+    id: "l7_1", lesson: "Lesson 7 · Tasty World (맛있는 세상)", icon: "🍽️", title: "7과-1 · 세계의 요리",
+    cardId: "c19", round: 10,
+    words: [
+      { id: "w701", en: "crab", ko: "게", ex: "The crab walks sideways.", exKo: "게는 옆으로 걸어." },
+      { id: "w702", en: "popular", ko: "인기 있는", ex: "Pizza is popular around the world.", exKo: "피자는 전 세계에서 인기 있어." },
+      { id: "w703", en: "fry", ko: "튀기다, 볶다", ex: "Let's fry the rice.", exKo: "밥을 볶아 보자." },
+      { id: "w704", en: "army", ko: "군대", ex: "He was in the army.", exKo: "그는 군대에 있었어." },
+      { id: "w705", en: "giant", ko: "거대한", ex: "They made a giant omelet.", exKo: "그들은 거대한 오믈렛을 만들었어." },
+      { id: "w706", en: "wrap", ko: "싸다, 감싸다", ex: "Wrap the egg in paper.", exKo: "계란을 종이로 싸세요." },
+      { id: "w707", en: "thin", ko: "얇은", ex: "Cut the bread thin.", exKo: "빵을 얇게 썰어." },
+      { id: "w708", en: "dessert", ko: "디저트", ex: "Strawberry ice cream is my favorite dessert.", exKo: "딸기 아이스크림은 내가 좋아하는 디저트야." },
+      { id: "w709", en: "olive", ko: "올리브", ex: "I put olives on my pizza.", exKo: "나는 피자에 올리브를 올려." },
+      { id: "w710", en: "order", ko: "주문하다, 주문", ex: "We ordered two dishes.", exKo: "우리는 요리 두 개를 주문했어." },
+    ]
+  },
+  {
+    id: "l7_2", lesson: "Lesson 7 · Tasty World (맛있는 세상)", icon: "🥘", title: "7과-2 · 조리하는 동작",
+    cardId: "c20", round: 10,
+    words: [
+      { id: "w731", en: "curry", ko: "카레", ex: "My mom makes curry on Friday.", exKo: "엄마는 금요일마다 카레를 만들어." },
+      { id: "w732", en: "omelet", ko: "오믈렛", ex: "I made an omelet for breakfast.", exKo: "나는 아침으로 오믈렛을 만들었어." },
+      { id: "w733", en: "barbecue", ko: "바비큐", ex: "We had a barbecue with our family.", exKo: "우리는 가족과 바비큐를 했어." },
+      { id: "w734", en: "dish", ko: "요리", ex: "This dish is from Korea.", exKo: "이 요리는 한국에서 왔어." },
+      { id: "w735", en: "beat", ko: "휘젓다, 섞다", ex: "Beat the eggs well.", exKo: "계란을 잘 풀어 주세요." },
+      { id: "w736", en: "half", ko: "반, 1/2", ex: "I ate half of the cake.", exKo: "나는 케이크의 반을 먹었어." },
+      { id: "w737", en: "mixture", ko: "혼합물", ex: "The mixture is yellow.", exKo: "그 혼합물은 노란색이야." },
+      { id: "w738", en: "pan", ko: "후라이팬", ex: "Put the oil in the pan.", exKo: "팬에 기름을 두르세요." },
+      { id: "w739", en: "pour", ko: "붓다", ex: "Pour the milk slowly.", exKo: "우유를 천천히 부어." },
+      { id: "w740", en: "step", ko: "단계", ex: "The last step is easy.", exKo: "마지막 단계는 쉬워." },
+    ]
+  },
+  {
+    id: "l7_3", lesson: "Lesson 7 · Tasty World (맛있는 세상)", icon: "🍓", title: "7과-3 · 맛과 재료",
+    cardId: "c21", round: 9,
+    words: [
+      { id: "w761", en: "tip", ko: "팁, 조언", ex: "Here is a tip for you.", exKo: "여기 너를 위한 팁이 있어." },
+      { id: "w762", en: "recipe", ko: "조리법", ex: "This recipe is from my grandmother.", exKo: "이 조리법은 할머니에게 받은 거야." },
+      { id: "w763", en: "avocado", ko: "아보카도", ex: "Add some avocado to the salad.", exKo: "샐러드에 아보카도를 좀 넣어." },
+      { id: "w764", en: "daisy", ko: "데이지", ex: "She put a daisy on the table.", exKo: "그녀는 탁자에 데이지꽃을 놓았어." },
+      { id: "w765", en: "thick", ko: "두꺼운", ex: "The soup is thick.", exKo: "그 수프는 걸쭉해." },
+      { id: "w766", en: "picnic", ko: "소풍", ex: "We ate sandwiches at the picnic.", exKo: "우리는 소풍에서 샌드위치를 먹었어." },
+      { id: "w767", en: "sour", ko: "신, 신맛이 나는", ex: "The lemon is very sour.", exKo: "레몬은 아주 신맛이 나." },
+      { id: "w768", en: "strawberry", ko: "딸기", ex: "I like strawberry jam.", exKo: "나는 딸기잼을 좋아해." },
+      { id: "w769", en: "chewy", ko: "쫄깃한", ex: "This rice cake is chewy.", exKo: "이 떡은 쫄깃해." },
+    ]
+  },
+  /* --- Lesson 8 · Living Together (함께 살아가기) --- */
+  {
+    id: "l8_1", lesson: "Lesson 8 · Living Together (함께 살아가기)", icon: "🦔", title: "8과-1 · 고슴도치 이야기",
+    cardId: "c22", round: 10,
+    words: [
+      { id: "w801", en: "hedgehog", ko: "고슴도치", ex: "Harry is a small hedgehog.", exKo: "해리는 작은 고슴도치야." },
+      { id: "w802", en: "spine", ko: "가시, 척추", ex: "A hedgehog has many spines.", exKo: "고슴도치는 가시가 많아." },
+      { id: "w803", en: "curiously", ko: "호기심 있게", ex: "The cat looked at me curiously.", exKo: "고양이가 호기심 있게 나를 봤어." },
+      { id: "w804", en: "flat", ko: "평평한, 납작한", ex: "The ground is flat.", exKo: "땅이 평평해." },
+      { id: "w805", en: "leave", ko: "떠나다", ex: "He left the room quietly.", exKo: "그는 조용히 방을 떠났어." },
+      { id: "w806", en: "wave", ko: "손을 흔들다, 파도", ex: "She waved at her friend.", exKo: "그녀는 친구에게 손을 흔들었어." },
+      { id: "w807", en: "next to", ko: "~옆에", ex: "Sit next to me.", exKo: "내 옆에 앉아." },
+      { id: "w808", en: "hurt", ko: "다치다, 아프다", ex: "My foot hurts.", exKo: "내 발이 아파." },
+      { id: "356", en: "because of", ko: "~ 때문에", ex: "The game stopped because of the rain.", exKo: "비 때문에 경기가 멈췄어." },
+      { id: "w810", en: "a few", ko: "몇몇의, 약간의", ex: "I have a few friends here.", exKo: "나는 여기에 친구가 몇 명 있어." },
+    ]
+  },
+  {
+    id: "l8_2", lesson: "Lesson 8 · Living Together (함께 살아가기)", icon: "💛", title: "8과-2 · 마음과 친구",
+    cardId: "c23", round: 10,
+    words: [
+      { id: "w831", en: "without", ko: "~없이", ex: "I can't live without music.", exKo: "나는 음악 없이 살 수 없어." },
+      { id: "w832", en: "lonely", ko: "외로운", ex: "The new student felt lonely.", exKo: "새로 온 학생은 외로움을 느꼈어." },
+      { id: "w833", en: "be full of", ko: "~로 가득 차다", ex: "The box is full of toys.", exKo: "상자가 장난감으로 가득해." },
+      { id: "w834", en: "sponge", ko: "스펀지", ex: "I clean the desk with a sponge.", exKo: "나는 스펀지로 책상을 닦아." },
+      { id: "w835", en: "disappointed", ko: "실망한", ex: "I was disappointed with my score.", exKo: "나는 점수에 실망했어." },
+      { id: "w836", en: "hug", ko: "껴안다", ex: "She gave me a hug.", exKo: "그녀가 나를 껴안았어." },
+      { id: "w837", en: "spread", ko: "퍼지다", ex: "Good news spreads fast.", exKo: "좋은 소식은 빨리 퍼져." },
+      { id: "w838", en: "lost & found", ko: "분실물 보관소", ex: "I found my cap at the lost and found.", exKo: "나는 분실물 보관소에서 내 모자를 찾았어." },
+      { id: "w839", en: "first aid station", ko: "응급처치소", ex: "The nurse is at the first aid station.", exKo: "간호사가 응급처치소에 있어." },
+      { id: "w840", en: "locker", ko: "사물함", ex: "My bag is in the locker.", exKo: "내 가방은 사물함에 있어." },
+    ]
+  },
+  {
+    id: "l8_3", lesson: "Lesson 8 · Living Together (함께 살아가기)", icon: "🎒", title: "8과-3 · 학교와 직업",
+    cardId: "c24", round: 10,
+    words: [
+      { id: "w861", en: "glove", ko: "장갑", ex: "I lost one glove.", exKo: "나는 장갑 한 짝을 잃어버렸어." },
+      { id: "w862", en: "scarf", ko: "목도리", ex: "Wear a scarf. It is cold.", exKo: "추우니까 목도리를 해." },
+      { id: "w863", en: "grade", ko: "학년, 성적", ex: "I am in the first grade.", exKo: "나는 1학년이야." },
+      { id: "w864", en: "teen", ko: "10대", ex: "He is a teen now.", exKo: "그는 이제 10대야." },
+      { id: "w865", en: "happen", ko: "일어나다", ex: "What happened yesterday?", exKo: "어제 무슨 일이 있었어?" },
+      { id: "w866", en: "lawyer", ko: "변호사", ex: "My aunt is a lawyer.", exKo: "우리 이모는 변호사야." },
+      { id: "w867", en: "trust", ko: "신뢰하다", ex: "I trust my best friend.", exKo: "나는 가장 친한 친구를 믿어." },
+      { id: "w868", en: "nervous", ko: "긴장한", ex: "I was nervous before the test.", exKo: "나는 시험 전에 긴장했어." },
+      { id: "w869", en: "suddenly", ko: "갑자기", ex: "Suddenly, it started to rain.", exKo: "갑자기 비가 내리기 시작했어." },
+      { id: "w870", en: "dentist", ko: "치과의사", ex: "I go to the dentist twice a year.", exKo: "나는 1년에 두 번 치과에 가." },
+    ]
+  },
 ];
 /* ===== 도감 카드 (기초 12장 + 기존 9장 + 코치 5장 + 히든 3장) ===== */
 const CARDS = [
-  { id: 'eb1', emoji: '👨‍👩‍👦', name: '우리 가족 삐클', desc: '기초 1 클리어 보상', hidden: false, basic: true },
-  { id: 'eb2', emoji: '🔢', name: '숫자 삐클', desc: '기초 2 클리어 보상', hidden: false, basic: true },
-  { id: 'eb3', emoji: '🎨', name: '색깔 삐클', desc: '기초 3 클리어 보상', hidden: false, basic: true },
-  { id: 'eb4', emoji: '📅', name: '요일 삐클', desc: '기초 4 클리어 보상', hidden: false, basic: true },
-  { id: 'eb5', emoji: '🍎', name: '냠냠 삐클', desc: '기초 5 클리어 보상', hidden: false, basic: true },
-  { id: 'eb6', emoji: '👐', name: '움직임 삐클', desc: '기초 6 클리어 보상', hidden: false, basic: true },
-  { id: 'eb7', emoji: '🏃', name: '하루 삐클', desc: '기초 7 클리어 보상', hidden: false, basic: true },
-  { id: 'eb8', emoji: '😊', name: '기분 삐클', desc: '기초 8 클리어 보상', hidden: false, basic: true },
-  { id: 'eb9', emoji: '🎒', name: '학교 삐클', desc: '기초 9 클리어 보상', hidden: false, basic: true },
-  { id: 'eb10', emoji: '🌤️', name: '자연 삐클', desc: '기초 10 클리어 보상', hidden: false, basic: true },
-  { id: 'eb11', emoji: '🏠', name: '우리 집 삐클', desc: '기초 11 클리어 보상', hidden: false, basic: true },
-  { id: 'eb12', emoji: '👋', name: '인사 삐클', desc: '기초 12 클리어 보상', hidden: false, basic: true },
-  { id: 'c1', emoji: '🌱', name: '새싹 삐클', desc: '3과-1 클리어 보상', hidden: false },
-  { id: 'c2', emoji: '♻️', name: '리사이클 삐클', desc: '3과-2 클리어 보상', hidden: false },
-  { id: 'c3', emoji: '🌍', name: '지구의 수호자', desc: '3과-3 클리어 보상', hidden: false },
-  { id: 'c4', emoji: '🎭', name: '무대 위의 보라', desc: '4과-1 클리어 보상', hidden: false },
-  { id: 'c5', emoji: '👑', name: '폐하의 낟알', desc: '4과-2 클리어 보상', hidden: false },
-  { id: 'c6', emoji: '✨', name: '이야기 마법사', desc: '4과-3 클리어 보상', hidden: false },
-  { id: 'c7', emoji: '🐬', name: '통영 돌고래', desc: '5과-1 클리어 보상', hidden: false },
-  { id: 'c8', emoji: '🏝️', name: '해변의 뿌', desc: '5과-2 클리어 보상', hidden: false },
-  { id: 'c9', emoji: '🚠', name: '케이블카 탐험가', desc: '5과-3 클리어 보상', hidden: false },
-  { id: 'k_pikl', emoji: '🧡', name: '삐클 코치', desc: '삐클과 한 판 완료', hidden: false, coach: 'pikl' },
-  { id: 'k_bora', emoji: '💜', name: '보라 코치', desc: '보라와 한 판 완료', hidden: false, coach: 'bora' },
-  { id: 'k_kiki', emoji: '🩵', name: '키키 코치', desc: '키키와 한 판 완료', hidden: false, coach: 'kiki' },
-  { id: 'k_kyukyu', emoji: '💛', name: '뀨뀨 코치', desc: '뀨뀨와 한 판 완료', hidden: false, coach: 'kyukyu' },
-  { id: 'k_ppu', emoji: '🩷', name: '뿌 코치', desc: '뿌와 한 판 완료', hidden: false, coach: 'ppu' },
-  { id: 'h1', emoji: '⚡', name: '스피드 번개왕', desc: '미니게임 7개 이상', hidden: true },
-  { id: 'h2', emoji: '🔥', name: '무적의 콤보신', desc: '미니게임 10개 이상', hidden: true },
-  { id: 'h3', emoji: '🏆', name: '아빠표 마스터', desc: '스페셜 올클리어', hidden: true }
+  /* ===== 기초 12장 ===== */
+  { id: "eb1", emoji: "👨‍👩‍👦", name: "우리 가족 삐클", desc: "기초 1 클리어 보상", hidden: false, basic: true },
+  { id: "eb2", emoji: "🔢", name: "숫자 삐클", desc: "기초 2 클리어 보상", hidden: false, basic: true },
+  { id: "eb3", emoji: "🎨", name: "색깔 삐클", desc: "기초 3 클리어 보상", hidden: false, basic: true },
+  { id: "eb4", emoji: "📅", name: "요일 삐클", desc: "기초 4 클리어 보상", hidden: false, basic: true },
+  { id: "eb5", emoji: "🍎", name: "냠냠 삐클", desc: "기초 5 클리어 보상", hidden: false, basic: true },
+  { id: "eb6", emoji: "👐", name: "움직임 삐클", desc: "기초 6 클리어 보상", hidden: false, basic: true },
+  { id: "eb7", emoji: "🏃", name: "하루 삐클", desc: "기초 7 클리어 보상", hidden: false, basic: true },
+  { id: "eb8", emoji: "😊", name: "기분 삐클", desc: "기초 8 클리어 보상", hidden: false, basic: true },
+  { id: "eb9", emoji: "🎒", name: "학교 삐클", desc: "기초 9 클리어 보상", hidden: false, basic: true },
+  { id: "eb10", emoji: "🌤️", name: "자연 삐클", desc: "기초 10 클리어 보상", hidden: false, basic: true },
+  { id: "eb11", emoji: "🏠", name: "우리 집 삐클", desc: "기초 11 클리어 보상", hidden: false, basic: true },
+  { id: "eb12", emoji: "👋", name: "인사 삐클", desc: "기초 12 클리어 보상", hidden: false, basic: true },
+  /* ===== 중1 스테이지 업적 카드 24장 ===== */
+  { id: "c10", emoji: "💭", name: "상상 삐클", desc: "1과-1 클리어 보상", hidden: false },
+  { id: "c11", emoji: "🙋", name: "소개 삐클", desc: "1과-2 클리어 보상", hidden: false },
+  { id: "c12", emoji: "🕵️", name: "탐정 삐클", desc: "1과-3 클리어 보상", hidden: false },
+  { id: "c13", emoji: "🧭", name: "교실 투어 삐클", desc: "2과-1 클리어 보상", hidden: false },
+  { id: "c14", emoji: "🎈", name: "축제 삐클", desc: "2과-2 클리어 보상", hidden: false },
+  { id: "c15", emoji: "♟️", name: "동아리 삐클", desc: "2과-3 클리어 보상", hidden: false },
+  { id: "c1", emoji: "🌱", name: "새싹 삐클", desc: "3과-1 클리어 보상", hidden: false },
+  { id: "c2", emoji: "♻️", name: "리사이클 삐클", desc: "3과-2 클리어 보상", hidden: false },
+  { id: "c3", emoji: "🌍", name: "지구의 수호자", desc: "3과-3 클리어 보상", hidden: false },
+  { id: "c4", emoji: "🎭", name: "무대 위의 보라", desc: "4과-1 클리어 보상", hidden: false },
+  { id: "c5", emoji: "👑", name: "폐하의 낟알", desc: "4과-2 클리어 보상", hidden: false },
+  { id: "c6", emoji: "✨", name: "이야기 마법사", desc: "4과-3 클리어 보상", hidden: false },
+  { id: "c7", emoji: "🐬", name: "통영 돌고래", desc: "5과-1 클리어 보상", hidden: false },
+  { id: "c8", emoji: "🏝️", name: "해변의 뿌", desc: "5과-2 클리어 보상", hidden: false },
+  { id: "c9", emoji: "🚠", name: "케이블카 탐험가", desc: "5과-3 클리어 보상", hidden: false },
+  { id: "c16", emoji: "🖌️", name: "물감 삐클", desc: "6과-1 클리어 보상", hidden: false },
+  { id: "c17", emoji: "🖼️", name: "감상 삐클", desc: "6과-2 클리어 보상", hidden: false },
+  { id: "c18", emoji: "🏛️", name: "미술관 삐클", desc: "6과-3 클리어 보상", hidden: false },
+  { id: "c19", emoji: "🍳", name: "요리사 삐클", desc: "7과-1 클리어 보상", hidden: false },
+  { id: "c20", emoji: "🥘", name: "냄비 삐클", desc: "7과-2 클리어 보상", hidden: false },
+  { id: "c21", emoji: "🍓", name: "달콤 삐클", desc: "7과-3 클리어 보상", hidden: false },
+  { id: "c22", emoji: "🦔", name: "고슴도치 삐클", desc: "8과-1 클리어 보상", hidden: false },
+  { id: "c23", emoji: "🤝", name: "친구 삐클", desc: "8과-2 클리어 보상", hidden: false },
+  { id: "c24", emoji: "🎓", name: "꿈나무 삐클", desc: "8과-3 클리어 보상", hidden: false },
+  /* ===== 삐크루 코치 5장 ===== */
+  { id: "k_pikl", emoji: "🧡", name: "삐클 코치", desc: "삐클과 한 판 완료", hidden: false, coach: "pikl" },
+  { id: "k_bora", emoji: "💜", name: "보라 코치", desc: "보라와 한 판 완료", hidden: false, coach: "bora" },
+  { id: "k_kiki", emoji: "🩵", name: "키키 코치", desc: "키키와 한 판 완료", hidden: false, coach: "kiki" },
+  { id: "k_kyukyu", emoji: "💛", name: "뀨뀨 코치", desc: "뀨뀨와 한 판 완료", hidden: false, coach: "kyukyu" },
+  { id: "k_ppu", emoji: "🩷", name: "뿌 코치", desc: "뿌와 한 판 완료", hidden: false, coach: "ppu" },
+  /* ===== 히든 3장 ===== */
+  { id: "h1", emoji: "⚡", name: "스피드 번개왕", desc: "미니게임 7개 이상", hidden: true },
+  { id: "h2", emoji: "🔥", name: "무적의 콤보신", desc: "미니게임 10개 이상", hidden: true },
+  { id: "h3", emoji: "🏆", name: "아빠표 마스터", desc: "스페셜 올클리어", hidden: true }
 ];
 
 const ALL_WORDS = STAGES.flatMap(s => s.words.map(w => ({ ...w, stageId: s.id, lesson: s.lesson })));
@@ -1281,7 +1476,7 @@ function defaultState() {
     coach: 'pikl', autoNext: true,
     stats: {}, att: { dates: [], best: 0 }, daily: { date: '', answered: 0, correct: 0 },
     speedBest: 0, speedDate: '',
-    gacha: { tickets: 0, owned: {}, partner: null, pityUR: 0, total: 0, lastGoal: '' }
+    gacha: { tickets: 0, owned: {}, partner: null, pityUR: 0, total: 0, lastGoal: '', pack: 'p1', packsSeen: ['p1'] }
   };
 }
 function loadState() {
@@ -1311,6 +1506,9 @@ function loadState() {
   if (typeof gg.total !== 'number' || isNaN(gg.total)) gg.total = 0;
   if (typeof gg.partner !== 'string') gg.partner = null;
   if (typeof gg.lastGoal !== 'string') gg.lastGoal = '';
+  /* 3단계 팩 해금 데이터 (기존 세이브는 1탄부터) */
+  if (typeof gg.pack !== 'string') gg.pack = 'p1';
+  if (!Array.isArray(gg.packsSeen)) gg.packsSeen = ['p1'];
   return s;
 }
 let state = loadState();
@@ -2333,6 +2531,12 @@ function finishQuiz() {
     state.cards.push(coachCard.id);
     newCards.push(coachCard);
   }
+  /* 🎒 3단계 카드팩 해금 알림 */
+  const seenPacks = state.gacha.packsSeen || ['p1'];
+  const openedPacks = PACKS.filter(function (pk) { return packUnlocked(pk) && seenPacks.indexOf(pk.id) < 0; });
+  if (openedPacks.length) {
+    state.gacha.packsSeen = seenPacks.concat(openedPacks.map(function (pk) { return pk.id; }));
+  }
   /* 🎟️ 카드 뽑기권 보상 — 스테이지 클리어 / 10콤보 / 스피드 10문제
      기초 스테이지는 짧아서 반복 클리어 악용을 막고 '첫 클리어'에만 1장 지급. 중1 스테이지는 기존과 동일. */
   let tk = 0;
@@ -2359,6 +2563,11 @@ function finishQuiz() {
 
   const cardMsg = newCards.length
     ? '<div class="card-get">🃏 새 도감 카드 획득! ' + newCards.map(c => c.emoji + ' ' + esc(c.name)).join(', ') + '</div>'
+    : '';
+
+  const packMsg = openedPacks.length
+    ? '<div class="card-get" style="border-color:#a78bfa;background:#f5f3ff;color:#5b21b6;">🎒 새 카드팩 해금! ' +
+      openedPacks.map(pk => pk.tag + ' ' + esc(pk.name)).join(', ') + ' — 뽑기 화면에서 골라 뽑아!</div>'
     : '';
 
   const ticketMsg = tk
@@ -2390,6 +2599,7 @@ function finishQuiz() {
       '</p>' +
       '<div class="result-xp">+' + gained + ' XP</div>' +
       cardMsg +
+      packMsg +
       ticketMsg +
       wrongHTML +
       '<button class="primary-btn" onclick="exitQuiz()">탐험 지도로 돌아가기</button>' +
@@ -2412,7 +2622,8 @@ const TYPE_COLORS = {
   '격투': ['#e58b78', '#a82b1c'], '독': ['#c98bd0', '#7a2f86'], '땅': ['#ecd392', '#a8873b'],
   '비행': ['#bcb0f2', '#6f5cc4'], '에스퍼': ['#f9a6bd', '#c22e5b'], '벌레': ['#cdd967', '#7f8c11'],
   '고스트': ['#ab98cb', '#5b4381'], '드래곤': ['#b0a0f4', '#5535c9'], '악': ['#a89382', '#4f3d2f'],
-  '강철': ['#d4d9e3', '#7c8494'], '페어리': ['#f9c1d6', '#cf5a86']
+  '강철': ['#d4d9e3', '#7c8494'], '페어리': ['#f9c1d6', '#cf5a86'],
+  '바위': ['#e3d7a8', '#9a7f3e']
 };
 const GRADES = {
   C:   { key: 'C',   label: 'C',   stars: '★',     c1: '#cbd5e1', c2: '#7f8b9c', glow: 'rgba(148,163,184,.55)', weight: 40, xp: 10 },
@@ -2510,10 +2721,158 @@ const POKEDEX = [
   { slug: 'mega-greninja', ko: '메가개굴닌자', no: 658, type: ['물', '악'], hp: 320, grade: 'SSR', mega: true,
     moves: [{ n: '수리검', d: 110 }, { n: '야습', d: 100 }], flavor: '거대한 물 수리검을 등에 메고 어둠을 가르는 닌자.' },
   { slug: 'mega-chandelure', ko: '메가샹델라', no: 609, type: ['고스트', '불꽃'], hp: 310, grade: 'SSR', mega: true,
-    moves: [{ n: '오버히트', d: 150 }, { n: '섀도볼', d: 120 }], flavor: '보랏빛 불꽃을 크게 피워 혼을 빨아들이는 샹들리에.' }
+    moves: [{ n: '오버히트', d: 150 }, { n: '섀도볼', d: 120 }], flavor: '보랏빛 불꽃을 크게 피워 혼을 빨아들이는 샹들리에.' },
+  /* ===== 2탄 · 진화·파트너 팩 (27종) ===== */
+  { slug: "gallade", ko: "엘레이드", no: 475, type: ["격투", "에스퍼"], hp: 290, grade: "SR", pack: "p2",
+    moves: [{ n: "사이코커터", d: 90 }, { n: "인파이트", d: 110 }], flavor: "팔의 칼날로 상대의 마음을 꿰뚫는 기사." },
+  { slug: "tyranitar", ko: "마기라스", no: 248, type: ["바위", "악"], hp: 350, grade: "UR", pack: "p2",
+    moves: [{ n: "스톤에지", d: 120 }, { n: "악의파동", d: 95 }], flavor: "산 하나를 무너뜨리는 힘을 지닌 갑옷 공룡." },
+  { slug: "salamence", ko: "보만다", no: 373, type: ["드래곤", "비행"], hp: 340, grade: "SSR", pack: "p2",
+    moves: [{ n: "용의분노", d: 130 }, { n: "폭풍", d: 110 }], flavor: "오랜 꿈 끝에 날개를 얻어 하늘을 누비는 드래곤." },
+  { slug: "metagross", ko: "메타그로스", no: 376, type: ["강철", "에스퍼"], hp: 340, grade: "SSR", pack: "p2",
+    moves: [{ n: "코멧펀치", d: 120 }, { n: "사이코키네시스", d: 100 }], flavor: "네 개의 뇌로 상대의 움직임을 계산하는 강철 괴수." },
+  { slug: "gyarados", ko: "갸라도스", no: 130, type: ["물", "비행"], hp: 330, grade: "SR", pack: "p2",
+    moves: [{ n: "하이드로펌프", d: 120 }, { n: "용의춤", d: 0 }], flavor: "분노하면 바다를 뒤집는 성난 뱀." },
+  { slug: "infernape", ko: "초염몽", no: 392, type: ["불꽃", "격투"], hp: 300, grade: "SSR", pack: "p2",
+    moves: [{ n: "불꽃펀치", d: 100 }, { n: "인파이트", d: 110 }], flavor: "머리의 불꽃으로 싸움의 열기를 읽는 격투가." },
+  { slug: "torterra", ko: "토대부기", no: 389, type: ["풀", "땅"], hp: 340, grade: "SR", pack: "p2",
+    moves: [{ n: "우드해머", d: 120 }, { n: "지진", d: 100 }], flavor: "등에 나무를 기르고 그 위에 새가 사는 대지." },
+  { slug: "empoleon", ko: "엠페르트", no: 395, type: ["물", "강철"], hp: 320, grade: "SR", pack: "p2",
+    moves: [{ n: "하이드로캐논", d: 130 }, { n: "제비반환", d: 70 }], flavor: "황제의 품위를 지닌 펭귄, 강철 날개로 물을 가른다." },
+  { slug: "cinderace", ko: "에이스번", no: 815, type: ["불꽃"], hp: 300, grade: "UR", pack: "p2",
+    moves: [{ n: "불꽃볼", d: 110 }, { n: "불꽃킥", d: 90 }], flavor: "돌을 불꽃 축구공으로 차는 에이스 스트라이커." },
+  { slug: "inteleon", ko: "인텔리레온", no: 818, type: ["물"], hp: 280, grade: "SSR", pack: "p2",
+    moves: [{ n: "물의수파", d: 100 }, { n: "기습", d: 80 }], flavor: "손가락 끝으로 물을 저격하는 냉정한 저격수." },
+  { slug: "dragapult", ko: "드래펄트", no: 887, type: ["드래곤", "고스트"], hp: 320, grade: "UR", pack: "p2",
+    moves: [{ n: "드래곤애로우", d: 120 }, { n: "섀도볼", d: 100 }], flavor: "아이들을 화살처럼 날려 보내는 유령 드래곤." },
+  { slug: "tinkaton", ko: "타부자고", no: 959, type: ["페어리", "강철"], hp: 290, grade: "SSR", pack: "p2",
+    moves: [{ n: "자이언트해머", d: 140 }, { n: "치근거리기", d: 70 }], flavor: "거대한 망치를 휘두르는 작은 대장장이." },
+  { slug: "glaceon", ko: "글레이시아", no: 471, type: ["얼음"], hp: 250, grade: "R", pack: "p2",
+    moves: [{ n: "냉동빔", d: 90 }, { n: "눈보라", d: 100 }], flavor: "털을 얼려 바늘처럼 세우는 얼음 여우." },
+  { slug: "leafeon", ko: "리피아", no: 470, type: ["풀"], hp: 260, grade: "R", pack: "p2",
+    moves: [{ n: "리프블레이드", d: 90 }, { n: "광합성", d: 0 }], flavor: "공기와 햇빛을 정화하는 초록 잎사귀." },
+  { slug: "espeon", ko: "에브이", no: 196, type: ["에스퍼"], hp: 250, grade: "SR", pack: "p2",
+    moves: [{ n: "사이코키네시스", d: 90 }, { n: "아침햇살", d: 0 }], flavor: "햇살을 받아 초능력을 키우는 고양이." },
+  { slug: "vaporeon", ko: "샤미드", no: 134, type: ["물"], hp: 300, grade: "R", pack: "p2",
+    moves: [{ n: "물의파동", d: 90 }, { n: "아쿠아링", d: 0 }], flavor: "물 분자로 몸을 바꾸는 수중의 사냥꾼." },
+  { slug: "flareon", ko: "부스터", no: 136, type: ["불꽃"], hp: 280, grade: "R", pack: "p2",
+    moves: [{ n: "불꽃숨결", d: 90 }, { n: "오버히트", d: 130 }], flavor: "몸속에 불꽃 주머니를 지닌 붉은 사냥꾼." },
+  { slug: "jolteon", ko: "쥬피썬더", no: 135, type: ["전기"], hp: 260, grade: "R", pack: "p2",
+    moves: [{ n: "10만볼트", d: 90 }, { n: "전기쇼크", d: 40 }], flavor: "온몸의 털이 전기 바늘이 되어 쏟아진다." },
+  { slug: "weavile", ko: "포푸니크", no: 461, type: ["악", "얼음"], hp: 280, grade: "SR", pack: "p2",
+    moves: [{ n: "냉동펀치", d: 100 }, { n: "야습", d: 80 }], flavor: "얼음 바위로 눈사태를 만드는 냉혹한 사냥꾼." },
+  { slug: "rotom", ko: "로토무", no: 479, type: ["전기", "고스트"], hp: 250, grade: "R", pack: "p2",
+    moves: [{ n: "전기쇼크", d: 70 }, { n: "이상한빛", d: 0 }], flavor: "전기 기계를 타고 장난치는 영혼." },
+  { slug: "mamoswine", ko: "맘모꾸리", no: 473, type: ["얼음", "땅"], hp: 340, grade: "SR", pack: "p2",
+    moves: [{ n: "눈보라", d: 110 }, { n: "지진", d: 100 }], flavor: "만년설 속을 걸어 다니는 거대한 매머드." },
+  { slug: "absol", ko: "앱솔", no: 359, type: ["악"], hp: 270, grade: "SR", pack: "p2",
+    moves: [{ n: "밤의깊은상처", d: 100 }, { n: "사이코커터", d: 90 }], flavor: "재난을 미리 알리는 외로운 경고자." },
+  { slug: "ampharos", ko: "전룡", no: 181, type: ["전기"], hp: 310, grade: "R", pack: "p2",
+    moves: [{ n: "번개", d: 90 }, { n: "용의파동", d: 95 }], flavor: "꼬리 빛으로 바다까지 신호를 보내는 등대." },
+  { slug: "blaziken", ko: "번치코", no: 257, type: ["불꽃", "격투"], hp: 310, grade: "SSR", pack: "p2",
+    moves: [{ n: "불꽃킥", d: 110 }, { n: "인파이트", d: 110 }], flavor: "불타는 피를 지닌 깃털의 격투가." },
+  { slug: "sceptile", ko: "나무킹", no: 254, type: ["풀"], hp: 300, grade: "SR", pack: "p2",
+    moves: [{ n: "리프블레이드", d: 110 }, { n: "드래곤크루", d: 80 }], flavor: "정글의 왕, 낫 같은 잎으로 바람을 가른다." },
+  { slug: "luxray", ko: "렌트라", no: 405, type: ["전기"], hp: 290, grade: "R", pack: "p2",
+    moves: [{ n: "번개", d: 90 }, { n: "물기", d: 70 }], flavor: "어둠을 꿰뚫는 눈으로 먹잇감을 찾는 사자." },
+  { slug: "staraptor", ko: "찌르호크", no: 398, type: ["노말", "비행"], hp: 280, grade: "R", pack: "p2",
+    moves: [{ n: "브레이브버드", d: 130 }, { n: "전광석화", d: 50 }], flavor: "거대한 날개로 하늘을 지배하는 매." },
+  /* ===== 3탄 · 전설·환상 마스터 팩 (26종) ===== */
+  { slug: "mew", ko: "뮤", no: 151, type: ["에스퍼"], hp: 340, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "사이코키네시스", d: 100 }, { n: "변신", d: 0 }], flavor: "모든 포켓몬의 유전자를 지닌 환상의 신비." },
+  { slug: "celebi", ko: "세레비", no: 251, type: ["에스퍼", "풀"], hp: 320, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "리프스톰", d: 120 }, { n: "미래예지", d: 80 }], flavor: "시간을 넘어 숲을 지키는 요정." },
+  { slug: "jirachi", ko: "지라치", no: 385, type: ["강철", "에스퍼"], hp: 320, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "소원의별", d: 110 }, { n: "사이코키네시스", d: 90 }], flavor: "천 년에 한 번 눈을 뜨고 소원을 들어주는 별." },
+  { slug: "lugia", ko: "루기아", no: 249, type: ["에스퍼", "비행"], hp: 360, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "에어로블래스트", d: 130 }, { n: "사이코부스트", d: 110 }], flavor: "폭풍의 바다 밑에서 세상을 잠재우는 수호신." },
+  { slug: "ho-oh", ko: "칠색조", no: 250, type: ["불꽃", "비행"], hp: 360, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "성스러운불꽃", d: 130 }, { n: "불새", d: 120 }], flavor: "무지개를 타고 나타나 영원한 생명을 준다." },
+  { slug: "groudon", ko: "그란돈", no: 383, type: ["땅"], hp: 370, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "지각변동", d: 140 }, { n: "분화", d: 130 }], flavor: "대지를 넓히는 고대의 대륙 포켓몬." },
+  { slug: "kyogre", ko: "가이오가", no: 382, type: ["물"], hp: 360, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "근원의파동", d: 140 }, { n: "해수스파우트", d: 130 }], flavor: "폭우로 바다를 넓히는 고대의 해양 포켓몬." },
+  { slug: "rayquaza", ko: "레쿠쟈", no: 384, type: ["드래곤", "비행"], hp: 370, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "화룡점정", d: 140 }, { n: "고속이동", d: 0 }], flavor: "오존층을 지키며 하늘을 나는 전설." },
+  { slug: "dialga", ko: "디아루가", no: 483, type: ["강철", "드래곤"], hp: 370, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "시간포효", d: 140 }, { n: "아이언테일", d: 100 }], flavor: "시간을 다스리는 신전의 주인." },
+  { slug: "palkia", ko: "펄기아", no: 484, type: ["물", "드래곤"], hp: 360, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "공간절단", d: 140 }, { n: "하이드로펌프", d: 120 }], flavor: "공간을 접어 다른 곳으로 이어 버린다." },
+  { slug: "giratina", ko: "기라티나", no: 487, type: ["고스트", "드래곤"], hp: 380, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "섀도다이브", d: 130 }, { n: "드래곤테일", d: 100 }], flavor: "반전세계에서 질서를 지키는 추방자." },
+  { slug: "zekrom", ko: "제크로무", no: 644, type: ["드래곤", "전기"], hp: 360, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "크로스썬더", d: 130 }, { n: "용의꼬리", d: 100 }], flavor: "이상과 함께 날아오르는 검은 전룡." },
+  { slug: "reshiram", ko: "레시라무", no: 643, type: ["드래곤", "불꽃"], hp: 360, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "크로스플레임", d: 130 }, { n: "용의숨결", d: 70 }], flavor: "진리를 불태우는 하얀 용." },
+  { slug: "zacian", ko: "자시안", no: 888, type: ["페어리", "강철"], hp: 350, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "거수참", d: 140 }, { n: "성검", d: 120 }], flavor: "검을 든 채 전장을 가르는 왕의 검." },
+  { slug: "zamazenta", ko: "자마젠타", no: 889, type: ["격투", "강철"], hp: 360, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "거수방패", d: 130 }, { n: "미러샷", d: 100 }], flavor: "온몸의 방패로 왕을 지키는 수호자." },
+  { slug: "eternatus", ko: "무한다이노", no: 890, type: ["독", "드래곤"], hp: 380, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "다이맥스캐논", d: 150 }, { n: "크로스포이즌", d: 90 }], flavor: "가라르의 에너지를 빨아들이는 거대한 용." },
+  { slug: "terapagos", ko: "테라파고스", no: 1024, type: ["노말"], hp: 380, grade: "UR", pack: "p3", legend: true,
+    moves: [{ n: "테라클러스터", d: 140 }, { n: "지진", d: 100 }], flavor: "모든 테라스탈의 근원인 고대 거북." },
+  { slug: "kyurem", ko: "큐레무", no: 646, type: ["드래곤", "얼음"], hp: 350, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "블리자드", d: 110 }, { n: "냉동빔", d: 90 }], flavor: "얼어붙은 진실과 이상의 빈 껍데기." },
+  { slug: "solgaleo", ko: "솔가레오", no: 791, type: ["에스퍼", "강철"], hp: 350, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "메테오드라이브", d: 130 }, { n: "인파이트", d: 110 }], flavor: "태양의 사자, 다른 세계로 길을 연다." },
+  { slug: "lunala", ko: "루나아라", no: 792, type: ["에스퍼", "고스트"], hp: 340, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "문폴", d: 130 }, { n: "섀도레이", d: 100 }], flavor: "달빛을 머금고 밤하늘을 나는 사자." },
+  { slug: "necrozma", ko: "네크로즈마", no: 800, type: ["에스퍼"], hp: 340, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "프리즈드라이", d: 120 }, { n: "사이코키네시스", d: 100 }], flavor: "빛을 갈망하는 결정체, 프리즘의 주인." },
+  { slug: "xerneas", ko: "제르네아스", no: 716, type: ["페어리"], hp: 350, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "문포스", d: 120 }, { n: "우드혼", d: 110 }], flavor: "영원한 생명을 나눠 주는 생명의 사슴." },
+  { slug: "yveltal", ko: "이벨타르", no: 717, type: ["악", "비행"], hp: 350, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "데스윙", d: 130 }, { n: "섀도볼", d: 90 }], flavor: "생명을 거두고 다시 돌려주는 붉은 날개." },
+  { slug: "suicune", ko: "스이쿤", no: 245, type: ["물"], hp: 330, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "파도타기", d: 110 }, { n: "눈보라", d: 90 }], flavor: "북풍을 타고 달리며 더러운 물을 정화한다." },
+  { slug: "latios", ko: "라티오스", no: 381, type: ["드래곤", "에스퍼"], hp: 330, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "러스터퍼지", d: 120 }, { n: "드래곤크루", d: 90 }], flavor: "초음파로 마음을 읽고 하늘을 가르는 비행 드래곤." },
+  { slug: "darkrai", ko: "다크라이", no: 491, type: ["악"], hp: 320, grade: "SSR", pack: "p3", legend: true,
+    moves: [{ n: "악몽", d: 110 }, { n: "다크홀", d: 0 }], flavor: "달 없는 밤에 찾아와 악몽을 보여 주는 그림자." },
 ];
 const POKE_BY_SLUG = {};
-POKEDEX.forEach(function (p) { POKE_BY_SLUG[p.slug] = p; });
+POKEDEX.forEach(function (p) { POKE_BY_SLUG[p.slug] = p; if (!p.pack) p.pack = 'p1'; });
+
+/* ================= 🎒 3단계 카드팩 ================= */
+const PACKS = [
+  { id: 'p1', tag: '1탄', name: '기초 탐험가 팩', emoji: '🎒', tint: ['#93c5fd', '#2563eb'],
+    desc: '처음 만나는 43종', condText: '기본 해금' },
+  { id: 'p2', tag: '2탄', name: '진화·파트너 팩', emoji: '🔷', tint: ['#86efac', '#15803d'],
+    desc: '함께 크는 27종', condText: '초등 6개 · 중1 1판 · XP 200 중 하나' },
+  { id: 'p3', tag: '3탄', name: '전설·환상 마스터 팩', emoji: '👑', tint: ['#fda4af', '#7c3aed'],
+    desc: '전설과 환상 26종', condText: '1~4과 4판 · XP 600 중 하나' }
+];
+function packById(id) { for (let i = 0; i < PACKS.length; i++) if (PACKS[i].id === id) return PACKS[i]; return PACKS[0]; }
+function packCards(pk) { return POKEDEX.filter(function (p) { return p.pack === pk.id; }); }
+function stageCleared(id) { return (state.stars[id] || 0) >= 1; }
+function countCleared(list) { return list.filter(function (s) { return stageCleared(s.id); }).length; }
+function packConds(pk) {
+  if (pk.id === 'p2') return [
+    { label: '초등 기초', cur: countCleared(STAGES.filter(function (s) { return s.gentle; })), need: 6 },
+    { label: '중1 스테이지', cur: countCleared(STAGES.filter(function (s) { return !s.gentle; })), need: 1 },
+    { label: 'XP', cur: state.xp, need: 200 }
+  ];
+  if (pk.id === 'p3') return [
+    { label: '중1 1~4과', cur: countCleared(STAGES.filter(function (s) { return /^l[1-4]_/.test(s.id); })), need: 4 },
+    { label: 'XP', cur: state.xp, need: 600 }
+  ];
+  return [];
+}
+function packUnlocked(pk) {
+  if (pk.id === 'p1') return true;
+  return packConds(pk).some(function (c) { return c.cur >= c.need; });
+}
+function packRatio(pk) {
+  if (packUnlocked(pk)) return 1;
+  let best = 0;
+  packConds(pk).forEach(function (c) { best = Math.max(best, Math.min(1, c.cur / c.need)); });
+  return best;
+}
+function packNearCond(pk) {
+  const cs = packConds(pk).slice().sort(function (a, b) { return (b.cur / b.need) - (a.cur / a.need); });
+  return cs[0];
+}
 const PITY_SOFT = 5;    /* 5연속 UR 미등장 → SR 이상 확정 */
 const PITY_HARD = 30;   /* 30뽑 → UR 확정(천장) */
 let packBusy = false, revFlipped = false, rolling = false, currentReveal = null;
@@ -2575,15 +2934,29 @@ function pickGrade(weights) {
   return 'C';
 }
 
-function rollCard() {
+function pickGradeInPack(weights, packId) {
+  const avail = POKEDEX.filter(function (p) { return p.pack === packId; });
+  const w = {};
+  let total = 0;
+  for (const k in weights) {
+    if (avail.some(function (p) { return p.grade === k; })) { w[k] = weights[k]; total += weights[k]; }
+  }
+  if (!total) return 'SSR';
+  let r = Math.random() * total;
+  for (const k in w) { r -= w[k]; if (r <= 0) return k; }
+  return 'SSR';
+}
+
+function rollCard(packId) {
   const g = state.gacha;
+  const pid = packId || g.pack || 'p1';
   const pity = g.pityUR || 0;
   let grade;
   if (pity >= PITY_HARD - 1) grade = 'UR';
-  else if (pity >= PITY_SOFT) grade = pickGrade({ SR: 55, SSR: 32, UR: 13 });
-  else grade = pickGrade({ C: 40, R: 30, SR: 18, SSR: 8, UR: 4 });
-  const pool = POKEDEX.filter(function (p) { return p.grade === grade; });
-  const p = pool[Math.floor(Math.random() * pool.length)] || POKEDEX[0];
+  else if (pity >= PITY_SOFT) grade = pickGradeInPack({ SR: 55, SSR: 32, UR: 13 }, pid);
+  else grade = pickGradeInPack({ C: 40, R: 30, SR: 18, SSR: 8, UR: 4 }, pid);
+  const pool = POKEDEX.filter(function (p) { return p.pack === pid && p.grade === grade; });
+  const p = pool[Math.floor(Math.random() * pool.length)] || packCards(packById(pid))[0] || POKEDEX[0];
   const own = g.owned[p.slug];
   let isNew = false, lv = 1, bonus = 0;
   if (own) {
@@ -2637,12 +3010,32 @@ function renderGachaHome() {
   const g = state.gacha;
   const t = g.tickets || 0;
   const left = Math.max(0, PITY_HARD - (g.pityUR || 0));
-  el.innerHTML =
-    '<div class="gacha-card">' +
+  let h = '<div class="gacha-card">' +
       '<div><div class="gc-title">🎴 포켓몬 카드 뽑기</div>' +
       '<div class="gc-sub">🎟️ <b>' + t + '</b>장 · 도감 <b>' + ownedCount() + '</b>/' + POKEDEX.length + ' · UR 확정까지 ' + left + '뽑</div></div>' +
       '<button class="gc-btn' + (t > 0 ? ' ready' : '') + '" onclick="openPack()">팩 열기</button>' +
     '</div>';
+  h += '<div class="pk-list">';
+  PACKS.forEach(function (pk) {
+    const cards = packCards(pk);
+    const ownN = cards.filter(function (p) { return !!(g.owned || {})[p.slug]; }).length;
+    const open = packUnlocked(pk);
+    const near = open ? null : packNearCond(pk);
+    h += '<div class="pk-item' + (open ? ' on' : ' locked') + '" style="--a:' + pk.tint[0] + ';--b:' + pk.tint[1] + '" onclick="openPack(\'' + pk.id + '\')">' +
+      '<div class="pk-em">' + (open ? pk.emoji : '🔒') + '</div>' +
+      '<div class="pk-main">' +
+        '<div class="pk-nm">' + pk.tag + ' · ' + pk.name + '</div>' +
+        '<div class="pk-ds">' + pk.desc + ' · ' + ownN + '/' + cards.length + '장</div>' +
+        (open
+          ? '<div class="pk-cond" style="color:#047857;">✅ 열렸어요 · 터치해서 뽑기</div>'
+          : '<div class="pk-bar"><i style="width:' + Math.round(packRatio(pk) * 100) + '%"></i></div>' +
+            '<div class="pk-cond">🔒 ' + pk.condText + '<br><span class="pk-near">가장 가까운 조건 · ' + near.label + ' ' + Math.min(near.cur, near.need) + '/' + near.need + '</span></div>') +
+      '</div>' +
+      '<div class="pk-rt"><span class="pk-st">' + (open ? (t > 0 ? '뽑기' : '티켓 필요') : '잠김') + '</span></div>' +
+    '</div>';
+  });
+  h += '</div>';
+  el.innerHTML = h;
 }
 
 function renderPartner() {
@@ -2663,41 +3056,64 @@ function renderPartner() {
 function renderPokeBinderHTML() {
   const g = state.gacha;
   const order = { UR: 0, SSR: 1, SR: 2, R: 3, C: 4 };
-  const list = POKEDEX.slice().sort(function (a, b) {
-    if (order[a.grade] !== order[b.grade]) return order[a.grade] - order[b.grade];
-    return a.no - b.no;
-  });
-  return '<div class="dex-sec" id="bindSec">🎴 포켓몬 카드 도감' +
+  let h = '<div class="dex-sec" id="bindSec">🎴 포켓몬 카드 도감' +
       '<span class="sec-count">' + ownedCount() + '/' + POKEDEX.length + '</span>' +
       '<button class="bind-draw" onclick="openPack()">🎟️ 뽑기</button></div>' +
-    '<div class="dex-note">스테이지를 깨면 뽑기권 +1장! 10콤보·오늘 목표 달성에도 보너스 티켓이 와. 모은 카드는 터치해서 확대해 볼 수 있어.</div>' +
-    '<div class="bind-grid">' +
-    list.map(function (p) {
-      const has = !!(g.owned || {})[p.slug];
-      return '<div class="bcell' + (has ? '' : ' locked') + '" onclick="openCardView(\'' + p.slug + '\')">' +
-        cardFaceHTML(p, { locked: !has }) + '</div>';
-    }).join('') +
-    '</div>';
+    '<div class="dex-note">스테이지를 깨면 뽑기권 +1장! 10콤보·오늘 목표 달성에도 보너스 티켓이 와. 2·3탄은 조건을 채우면 열려. 모은 카드는 터치해서 확대해 볼 수 있어.</div>';
+  PACKS.forEach(function (pk) {
+    const list = packCards(pk).slice().sort(function (a, b) {
+      if (order[a.grade] !== order[b.grade]) return order[a.grade] - order[b.grade];
+      return a.no - b.no;
+    });
+    const ownN = list.filter(function (p) { return !!(g.owned || {})[p.slug]; }).length;
+    const open = packUnlocked(pk);
+    h += '<div class="pk-head ' + (open ? '' : 'locked') + '">' +
+        '<span class="pk-head-em" style="--a:' + pk.tint[0] + ';--b:' + pk.tint[1] + '">' + pk.emoji + '</span>' +
+        pk.tag + ' ' + pk.name +
+        '<span class="sec-count">' + ownN + '/' + list.length + '</span>' +
+        (open ? '' : '<span class="pk-head-lock">🔒 ' + pk.condText + '</span>') +
+      '</div>' +
+      '<div class="bind-grid">' +
+      list.map(function (p) {
+        const has = !!(g.owned || {})[p.slug];
+        return '<div class="bcell' + (has ? '' : ' locked') + '" onclick="openCardView(\'' + p.slug + '\')">' +
+          cardFaceHTML(p, { locked: !has }) + '</div>';
+      }).join('') +
+      '</div>';
+  });
+  return h;
 }
 
 function renderPackIntro() {
   const st = document.getElementById('packStage');
   if (!st) return;
   const t = state.gacha.tickets || 0;
+  const pk = packById(state.gacha.pack || 'p1');
+  const cards = packCards(pk);
+  const ownN = cards.filter(function (p) { return !!(state.gacha.owned || {})[p.slug]; }).length;
   st.innerHTML =
     '<div class="pack-hint">' + (t > 0 ? '카드 팩을 터치해서 열어 봐!' : '뽑기권이 없어요') + '</div>' +
-    '<div class="pack" onclick="openPackNow()">' +
+    '<div class="pack" style="--pc1:' + pk.tint[0] + ';--pc2:' + pk.tint[1] + '" onclick="openPackNow()">' +
       '<div class="pack-shine"></div>' +
-      '<div class="pack-top">POKÉMON</div>' +
+      '<div class="pack-top" style="letter-spacing:1.5px;">' + pk.tag + ' PACK</div>' +
       '<div class="pball"></div>' +
-      '<div class="pack-bot">CARD PACK · 1장입</div>' +
+      '<div class="pack-bot">' + pk.name + ' · 1장입</div>' +
     '</div>' +
-    '<div class="pack-foot">🎟️ 남은 뽑기권 <b>' + t + '</b>장</div>' +
+    '<div class="pack-foot">🎟️ 남은 뽑기권 <b>' + t + '</b>장 · ' + pk.name + ' <b>' + ownN + '/' + cards.length + '</b></div>' +
     '<button class="pack-x" onclick="closePack()">닫기</button>';
 }
 
-function openPack() {
+function openPack(packId) {
   if (packBusy) return;
+  const pk = packById(packId || state.gacha.pack || 'p1');
+  if (!packUnlocked(pk)) {
+    playTone('bad');
+    const near = packNearCond(pk);
+    toast('🔒 ' + pk.tag + ' ' + pk.name + '은 ' + pk.condText + ' 달성하면 열려! (지금 ' + near.label + ' ' + near.cur + '/' + near.need + ')');
+    return;
+  }
+  state.gacha.pack = pk.id;
+  saveState();
   if ((state.gacha.tickets || 0) <= 0) {
     playTone('bad');
     toast('🎟️ 뽑기권이 없어! 스테이지를 클리어하면 한 장씩 받아.');
@@ -2719,7 +3135,7 @@ function openPackNow() {
   rolling = true;
   state.gacha.tickets -= 1;
   state.gacha.total = (state.gacha.total || 0) + 1;
-  const res = rollCard();
+  const res = rollCard(state.gacha.pack || 'p1');
   saveState();
   renderGachaHome();
   renderTop();
@@ -2733,6 +3149,7 @@ function showReveal(res) {
   currentReveal = res;
   revFlipped = false;
   const p = res.p, g = GRADES[res.grade];
+  const pk = packById(p.pack || 'p1');
   const st = document.getElementById('packStage');
   if (!st) return;
   st.innerHTML =
@@ -2744,7 +3161,7 @@ function showReveal(res) {
     '<div class="rev-info" id="revInfo" style="opacity:0">' +
       '<div class="rev-badge" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '">' + g.stars + ' ' + g.label + '</div>' +
       '<div class="rev-name">' + esc(p.ko) + (res.isNew ? '<span class="rev-new">NEW!</span>' : '') + '</div>' +
-      '<div class="rev-sub">' + (p.shiny ? '이로치 · ' : '') + (p.mega ? '메가진화 · ' : '') + p.type.join('/') + ' · HP ' + p.hp + '</div>' +
+      '<div class="rev-sub">' + pk.tag + ' · ' + (p.shiny ? '이로치 · ' : '') + (p.mega ? '메가진화 · ' : '') + p.type.join('/') + ' · HP ' + p.hp + '</div>' +
       (res.isNew ? '' : '<div class="rev-dup">중복 획득! 강화 Lv.' + res.lv + ' · 보너스 +' + res.bonus + ' XP</div>') +
       '<div class="rev-btns">' +
         '<button class="rev-btn gold" ' + ((state.gacha.tickets || 0) <= 0 ? 'disabled ' : '') + 'onclick="drawAgain()">한 장 더 (🎟️ ' + (state.gacha.tickets || 0) + ')</button>' +
