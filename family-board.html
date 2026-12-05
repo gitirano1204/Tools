@@ -826,6 +826,8 @@
   .guide summary{cursor:pointer;font-weight:800;padding:5px 0;touch-action:manipulation}
   .guide ol{margin:6px 0 0;padding-left:18px;line-height:1.65;color:var(--muted)}
   .guide b{color:var(--ink2)}
+  .guide a{color:#1d6fb8;font-weight:800;text-decoration:underline}
+  .guide-note{margin-top:8px;padding:7px 8px;background:#fff8e6;border-left:4px solid var(--sun);border-radius:8px;font-size:11px;line-height:1.5;color:#5a4a12;word-break:keep-all}
   .switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;padding:4px 0}
   .switch-row input{
     appearance:none;-webkit-appearance:none;
@@ -1249,10 +1251,11 @@
           <summary>처음 한 번만: 구글 시트 1분 연결 방법</summary>
           <ol>
             <li>구글 드라이브에서 새 스프레드시트를 만들어요.</li>
-            <li>확장 프로그램 → 앱스 스크립트 → <b>family-board-apps-script.gs</b> 내용을 전부 붙여넣고 저장해요.</li>
+            <li>확장 프로그램 → 앱스 스크립트 → <a href="family-board-apps-script.gs" download><b>family-board-apps-script.gs</b></a> 내용을 전부 붙여넣고 저장해요.</li>
             <li>배포 → 새 배포 → 유형 <b>웹 앱</b>, 실행 <b>나</b>, 액세스 <b>모든 사용자</b>로 배포해요.</li>
             <li>나온 <b>/exec</b> 주소를 위 칸에 붙여넣고 저장! 가족에겐 아래 링크를 카톡으로 보내면 끝이에요.</li>
           </ol>
+          <p class="guide-note">이미 연결해 둔 가족은 위 코드로 바꾼 뒤 <b>배포 → 배포 관리 → ✏️ → 새 버전</b>으로 다시 배포해 주세요. 주소(/exec)는 그대로예요.</p>
         </details>
       </section>
 
