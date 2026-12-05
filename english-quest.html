@@ -520,6 +520,53 @@
       50% { box-shadow: 0 3px 0 #b45309, 0 0 0 9px rgba(245,158,11,0); }
     }
 
+    /* ===== 🎁 하루 1회 무료 뽑기 ===== */
+    .daily-gift {
+      display: flex; align-items: center; gap: 10px; width: 100%; margin-bottom: 10px;
+      padding: 11px 13px; cursor: pointer; text-align: left; font-family: inherit;
+      border: 2px solid #f472b6; border-bottom-width: 5px; border-radius: 18px;
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      animation: dgGlow 1.9s ease-in-out infinite;
+    }
+    .daily-gift:active { transform: translateY(2px); }
+    @keyframes dgGlow {
+      0%,100% { box-shadow: 0 0 0 0 rgba(244,114,182,.42); }
+      50% { box-shadow: 0 0 0 8px rgba(244,114,182,0); }
+    }
+    .daily-gift .dg-em {
+      width: 42px; height: 42px; flex-shrink: 0; border-radius: 13px; font-size: 22px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #fda4af, #e11d48); box-shadow: inset 0 -2px 0 rgba(0,0,0,.14);
+    }
+    .daily-gift .dg-main { flex: 1; min-width: 0; }
+    .daily-gift .dg-t { display: block; font-size: 13.5px; font-weight: 900; color: #9f1239; }
+    .daily-gift .dg-t b { color: #e11d48; }
+    .daily-gift .dg-s { display: block; font-size: 12px; font-weight: 800; color: #be123c; margin-top: 2px; line-height: 1.4; }
+    .daily-gift .dg-go {
+      flex-shrink: 0; font-size: 12px; font-weight: 900; color: #fff; padding: 8px 11px; border-radius: 999px;
+      background: linear-gradient(160deg, #fb7185, #e11d48); box-shadow: 0 3px 0 #9f1239; white-space: nowrap;
+    }
+    .daily-gift.done {
+      border-color: #e2e8f0; border-bottom-color: #cbd5e1; border-bottom-width: 2px;
+      background: #f8fafc; animation: none; cursor: default;
+    }
+    .daily-gift.done .dg-em { background: linear-gradient(160deg, #e2e8f0, #94a3b8); }
+    .daily-gift.done .dg-t { color: #475569; }
+    .daily-gift.done .dg-s { color: #94a3b8; }
+    .daily-gift.done .dg-go { background: #e2e8f0; color: #64748b; box-shadow: none; }
+    .daily-box .dg-box {
+      font-size: 58px; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0,0,0,.45));
+      animation: hintBlink 1.8s ease-in-out infinite;
+    }
+    .dg-packs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .dg-chip {
+      border: 1.5px solid rgba(226,232,240,.35); background: rgba(255,255,255,.1); color: #e2e8f0;
+      font-family: inherit; font-size: 12px; font-weight: 900; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .dg-chip.on { background: linear-gradient(160deg, #fbbf24, #d97706); color: #3b1a00; border-color: #fbbf24; }
+    .rev-free { color: #fbcfe8; font-size: 12.5px; font-weight: 900; margin-top: 6px; }
+    .bind-draw.free { background: #e11d48; box-shadow: 0 2px 0 #9f1239; }
+
     /* ===== 3단계 카드팩 선택 ===== */
     .pk-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
     .pk-item {
@@ -2156,7 +2203,7 @@ function defaultState() {
       tickets: 0, elemTickets: 0, midTickets: 0, wrongTickets: 0,
       owned: {}, partner: null, pityHigh: 0, pityMyth: 0, pityUR: 0, total: 0,
       lastGoal: '', pack: 'elem', packsSeen: ['elem'], wrongClears: 0, bonds: {},
-      dupCount: 0, giftPatch1: false
+      dupCount: 0, giftPatch1: false, dailyFreePullDate: ''
     }
   };
 }
@@ -2211,6 +2258,8 @@ function loadState() {
   gg.wrongClears = num(gg.wrongClears);
   gg.dupCount = num(gg.dupCount);          /* 🃏 중복 카드 게이지 (3회마다 만능 티켓 +1) */
   if (typeof gg.giftPatch1 !== 'boolean') gg.giftPatch1 = false;
+  /* 🎁 하루 1회 무료 뽑기 — 마지막으로 무료 뽑기를 쓴 날짜(YYYY-MM-DD, 로컬). 기존 세이브는 ''로 시작해 오늘 바로 1회 가능 */
+  if (typeof gg.dailyFreePullDate !== 'string') gg.dailyFreePullDate = '';
   /* 🐾 파트너 친밀도·사탕 (기존 파트너는 0에서 시작) */
   if (!gg.bonds || typeof gg.bonds !== 'object') gg.bonds = {};
   Object.keys(gg.bonds).forEach(function (k) {
@@ -4045,6 +4094,13 @@ function packTickets(packId) {
   return (typeof v === 'number' && v > 0) ? v : 0;
 }
 function universalTickets() { return typeof state.gacha.tickets === 'number' && state.gacha.tickets > 0 ? state.gacha.tickets : 0; }
+
+/* ---------- 🎁 하루 1회 무료 뽑기 ---------- */
+function dailyFreeUsed() { return (state.gacha.dailyFreePullDate || '') === todayStr(); }
+function dailyFreePack() {
+  const cur = packById(state.gacha.pack || 'elem');
+  return packUnlocked(cur) ? cur : packById('elem');
+}
 function canDrawPack(packId) { return packTickets(packId) > 0 || universalTickets() > 0; }
 function spendPackTicket(packId) {
   const k = packTicketKey(packId);
@@ -4209,7 +4265,17 @@ function renderGachaHome() {
   const t = universalTickets();
   const left = Math.max(0, PITY_HARD - (g.pityMyth || 0));
   const ownedAll = POKEDEX.filter(function (p) { return !!(g.owned || {})[p.slug]; }).length;
-  let h = '<div class="gacha-card">' +
+  const dfs = dailyFreeUsed();
+  const fpk = dailyFreePack();
+  let h = '<button class="daily-gift' + (dfs ? ' done' : '') + '" onclick="openDailyFreePull()" aria-label="오늘의 무료 뽑기">' +
+      '<span class="dg-em">' + (dfs ? '✅' : '🎁') + '</span>' +
+      '<span class="dg-main">' +
+        '<span class="dg-t">' + (dfs ? '오늘 무료 뽑기 완료 · 내일 다시!' : '오늘의 무료 뽑기 <b>(1/1)</b>') + '</span>' +
+        '<span class="dg-s">' + (dfs ? '다음 무료 뽑기는 내일 자정에 채워져' : '[' + fpk.tag + '] 팩에서 1장 무료') + '</span>' +
+      '</span>' +
+      '<span class="dg-go">' + (dfs ? '내일' : '무료 뽑기') + '</span>' +
+    '</button>';
+  h += '<div class="gacha-card">' +
       '<div><div class="gc-title">🎴 포켓몬 카드 뽑기</div>' +
       '<div class="gc-sub">🎟️ 만능 <b>' + t + '</b>장 · 도감 <b>' + ownedAll + '</b>/' + POKEDEX.length +
       '<br>🃏 중복 <b>' + (g.dupCount || 0) + '</b>/3 → 만능 +1 · 신화 확정까지 ' + left + '뽑</div></div>' +
@@ -4283,6 +4349,7 @@ function renderPokeBinderHTML() {
   const ownedAll = POKEDEX.filter(function (p) { return !!(g.owned || {})[p.slug]; }).length;
   let h = '<div class="dex-sec" id="bindSec">🎴 포켓몬 카드 도감' +
       '<span class="sec-count">' + ownedAll + '/' + POKEDEX.length + '</span>' +
+      (dailyFreeUsed() ? '' : '<button class="bind-draw free" onclick="openDailyFreePull()">🎁 무료</button>') +
       '<button class="bind-draw" onclick="openPackNearest()">🎟️ 뽑기</button></div>' +
     '<div class="dex-note">스테이지를 깨면 그 트랙의 전용 티켓이 와요 — <b>반복 클리어도 1장, 만점이면 2장</b>! 오답 복습은 60% 이상 <b>+2장</b>(전부 정답 +3장), 중복 카드 3회마다 만능 +1장. 카드는 터치해서 확대해 볼 수 있어.</div>';
 
@@ -4409,6 +4476,74 @@ function openPackNearest() {
   openPack(state.gacha.pack || 'elem');
 }
 
+/* ================= 🎁 하루 1회 무료 뽑기 ================= */
+let dailyPackPick = null;
+function openDailyFreePull() {
+  if (packBusy) return;
+  if (dailyFreeUsed()) {
+    playTone('bad');
+    toast('🎁 오늘 무료 뽑기는 이미 썼어! 내일 자정에 다시 채워져.');
+    return;
+  }
+  dailyPackPick = dailyFreePack().id;
+  const ov = document.getElementById('packOverlay');
+  if (!ov) return;
+  packBusy = true; revFlipped = false; rolling = false; currentReveal = null;
+  ov.style.display = 'flex';
+  ov.classList.add('show');
+  ov.classList.remove('lit');
+  renderDailyGiftStage();
+  playTone('pack');
+}
+function pickDailyPack(pid) {
+  const pk = packById(pid);
+  if (!packUnlocked(pk)) return;
+  dailyPackPick = pk.id;
+  playTone('tap');
+  renderDailyGiftStage();
+}
+function renderDailyGiftStage() {
+  const st = document.getElementById('packStage');
+  if (!st) return;
+  const sel = packById(dailyPackPick || dailyFreePack().id);
+  const unlocked = PACKS.filter(function (pk) { return packUnlocked(pk); });
+  let chips = '';
+  if (unlocked.length > 1) {
+    chips = '<div class="dg-packs">' + unlocked.map(function (pk) {
+      return '<button class="dg-chip' + (pk.id === sel.id ? ' on' : '') + '" onclick="pickDailyPack(\'' + pk.id + '\')">' + pk.emoji + ' ' + pk.tag + '</button>';
+    }).join('') + '</div>';
+  }
+  st.innerHTML =
+    '<div class="pack-hint">🎁 오늘의 무료 뽑기 — 상자를 터치!</div>' +
+    (unlocked.length > 1 ? '<div class="pack-hint" style="animation:none;color:#cbd5e1;font-size:12px;font-weight:800;">어느 팩에서 뽑을지 골라</div>' : '') +
+    chips +
+    '<div class="pack daily-box" style="--pc1:' + sel.tint[0] + ';--pc2:' + sel.tint[1] + '" onclick="drawDailyFree()">' +
+      '<div class="pack-shine"></div>' +
+      '<div class="pack-top">DAILY FREE</div>' +
+      '<div class="dg-box">🎁</div>' +
+      '<div class="pack-bot">[' + sel.tag + '] 1장 무료</div>' +
+    '</div>' +
+    '<div class="pack-foot">티켓 없이 하루 1장 · 내일 자정에 다시 채워져</div>' +
+    '<button class="pack-x" onclick="closePack()">닫기</button>';
+}
+function drawDailyFree() {
+  if (!packBusy || rolling) return;
+  if (dailyFreeUsed()) { closePack(); return; }
+  const pid = packById(dailyPackPick || dailyFreePack().id).id;
+  rolling = true;
+  state.gacha.dailyFreePullDate = todayStr();
+  state.gacha.total = (state.gacha.total || 0) + 1;
+  const res = rollCard(pid);
+  res.free = true;
+  saveState();
+  renderGachaHome();
+  renderTop();
+  const pkEl = document.querySelector('#packStage .pack');
+  if (pkEl) pkEl.classList.add('shaking');
+  playTone('pack');
+  setTimeout(function () { rolling = false; showReveal(res); }, 700);
+}
+
 function openPackNow() {
   if (!packBusy || rolling) return;
   const pid = state.gacha.pack || 'elem';
@@ -4445,6 +4580,7 @@ function showReveal(res) {
       '<div class="rev-badge" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '">' + g.label + '</div>' +
       '<div class="rev-name">' + esc(p.ko) + (res.isNew ? '<span class="rev-new">NEW!</span>' : '') + '</div>' +
       '<div class="rev-sub">[' + pk.tag + '] · ' + (p.shiny ? '이로치 · ' : '') + (p.mega ? '메가진화 · ' : '') + p.type.join('/') + ' · HP ' + p.hp + '</div>' +
+      (res.free ? '<div class="rev-free">🎁 오늘의 무료 뽑기로 받은 카드!</div>' : '') +
       (res.isNew ? '' : '<div class="rev-dup">중복 획득! 강화 Lv.' + res.lv + ' · 보너스 +' + res.bonus + ' XP<br>' +
         (res.dupPayback ? '🎟️ 중복 3회 보너스! <b>만능 뽑기권 +1</b>' : '🎟️ 중복 게이지 ' + (res.dupCount || 0) + '/3') + '</div>') +
       '<div class="rev-btns">' +
@@ -4824,6 +4960,10 @@ function grantTicketGiftPatch1() {
   return true;
 }
 const gotPatchGift = grantTicketGiftPatch1();
+/* 자정을 넘긴 뒤 앱으로 돌아오면 무료 뽑기 배지를 바로 새로 고침 */
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) { renderGachaHome(); renderTop(); }
+});
 renderAll();
 if (gotPatchGift) {
   setTimeout(function () {
