@@ -3238,7 +3238,7 @@ function finishQuiz() {
   if (isSpeed) {
     if (q.ok >= 10) tk += 1;
   } else if (q.mode === 'wrong') {
-    const need = Math.max(3, Math.ceil(total * 0.6));
+    const need = Math.max(1, Math.ceil(total * 0.6));
     if (q.ok >= need) { state.gacha.wrongTickets = (state.gacha.wrongTickets || 0) + 1; award = { id: 'wrong', n: 1 }; }
     state.gacha.wrongClears = (state.gacha.wrongClears || 0) + 1;
   } else {
