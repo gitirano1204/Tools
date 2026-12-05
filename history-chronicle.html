@@ -520,15 +520,19 @@ body.in-quiz .rail{display:none}
 .hcs-tier{font-family:var(--mono); font-size:10.5px; letter-spacing:.04em; color:var(--gx2,var(--gold-lt))}
 .hcs-nm{font-size:9.5px; color:#8d8779; margin-top:2px}
 @media (max-width:560px){
-  .hcs{padding:3px 7px 3px 3px; gap:6px; flex:none}
-  .hcs-nm{display:none}
-  .hcs-tier{font-size:9.5px}
+  .hcs{padding:3px; gap:0; flex:none}
+  .hcs-t{display:none}
+  .hcs-av{width:34px; height:34px}
   .hcs-av{width:32px; height:32px}
   #soundBtn{width:34px; height:34px; border-radius:10px}
   h1{font-size:20px}
   .crest{width:33px; height:37px}
   .eyebrow{font-size:8.5px; letter-spacing:.22em}
   .hero-scrim{background:linear-gradient(0deg,rgba(10,10,15,.97) 0%,rgba(10,10,15,.86) 46%,rgba(10,10,15,.25) 100%),linear-gradient(90deg,rgba(10,10,15,.9),transparent 90%)}
+}
+@media (max-width:370px){
+  .eyebrow{display:none}
+  h1{font-size:19px}
 }
 
 /* ---- chapter hero banner ---- */
