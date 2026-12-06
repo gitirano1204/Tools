@@ -698,6 +698,7 @@
     }
     .avatar .av-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
     .avatar .av-emoji { display: block; transform: translateY(1px); }
+    .pstat-av { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; display: inline-block; vertical-align: middle; }
     .avatar.fr-basic { border-color: #cbd5e1; box-shadow: 0 0 0 3px #eef2f7; }
     .avatar.fr-sakura { border-color: #ff8fb1; box-shadow: 0 0 0 3px #ffe1ea, 0 0 12px rgba(255,143,177,0.5); background: linear-gradient(135deg,#ffe4ec,#fff6f9); }
     .avatar.fr-gold { border-color: #ffc800; box-shadow: 0 0 0 3px #fff3c4, 0 0 14px rgba(255,200,0,0.55); background: linear-gradient(135deg,#fff7d6,#ffefb3); }
@@ -877,8 +878,12 @@
       padding: 8px 4px; cursor: pointer; font-family: inherit; color: var(--text); text-align: center;
     }
     .char-btn.sel { border-color: var(--green); background: #f0fdf4; }
-    .char-btn .cb-ico { font-size: 25px; line-height: 1.2; }
-    .char-btn .cb-name { font-size: 11px; font-weight: 900; margin-top: 2px; }
+    .char-btn .cb-ico {
+      font-size: 25px; line-height: 1.2; width: 50px; height: 50px; margin: 0 auto 3px;
+      display: flex; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden;
+    }
+    .char-btn .cb-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .char-btn .cb-name { font-size: 10.5px; font-weight: 900; margin-top: 2px; line-height: 1.25; word-break: keep-all; }
     .frame-list { display: flex; flex-direction: column; gap: 6px; }
     .frame-item { display: flex; align-items: center; gap: 9px; border: 1.5px solid var(--border); border-radius: 13px; padding: 7px 9px; background: #fff; }
     .frame-item.equipped { border-color: var(--green); background: #f6fff0; }
@@ -1859,7 +1864,7 @@
 <div id="avatarModal" class="modal-backdrop">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>🧑‍🚀 내 아바타</h3>
+      <h3>🎨 내 아바타</h3>
       <button class="modal-x" onclick="closeAvatarModal()">✕</button>
     </div>
     <p class="modal-sub">캐릭터를 고르고, 셀카를 올리면 256×256 원형으로 잘라서 저장해요. 사진 원본은 저장하지 않아요.</p>
@@ -1873,7 +1878,7 @@
       <button class="mini-btn" id="avatarPhotoClear" onclick="clearAvatarPhoto()">사진 지우기</button>
       <span id="avatarPhotoMsg" style="font-size:11px;color:var(--muted);font-weight:700;"></span>
     </div>
-    <div class="field-label">기본 캐릭터 6종</div>
+    <div class="field-label">캐릭터 9종 · 일러스트 3 + 이모지 6</div>
     <div class="char-grid" id="charGrid"></div>
     <div class="field-label">아바타 프레임 (코인으로 해금)</div>
     <div class="frame-list" id="frameList"></div>
@@ -2291,7 +2296,7 @@ function defaultProfileData() {
     coach: 'random',
     kids: { levels: {} },
     /* Phase 3-A : RPG */
-    avatar: { char: 'explorer', photo: '', frame: 'basic', title: 'novice', frames: ['basic'], titles: ['novice'] },
+    avatar: { char: DEFAULT_AVATAR_ID, photo: '', frame: 'basic', title: 'novice', frames: ['basic'], titles: ['novice'], picked: false },
     coins: 0,
     cardPieces: 0,
     cards: [],
@@ -2328,7 +2333,8 @@ function normalizeData(raw) {
     frame: FRAMES.some(function (f) { return f.id === av.frame; }) ? av.frame : 'basic',
     title: TITLES.some(function (t) { return t.id === av.title; }) ? av.title : 'novice',
     frames: Array.isArray(av.frames) ? av.frames.filter(function (f) { return FRAMES.some(function (x) { return x.id === f; }); }) : ['basic'],
-    titles: Array.isArray(av.titles) ? av.titles.filter(function (t) { return TITLES.some(function (x) { return x.id === t; }); }) : ['novice']
+    titles: Array.isArray(av.titles) ? av.titles.filter(function (t) { return TITLES.some(function (x) { return x.id === t; }); }) : ['novice'],
+    picked: !!av.picked
   };
   if (out.avatar.frames.indexOf('basic') < 0) out.avatar.frames.push('basic');
   if (!out.avatar.titles.length) out.avatar.titles.push('novice');
@@ -4698,7 +4704,12 @@ function refillHeartsPrompt() {
    ===================================================================== */
 const AVATAR_SIZE = 256;
 const ATTEND_GOAL = 7;
+/* 일러스트 아바타 3종(기본값) + 기존 이모지 캐릭터 6종 — 이모지 아바타 세이브와 그대로 호환 */
+const DEFAULT_AVATAR_ID = 'av-dark-knight';
 const CHARS = [
+  { id: 'av-dark-knight', name: '다크 나이트', img: 'assets/jp-avatars/av-dark-knight.jpg', color: '#d7a33c' },
+  { id: 'av-festive-mage', name: '홀리데이 메이지', img: 'assets/jp-avatars/av-festive-mage.jpg', color: '#c8402f' },
+  { id: 'av-star-witch', name: '아스트랄 위치', img: 'assets/jp-avatars/av-star-witch.jpg', color: '#8b6cf0' },
   { id: 'explorer', name: '탐험가', emoji: '🤠', color: '#58cc02' },
   { id: 'scientist', name: '과학자', emoji: '🧑‍🔬', color: '#1cb0f6' },
   { id: 'knight', name: '기사', emoji: '🛡️', color: '#ce82ff' },
@@ -4750,11 +4761,32 @@ function addDays(key, n) {
 }
 
 /* ---------- 아바타 ---------- */
+function isKidProfile(id) {
+  const pid = id || activeId;
+  const p = (Array.isArray(profiles) ? profiles : []).find(function (x) { return x.id === pid; });
+  if (!p) return pid === 'kids';
+  if (p.id === 'kids' || p.kid) return true;
+  return /^(kids?|키즈|어린이)$/i.test(String(p.name || '').trim());
+}
+function charDef(id) {
+  return CHARS.find(function (c) { return c.id === id; }) || CHARS.find(function (c) { return c.id === 'explorer'; }) || CHARS[0];
+}
+/* 남은 값이 기본 탐험가(🤠)뿐인 성인 프로필은 다크 나이트 일러스트를 기본으로 보여준다.
+   셀카를 올렸거나 캐릭터를 직접 고른 세이브(picked)는 그대로 유지. 키즈 프로필은 기존 유지. */
+function resolveAvatarChar(a) {
+  a = a || {};
+  const valid = CHARS.some(function (c) { return c.id === a.char; }) ? a.char : 'explorer';
+  if (!a.picked && !a.photo && valid === 'explorer' && !isKidProfile(a.profileId)) return DEFAULT_AVATAR_ID;
+  return valid;
+}
 function avatarState() {
-  if (!P) return { char: 'explorer', photo: '', frame: 'basic', title: 'novice', frames: [], titles: ['novice'] };
+  if (!P) return { char: DEFAULT_AVATAR_ID, photo: '', frame: 'basic', title: 'novice', frames: ['basic'], titles: ['novice'], picked: false };
   if (!P.avatar || typeof P.avatar !== 'object') P.avatar = {};
   const a = P.avatar;
   if (!CHARS.some(c => c.id === a.char)) a.char = 'explorer';
+  if (typeof a.picked !== 'boolean') a.picked = false;
+  const eff = resolveAvatarChar(a);
+  if (eff !== a.char) a.char = eff;
   if (!FRAMES.some(f => f.id === a.frame)) a.frame = 'basic';
   if (!Array.isArray(a.frames)) a.frames = ['basic'];
   if (a.frames.indexOf('basic') < 0) a.frames.push('basic');
@@ -4766,7 +4798,8 @@ function avatarState() {
 function avatarInnerHTML() {
   const a = avatarState();
   if (a.photo) return '<img class="av-img" src="' + a.photo + '" alt="내 셀카 아바타" />';
-  const c = CHARS.find(x => x.id === a.char) || CHARS[0];
+  const c = charDef(a.char);
+  if (c.img) return '<img class="av-img" src="' + c.img + '" alt="' + esc(c.name) + ' 아바타" draggable="false" />';
   return '<span class="av-emoji">' + c.emoji + '</span>';
 }
 function avatarHTML(size, frameId) {
@@ -4821,6 +4854,7 @@ function pickChar(id) {
   const a = avatarState();
   a.char = id;
   a.photo = '';
+  a.picked = true;
   saveP();
   renderAvatarModal();
   renderGameHud();
@@ -4884,6 +4918,7 @@ function handleAvatarPhoto(input) {
     avatarFromDataURL(src).then(function (out) {
       const a = avatarState();
       a.photo = out;
+      a.picked = true;
       saveP();
       playTone('ok');
       renderAvatarModal();
@@ -4923,7 +4958,8 @@ function renderAvatarModal() {
   const cg = $('charGrid');
   if (cg) cg.innerHTML = CHARS.map(function (c) {
     return '<button class="char-btn ' + (a.char === c.id && !a.photo ? 'sel' : '') + '" onclick="pickChar(\'' + attr(c.id) + '\')">' +
-      '<div class="cb-ico">' + c.emoji + '</div><div class="cb-name">' + esc(c.name) + '</div></button>';
+      '<div class="cb-ico">' + (c.img ? '<img src="' + attr(c.img) + '" alt="" loading="lazy" draggable="false" />' : c.emoji) + '</div>' +
+      '<div class="cb-name">' + esc(c.name) + '</div></button>';
   }).join('');
   const fl = $('frameList');
   if (fl) fl.innerHTML = FRAMES.map(function (f) {
@@ -5543,9 +5579,10 @@ function rpgSummaryHTML(d) {
   const data = d || P;
   const stars = Object.keys(data.stageStars || {}).reduce(function (a, k) { return a + (data.stageStars[k] || 0); }, 0);
   const av = data.avatar || {};
+  const avChar = charDef(resolveAvatarChar(av));
   const t = titleDef(av.title);
   return '<div class="pstat" style="border-color:rgba(95,214,230,.25);background:rgba(95,214,230,.04);">' +
-    '<div class="pstat-top"><span style="font-size:20px;">' + (av.photo ? '📸' : (CHARS.find(function (c) { return c.id === av.char; }) || CHARS[0]).emoji) + '</span>' +
+    '<div class="pstat-top"><span style="font-size:20px;">' + (av.photo ? '📸' : (avChar.img ? '<img class="pstat-av" src="' + attr(avChar.img) + '" alt="" />' : avChar.emoji)) + '</span>' +
       '<span>RPG 현황</span><span class="pstat-lv">' + t.icon + ' ' + esc(t.name) + '</span></div>' +
     '<div class="pstat-grid two">' +
       '<div><span>⛏️ 미네랄</span><b>' + (data.coins || 0) + '</b></div>' +
