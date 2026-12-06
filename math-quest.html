@@ -4336,6 +4336,7 @@ function bindEvents() {
     else if (audioState().bgm) startBgm();
   });
   window.addEventListener('pagehide', function () { stopBgm(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && audioState().bgm) startBgm(); });   // bfcache 복귀
 
   document.addEventListener('click', function (ev) {
     const t = ev.target;
