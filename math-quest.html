@@ -420,6 +420,187 @@ img{display:block}
   .shell{max-width:560px}
   .skins{grid-template-columns:repeat(3,1fr)}
 }
+
+/* =========================================================
+   v2 — 수집 카드 · 내 캐릭터 · 오디오
+   ========================================================= */
+
+/* ---------- 등급별 카드 팔레트 ---------- */
+.pk-card{--c:#9aa7b2;--c2:#eef1f4;--ci:#5f6b75;
+  position:relative;width:100%;max-width:302px;margin:0 auto;padding:7px;border-radius:17px;
+  border:3px solid var(--c);
+  background:linear-gradient(160deg,var(--c2) 0%,#fffdf9 26%,#fffdf9 74%,var(--c2) 100%);
+  box-shadow:0 10px 26px rgba(107,74,53,.22),inset 0 0 0 1px rgba(255,255,255,.75);
+  overflow:hidden;isolation:isolate}
+.pk-card.t-common{--c:#9aa7b2;--c2:#eef1f4;--ci:#5f6b75}
+.pk-card.t-rare{--c:#4f9fe0;--c2:#dcefff;--ci:#2c6ea3}
+.pk-card.t-epic{--c:#a86fd6;--c2:#f1e3fd;--ci:#7a45a8}
+.pk-card.t-legend{--c:#e9a51f;--c2:#fff0c4;--ci:#a97210;
+  box-shadow:0 10px 26px rgba(180,130,20,.26),0 0 20px rgba(247,201,72,.45),inset 0 0 0 1px rgba(255,255,255,.8)}
+.pk-card.t-ancient{--c:#e0487f;--c2:#ffdfe9;--ci:#b12b5d;
+  box-shadow:0 10px 26px rgba(190,50,90,.24),0 0 20px rgba(255,120,160,.4),inset 0 0 0 1px rgba(255,255,255,.8)}
+.pk-card.t-beast{--c:#4a3a66;--c2:#d8cdf0;--ci:#3b2c55;
+  box-shadow:0 12px 30px rgba(40,26,70,.4),0 0 26px rgba(150,90,220,.5),inset 0 0 0 1px rgba(255,255,255,.7)}
+.pk-inner{position:relative;z-index:2;border-radius:11px;overflow:hidden;background:rgba(255,255,255,.66);display:flex;flex-direction:column}
+.pk-head{display:flex;align-items:center;gap:6px;padding:7px 8px 5px}
+.pk-name{flex:1;min-width:0;font-size:14.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-el{flex:none;font-size:9.5px;font-weight:900;color:#fff;background:var(--c);border-radius:999px;padding:2px 7px}
+.pk-sub{display:flex;align-items:center;gap:6px;padding:0 9px 5px;font-size:10px;font-weight:900;color:var(--ci)}
+.pk-sub .pk-hp{margin-left:auto;font-size:11px;color:#c2486f}
+.pk-hp b{font-size:14px;font-variant-numeric:tabular-nums}
+.pk-art{position:relative;margin:0 6px;height:152px;border-radius:10px;border:2px solid var(--c);overflow:hidden;
+  display:grid;place-items:center;background:radial-gradient(circle at 50% 28%,#fffaf1,#ffe9cf 66%,#ffdcb8)}
+.pk-art img{max-width:132px;max-height:128px;width:auto;height:auto;object-fit:contain;
+  filter:drop-shadow(0 8px 10px rgba(80,50,30,.18))}
+.pk-art.bg-night{background:radial-gradient(circle at 50% 24%,#6a589c,#2b2447 68%,#1a1630)}
+.pk-art.bg-night img{filter:drop-shadow(0 0 10px rgba(180,150,255,.75))}
+.pk-art.bg-sakura{background:radial-gradient(circle at 22% 20%,#ffd7e6 12%,transparent 13%),radial-gradient(circle at 76% 34%,#ffcfe0 10%,transparent 11%),linear-gradient(180deg,#fff2f7,#ffdfec 70%,#ffcfe0)}
+.pk-art.bg-gold{background:radial-gradient(circle at 50% 30%,#fff3c4,#ffd977 62%,#e9ab2c)}
+.pk-art.bg-abyss{background:radial-gradient(circle at 50% 20%,#4b2f6b,#241436 60%,#12091e);box-shadow:inset 0 0 24px rgba(150,90,220,.5)}
+.pk-art.bg-abyss img{filter:drop-shadow(0 0 12px rgba(190,150,255,.85))}
+.pk-art.bg-mint{background:linear-gradient(180deg,#e2fbf4,#bfeadd 70%,#9edbc8)}
+.pk-art.bg-peach{background:linear-gradient(180deg,#fff3e2,#ffdfc2 70%,#ffc9a0)}
+.pk-art .pk-shine{position:absolute;inset:0;background:linear-gradient(120deg,transparent 36%,rgba(255,255,255,.5) 48%,transparent 60%);pointer-events:none}
+.pk-hat{position:absolute;top:4px;right:6px;font-size:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));z-index:3}
+.pk-outfit{position:absolute;bottom:2px;left:6px;font-size:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.22));z-index:3}
+.pk-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:6px 6px 0}
+.pk-stat{background:#fffdf8;border:1.5px solid rgba(107,74,53,.10);border-radius:7px;padding:3px 1px;text-align:center}
+.pk-stat b{display:block;font-size:7px;font-weight:900;color:#9a8b7d;letter-spacing:.05em}
+.pk-stat span{font-size:12px;font-weight:900;font-variant-numeric:tabular-nums}
+.pk-skill{margin:6px 6px 0;padding:6px 8px;border-radius:9px;
+  background:linear-gradient(180deg,#fffdf6,#fff6e8);border:1.5px solid rgba(107,74,53,.12)}
+.pk-skill .n{font-size:10.5px;font-weight:900;color:var(--ci)}
+.pk-skill .d{font-size:9.5px;font-weight:700;line-height:1.35;color:#6b5a4a;margin-top:1px;word-break:keep-all}
+.pk-foot{display:flex;align-items:center;gap:6px;padding:6px 8px 3px;font-size:8.5px;font-weight:900;color:#8a7565}
+.pk-rar{margin-left:auto;color:var(--c);letter-spacing:.06em;font-size:9px}
+.pk-origin{background:var(--c);color:#fff;border-radius:999px;padding:1px 6px;font-size:8px}
+.pk-origin.orig{background:#2f9e8f}
+.pk-shard{color:#7a45a8}
+.pk-exp{margin:5px 8px 6px;height:6px;border-radius:99px;background:#efe2d2;overflow:hidden}
+.pk-exp i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffc46b,var(--c));transition:width .4s}
+.pk-expnum{padding:0 8px 6px;font-size:8px;font-weight:900;color:#a2948a;display:flex;justify-content:space-between}
+
+/* 홀로그램 · 비스트 오라 */
+.pk-card.holo::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.7;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 44%,rgba(255,241,200,.45) 52%,transparent 66%);
+  background-size:260% 260%;animation:holoSweep 4.6s linear infinite}
+@keyframes holoSweep{0%{background-position:130% -10%}100%{background-position:-30% 110%}}
+.pk-card.beast::after{content:'';position:absolute;inset:-30%;z-index:1;pointer-events:none;opacity:.5;
+  background:conic-gradient(from 0deg,#7b5aa6,#e0487f,#f0a92c,#4f9fe0,#7b5aa6);filter:blur(18px);
+  animation:spin 12s linear infinite}
+.pk-card.beast .pk-inner{background:rgba(255,255,255,.82)}
+.pk-card.reveal{animation:pkReveal .78s cubic-bezier(.18,.9,.3,1) both}
+@keyframes pkReveal{0%{opacity:0;transform:perspective(760px) rotateY(78deg) scale(.84)}
+  62%{opacity:1;transform:perspective(760px) rotateY(-7deg) scale(1.02)}100%{transform:none}}
+.pk-card.reveal.t-ancient,.pk-card.reveal.t-beast{animation:pkReveal .95s cubic-bezier(.18,.9,.3,1) both}
+.pk-card .pk-burst{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.85),transparent 62%);animation:burst 1.1s ease-out .1s both}
+@keyframes burst{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.35)}}
+
+/* 쿠키 선택 칩 (내 캐릭터) */
+.mc-roster{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-height:238px;overflow-y:auto;padding:2px}
+.mc-pick{position:relative;border-radius:13px;background:#fff;border:2.5px solid var(--line);padding:5px 3px 4px;text-align:center;overflow:hidden}
+.mc-pick .a{height:46px;display:grid;place-items:center}
+.mc-pick .a img{max-width:44px;max-height:44px;object-fit:contain}
+.mc-pick .n{font-size:9px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.mc-pick.on{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink-l)}
+.mc-pick .leadmark{position:absolute;top:2px;left:3px;font-size:10px}
+.selrow{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.selrow::-webkit-scrollbar{display:none}
+.selitem{flex:none;width:84px;border-radius:13px;background:#fff;border:2.5px solid var(--line);padding:6px 5px;text-align:center;overflow:hidden}
+.selitem .e{font-size:19px;line-height:1.1;display:block}
+.selitem .n{display:block;font-size:9.5px;font-weight:900;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selitem .p{display:block;font-size:8.5px;font-weight:800;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.selitem.on{border-color:var(--pink);background:var(--pink-l);box-shadow:0 0 0 2px #fff inset}
+.selitem.lock{opacity:.62}
+.selitem.lock .e{filter:grayscale(1)}
+.mc-live{display:grid;grid-template-columns:1fr;justify-items:center;gap:8px;
+  background:radial-gradient(circle at 50% 15%,#fff6e8,#ffeada 70%,#ffe0c8);border:2px dashed var(--line2);border-radius:18px;padding:12px 10px}
+.mc-live .pk-card{animation:bob 4.2s ease-in-out infinite}
+
+/* 미니 수집 카드 (도감) */
+.dex{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mcard{--c:#9aa7b2;--c2:#eef1f4;position:relative;border-radius:13px;padding:4px;text-align:center;overflow:hidden;
+  border:2.5px solid var(--c);background:linear-gradient(170deg,var(--c2),#fff 40%,#fff 70%,var(--c2));
+  box-shadow:0 3px 0 rgba(107,74,53,.10);display:flex;flex-direction:column}
+.mcard.t-common{--c:#9aa7b2;--c2:#eef1f4}
+.mcard.t-rare{--c:#4f9fe0;--c2:#dcefff}
+.mcard.t-epic{--c:#a86fd6;--c2:#f1e3fd}
+.mcard.t-legend{--c:#e9a51f;--c2:#fff0c4;box-shadow:0 3px 0 rgba(180,130,20,.18),0 0 10px rgba(247,201,72,.4)}
+.mcard.t-ancient{--c:#e0487f;--c2:#ffdfe9;box-shadow:0 3px 0 rgba(190,50,90,.18),0 0 10px rgba(255,120,160,.35)}
+.mcard.t-beast{--c:#4a3a66;--c2:#d8cdf0;box-shadow:0 3px 0 rgba(40,26,70,.25),0 0 12px rgba(150,90,220,.45)}
+.mcard .mc-art{position:relative;height:70px;border-radius:9px;border:1.5px solid var(--c);overflow:hidden;
+  display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fffaf2,#ffe8cd 72%,#ffdcb8)}
+.mcard .mc-art img{max-width:62px;max-height:62px;object-fit:contain}
+.mcard .mc-art.bg-night{background:linear-gradient(180deg,#5b4b8c,#241c3c)}
+.mcard .mc-art.bg-sakura{background:linear-gradient(180deg,#fff0f6,#ffd3e4)}
+.mcard .mc-art.bg-gold{background:linear-gradient(180deg,#fff4c9,#f4c64f)}
+.mcard .mc-art.bg-abyss{background:linear-gradient(180deg,#4b2f6b,#150c22)}
+.mcard .mc-art.bg-mint{background:linear-gradient(180deg,#e4fbf5,#a9dfce)}
+.mcard .mc-art.bg-peach{background:linear-gradient(180deg,#fff4e5,#ffcda6)}
+.mcard .mc-n{font-size:9.5px;font-weight:900;line-height:1.2;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .mc-b{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:1px}
+.mcard .mc-r{font-size:6.5px;font-weight:900;color:#fff;background:var(--c);border-radius:99px;padding:1px 4px;letter-spacing:.02em}
+.mcard .mc-lv{font-size:7.5px;font-weight:900;color:#8a7565}
+.mcard .mc-stars{font-size:7.5px;color:#e9a51f;letter-spacing:-.5px;line-height:1}
+.mcard.lock{background:#f6efe6;border-color:#eadcc9;box-shadow:none}
+.mcard.lock .mc-art{background:#f1e7da;border-color:#e6d8c6}
+.mcard.lock .mc-art img{filter:brightness(0) opacity(.13)}
+.mcard.lock .mc-n{color:#c3b3a2}
+.mcard.lead{box-shadow:0 0 0 3px var(--gold),0 4px 14px rgba(247,201,72,.4)}
+.mcard .cnt{position:absolute;right:3px;top:3px;font-size:8px;font-weight:900;color:#fff;background:rgba(74,50,39,.6);
+  border-radius:99px;padding:1px 4px;z-index:2}
+.mcard .holo-dot{position:absolute;right:3px;bottom:3px;font-size:8px;z-index:2}
+
+/* 확률 표 */
+.ptable{width:100%;border-collapse:collapse;font-size:11.5px;font-weight:800}
+.ptable th,.ptable td{padding:6px 4px;text-align:center;border-bottom:1px dashed var(--line)}
+.ptable th{font-size:10px;color:var(--ink2);font-weight:900}
+.ptable td.s{font-weight:900}
+.ptable tr.sum td{border-bottom:0;background:#f4fdf8;color:#1f7a4d}
+
+/* 오디오 스위치 */
+.sw{position:relative;width:46px;height:26px;border-radius:99px;background:#e6d8c6;transition:background .18s;flex:none}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+.sw.on{background:var(--mint)}
+.sw.on::after{transform:translateX(20px)}
+.vol{width:100%;accent-color:#4fbfa8}
+
+/* 결과 화면 */
+.nextbox{background:linear-gradient(150deg,#fff6e6,#ffe9f3);border:2.5px solid #f3d9c0;border-radius:16px;padding:11px;text-align:left;margin-top:10px}
+.nextbox .nh{font-size:10px;font-weight:900;color:var(--caramel-d);letter-spacing:.04em}
+.nextbox .nt{font-size:14px;font-weight:900;margin-top:2px;display:flex;align-items:center;gap:6px}
+.nextbox .nd{font-size:10.5px;font-weight:800;color:var(--ink2);margin-top:2px;line-height:1.4}
+.rewardpop{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.rewardpop span{font-size:11.5px;font-weight:900;background:#fff;border:2px solid var(--line);border-radius:999px;
+  padding:4px 9px;animation:pop .5s cubic-bezier(.2,1.4,.5,1) both}
+.rewardpop span:nth-child(2){animation-delay:.1s}
+.rewardpop span:nth-child(3){animation-delay:.2s}
+.celebrate{position:relative;display:grid;place-items:center}
+.celebrate img{animation:celebrate 1.1s ease-in-out infinite alternate}
+@keyframes celebrate{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
+.sparkle{position:absolute;font-size:16px;animation:sparkle 1.8s ease-in-out infinite}
+@keyframes sparkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+
+/* 퀴즈 코치 스트립의 스킨/모자 프레임 */
+.coach .sk-frame{flex:none;border-radius:50%;background:#fff6ec;border:2px solid var(--line);padding:2px;box-sizing:border-box}
+.coach .sk-frame > img{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:0;background:transparent;border-radius:0}
+
+/* 내 캐릭터 탭 */
+.mc-sec{margin-top:12px}
+.mc-h{display:flex;align-items:center;gap:6px;margin:0 2px 8px;font-size:14px;font-weight:900}
+.mc-h .s{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--ink2)}
+.lockline{font-size:10.5px;font-weight:800;color:var(--ink3);margin-top:6px;line-height:1.5}
+.gen-prev{display:grid;place-items:center;gap:6px}
+.gen-tag{font-size:10px;font-weight:900;color:#2f9e8f;background:#e3f7f3;border:1.5px solid #a9e2d8;border-radius:99px;padding:2px 8px}
+@media (max-width:359px){
+  .dex{grid-template-columns:repeat(3,1fr);gap:6px}
+  .mcard .mc-art{height:62px}
+  .mc-roster{grid-template-columns:repeat(4,1fr)}
+  .pk-art{height:132px}
+}
+
 </style>
 </head>
 <body>
@@ -495,8 +676,9 @@ img{display:block}
       <div class="mini-stat"><span>🎟️ 가진 티켓</span><b id="gTicket">0</b></div>
       <div class="mini-stat"><span>🍬 가진 코인</span><b id="gCoin">0</b></div>
       <div class="mini-stat"><span>📖 도감</span><b id="gDex">0 / 0</b></div>
+      <button class="btn btn-sm btn-ghost btn-full" id="rateBtn" style="margin-top:10px">📊 확률 정보 · 등급 확률 합계 100%</button>
       <div style="font-size:11px;font-weight:700;color:var(--ink3);margin-top:8px;line-height:1.5">
-        같은 쿠키가 3번 나오면 만능 커터 1장을 돌려줘요. 중복 쿠키는 코인으로 바뀌어요.
+        같은 쿠키가 3번 나오면 만능 커터 1장을 돌려줘요. 중복 쿠키는 코인으로 바뀌고, 카드 승급 조각(💎)도 쌓여요.
       </div>
     </div>
   </section>
@@ -534,13 +716,15 @@ img{display:block}
       <div style="display:flex;align-items:center;gap:10px">
         <div style="font-size:26px">📖</div>
         <div style="flex:1">
-          <div style="font-size:16px;font-weight:900">쿠키 도감 <span id="dexRate" style="font-size:12px;color:var(--ink2)">0/63</span></div>
-          <div style="font-size:11px;font-weight:800;color:var(--ink2)">모은 쿠키를 눌러 대표로 세울 수 있어요.</div>
+          <div style="font-size:16px;font-weight:900">쿠키 도감 <span id="dexRate" style="font-size:12px;color:var(--ink2)">0/0</span></div>
+          <div style="font-size:11px;font-weight:800;color:var(--ink2)">카드를 눌러 크게 보고, 대표로 세울 수 있어요.</div>
         </div>
       </div>
       <div class="tierbar" id="tierBar"></div>
     </div>
-    <div class="filters" id="dexFilters" style="margin-top:12px"></div>
+    <div class="filters" id="dexOrigin" style="margin-top:12px"></div>
+    <div class="filters" id="dexFilters"></div>
+    <div id="genBox"></div>
     <div class="dex" id="dexGrid"></div>
   </section>
 
@@ -555,6 +739,65 @@ img{display:block}
       </div>
     </div>
   </section>
+
+  <!-- ===== 내 캐릭터 ===== -->
+  <section class="tabpage" id="page-mychar">
+    <div class="mc-live" id="mcPreview"></div>
+    <div class="card" style="margin-top:12px;padding:10px 12px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="font-size:11.5px;font-weight:800;color:var(--ink2);flex:1" id="mcCoachNote">대표 쿠키가 퀴즈 코치로 나와요.</div>
+        <button class="btn btn-sm btn-mint" id="mcSync">✅ 코치에 적용</button>
+      </div>
+    </div>
+
+    <div class="card mc-sec">
+      <div class="mc-h">⭐ 대표 캐릭터 <span class="s" id="mcOwned">0마리</span></div>
+      <div class="mc-roster" id="mcRoster"></div>
+      <div class="lockline">가진 쿠키 중 하나를 대표로 세울 수 있어요. 대표 쿠키는 홈 화면과 문제 풀이 코치에 나와요.</div>
+    </div>
+
+    <div class="card mc-sec">
+      <div class="mc-h">👗 스킨 <span class="s" id="mcSkinCount">0 / 0</span></div>
+      <div class="selrow" id="mcSkins"></div>
+      <div id="mcSkinBuy" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card mc-sec">
+      <div class="mc-h">🎩 꾸미기 <span class="s">모자 · 소품 · 카드 배경</span></div>
+      <div style="font-size:11px;font-weight:900;color:var(--ink2);margin:2px 2px 6px">모자</div>
+      <div class="selrow" id="mcHats"></div>
+      <div style="font-size:11px;font-weight:900;color:var(--ink2);margin:10px 2px 6px">소품</div>
+      <div class="selrow" id="mcOutfits"></div>
+      <div style="font-size:11px;font-weight:900;color:var(--ink2);margin:10px 2px 6px">카드 배경</div>
+      <div class="selrow" id="mcBgs"></div>
+      <div class="lockline" id="mcLockNote"></div>
+    </div>
+
+    <div class="card mc-sec">
+      <div class="mc-h">📊 캐릭터 스탯 <span class="s" id="mcStatNote"></span></div>
+      <div id="mcStats"></div>
+      <div class="lockline">스탯은 수집 카드용이에요. 수학 숙련도와는 따로 쌓여요. 대표 쿠키로 문제를 맞히면 카드 경험치가 올라요.</div>
+    </div>
+
+    <div class="card mc-sec">
+      <div class="mc-h">🔊 소리 설정</div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 2px">
+        <div style="flex:1"><div style="font-size:13px;font-weight:900">효과음</div><div style="font-size:10.5px;font-weight:700;color:var(--ink2)">정답 · 뽑기 · 버튼 소리</div></div>
+        <button class="sw" id="swSfx" aria-label="효과음 켜기/끄기"></button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px dashed var(--line)">
+        <div style="flex:1"><div style="font-size:13px;font-weight:900">배경음악</div><div style="font-size:10.5px;font-weight:700;color:var(--ink2)">오븐 속 잔잔한 멜로디</div></div>
+        <button class="sw" id="swBgm" aria-label="배경음악 켜기/끄기"></button>
+      </div>
+      <div style="padding:10px 2px 2px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:12px;font-weight:900;color:var(--ink2)">🔉</span>
+          <input class="vol" id="volRange" type="range" min="0" max="100" step="5" aria-label="음량">
+          <span style="font-size:11px;font-weight:900;color:var(--ink2);width:34px;text-align:right" id="volTxt">70%</span>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <nav class="tabbar" id="tabbar">
@@ -563,6 +806,7 @@ img{display:block}
   <button class="tb" data-tab="shop"><span class="i">🏪</span><span>상점</span></button>
   <button class="tb" data-tab="codex"><span class="i">📖</span><span>도감</span></button>
   <button class="tb" data-tab="skin"><span class="i">👗</span><span>스킨</span></button>
+  <button class="tb" data-tab="mychar"><span class="i">🧑‍🍳</span><span>내 캐릭터</span></button>
 </nav>
 
 <!-- 퀴즈 -->
@@ -587,12 +831,12 @@ img{display:block}
 
 /* ---------------- 등급 ---------------- */
 const TIERS = {
-  common:  { ko: '커먼',     order: 1, color: '#9aa7b2', soft: '#eef1f4', ink: '#5f6b75' },
-  rare:    { ko: '레어',     order: 2, color: '#4f9fe0', soft: '#e6f2fd', ink: '#2c6ea3' },
-  epic:    { ko: '에픽',     order: 3, color: '#a86fd6', soft: '#f4ebfd', ink: '#7a45a8' },
-  legend:  { ko: '레전더리', order: 4, color: '#f0a92c', soft: '#fff4dd', ink: '#a97210' },
-  ancient: { ko: '에인션트', order: 5, color: '#e0487f', soft: '#ffe9f1', ink: '#b12b5d' },
-  beast:   { ko: '비스트',   order: 6, color: '#4a3a66', soft: '#efe9f7', ink: '#3b2c55' }
+  common:  { ko: '커먼',     en: 'COMMON',    order: 1, color: '#9aa7b2', soft: '#eef1f4', ink: '#5f6b75' },
+  rare:    { ko: '레어',     en: 'RARE',      order: 2, color: '#4f9fe0', soft: '#e6f2fd', ink: '#2c6ea3' },
+  epic:    { ko: '에픽',     en: 'EPIC',      order: 3, color: '#a86fd6', soft: '#f4ebfd', ink: '#7a45a8' },
+  legend:  { ko: '레전더리', en: 'LEGENDARY', order: 4, color: '#f0a92c', soft: '#fff4dd', ink: '#a97210' },
+  ancient: { ko: '에인션트', en: 'ANCIENT',   order: 5, color: '#e0487f', soft: '#ffe9f1', ink: '#b12b5d' },
+  beast:   { ko: '비스트',   en: 'BEAST',     order: 6, color: '#4a3a66', soft: '#efe9f7', ink: '#3b2c55' }
 };
 const TIER_ORDER = ['common', 'rare', 'epic', 'legend', 'ancient', 'beast'];
 
@@ -669,17 +913,361 @@ const RAW_COOKIES = [
   ['wizard', '마법사 쿠키', 'common', '신비한 마법 지팡이.', 0],
   ['beet', '비트 쿠키', 'common', '마법을 배우는 새내기.', 0]
 ];
-const COOKIES = RAW_COOKIES.map(function (r) {
+/* ---------------- 공식 쿠키 추가 (쿠키런: 킹덤 실존 쿠키) ----------------
+   출처 확인: 쿠키런: 킹덤 쿠키 목록(2026-11 기준) — 등급/이름 대조.
+   슈퍼 에픽은 이 앱의 6단계 등급에 맞춰 '레전더리'로 묶었어요. (meta.superEpic 표시)
+   [id, 한글명, 등급, 소개, 0, {el, role, skill:[이름, 설명], pers}] */
+const RAW_OFFICIAL_ADD = [
+  /* --- 레어 --- */
+  ['clover', '클로버맛 쿠키', 'rare', '숲길에서 류트를 타는 음유시인.', 0, { el: '풀', role: '지원', pers: '낭만 가득한 떠돌이 음유시인', skill: ['클로버 세레나데', '초록 잎사귀가 춤추며 아군의 기운을 북돋워요.'] }],
+  ['bubblegum', '버블껌맛 쿠키', 'rare', '풍선껌을 크게 불어 터뜨려요.', 0, { el: '바람', role: '폭발', pers: '장난기 많은 풍선 장인', skill: ['풍선껌 버스트', '커다란 껌 풍선을 터뜨려 적을 밀어내요.'] }],
+  ['explorer', '탐험가맛 쿠키', 'rare', '밧줄 하나로 절벽도 거뜬해요.', 0, { el: '땅', role: '침투', pers: '지도 없이 길을 찾는 모험가', skill: ['밧줄 오르기', '밧줄을 걸어 단숨에 지붕 위로 올라가요.'] }],
+  ['avocado', '아보카도맛 쿠키', 'rare', '대장간의 명망 높은 대장장이.', 0, { el: '불', role: '방어', pers: '우직한 대장장이', skill: ['아보카도 망치', '묵직한 망치로 단단한 방어막을 두드려 만들어요.'] }],
+  /* --- 에픽 --- */
+  ['herb', '허브맛 쿠키', 'epic', '허브 향이 가득한 정원의 치유사.', 0, { el: '풀', role: '회복', pers: '느긋하고 다정한 정원지기', skill: ['허브 가든', '따뜻한 허브 향이 퍼져 상처를 부드럽게 감싸요.'] }],
+  ['fig', '무화과맛 쿠키', 'epic', '달콤한 무화과를 나눠 주는 쿠키.', 0, { el: '풀', role: '지원', pers: '나눔을 좋아하는 과수원 친구', skill: ['무화과 뿔피리', '무화과 뿔피리를 불어 아군을 불러 모아요.'] }],
+  ['almond', '아몬드맛 쿠키', 'epic', '사건을 파헤치는 수사관.', 0, { el: '빛', role: '지원', pers: '냉철한 추리 담당', skill: ['아몬드 수갑', '마법 수갑으로 적의 발을 묶고 아군을 지켜요.'] }],
+  ['strawberry-crepe', '딸기크레페맛 쿠키', 'epic', '크레페를 휘두르는 장난꾸러기.', 0, { el: '빛', role: '돌격', pers: '하고 싶은 건 꼭 해야 하는 말괄량이', skill: ['크레페 크래쉬', '얇게 편 크레페를 부채처럼 휘둘러 돌진해요.'] }],
+  ['purple-yam', '자색고구마맛 쿠키', 'epic', '보랏빛 회오리를 일으켜요.', 0, { el: '땅', role: '돌격', pers: '씩씩한 고구마 농부', skill: ['자색 토네이도', '자색고구마 회오리를 몰아 적을 휩쓸어요.'] }],
+  ['poison-mushroom', '독버섯맛 쿠키', 'epic', '보랏빛 독구름을 뿜어요.', 0, { el: '독', role: '폭발', pers: '몽환적인 버섯 숲의 주민', skill: ['보라버섯 독구름', '몽글몽글한 독구름이 적의 발목을 붙잡아요.'] }],
+  ['mango', '망고맛 쿠키', 'epic', '주스 파도를 타고 다녀요.', 0, { el: '물', role: '마법', pers: '명랑한 열대섬 주스 장인', skill: ['망고 주스 웨이브', '달콤한 주스 파도로 시원하게 밀어내요.'] }],
+  ['lilac', '라일락맛 쿠키', 'epic', '보랏빛 검무를 추는 쿠키.', 0, { el: '풀', role: '침투', pers: '고요한 꽃밭의 검객', skill: ['보랏빛 검무', '라일락 꽃잎처럼 가볍게 검을 흩뿌려요.'] }],
+  ['squid-ink', '오징어먹물맛 쿠키', 'epic', '먹물로 적의 눈을 가려요.', 0, { el: '어둠', role: '폭발', pers: '심해에서 온 화가', skill: ['먹물 다리 난타', '까만 먹물로 다리를 만들어 연달아 내리쳐요.'] }],
+  ['parfait', '파르페맛 쿠키', 'epic', '층층이 쌓은 파르페 마법사.', 0, { el: '얼음', role: '마법', pers: '디저트를 예술로 만드는 셰프', skill: ['파르페 레이어', '차가운 디저트 층을 쌓아 적을 얼려요.'] }],
+  ['raspberry', '라즈베리맛 쿠키', 'epic', '라즈베리 검술의 달인.', 0, { el: '불', role: '돌격', pers: '의리를 지키는 검사', skill: ['라즈베리 검술', '새콤한 검광이 연달아 번쩍여요.'] }],
+  ['mala-sauce', '마라맛 쿠키', 'epic', '매콤한 마라 철퇴를 휘둘러요.', 0, { el: '불', role: '돌격', pers: '열정 넘치는 매운맛 전사', skill: ['매콤한 마라 철퇴', '얼얼한 철퇴 한 방에 적이 정신을 잃어요.'] }],
+  ['twizzly-gummy', '트위즐젤리맛 쿠키', 'epic', '트위즐 레이저를 쏴요.', 0, { el: '번개', role: '사격', pers: '과감한 젤리 총잡이', skill: ['트위즐 레이저', '새콤한 젤리 빔이 시원하게 뻗어 나가요.'] }],
+  ['pumpkin-pie', '펌킨파이맛 쿠키', 'epic', '호박 마법으로 친구를 불러요.', 0, { el: '어둠', role: '마법', pers: '쓸쓸하지만 상냥한 호박밭 주인', skill: ['도와줘 피피!', '호박 친구 피피가 튀어나와 함께 싸워요.'] }],
+  ['eclair', '에클레어맛 쿠키', 'epic', '책으로 세상을 기록하는 연구자.', 0, { el: '빛', role: '지원', pers: '호기심 많은 기록 연구원', skill: ['연구자의 책', '펼친 책에서 지식의 빛이 쏟아져요.'] }],
+  ['affogato', '아포가토맛 쿠키', 'epic', '달콤한 모략을 꾸미는 참모.', 0, { el: '어둠', role: '폭발', pers: '느물거리는 책략가', skill: ['달콤한 모략', '커피 향에 섞인 속삭임으로 적을 흔들어요.'] }],
+  ['captain-caviar', '캡틴캐비어맛 쿠키', 'epic', '바다를 지키는 늠름한 선장.', 0, { el: '물', role: '폭발', pers: '책임감 강한 바다의 선장', skill: ['블랙 샤크 어뢰포', '심해 상어 모양 어뢰를 발사해요.'] }],
+  ['blueberry-pie', '블루파이맛 쿠키', 'epic', '저주받은 마도서를 읽는 쿠키.', 0, { el: '어둠', role: '마법', pers: '조용한 도서관의 마법사', skill: ['저주받은 마도서', '파란 마도서에서 잉크 손이 뻗어 나와요.'] }],
+  ['prune-juice', '푸룬주스맛 쿠키', 'epic', '특제 마법 약을 조제해요.', 0, { el: '독', role: '폭발', pers: '까칠하지만 실력 있는 조제사', skill: ['특제 푸룬주스', '새콤한 약병이 터져 연기를 퍼뜨려요.'] }],
+  ['kouign-amann', '퀸아망맛 쿠키', 'epic', '패배를 모르는 기사도.', 0, { el: '빛', role: '방어', pers: '명예를 소중히 여기는 기사', skill: ['기사도의 방패', '겹겹이 쌓인 방패가 아군을 감싸요.'] }],
+  ['royal-margarine', '로얄마가린맛 쿠키', 'epic', '버터처럼 부드러운 검술.', 0, { el: '불', role: '돌격', pers: '능글맞은 궁정 검사', skill: ['로얄 버터컷', '미끈한 버터 검광이 적을 흘려 넘겨요.'] }],
+  ['tarte-tatin', '타르트타탕맛 쿠키', 'epic', '화려한 폭격의 달인.', 0, { el: '불', role: '폭발', pers: '과감한 디저트 포격수', skill: ['바주카 폭격', '타르트를 바주카에 넣어 통통 튀겨 발사해요.'] }],
+  ['rockstar', '락스타맛 쿠키', 'epic', '전설의 무대를 만드는 락스타.', 0, { el: '번개', role: '회복', pers: '무대 위의 열정 뮤지션', skill: ['전설의 락스타', '기타 리프가 아군의 기운을 끌어올려요.'] }],
+  ['black-lemonade', '블랙레모네이드맛 쿠키', 'epic', '짜릿한 전기 락을 연주해요.', 0, { el: '번개', role: '마법', pers: '새콤한 사운드의 기타리스트', skill: ['짜릿한 락!', '레몬빛 스파크가 무대를 가로질러요.'] }],
+  ['frilled-jellyfish', '프릴해파리맛 쿠키', 'epic', '프릴 같은 촉수로 붙잡아요.', 0, { el: '물', role: '지원', pers: '나른한 심해의 무희', skill: ['프릴프릴 속박', '하늘거리는 촉수가 적을 부드럽게 묶어요.'] }],
+  ['burnt-cheese', '바스크치즈맛 쿠키', 'epic', '황금도시를 지키는 수호자.', 0, { el: '땅', role: '방어', pers: '묵묵히 성문을 지키는 수호자', skill: ['황금도시의 수호', '그을린 치즈 방패가 성벽처럼 솟아요.'] }],
+  ['fettuccine', '페투치니맛 쿠키', 'epic', '불안정한 면발 마법을 써요.', 0, { el: '어둠', role: '방어', pers: '겁 많지만 강한 면발 기사', skill: ['불안정한 페투치니', '흔들리는 면발이 적을 휘감아 묶어요.'] }],
+  ['olive', '올리브맛 쿠키', 'epic', '박쥐와 함께 밤을 날아요.', 0, { el: '달', role: '지원', pers: '도도한 밤의 귀족', skill: ['박쥐 대소동', '박쥐 떼가 어둠 속을 휘저어요.'] }],
+  ['mozzarella', '모짜렐라맛 쿠키', 'epic', '몰캉몰캉 늘어나는 치즈 마법.', 0, { el: '땅', role: '마법', pers: '수다스러운 치즈 탐정', skill: ['몰캉몰캉 모짜렐라', '쭉쭉 늘어난 치즈가 길을 막아요.'] }],
+  ['creme-brulee', '크렘브륄레맛 쿠키', 'epic', '아첼레란도, 점점 빨라지는 활시위.', 0, { el: '불', role: '사격', pers: '우아한 디저트 명사수', skill: ['아첼레란도', '카라멜 화살이 점점 빠르게 날아가요.'] }],
+  /* --- 슈퍼 에픽 (6단계 등급에는 레전더리로 표기) --- */
+  ['clotted-cream', '클로티드 크림 쿠키', 'legend', '크림 공화국의 젊은 영웅.', 0, { el: '빛', role: '마법', pers: '카리스마 넘치는 크림 공화국 영웅', superEpic: true, skill: ['크림 공화국의 빛', '눈부신 크림 광선이 전장을 정리해요.'] }],
+  ['oyster', '오이스터맛 쿠키', 'legend', '진주를 부르는 심해의 귀부인.', 0, { el: '물', role: '지원', pers: '느긋한 심해의 귀부인', superEpic: true, skill: ['진주의 노래', '진주 빛깔 음파가 아군을 감싸요.'] }],
+  ['stardust', '스타더스트 쿠키', 'legend', '별가루를 흩뿌리는 마법사.', 0, { el: '별', role: '마법', pers: '몽환적인 별의 관측자', superEpic: true, skill: ['별가루 소나기', '반짝이는 별가루가 쏟아져 내려요.'] }],
+  ['capsaicin', '캡사이신맛 쿠키', 'legend', '불꽃 같은 주먹을 휘두르는 전사.', 0, { el: '불', role: '돌격', pers: '직진 본능의 열혈 파이터', superEpic: true, skill: ['캡사이신 피스트', '매운 불꽃 주먹이 연속으로 터져요.'] }],
+  ['shining-glitter', '샤이닝글리터 쿠키', 'legend', '무대를 반짝이게 만드는 슈퍼스타.', 0, { el: '빛', role: '지원', pers: '반짝이는 무대의 슈퍼스타', superEpic: true, skill: ['글리터 스테이지', '무대 조명이 쏟아져 아군의 사기를 높여요.'] }]
+];
+
+/* ---------------- 오리지널 쿠키 (직접 만든 캐릭터, origin: 'original') ----------------
+   같은 형식 + meta.appear(겉모습), meta.pers(성격) 를 함께 적습니다. */
+const RAW_ORIGINALS = [
+  ['milk-tea', '밀크티 쿠키', 'epic', '홍차와 우유가 층층이 어우러진 쿠키.', 0, { el: '물', role: '마법', pers: '느긋하게 오후를 즐기는 티 마스터', appear: '호박색 홍차빛 몸에 우유빛 리본, 김이 모락모락 나는 찻잔 모자', skill: ['밀크티 파도', '따뜻한 밀크티 물결이 층층이 밀려와 적을 감싸요.'] }],
+  ['black-sesame', '흑임자 쿠키', 'rare', '고소한 흑임자 가루를 뿌린 쿠키.', 0, { el: '땅', role: '방어', pers: '묵묵하고 듬직한 방앗간 주인', appear: '까만 점박이 몸에 회색 앞치마, 손에는 절구공이', skill: ['고소한 절구질', '절구공이를 쿵쿵 내리쳐 땅을 단단하게 다져요.'] }],
+  ['yuja', '유자청 쿠키', 'epic', '상큼한 유자 향을 품은 쿠키.', 0, { el: '빛', role: '회복', pers: '상큼발랄한 겨울 과수원지기', appear: '노란 유자빛 몸에 초록 잎 리본, 유리병을 메고 있어요', skill: ['유자청 한 스푼', '따뜻한 유자차 한 모금이 아군의 목을 촉촉하게 해요.'] }],
+  ['injeolmi', '인절미 쿠키', 'common', '콩고물을 듬뿍 입은 찰떡 쿠키.', 0, { el: '땅', role: '방어', pers: '쫀득하고 순한 동네 친구', appear: '하얀 찰떡 몸에 콩고물을 뒤집어쓰고 조그맣게 서 있어요', skill: ['콩고물 폭풍', '고소한 콩고물을 흩뿌려 눈을 가려요.'] }],
+  ['yakgwa', '약과 쿠키', 'ancient', '조청을 머금은 궁중 약과 장인.', 0, { el: '불', role: '지원', pers: '품위 있고 너그러운 궁중 장인', appear: '결이 고운 황금빛 몸에 조청빛 망토, 꽃무늬 약과 모양 장식', skill: ['조청의 축복', '끈적한 조청이 아군의 상처를 붙여 줘요.'] }],
+  ['hotteok', '호떡 쿠키', 'rare', '겨울 골목의 달콤한 호떡 쿠키.', 0, { el: '불', role: '폭발', pers: '정 많고 시끄러운 골목 상인', appear: '노릇노릇한 몸에서 김이 나고, 흑설탕 시럽이 살짝 흘러요', skill: ['흑설탕 팡!', '뜨거운 흑설탕 시럽이 팡 하고 터져요.'] }],
+  ['nurungji', '누룽지 쿠키', 'common', '가마솥 바닥에 눌어붙은 쿠키.', 0, { el: '불', role: '회복', pers: '소박하고 따뜻한 시골 할머니 손맛', appear: '바삭한 누룽지 몸에 노란 냄비 뚜껑을 모자로 쓰고 있어요', skill: ['누룽지 숭늉', '구수한 숭늉을 부어 아군을 따뜻하게 데워요.'] }],
+  ['jujube', '대추 쿠키', 'epic', '붉은 대추 알을 굴리는 쿠키.', 0, { el: '풀', role: '지원', pers: '차분한 마을의 어른', appear: '붉은 갈색 몸에 대추알 목걸이, 긴 치마를 입고 있어요', skill: ['대추알 굴리기', '통통한 대추알이 굴러가며 아군을 지켜요.'] }],
+  ['omija', '오미자 쿠키', 'epic', '다섯 가지 맛이 오가는 쿠키.', 0, { el: '물', role: '마법', pers: '알 수 없는 매력의 다섯 빛 마법사', appear: '붉은 오미자빛 몸에 다섯 색 구슬이 목에 걸려 있어요', skill: ['오미자 오색', '다섯 빛깔 물결이 번갈아 적을 흔들어요.'] }],
+  ['star-candy', '별사탕 쿠키', 'ancient', '별을 삼킨 듯 반짝이는 쿠키.', 0, { el: '별', role: '마법', pers: '호기심 많은 밤하늘 수집가', appear: '보랏빛 밤하늘 몸에 별가루 망토, 머리 위 작은 별 고리', skill: ['별사탕 소나기', '알록달록한 별사탕이 우수수 쏟아져요.'] }],
+  ['frost-flower', '서리꽃 쿠키', 'legend', '창가에 핀 서리꽃을 닮은 쿠키.', 0, { el: '얼음', role: '마법', pers: '조용하고 서늘한 겨울 정원사', appear: '푸른 서리 결정으로 된 몸, 유리처럼 투명한 꽃잎 드레스', skill: ['서리꽃 만개', '유리꽃이 피어나며 전장을 얼음 정원으로 만들어요.'] }],
+  ['mukhyang', '묵향 쿠키', 'legend', '먹 향이 감도는 서예가 쿠키.', 0, { el: '어둠', role: '지원', pers: '과묵한 붓글씨 장인', appear: '먹빛 몸에 흰 도포, 손에 긴 붓을 들고 있어요', skill: ['묵향 한 획', '붓 끝에서 검은 먹물 획이 뻗어 적을 눌러요.'] }],
+  ['pine-needle', '솔잎 쿠키', 'rare', '솔향 가득한 숲길의 쿠키.', 0, { el: '풀', role: '침투', pers: '조용한 산길의 길잡이', appear: '초록 솔잎 몸에 솔방울 장식, 맨발로 숲을 걸어요', skill: ['솔바람 가르기', '솔잎처럼 가느다란 바람이 적을 스쳐요.'] }],
+  ['moon-jar', '달항아리 쿠키', 'ancient', '둥글둥글 달을 담은 항아리 쿠키.', 0, { el: '달', role: '회복', pers: '너그럽고 포근한 달빛 도예가', appear: '새하얀 항아리 같은 몸에 은은한 달빛이 감돌아요', skill: ['달빛 항아리', '항아리 안의 달빛이 흘러나와 모두를 감싸요.'] }],
+  ['chrysanthemum-tea', '국화차 쿠키', 'epic', '국화꽃잎을 띄운 차를 내려요.', 0, { el: '빛', role: '회복', pers: '차분한 가을 정원의 다도 마스터', appear: '연노란 몸에 국화꽃 머리핀, 찻잔을 받쳐 들고 있어요', skill: ['국화차 한 잔', '향긋한 김이 올라와 아군의 마음을 가라앉혀요.'] }]
+];
+
+/* ---------------- 캐릭터 메타 · 스탯 ---------------- */
+const ELEMENTS = [
+  { ko: '불', emoji: '🔥', color: '#ef6b4a' }, { ko: '물', emoji: '💧', color: '#4f9fe0' },
+  { ko: '바람', emoji: '🌪️', color: '#63c3a8' }, { ko: '땅', emoji: '⛰️', color: '#b08355' },
+  { ko: '빛', emoji: '✨', color: '#f0b429' }, { ko: '어둠', emoji: '🌑', color: '#6b5a9e' },
+  { ko: '얼음', emoji: '❄️', color: '#63b8ec' }, { ko: '풀', emoji: '🌿', color: '#5cae74' },
+  { ko: '독', emoji: '☠️', color: '#9b6bc4' }, { ko: '번개', emoji: '⚡', color: '#e9b93c' },
+  { ko: '별', emoji: '🌟', color: '#7b7fd6' }, { ko: '달', emoji: '🌙', color: '#8a86c9' }
+];
+const ELEMENT_BY_KO = {};
+ELEMENTS.forEach(function (e) { ELEMENT_BY_KO[e.ko] = e; });
+
+/* 등급별 기본 스탯 (수집 카드용 — 수학 숙련도와 무관) */
+const TIER_STAT = {
+  common: { atk: 22, def: 18, hp: 70, int: 16, focus: 12 },
+  rare: { atk: 32, def: 26, hp: 95, int: 24, focus: 18 },
+  epic: { atk: 46, def: 38, hp: 128, int: 36, focus: 26 },
+  legend: { atk: 62, def: 52, hp: 168, int: 50, focus: 36 },
+  ancient: { atk: 78, def: 66, hp: 205, int: 64, focus: 46 },
+  beast: { atk: 96, def: 82, hp: 250, int: 80, focus: 58 }
+};
+const ROLE_POOL = ['돌격', '방어', '마법', '회복', '지원', '사격', '침투', '폭발'];
+const SKILL_VERB = {
+  불: ['화염 연타', '불꽃이 연달아 튀어 올라요.'], 물: ['물결 밀치기', '둥글게 휘는 물결이 적을 밀어내요.'],
+  바람: ['바람 회오리', '가벼운 회오리가 주변을 맴돌아요.'], 땅: ['흙먼지 강타', '단단한 흙덩이가 묵직하게 내리꽂혀요.'],
+  빛: ['빛줄기', '눈부신 빛줄기가 앞을 밝혀요.'], 어둠: ['그림자 손', '어둠 속에서 손이 뻗어 나와요.'],
+  얼음: ['서리 결정', '차가운 결정이 사방으로 퍼져요.'], 풀: ['풀잎 칼날', '날카로운 풀잎이 흩날려요.'],
+  독: ['독구름', '몽글몽글한 독구름이 피어올라요.'], 번개: ['전격', '파직, 짧은 번개가 튀어요.'],
+  별: ['별빛 세례', '반짝이는 별빛이 쏟아져요.'], 달: ['달그림자', '은은한 달그림자가 미끄러져요.']
+};
+const PERS_POOL = ['호기심 많은 모험가', '느긋한 낙천가', '부지런한 장인', '조용한 관찰자', '장난기 많은 친구', '의리 있는 동료', '수줍은 새내기', '당당한 선배'];
+const APPEAR_POOL = ['둥글둥글한 갈색 몸에 하얀 크림 장식', '바삭한 겉면에 반짝이는 설탕 가루', '말랑한 젤리 같은 몸에 과일 장식', '진한 코코아빛 몸에 민트 리본', '새하얀 크림 몸에 별가루 망토'];
+
+/* 기존 63종 중 큰 그림이 있는 쿠키의 실제 기술 이름 · 속성 */
+const LEGACY_META = {
+  'shadow-milk': { el: '어둠', role: '마법', pers: '수상하고 능청스러운 비스트', skill: ['어둠의 장막', '거짓과 그림자가 겹겹이 드리워져 앞을 가려요.'] },
+  'burning-spice': { el: '불', role: '돌격', pers: '불같이 화끈한 비스트', skill: ['불꽃의 춤', '이글거리는 불꽃이 춤추듯 휘몰아쳐요.'] },
+  'mystic-flour': { el: '어둠', role: '마법', pers: '허무를 품은 고요한 비스트', skill: ['허무의 가루', '새하얀 가루가 흩날리며 모든 것을 지워요.'] },
+  'eternal-sugar': { el: '빛', role: '회복', pers: '달콤하게 미소 짓는 비스트', skill: ['영원의 사탕', '녹지 않는 사탕이 달콤한 파멸을 퍼뜨려요.'] },
+  'silent-salt': { el: '어둠', role: '방어', pers: '말수 적은 침묵의 비스트', skill: ['침묵의 소금', '소금 결정이 소리 없이 길을 막아요.'] },
+  'pure-vanilla': { el: '빛', role: '회복', pers: '따뜻하고 너그러운 고대 영웅', skill: ['치유의 빛', '부드러운 빛이 상처를 감싸고 마음을 녹여요.'] },
+  'hollyberry': { el: '빛', role: '방어', pers: '호탕한 용기의 고대 영웅', skill: ['홀리베리 방패', '거대한 방패가 성벽처럼 앞을 막아서요.'] },
+  'dark-cacao': { el: '어둠', role: '돌격', pers: '과묵하고 절개 있는 고대 영웅', skill: ['검의 결의', '검은 칼날에 결의가 서려 크게 베어 내요.'] },
+  'golden-cheese': { el: '빛', role: '사격', pers: '호탕한 황금의 고대 영웅', skill: ['황금의 활', '황금 화살이 부채꼴로 쏟아져 내려요.'] },
+  'white-lily': { el: '빛', role: '지원', pers: '고고한 진실의 고대 영웅', skill: ['진실의 꽃', '하얀 백합이 피어나 진실을 비춰요.'] },
+  'sea-fairy': { el: '물', role: '마법', pers: '푸른 바다의 전설', skill: ['바다의 물결', '거대한 물결이 전장을 삼켜요.'] },
+  'moonlight': { el: '달', role: '마법', pers: '몽환적인 달빛의 전설', skill: ['달빛 꿈', '달빛으로 꿈을 빚어 적을 잠들게 해요.'] },
+  'black-pearl': { el: '물', role: '침투', pers: '심해의 서늘한 전설', skill: ['심해의 노래', '낮고 깊은 노래가 심해로 끌어당겨요.'] },
+  'frost-queen': { el: '얼음', role: '마법', pers: '차가운 얼음 왕국의 전설', skill: ['서리 폭풍', '눈보라가 몰아쳐 전장을 얼려 버려요.'] },
+  'wind-archer': { el: '바람', role: '사격', pers: '조용한 숲의 전설', skill: ['바람의 화살', '바람을 타고 날아간 화살이 적을 꿰뚫어요.'] },
+  'fire-spirit': { el: '불', role: '마법', pers: '장난기 많은 불꽃의 전설', skill: ['불꽃 정령', '불꽃 정령이 튀어 올라 마음을 태워요.'] },
+  'millennial-tree': { el: '풀', role: '지원', pers: '천 년을 지킨 나무의 전설', skill: ['천년의 가지', '천년 묵은 가지가 뻗어 아군을 감싸요.'] },
+  'stormbringer': { el: '바람', role: '돌격', pers: '폭풍을 부르는 전설', skill: ['폭풍의 눈', '소용돌이치는 폭풍이 전장을 휩쓸어요.'] },
+  'dark-choco': { el: '어둠', role: '돌격', pers: '과거를 안고 사는 검사', skill: ['어둠의 검격', '검은 검기가 한 줄로 길게 뻗어 나가요.'] },
+  'espresso': { el: '불', role: '마법', pers: '진한 커피 향의 마법사', skill: ['에스프레소 샷', '진한 커피 마법이 적을 취하게 해요.'] },
+  'caramel-arrow': { el: '불', role: '사격', pers: '사막을 지키는 궁수', skill: ['카라멜 화살', '끈적한 카라멜 화살이 정확히 꽂혀요.'] }
+};
+function hashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+const EL_WORDS = [
+  ['불', ['불꽃', '화염', '불의', '매콤', '타르트', '바스크', '크렘', '용암', '호떡', '약과', '누룽지']],
+  ['얼음', ['얼음', '서리', '눈', '빙', '파르페']],
+  ['물', ['바다', '물결', '파도', '심해', '주스', '밀크', '홍차', '오미자', '망고', '상어']],
+  ['어둠', ['어둠', '그림자', '검은', '까만', '마녀', '저주', '먹물', '묵향', '밤의']],
+  ['빛', ['빛', '황금', '성스', '천사', '유자', '국화', '빛나']],
+  ['풀', ['숲', '나무', '꽃', '허브', '풀잎', '라일락', '대추', '솔잎']],
+  ['독', ['독', '마라', '푸룬']],
+  ['번개', ['번개', '전기', '락', '스파크', '레몬']],
+  ['별', ['별', '은하', '우주']],
+  ['달', ['달빛', '달항아리', '달토끼']],
+  ['바람', ['바람', '폭풍', '회오리', '풍선']],
+  ['땅', ['땅', '흙', '고구마', '치즈', '바위', '단단']]
+];
+function guessElement(desc) {
+  const s = String(desc || '');
+  for (let i = 0; i < EL_WORDS.length; i++) {
+    const words = EL_WORDS[i][1];
+    for (let j = 0; j < words.length; j++) if (s.indexOf(words[j]) > -1) return EL_WORDS[i][0];
+  }
+  return '';
+}
+function metaFor(c) {
+  const m = c.meta || LEGACY_META[c.id] || {};
+  const h = hashStr(c.id);
+  const elKo = m.el || guessElement(c.desc) || ELEMENTS[h % ELEMENTS.length].ko;
+  const el = ELEMENT_BY_KO[elKo] || ELEMENTS[0];
+  const role = m.role || ROLE_POOL[(h >>> 3) % ROLE_POOL.length];
+  const verb = SKILL_VERB[elKo] || SKILL_VERB['불'];
+  const h2 = hashStr(c.id + '#skill');
+  const skill = m.skill || [
+    elKo + '의 ' + ['파동', '한 방', '숨결', '메아리', '발자취', '속삭임', '불씨', '물결'][h2 % 8],
+    [verb[1], '적을 감싸는 ' + elKo + ' 기운이 퍼져 나가요.', '쿠키의 ' + elKo + ' 기운이 반짝이며 터져요.'][h2 % 3]
+  ];
   return {
-    id: r[0], ko: r[1], tier: r[2], desc: r[3],
-    head: 'assets/cookies/' + r[0] + '-head.png',
-    full: r[4] ? 'assets/cookies/' + r[0] + '-full.webp' : null
+    el: elKo, elEmoji: el.emoji, elColor: el.color, role: role,
+    pers: m.pers || PERS_POOL[(h >>> 7) % PERS_POOL.length],
+    appear: m.appear || APPEAR_POOL[(h >>> 9) % APPEAR_POOL.length],
+    superEpic: !!m.superEpic,
+    skill: skill, skillName: skill[0], skillDesc: skill[1]
   };
-});
-const COOKIE_BY_ID = {};
-COOKIES.forEach(function (c) { COOKIE_BY_ID[c.id] = c; });
-const POOL = {};
-TIER_ORDER.forEach(function (t) { POOL[t] = COOKIES.filter(function (c) { return c.tier === t; }); });
+}
+function cookieStats(c, card) {
+  const base = TIER_STAT[c.tier] || TIER_STAT.common;
+  const h = hashStr(c.id + '#stat');
+  function jig(k) { return 1 + ((((h >>> k) & 15) - 7.5) / 60); }   // ±12.5%
+  const lv = card ? Math.max(1, card.lv || 1) : 1;
+  const stars = card ? (card.stars || 0) : 0;
+  const mult = (1 + (lv - 1) * 0.05) * (1 + stars * 0.06);
+  return {
+    atk: Math.round(base.atk * jig(0) * mult),
+    def: Math.round(base.def * jig(4) * mult),
+    hp: Math.round(base.hp * jig(8) * mult),
+    int: Math.round(base.int * jig(12) * mult),
+    focus: Math.round(base.focus * jig(16) * mult)
+  };
+}
+
+/* ---------------- 에셋 해석기 ----------------
+   파일 규칙 (외주 담당자용):
+     assets/characters/cookie_001-full.png   ← 큰 그림
+     assets/characters/cookie_001-head.png   ← 얼굴/아이콘
+     assets/characters/cookie_001-skin-winter.png
+     assets/characters/cookie_001-bg.png
+   assets/characters/manifest.json 이 있으면 그 경로를 우선 쓰고,
+   없으면 기존 assets/cookies/{id}-head.png → 마지막으로 SVG 플레이스홀더. */
+const ASSET_DIRS = { characters: 'assets/characters', skins: 'assets/skins', backgrounds: 'assets/backgrounds', effects: 'assets/effects', sounds: 'assets/sounds' };
+const ASSET_MAP = {};                 // id → { head, full, skinWinter, bg } (manifest가 덮어씀)
+const ASSET_FULL = {                  // 지금 저장소에 실제로 있는 큰 그림
+  'shadow-milk': 'assets/cookies/shadow-milk-full.webp', 'burning-spice': 'assets/cookies/burning-spice-full.webp',
+  'mystic-flour': 'assets/cookies/mystic-flour-full.webp', 'eternal-sugar': 'assets/cookies/eternal-sugar-full.webp',
+  'silent-salt': 'assets/cookies/silent-salt-full.webp', 'pure-vanilla': 'assets/cookies/pure-vanilla-full.webp',
+  'hollyberry': 'assets/cookies/hollyberry-full.webp', 'dark-cacao': 'assets/cookies/dark-cacao-full.webp',
+  'golden-cheese': 'assets/cookies/golden-cheese-default-full.webp', 'white-lily': 'assets/cookies/white-lily-full.webp',
+  'sea-fairy': 'assets/cookies/sea-fairy-full.webp', 'moonlight': 'assets/cookies/moonlight-full.webp',
+  'black-pearl': 'assets/cookies/black-pearl-full.webp', 'frost-queen': 'assets/cookies/frost-queen-full.webp',
+  'wind-archer': 'assets/cookies/wind-archer-full.webp', 'fire-spirit': 'assets/cookies/fire-spirit-full.webp',
+  'millennial-tree': 'assets/cookies/millennial-tree-full.webp', 'stormbringer': 'assets/cookies/stormbringer-full.webp',
+  'dark-choco': 'assets/cookies/dark-choco-full.webp', 'espresso': 'assets/cookies/espresso-full.webp',
+  'caramel-arrow': 'assets/cookies/caramel-arrow-full.webp'
+};
+function cookieNum(id) {
+  const i = (typeof RAW_INDEX !== 'undefined' ? RAW_INDEX : {})[id];
+  return String(typeof i === 'number' ? i + 1 : 0).padStart(3, '0');
+}
+const BASE_HEAD = {};
+RAW_COOKIES.forEach(function (r) { BASE_HEAD[r[0]] = 1; });   // 기존 63종은 로컬 얼굴 그림이 있음
+function assetFor(c) {
+  const m = ASSET_MAP[c.id] || {};
+  const idx = cookieNum(c.id);
+  return {
+    /* 로컬에 실제로 있는 그림만 경로로 씁니다. 없으면 빈 값 → SVG 플레이스홀더(404 요청 없음) */
+    head: m.head || (BASE_HEAD[c.id] ? ('assets/cookies/' + c.id + '-head.png') : ''),
+    full: m.full || ASSET_FULL[c.id] || null,
+    skinWinter: m.skinWinter || (ASSET_DIRS.characters + '/cookie_' + idx + '-skin-winter.png'),
+    bg: m.bg || (ASSET_DIRS.characters + '/cookie_' + idx + '-bg.png')
+  };
+}
+function placeholderSVG(c) {
+  const T = TIERS[c.tier] || TIERS.common;
+  const ch = String(c.id || '?').replace(/[^a-z0-9]/gi, '').charAt(0).toUpperCase() || '?';
+  const hh = hashStr(String(c.id || '?'));
+  let dots = '';
+  for (let i = 0; i < 5; i++) {
+    const a = ((hh >>> (i * 3)) & 31) / 32 * Math.PI * 2;
+    const r = 26 + ((hh >>> (i * 2 + 5)) & 7);
+    const dx = 60 + Math.cos(a) * r, dy = 58 + Math.sin(a) * r;
+    dots += '<circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="' + (2.4 + (i % 2)) + '" fill="' + (i % 2 ? '#7a4a2c' : '#fff3d6') + '" opacity=".85"/>';
+  }
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+    '<defs><radialGradient id="g" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#fff8e8"/>' +
+    '<stop offset="0.62" stop-color="' + T.color + '"/><stop offset="1" stop-color="#6b4a35"/></radialGradient></defs>' +
+    '<circle cx="60" cy="58" r="46" fill="url(#g)" stroke="#7a5a3a" stroke-width="3"/>' +
+    dots +
+    '<circle cx="44" cy="54" r="5.5" fill="#3a2519" opacity=".82"/><circle cx="76" cy="54" r="5.5" fill="#3a2519" opacity=".82"/>' +
+    '<path d="M48 72 q12 10 24 0" stroke="#3a2519" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="36" cy="46" r="5" fill="#fff" opacity=".45"/></svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+/* 모든 이미지는 head → placeholder 순서로 자동 대체 (깨진 이미지 0개) */
+function imgError(img) {
+  const step = +(img.getAttribute('data-step') || 0);
+  if (step === 0 && img.getAttribute('data-fb')) {
+    img.setAttribute('data-step', '1');
+    img.src = img.getAttribute('data-fb');
+    return;
+  }
+  if (step <= 1) {
+    img.setAttribute('data-step', '2');
+    img.onerror = null;
+    img.src = img.getAttribute('data-ph') || '';
+  }
+}
+if (typeof window !== 'undefined') window.MQF = { imgError: imgError };
+function imgHTML(src, alt, size, c, style) {
+  const ph = placeholderSVG(c);
+  const st = style || ('width:auto;height:auto;max-width:' + size + 'px;max-height:' + size + 'px;object-fit:contain');
+  if (!src) {
+    /* 로컬 그림이 아직 없으면 요청 자체를 보내지 않고 SVG로 그립니다 (깨진 이미지 0) */
+    return '<img src="' + ph + '" alt="' + esc(alt) + '" data-ph="' + ph + '" style="' + st + '">';
+  }
+  const fb = c.head && c.head !== src ? c.head : '';
+  return '<img src="' + src + '" alt="' + esc(alt) + '" data-ph="' + ph + '"' + (fb ? ' data-fb="' + esc(fb) + '"' : '') +
+    ' onerror="window.MQF&&window.MQF.imgError(this)"' +
+    ' style="' + st + '">';
+}
+
+/* ---------------- 로스터 구성 ---------------- */
+const RAW_INDEX = {};
+let COOKIES = [], COOKIE_BY_ID = {}, POOL = {};
+function buildRoster() {
+  const rows = [];
+  RAW_COOKIES.forEach(function (r) { rows.push({ r: r, origin: 'official', gen: false }); });
+  RAW_OFFICIAL_ADD.forEach(function (r) { rows.push({ r: r, origin: 'official', gen: false }); });
+  RAW_ORIGINALS.forEach(function (r) { rows.push({ r: r, origin: 'original', gen: false }); });
+  (state && state.generated ? state.generated : []).forEach(function (g) {
+    rows.push({ r: [g.id, g.ko, g.tier, g.desc, 0, g.meta], origin: 'original', gen: true });
+  });
+  RAW_INDEX && Object.keys(RAW_INDEX).forEach(function (k) { delete RAW_INDEX[k]; });
+  COOKIES = rows.map(function (row, i) {
+    const r = row.r;
+    RAW_INDEX[r[0]] = i;
+    const c = {
+      id: r[0], ko: r[1], tier: r[2], desc: r[3], num: i + 1,
+      origin: row.origin, gen: row.gen, meta: r[5] || null
+    };
+    return c;
+  });
+  COOKIE_BY_ID = {};
+  COOKIES.forEach(function (c) {
+    const a = assetFor(c);
+    c.head = a.head; c.full = a.full; c.bg = a.bg;
+    c.metaInfo = metaFor(c);
+    COOKIE_BY_ID[c.id] = c;
+  });
+  POOL = {};
+  TIER_ORDER.forEach(function (t) { POOL[t] = []; });
+  COOKIES.forEach(function (c) {
+    if (c.gen) return;                       // 직접 만든 쿠키는 가챠 풀에서 제외 (내 컬렉션 전용)
+    (POOL[c.tier] || (POOL[c.tier] = [])).push(c);
+  });
+}
+function officialCount() { return COOKIES.filter(function (c) { return c.origin === 'official'; }).length; }
+function originalCount() { return COOKIES.filter(function (c) { return c.origin === 'original'; }).length; }
+
+/* ---------------- 카드 진행도 ---------------- */
+const CARD_MAX = 30;
+function cardNeed(lv) { return 40 + (lv - 1) * 18; }
+const RANKS = ['N', 'R', 'R+', 'SR', 'SSR', 'UR'];
+function rankOf(stars) { return RANKS[Math.max(0, Math.min(5, stars || 0))]; }
+function cardOf(id) {
+  if (!state.cards) state.cards = {};
+  let c = state.cards[id];
+  if (!c) c = state.cards[id] = { lv: 1, exp: 0, shards: 0, stars: 0 };
+  if (typeof c.lv !== 'number' || c.lv < 1) c.lv = 1;
+  if (typeof c.exp !== 'number' || c.exp < 0) c.exp = 0;
+  if (typeof c.shards !== 'number' || c.shards < 0) c.shards = 0;
+  c.stars = Math.max(c.stars || 0, Math.min(5, Math.floor(c.shards / 10)));
+  c.rank = rankOf(c.stars);
+  return c;
+}
+function addCardExp(id, n) {
+  const c = cardOf(id);
+  if (c.lv >= CARD_MAX) return;
+  c.exp += n;
+  let up = 0;
+  while (c.lv < CARD_MAX && c.exp >= cardNeed(c.lv)) { c.exp -= cardNeed(c.lv); c.lv++; up++; }
+  if (up) {
+    toast('⭐ ' + (COOKIE_BY_ID[id] ? COOKIE_BY_ID[id].ko : '내 캐릭터') + ' 카드 Lv.' + c.lv + '!');
+    playCue('levelup'); confetti(18);
+  }
+  save();
+}
+const SHARD_GAIN = { common: 2, rare: 3, epic: 5, legend: 8, ancient: 11, beast: 15 };
+function addShards(c) {
+  const card = cardOf(c.id);
+  const before = card.stars;
+  card.shards += (SHARD_GAIN[c.tier] || 2);
+  card.stars = Math.min(5, Math.floor(card.shards / 10));
+  card.rank = rankOf(card.stars);
+  if (card.stars > before) toast('💎 ' + c.ko + ' ' + card.stars + '★ 승급! (' + card.rank + ')');
+  return card.shards;
+}
+
 
 /* ---------------- 스킨(코스튬) ----------------
    새 커스텀 스킨을 넣고 싶으면:
@@ -705,6 +1293,47 @@ const SKINS = [
 ];
 const SKIN_BY_ID = {};
 SKINS.forEach(function (s) { SKIN_BY_ID[s.id] = s; });
+
+/* ---------------- 꾸미기 (모자 · 소품 · 카드 배경) ----------------
+   레벨이 오르면 열려요. 잠긴 항목은 Lv.조건을 보여 주고 적용되지 않아요. */
+const HATS = [
+  { id: 'none',    name: '없음',     emoji: '—',   lv: 1 },
+  { id: 'ribbon',  name: '리본',     emoji: '🎀', lv: 1 },
+  { id: 'cone',    name: '고깔모자', emoji: '🎉', lv: 3 },
+  { id: 'beanie',  name: '방울모자', emoji: '🧢', lv: 5 },
+  { id: 'crown',   name: '왕관',     emoji: '👑', lv: 8 },
+  { id: 'halo',    name: '천사고리', emoji: '😇', lv: 12 },
+  { id: 'witch',   name: '마녀모자', emoji: '🧙', lv: 16 },
+  { id: 'flower',  name: '꽃장식',   emoji: '🌸', lv: 6 }
+];
+const OUTFITS = [
+  { id: 'none',  name: '없음',   emoji: '—',   lv: 1 },
+  { id: 'scarf', name: '목도리', emoji: '🧣', lv: 2 },
+  { id: 'apron', name: '앞치마', emoji: '🥼', lv: 4 },
+  { id: 'party', name: '파티옷', emoji: '🥳', lv: 6 },
+  { id: 'cape',  name: '망토',   emoji: '🦸', lv: 9 },
+  { id: 'suit',  name: '정장',   emoji: '🤵', lv: 14 }
+];
+const BACKGROUNDS = [
+  { id: 'default', name: '기본',     cls: '',           lv: 1 },
+  { id: 'sakura',  name: '벚꽃',     cls: 'bg-sakura',  lv: 1 },
+  { id: 'night',   name: '별밤',     cls: 'bg-night',   lv: 5 },
+  { id: 'mint',    name: '민트',     cls: 'bg-mint',    lv: 7 },
+  { id: 'peach',   name: '복숭아',   cls: 'bg-peach',   lv: 8 },
+  { id: 'gold',    name: '황금',     cls: 'bg-gold',    lv: 10 },
+  { id: 'abyss',   name: '심연',     cls: 'bg-abyss',   lv: 15 }
+];
+const HAT_BY_ID = {}, OUTFIT_BY_ID = {}, BG_BY_ID = {};
+HATS.forEach(function (h) { HAT_BY_ID[h.id] = h; });
+OUTFITS.forEach(function (o) { OUTFIT_BY_ID[o.id] = o; });
+BACKGROUNDS.forEach(function (b) { BG_BY_ID[b.id] = b; });
+function customOf() {
+  if (!state.custom) state.custom = defaultCustom();
+  if (!state.custom.hat) state.custom.hat = 'none';
+  if (!state.custom.outfit) state.custom.outfit = 'none';
+  if (!state.custom.bg) state.custom.bg = 'default';
+  return state.custom;
+}
 
 /* ---------------- 단원 · 스테이지 ---------------- */
 const UNITS = [
@@ -1567,7 +2196,8 @@ function makeQuestion(skill, seed, lv) {
    쿠키런 킹덤 수학 퀘스트 — 게임 로직 & 화면
    ========================================================= */
 
-const SAVE_KEY = 'pikl_math_quest_v1';
+const SAVE_KEY = 'pikl_math_quest_v1';   // 기존 저장 키 그대로 — 절대 바꾸지 않음
+const SAVE_VERSION = 2;                  // 내부 스키마 버전 (2 = 카드/꾸미기/오디오)
 const GOAL_N = 20;
 const QUESTIONS_PER_STAGE = 20;   // 스테이지 한 판 문제 수
 const PASS_RATIO = 0.6;           // 스테이지 통과 기준 (20문제 중 12문제)
@@ -1602,34 +2232,77 @@ function todayStr() {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 function freshDaily() { return { date: todayStr(), free: 0, solved: 0, goalClaimed: false }; }
+function defaultCustom() {
+  return { hat: 'none', outfit: 'none', bg: 'default', unlocked: { hat: ['none'], outfit: ['none'], bg: ['default'] } };
+}
 function defaultState() {
   return {
-    v: 1, coins: 300, tickets: 3, xp: 0, level: 1,
+    v: SAVE_VERSION, coins: 300, tickets: 3, xp: 0, level: 1,
     owned: { gingerbrave: 1 }, lead: 'gingerbrave',
     skins: { plain: 1 }, equip: {},
     mastery: {}, wrong: [], dup: 0, skillStats: {},
     daily: freshDaily(),
     hearts: { n: HEART_MAX, t: Date.now() },
     boost: 0, sound: true, welcome: false, firstGift: false,
-    stats: { solved: 0, correct: 0, stages: 0, perfect: 0 }
+    stats: { solved: 0, correct: 0, stages: 0, perfect: 0 },
+    /* --- v2 --- */
+    cards: {},                 // 쿠키별 카드 레벨/경험치/조각/별
+    custom: defaultCustom(),   // 모자 · 소품 · 카드 배경
+    audio: { bgm: false, sfx: true, vol: 0.7 },
+    generated: []              // 랜덤 생성한 오리지널 쿠키
   };
 }
 let state = defaultState();
+let MIGRATED = false;
 
 function save() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+  try {
+    state.v = SAVE_VERSION;
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+/* 기존 v1 저장(20문제·코인·티켓·쿠키·숙련도·스킨·하트·일일목표)을 그대로 살려서 v2로 승격 */
+function migrateState(raw) {
+  const base = defaultState();
+  const prevV = Number(raw.v) || 1;
+  Object.keys(base).forEach(function (k) { if (raw[k] === undefined) raw[k] = base[k]; });
+  if (!raw.owned || typeof raw.owned !== 'object') raw.owned = base.owned;
+  if (!raw.skins || typeof raw.skins !== 'object') raw.skins = base.skins;
+  if (!raw.equip || typeof raw.equip !== 'object') raw.equip = {};
+  if (!raw.mastery || typeof raw.mastery !== 'object') raw.mastery = {};
+  if (!Array.isArray(raw.wrong)) raw.wrong = [];
+  if (!raw.skillStats || typeof raw.skillStats !== 'object') raw.skillStats = {};
+  if (!raw.stats || typeof raw.stats !== 'object') raw.stats = base.stats;
+  if (!raw.cards || typeof raw.cards !== 'object') raw.cards = {};
+  if (!raw.custom || typeof raw.custom !== 'object') raw.custom = defaultCustom();
+  if (!raw.custom.unlocked || typeof raw.custom.unlocked !== 'object') raw.custom.unlocked = defaultCustom().unlocked;
+  ['hat', 'outfit', 'bg'].forEach(function (k) {
+    if (!raw.custom[k]) raw.custom[k] = (k === 'bg' ? 'default' : 'none');
+    if (!Array.isArray(raw.custom.unlocked[k])) raw.custom.unlocked[k] = [raw.custom[k]];
+  });
+  if (!Array.isArray(raw.generated)) raw.generated = [];
+  raw.generated = raw.generated.filter(function (g) { return g && g.id && g.ko && TIERS[g.tier]; });
+  if (!raw.audio || typeof raw.audio !== 'object') raw.audio = { bgm: false, sfx: raw.sound !== false, vol: 0.7 };
+  if (raw.sound === undefined) raw.sound = raw.audio.sfx !== false;
+  raw.audio.sfx = raw.sound !== false;
+  if (typeof raw.audio.vol !== 'number' || raw.audio.vol < 0 || raw.audio.vol > 1) raw.audio.vol = 0.7;
+  raw.audio.bgm = !!raw.audio.bgm;
+  raw.v = SAVE_VERSION;
+  return { v: prevV };
 }
 function load() {
   let raw = null;
   try { raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { raw = null; }
   if (!raw || typeof raw !== 'object') return;
-  const base = defaultState();
-  Object.keys(base).forEach(function (k) { if (raw[k] === undefined) raw[k] = base[k]; });
-  if (!raw.daily || raw.daily.date !== todayStr()) raw.daily = freshDaily();
-  if (!raw.hearts) raw.hearts = base.hearts;
+  const info = migrateState(raw);
+  MIGRATED = info.v < SAVE_VERSION;
+  if (!raw.daily || !raw.daily.date || raw.daily.date !== todayStr()) raw.daily = freshDaily();
+  if (!raw.hearts || typeof raw.hearts.n !== 'number') raw.hearts = defaultState().hearts;
+  if (typeof raw.coins !== 'number') raw.coins = 0;
+  if (typeof raw.tickets !== 'number') raw.tickets = 0;
   state = raw;
-  // 하트 자연 회복
   refillHearts(false);
+  if (MIGRATED) save();
 }
 
 /* ---------------- 작은 도구 ---------------- */
@@ -1667,23 +2340,169 @@ function confetti(n) {
   document.body.appendChild(box);
   setTimeout(function () { box.remove(); }, 2000);
 }
-let ACCTX = null;
-function beep(freq, dur, type, vol) {
-  if (!state.sound) return;
+/* ---------------- 소리 (Web Audio + 선택적 assets/sounds/*.mp3) ---------------- */
+const SOUND_FILES = {
+  correct: 'assets/sounds/correct.mp3', wrong: 'assets/sounds/wrong.mp3',
+  combo: 'assets/sounds/combo.mp3', hint: 'assets/sounds/hint.mp3',
+  gacha: 'assets/sounds/gacha-start.mp3',
+  common: 'assets/sounds/pull-common.mp3', epic: 'assets/sounds/pull-epic.mp3',
+  legend: 'assets/sounds/pull-legendary.mp3', beast: 'assets/sounds/pull-beast.mp3',
+  clear: 'assets/sounds/stage-clear.mp3', levelup: 'assets/sounds/level-up.mp3',
+  click: 'assets/sounds/click.mp3', skin: 'assets/sounds/skin-change.mp3',
+  bgm: 'assets/sounds/bgm.mp3'
+};
+const AUDIO = { ctx: null, unlocked: false, fileOK: {}, bgmTimer: null, bgmAudio: null };
+let SOUND_MANIFEST = null;      // assets/sounds/manifest.json 의 files 배열
+function audioState() {
+  if (!state.audio) state.audio = { bgm: false, sfx: state.sound !== false, vol: 0.7 };
+  return state.audio;
+}
+function audioOn() { return audioState().sfx !== false; }
+function vol() {
+  const v = audioState().vol;
+  return Math.max(0, Math.min(1, typeof v === 'number' ? v : 0.7));
+}
+function ac() {
+  if (!AUDIO.ctx) {
+    try { AUDIO.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
+  }
+  return AUDIO.ctx;
+}
+/* 모바일 첫 터치에서 오디오 잠금 해제 */
+function unlockAudio() {
+  const c = ac();
+  if (!c) return;
+  if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
+  AUDIO.unlocked = true;
+}
+function beep(freq, dur, type, v, delay) {
+  if (!audioOn()) return;
+  const c = ac();
+  if (!c) return;
   try {
-    ACCTX = ACCTX || new (window.AudioContext || window.webkitAudioContext)();
-    const o = ACCTX.createOscillator(), g = ACCTX.createGain();
-    o.type = type || 'sine'; o.frequency.value = freq;
-    g.gain.value = vol || 0.05;
-    o.connect(g); g.connect(ACCTX.destination);
-    o.start();
-    g.gain.exponentialRampToValueAtTime(0.0001, ACCTX.currentTime + (dur || 0.14));
-    o.stop(ACCTX.currentTime + (dur || 0.14));
+    const t0 = c.currentTime + (delay || 0);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, (v || 0.05) * vol()), t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.14));
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + (dur || 0.14) + 0.03);
   } catch (e) {}
 }
-function sfxOk() { beep(880, 0.10, 'sine', 0.05); setTimeout(function () { beep(1320, 0.13, 'sine', 0.04); }, 90); }
-function sfxNo() { beep(210, 0.18, 'triangle', 0.05); }
-function sfxWin() { [660, 880, 1100, 1320].forEach(function (f, i) { setTimeout(function () { beep(f, 0.12, 'sine', 0.045); }, i * 95); }); }
+function sweep(f1, f2, dur, type, v) {
+  if (!audioOn()) return;
+  const c = ac();
+  if (!c) return;
+  try {
+    const t0 = c.currentTime;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(f1, t0);
+    o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, (v || 0.05) * vol()), t0 + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  } catch (e) {}
+}
+const CUES = {
+  correct: function () { beep(880, 0.10, 'sine', 0.05); beep(1320, 0.13, 'sine', 0.04, 0.09); },
+  wrong: function () { beep(240, 0.16, 'triangle', 0.05); beep(170, 0.20, 'triangle', 0.045, 0.10); },
+  combo: function () { [880, 1100, 1320, 1560].forEach(function (f, i) { beep(f, 0.09, 'sine', 0.04, i * 0.06); }); },
+  hint: function () { beep(660, 0.08, 'sine', 0.04); },
+  gacha: function () { [400, 520, 660, 880].forEach(function (f, i) { beep(f, 0.12, 'triangle', 0.035, i * 0.09); }); },
+  common: function () { beep(520, 0.12, 'sine', 0.04); },
+  epic: function () { [660, 880, 1100].forEach(function (f, i) { beep(f, 0.12, 'sine', 0.04, i * 0.09); }); },
+  legend: function () { [660, 880, 1100, 1320, 1760].forEach(function (f, i) { beep(f, 0.13, 'sine', 0.04, i * 0.09); }); },
+  beast: function () { sweep(140, 900, 0.5, 'sawtooth', 0.04); [220, 330, 440, 660].forEach(function (f, i) { beep(f, 0.22, 'triangle', 0.035, 0.25 + i * 0.1); }); },
+  clear: function () { [660, 880, 1100, 1320].forEach(function (f, i) { beep(f, 0.12, 'sine', 0.045, i * 0.095); }); },
+  levelup: function () { [523, 659, 784, 1047].forEach(function (f, i) { beep(f, 0.14, 'sine', 0.045, i * 0.1); }); },
+  click: function () { beep(1000, 0.03, 'square', 0.016); },
+  skin: function () { [700, 900, 1150].forEach(function (f, i) { beep(f, 0.08, 'sine', 0.035, i * 0.06); }); }
+};
+/* assets/sounds/*.mp3 가 있으면 파일을, 없으면 신스음을 씁니다 (에러 없음) */
+function playCue(name) {
+  if (!audioOn()) return;
+  unlockAudio();
+  if (SOUND_MANIFEST && SOUND_MANIFEST.indexOf(name + '.mp3') > -1 && SOUND_FILES[name]) {
+    try {
+      const a = new Audio(SOUND_FILES[name]);
+      a.volume = vol();
+      const p = a.play();
+      if (p && p.catch) p.catch(function () {});
+      return;
+    } catch (e) {}
+  }
+  const fn = CUES[name] || CUES.click;
+  try { fn(); } catch (e) {}
+}
+function sfxOk() { playCue('correct'); }
+function sfxNo() { playCue('wrong'); }
+function sfxWin() { playCue('clear'); }
+
+/* 배경음악 — 파일이 있으면 반복 재생, 없으면 잔잔한 신스 아르페지오 */
+const BGM_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46];
+function bgmBeep(freq, dur, v, delay) {
+  const c = ac();
+  if (!c) return;
+  try {
+    const t0 = c.currentTime + (delay || 0);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v * vol()), t0 + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  } catch (e) {}
+}
+function startBgm() {
+  if (AUDIO.bgmTimer || AUDIO.bgmAudio) return;
+  unlockAudio();
+  if (SOUND_MANIFEST && SOUND_MANIFEST.indexOf('bgm.mp3') > -1) {
+    try {
+      AUDIO.bgmAudio = new Audio(SOUND_FILES.bgm);
+      AUDIO.bgmAudio.loop = true;
+      AUDIO.bgmAudio.volume = vol() * 0.6;
+      const p = AUDIO.bgmAudio.play();
+      if (p && p.catch) p.catch(function () {});
+      return;
+    } catch (e) { AUDIO.bgmAudio = null; }
+  }
+  let i = 0;
+  AUDIO.bgmTimer = setInterval(function () {
+    if (!audioState().bgm) return;
+    const f = BGM_NOTES[i % BGM_NOTES.length];
+    bgmBeep(f, 0.42, i % 4 === 0 ? 0.020 : 0.012, 0);
+    if (i % 4 === 0) bgmBeep(f / 2, 0.7, 0.012, 0);
+    i++;
+  }, 460);
+}
+function stopBgm() {
+  if (AUDIO.bgmTimer) { clearInterval(AUDIO.bgmTimer); AUDIO.bgmTimer = null; }
+  if (AUDIO.bgmAudio) { try { AUDIO.bgmAudio.pause(); } catch (e) {} AUDIO.bgmAudio = null; }
+}
+function setBgm(on) {
+  audioState().bgm = !!on;
+  save();
+  if (on) startBgm(); else stopBgm();
+  renderMyChar();
+}
+function setSfx(on) {
+  audioState().sfx = !!on;
+  state.sound = !!on;
+  save();
+  renderMyChar(); renderHome();
+  if (on) playCue('click');
+}
+function setVol(v) {
+  audioState().vol = Math.max(0, Math.min(1, v));
+  save();
+  $('volTxt').textContent = Math.round(audioState().vol * 100) + '%';
+}
 
 /* ---------------- 레벨/재화 ---------------- */
 function xpNeed(lv) { return 90 + (lv - 1) * 55; }
@@ -1740,14 +2559,86 @@ function art(c, opts) {
   opts = opts || {};
   const size = opts.size || 64;
   const skin = SKIN_BY_ID[opts.skin || skinOf(c.id)] || SKIN_BY_ID.plain;
-  const useFull = opts.full && c.full;
-  const src = useFull ? c.full : c.head;
-  const badge = SKIN_BADGE[skin.id] ? '<span class="sk-badge">' + SKIN_BADGE[skin.id] + '</span>' : '';
-  const overlay = skin.img ? '<img class="sk-overlay" src="' + skin.img + '" alt="">' : '';
+  const src = (opts.full && c.full) ? c.full : c.head;
+  const badge = (!opts.noBadge && SKIN_BADGE[skin.id]) ? '<span class="sk-badge">' + SKIN_BADGE[skin.id] + '</span>' : '';
+  const overlay = skin.img ? '<img class="sk-overlay sk-overlay-img" src="' + skin.img + '" alt="" onerror="this.remove()">' : '';
+  var extra = '';
+  if (opts.hat) {
+    const cu = state.custom || {};
+    const h = HAT_BY_ID[cu.hat];
+    if (h && h.id !== 'none') {
+      extra += '<span style="position:absolute;top:' + (-size * 0.08) + 'px;right:' + (-size * 0.06) + 'px;font-size:' + Math.round(size * 0.34) +
+        'px;z-index:5;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22))" aria-hidden="true">' + h.emoji + '</span>';
+    }
+    const o = OUTFIT_BY_ID[cu.outfit];
+    if (o && o.id !== 'none') {
+      extra += '<span style="position:absolute;bottom:' + (-size * 0.06) + 'px;left:' + (-size * 0.06) + 'px;font-size:' + Math.round(size * 0.3) +
+        'px;z-index:5;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))" aria-hidden="true">' + o.emoji + '</span>';
+    }
+  }
   return '<span class="sk-frame ' + skin.cls + '" style="width:' + size + 'px;height:' + size + 'px">' +
-    '<img src="' + src + '" alt="' + esc(c.ko) + '" width="' + size + '" height="' + size + '"' +
-    ' style="width:auto;height:auto;max-width:' + size + 'px;max-height:' + size + 'px;object-fit:contain;position:relative;z-index:2">' +
-    badge + overlay + '</span>';
+    imgHTML(src, c.ko, size, c, 'width:auto;height:auto;max-width:' + size + 'px;max-height:' + size + 'px;object-fit:contain;position:relative;z-index:2') +
+    badge + extra + overlay + '</span>';
+}
+
+/* ---------------- 수집 카드 (HTML/CSS 포켓몬 카드 스타일) ---------------- */
+function cardHTML(c, opts) {
+  opts = opts || {};
+  const T = TIERS[c.tier] || TIERS.common;
+  const card = opts.card || cardOf(c.id);
+  const st = cookieStats(c, card);
+  const m = c.metaInfo || metaFor(c);
+  const cu = state.custom || {};
+  const isLead = (opts.withCustom === false) ? false : (c.id === state.lead);
+  const bg = isLead && BG_BY_ID[cu.bg] ? BG_BY_ID[cu.bg] : null;
+  const EL_BG = { '불': 'bg-peach', '물': 'bg-mint', '바람': 'bg-mint', '땅': 'bg-peach', '빛': 'bg-gold', '어둠': 'bg-night', '얼음': 'bg-night', '풀': 'bg-mint', '독': 'bg-abyss', '번개': 'bg-gold', '별': 'bg-night', '달': 'bg-night' };
+  const bgCls = (bg && bg.cls) ? bg.cls : (c.tier === 'beast' ? 'bg-abyss' : (EL_BG[m.el] || ''));
+  const hat = isLead && HAT_BY_ID[cu.hat] && cu.hat !== 'none' ? HAT_BY_ID[cu.hat].emoji : '';
+  const outfit = isLead && OUTFIT_BY_ID[cu.outfit] && cu.outfit !== 'none' ? OUTFIT_BY_ID[cu.outfit].emoji : '';
+  const need = cardNeed(card.lv);
+  const pct = Math.min(100, Math.round((card.lv >= CARD_MAX ? 1 : card.exp / need) * 100));
+  const holo = (T.order >= 4 || card.stars >= 3) ? ' holo' : '';
+  const stars = '★'.repeat(card.stars) + '☆'.repeat(5 - card.stars);
+  return '<div class="pk-card t-' + c.tier + holo + (c.tier === 'beast' ? ' beast' : '') + (opts.reveal ? ' reveal' : '') + '">' +
+    (opts.reveal && T.order >= 4 ? '<span class="pk-burst"></span>' : '') +
+    '<div class="pk-inner">' +
+      '<div class="pk-head"><div class="pk-name">' + esc(c.ko) + '</div>' +
+        '<span class="pk-el" style="background:' + m.elColor + '">' + m.elEmoji + ' ' + m.el + '</span></div>' +
+      '<div class="pk-sub"><span>Lv.' + card.lv + '</span><span style="color:#e9a51f;letter-spacing:-1px">' + stars + '</span>' +
+        '<span style="background:' + T.color + '22;color:' + T.ink + ';border-radius:99px;padding:1px 6px">' + card.rank + '</span>' +
+        '<span class="pk-hp" style="margin-left:auto">HP <b>' + st.hp + '</b></span></div>' +
+      '<div class="pk-art ' + bgCls + '">' + art(c, { size: 124, full: opts.full, noBadge: true }) +
+        (hat ? '<span class="pk-hat">' + hat + '</span>' : '') + (outfit ? '<span class="pk-outfit">' + outfit + '</span>' : '') +
+        '<span class="pk-shine"></span></div>' +
+      '<div class="pk-stats">' +
+        '<div class="pk-stat"><b>ATK</b><span>' + st.atk + '</span></div>' +
+        '<div class="pk-stat"><b>DEF</b><span>' + st.def + '</span></div>' +
+        '<div class="pk-stat"><b>HP</b><span>' + st.hp + '</span></div>' +
+        '<div class="pk-stat"><b>INT</b><span>' + st.int + '</span></div>' +
+        '<div class="pk-stat"><b>FOCUS</b><span>' + st.focus + '</span></div>' +
+      '</div>' +
+      '<div class="pk-skill"><div class="n">고유 스킬 · ' + esc(m.skillName) + '</div><div class="d">' + esc(m.skillDesc) + '</div></div>' +
+      '<div class="pk-foot"><span class="pk-origin' + (c.origin === 'original' ? ' orig' : '') + '">' + (c.origin === 'original' ? '오리지널' : '공식') + '</span>' +
+        '<span class="pk-shard">💎' + card.shards + '</span>' +
+        '<span class="pk-rar">' + T.en + '</span></div>' +
+      '<div class="pk-exp"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="pk-expnum"><span>' + (card.lv >= CARD_MAX ? 'MAX' : 'EXP ' + card.exp + ' / ' + need) + '</span>' +
+        '<span>' + m.role + ' · ' + esc(m.pers) + '</span></div>' +
+    '</div></div>';
+}
+function miniCardHTML(c) {
+  const T = TIERS[c.tier] || TIERS.common;
+  const card = cardOf(c.id);
+  const mm = c.metaInfo || metaFor(c);
+  const EL_BG2 = { '불': 'bg-peach', '물': 'bg-mint', '바람': 'bg-mint', '땅': 'bg-peach', '빛': 'bg-gold', '어둠': 'bg-night', '얼음': 'bg-night', '풀': 'bg-mint', '독': 'bg-abyss', '번개': 'bg-gold', '별': 'bg-night', '달': 'bg-night' };
+  const bg = (c.id === state.lead && BG_BY_ID[(state.custom || {}).bg] && BG_BY_ID[state.custom.bg].cls)
+    ? BG_BY_ID[state.custom.bg].cls : (c.tier === 'beast' ? 'bg-abyss' : (EL_BG2[mm.el] || ''));
+  return '<button class="mcard t-' + c.tier + (state.lead === c.id ? ' lead' : '') + '" data-cookie="' + c.id + '">' +
+    (state.owned[c.id] > 1 ? '<span class="cnt">×' + state.owned[c.id] + '</span>' : '') +
+    '<span class="mc-art ' + bg + '">' + art(c, { size: 62, skin: skinOf(c.id) }) + '</span>' +
+    '<span class="mc-n">' + esc(c.ko.replace(' 쿠키', '')) + '</span>' +
+    '<span class="mc-b"><span class="mc-r">' + T.en + '</span><span class="mc-lv">Lv.' + card.lv + '</span></span>' +
+    '<span class="mc-stars">' + ('★'.repeat(card.stars) || '·') + '</span></button>';
 }
 function tierChip(t) {
   const T = TIERS[t];
@@ -1802,7 +2693,7 @@ function renderHome() {
   const hearts = heartsNow();
   $('heroBox').innerHTML =
     '<div class="hero-in">' +
-      '<div class="hero-art">' + art(c, { size: 108, full: true }) + '</div>' +
+      '<div class="hero-art">' + art(c, { size: 108, full: true, hat: true }) + '</div>' +
       '<div class="hero-meta">' +
         '<div class="hero-name">' + esc(c.ko) + ' ' + tierChip(c.tier) + '</div>' +
         '<div style="font-size:11px;font-weight:800;color:var(--ink2);margin-top:2px">대표 쿠키 · ' +
@@ -1944,6 +2835,7 @@ function pickCookie(tier) {
 }
 function doPull(packId, n, free) {
   const pack = PACK_BY_ID[packId];
+  playCue('gacha');
   if (!free) {
     if (state.tickets < n) { toast('🎟️ 티켓이 부족해요. 상점에서 살 수 있어요!'); setTab('shop'); return; }
     state.tickets -= n;
@@ -1961,6 +2853,7 @@ function doPull(packId, n, free) {
       state.dup++;
       coins = DUP_COIN[c.tier] || 10;
       state.coins += coins;
+      addShards(c);
       if (state.dup % 3 === 0) { state.tickets += 1; ticket = 1; }
     }
     results.push({ c: c, isNew: isNew, coins: coins, ticket: ticket });
@@ -1983,7 +2876,7 @@ function showPullResult(results, pack) {
         const T = TIERS[r.c.tier];
         return '<div class="pcard ' + (r.c.tier === 'beast' ? 'beast' : '') + '" style="border-color:' + T.color + ';background:' + T.soft + ';animation-delay:' + (i * 60) + 'ms">' +
           (r.isNew ? '<span class="pc-new">NEW</span>' : '<span class="pc-dup">+' + r.coins + '</span>') +
-          '<img src="' + r.c.head + '" alt="' + esc(r.c.ko) + '">' +
+          imgHTML(r.c.head, r.c.ko, 100, r.c, 'width:100%;max-width:100%;aspect-ratio:1/1;object-fit:contain;margin:0 auto') +
           '<div class="pc-n">' + esc(r.c.ko.replace(' 쿠키', '')) + '</div>' +
           '<div class="pc-tier" style="color:' + T.ink + '">' + T.ko + '</div></div>';
       }).join('') +
@@ -1998,8 +2891,12 @@ function showPullResult(results, pack) {
       '<button class="btn btn-primary" style="flex:1" data-again="' + pack.id + '">한 번 더</button>' +
     '</div>';
   openModal(html);
-  if (TIER_ORDER.indexOf(best.c.tier) >= 4) { confetti(40); sfxWin(); }
-  else { sfxOk(); }
+  const ord = TIER_ORDER.indexOf(best.c.tier);
+  if (ord >= 5) { confetti(52); playCue('beast'); }
+  else if (ord >= 4) { confetti(40); playCue('legend'); }
+  else if (ord >= 3) { confetti(22); playCue('legend'); }
+  else if (ord >= 2) { playCue('epic'); }
+  else { playCue('common'); }
 }
 
 /* ---------------- 상점 ---------------- */
@@ -2104,37 +3001,67 @@ function applyPull(c) {
   else {
     state.owned[c.id]++; state.dup++;
     coins = DUP_COIN[c.tier] || 10; state.coins += coins;
+    addShards(c);
     if (state.dup % 3 === 0) { state.tickets += 1; ticket = 1; }
   }
   return { c: c, isNew: isNew, coins: coins, ticket: ticket };
 }
 
 /* ---------------- 도감 ---------------- */
-let DEX_FILTER = 'all';
+let DEX_FILTER = 'all';        // 등급 필터
+let DEX_ORIGIN = 'all';        // all | official | original
+function originList() {
+  return COOKIES.filter(function (c) {
+    if (DEX_ORIGIN === 'official' && c.origin !== 'official') return false;
+    if (DEX_ORIGIN === 'original' && c.origin !== 'original') return false;
+    return true;
+  });
+}
 function renderCodex() {
-  const own = ownedCount();
-  $('dexRate').textContent = own + '/' + COOKIES.length;
-  $('tierBar').innerHTML = TIER_ORDER.map(function (t) {
-    return '<span class="tb2" style="background:' + TIERS[t].color + '">' + TIERS[t].ko + ' ' + COOKIES.filter(function (c) { return c.tier === t && state.owned[c.id]; }).length + '/' + POOL[t].length + '</span>';
+  const offOwn = COOKIES.filter(function (c) { return c.origin === 'official' && state.owned[c.id]; }).length;
+  const oriOwn = COOKIES.filter(function (c) { return c.origin === 'original' && state.owned[c.id]; }).length;
+  $('dexRate').textContent = (offOwn + oriOwn) + '/' + COOKIES.length + ' (' + offOwn + '/' + officialCount() + ' · ' + oriOwn + '/' + originalCount() + ')';
+
+  $('dexOrigin').innerHTML = [['all', '전체'], ['official', '공식'], ['original', '오리지널']].map(function (p) {
+    const cnt = p[0] === 'all' ? COOKIES.length : (p[0] === 'official' ? officialCount() : originalCount());
+    return '<button class="fchip ' + (DEX_ORIGIN === p[0] ? 'on' : '') + '" data-dexorigin="' + p[0] + '">' + p[1] + ' ' + cnt + '</button>';
   }).join('');
+
+  const base = originList();
+  $('tierBar').innerHTML = TIER_ORDER.map(function (t) {
+    const tot = base.filter(function (c) { return c.tier === t; }).length;
+    const own = base.filter(function (c) { return c.tier === t && state.owned[c.id]; }).length;
+    return '<span class="tb2" style="background:' + TIERS[t].color + '">' + TIERS[t].ko + ' ' + own + '/' + tot + '</span>';
+  }).join('');
+
   const filters = ['all'].concat(TIER_ORDER);
   $('dexFilters').innerHTML = filters.map(function (f) {
-    const label = f === 'all' ? '전체' : TIERS[f].ko;
+    const label = f === 'all' ? '모든 등급' : TIERS[f].ko;
     return '<button class="fchip ' + (DEX_FILTER === f ? 'on' : '') + '" data-dex="' + f + '">' + label + '</button>';
   }).join('');
-  const list = COOKIES.filter(function (c) { return DEX_FILTER === 'all' || c.tier === DEX_FILTER; })
-    .sort(function (a, b) { return TIERS[b.tier].order - TIERS[a.tier].order; });
+
+  /* 오리지널 생성기는 오리지널 탭에서 */
+  $('genBox').innerHTML = DEX_ORIGIN === 'original'
+    ? '<div class="card" style="padding:12px 13px;margin-bottom:10px;background:linear-gradient(150deg,#e8fbf6,#f4fff9)">' +
+        '<div class="mc-h" style="margin:0 0 6px">🎲 오리지널 쿠키 생성기 <span class="s">' + state.generated.length + ' / ' + GEN_MAX + '마리</span></div>' +
+        '<div style="font-size:11.5px;font-weight:800;color:var(--ink2);line-height:1.5">랜덤으로 나만의 오리지널 쿠키를 만들어요. 마음에 들면 도감에 등록!(🍬 ' + GEN_COST + ')</div>' +
+        '<button class="btn btn-primary btn-full" style="margin-top:9px" data-gen="1">🎲 랜덤 오리지널 쿠키 생성</button>' +
+      '</div>'
+    : '';
+
+  const list = base.filter(function (c) { return DEX_FILTER === 'all' || c.tier === DEX_FILTER; })
+    .sort(function (a, b) {
+      const d = TIERS[b.tier].order - TIERS[a.tier].order;
+      return d !== 0 ? d : a.num - b.num;
+    });
   $('dexGrid').innerHTML = list.map(function (c) {
     const n = state.owned[c.id] || 0;
     const T = TIERS[c.tier];
     if (!n) {
-      return '<div class="dexcard lock"><div class="artbox"><img src="' + c.head + '" alt=""></div><div class="n">???</div><div class="t" style="color:' + T.color + '">' + T.ko + '</div></div>';
+      return '<div class="mcard t-' + c.tier + ' lock"><span class="mc-art">' + art(c, { size: 62 }) + '</span>' +
+        '<span class="mc-n">???</span><span class="mc-b"><span class="mc-r" style="background:#c3b3a2">' + T.en + '</span></span></div>';
     }
-    return '<button class="dexcard ' + (state.lead === c.id ? 'lead' : '') + '" data-cookie="' + c.id + '" style="border-color:' + T.color + '55">' +
-      (n > 1 ? '<span class="cnt">×' + n + '</span>' : '') +
-      '<div class="artbox">' + art(c, { size: 84, skin: skinOf(c.id) }) + '</div>' +
-      '<div class="n">' + esc(c.ko.replace(' 쿠키', '')) + '</div>' +
-      '<div class="t" style="color:' + T.ink + '">' + T.ko + '</div></button>';
+    return miniCardHTML(c);
   }).join('');
 }
 function openCookie(id) {
@@ -2142,21 +3069,101 @@ function openCookie(id) {
   if (!c) return;
   const n = state.owned[id] || 0;
   if (!n) { toast('아직 만나지 못한 쿠키예요. 뽑기로 만나 보자!'); return; }
-  const T = TIERS[c.tier];
+  const m = c.metaInfo || metaFor(c);
+  const card = cardOf(id);
   openModal(
     '<div class="modal-h"><div class="modal-t">' + esc(c.ko) + '</div><button class="modal-x" data-close="1">✕</button></div>' +
-    '<div style="display:flex;gap:14px;align-items:center;background:' + T.soft + ';border:2px solid ' + T.color + '44;border-radius:18px;padding:12px">' +
-      '<div style="width:120px;height:120px;display:grid;place-items:center;flex:none">' + art(c, { size: 116, full: true, skin: skinOf(id) }) + '</div>' +
-      '<div style="min-width:0">' + tierChip(c.tier) +
-        '<div style="font-size:13px;font-weight:800;color:var(--ink2);margin-top:7px;line-height:1.5">' + esc(c.desc) + '</div>' +
-        '<div style="font-size:11.5px;font-weight:800;color:var(--ink3);margin-top:6px">보유 ' + n + '마리 · 스킨 ' + esc(SKIN_BY_ID[skinOf(id)].name) + '</div>' +
-      '</div>' +
-    '</div>' +
+    '<div class="gen-prev">' + cardHTML(c, { reveal: true, full: true }) + '</div>' +
+    '<div style="margin-top:10px;font-size:12.5px;font-weight:800;color:var(--ink2);line-height:1.55;text-align:center">' +
+      esc(c.desc) + '<br><span style="font-size:11px;color:var(--ink3)">' + esc(m.appear) + ' · ' + esc(m.pers) + '</span></div>' +
+    '<div style="font-size:10px;font-weight:800;color:var(--ink3);text-align:center;margin-top:4px">카드 스탯은 수집 카드용이에요 · 수학 숙련도와는 따로 쌓여요</div>' +
+    '<div class="mini-stat" style="margin-top:8px"><span>보유</span><b>' + n + '마리 ' + (c.origin === 'original' ? '· 오리지널' : '· 공식') + '</b></div>' +
+    '<div class="mini-stat"><span>카드</span><b>Lv.' + card.lv + ' · ' + card.stars + '★ ' + card.rank + ' · 💎 ' + card.shards + '</b></div>' +
+    '<div class="mini-stat"><span>스킨</span><b>' + esc(SKIN_BY_ID[skinOf(id)].name) + '</b></div>' +
     '<div style="display:flex;gap:8px;margin-top:12px">' +
       '<button class="btn btn-primary" style="flex:1" data-setlead="' + id + '">⭐ 대표로 세우기</button>' +
       '<button class="btn btn-ghost" style="flex:1" data-openskin="' + id + '">👗 스킨</button>' +
-    '</div>'
+    '</div>' +
+    '<button class="btn btn-ghost btn-full" style="margin-top:8px" data-tab="mychar">🧑‍🍳 내 캐릭터에서 꾸미기</button>'
   );
+}
+
+/* ---------------- 오리지널 생성기 ---------------- */
+const GEN_MAX = 40;
+const GEN_COST = 200;
+const GEN_ADJ = ['은은한', '반짝이는', '몽글몽글한', '새콤달콤한', '고소한', '쫀득한', '보들보들한', '용감한', '수줍은', '씩씩한', '느긋한', '알록달록한', '따끈따끈한', '서늘한', '달콤한', '짭짤한', '향긋한', '부드러운', '단단한', '말랑한'];
+const GEN_NOUN = ['흑당', '치즈케이크', '복숭아', '캐러멜', '코코넛', '자몽', '바질', '연유', '팥', '호박', '밤', '살구', '크림', '라즈베리', '꿀', '녹차', '유자', '감귤', '아몬드', '마쉬멜로'];
+const GEN_DESC = ['달콤한 향이 은은하게 퍼지는 쿠키.', '한 입 베어 물면 기분이 좋아지는 쿠키.', '오븐에서 갓 나온 듯 따뜻한 쿠키.', '작은 마법을 품고 있는 쿠키.', '눈에 띄게 반짝이는 쿠키.', '느긋하게 앉아 있으면 행운이 오는 쿠키.'];
+const GEN_TIERS = [['common', 26], ['rare', 27], ['epic', 24], ['legend', 14], ['ancient', 6], ['beast', 3]];
+function genTier() {
+  const r = Math.random() * 100; let acc = 0, pick = 'common';
+  for (let i = 0; i < GEN_TIERS.length; i++) {
+    acc += GEN_TIERS[i][1];
+    pick = GEN_TIERS[i][0];
+    if (r < acc) break;
+  }
+  return pick;
+}
+function genOriginal() {
+  const adj = GEN_ADJ[Math.floor(Math.random() * GEN_ADJ.length)];
+  const noun = GEN_NOUN[Math.floor(Math.random() * GEN_NOUN.length)];
+  const tier = genTier();
+  const el = ELEMENTS[Math.floor(Math.random() * ELEMENTS.length)];
+  const role = ROLE_POOL[Math.floor(Math.random() * ROLE_POOL.length)];
+  const verb = SKILL_VERB[el.ko] || SKILL_VERB['불'];
+  const sname = adj + ' ' + noun + ' ' + ['한 스푼', '폭풍', '파동', '빛', '세례', '날개'][Math.floor(Math.random() * 6)];
+  const pers = PERS_POOL[Math.floor(Math.random() * PERS_POOL.length)];
+  const appear = APPEAR_POOL[Math.floor(Math.random() * APPEAR_POOL.length)];
+  const uid = 'gen-' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  return {
+    id: uid, ko: adj + ' ' + noun + ' 쿠키', tier: tier,
+    desc: GEN_DESC[Math.floor(Math.random() * GEN_DESC.length)],
+    meta: { el: el.ko, role: role, pers: pers, appear: appear, skill: [sname, noun + '의 기운이 ' + verb[1]] }
+  };
+}
+function genToCookie(g) {
+  const c = { id: g.id, ko: g.ko, tier: g.tier, desc: g.desc, origin: 'original', gen: true, meta: g.meta, num: COOKIES.length + 1 };
+  const a = assetFor(c);
+  c.head = a.head; c.full = null; c.bg = a.bg;
+  c.metaInfo = metaFor(c);
+  return c;
+}
+function openGenerator() {
+  if (state.generated.length >= GEN_MAX) { toast('생성기는 ' + GEN_MAX + '마리까지만 담을 수 있어요.'); return; }
+  const g = genOriginal();
+  const c = genToCookie(g);
+  const canPay = state.coins >= GEN_COST;
+  openModal(
+    '<div class="modal-h"><div class="modal-t">🎲 오리지널 쿠키가 태어났어요!</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<div class="gen-prev">' + cardHTML(c, { reveal: true, card: { lv: 1, exp: 0, shards: 0, stars: 0, rank: 'N' } }) + '</div>' +
+    '<div style="text-align:center;margin-top:8px"><span class="gen-tag">새로 만든 오리지널</span></div>' +
+    '<div style="font-size:11.5px;font-weight:800;color:var(--ink2);text-align:center;margin-top:8px;line-height:1.5">' +
+      '마음에 들면 도감에 등록해요. 등록하면 대표 쿠키로도 세울 수 있어요.<br>등록 비용 🍬 ' + GEN_COST + ' (지금 ' + state.coins.toLocaleString('ko-KR') + ')</div>' +
+    '<div style="display:flex;gap:8px;margin-top:12px">' +
+      '<button class="btn btn-ghost" style="flex:1" data-gen="1">🎲 다시</button>' +
+      '<button class="btn ' + (canPay ? 'btn-primary' : 'btn-ghost') + '" style="flex:1.2" data-gensave="' + g.id + '">📖 도감에 등록</button>' +
+    '</div>' +
+    '<button class="btn btn-ghost btn-full" style="margin-top:8px" data-close="1">그냥 둘러보기</button>'
+  );
+  GEN_PENDING[g.id] = g;
+}
+const GEN_PENDING = {};
+function saveGenerated(gid) {
+  const g = GEN_PENDING[gid];
+  if (!g) return;
+  if (state.generated.length >= GEN_MAX) { toast('생성기는 ' + GEN_MAX + '마리까지예요.'); return; }
+  if (state.generated.some(function (x) { return x.id === gid; })) { toast('이미 등록했어요.'); return; }
+  if (state.coins < GEN_COST) { toast('🍬 코인이 부족해요. 문제를 더 풀어 볼까요?'); return; }
+  state.coins -= GEN_COST;
+  state.generated.push(g);
+  state.owned[g.id] = 1;
+  cardOf(g.id);
+  save();
+  buildRoster();
+  renderHeader(); renderCodex(); renderHome(); renderMyChar();
+  closeModal();
+  confetti(26); sfxWin(); playCue('beast');
+  toast('📖 ' + g.ko + ' 도감에 등록!');
 }
 
 /* ---------------- 스킨 탭 ---------------- */
@@ -2221,6 +3228,112 @@ function openSkinTarget(skinId) {
       }).join('') +
     '</div>'
   );
+}
+
+/* ---------------- 내 캐릭터 ---------------- */
+function applyCustom(kind, id) {
+  const cu = customOf();
+  const lead = leadCookie();
+  const card = cardOf(lead.id);
+  let item = null;
+  if (kind === 'hat') item = HAT_BY_ID[id];
+  if (kind === 'outfit') item = OUTFIT_BY_ID[id];
+  if (kind === 'bg') item = BG_BY_ID[id];
+  if (!item) return;
+  if ((item.lv || 1) > card.lv) {
+    toast('🔒 카드 Lv.' + item.lv + '부터 열려요. 지금 Lv.' + card.lv + '!');
+    sfxNo();
+    return;
+  }
+  if (kind === 'hat') cu.hat = id;
+  if (kind === 'outfit') cu.outfit = id;
+  if (kind === 'bg') cu.bg = id;
+  save();
+  renderMyChar(); renderHome(); renderCodex();
+  playCue('skin');
+  toast((item.emoji && item.emoji !== '—' ? item.emoji + ' ' : '🎨 ') + item.name + ' 적용!');
+}
+function renderMyChar() {
+  const cu = customOf();
+  const lead = leadCookie();
+  const card = cardOf(lead.id);
+  const m = lead.metaInfo || metaFor(lead);
+
+  $('mcPreview').innerHTML = cardHTML(lead, { full: true }) +
+    '<div style="font-size:10.5px;font-weight:800;color:var(--ink2);text-align:center">' +
+    esc(lead.ko) + ' · Lv.' + card.lv + ' · ' + m.elEmoji + ' ' + esc(m.el) + ' · ' + card.stars + '★ ' + card.rank + '</div>';
+  $('mcCoachNote').textContent = '대표 쿠키 ' + lead.ko + '가 홈과 퀴즈 코치로 나와요.';
+
+  const owned = COOKIES.filter(function (c) { return state.owned[c.id]; })
+    .sort(function (a, b) { return TIERS[b.tier].order - TIERS[a.tier].order || a.num - b.num; });
+  $('mcOwned').textContent = owned.length + '마리';
+  $('mcRoster').innerHTML = owned.map(function (c) {
+    return '<button class="mc-pick ' + (state.lead === c.id ? 'on' : '') + '" data-picklead="' + c.id + '">' +
+      (state.lead === c.id ? '<span class="leadmark">⭐</span>' : '') +
+      '<span class="a">' + art(c, { size: 44, skin: skinOf(c.id) }) + '</span>' +
+      '<span class="n">' + esc(c.ko.replace(' 쿠키', '')) + '</span></button>';
+  }).join('') || '<div class="empty">아직 가진 쿠키가 없어요.</div>';
+
+  const skinOwned = SKINS.filter(function (s) { return state.skins[s.id]; });
+  $('mcSkinCount').textContent = skinOwned.length + ' / ' + SKINS.length;
+  $('mcSkins').innerHTML = SKINS.map(function (s) {
+    const have = !!state.skins[s.id];
+    const on = skinOf(lead.id) === s.id;
+    return '<button class="selitem ' + (on ? 'on' : '') + (have ? '' : ' lock') + '" data-mcskin="' + s.id + '">' +
+      '<span class="e">' + (have ? s.emoji : '🔒') + '</span>' +
+      '<span class="n">' + esc(s.name) + '</span>' +
+      '<span class="p">' + (have ? (on ? '입는 중' : '입히기') : '🍬 ' + s.price) + '</span></button>';
+  }).join('');
+
+  $('mcHats').innerHTML = HATS.map(function (h) {
+    const lock = (h.lv || 1) > card.lv;
+    return '<button class="selitem ' + (cu.hat === h.id ? 'on' : '') + (lock ? ' lock' : '') + '" data-hat="' + h.id + '">' +
+      '<span class="e">' + (lock ? '🔒' : h.emoji) + '</span><span class="n">' + h.name + '</span>' +
+      '<span class="p">' + (lock ? 'Lv.' + h.lv : (cu.hat === h.id ? '착용중' : '입히기')) + '</span></button>';
+  }).join('');
+  $('mcOutfits').innerHTML = OUTFITS.map(function (o) {
+    const lock = (o.lv || 1) > card.lv;
+    return '<button class="selitem ' + (cu.outfit === o.id ? 'on' : '') + (lock ? ' lock' : '') + '" data-outfit="' + o.id + '">' +
+      '<span class="e">' + (lock ? '🔒' : o.emoji) + '</span><span class="n">' + o.name + '</span>' +
+      '<span class="p">' + (lock ? 'Lv.' + o.lv : (cu.outfit === o.id ? '착용중' : '입히기')) + '</span></button>';
+  }).join('');
+  $('mcBgs').innerHTML = BACKGROUNDS.map(function (b) {
+    const lock = (b.lv || 1) > card.lv;
+    return '<button class="selitem ' + (cu.bg === b.id ? 'on' : '') + (lock ? ' lock' : '') + '" data-bg="' + b.id + '">' +
+      '<span class="e"><span style="display:inline-block;width:26px;height:20px;border-radius:6px;border:1.5px solid #d9c6b2;' +
+      (b.cls === 'bg-night' ? 'background:linear-gradient(180deg,#5b4b8c,#241c3c)' :
+        b.cls === 'bg-abyss' ? 'background:linear-gradient(180deg,#4b2f6b,#150c22)' :
+        b.cls === 'bg-gold' ? 'background:linear-gradient(180deg,#fff4c9,#f4c64f)' :
+        b.cls === 'bg-sakura' ? 'background:linear-gradient(180deg,#fff0f6,#ffd3e4)' :
+        b.cls === 'bg-mint' ? 'background:linear-gradient(180deg,#e4fbf5,#a9dfce)' :
+        b.cls === 'bg-peach' ? 'background:linear-gradient(180deg,#fff4e5,#ffcda6)' :
+        'background:linear-gradient(180deg,#ffe9cf,#ffdcb8)') + '"></span></span>' +
+      '<span class="n">' + b.name + '</span>' +
+      '<span class="p">' + (lock ? 'Lv.' + b.lv : (cu.bg === b.id ? '사용중' : '고르기')) + '</span></button>';
+  }).join('');
+  $('mcLockNote').textContent = '모자 · 소품 · 배경은 대표 쿠키의 카드 레벨이 오르면 열려요. 문제를 맞히면 대표 카드 경험치가 쌓여요.';
+
+  const st = cookieStats(lead, card);
+  const need = cardNeed(card.lv);
+  $('mcStatNote').textContent = 'Lv.' + card.lv + ' · ' + card.stars + '★ ' + card.rank;
+  $('mcStats').innerHTML =
+    '<div class="mini-stat"><span>속성 · 역할</span><b>' + m.elEmoji + ' ' + esc(m.el) + ' · ' + esc(m.role) + '</b></div>' +
+    '<div class="mini-stat"><span>ATK 공격</span><b>' + st.atk + '</b></div>' +
+    '<div class="mini-stat"><span>DEF 방어</span><b>' + st.def + '</b></div>' +
+    '<div class="mini-stat"><span>HP 체력</span><b>' + st.hp + '</b></div>' +
+    '<div class="mini-stat"><span>INT 지능</span><b>' + st.int + '</b></div>' +
+    '<div class="mini-stat"><span>FOCUS 집중</span><b>' + st.focus + '</b></div>' +
+    '<div class="mini-stat"><span>카드 경험치</span><b>' + (card.lv >= CARD_MAX ? 'MAX' : card.exp + ' / ' + need) + '</b></div>' +
+    '<div class="mini-stat"><span>승급 조각</span><b>💎 ' + card.shards + ' (' + (card.stars >= 5 ? '최고 단계' : '다음 ★까지 ' + (10 - (card.shards % 10)) + '개') + ')</b></div>' +
+    '<div class="mini-stat"><span>성격 · 겉모습</span><b style="font-size:12px;text-align:right">' + esc(m.pers) + '</b></div>' +
+    '<div style="font-size:10.5px;font-weight:800;color:var(--ink3);margin-top:6px;line-height:1.5">' + esc(m.appear) + '</div>';
+
+  $('swSfx').classList.toggle('on', !!state.audio.sfx);
+  $('swSfx').setAttribute('aria-pressed', state.audio.sfx ? 'true' : 'false');
+  $('swBgm').classList.toggle('on', !!state.audio.bgm);
+  $('swBgm').setAttribute('aria-pressed', state.audio.bgm ? 'true' : 'false');
+  $('volRange').value = Math.round((state.audio.vol || 0.7) * 100);
+  $('volTxt').textContent = Math.round((state.audio.vol || 0.7) * 100) + '%';
 }
 
 /* ---------------- 퀴즈 ---------------- */
@@ -2309,7 +3422,7 @@ function renderQ() {
     '</div>' +
     '<div class="opts" id="optWrap">' + optsHtml + '</div>' +
     '<div id="hintSlot"></div>' +
-    '<div class="coach" id="coachBox"><img src="' + lead.head + '" alt=""><div><div class="c-n">' + esc(lead.ko) + ' 코치</div>' +
+    '<div class="coach" id="coachBox">' + art(lead, { size: 44, hat: true }) + '<div><div class="c-n">' + esc(lead.ko) + ' 코치</div>' +
       '<div class="c-t" id="coachTxt">천천히 읽고 골라 봐. 틀려도 괜찮아!</div></div></div>' +
     '<div style="height:2px"></div>';
   $('qFoot').innerHTML =
@@ -2334,7 +3447,7 @@ function showHint() {
   const q = QUIZ.items[QUIZ.i];
   if ($('hintSlot').innerHTML) { $('hintSlot').innerHTML = ''; return; }
   $('hintSlot').innerHTML = '<div class="hintbox" style="margin-top:2px">💡 <b>힌트</b> · ' + q.hint + '</div>';
-  beep(660, 0.08, 'sine', 0.04);
+  playCue('hint');
 }
 
 function pickOpt(idx) {
@@ -2349,6 +3462,7 @@ function pickOpt(idx) {
     if (isRetry) { QUIZ.right++; QUIZ.retries++; state.wrong = state.wrong.filter(function (w) { return !(w.skill === q.skill && w.seed === q.seed); }); }
     else { QUIZ.right++; }
     QUIZ.wrongStreak = 0;
+    QUIZ.rightStreak = (QUIZ.rightStreak || 0) + 1;
     state.daily.solved++;
     state.stats.solved++;
     state.stats.correct++;
@@ -2357,8 +3471,9 @@ function pickOpt(idx) {
     ss.r++; state.skillStats[q.skill] = ss;
     addCoin(isRetry ? 7 : 5);
     addXp((isRetry ? 6 : 10) * (state.boost > 0 ? 2 : 1));
+    addCardExp(leadCookie().id, isRetry ? 2 : 3);
     save();
-    sfxOk();
+    if (QUIZ.rightStreak >= 3) playCue('combo'); else sfxOk();
     const box = $('coachBox');
     box.className = 'coach ok';
     $('coachTxt').innerHTML = '<b>정답 포인트!</b> ' + q.why;
@@ -2434,10 +3549,21 @@ function autoNext(ms) {
 function nextQ() {
   QUIZ.i++;
   QUIZ.locked = false; QUIZ.retry = false; QUIZ.hintShown = false;
+  QUIZ.rightStreak = 0;
   if (QUIZ.i >= QUIZ.items.length) finishQuiz();
   else renderQ();
 }
 
+function nextStageOf(stage) {
+  if (!stage || !STAGE_BY_ID[stage.id]) return null;
+  const i = STAGES.indexOf(STAGE_BY_ID[stage.id]);
+  return (i >= 0 && i + 1 < STAGES.length) ? STAGES[i + 1] : null;
+}
+function prevStageOf(stage) {
+  if (!stage || !STAGE_BY_ID[stage.id]) return null;
+  const i = STAGES.indexOf(STAGE_BY_ID[stage.id]);
+  return (i > 0) ? STAGES[i - 1] : null;
+}
 function finishQuiz() {
   const total = QUIZ.items.length;
   const right = QUIZ.right;
@@ -2472,33 +3598,83 @@ function finishQuiz() {
   const title = perfect ? '완벽해! 오븐이 반짝반짝!' : ratio >= 0.8 ? '아주 잘했어!' : passed ? (isReview ? '복습 통과!' : '스테이지 통과!') : ratio >= 0.4 ? '좋아, 절반 넘었어!' : '괜찮아, 하나씩 가자!';
   $('qFill').style.width = '100%';
   const lead = leadCookie();
+  const nx = isReview ? null : nextStageOf(QUIZ.stage);
+  const newUnit = nx && QUIZ.stage.unit && nx.unit && nx.unit.n !== QUIZ.stage.unit.n;
+
+  /* 대표 쿠키 카드 경험치 — 대표가 코치로 함께 풀었으니 */
+  addCardExp(lead.id, passed ? 18 : 6);
+  const leadCard = cardOf(lead.id);
+
+  let nextBox = '';
+  if (passed && nx) {
+    nextBox =
+      '<div class="nextbox">' +
+        '<div class="nh">' + (newUnit ? '다음 단원' : '다음 스테이지') + '</div>' +
+        '<div class="nt"><span>' + nx.emoji + '</span><span>' + esc(nx.unit.name) + ' · ' + esc(nx.name) + '</span></div>' +
+        '<div class="nd">💡 ' + esc(nx.tip || '') + '</div>' +
+      '</div>';
+  } else if (passed && !nx) {
+    nextBox =
+      '<div class="nextbox">' +
+        '<div class="nh">마지막 스테이지 완료!</div>' +
+        '<div class="nt"><span>🔮</span><span>' + esc(QUIZ.stage.unit.name) + ' 끝까지 통과했어요</span></div>' +
+        '<div class="nd">틀린 문제를 모아 복습하면 더 단단해져요.</div>' +
+      '</div>';
+  }
+
   $('qBody').innerHTML =
     '<div class="result">' +
-      '<div style="display:flex;justify-content:center;margin-bottom:2px">' + art(lead, { size: 96, full: true }) + '</div>' +
+      '<div class="celebrate" style="height:110px">' +
+        art(lead, { size: 96, full: true, hat: true }) +
+        '<span class="sparkle" style="left:12%;top:8%">✨</span>' +
+        '<span class="sparkle" style="right:14%;top:20%;animation-delay:.4s">⭐</span>' +
+        '<span class="sparkle" style="left:22%;bottom:6%;animation-delay:.8s">🎉</span>' +
+      '</div>' +
       '<div class="r-t">' + emoji + ' ' + title + '</div>' +
       '<div class="r-s">' + esc(QUIZ.stage.name) + ' · ' + (isReview ? '오답 복습 ' + right + '/' + total : lvlTxt) + '</div>' +
+      '<div class="rewardpop"><span>🍬 +' + coins + '</span><span>🎟️ +' + tickets + '</span><span>⭐ XP +' + xp + '</span></div>' +
       '<div class="rgrid">' +
         '<div class="rg"><b>' + right + '/' + total + '</b><span>정답</span></div>' +
         '<div class="rg"><b>' + QUIZ.wrongCount + '</b><span>틀린 수</span></div>' +
         '<div class="rg"><b>' + QUIZ.retries + '</b><span>다시 풀어 맞힘</span></div>' +
       '</div>' +
       '<div style="background:#fff8ee;border:2px solid var(--line);border-radius:14px;padding:11px;font-size:13px;font-weight:800;color:var(--ink2);text-align:left;line-height:1.7">' +
-        '🍬 코인 +' + coins + ' · 🎟️ 티켓 +' + tickets + ' · ⭐ XP +' + xp +
-        '<br><span style="color:' + (passed ? '#1f7a4d' : 'var(--ink3)') + '">' +
+        '<span style="color:' + (passed ? '#1f7a4d' : 'var(--ink3)') + '">' +
           (passed ? '✅ ' + (isReview ? '복습' : '스테이지') + ' 통과! (' + passMark + '문제 이상)' : '통과는 ' + passMark + '문제부터! ' + (passMark - right) + '문제만 더 맞히면 돼요.') +
         '</span>' +
-        (state.boost > 0 ? '<br><span style="color:var(--caramel-d)">⏫ 부스트 남은 판: ' + state.boost + '</span>' : '') +
+        '<br><span style="font-size:11.5px">⭐ ' + esc(lead.ko) + ' 카드 Lv.' + leadCard.lv + ' · 대표 코치와 함께 풀었어요</span>' +
+        (state.boost > 0 ? '<br><span style="color:var(--caramel-d);font-size:11.5px">⏫ 부스트 남은 판: ' + state.boost + '</span>' : '') +
       '</div>' +
+      nextBox +
       '<div style="font-size:11.5px;font-weight:800;color:var(--ink3);margin-top:10px">' +
         (QUIZ.wrongCount ? '틀린 문제는 🔮 어둠마녀의 오븐에 모였어요. 다음에 다시 풀어 봐!' : '오답 없이 깔끔하게 끝났어! 정말 대단해.') +
       '</div>' +
     '</div>';
-  $('qFoot').innerHTML =
-    '<button class="btn btn-ghost" data-close-quiz="1" style="flex:1">홈으로</button>' +
-    (isReview
-      ? '<button class="btn btn-primary" data-again-review="1" style="flex:1">한 번 더</button>'
-      : '<button class="btn btn-primary" data-again-stage="' + QUIZ.stage.id + '" style="flex:1">한 번 더</button>');
-  if (perfect) { confetti(34); sfxWin(); } else sfxOk();
+
+  const homeBtn = '<button class="btn btn-sm btn-ghost" data-close-quiz="1" style="flex:1">🏠 홈</button>';
+  const reviewBtn = QUIZ.wrongCount
+    ? '<button class="btn btn-sm btn-ghost" data-again-review="1" style="flex:1">🔮 오답 복습</button>'
+    : '';
+  let main = '', sub = '';
+  if (isReview) {
+    main = '<button class="btn btn-primary btn-full" data-again-review="1">🔮 한 번 더 복습</button>';
+    sub = homeBtn;
+  } else if (passed) {
+    if (nx) {
+      main = '<button class="btn btn-primary btn-full" data-next-stage="' + nx.id + '">▶ 다음 스테이지 시작 · ' + esc(nx.name) + '</button>';
+    } else {
+      main = '<button class="btn btn-primary btn-full" data-again-review="1">🔮 오답 복습으로 마무리</button>';
+    }
+    sub = '<button class="btn btn-sm btn-ghost" data-again-stage="' + QUIZ.stage.id + '" style="flex:1">🔄 이 스테이지 다시</button>' + reviewBtn + homeBtn;
+  } else {
+    main = '<button class="btn btn-primary btn-full" data-again-stage="' + QUIZ.stage.id + '">🔄 다시 도전 · 같은 스테이지</button>';
+    sub = (QUIZ.wrongCount ? '<button class="btn btn-sm btn-ghost" data-again-review="1" style="flex:1">🔮 오답 복습</button>' : '') + homeBtn;
+  }
+  $('qFoot').innerHTML = '<div style="display:flex;flex-direction:column;gap:8px;width:100%">' + main +
+    '<div style="display:flex;gap:7px">' + sub + '</div></div>';
+
+  if (passed) { confetti(34); playCue(perfect ? 'legend' : 'clear'); }
+  else { playCue('wrong'); }
   renderHome();
 }
 
@@ -2520,14 +3696,85 @@ function setTab(t) {
   if (t === 'shop') renderShop();
   if (t === 'codex') renderCodex();
   if (t === 'skin') renderSkin();
+  if (t === 'mychar') renderMyChar();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------------- 대표 · 꾸미기 · 확률표 ---------------- */
+function setLead(id) {
+  if (!state.owned[id]) return;
+  state.lead = id;
+  cardOf(id);
+  save();
+  closeModal();
+  renderHeader(); renderHome(); renderCodex(); renderMyChar(); renderSkin();
+  playCue('skin');
+  toast('⭐ 대표 쿠키를 ' + COOKIE_BY_ID[id].ko + '(으)로 바꿨어요!');
+}
+function wearSkinForLead(sid) {
+  const lead = leadCookie();
+  if (!SKIN_BY_ID[sid]) return;
+  state.equip[lead.id] = sid;
+  save();
+  renderHeader(); renderHome(); renderMyChar(); renderSkin(); renderCodex();
+  playCue('skin');
+  toast('👗 ' + SKIN_BY_ID[sid].name + ' 착용!');
+}
+function mcSkinTap(sid) {
+  const lead = leadCookie();
+  if (state.skins[sid]) { wearSkinForLead(sid); return; }
+  const s = SKIN_BY_ID[sid];
+  if (!s) return;
+  if (state.coins < s.price) { toast('🍬 코인이 부족해요. 문제를 더 풀어 볼까요?'); sfxNo(); return; }
+  state.coins -= s.price;
+  state.skins[sid] = 1;
+  state.equip[lead.id] = sid;
+  save();
+  renderHeader(); renderMyChar(); renderSkin(); renderShop(); renderCodex(); renderHome();
+  confetti(14); playCue('skin');
+  toast('👗 ' + s.name + ' 샀어요! 바로 입혔어요.');
+}
+function ratesSum(rates) { return TIER_ORDER.reduce(function (s, t) { return s + (rates[t] || 0); }, 0); }
+function verifyRates() {
+  const rows = PACKS.map(function (p) { return { id: p.id, name: p.name, sum: ratesSum(p.rates) }; });
+  const bad = rows.filter(function (r) { return Math.abs(r.sum - 100) > 1e-9; });
+  return { ok: bad.length === 0, rows: rows, bad: bad };
+}
+function openRates() {
+  const chk = verifyRates();
+  const table = '<table class="ptable"><thead><tr><th>오븐</th>' +
+    TIER_ORDER.map(function (t) { return '<th style="color:' + TIERS[t].color + '">' + TIERS[t].ko.slice(0, 2) + '</th>'; }).join('') +
+    '<th>합계</th></tr></thead><tbody>' +
+    PACKS.map(function (p) {
+      return '<tr><td style="text-align:left;font-weight:900">' + p.emoji + ' ' + p.name + '</td>' +
+        TIER_ORDER.map(function (t) { return '<td>' + (p.rates[t] || 0) + '</td>'; }).join('') +
+        '<td class="s" style="color:' + (Math.abs(ratesSum(p.rates) - 100) < 1e-9 ? '#1f7a4d' : '#c2486f') + '">' + ratesSum(p.rates) + '%</td></tr>';
+    }).join('') + '</tbody></table>';
+  openModal(
+    '<div class="modal-h"><div class="modal-t">📊 등급 확률 정보</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<div style="font-size:11.5px;font-weight:800;color:var(--ink2);margin-bottom:8px;line-height:1.5">뽑기 한 번에 각 등급이 나올 확률(%)이에요. 한 줄 합계가 100%인지 앱이 실행할 때마다 확인해요.</div>' +
+    table +
+    '<div style="margin-top:10px;padding:9px 11px;border-radius:12px;font-size:12px;font-weight:900;' +
+      (chk.ok ? 'background:#e3f7ec;color:#1f7a4d;border:2px solid #bfe9d1' : 'background:#ffe9e9;color:#a83a3a;border:2px solid #f6c7c7') + '">' +
+      (chk.ok ? '✅ 4개 오븐 모두 합계 100% — 확률 점검 통과' : '⚠️ 확률 합계가 100%가 아닌 오븐: ' + chk.bad.map(function (b) { return b.name; }).join(', ')) +
+    '</div>' +
+    '<div style="font-size:10.5px;font-weight:800;color:var(--ink3);margin-top:8px;line-height:1.5">10연 뽑기는 마지막 1장이 최소 에픽 이상으로 보정돼요. 같은 쿠키가 나오면 코인·티켓·승급 조각(💎)을 돌려받아요.</div>' +
+    '<button class="btn btn-primary btn-full" style="margin-top:12px" data-close="1">확인</button>'
+  );
 }
 
 /* ---------------- 이벤트 ---------------- */
 function bindEvents() {
+  /* 모바일 첫 터치/클릭에서 오디오 잠금 해제 */
+  ['pointerdown', 'touchstart', 'keydown'].forEach(function (evName) {
+    document.addEventListener(evName, function () { unlockAudio(); }, { passive: true });
+  });
+
   document.addEventListener('click', function (ev) {
     const t = ev.target;
     const hit = function (sel) { return t.closest ? t.closest(sel) : null; };
+
+    if (hit('.btn, .fchip, .opt, .tb, .stage, .pack, .mcard, .mc-pick, .selitem, .sw, .banner, .qclose')) playCue('click');
 
     const tabBtn = hit('[data-tab]');
     if (tabBtn) { setTab(tabBtn.getAttribute('data-tab')); return; }
@@ -2553,8 +3800,31 @@ function bindEvents() {
     const ck = hit('[data-cookie]');
     if (ck) { openCookie(ck.getAttribute('data-cookie')); return; }
 
-    const setLead = hit('[data-setlead]');
-    if (setLead) { state.lead = setLead.getAttribute('data-setlead'); save(); closeModal(); renderHome(); renderCodex(); renderSkin(); toast('⭐ 대표 쿠키를 바꿨어요!'); return; }
+    const setLeadBtn = hit('[data-setlead]');
+    if (setLeadBtn) { setLead(setLeadBtn.getAttribute('data-setlead')); return; }
+
+    const pickLead = hit('[data-picklead]');
+    if (pickLead) { setLead(pickLead.getAttribute('data-picklead')); return; }
+
+    const mcSkinBtn = hit('[data-mcskin]');
+    if (mcSkinBtn) { mcSkinTap(mcSkinBtn.getAttribute('data-mcskin')); return; }
+
+    const hatBtn = hit('[data-hat]');
+    if (hatBtn) { applyCustom('hat', hatBtn.getAttribute('data-hat')); return; }
+
+    const outfitBtn = hit('[data-outfit]');
+    if (outfitBtn) { applyCustom('outfit', outfitBtn.getAttribute('data-outfit')); return; }
+
+    const bgBtn = hit('[data-bg]');
+    if (bgBtn) { applyCustom('bg', bgBtn.getAttribute('data-bg')); return; }
+
+    if (hit('[data-gen]')) { openGenerator(); return; }
+
+    const genSave = hit('[data-gensave]');
+    if (genSave) { saveGenerated(genSave.getAttribute('data-gensave')); return; }
+
+    const dexOrigin = hit('[data-dexorigin]');
+    if (dexOrigin) { DEX_ORIGIN = dexOrigin.getAttribute('data-dexorigin'); renderCodex(); return; }
 
     const openSkin = hit('[data-openskin]');
     if (openSkin) { openSkinPicker(openSkin.getAttribute('data-openskin')); return; }
@@ -2563,22 +3833,25 @@ function bindEvents() {
     if (wear) {
       const p = wear.getAttribute('data-wear').split('|');
       state.equip[p[0]] = p[1]; save(); closeModal();
-      if (p[0] === state.lead) renderHome();
+      renderHome(); renderMyChar();
       renderSkin(); renderCodex();
-      toast('👗 ' + SKIN_BY_ID[p[1]].name + ' 착용!'); sfxOk(); return;
+      toast('👗 ' + SKIN_BY_ID[p[1]].name + ' 착용!'); playCue('skin'); return;
     }
 
     const equip = hit('[data-equip]');
     if (equip) {
       const sid = equip.getAttribute('data-equip');
-      state.equip[state.lead] = sid; save(); renderSkin(); renderHome();
-      toast('👗 ' + SKIN_BY_ID[sid].name + ' 착용!'); sfxOk(); return;
+      state.equip[state.lead] = sid; save(); renderSkin(); renderHome(); renderMyChar(); renderCodex();
+      toast('👗 ' + SKIN_BY_ID[sid].name + ' 착용!'); playCue('skin'); return;
     }
 
     if (hit('[data-close]') || t.id === 'mask') { closeModal(); return; }
 
     const again = hit('[data-again]');
     if (again) { closeModal(); doPull(again.getAttribute('data-again'), 1); return; }
+
+    const nextStageBtn = hit('[data-next-stage]');
+    if (nextStageBtn) { closeQuizSheet(); startStage(nextStageBtn.getAttribute('data-next-stage')); return; }
 
     const againStage = hit('[data-again-stage]');
     if (againStage) { closeQuizSheet(); startStage(againStage.getAttribute('data-again-stage')); return; }
@@ -2621,11 +3894,26 @@ function bindEvents() {
   });
 
   document.addEventListener('click', function (ev) {
-    if (ev.target && ev.target.id === 'soundBtn') {
-      state.sound = !state.sound; save(); renderHome();
-      toast(state.sound ? '🔊 소리 켜짐' : '🔇 소리 꺼짐');
+    if (ev.target && ev.target.closest && ev.target.closest('#soundBtn')) {
+      setSfx(!audioState().sfx);
+      toast(audioState().sfx ? '🔊 소리 켜짐' : '🔇 소리 꺼짐');
     }
   });
+
+  const rateBtn = $('rateBtn');
+  if (rateBtn) rateBtn.addEventListener('click', openRates);
+
+  const mcSyncBtn = $('mcSync');
+  if (mcSyncBtn) mcSyncBtn.addEventListener('click', function () {
+    renderHome();
+    playCue('skin');
+    toast('✅ ' + leadCookie().ko + '를 홈·퀴즈 코치에 적용했어요!');
+  });
+
+  const swS = $('swSfx'), swB = $('swBgm'), volR = $('volRange');
+  if (swS) swS.addEventListener('click', function () { setSfx(!audioState().sfx); });
+  if (swB) swB.addEventListener('click', function () { setBgm(!audioState().bgm); toast(audioState().bgm ? '🎵 배경음악 켜짐' : '🔇 배경음악 꺼짐'); });
+  if (volR) volR.addEventListener('input', function () { setVol(Number(volR.value) / 100); });
 
   // 하트 자동 회복 표시
   setInterval(function () {
@@ -2649,7 +3937,8 @@ function welcome() {
     '<div style="text-align:center;font-size:52px;line-height:1">🍪✨</div>' +
     '<div style="font-size:13.5px;font-weight:800;color:var(--ink2);line-height:1.7;margin-top:8px">' +
       '안녕! 나는 쿠키런 킹덤 수학 퀘스트야.<br>스테이지를 풀면 코인과 티켓이 쌓이고, 티켓으로 쿠키를 뽑을 수 있어.<br>' +
-      '<b style="color:var(--pink-d)">틀려도 하트가 줄지 않아!</b> 천천히 다시 풀면 돼.' +
+      '<b style="color:var(--pink-d)">틀려도 하트가 줄지 않아!</b> 천천히 다시 풀면 돼.<br>' +
+      '<span style="color:var(--caramel-d)">✨ 새로 생긴 것</span> · 수집 카드(등급별 홀로그램) · 🧑‍🍳 내 캐릭터 꾸미기 · 🎲 오리지널 쿠키 생성기 · 다음 스테이지 이어 달리기' +
     '</div>' +
     '<div style="background:#fff8ee;border:2px solid var(--line);border-radius:14px;padding:11px;margin-top:12px;font-size:13px;font-weight:900;text-align:center">' +
       '🎁 첫 선물 · 🎟️ 티켓 3장 + 🍬 코인 300' +
@@ -2659,8 +3948,39 @@ function welcome() {
 }
 
 /* ---------------- 시작 ---------------- */
+function loadManifests() {
+  /* 외주(루루·뀨뀨)가 에셋을 넣으면 manifest만 고치면 앱에 반영됩니다. */
+  try {
+    fetch('assets/characters/manifest.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !Array.isArray(j.characters)) return;
+        let changed = false;
+        j.characters.forEach(function (ch) {
+          if (!ch || !ch.id) return;
+          ASSET_MAP[ch.id] = { head: ch.head || '', full: ch.full || '', skinWinter: ch.skinWinter || '', bg: ch.bg || '' };
+          changed = true;
+        });
+        if (changed) {
+          buildRoster(); renderHeader(); renderHome(); renderCodex(); renderMyChar(); renderSkin(); renderGacha();
+        }
+      }).catch(function () {});
+  } catch (e) {}
+  try {
+    fetch('assets/sounds/manifest.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (j && Array.isArray(j.files)) {
+          SOUND_MANIFEST = j.files;
+          if (audioState().bgm) startBgm();
+        }
+      }).catch(function () {});
+  } catch (e) {}
+}
+
 function init() {
   load();
+  buildRoster();
   bindEvents();
   renderHeader();
   renderHome();
@@ -2668,17 +3988,48 @@ function init() {
   renderShop();
   renderCodex();
   renderSkin();
+  renderMyChar();
+  loadManifests();
+  /* 확률 런타임 점검 */
+  const rateCheck = verifyRates();
+  if (!rateCheck.ok) {
+    try { console.warn('[math-quest] 뽑기 확률 합계 오류:', rateCheck.bad); } catch (e) {}
+  }
+  if (MIGRATED) {
+    setTimeout(function () { toast('💾 예전 저장 데이터를 그대로 이어받았어요 (코인·티켓·쿠키 유지)'); }, 900);
+  }
+  /* 배경음악을 켜 둔 상태면 첫 터치에 시작 */
+  if (audioState().bgm) {
+    document.addEventListener('pointerdown', function once() {
+      document.removeEventListener('pointerdown', once);
+      if (audioState().bgm) startBgm();
+    });
+  }
   if (!state.welcome) setTimeout(welcome, 380);
-  // 디버그/테스트용
+
+  /* 디버그/테스트용 */
   window.MQ = {
     get state() { return state; },
-    save: save, renderHome: renderHome, renderGacha: renderGacha, renderShop: renderShop,
-    renderCodex: renderCodex, renderSkin: renderSkin, setTab: setTab,
+    get quiz() { return QUIZ; },
+    save: save, load: load, migrateState: migrateState,
+    renderHome: renderHome, renderGacha: renderGacha, renderShop: renderShop,
+    renderCodex: renderCodex, renderSkin: renderSkin, renderMyChar: renderMyChar,
+    setTab: setTab,
     startStage: startStage, pickOpt: pickOpt, nextQ: nextQ, finishQuiz: finishQuiz,
-    get quiz() { return QUIZ; }, closeQuiz: closeQuizSheet, buy: buy, doPull: doPull,
-    openCookie: openCookie, startReview: startReview, closeModal: closeModal, renderHeader: renderHeader,
-    makeQuestion: makeQuestion, SKILLS: SKILLS, STAGES: STAGES, COOKIES: COOKIES,
-    setState: function (s) { state = s; save(); renderHeader(); renderHome(); }
+    closeQuiz: closeQuizSheet, buy: buy, doPull: doPull, openCookie: openCookie, openGenerator: openGenerator,
+    startReview: startReview, closeModal: closeModal, renderHeader: renderHeader,
+    makeQuestion: makeQuestion, SKILLS: SKILLS, STAGES: STAGES,
+    get COOKIES() { return COOKIES; }, get COOKIE_BY_ID() { return COOKIE_BY_ID; }, get POOL() { return POOL; }, PACKS: PACKS,
+    TIERS: TIERS, TIER_ORDER: TIER_ORDER, SKINS: SKINS, verifyRates: verifyRates, ratesSum: ratesSum,
+    cardHTML: cardHTML, cardOf: cardOf, cookieStats: cookieStats, addCardExp: addCardExp,
+    buildRoster: buildRoster, genOriginal: genOriginal, metaFor: metaFor,
+    playCue: playCue, audio: AUDIO, setSfx: setSfx, setBgm: setBgm,
+    nextStageOf: nextStageOf, openRates: openRates,
+    setState: function (s) {
+      state = s;
+      if (!state.audio) state.audio = { bgm: false, sfx: state.sound !== false, vol: 0.7 };
+      save(); buildRoster(); renderHeader(); renderHome(); renderGacha(); renderShop(); renderCodex(); renderSkin(); renderMyChar();
+    }
   };
 }
 document.addEventListener('DOMContentLoaded', init);

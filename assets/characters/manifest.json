@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "naming": {
+    "full": "cookie_{num}-full.png",
+    "head": "cookie_{num}-head.png",
+    "skin": "cookie_{num}-skin-{id}.png",
+    "bg": "cookie_{num}-bg.png"
+  },
+  "note": "characters 배열에 {id, head, full, skinWinter, bg} 를 추가하면 math-quest.html이 그 경로를 먼저 사용합니다. 비어 있으면 기본값(assets/cookies/{id}-head.png 또는 SVG 플레이스홀더)을 씁니다.",
+  "characters": []
+}

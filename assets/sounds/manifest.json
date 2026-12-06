@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "note": "files 배열에 파일 이름을 넣으면 math-quest.html이 그 mp3를 재생합니다. 비어 있으면 Web Audio 신스음으로 자동 대체됩니다.",
+  "files": []
+}
