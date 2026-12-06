@@ -5891,6 +5891,12 @@ function jpCard(id) { return JP_BY_ID[id] || null; }
 function kindCards(kind) { return JP_CARDS.filter(function (c) { return c.k === kind; }); }
 function ownedCount() { return Object.keys((P && P.units) || {}).filter(function (id) { return !!P.units[id]; }).length; }
 function cardCount(id) { return (P && P.units && P.units[id]) || 0; }
+/* 보유 여부 — 배경 카드는 P.bgOwned, 캐릭터·펫은 P.units 로 센다 */
+function cardOwned(c) {
+  if (!c) return false;
+  if (c.k === 'bg') return !!(P && Array.isArray(P.bgOwned) && P.bgOwned.indexOf(c.id) >= 0);
+  return cardCount(c.id) > 0;
+}
 function gradeDef(g) { return GRADES[g] || GRADES.common; }
 function facOf(c) { return FAC[c && c.f] || FAC.neutral; }
 function curIcon(cur) { return cur === 'mineral' ? '⛏️' : cur === 'gold' ? '🪙' : cur === 'gem' ? '💎' : cur === 'reviewTicket' ? '📜' : cur === 'ticket' ? '🎟️' : '✨'; }
@@ -6753,16 +6759,16 @@ function renderCodexTab() {
     if (F.uni !== 'all' && c.u !== F.uni) return false;
     if (F.fac !== 'all' && c.f !== F.fac) return false;
     if (F.grade !== 'all' && c.g !== F.grade) return false;
-    if (F.own === 'own' && !cardCount(c.id)) return false;
-    if (F.own === 'lock' && cardCount(c.id)) return false;
+    if (F.own === 'own' && !cardOwned(c)) return false;
+    if (F.own === 'lock' && cardOwned(c)) return false;
     return true;
   });
   list.sort(function (a, b) {
-    const oa = cardCount(a.id) ? 0 : 1, ob = cardCount(b.id) ? 0 : 1;
+    const oa = cardOwned(a) ? 0 : 1, ob = cardOwned(b) ? 0 : 1;
     if (oa !== ob) return oa - ob;
     return gradeDef(b.g).order - gradeDef(a.g).order || a.no.localeCompare(b.no);
   });
-  const own = list.filter(function (c) { return cardCount(c.id); }).length;
+  const own = list.filter(function (c) { return cardOwned(c); }).length;
   let h = '<div class="section-label">CODEX · 전술 도감</div>';
   h += '<div class="codex-count"><span><b>' + own + '</b> / ' + list.length + ' 보유</span><span>장착 배경 <b>' + (jpCard(bgId()) ? esc(jpCard(bgId()).ko) : '미지정') + '</b></span></div>';
   h += '<div class="codex-filter">' + [['unit', '캐릭터'], ['pet', '펫'], ['bg', '건물'], ['all', '전체']].map(function (k) {
@@ -6781,7 +6787,7 @@ function renderCodexTab() {
     return '<button class="cf-btn ' + (F.grade === k[0] ? 'on' : '') + '" onclick="setCodex(\'grade\',\'' + k[0] + '\')" style="' + (k[0] !== 'all' ? 'color:' + gradeDef(k[0]).color : '') + '">' + k[1] + '</button>';
   }).join('') + '</div>';
   h += '<div class="codex-grid">' + list.map(function (c) {
-    const n = cardCount(c.id);
+    const n = cardOwned(c);
     return '<button class="codex-cell" style="border:0;background:none;padding:0;text-align:left" onclick="openCardModal(\'' + c.id + '\')">' +
       cardArtHTML(c, { locked: !n, bondLv: petBondLv(c.id), size: 'grid' }) + '</button>';
   }).join('') + '</div>';
@@ -6842,6 +6848,7 @@ function openCardModal(id) {
   if (!c) return;
   ensureRPG();
   const n = cardCount(id);
+  const ownedCard = cardOwned(c);
   const G = gradeDef(c.g);
   const bg = (P.equips.bg && c.k === 'unit') ? P.equips.bg : '';
   const isLeader = leaderId() === id;
@@ -6878,7 +6885,7 @@ function openCardModal(id) {
       '<div><div class="cm-kicker">' + (c.uni ? c.uni.code : '') + ' · NO.' + c.no + '</div>' +
         '<div class="cm-name">' + esc(c.ko) + '</div><div class="cm-en">' + esc(c.en) + '</div>' +
         '<div class="cm-tags"><span class="g-tag grade-' + c.g + '" style="--gc:' + G.color + '">' + G.ko + '</span><span class="cm-role">' + esc(c.role || '') + '</span>' +
-          '<span class="cm-role">' + (n ? '보유 ×' + n : '미보유') + '</span></div>' +
+          '<span class="cm-role">' + (c.k === 'bg' ? (ownedCard ? '보유' : '미보유') : (n ? '보유 ×' + n : '미보유')) + '</span></div>' +
         statsHtml +
         '<div class="cm-block" style="margin-top:8px"><div class="bl">FIELD NOTES</div><div class="bt">' + esc(c.look || '') + '</div></div>' +
       '</div>' +
