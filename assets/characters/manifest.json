@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "naming": {
     "full": "cookie_{num}-full.png",
     "head": "cookie_{num}-head.png",
@@ -17,6 +17,11 @@
     { "id": "nurungji",      "head": "assets/characters/cookie_109-head.png", "full": "assets/characters/cookie_109-full.png" },
     { "id": "jujube",        "head": "assets/characters/cookie_110-head.png", "full": "assets/characters/cookie_110-full.png" },
     { "id": "omija",         "head": "assets/characters/cookie_111-head.png", "full": "assets/characters/cookie_111-full.png" },
-    { "id": "star-candy",    "head": "assets/characters/cookie_112-head.png", "full": "assets/characters/cookie_112-full.png" }
+    { "id": "star-candy",    "head": "assets/characters/cookie_112-head.png", "full": "assets/characters/cookie_112-full.png" },
+    { "id": "frost-flower",  "head": "assets/characters/cookie_113-head.png", "full": "assets/characters/cookie_113-full.png" },
+    { "id": "mukhyang",      "head": "assets/characters/cookie_114-head.png", "full": "assets/characters/cookie_114-full.png" },
+    { "id": "pine-needle",   "head": "assets/characters/cookie_115-head.png", "full": "assets/characters/cookie_115-full.png" },
+    { "id": "moon-jar",      "head": "assets/characters/cookie_116-head.png", "full": "assets/characters/cookie_116-full.png" },
+    { "id": "chrysanthemum-tea", "head": "assets/characters/cookie_117-head.png", "full": "assets/characters/cookie_117-full.png" }
   ]
 }
