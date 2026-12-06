@@ -1918,12 +1918,12 @@
 
 <div id="rewardPop" class="reward-pop"></div>
 
-<script src="jp-travel.js?v=3.0.2"></script>
-<script src="jp-kids.js?v=3.0.2"></script>
+<script src="jp-travel.js?v=5.0.0"></script>
+<script src="jp-kids.js?v=5.0.0"></script>
 <script>
 /* =====================================================================
-   🇯🇵 일본어 듀오 v3.0 — Phase 1
-   · 프로필별 독립 저장 (pikl_jp_v3_profile_{id})
+   🇯🇵 일본어 전술 RPG v5.0.0 — 스타·워크 수집형
+   · 프로필별 독립 저장 (pikl_jp_v3_profile_{id} · 저장 키는 V3 호환 유지)
    · 여행 일본어 8 UNIT (jp-travel.js)
    · 문제 유형: 듣기 / 의미 / 상황 / 한→일 / 문장 조립 / 빈칸 / 따라 말하기
    · 부모 통계, 생존력 별점, 히라가나 맛보기
@@ -2263,7 +2263,8 @@ function toast(msg) {
   toastTimer = setTimeout(() => { t.classList.remove('show'); setTimeout(() => { if (!t.classList.contains('show')) t.textContent = ''; }, 400); }, 2300);
 }
 function writeJSON(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { console.warn('저장 실패', e); }
+  try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+  catch (e) { console.warn('저장 실패', e); return false; }
 }
 function readJSON(key) {
   try {
@@ -2445,16 +2446,22 @@ function initProfiles() {
   showReading = P.showReading !== false;
 }
 
+let saveFailNotified = false;
 function saveP() {
-  if (!P || !activeId) return;
+  if (!P || !activeId) return false;
   if (futureLocked) {
     try { toast('이 세이브는 더 새로운 버전이에요. 덮어쓰지 않고 보관만 했습니다.'); } catch (e) {}
-    return;
+    return false;
   }
   P.level = levelInfo(P.xp).lv;
   P.wordCount = P.words.length;
   P.updatedAt = Date.now();
-  writeJSON(DATA_PREFIX + activeId, P);
+  const ok = writeJSON(DATA_PREFIX + activeId, P);
+  if (!ok && !saveFailNotified) {
+    saveFailNotified = true;
+    try { toast('⚠️ 저장 공간이 부족해 이번 진행이 저장되지 않았어요. 브라우저 저장 공간을 비운 뒤 다시 시도해 주세요.'); } catch (e) {}
+  }
+  return ok;
 }
 
 function saveProfiles() { writeJSON(PROFILES_KEY, profiles); }
@@ -3581,13 +3588,14 @@ function renderQuestion() {
   if (strip) $('quizBody').insertAdjacentHTML('afterbegin', strip);
   const hint = (typeof partnerHintHTML === 'function') ? partnerHintHTML() : '';
   const fbEl = $('fbBar');
-  if (hint && fbEl) {
-    let petAid = '';
-    const pet = (typeof jpCard === 'function') ? jpCard(petId()) : null;
-    if (pet && pet.pass === 'speak' && (q.type === 'listen' || q.type === 'meaning' || q.type === 'hira_char')) {
-      petAid = '<span style="color:#5fd6e6">🔊 ' + esc(pet.ko) + ' 도우미: [' + esc(it.read) + ']</span>';
-    }
-    fbEl.insertAdjacentHTML('beforebegin', hint + (petAid ? '<div class="partner-hint" style="margin-top:0"><span style="font-size:10px">' + petAid + '</span></div>' : ''));
+  /* 펫 발음 도우미 — 지휘관 장착 여부와 무관하게 독립 동작 */
+  let petAid = '';
+  const petAidCard = (typeof jpCard === 'function') ? jpCard(petId()) : null;
+  if (petAidCard && petAidCard.pass === 'speak' && (q.type === 'listen' || q.type === 'meaning' || q.type === 'hira_char')) {
+    petAid = '<div class="partner-hint" style="margin-top:0"><span style="font-size:10px;color:#5fd6e6">🔊 ' + esc(petAidCard.ko) + ' 도우미: [' + esc(it.read) + ']</span></div>';
+  }
+  if (fbEl && (hint || petAid)) {
+    fbEl.insertAdjacentHTML('beforebegin', hint + petAid);
   }
 }
 function ec2(s) { return esc(s); }
@@ -4077,6 +4085,14 @@ function showResult() {
   P.cardPieces = (P.cardPieces || 0) + rewardPieces;
   P.gold = p5num(P.gold) + rewardGold;
   P.gems = p5num(P.gems) + rewardGems;
+  /* 지휘관 '하트 회복 +' 패시브 — 판 종료 시 하트 회복 */
+  let rewardHearts = 0;
+  const endLead = (!isKids && typeof leaderNow === 'function') ? leaderNow() : null;
+  const endLeadBonus = endLead ? unitPassBonus(endLead) : null;
+  if (endLeadBonus && endLeadBonus.heart && P.hearts < 5) {
+    rewardHearts = Math.min(endLeadBonus.heart, 5 - P.hearts);
+    P.hearts = P.hearts + rewardHearts;
+  }
   checkTitles();
 
   saveP();
@@ -4107,6 +4123,7 @@ function showResult() {
       (rewardTicket ? '<span class="reward-chip">🎫 구제권 +1</span>' : '') +
       (rewardGold ? '<span class="reward-chip">🪙 +' + rewardGold + '</span>' : '') +
       (rewardGems ? '<span class="reward-chip">💎 +' + rewardGems + '</span>' : '') +
+      (rewardHearts ? '<span class="reward-chip">❤️ 하트 +' + rewardHearts + ' (' + esc((endLead || {}).ko || '지휘관') + ')</span>' : '') +
       (rewardReview ? '<span class="reward-chip">📜 오답 티켓 +' + rewardReview + '</span>' : '') +
       (moveToLabel ? '<span class="reward-chip">🗺️ 아바타 이동</span>' : '') +
     '</div>' : '') +
@@ -4149,6 +4166,7 @@ function showResult() {
           rewardGold ? '🪙 +' + rewardGold : '',
           rewardGems ? '💎 +' + rewardGems : '',
           rewardReview ? '📜 +' + rewardReview : '',
+          rewardHearts ? '❤️ +' + rewardHearts : '',
           '⭐ ' + stars3 + '성'
         ].filter(Boolean),
         extra: pendingAttend ? '<button class="primary-btn blue" onclick="closeRewardPop();openAttendModal()">🎁 7일 완주 선택 상자 열기</button>' : '',
@@ -5947,9 +5965,10 @@ function unitPassBonus(c) {
   const p = String((c && c.pass) || '');
   return {
     coin: (p.indexOf('코인') >= 0 || p.indexOf('모든 보상') >= 0) ? 2 : 0,
-    xp: (p.indexOf('XP') >= 0 || p.indexOf('모든 보상') >= 0) ? 1 : 0,
+    xp: (p.indexOf('XP') >= 0 || p.indexOf('경험치') >= 0 || p.indexOf('모든 보상') >= 0) ? 1 : 0,
     shield: p.indexOf('실드') >= 0,
-    hint: p.indexOf('힌트') >= 0
+    hint: p.indexOf('힌트') >= 0,
+    heart: p.indexOf('하트') >= 0 ? 1 : 0
   };
 }
 
@@ -6413,6 +6432,11 @@ function doPull(packId, n, opts) {
   opts = opts || {};
   const pack = PACK_BY_ID[packId];
   if (!pack) { toast('팩을 찾을 수 없어요.'); return; }
+  /* 무료 소환은 데일리 팩 전용 — 콘솔에서 opts.free 를 붙여도 유료 팩은 정상 차감 경로로 돌린다 */
+  if (opts.free && pack.id !== 'daily') {
+    try { console.warn('[jp] 무료 소환은 데일리 팩 전용 — 유료 팩으로 처리:', packId); } catch (e) {}
+    opts = Object.assign({}, opts, { free: false });
+  }
   ensureRPG();
   const gate = gachaGate(packId);
   if (!gate.ok) {
@@ -6618,12 +6642,13 @@ function renderShopTab() {
       if (!list.length) return '';
       return '<div class="section-label">' + (UNI[uu] ? UNI[uu].ko : uu) + ' · ' + list.length + '</div><div class="bg-grid">' + list.map(function (b) {
       const owned = (P.bgOwned || []).indexOf(b.id) >= 0;
+      const onBg = bgId() === b.id;
       const price = bgPrice(b);
       const can = owned || curBalance(price.cur) >= price.n;
       return '<div class="bg-tile ' + (owned ? 'on' : '') + (can ? '' : ' locked') + '" onclick="' + (owned ? 'equipBg(\'' + b.id + '\')' : (can ? 'buyBg(\'' + b.id + '\')' : 'toast(\'재화가 부족해요.\')')) + '">' +
         (bgArtSrc(b.id) ? '<img class="bt-art" alt="" src="' + attr(bgArtSrc(b.id)) + '">' : sceneSVG(b.role, b.f)) + '<div class="bt-veil"></div>' +
         '<div class="bt-n">' + esc(b.ko) + '</div>' +
-        (owned ? '<span class="bt-lock" style="color:#5fd6e6">✓</span>' : '<span class="bt-lock">' + curIcon(price.cur) + ' ' + price.n + '</span>') +
+        (onBg ? '<span class="bt-lock" style="color:#ffd166">★ 장착</span>' : owned ? '<span class="bt-lock" style="color:#5fd6e6">✓</span>' : '<span class="bt-lock">' + curIcon(price.cur) + ' ' + price.n + '</span>') +
       '</div>';
       }).join('') + '</div>';
     }).join('');
@@ -6633,7 +6658,7 @@ function renderShopTab() {
       const eq = auraId() === a.id;
       return '<div class="shop-item"><span class="si-icon" style="color:' + a.color + ';border-color:' + a.color + '55">✦</span>' +
         '<div class="si-main"><div class="si-name">' + esc(a.name) + '</div><div class="si-desc">' + esc(a.desc) + '</div></div>' +
-        '<button class="si-price ' + (eq ? 'gem' : '') + '" onclick="' + (owned ? 'equipAura(\'' + a.id + '\')' : (p5num(P.gems) >= a.price ? 'buyAura(\'' + a.id + '\')' : 'toast(\'보석이 부족해요.\')')) + '">' + (eq ? '장착 중' : owned ? '장착' : '💎 ' + a.price) + '</button></div>';
+        '<button class="si-price ' + (eq ? 'gem' : '') + '" onclick="' + (owned ? 'equipAura(\'' + a.id + '\')' : (p5num(P.gems) >= a.price ? 'buyAura(\'' + a.id + '\')' : 'toast(\'보석이 부족해요.\')')) + '">' + (eq ? '장착 해제' : owned ? '장착' : '💎 ' + a.price) + '</button></div>';
     }).join('');
   } else {
     h += '<div class="section-label">BOOSTER</div>' +
@@ -6730,9 +6755,22 @@ function buyBg(id) {
 }
 function equipBg(id) {
   if ((P.bgOwned || []).indexOf(id) < 0) return;
-  P.equips.bg = id; saveP(); playTone('tap'); renderRPG();
   const b = jpCard(id);
+  if (P.equips.bg === id) {
+    P.equips.bg = ''; saveP(); playTone('tap'); renderRPG();
+    toast((b ? b.ko : '배경') + ' 장착 해제 — 지휘관 카드 뒤 배경을 비웠어요');
+    return;
+  }
+  P.equips.bg = id; saveP(); playTone('tap'); renderRPG();
   toast((b ? b.ko : '배경') + ' 장착 — 지휘관 카드 뒤에 적용');
+}
+function clearBg() {
+  if (!P) return;
+  const before = bgId();
+  if (!before) { closeModal(); return; }
+  const b = jpCard(before);
+  P.equips.bg = ''; saveP(); playTone('tap'); closeModal(); renderRPG();
+  toast((b ? b.ko : '배경') + ' 장착 해제 — 지휘관 카드 뒤 배경을 비웠어요');
 }
 function buyAura(id) {
   const a = AURAS.filter(function (x) { return x.id === id; })[0];
@@ -6865,16 +6903,17 @@ function openCardModal(id) {
   const aff = affinity(id);
   let actions = '';
   if (c.k === 'unit') {
-    actions = '<button class="' + (isLeader ? 'on' : 'gold') + '" onclick="equipUnit(\'' + id + '\')" ' + (n ? '' : 'disabled') + '>' + (isLeader ? '✓ 대표 지휘관' : '대표 지휘관 장착') + '</button>' +
+    actions = '<button class="' + (isLeader ? 'on' : 'gold') + '" onclick="equipUnit(\'' + id + '\')" ' + (n ? '' : 'disabled') + '>' + (isLeader ? '✓ 대표 지휘관 · 장착 해제' : '대표 지휘관 장착') + '</button>' +
       '<button onclick="openBgPicker()" ' + (n ? '' : 'disabled') + '>건물 배경 바꾸기</button>';
   } else if (c.k === 'pet') {
-    actions = '<button class="' + (isPet ? 'on' : 'gold') + '" onclick="equipPet(\'' + id + '\')" ' + (n ? '' : 'disabled') + '>' + (isPet ? '✓ 동반 펫' : '펫 슬롯 장착') + '</button>' +
+    actions = '<button class="' + (isPet ? 'on' : 'gold') + '" onclick="equipPet(\'' + id + '\')" ' + (n ? '' : 'disabled') + '>' + (isPet ? '✓ 동반 펫 · 장착 해제' : '펫 슬롯 장착') + '</button>' +
       '<button onclick="buyShop(\'petSnack\')" ' + (isPet ? '' : 'disabled') + '>🍖 간식 주기</button>';
   } else {
     const owned = (P.bgOwned || []).indexOf(id) >= 0;
     const price = bgPrice(c);
-    actions = '<button class="wide ' + (bgId() === id ? 'on' : (owned ? '' : 'gold')) + '" onclick="' + (owned ? 'equipBg(\'' + id + '\')' : 'buyBg(\'' + id + '\')') + '">' +
-      (bgId() === id ? '✓ 장착 중' : owned ? '이 배경 장착' : curIcon(price.cur) + ' ' + price.n + ' 에 구매') + '</button>';
+    const isBgOn = bgId() === id;
+    actions = '<button class="wide ' + (isBgOn ? 'on' : (owned ? '' : 'gold')) + '" onclick="' + (owned ? 'equipBg(\'' + id + '\')' : 'buyBg(\'' + id + '\')') + '">' +
+      (isBgOn ? '✓ 장착 중 · 누르면 해제' : owned ? '이 배경 장착' : curIcon(price.cur) + ' ' + price.n + ' 에 구매') + '</button>';
   }
   const statsHtml = stats ? '<div class="cm-stats">' + stats + '</div>' : '';
   const skillHtml = c.skill ? '<div class="cm-block"><div class="bl">UNIQUE SKILL</div><div class="skill-line"><span class="skill-ico">✦</span><div><div class="skill-name">' + esc(c.skill) + '</div><div class="skill-desc">' + esc(c.role) + ' 전용 전술</div></div></div></div>' : '';
@@ -6900,16 +6939,28 @@ function statRow(label, v) {
   return '<div class="stat-row"><span class="sl">' + label + '</span><span class="stat-bar"><i style="width:' + clamp(v, 0, 100) + '%"></i></span><b>' + v + '</b></div>';
 }
 function equipUnit(id) {
+  const c = jpCard(id);
   if (!cardCount(id)) return toast('아직 보유하지 않은 카드예요.');
-  if (jpCard(id).k !== 'unit') return;
+  if (!c || c.k !== 'unit') return;
+  if (P.equips.unit === id) {
+    P.equips.unit = ''; saveP(); playTone('tap'); closeModal(); renderRPG();
+    toast('⚔️ ' + c.ko + ' 대표 지휘관 장착 해제');
+    return;
+  }
   P.equips.unit = id; saveP(); playTone('ok'); closeModal(); renderRPG();
-  toast('⚔️ ' + jpCard(id).ko + ' 대표 지휘관 장착');
+  toast('⚔️ ' + c.ko + ' 대표 지휘관 장착');
 }
 function equipPet(id) {
+  const c = jpCard(id);
   if (!cardCount(id)) return toast('아직 보유하지 않은 카드예요.');
-  if (jpCard(id).k !== 'pet') return;
+  if (!c || c.k !== 'pet') return;
+  if (P.equips.pet === id) {
+    P.equips.pet = ''; saveP(); playTone('tap'); closeModal(); renderRPG();
+    toast('🐾 ' + c.ko + ' 동반 해제');
+    return;
+  }
   P.equips.pet = id; saveP(); playTone('ok'); closeModal(); renderRPG();
-  toast('🐾 ' + jpCard(id).ko + ' 동반 장착');
+  toast('🐾 ' + c.ko + ' 동반 장착');
 }
 function openBgPicker() {
   if (!P) return;
@@ -6920,6 +6971,7 @@ function openBgPicker() {
       return '<div class="bg-tile ' + (bgId() === b.id ? 'on' : '') + '" onclick="equipBg(\'' + b.id + '\');closeModal()">' + (bgArtSrc(b.id) ? '<img class="bt-art" alt="" src="' + attr(bgArtSrc(b.id)) + '">' : sceneSVG(b.role, b.f)) +
         '<div class="bt-veil"></div><div class="bt-n">' + esc(b.ko) + '</div></div>';
     }).join('') + '</div>' : '<div class="empty-note">보유한 배경이 없어요. 상점 → 건물 배경에서 구매하세요.</div>') +
+    (bgId() ? '<button class="wide" style="margin-top:10px" onclick="clearBg()">🧹 배경 장착 해제</button>' : '') +
     '<button class="primary-btn" style="margin-top:12px" onclick="closeModal();switchTabByName(\'shop\')">상점에서 배경 보기</button>';
   openJpModal(html);
 }
@@ -7038,6 +7090,8 @@ window.JPRPG = {
   equipUnit: equipUnit,
   equipPet: equipPet,
   equipBg: equipBg,
+  clearBg: clearBg,
+  unitPassBonus: unitPassBonus,
   buyShop: buyShop,
   bgPrice: bgPrice,
   price: bgPrice,
