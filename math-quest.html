@@ -2561,7 +2561,11 @@ function art(c, opts) {
   const skin = SKIN_BY_ID[opts.skin || skinOf(c.id)] || SKIN_BY_ID.plain;
   const src = (opts.full && c.full) ? c.full : c.head;
   const badge = (!opts.noBadge && SKIN_BADGE[skin.id]) ? '<span class="sk-badge">' + SKIN_BADGE[skin.id] + '</span>' : '';
-  const overlay = skin.img ? '<img class="sk-overlay sk-overlay-img" src="' + skin.img + '" alt="" onerror="this.remove()">' : '';
+  let overlay = skin.img ? '<img class="sk-overlay sk-overlay-img" src="' + skin.img + '" alt="" onerror="this.remove()">' : '';
+  /* manifest에 cookie_001-skin-winter.png 가 등록된 쿠키는 산타 스킨에서 그 그림을 겹쳐 그려요 */
+  if (skin.id === 'santa' && ASSET_MAP[c.id] && ASSET_MAP[c.id].skinWinter) {
+    overlay += '<img class="sk-overlay sk-overlay-img" src="' + ASSET_MAP[c.id].skinWinter + '" alt="" onerror="this.remove()">';
+  }
   var extra = '';
   if (opts.hat) {
     const cu = state.custom || {};
@@ -2607,7 +2611,7 @@ function cardHTML(c, opts) {
       '<div class="pk-sub"><span>Lv.' + card.lv + '</span><span style="color:#e9a51f;letter-spacing:-1px">' + stars + '</span>' +
         '<span style="background:' + T.color + '22;color:' + T.ink + ';border-radius:99px;padding:1px 6px">' + card.rank + '</span>' +
         '<span class="pk-hp" style="margin-left:auto">HP <b>' + st.hp + '</b></span></div>' +
-      '<div class="pk-art ' + bgCls + '">' + art(c, { size: 124, full: opts.full, noBadge: true }) +
+      '<div class="pk-art ' + bgCls + '"' + ((ASSET_MAP[c.id] && ASSET_MAP[c.id].bg) ? ' style="background-image:url(' + ASSET_MAP[c.id].bg + ');background-size:cover;background-position:center"' : '') + '>' + art(c, { size: 124, full: opts.full, noBadge: true }) +
         (hat ? '<span class="pk-hat">' + hat + '</span>' : '') + (outfit ? '<span class="pk-outfit">' + outfit + '</span>' : '') +
         '<span class="pk-shine"></span></div>' +
       '<div class="pk-stats">' +
