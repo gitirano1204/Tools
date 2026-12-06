@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "naming": {
     "full": "cookie_{num}-full.png",
     "head": "cookie_{num}-head.png",
@@ -7,5 +7,16 @@
     "bg": "cookie_{num}-bg.png"
   },
   "note": "characters 배열에 {id, head, full, skinWinter, bg} 를 추가하면 math-quest.html이 그 경로를 먼저 사용합니다. 비어 있으면 기본값(assets/cookies/{id}-head.png 또는 SVG 플레이스홀더)을 씁니다.",
-  "characters": []
+  "characters": [
+    { "id": "milk-tea",      "head": "assets/characters/cookie_103-head.png", "full": "assets/characters/cookie_103-full.png" },
+    { "id": "black-sesame",  "head": "assets/characters/cookie_104-head.png", "full": "assets/characters/cookie_104-full.png" },
+    { "id": "yuja",          "head": "assets/characters/cookie_105-head.png", "full": "assets/characters/cookie_105-full.png" },
+    { "id": "injeolmi",      "head": "assets/characters/cookie_106-head.png", "full": "assets/characters/cookie_106-full.png" },
+    { "id": "yakgwa",        "head": "assets/characters/cookie_107-head.png", "full": "assets/characters/cookie_107-full.png" },
+    { "id": "hotteok",       "head": "assets/characters/cookie_108-head.png", "full": "assets/characters/cookie_108-full.png" },
+    { "id": "nurungji",      "head": "assets/characters/cookie_109-head.png", "full": "assets/characters/cookie_109-full.png" },
+    { "id": "jujube",        "head": "assets/characters/cookie_110-head.png", "full": "assets/characters/cookie_110-full.png" },
+    { "id": "omija",         "head": "assets/characters/cookie_111-head.png", "full": "assets/characters/cookie_111-full.png" },
+    { "id": "star-candy",    "head": "assets/characters/cookie_112-head.png", "full": "assets/characters/cookie_112-full.png" }
+  ]
 }
