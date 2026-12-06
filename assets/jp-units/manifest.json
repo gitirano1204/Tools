@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "generated": "2026-12-06",
+  "note": "PNG를 assets/jp-units/ 에 넣은 뒤 items 에 id별 경로를 등록하면 앱이 자동으로 그림을 씁니다. 등록하지 않은 카드는 진영 엠블럼 플레이스홀더로 표시되며 깨진 이미지 요청을 보내지 않습니다.",
+  "paths": {
+    "unit": {
+      "head": "assets/jp-units/unit_XXX-head.png",
+      "full": "assets/jp-units/unit_XXX-full.png"
+    },
+    "pet": {
+      "art": "assets/jp-units/pet_XXX.png"
+    },
+    "bg": {
+      "art": "assets/jp-units/bg_XXX.png"
+    }
+  },
+  "items": {}
+}

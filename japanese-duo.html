@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#58cc02" />
-  <title>🇯🇵 일본어 듀오 v4.1 Phase 3-A · 일본어 학습 RPG</title>
+  <meta name="theme-color" content="#070c15" />
+  <title>⚔️ 일본어 전술 RPG v5.0 — 스타·워크 수집형 일본어 학습</title>
   <style>
     :root {
       --green: #58cc02;
@@ -910,6 +910,797 @@
     .import-preview .primary-btn { margin-top: 8px; padding: 10px; font-size: 13px; }
 
     .toast-top { z-index: 220; }
+
+    /* =================================================================
+       v5 — 전술 RPG 리스킨 (다크 슬레이트 · 메탈릭 골드 · 시안)
+       기존 기능/클래스는 그대로 두고 시각 레이어만 덮어쓴다.
+       ================================================================= */
+    :root{
+      --ink:#e9effb; --ink2:#a9bcd8; --ink3:#6d82a4;
+      --edge:#22314b; --edge2:#2d4060;
+      --bg:#070c15; --bg2:#0b1322;
+      --panel:#0f1929; --panel2:#131f33; --panel3:#182741;
+      --green:#3fd6a8; --green-dark:#22a982;
+      --blue:#5fb2ff; --blue-dark:#2f7fd0;
+      --red:#ff6b73; --red-dark:#c9494f;
+      --gold:#d9b269; --gold-dark:#a9833f;
+      --purple:#a98cff; --purple-dark:#7657e0;
+      --orange:#f0a94a;
+      --text:var(--ink); --muted:var(--ink3); --border:var(--edge); --card:var(--panel);
+      --cy:#5fd6e6; --cy2:#9deef6;
+      --r:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+      --hair:rgba(255,255,255,.07);
+    }
+    html{background:#070c15}
+    body{
+      background:
+        radial-gradient(80% 46% at 50% -8%, rgba(95,214,230,.16), transparent 62%),
+        radial-gradient(70% 40% at 100% 8%, rgba(217,178,105,.10), transparent 66%),
+        radial-gradient(60% 40% at 0% 70%, rgba(118,87,224,.10), transparent 70%),
+        linear-gradient(180deg,#0a1220 0%, #070c15 48%, #06090f 100%);
+      background-attachment:fixed;
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',system-ui,sans-serif;
+      letter-spacing:-.01em;
+    }
+    body::before{
+      content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+      background-image:
+        linear-gradient(rgba(95,214,230,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(95,214,230,.045) 1px, transparent 1px);
+      background-size:38px 38px;
+      mask-image:radial-gradient(70% 60% at 50% 20%, #000 0%, transparent 78%);
+      -webkit-mask-image:radial-gradient(70% 60% at 50% 20%, #000 0%, transparent 78%);
+    }
+    body::after{
+      content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.35;
+      background-image:
+        radial-gradient(1px 1px at 18% 24%, rgba(255,255,255,.7), transparent 60%),
+        radial-gradient(1px 1px at 72% 12%, rgba(157,238,246,.8), transparent 60%),
+        radial-gradient(1.4px 1.4px at 42% 68%, rgba(255,255,255,.35), transparent 60%),
+        radial-gradient(1px 1px at 88% 54%, rgba(217,178,105,.6), transparent 60%);
+      background-size:340px 300px, 420px 380px, 500px 440px, 560px 520px;
+    }
+    .app{
+      max-width:520px; background:transparent; box-shadow:none;
+      border-left:1px solid rgba(255,255,255,.035); border-right:1px solid rgba(255,255,255,.035);
+    }
+    header.topbar{
+      background:rgba(8,13,23,.82); backdrop-filter:blur(14px) saturate(130%);
+      border-bottom:1px solid var(--edge); padding:10px 12px;
+    }
+    .brand{color:var(--ink); font-weight:800; letter-spacing:-.02em}
+    .brand .txt{font-size:13.5px}
+    .brand .ver{
+      background:linear-gradient(135deg, rgba(217,178,105,.18), rgba(217,178,105,.04));
+      border:1px solid rgba(217,178,105,.38); color:var(--gold);
+      font-size:9.5px; letter-spacing:.14em; padding:2px 6px; border-radius:6px;
+    }
+    .brand a{color:var(--ink3)}
+    .brand a:hover{color:var(--cy)}
+    .stats{gap:5px}
+    .stat-pill{
+      background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+      border:1px solid var(--edge); border-radius:9px; color:var(--ink2);
+      padding:5px 7px; font-size:12px; font-weight:700;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .stat-pill b{color:var(--ink)}
+    .stat-pill.clickable:active{transform:translateY(1px)}
+    main{padding:14px 14px 34px}
+    .sec-title{font-size:12px; font-weight:800; color:var(--ink2); letter-spacing:.02em; margin:16px 0 9px}
+    .sec-title::before{content:''; width:3px; height:12px; border-radius:2px; margin-right:7px;
+      background:linear-gradient(180deg,var(--gold),rgba(217,178,105,.15)); display:inline-block; vertical-align:-1px}
+    .link-btn{color:var(--cy); font-size:12px; font-weight:700; letter-spacing:.02em}
+    .mini-btn{
+      background:rgba(255,255,255,.04); border:1px solid var(--edge2); color:var(--ink2);
+      border-radius:8px; font-size:11px; font-weight:700; padding:5px 9px;
+    }
+    .mini-btn:active{transform:translateY(1px)}
+    .mini-btn.green{border-color:rgba(63,214,168,.5); color:#7ff0cd; background:rgba(63,214,168,.08)}
+    .mini-btn.gold{border-color:rgba(217,178,105,.5); color:var(--gold); background:rgba(217,178,105,.08)}
+    .mini-btn.blue{border-color:rgba(95,214,230,.5); color:var(--cy); background:rgba(95,214,230,.08)}
+
+    /* ---------- 시작 화면 ---------- */
+    .profile-bar{gap:7px; padding-bottom:9px}
+    .pchip{
+      background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      border:1px solid var(--edge2); border-bottom-width:1px; border-radius:10px;
+      color:var(--ink2); font-size:12.5px; font-weight:700; padding:7px 11px;
+    }
+    .pchip.active{
+      border-color:rgba(95,214,230,.6); background:linear-gradient(180deg, rgba(95,214,230,.16), rgba(95,214,230,.03));
+      color:#c9f6fb; box-shadow:0 0 0 1px rgba(95,214,230,.18), 0 6px 18px rgba(95,214,230,.10);
+    }
+    .pchip.add{border-style:dashed; color:var(--ink3)}
+    .level-card{
+      border:1px solid var(--edge); border-radius:14px; padding:13px 14px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01)),
+        radial-gradient(120% 90% at 100% 0%, rgba(217,178,105,.12), transparent 60%),
+        #0d1727;
+      box-shadow:var(--shadow);
+      position:relative; overflow:hidden; margin-bottom:14px;
+    }
+    .level-card::after{content:''; position:absolute; left:0; right:0; top:0; height:1px;
+      background:linear-gradient(90deg, transparent, rgba(217,178,105,.55), transparent)}
+    .lc-av{background:rgba(95,214,230,.10); border:1px solid rgba(95,214,230,.28); border-radius:11px; font-size:23px}
+    .lc-name{font-size:15px; letter-spacing:-.02em}
+    .lc-lv{color:var(--cy); font-size:11px; letter-spacing:.02em}
+    .lc-goal{color:var(--ink3); font-size:10.5px}
+    .lc-bar{height:6px; background:rgba(255,255,255,.08); border-radius:3px; margin:9px 0 7px}
+    .lc-fill{background:linear-gradient(90deg,#2f7fd0,var(--cy)); border-radius:3px; box-shadow:0 0 12px rgba(95,214,230,.45)}
+    .lc-meta{color:var(--ink3); font-size:11px; gap:12px}
+    .lc-meta b{color:var(--ink)}
+    .mode-grid{gap:10px}
+    .mode-card{
+      border:1px solid var(--edge2); border-bottom-width:1px; border-radius:14px; padding:14px;
+      background:linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.012)), #0d1727;
+      box-shadow:0 8px 24px rgba(0,0,0,.35); position:relative; overflow:hidden;
+    }
+    .mode-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
+      background:linear-gradient(180deg,var(--cy),transparent)}
+    .mode-card.kids::before{background:linear-gradient(180deg,var(--gold),transparent)}
+    .mode-card.travel{background:linear-gradient(135deg, rgba(95,214,230,.10), rgba(255,255,255,.012) 55%), #0d1727}
+    .mode-card.kids{background:linear-gradient(135deg, rgba(217,178,105,.10), rgba(255,255,255,.012) 55%), #0d1727}
+    .mode-card:active{transform:translateY(1px)}
+    .mc-icon{font-size:27px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+    .mc-title{color:var(--ink); font-size:15.5px; letter-spacing:-.02em}
+    .mc-sub{color:var(--ink3); font-size:11.5px; line-height:1.55}
+    .mc-badge{
+      background:rgba(95,214,230,.12); color:var(--cy); border:1px solid rgba(95,214,230,.3);
+      font-size:9px; letter-spacing:.06em; border-radius:4px; padding:2px 6px;
+    }
+    .kids .mc-badge{background:rgba(217,178,105,.12); color:var(--gold); border-color:rgba(217,178,105,.34)}
+    .home-hint{color:var(--ink3); font-size:11px}
+
+    /* ---------- 공용 패널/구획 ---------- */
+    .card-panel, .mission-box, .map-top, .survival, .tomorrow, .phrase-card, .rp-card,
+    .q-box, .kpi, .backup-box, .pstat, .attend-meta, .dex-tools, .week-box-ready,
+    .frame-item, .wc-opt, .lv-card, .preview-card, .speak-box, .hint-body{
+      background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012)), #0e1828;
+      border:1px solid var(--edge); border-radius:12px; color:var(--ink);
+    }
+    .rp-card.done{border-color:rgba(169,140,255,.45); background:linear-gradient(180deg, rgba(169,140,255,.12), rgba(255,255,255,.01)), #0e1828}
+    .rp-icon{background:rgba(169,140,255,.14); border-radius:10px; border:1px solid rgba(169,140,255,.25)}
+    .rp-badge{background:rgba(169,140,255,.9); color:#0a0714; border-radius:6px; font-size:10.5px; letter-spacing:.02em}
+
+    /* ---------- 탭 ---------- */
+    .tabs{
+      display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;
+      margin-bottom:12px; padding-bottom:2px;
+      border-bottom:1px solid var(--edge);
+    }
+    .tabs::-webkit-scrollbar{display:none}
+    .tab-btn{
+      flex:0 0 auto; border:0; border-bottom:2px solid transparent; border-radius:0;
+      background:transparent; color:var(--ink3); font-size:12px; font-weight:700;
+      padding:9px 10px 10px; letter-spacing:-.01em;
+    }
+    .tab-btn.active{color:var(--cy); border-bottom-color:var(--cy); background:linear-gradient(180deg, transparent, rgba(95,214,230,.07))}
+    .toggle-row{
+      background:rgba(255,255,255,.03); border:1px solid var(--edge); border-radius:9px;
+      color:var(--ink2); font-size:11.5px; padding:8px 11px; margin-bottom:12px;
+    }
+    .slider{background:#26364f}
+    .switch input:checked + .slider{background:linear-gradient(90deg,#2f7fd0,var(--cy))}
+
+    /* ---------- HUD / 지휘관 ---------- */
+    .hud{
+      border:1px solid var(--edge2); border-radius:14px; padding:11px;
+      background:
+        radial-gradient(120% 140% at 0% 0%, rgba(95,214,230,.13), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.012)), #0d1727;
+      box-shadow:var(--shadow); gap:10px;
+    }
+    .hud-av .hud-lv{background:#0b1322; border:1px solid var(--edge2); color:var(--cy); font-size:9px; bottom:-6px}
+    .hud-name{color:var(--ink); font-size:13.5px}
+    .hud-title{background:rgba(217,178,105,.12); color:var(--gold); border:1px solid rgba(217,178,105,.28); font-size:9.5px}
+    .hud-bar{background:rgba(255,255,255,.08); height:5px; border-radius:3px}
+    .hud-bar div{background:linear-gradient(90deg,#2f7fd0,var(--cy)); box-shadow:0 0 10px rgba(95,214,230,.5)}
+    .hud-xp{color:var(--ink3); font-size:10px}
+    .hud-chips{gap:3px}
+    .hud-chip{
+      background:rgba(255,255,255,.04); border:1px solid var(--edge2); border-radius:6px;
+      color:var(--ink3); font-size:10px; padding:2px 6px; letter-spacing:.01em;
+    }
+    .hud-chip b{color:var(--ink)}
+    .hud-chip.boost{border-color:rgba(217,178,105,.45); color:var(--gold); background:rgba(217,178,105,.08)}
+    .hud-dot{background:var(--red)}
+
+    /* ---------- 미션 ---------- */
+    .mission-box{padding:12px; border-radius:12px}
+    .mission-head b{font-size:12px; color:var(--ink); letter-spacing:.02em}
+    .mission-head span{font-size:10px; color:var(--ink3)}
+    .mission-row{font-size:11.5px; color:var(--ink2); gap:7px; padding:5px 0}
+    .m-txt small{color:var(--ink3); font-size:9.5px}
+    .m-bar{height:3px; background:rgba(255,255,255,.09); border-radius:2px; width:50px}
+    .m-bar i{background:linear-gradient(90deg,#2f7fd0,var(--cy))}
+    .m-val{color:var(--ink3); font-size:10px}
+    .mission-row.done .m-txt, .mission-row.done .m-val{color:var(--cy)}
+
+    /* ---------- 탐험 지도 ---------- */
+    .map-top{background:rgba(255,255,255,.03); border:1px solid var(--edge); border-radius:10px; padding:8px 10px}
+    .map-legend{color:var(--ink3); font-size:10px; line-height:1.5}
+    .map-progress{color:var(--ink2); font-size:10px; text-align:right}
+    .map-rail{border-left:1px dashed rgba(95,214,230,.28)}
+    .unit-banner{
+      border:1px solid var(--edge2); border-radius:12px; padding:12px 14px; box-shadow:none;
+      position:relative; overflow:hidden; color:var(--ink);
+      border-left:3px solid var(--ua, var(--cy));
+      background:linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.012)), #0d1727 !important;
+    }
+    .unit-banner::after{content:''; position:absolute; inset:0; pointer-events:none;
+      background:radial-gradient(90% 120% at 0% 0%, var(--uaa, rgba(95,214,230,.22)), transparent 58%)}
+    .ub-title{font-size:13px; font-weight:800; letter-spacing:.02em; position:relative; z-index:1}
+    .ub-sub{font-size:10.5px; color:var(--ink3); font-weight:600; margin-top:3px; position:relative; z-index:1}
+    .ub-right{position:relative; z-index:1}
+    .ub-prog{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); color:var(--ink2); font-size:10px; border-radius:4px}
+    .ub-stars{font-size:10.5px; color:var(--gold)}
+    .star-card{
+      border:1px solid rgba(217,178,105,.28); border-left:3px solid var(--gold); border-radius:12px;
+      background:linear-gradient(135deg, rgba(217,178,105,.09), rgba(255,255,255,.012) 55%), #0d1727;
+      padding:12px 14px;
+    }
+    .star-tag{background:rgba(217,178,105,.14); color:var(--gold); border:1px solid rgba(217,178,105,.35); font-size:9.5px; letter-spacing:.05em}
+    .star-jp{color:var(--ink); font-size:18px}
+    .star-read{color:var(--cy); font-size:12.5px}
+    .star-kr{color:var(--ink2); font-size:12.5px}
+    .star-uses{color:var(--ink3); font-size:11px}
+    .star-tip{background:rgba(217,178,105,.08); border:1px solid rgba(217,178,105,.18); color:#e8cf9d; font-size:11px}
+    .node-btn{
+      width:68px; height:64px; border-radius:18px; border:1px solid var(--edge2);
+      border-bottom:3px solid #16233a;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)), #101c2f;
+      box-shadow:0 8px 20px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08);
+      font-size:26px; color:var(--ink);
+    }
+    .node-btn.done{
+      border-color:rgba(217,178,105,.5); border-bottom-color:#8a6a2f;
+      background:linear-gradient(180deg, rgba(217,178,105,.24), rgba(217,178,105,.06)), #121a25;
+      box-shadow:0 8px 22px rgba(217,178,105,.14), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .node-btn.next-up{border-color:rgba(95,214,230,.7); animation:pulseRing 2.2s infinite}
+    @keyframes pulseRing{
+      0%{box-shadow:0 0 0 0 rgba(95,214,230,.35), 0 8px 20px rgba(0,0,0,.4)}
+      70%{box-shadow:0 0 0 12px rgba(95,214,230,0), 0 8px 20px rgba(0,0,0,.4)}
+      100%{box-shadow:0 0 0 0 rgba(95,214,230,0), 0 8px 20px rgba(0,0,0,.4)}
+    }
+    .node-btn.boss{background:linear-gradient(180deg, rgba(255,107,115,.22), rgba(255,107,115,.05)), #121a25; border-color:rgba(255,107,115,.5); border-bottom-color:#7a2f34}
+    .node-btn.boss.done{background:linear-gradient(180deg, rgba(217,178,105,.26), rgba(217,178,105,.05)), #121a25; border-color:rgba(217,178,105,.5)}
+    .node-btn.boss.final{background:linear-gradient(180deg, rgba(169,140,255,.24), rgba(169,140,255,.05)), #121a25; border-color:rgba(169,140,255,.55); border-bottom-color:#4c3592}
+    .node-boss-tag{background:rgba(255,107,115,.16); color:#ff9aa0; border:1px solid rgba(255,107,115,.35); font-size:9px; letter-spacing:.06em; border-radius:4px}
+    .node-boss-tag.mid{background:rgba(240,169,74,.14); color:#f4c078; border-color:rgba(240,169,74,.34)}
+    .node-boss-tag.final{background:rgba(169,140,255,.16); color:#c9b6ff; border-color:rgba(169,140,255,.36)}
+    .node-label{color:var(--ink); font-size:12px; font-weight:700; letter-spacing:-.01em}
+    .node-sub{color:var(--ink3); font-size:10px}
+    .node-stars{color:var(--gold); font-size:11px}
+    .node-stars .off{color:#2a3a52}
+    .start-bubble{background:#0e1a2b; border:1px solid rgba(95,214,230,.5); color:var(--cy); font-size:10px; border-radius:5px; box-shadow:0 0 16px rgba(95,214,230,.18)}
+    .camp-flag{background:linear-gradient(180deg, rgba(217,178,105,.18), rgba(255,255,255,.02)), #0e1828; border:1px solid rgba(217,178,105,.35); width:60px; height:56px; border-radius:14px}
+    .camp-txt{background:rgba(217,178,105,.10); color:var(--gold); border:1px solid rgba(217,178,105,.28); border-radius:4px; font-size:9.5px}
+    .map-av-bubble{background:#0b1322; border:1px solid var(--edge2); color:var(--cy); font-size:9.5px; border-radius:5px}
+    .map-av-bubble:after{border-top-color:#0b1322}
+
+    /* ---------- 복습 CTA / 코치 ---------- */
+    .review-cta{
+      border:1px solid var(--edge2); border-radius:11px; padding:10px 11px;
+      background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.01)), #0e1828;
+    }
+    .review-cta.gold{border-color:rgba(217,178,105,.32); background:linear-gradient(180deg, rgba(217,178,105,.10), rgba(255,255,255,.01)), #0e1828}
+    .review-cta.dim{opacity:.5}
+    .rc-t{color:var(--ink); font-size:12px}
+    .rc-s{color:var(--ink3); font-size:9.5px}
+    .rc-n{color:var(--cy); font-size:14px}
+    .review-cta.gold .rc-n{color:var(--gold)}
+    .coach-av{background:rgba(217,178,105,.10); border:1px solid rgba(217,178,105,.28); border-radius:12px}
+    .coach-bubble{background:#0e1828; border:1px solid var(--edge2); color:var(--ink2); font-size:12px; border-radius:3px 10px 10px 10px}
+    .coach-bubble b{color:var(--ink3); font-size:9.5px; letter-spacing:.04em}
+    .coach-chip{border:1px solid var(--edge2); background:rgba(255,255,255,.03); color:var(--ink3); font-size:11px; border-radius:5px; padding:5px 9px}
+    .coach-chip.active{background:rgba(95,214,230,.13); border-color:rgba(95,214,230,.45); color:var(--cy)}
+
+    /* ---------- 퀴즈 ---------- */
+    .quiz-head{gap:9px; margin-bottom:12px}
+    .close-btn{color:var(--ink3); font-size:18px}
+    .progress-wrap{height:5px; background:rgba(255,255,255,.08); border-radius:3px}
+    .progress-bar{background:linear-gradient(90deg,#2f7fd0,var(--cy)); box-shadow:0 0 10px rgba(95,214,230,.5)}
+    .combo-pill{background:linear-gradient(135deg, rgba(217,178,105,.95), rgba(169,131,63,.95)); color:#0a0f18; font-size:10.5px; letter-spacing:.06em; border-radius:4px; padding:3px 8px}
+    .q-type{color:var(--cy); font-size:11px; letter-spacing:.02em}
+    .q-box{border-radius:13px; padding:15px; border:1px solid var(--edge2); background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012)), #0d1727}
+    .q-jp{color:var(--ink); font-size:21px; letter-spacing:-.01em}
+    .q-ko-read{color:var(--cy); font-size:14px}
+    .q-kr{color:var(--ink)}
+    .q-sit{color:var(--ink); font-size:15px}
+    .q-sit-sub{color:var(--ink3)}
+    .blank{border-bottom-color:var(--cy); color:var(--cy2)}
+    .listen-figure{background:rgba(95,214,230,.08); border:1px solid rgba(95,214,230,.3); color:var(--cy)}
+    .tts-btn{background:rgba(255,255,255,.045); border:1px solid var(--edge2); border-bottom-width:1px; color:var(--ink2); border-radius:8px; font-size:12px}
+    .tts-btn:active{transform:translateY(1px)}
+    .opt-btn{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)), #0e1828;
+      border:1px solid var(--edge2); border-bottom-width:1px; border-radius:11px; color:var(--ink);
+      font-size:14px; padding:12px 14px;
+    }
+    .opt-btn.selected{border-color:rgba(95,214,230,.6); background:linear-gradient(180deg, rgba(95,214,230,.14), rgba(95,214,230,.04)), #0e1828; color:#d6f8fc}
+    .opt-btn.correct{border-color:rgba(63,214,168,.55); background:linear-gradient(180deg, rgba(63,214,168,.15), rgba(63,214,168,.03)), #0e1828; color:#a9f4dd}
+    .opt-btn.wrong{border-color:rgba(255,107,115,.55); background:linear-gradient(180deg, rgba(255,107,115,.14), rgba(255,107,115,.03)), #0e1828; color:#ffb9bd}
+    .opt-sub{color:var(--ink3); font-size:11px}
+    .answer-slot{background:rgba(255,255,255,.025); border:1px dashed var(--edge2); border-radius:11px}
+    .tile{background:rgba(255,255,255,.055); border:1px solid var(--edge2); border-bottom-width:1px; border-radius:8px; color:var(--ink); font-size:14px}
+    .bubble-npc{background:#0e1828; border:1px solid var(--edge2); color:var(--ink2); border-radius:12px 12px 12px 3px}
+    .bubble-me{background:rgba(63,214,168,.10); border:1px solid rgba(63,214,168,.3); color:#a9f4dd; border-radius:12px 12px 3px 12px}
+    .npc-name{color:var(--purple); font-size:10px}
+    .feedback-bar.ok{background:rgba(63,214,168,.08); border:1px solid rgba(63,214,168,.28); color:#a9f4dd; border-radius:11px}
+    .feedback-bar.bad{background:rgba(255,107,115,.07); border:1px solid rgba(255,107,115,.24); color:#ffb9bd; border-radius:11px}
+    .fb-title{font-size:14px}
+    .fb-tip{font-size:12px; color:inherit; opacity:.85}
+    .wrong-card{background:#0e1828; border:1px solid rgba(255,107,115,.28); border-radius:12px}
+    .wc-head{color:#ff9aa0; font-size:13.5px}
+    .wc-why{background:rgba(255,107,115,.08); color:#ffc4c7; font-size:11.5px; border-radius:7px}
+    .wc-word{color:var(--ink); font-size:18px}
+    .wc-read{color:var(--cy)}
+    .wc-mean{color:var(--ink2)}
+    .wc-label{color:var(--ink3)}
+    .wc-uses{color:var(--ink2); font-size:11.5px}
+    .wc-tip{background:rgba(217,178,105,.08); color:#e8cf9d; border:1px solid rgba(217,178,105,.16)}
+    .wc-next{background:rgba(95,214,230,.07); color:var(--cy); border:1px solid rgba(95,214,230,.18)}
+    .speak-box{background:linear-gradient(180deg, rgba(169,140,255,.08), rgba(255,255,255,.01)), #0e1828; border-color:rgba(169,140,255,.28)}
+    .speak-tag{color:#c9b6ff}
+    .speak-jp{color:var(--ink)}
+    .speak-read{color:var(--cy)}
+    .mic-btn{background:rgba(169,140,255,.16); border:1px solid rgba(169,140,255,.5); color:#d8ccff; border-radius:8px}
+    .mic-status{color:var(--ink3)}
+    .hint-btn{border:1px dashed rgba(95,214,230,.35); background:rgba(95,214,230,.05); color:#9deef6; border-radius:8px; font-size:11.5px}
+    .hint-btn.open{border-style:solid; background:rgba(95,214,230,.10)}
+    .hint-body{border-color:rgba(95,214,230,.3); color:var(--ink2); border-radius:8px}
+    .hint-glyph{color:var(--ink)}
+    .hint-read{color:var(--cy)}
+    .hint-kr{color:var(--ink3)}
+    .hint-wrap.hint-alert .hint-btn{border-color:rgba(240,169,74,.6); background:rgba(240,169,74,.08); color:#f4c078}
+    .primary-btn{
+      background:linear-gradient(180deg,#e6c17b,#c69a4f); color:#11161f; border:none; border-bottom:2px solid #8a6a2f;
+      border-radius:10px; font-size:14px; font-weight:800; letter-spacing:.01em; padding:13px;
+      box-shadow:0 8px 22px rgba(217,178,105,.16), inset 0 1px 0 rgba(255,255,255,.4);
+    }
+    .primary-btn:disabled{background:#1b2839; color:#5b6f8c; border-bottom-color:#16223a; box-shadow:none}
+    .primary-btn.blue{background:linear-gradient(180deg, rgba(95,214,230,.18), rgba(95,214,230,.06)); color:var(--cy2); border:1px solid rgba(95,214,230,.42); border-bottom:2px solid rgba(95,214,230,.28); box-shadow:none}
+    .primary-btn.purple{background:linear-gradient(180deg, rgba(169,140,255,.22), rgba(169,140,255,.07)); color:#d8ccff; border:1px solid rgba(169,140,255,.45); border-bottom:2px solid rgba(169,140,255,.3); box-shadow:none}
+    .primary-btn.red{background:linear-gradient(180deg, rgba(255,107,115,.2), rgba(255,107,115,.06)); color:#ffc4c7; border:1px solid rgba(255,107,115,.45); border-bottom:2px solid rgba(255,107,115,.3); box-shadow:none}
+    .link-dashed{color:var(--ink3)}
+
+    /* ---------- 단어장 ---------- */
+    .filter-chip{border:1px solid var(--edge2); background:rgba(255,255,255,.03); color:var(--ink3); font-size:11px; border-radius:5px}
+    .filter-chip.active{background:rgba(95,214,230,.14); border-color:rgba(95,214,230,.45); color:var(--cy)}
+    .phrase-card{border-radius:11px; padding:11px 12px}
+    .phrase-unit{color:var(--ink3); font-size:9.5px; letter-spacing:.06em}
+    .phrase-kr{color:var(--ink); font-size:14px}
+    .phrase-jp{color:var(--ink2); font-size:15px}
+    .phrase-read{color:var(--cy); font-size:13px}
+    .phrase-tip{color:var(--ink3); font-size:11px}
+    .empty-box{color:var(--ink3)}
+
+    /* ---------- 결과 ---------- */
+    .result-box h2{font-size:20px; letter-spacing:-.02em}
+    .result-emoji{font-size:46px}
+    .result-stars{color:var(--gold); text-shadow:0 0 18px rgba(217,178,105,.35)}
+    .result-msg{color:var(--ink3); font-size:12px}
+    .kpi{border-radius:9px; padding:9px 3px; border:1px solid var(--edge); background:rgba(255,255,255,.03)}
+    .kpi b{color:var(--ink); font-size:16px}
+    .kpi span{color:var(--ink3); font-size:9.5px}
+    .unit-clear{border:1px solid rgba(217,178,105,.4); background:rgba(217,178,105,.10); color:#e8cf9d; border-radius:9px; font-size:12.5px}
+    .survival-head{color:var(--ink); font-size:12px}
+    .sv-row{color:var(--ink2); font-size:11px}
+    .sv-row.hl{background:rgba(95,214,230,.09); color:var(--ink); border-radius:5px}
+    .sv-acc{color:var(--ink3)}
+    .survival-note{color:var(--ink3); font-size:9.5px}
+    .tomorrow{border:1px dashed rgba(95,214,230,.25); background:rgba(95,214,230,.035); border-radius:11px}
+    .tomorrow h4{color:var(--ink2)}
+    .tm-row{border-top:1px dashed rgba(255,255,255,.07); color:var(--ink2)}
+    .tm-when{color:var(--cy)}
+
+    /* ---------- 모달 ---------- */
+    .modal-backdrop{background:rgba(3,7,13,.78); backdrop-filter:blur(4px)}
+    .modal-card{
+      background:
+        radial-gradient(120% 70% at 50% 0%, rgba(95,214,230,.08), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)), #0b1422;
+      border:1px solid var(--edge2); border-radius:16px 16px 0 0;
+      box-shadow:0 -20px 60px rgba(0,0,0,.6); padding:16px 14px 24px;
+    }
+    @media (min-width:560px){ .modal-card{border-radius:16px} }
+    .modal-head h3{font-size:15px; letter-spacing:-.01em}
+    .modal-x{background:rgba(255,255,255,.06); color:var(--ink3); border:1px solid var(--edge); width:28px; height:28px; font-size:13px}
+    .modal-sub{color:var(--ink3); font-size:11px}
+    .field-label{color:var(--ink3); font-size:10.5px; letter-spacing:.06em; margin:12px 0 6px; text-transform:uppercase}
+    .text-input{background:rgba(255,255,255,.04); border:1px solid var(--edge2); color:var(--ink); border-radius:10px; font-size:14px}
+    .text-input:focus{border-color:rgba(95,214,230,.6)}
+    .preset-btn{background:rgba(255,255,255,.04); border:1px solid var(--edge2); color:var(--ink2); border-radius:5px; font-size:11px}
+    .emoji-btn{background:rgba(255,255,255,.04); border:1px solid var(--edge2); border-radius:9px}
+    .emoji-btn.sel{border-color:rgba(95,214,230,.6); background:rgba(95,214,230,.10)}
+    .toast{background:#101a2b; border:1px solid var(--edge2); color:var(--ink); box-shadow:0 12px 30px rgba(0,0,0,.5); font-size:12px; border-radius:8px}
+
+    /* ---------- 출석/도감/보상 ---------- */
+    .attend-strip{gap:4px}
+    .stamp-dot{background:rgba(255,255,255,.03); border:1px dashed var(--edge2); color:#42566f; border-radius:7px}
+    .stamp-dot.on{border-style:solid; border-color:rgba(63,214,168,.5); background:rgba(63,214,168,.12); color:#7ff0cd}
+    .stamp-dot.today{border-color:rgba(217,178,105,.6); background:rgba(217,178,105,.10); box-shadow:0 0 0 2px rgba(217,178,105,.16)}
+    .stamp-dot.gift{border-color:rgba(217,178,105,.4); background:rgba(217,178,105,.07)}
+    .stamp-day{color:var(--ink3); font-size:9px}
+    .attend-meta{color:var(--ink3); font-size:10.5px; border:0; background:transparent; padding:0}
+    .attend-meta .tk{background:rgba(95,214,230,.08); color:var(--cy); border:1px solid rgba(95,214,230,.2); border-radius:4px}
+    .week-box-ready{border:1px dashed rgba(217,178,105,.45); background:rgba(217,178,105,.06); border-radius:11px}
+    .week-box-ready b{color:var(--gold)}
+    .wc-opt{border-radius:11px; border:1px solid var(--edge2); background:rgba(255,255,255,.03)}
+    .wc-opt b{color:var(--ink)}
+    .wc-opt span{color:var(--ink3)}
+    .dex-grid{grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px}
+    .dex-card{border-radius:9px; border:1px solid var(--edge); background:rgba(255,255,255,.025); padding:6px 5px; color:var(--ink2)}
+    .dex-card.own{border-color:rgba(95,214,230,.22); background:rgba(95,214,230,.035)}
+    .dex-card.lock{opacity:.42; filter:saturate(.4)}
+    .dex-card .dc-name{font-size:10px; color:var(--ink); font-weight:700}
+    .dex-card .dc-sub{font-size:8px; color:var(--ink3)}
+    .dex-tools{border:1px solid var(--edge); background:rgba(255,255,255,.03); border-radius:9px; color:var(--ink3); font-size:10.5px}
+    .dex-card.holo{grid-column:1/-1; border-radius:10px}
+    .reward-pop{background:rgba(3,7,13,.82); backdrop-filter:blur(5px)}
+    .reward-card{
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(217,178,105,.14), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.012)), #0d1727;
+      border:1px solid rgba(217,178,105,.3); border-radius:16px; color:var(--ink);
+      box-shadow:0 24px 60px rgba(0,0,0,.6);
+    }
+    .reward-title{color:var(--ink); font-size:17px}
+    .reward-sub{color:var(--ink3)}
+    .reward-chip{background:rgba(63,214,168,.09); border:1px solid rgba(63,214,168,.28); color:#8df0d3; border-radius:4px; font-size:11px}
+    .rt-node{background:rgba(255,255,255,.04); color:var(--ink3)}
+    .rt-line{border-top-color:var(--edge2)}
+    .char-btn{background:rgba(255,255,255,.03); border:1px solid var(--edge2); border-radius:9px; color:var(--ink2)}
+    .char-btn.sel{border-color:rgba(95,214,230,.55); background:rgba(95,214,230,.09)}
+    .frame-item{background:rgba(255,255,255,.03); border:1px solid var(--edge)}
+    .frame-item.equipped{border-color:rgba(63,214,168,.45); background:rgba(63,214,168,.05)}
+    .frame-item .fi-name{color:var(--ink)}
+    .frame-item .fi-cost{color:var(--ink3)}
+    .title-chip{background:rgba(255,255,255,.03); border:1px solid var(--edge2); color:var(--ink3); border-radius:5px}
+    .title-chip.sel{border-color:rgba(169,140,255,.55); background:rgba(169,140,255,.10); color:#c9b6ff}
+    .avatar{border-color:#2b3d5a; background:#101a2b}
+    .avatar.fr-basic{border-color:#31445f; box-shadow:0 0 0 2px rgba(255,255,255,.04)}
+    .avatar.fr-sakura{border-color:#a66b8a; box-shadow:0 0 0 2px rgba(255,143,177,.18)}
+    .avatar.fr-gold{border-color:var(--gold); box-shadow:0 0 0 2px rgba(217,178,105,.2), 0 0 14px rgba(217,178,105,.25); background:#1a1a12}
+    .avatar.fr-neon{border-color:var(--cy); box-shadow:0 0 0 2px rgba(95,214,230,.2), 0 0 16px rgba(95,214,230,.3); background:#0c1c22}
+    .pstat{background:rgba(255,255,255,.03); border:1px solid var(--edge); border-radius:11px}
+    .pstat-lv{background:rgba(95,214,230,.08); color:var(--cy); border:1px solid rgba(95,214,230,.2); border-radius:4px}
+    .pstat-grid div{background:rgba(255,255,255,.03); color:var(--ink3); font-size:10.5px}
+    .pstat-grid b{color:var(--ink)}
+    .stats-total{background:rgba(255,255,255,.03); color:var(--ink3)}
+    .import-preview{background:rgba(95,214,230,.06); color:var(--cy2); border:1px solid rgba(95,214,230,.2)}
+    .backup-box{border:1px solid var(--edge); background:rgba(255,255,255,.03); border-radius:11px}
+    .backup-box .bk-title{color:var(--ink2)}
+    .backup-box .bk-sub{color:var(--ink3)}
+    .kids-hero2{background:linear-gradient(135deg, rgba(217,178,105,.12), rgba(255,255,255,.012)), #0d1727; border:1px solid rgba(217,178,105,.25); border-radius:12px}
+    .kids-hero2 h2{color:var(--ink); font-size:17px}
+    .kids-hero2 p{color:var(--ink3)}
+    .lv-card{background:rgba(255,255,255,.03); border:1px solid var(--edge2); border-radius:10px; color:var(--ink)}
+    .lv-card.done{border-color:rgba(217,178,105,.35); background:rgba(217,178,105,.04)}
+    .lv-no{background:rgba(217,178,105,.08); border:1px solid rgba(217,178,105,.2); border-radius:9px}
+    .lv-title{color:var(--ink); font-size:13px}
+    .lv-sub{color:var(--ink3)}
+    .lv-stars{color:var(--gold)}
+    .hira-preview{background:rgba(255,255,255,.03); border:1px solid var(--edge); border-radius:11px}
+    .hira-char{background:rgba(255,255,255,.04); border:1px solid var(--edge2); color:var(--ink2); border-radius:6px}
+    .hira-char.got{background:rgba(63,214,168,.10); border-color:rgba(63,214,168,.3); color:#8df0d3}
+    .preview-card{background:linear-gradient(180deg, rgba(63,214,168,.06), rgba(255,255,255,.012)), #0d1727; border-color:rgba(63,214,168,.22); border-radius:13px}
+    .preview-head h2{color:var(--ink); font-size:16px}
+    .preview-clock{background:rgba(63,214,168,.08); border:1px solid rgba(63,214,168,.25); color:#8df0d3; border-radius:4px}
+    .preview-sub{color:var(--ink3)}
+    .preview-tile{background:rgba(255,255,255,.035); border:1px solid var(--edge2); border-radius:9px; color:var(--ink)}
+    .preview-tile .pr{color:var(--cy)}
+    .preview-tile .pk{color:var(--ink3)}
+
+    /* ================= 신규 : 지휘관 · 카드 ================= */
+    .grade-common{--gc:#8fa3bf; --gc2:#c9d7e8}
+    .grade-rare{--gc:#5ba8ff; --gc2:#a8d3ff}
+    .grade-epic{--gc:#a98cff; --gc2:#d8ccff}
+    .grade-legendary{--gc:#d9b269; --gc2:#f6e2b6}
+    .grade-mythic{--gc:#ff7a6b; --gc2:#ffc0a8}
+    .grade-secret{--gc:#63f0cf; --gc2:#c6fff4}
+    .g-tag{font-size:8.5px; font-weight:800; letter-spacing:.10em; padding:1px 5px; border-radius:3px;
+      color:var(--gc); border:1px solid color-mix(in srgb, var(--gc) 40%, transparent);
+      background:color-mix(in srgb, var(--gc) 10%, transparent); white-space:nowrap}
+
+    .cmd-hero{
+      position:relative; border:1px solid var(--edge2); border-radius:14px; overflow:hidden;
+      margin-bottom:12px; background:#0b1422; box-shadow:var(--shadow);
+    }
+    .cmd-bg{position:absolute; inset:0; opacity:.9}
+    .cmd-bg svg{width:100%; height:100%; display:block}
+    .cmd-veil{position:absolute; inset:0; background:linear-gradient(90deg, rgba(7,12,21,.30) 0%, rgba(7,12,21,.68) 55%, rgba(7,12,21,.92) 100%)}
+    .cmd-body{position:relative; z-index:1; display:flex; gap:11px; padding:12px; align-items:center}
+    .cmd-portrait{width:86px; height:104px; flex-shrink:0; position:relative}
+    .cmd-info{flex:1; min-width:0}
+    .cmd-kicker{font-size:8.5px; letter-spacing:.16em; color:var(--cy); font-weight:800}
+    .cmd-name{font-size:17px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.25; margin-top:2px}
+    .cmd-sub{font-size:10px; color:var(--ink3); margin-top:3px}
+    .cmd-meta{display:flex; gap:4px; flex-wrap:wrap; margin-top:7px}
+    .cmd-lv{font-size:9.5px; color:var(--ink2); border:1px solid var(--edge2); background:rgba(255,255,255,.04); border-radius:3px; padding:2px 5px}
+    .pet-mini{position:absolute; right:-6px; bottom:-4px; width:38px; height:38px; border-radius:50%;
+      border:1px solid var(--edge2); background:#0d1727; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.5)}
+    .cmd-quote{font-size:11px; color:var(--ink2); margin-top:7px; line-height:1.45; border-left:2px solid rgba(95,214,230,.35); padding-left:7px}
+    .wallet{display:flex; gap:5px; flex-wrap:wrap; margin-top:8px}
+    .wchip{font-size:10px; color:var(--ink2); background:rgba(255,255,255,.04); border:1px solid var(--edge); border-radius:4px; padding:2px 6px}
+    .wchip b{color:var(--ink); font-weight:800}
+    .wchip.gold{border-color:rgba(217,178,105,.3); color:var(--gold)}
+    .wchip.gold b{color:var(--gold)}
+    .wchip.gem{border-color:rgba(95,214,230,.3); color:var(--cy)}
+    .wchip.gem b{color:var(--cy)}
+    .empty-hero{padding:18px 14px; text-align:center; border:1px dashed var(--edge2); border-radius:12px; margin-bottom:12px; background:rgba(255,255,255,.025)}
+    .empty-hero b{display:block; color:var(--ink); font-size:13px; margin-bottom:4px}
+    .empty-hero span{color:var(--ink3); font-size:11px}
+    .empty-hero .mini-btn{margin-top:9px}
+
+    .card-art{position:relative; width:100%; aspect-ratio:3/4; border-radius:10px; overflow:hidden;
+      border:1px solid color-mix(in srgb, var(--gc,#2b3d5a) 55%, #0b1422);
+      background:#0a1320; box-shadow:inset 0 0 0 1px rgba(255,255,255,.045), 0 6px 16px rgba(0,0,0,.35)}
+    .card-art .ca-bg{position:absolute; inset:0}
+    .card-art .ca-bg svg{width:100%; height:100%; display:block}
+    .card-art .ca-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,12,21,0) 28%, rgba(7,12,21,.55) 66%, rgba(7,12,21,.94) 100%)}
+    .card-art .ca-emblem{position:absolute; left:50%; top:40%; transform:translate(-50%,-50%); width:64%; height:52%; display:flex; align-items:center; justify-content:center}
+    .card-art .ca-emblem svg{width:100%; height:100%; filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+    .card-art img.ca-img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center bottom; padding:6px 4px 0}
+    .card-art .ca-nameplate{position:absolute; left:0; right:0; bottom:0; padding:6px 7px 7px; z-index:2}
+    .card-art .ca-name{font-size:10.5px; font-weight:800; color:#f2f6ff; letter-spacing:-.01em; line-height:1.25; text-shadow:0 2px 6px rgba(0,0,0,.8)}
+    .card-art .ca-sub{font-size:8px; color:rgba(201,215,235,.75); margin-top:1px; letter-spacing:.02em}
+    .card-art .ca-grade{position:absolute; left:5px; top:5px; z-index:2}
+    .card-art .ca-count{position:absolute; right:5px; top:5px; z-index:2; font-size:8px; font-weight:800; color:#0a0f18;
+      background:linear-gradient(180deg,#e6c17b,#c69a4f); border-radius:3px; padding:1px 4px}
+    .card-art .ca-lock{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:20px;
+      color:rgba(200,215,235,.35); background:rgba(6,10,18,.55); z-index:3}
+    .card-art.secret{box-shadow:0 0 0 1px rgba(99,240,207,.35), 0 0 22px rgba(99,240,207,.18)}
+    .card-art.legendary{box-shadow:0 0 0 1px rgba(217,178,105,.3), 0 0 20px rgba(217,178,105,.14)}
+    .card-art.mythic{box-shadow:0 0 0 1px rgba(255,122,107,.32), 0 0 22px rgba(255,122,107,.16)}
+
+    .faction-badge{display:inline-flex; align-items:center; gap:3px; font-size:9px; letter-spacing:.05em;
+      color:var(--fc,#9fb4d0); border:1px solid color-mix(in srgb, var(--fc,#9fb4d0) 34%, transparent);
+      background:color-mix(in srgb, var(--fc,#9fb4d0) 9%, transparent); border-radius:3px; padding:2px 5px; white-space:nowrap}
+    .faction-badge i{width:5px; height:5px; border-radius:1px; background:var(--fc); display:inline-block; font-style:normal}
+
+    /* 도감 그리드 */
+    .codex-filter{display:flex; flex-wrap:wrap; gap:5px; padding-bottom:6px; margin-bottom:2px}
+    .codex-filter::-webkit-scrollbar{display:none}
+    .cf-btn{flex:0 0 auto; border:1px solid var(--edge2); background:rgba(255,255,255,.03); color:var(--ink3);
+      border-radius:4px; font-size:10.5px; font-weight:700; padding:5px 8px; letter-spacing:.02em}
+    .cf-btn.on{color:var(--cy); border-color:rgba(95,214,230,.5); background:rgba(95,214,230,.10)}
+    .codex-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px}
+    .codex-count{font-size:10px; color:var(--ink3); display:flex; justify-content:space-between; margin:2px 0 8px}
+    .codex-count b{color:var(--ink2)}
+
+    /* 상점 */
+    .shop-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+    .shop-title{font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+    .shop-title small{display:block; font-size:9.5px; color:var(--ink3); font-weight:600; letter-spacing:.04em; margin-top:2px}
+    .shop-tabs{display:flex; gap:5px; overflow-x:auto; scrollbar-width:none; margin-bottom:11px}
+    .shop-tabs::-webkit-scrollbar{display:none}
+    .shop-tab{flex:0 0 auto; border:1px solid var(--edge2); background:rgba(255,255,255,.03); color:var(--ink3);
+      border-radius:4px; font-size:11px; font-weight:700; padding:6px 10px}
+    .shop-tab.on{color:#0d1119; background:linear-gradient(180deg,#e6c17b,#c69a4f); border-color:#c69a4f}
+    .shop-item{display:flex; align-items:center; gap:10px; padding:10px; border:1px solid var(--edge);
+      border-radius:9px; background:rgba(255,255,255,.028); margin-bottom:6px}
+    .si-icon{width:34px; height:34px; flex-shrink:0; border-radius:7px; display:flex; align-items:center; justify-content:center;
+      font-size:17px; background:rgba(255,255,255,.045); border:1px solid var(--edge2)}
+    .si-main{flex:1; min-width:0}
+    .si-name{font-size:12px; font-weight:800; color:var(--ink); line-height:1.3}
+    .si-desc{font-size:10px; color:var(--ink3); line-height:1.4; margin-top:2px}
+    .si-price{flex-shrink:0; font-size:11px; font-weight:800; color:var(--ink2); border:1px solid var(--edge2);
+      background:rgba(255,255,255,.045); border-radius:4px; padding:5px 8px; white-space:nowrap}
+    .si-price.gold{color:var(--gold); border-color:rgba(217,178,105,.35); background:rgba(217,178,105,.08)}
+    .si-price.gem{color:var(--cy); border-color:rgba(95,214,230,.35); background:rgba(95,214,230,.08)}
+    .si-price.disabled{opacity:.4}
+
+    /* 소환 */
+    .pack-card{border:1px solid var(--edge2); border-radius:11px; padding:12px; margin-bottom:8px;
+      background:linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.012)), #0d1727; position:relative; overflow:hidden}
+    .pack-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--pc,var(--cy))}
+    .pack-top{display:flex; align-items:center; gap:9px}
+    .pack-emblem{width:42px; height:42px; flex-shrink:0; border-radius:8px; overflow:hidden; border:1px solid var(--edge2); background:#0a1320}
+    .pack-name{font-size:13px; font-weight:800; color:var(--ink)}
+    .pack-sub{font-size:10px; color:var(--ink3); margin-top:2px; line-height:1.4}
+    .pack-rates{display:flex; gap:3px; flex-wrap:wrap; margin-top:8px}
+    .rate-pill{font-size:8.5px; color:var(--ink3); border:1px solid var(--edge); border-radius:3px; padding:1px 4px}
+    .pack-foot{display:flex; gap:6px; margin-top:9px}
+    .pack-foot button{flex:1; border-radius:6px; font-size:11.5px; font-weight:800; padding:9px 6px; border:1px solid var(--edge2);
+      background:rgba(255,255,255,.05); color:var(--ink2)}
+    .pack-foot button.pull{background:linear-gradient(180deg,#e6c17b,#c69a4f); color:#11161f; border-color:#c69a4f}
+    .pack-foot button.pull:disabled{background:#1b2839; color:#5b6f8c; border-color:#16223a}
+    .pack-foot button.ticket{border-color:rgba(95,214,230,.4); color:var(--cy); background:rgba(95,214,230,.07)}
+    .free-banner{display:flex; align-items:center; gap:9px; padding:10px 11px; border-radius:9px; margin-bottom:10px;
+      border:1px solid rgba(63,214,168,.32); background:linear-gradient(135deg, rgba(63,214,168,.11), rgba(255,255,255,.01))}
+    .free-banner b{font-size:12px; color:#8df0d3}
+    .free-banner span{font-size:10px; color:var(--ink3); display:block; margin-top:1px}
+    .free-banner button{margin-left:auto; border:1px solid rgba(63,214,168,.45); background:rgba(63,214,168,.14);
+      color:#a9f4dd; font-size:11px; font-weight:800; border-radius:5px; padding:7px 10px}
+
+    .pull-wrap{display:grid; grid-template-columns:repeat(auto-fit,minmax(84px,1fr)); gap:8px; margin:10px 0}
+    .pull-wrap.one{grid-template-columns:1fr; max-width:210px; margin:10px auto}
+    .pcard{position:relative; border:1px solid var(--edge2); border-radius:9px; padding:6px; text-align:center;
+      background:rgba(255,255,255,.03); animation:cardIn .35s both}
+    .pcard .pc-art{aspect-ratio:1/1; border-radius:6px; overflow:hidden; position:relative; background:#0a1320}
+    .pcard .pc-n{font-size:10px; font-weight:800; color:var(--ink); margin-top:4px; line-height:1.2}
+    .pcard .pc-tier{font-size:8px; font-weight:800; letter-spacing:.06em; margin-top:1px}
+    .pcard .pc-new{position:absolute; left:4px; top:4px; font-size:7.5px; font-weight:900; color:#0a0f18;
+      background:linear-gradient(180deg,#7ff0cd,#3fd6a8); border-radius:2px; padding:1px 3px; z-index:2}
+    .pcard .pc-dup{position:absolute; right:4px; top:4px; font-size:7.5px; font-weight:900; color:#0a0f18;
+      background:linear-gradient(180deg,#e6c17b,#c69a4f); border-radius:2px; padding:1px 3px; z-index:2}
+    @keyframes cardIn{from{opacity:0; transform:translateY(10px) scale(.96)} to{opacity:1; transform:none}}
+
+    /* 카드 상세 */
+    .card-modal-grid{display:grid; grid-template-columns:132px 1fr; gap:12px; align-items:start}
+    .card-big .card-art{aspect-ratio:3/4.1}
+    .cm-kicker{font-size:8.5px; letter-spacing:.16em; color:var(--ink3); font-weight:800}
+    .cm-name{font-size:19px; font-weight:800; color:var(--ink); letter-spacing:-.02em; margin:2px 0 1px; line-height:1.2}
+    .cm-en{font-size:10px; color:var(--ink3); letter-spacing:.02em}
+    .cm-tags{display:flex; gap:4px; flex-wrap:wrap; margin-top:7px}
+    .cm-role{font-size:10.5px; color:var(--ink2); border:1px solid var(--edge2); border-radius:3px; padding:2px 5px}
+    .cm-stats{margin-top:10px}
+    .stat-row{display:flex; align-items:center; gap:7px; font-size:9.5px; color:var(--ink3); margin-bottom:4px}
+    .stat-row .sl{width:34px; flex-shrink:0; letter-spacing:.04em}
+    .stat-bar{flex:1; height:4px; background:rgba(255,255,255,.08); border-radius:2px; overflow:hidden}
+    .stat-bar i{display:block; height:100%; border-radius:2px; background:linear-gradient(90deg,#2f7fd0,var(--cy))}
+    .stat-row b{width:20px; text-align:right; color:var(--ink2); font-size:9.5px}
+    .cm-block{margin-top:11px; padding-top:10px; border-top:1px solid var(--edge)}
+    .cm-block .bl{font-size:8.5px; letter-spacing:.12em; color:var(--ink3); font-weight:800}
+    .cm-block .bt{font-size:11.5px; color:var(--ink2); line-height:1.5; margin-top:3px}
+    .skill-line{display:flex; gap:7px; align-items:flex-start; margin-top:5px}
+    .skill-ico{width:22px; height:22px; flex-shrink:0; border-radius:4px; border:1px solid rgba(217,178,105,.3);
+      background:rgba(217,178,105,.08); color:var(--gold); display:flex; align-items:center; justify-content:center; font-size:11px}
+    .skill-name{font-size:11.5px; font-weight:800; color:var(--ink)}
+    .skill-desc{font-size:10px; color:var(--ink3); line-height:1.4}
+    .cm-actions{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:12px}
+    .cm-actions button{padding:10px 6px; border-radius:7px; font-size:11px; font-weight:800; border:1px solid var(--edge2);
+      background:rgba(255,255,255,.05); color:var(--ink2)}
+    .cm-actions button.gold{background:linear-gradient(180deg,#e6c17b,#c69a4f); color:#11161f; border-color:#c69a4f}
+    .cm-actions button.on{border-color:rgba(63,214,168,.5); color:#8df0d3; background:rgba(63,214,168,.08)}
+    .cm-actions button:disabled{opacity:.4}
+    .cm-actions .wide{grid-column:1/-1}
+
+    /* 배경 선택 */
+    .bg-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px}
+    .bg-tile{position:relative; border:1px solid var(--edge); border-radius:8px; overflow:hidden; aspect-ratio:16/9; background:#0a1320}
+    .bg-tile svg{width:100%; height:100%; display:block}
+    .bg-tile .bt-veil{position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,12,21,.05), rgba(7,12,21,.85))}
+    .bg-tile .bt-n{position:absolute; left:6px; right:6px; bottom:5px; font-size:9.5px; font-weight:800; color:var(--ink); text-shadow:0 2px 6px #000}
+    .bg-tile.on{border-color:rgba(95,214,230,.6); box-shadow:0 0 0 1px rgba(95,214,230,.25)}
+    .bg-tile.locked{opacity:.55}
+    .bg-tile .bt-lock{position:absolute; right:5px; top:5px; font-size:9px; color:var(--ink3)}
+
+    /* 지휘관 스트립 (퀴즈 상단) */
+    .leader-strip{display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:9px; margin-bottom:10px;
+      border:1px solid var(--edge); background:linear-gradient(90deg, rgba(95,214,230,.07), rgba(255,255,255,.012)); position:relative; overflow:hidden}
+    .leader-strip .ls-portrait{width:40px; height:46px; flex-shrink:0; border-radius:6px; overflow:hidden; border:1px solid var(--edge2)}
+    .leader-strip .ls-name{font-size:11px; font-weight:800; color:var(--ink)}
+    .leader-strip .ls-line{font-size:10px; color:var(--ink3); line-height:1.35; margin-top:1px}
+    .leader-strip .pet-mini{position:static; width:30px; height:30px; margin-left:auto; flex-shrink:0}
+    .partner-hint{display:flex; align-items:center; gap:6px; margin:8px 0 2px; font-size:10.5px; color:var(--ink3)}
+    .partner-hint button{border:1px solid rgba(217,178,105,.4); background:rgba(217,178,105,.08); color:var(--gold);
+      border-radius:4px; padding:6px 9px; font-size:10.5px; font-weight:800}
+    .partner-hint button:disabled{opacity:.4}
+    .opt-btn.gone{opacity:.18; pointer-events:none; text-decoration:line-through}
+    .coach-lead{display:flex; gap:8px; align-items:flex-start; margin-top:8px; padding:9px 10px;
+      border-left:2px solid var(--gc,var(--cy)); background:rgba(255,255,255,.03); border-radius:0 7px 7px 0}
+    .coach-lead .cl-name{font-size:9.5px; letter-spacing:.06em; color:var(--gc,var(--cy)); font-weight:800}
+    .coach-lead .cl-text{font-size:11.5px; color:var(--ink2); line-height:1.45; margin-top:2px}
+
+    /* 토스트/기타 */
+    .tabpage{display:none}
+    .tabpage.on{display:block; animation:fadeTab .2s ease}
+    @keyframes fadeTab{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+    .section-label{font-size:9px; letter-spacing:.16em; color:var(--ink3); font-weight:800; margin:14px 0 7px}
+    .empty-note{padding:16px; text-align:center; color:var(--ink3); font-size:11.5px; border:1px dashed var(--edge2); border-radius:10px; line-height:1.6}
+    .hidden{display:none !important}
+
+    /* 아이콘 엠블럼 (플레이스홀더) */
+    .sig{display:block}
+    .sig .s-bg{opacity:.9}
+    .sig .s-mark{opacity:.9}
+    @media (max-width:380px){
+      .codex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .cmd-portrait{width:74px; height:90px}
+      .card-modal-grid{grid-template-columns:118px 1fr}
+    }
+
+
+    /* ---- v5.1 레이아웃/디테일 보정 ---- */
+    header.topbar .brand .txt{display:inline-block !important; font-size:12.5px; white-space:nowrap}
+    .tabs{
+      position:sticky; top:49px; z-index:26;
+      background:linear-gradient(180deg, rgba(7,12,21,.97), rgba(7,12,21,.88));
+      backdrop-filter:blur(14px); margin:0 -14px 10px; padding:0 10px;
+      border-bottom:1px solid var(--edge);
+    }
+    .tab-btn{font-size:11px; padding:10px 5px; flex:1 0 auto; text-align:center}
+    .modal-h{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px}
+    .cmd-portrait{width:82px; height:104px}
+    .cmd-name{font-size:16px}
+    .cmd-quote{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+    .card-art .ca-nameplate.compact .ca-sub{display:none}
+    .card-art.bare .ca-nameplate, .card-art.bare .ca-grade, .card-art.bare .ca-count{display:none}
+    .pet-mini .card-art{border-radius:50%}
+    .leader-strip .ls-portrait .card-art{border-radius:6px}
+    .pcard .pc-art .card-art{border-radius:5px}
+    .hud-chips{gap:2px}
+    .hud-chip{font-size:9.5px; padding:2px 5px}
+    .hud-chip b{font-size:10.5px}
+    .free-banner button:disabled{opacity:.35}
+    @media (max-width:400px){
+      .brand .txt{display:inline-block}
+      .brand .ver{margin-left:0}
+      .stat-pill{padding:5px 5px}
+    }
+
+
+    /* ---- v5.2 대비/정렬 보정 ---- */
+    .sec-title{justify-content:flex-start; gap:8px}
+    .sec-title > .mini-btn{margin-left:auto}
+    .tabs{gap:0}
+    .tab-btn{flex:1 1 0; min-width:0; font-size:10.5px; padding:10px 2px; letter-spacing:-.03em; overflow:hidden; text-overflow:clip}
+    .tab-btn span{font-size:10px; color:var(--cy)}
+    .ca-bg svg{filter:brightness(1.32) saturate(1.08) contrast(1.03)}
+    .cmd-bg svg{filter:brightness(1.18)}
+    .card-art .ca-shade{background:linear-gradient(180deg, rgba(7,12,21,0) 34%, rgba(7,12,21,.42) 68%, rgba(7,12,21,.90) 100%)}
+
+    .card-art .ca-emblem{z-index:0}
+    .card-art .ca-img{z-index:1}
+    .card-art .ca-nameplate,.card-art .ca-grade,.card-art .ca-count,.card-art .ca-lock{z-index:3}
+    .card-art .ca-shade{z-index:0}
+
+
+    .card-art .ca-img{inset:6px 4px 34px; width:calc(100% - 8px); height:calc(100% - 40px); object-fit:contain; object-position:center bottom; padding:0}
+    .card-art .ca-shade{z-index:2}
+    .card-art .ca-emblem{z-index:1; top:36%; height:46%}
+    .card-art .ca-grade{z-index:4}
+    .card-art .ca-count{z-index:4}
+    .card-art .ca-nameplate{z-index:4}
+
+
+    /* ---- v5.3 터치 타깃 (390px) ---- */
+    .shop-tab{padding:8px 12px; font-size:11.5px}
+    .cf-btn{padding:7px 10px; font-size:11px}
+    .si-price{padding:7px 10px; font-size:11px}
+    .mini-btn{padding:7px 10px; font-size:11.5px}
+    .filter-chip{padding:7px 11px}
+    .tab-btn{min-height:42px}
+    .cm-actions button{min-height:40px}
+    .modal-x{width:32px; height:32px}
+
+
+    /* ---- v5.4 아트 가독성 ---- */
+    .ca-bg svg{filter:brightness(1.62) saturate(1.12) contrast(1.02)}
+    .cmd-bg svg{filter:brightness(1.35)}
+    .card-art .ca-shade{background:linear-gradient(180deg, rgba(7,12,21,0) 42%, rgba(7,12,21,.28) 70%, rgba(7,12,21,.84) 100%)}
+    .card-art .ca-grade{left:7px; top:7px}
+    .card-art.legendary{box-shadow:inset 0 0 0 1px rgba(217,178,105,.32),0 0 16px rgba(217,178,105,.12)}
+    .card-art.mythic{box-shadow:inset 0 0 0 1px rgba(255,122,107,.34),0 0 16px rgba(255,122,107,.14)}
+
+
+    .bg-tile .ca-bg svg, .bg-tile > svg{filter:brightness(2.05) saturate(1.15)}
+    .bg-tile .bt-veil{background:linear-gradient(180deg, rgba(7,12,21,0) 34%, rgba(7,12,21,.08) 62%, rgba(7,12,21,.48) 100%)}
+    .bg-tile .bt-n{text-shadow:0 2px 8px #000,0 0 3px #000}
+
+
+    .coach-lead .cl-portrait{width:36px; height:44px; flex-shrink:0; border-radius:5px; overflow:hidden; border:1px solid var(--edge2); background:#0a1320}
+    .result-box .coach-lead{margin:2px 0 10px; text-align:left}
+    .card-art .ca-grade{left:8px; top:8px}
+
+
+    /* 카드 아트: 배경은 하단 파노라마, 상단은 진영 그라데이션 */
+    .card-art{background:radial-gradient(95% 70% at 50% 8%, color-mix(in srgb, var(--gc) 26%, transparent), transparent 62%), linear-gradient(180deg,#0e1a2b,#080f1a)}
+    .card-art .ca-bg{inset:auto 0 0 0; height:64%}
+    .card-art .ca-emblem{top:30%; height:44%}
+    .card-art .ca-shade{background:linear-gradient(180deg, rgba(7,12,21,.10) 0%, rgba(7,12,21,0) 46%, rgba(7,12,21,.30) 74%, rgba(7,12,21,.86) 100%)}
+
+
+    .bg-tile .bt-lock{background:rgba(6,10,18,.62); border:1px solid rgba(255,255,255,.08); padding:1px 4px; border-radius:3px; font-size:8.5px; font-weight:800; color:var(--ink2)}
+    .bg-tile .bt-n{font-size:10px}
+
   </style>
 </head>
 <body>
@@ -917,14 +1708,14 @@
   <header class="topbar">
     <div class="brand" onclick="goStart()" title="모드 선택으로">
       <a href="index.html" onclick="event.stopPropagation()" title="도구 모음으로">←</a>
-      <span class="txt">🇯🇵 일본어 듀오</span><span class="ver">v4.1</span>
+      <span class="txt">⚔️ 일본어 전술 RPG</span><span class="ver">V5.0</span>
     </div>
     <div class="stats">
       <div class="stat-pill clickable" id="soundToggleBtn" onclick="toggleSound()" title="효과음 켜기/끄기">🔊</div>
       <div class="stat-pill" title="연속 학습일">🔥 <span id="streakNum">0</span></div>
       <div class="stat-pill" title="누적 경험치">⚡ <span id="xpNum">0</span></div>
       <div class="stat-pill clickable" onclick="refillHeartsPrompt()" title="하트">❤️ <span id="heartNum">5</span></div>
-      <div class="stat-pill clickable" id="statsBtn" onclick="openStats()" title="부모 통계">👨‍👩‍👧</div>
+      <div class="stat-pill clickable" id="statsBtn" onclick="openStats()" title="학습 통계">📊</div>
     </div>
   </header>
 
@@ -936,6 +1727,7 @@
     </div>
     <div class="profile-bar" id="profileBar"></div>
     <div class="level-card" id="levelCard"></div>
+    <div id="startCmd"></div>
 
     <div class="review-bar" id="startReviewBar"></div>
 
@@ -948,22 +1740,22 @@
         <div class="mc-icon">🇯🇵</div>
         <div>
           <div class="mc-title">여행 일본어</div>
-          <div class="mc-sub">탐험 지도 RPG · 보스 스테이지 · 3성 도전 · 일일 미션 · 7일 출석판 · 도감</div>
-          <span class="mc-badge">Phase 3-A 일본어 학습 RPG</span>
+          <div class="mc-sub">스타·워크 지휘관 수집 · 전술 카드 소환 · 상점 · 건물 배경 · 3성 보스</div>
+          <span class="mc-badge">ADULT TACTICAL · V5</span>
         </div>
       </button>
       <button class="mode-card kids" onclick="openKids()">
         <div class="mc-icon">🎒</div>
         <div>
           <div class="mc-title">어린이 · 청소년 일본어</div>
-          <div class="mc-sub">LEVEL 1~10 전체 오픈 · 탐험 지도 · 중간/최종 보스 · 3성 별</div>
-          <span class="mc-badge">10레벨 전체 오픈</span>
+          <div class="mc-sub">LEVEL 1~10 전체 오픈 · 히라가나부터 회화까지 · 3성 별</div>
+          <span class="mc-badge">KIDS · 청소년</span>
         </div>
       </button>
     </div>
     <p class="home-hint">
-      👨‍👩‍👧 오른쪽 위 버튼을 누르면 우리 가족 학습 통계를 볼 수 있어요.<br>
-      학습 시간은 문제를 푸는 동안 자동으로 기록돼요.
+      지휘관 카드를 장착하면 정답 코칭·파트너 힌트가 열리고, 펫은 코인·XP·보호막 패시브를 줍니다.<br>
+      상점에서 카드팩·펫 알·건물 배경을 보급하세요.
     </p>
   </main>
 
@@ -971,14 +1763,19 @@
   <main id="screenHome" style="display:none;">
     <button class="link-btn" onclick="goStart()">← 모드 선택 · 프로필 바꾸기</button>
     <div id="gameHud"></div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('stages', this)">🗺 학습</button>
+      <button class="tab-btn" onclick="switchTab('gacha', this)">⚔️ 소환</button>
+      <button class="tab-btn" onclick="switchTab('shop', this)">🏪 상점</button>
+      <button class="tab-btn" onclick="switchTab('codex', this)">🗂 도감</button>
+      <button class="tab-btn" onclick="switchTab('roleplay', this)">💬 대화</button>
+      <button class="tab-btn" onclick="switchTab('review', this)">🔁 오답 <span id="wrongCount">0</span></button>
+      <button class="tab-btn" onclick="switchTab('book', this)">📖 단어</button>
+    </div>
+    <div id="stageTop">
+    <div id="cmdHero"></div>
     <div id="dailyMissions"></div>
     <div class="review-bar" id="homeReviewBar"></div>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('stages', this)">🎯 학습</button>
-      <button class="tab-btn" onclick="switchTab('roleplay', this)">💬 실전대화</button>
-      <button class="tab-btn" onclick="switchTab('review', this)">🔁 오답 (<span id="wrongCount">0</span>)</button>
-      <button class="tab-btn" onclick="switchTab('book', this)">📖 단어장</button>
-    </div>
     <div class="toggle-row">
       <span>한글 발음 표시 (히라가나 몰라도 OK!)</span>
       <label class="switch">
@@ -986,7 +1783,11 @@
         <span class="slider"></span>
       </label>
     </div>
+    </div><!-- /stageTop -->
     <div id="tabStages"></div>
+    <div id="tabGacha" style="display:none;"></div>
+    <div id="tabShop" style="display:none;"></div>
+    <div id="tabCodex" style="display:none;"></div>
     <div id="tabRoleplay" style="display:none;"></div>
     <div id="tabReview" style="display:none;"></div>
     <div id="tabBook" style="display:none;"></div>
@@ -1023,7 +1824,7 @@
 <div id="statsModal" class="modal-backdrop">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>👨‍👩‍👧 부모 통계</h3>
+      <h3>📊 학습 통계</h3>
       <button class="modal-x" onclick="closeStats()">✕</button>
     </div>
     <p class="modal-sub">이번 주 학습일 · 총 학습시간 · 정답률 · 새로 배운 단어 · 복습 완료율 · 취약 영역 · 연속 학습일만 간단히 보여드려요. 프로필별로 완전히 분리됩니다.</p>
@@ -1498,6 +2299,7 @@ function defaultProfileData() {
     stageStars: {},
     threeStarAwarded: [],
     daily: { date: '', items: [], reviews: 0, plays: 0, boxClaimed: false },
+    dailyFreePullDate: '',
     attend: { step: 0, lastDate: '', cycle: 1, tickets: 0, decayed: 0, pendingBox: false, history: [] },
     createdAt: Date.now(),
     updatedAt: Date.now()
@@ -1555,6 +2357,7 @@ function normalizeData(raw) {
     pendingBox: !!at.pendingBox,
     history: Array.isArray(at.history) ? at.history : []
   };
+  if (typeof normalizeExtra === 'function') normalizeExtra(out, raw);
   out.xp = Number(out.xp) || 0;
   out.hearts = (typeof out.hearts === 'number') ? out.hearts : 5;
   out.level = levelInfo(out.xp).lv;
@@ -1563,7 +2366,16 @@ function normalizeData(raw) {
 }
 
 function loadProfileData(id) {
-  return normalizeData(readJSON(DATA_PREFIX + id));
+  const raw = readJSON(DATA_PREFIX + id);
+  /* 미래 버전 세이브 보호: 더 높은 v는 덮어쓰지 않고 원본을 따로 보관 */
+  if (raw && Number(raw.v) > SAVE_VERSION) {
+    try { localStorage.setItem(SAVE_FUTURE_KEY, JSON.stringify(raw)); } catch (e) {}
+    futureLocked = true;
+    try { console.warn('[jp] 미래 버전 세이브 감지 — 읽기 전용 보호:', raw.v); } catch (e) {}
+    return normalizeData(raw);
+  }
+  futureLocked = false;
+  return normalizeData(raw);
 }
 
 function initProfiles() {
@@ -1622,6 +2434,10 @@ function initProfiles() {
 
 function saveP() {
   if (!P || !activeId) return;
+  if (futureLocked) {
+    try { toast('이 세이브는 더 새로운 버전이에요. 덮어쓰지 않고 보관만 했습니다.'); } catch (e) {}
+    return;
+  }
   P.level = levelInfo(P.xp).lv;
   P.wordCount = P.words.length;
   P.updatedAt = Date.now();
@@ -1854,6 +2670,7 @@ function goStart() {
   renderReviewBars();
   renderCoachPick();
   renderTopbar();
+  if (typeof renderCmdHero === 'function') renderCmdHero();
   showScreen('screenStart');
 }
 function openTravel() {
@@ -1924,11 +2741,16 @@ function renderLevelCard() {
 function switchTab(name, btn) {
   playTone('tap');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  $('tabStages').style.display = name === 'stages' ? 'block' : 'none';
-  $('tabRoleplay').style.display = name === 'roleplay' ? 'block' : 'none';
-  $('tabReview').style.display = name === 'review' ? 'block' : 'none';
-  $('tabBook').style.display = name === 'book' ? 'block' : 'none';
+  if (btn) btn.classList.add('active');
+  activeTab = name;
+  const map = { stages: 'tabStages', roleplay: 'tabRoleplay', review: 'tabReview', book: 'tabBook', gacha: 'tabGacha', shop: 'tabShop', codex: 'tabCodex' };
+  Object.keys(map).forEach(k => {
+    const el = $(map[k]);
+    if (el) el.style.display = (k === name) ? 'block' : 'none';
+  });
+  const st = $('stageTop');
+  if (st) st.style.display = (name === 'stages') ? 'block' : 'none';
+  if (typeof switchRPGTab === 'function' && (name === 'gacha' || name === 'shop' || name === 'codex')) switchRPGTab(name);
 }
 
 function unitStars(unitId) {
@@ -1956,7 +2778,7 @@ function renderStages() {
     const done = u.stages.filter(s => P.completedStages.includes(s.id)).length;
     const st = unitStars(u.id);
     html +=
-      '<div class="unit-banner" style="background:linear-gradient(135deg,' + u.color + ',' + u.color2 + ')">' +
+      '<div class="unit-banner" style="--ua:' + u.color + ';--uaa:' + hexA(u.color, .20) + '">' +
         '<div><div class="ub-title">' + u.icon + ' UNIT ' + u.no + ' · ' + esc(u.title) + '</div>' +
         '<div class="ub-sub">' + esc(u.sub) + '</div></div>' +
         '<div class="ub-right"><div class="ub-prog">' + done + ' / ' + u.stages.length + ' 완료</div>' +
@@ -2085,6 +2907,7 @@ function renderAll() {
   renderRoleplayList();
   renderReview();
   renderBook();
+  if (typeof renderRPG === 'function') renderRPG();
 }
 
 /* ---------- Phase 2 : 복습 버튼 · 코치 선택 ---------- */
@@ -2465,6 +3288,10 @@ function launchQuiz(stageId, items, unitId, mode, cfg) {
     answered: false,
     speakPassed: false,
     requeueCount: 0,
+    partnerHintUsed: false,
+    petShieldUsed: false,
+    leaderShieldUsed: false,
+    hintRemovedId: null,
     coach: pickCoachKey(),
     stats: { newWords: 0, reviews: 0, weak: [], xp0: P.xp, total: 0 }
   };
@@ -2511,7 +3338,7 @@ function exitQuiz(target, tab) {
 }
 
 function switchTabByName(name) {
-  const order = ['stages', 'roleplay', 'review', 'book'];
+  const order = ['stages', 'gacha', 'shop', 'codex', 'roleplay', 'review', 'book'];
   const idx = order.indexOf(name);
   const tabs = document.querySelectorAll('.tab-btn');
   if (idx >= 0 && tabs[idx]) switchTab(name, tabs[idx]);
@@ -2737,6 +3564,18 @@ function renderQuestion() {
   }
 
   $('quizBody').innerHTML = html;
+  const strip = (typeof leaderStripHTML === 'function') ? leaderStripHTML() : '';
+  if (strip) $('quizBody').insertAdjacentHTML('afterbegin', strip);
+  const hint = (typeof partnerHintHTML === 'function') ? partnerHintHTML() : '';
+  const fbEl = $('fbBar');
+  if (hint && fbEl) {
+    let petAid = '';
+    const pet = (typeof jpCard === 'function') ? jpCard(petId()) : null;
+    if (pet && pet.pass === 'speak' && (q.type === 'listen' || q.type === 'meaning' || q.type === 'hira_char')) {
+      petAid = '<span style="color:#5fd6e6">🔊 ' + esc(pet.ko) + ' 도우미: [' + esc(it.read) + ']</span>';
+    }
+    fbEl.insertAdjacentHTML('beforebegin', hint + (petAid ? '<div class="partner-hint" style="margin-top:0"><span style="font-size:10px">' + petAid + '</span></div>' : ''));
+  }
 }
 function ec2(s) { return esc(s); }
 
@@ -2975,7 +3814,24 @@ function submitAnswer() {
     currentQuiz.combo += 1;
     if (currentQuiz.combo > currentQuiz.maxCombo) currentQuiz.maxCombo = currentQuiz.combo;
     const bonus = currentQuiz.combo >= 3 ? 5 : 0;
-    const gainedXP = addXP(10 + bonus);
+    /* 지휘관 친밀도 · 펫 패시브 */
+    const lead = (typeof leaderNow === 'function') ? leaderNow() : null;
+    const pet = (typeof jpCard === 'function') ? jpCard(petId()) : null;
+    let petXp = 0, petCoin = 0, leadBonus = 0;
+    if (lead) { P.aff[lead.id] = Math.min(100, affinity(lead.id) + 1); leadBonus = Math.floor(affinity(lead.id) / 25); }
+    if (pet) {
+      P.bond[pet.id] = p5num(P.bond[pet.id]) + 1;
+      if (pet.pass === 'xp') petXp = Math.round(petBondLv(pet.id) * 0.4);
+      if (pet.pass === 'coin') petCoin = Math.max(1, Math.round(petBondLv(pet.id) * 0.6));
+      if (pet.pass === 'speak' && q.type === 'speak') petXp += 2;
+    }
+    if (lead) {
+      const lb = unitPassBonus(lead);
+      petXp += lb.xp; petCoin += lb.coin;
+      if (lb.hint && p5num(P.hintTokens) < 9) P.hintTokens = p5num(P.hintTokens) + (affinity(lead.id) % 10 === 0 ? 1 : 0);
+    }
+    const gainedXP = addXP(10 + bonus + petXp + leadBonus);
+    if (petCoin) P.coins = p5num(P.coins) + petCoin;
     P.wrongIds = P.wrongIds.filter(x => x !== it.id);
     if (fb) {
       fb.className = 'feedback-bar ok';
@@ -2984,13 +3840,28 @@ function submitAnswer() {
         '<div class="fb-title">🎉 정답이에요! (+' + gainedXP + ' XP' + (bonus ? ' · 콤보 보너스!' : '') + (boostOn() ? ' · ⚡2배' : '') + ')</div>' +
         '<div class="fb-tip">' + esc(it.jp) + (it.read ? ' [' + esc(it.read) + ']' : '') +
           (it.tip ? '<br>💡 ' + esc(it.tip) : '') + '</div>' +
-        '<div class="fb-tip" style="font-size:11.5px;">🔁 다음 복습: ' + nextReviewText(srs) + '</div>';
+        '<div class="fb-tip" style="font-size:11.5px;">🔁 다음 복습: ' + nextReviewText(srs) +
+          (petCoin ? ' · 🐾 +' + petCoin + ' ⛏️' : '') + (leadBonus ? ' · ✦ 지휘관 +' + leadBonus : '') + '</div>' +
+        (typeof coachLeadHTML === 'function' && lead ? coachLeadHTML('ok') : '');
     }
     if (submitBtn) submitBtn.className = 'primary-btn';
   } else {
     playTone('bad');
     currentQuiz.combo = 0;
-    P.hearts = Math.max(0, P.hearts - 1);
+    const petNow = (typeof jpCard === 'function') ? jpCard(petId()) : null;
+    let shielded = false;
+    let shieldBy = '';
+    if (petNow && petNow.pass === 'shield' && !currentQuiz.petShieldUsed) {
+      currentQuiz.petShieldUsed = true;
+      shielded = true; shieldBy = petNow.ko;
+    } else {
+      const leadNow = (typeof leaderNow === 'function') ? leaderNow() : null;
+      if (leadNow && unitPassBonus(leadNow).shield && !currentQuiz.leaderShieldUsed) {
+        currentQuiz.leaderShieldUsed = true;
+        shielded = true; shieldBy = leadNow.ko;
+      }
+    }
+    if (!shielded) P.hearts = Math.max(0, P.hearts - 1);
     $('quizHearts').textContent = P.hearts;
     if (P.wrongIds.indexOf(it.id) < 0) P.wrongIds.push(it.id);
     if (st.weak.indexOf(it.id) < 0) st.weak.push(it.id);
@@ -3003,7 +3874,9 @@ function submitAnswer() {
     }
     if (fb) {
       fb.className = 'feedback-bar plain';
-      fb.innerHTML = coachRowHTML(currentQuiz.coach, 'bad') + wrongCardHTML(q, it, srs);
+      fb.innerHTML = coachRowHTML(currentQuiz.coach, 'bad') + wrongCardHTML(q, it, srs) +
+        (shielded ? '<div class="fb-tip" style="color:#8df0d3;margin-top:6px">🛡️ ' + esc(shieldBy) + ' 보호막 — 하트를 지켰어요 (판당 1회)</div>' : '') +
+        (typeof coachLeadHTML === 'function' && leaderNow() ? coachLeadHTML('bad') : '');
     }
     if (submitBtn) submitBtn.className = 'primary-btn';
   }
@@ -3119,7 +3992,8 @@ function showResult() {
   const stars = acc >= 95 ? 5 : acc >= 85 ? 4 : acc >= 70 ? 3 : acc >= 50 ? 2 : 1;
   const stars3 = acc >= 100 ? 3 : acc >= 80 ? 2 : 1;
   let justUnit = null;
-  let rewardCoins = 0, rewardPieces = 0, rewardTicket = 0;
+  let rewardCoins = 0, rewardPieces = 0, rewardTicket = 0, rewardGold = 0, rewardGems = 0;
+  let rewardReview = 0;
   let moveFrom = '', moveToLabel = '';
 
   if (!isHira && !isReview && currentQuiz.stageId !== 'review' && !isKids) {
@@ -3134,7 +4008,10 @@ function showResult() {
       rewardCoins += 4;
     }
     if (!P.stageStars) P.stageStars = {};
+    const firstStar = !(P.stageStars[sid] >= 3);
     P.stageStars[sid] = Math.max(P.stageStars[sid] || 0, stars3);
+    rewardGold += 4 + (stars3 * 2);
+    if (firstStar && stars3 === 3) rewardGems += 2;
     if (stars3 === 3) {
       if (!Array.isArray(P.threeStarAwarded)) P.threeStarAwarded = [];
       if (P.threeStarAwarded.indexOf(sid) < 0) {
@@ -3155,6 +4032,9 @@ function showResult() {
     const u = UNITS.find(x => x.stages.some(s => s.id === sid));
     if (u && u.stages.every(s => P.completedStages.indexOf(s.id) >= 0)) justUnit = u;
   }
+  if (currentQuiz.mode === 'review') rewardReview = Math.min(3, Math.max(1, Math.round(total / 5)));
+  if (currentQuiz.mode === 'srs' || currentQuiz.mode === 'star') rewardReview = 1;
+  if (rewardReview) P.reviewTickets = p5num(P.reviewTickets) + rewardReview;
   if (isHira) P.hiraDone = true;
   if (isKids && currentQuiz.levelId) {
     if (!P.kids.levels) P.kids.levels = {};
@@ -3182,6 +4062,8 @@ function showResult() {
   }
   P.coins = (P.coins || 0) + rewardCoins;
   P.cardPieces = (P.cardPieces || 0) + rewardPieces;
+  P.gold = p5num(P.gold) + rewardGold;
+  P.gems = p5num(P.gems) + rewardGems;
   checkTitles();
 
   saveP();
@@ -3210,10 +4092,14 @@ function showResult() {
       (rewardCoins ? '<span class="reward-chip">🪙 +' + rewardCoins + '</span>' : '') +
       (rewardPieces ? '<span class="reward-chip">🧩 +' + rewardPieces + '</span>' : '') +
       (rewardTicket ? '<span class="reward-chip">🎫 구제권 +1</span>' : '') +
+      (rewardGold ? '<span class="reward-chip">🪙 +' + rewardGold + '</span>' : '') +
+      (rewardGems ? '<span class="reward-chip">💎 +' + rewardGems + '</span>' : '') +
+      (rewardReview ? '<span class="reward-chip">📜 오답 티켓 +' + rewardReview + '</span>' : '') +
       (moveToLabel ? '<span class="reward-chip">🗺️ 아바타 이동</span>' : '') +
     '</div>' : '') +
     (!isHira && !isReview ? '<p class="result-msg" style="margin:4px 0 8px;font-size:11.5px;">3성 조건 · 1성 클리어 / 2성 정답률 80%+ / 3성 무오답</p>' : '') +
     '<p class="result-msg">최대 ' + currentQuiz.maxCombo + '콤보 · 연속 학습 <b>' + P.streak + '일째</b></p>' +
+    (typeof coachLeadHTML === 'function' && leaderNow() ? coachLeadHTML('ok') : '') +
     '<div class="kpi-grid">' +
       kpi(total, '푼 문제') + kpi(acc + '%', '정답률') + kpi('+' + gained, '획득 XP') +
       kpi(st.newWords || 0, '새 단어') + kpi(st.reviews || 0, '복습') + kpi((st.weak || []).length, '취약 표현') +
@@ -3247,6 +4133,9 @@ function showResult() {
           rewardCoins ? '🪙 +' + rewardCoins : '',
           rewardPieces ? '🧩 +' + rewardPieces : '',
           rewardTicket ? '🎫 구제권 +1' : '',
+          rewardGold ? '🪙 +' + rewardGold : '',
+          rewardGems ? '💎 +' + rewardGems : '',
+          rewardReview ? '📜 +' + rewardReview : '',
           '⭐ ' + stars3 + '성'
         ].filter(Boolean),
         extra: pendingAttend ? '<button class="primary-btn blue" onclick="closeRewardPop();openAttendModal()">🎁 7일 완주 선택 상자 열기</button>' : '',
@@ -4182,10 +5071,12 @@ function hudHTML() {
     '<div class="hud-chips">' +
       '<button class="hud-chip" id="hudAttendBtn" onclick="openAttendModal()" title="7일 출석판">🔥 <b>' + P.streak + '</b>일' +
         '<span class="hud-dot ' + (P.attend.pendingBox ? 'on' : '') + '"></span></button>' +
-      '<span class="hud-chip">🪙 <b>' + P.coins + '</b></span>' +
-      '<span class="hud-chip">🧩 <b>' + P.cardPieces + '</b></span>' +
-      '<button class="hud-chip" id="hudDexBtn" onclick="openDex()" title="도감 열기">📖 <b>' + P.cards.length + '</b>/' + CARDS.length + '</button>' +
+      '<span class="hud-chip">⛏️ <b>' + P.coins + '</b></span>' +
+      '<span class="hud-chip">🪙 <b>' + p5num(P.gold) + '</b></span>' +
+      '<span class="hud-chip">💎 <b>' + p5num(P.gems) + '</b></span>' +
+      '<button class="hud-chip" id="hudDexBtn" onclick="switchTabByName(\'codex\')" title="전술 도감 열기">🗂️ <b>' + (typeof ownedCount === 'function' ? ownedCount() : 0) + '</b>/' + (typeof JP_CARDS !== 'undefined' ? JP_CARDS.length : 0) + '</button>' +
       (left ? '<span class="hud-chip boost">⚡ 2배 D-' + left + '</span>' : '') +
+      (futureLocked ? '<span class="hud-chip" style="border-color:rgba(255,107,115,.45);color:#ffb9bd">🔒 읽기 전용</span>' : '') +
     '</div>' +
   '</div>';
 }
@@ -4193,6 +5084,7 @@ function renderGameHud() {
   if (!P) return;
   ensureDaily();
   ensureAttend();
+  if (typeof ensureRPG === 'function') ensureRPG();
   const html = hudHTML();
   const a = $('gameHud');
   if (a) a.innerHTML = html;
@@ -4477,7 +5369,7 @@ function renderStages() {
     const done = u.stages.filter(function (s) { return P.completedStages.indexOf(s.id) >= 0; }).length;
     const unitStar = u.stages.reduce(function (a, s) { return a + stageStarsOf(s.id); }, 0);
     html +=
-      '<div class="unit-banner" style="background:linear-gradient(135deg,' + u.color + ',' + u.color2 + ')">' +
+      '<div class="unit-banner" style="--ua:' + u.color + ';--uaa:' + hexA(u.color, .20) + '">' +
         '<div><div class="ub-title">' + u.icon + ' UNIT ' + u.no + ' · ' + esc(u.title) + '</div>' +
         '<div class="ub-sub">' + esc(u.sub) + '</div></div>' +
         '<div class="ub-right"><div class="ub-prog">' + done + ' / ' + u.stages.length + ' 완료</div>' +
@@ -4541,7 +5433,7 @@ function nextKidsLevelId(id) {
 function buildSave() {
   const out = {
     app: 'pikl-jp-duo',
-    version: '3.1',
+    version: '5.0',
     schema: 'pikl_jp_v3',
     exportedAt: new Date().toISOString(),
     activeId: activeId,
@@ -4652,11 +5544,11 @@ function rpgSummaryHTML(d) {
   const stars = Object.keys(data.stageStars || {}).reduce(function (a, k) { return a + (data.stageStars[k] || 0); }, 0);
   const av = data.avatar || {};
   const t = titleDef(av.title);
-  return '<div class="pstat" style="border-color:#d7ecc0;background:#fbfff5;">' +
+  return '<div class="pstat" style="border-color:rgba(95,214,230,.25);background:rgba(95,214,230,.04);">' +
     '<div class="pstat-top"><span style="font-size:20px;">' + (av.photo ? '📸' : (CHARS.find(function (c) { return c.id === av.char; }) || CHARS[0]).emoji) + '</span>' +
       '<span>RPG 현황</span><span class="pstat-lv">' + t.icon + ' ' + esc(t.name) + '</span></div>' +
     '<div class="pstat-grid two">' +
-      '<div><span>🪙 코인</span><b>' + (data.coins || 0) + '</b></div>' +
+      '<div><span>⛏️ 미네랄</span><b>' + (data.coins || 0) + '</b></div>' +
       '<div><span>🧩 카드 조각</span><b>' + (data.cardPieces || 0) + '</b></div>' +
       '<div><span>📖 도감</span><b>' + ((data.cards || []).length) + ' / ' + CARDS.length + '</b></div>' +
       '<div><span>⭐ 스테이지 별</span><b>' + stars + ' / ' + (orderedStages().length * 3) + '</b></div>' +
@@ -4678,12 +5570,1439 @@ function backupHTML() {
 }
 
 /* =====================================================================
+   v5.0 — 스타·워크 전술 수집 RPG
+   · universe/faction 카드 모델 (starcraft / warcraft / critter)
+   · 6등급 가챠 + 일일 무료 + 오답 복습 팩 + 중복 페이백
+   · 상점(카드팩·펫 알·건물배경·부스터) · 지휘관/펫 슬롯 · 건물 배경
+   · validateRoster / gachaGate / pullSnapshot 롤백 / 미래 세이브 잠금
+   · 모든 그림은 manifest.json 오버라이드 + 진영 엠블럼 플레이스홀더
+   ===================================================================== */
+const SAVE_VERSION = 4;
+const SAVE_FUTURE_KEY = 'pikl_jp_v3_future_backup';
+let futureLocked = false;
+let jpManifest = { loaded: false, items: {} };
+
+const GRADES = {
+  common:    { ko: '노멀',    en: 'NORMAL', color: '#8fa3bf', soft: 'rgba(143,163,191,.10)', shard: 2,  order: 0 },
+  rare:      { ko: '레어',    en: 'RARE',   color: '#5ba8ff', soft: 'rgba(91,168,255,.10)',  shard: 4,  order: 1 },
+  epic:      { ko: '에픽',    en: 'EPIC',   color: '#a98cff', soft: 'rgba(169,140,255,.10)', shard: 8,  order: 2 },
+  legendary: { ko: '레전더리', en: 'LEGEND', color: '#d9b269', soft: 'rgba(217,178,105,.10)', shard: 16, order: 3 },
+  mythic:    { ko: '신화',    en: 'MYTHIC', color: '#ff7a6b', soft: 'rgba(255,122,107,.10)', shard: 26, order: 4 },
+  secret:    { ko: '시크릿',  en: 'SECRET', color: '#63f0cf', soft: 'rgba(99,240,207,.10)',  shard: 40, order: 5 }
+};
+const GRADE_ORDER = ['common', 'rare', 'epic', 'legendary', 'mythic', 'secret'];
+
+const UNI = {
+  starcraft: { ko: '스타크래프트', code: 'SC', color: '#5fd6e6' },
+  warcraft:  { ko: '워크래프트',   code: 'WC', color: '#d9b269' },
+  critter:   { ko: '중립 크리처',  code: 'CR', color: '#8fd08a' }
+};
+const FAC = {
+  terran:    { ko: '테란',       en: 'TERRAN',    u: 'starcraft', color: '#4a9eff' },
+  zerg:      { ko: '저그',       en: 'ZERG',      u: 'starcraft', color: '#b06bff' },
+  protoss:   { ko: '프로토스',   en: 'PROTOSS',   u: 'starcraft', color: '#f0c451' },
+  alliance:  { ko: '얼라이언스', en: 'ALLIANCE',  u: 'warcraft',  color: '#5b8bff' },
+  horde:     { ko: '호드',       en: 'HORDE',     u: 'warcraft',  color: '#e0554f' },
+  nightelf:  { ko: '나이트 엘프', en: 'NIGHT ELF', u: 'warcraft', color: '#63d4a8' },
+  undead:    { ko: '언데드',     en: 'UNDEAD',    u: 'warcraft',  color: '#9d8df1' },
+  critter:   { ko: '중립 크리처', en: 'CRITTER',   u: 'critter',   color: '#a8c46a' },
+  neutral:   { ko: '중립',       en: 'NEUTRAL',   u: 'warcraft',  color: '#c9a96a' }
+};
+
+/* 로스터 (assets/jp-units/roster.csv 와 1:1) */
+const JP_UNITS = [
+  {id:"jim_raynor",no:"001",ko:"짐 레이너",en:"Jim Raynor",g:"legendary",u:"starcraft",f:"terran",k:"unit",role:"지휘관",skill:"궤도 폭격 지원",pass:"지휘 경험치 +",look:"붉은 스카웃 슈트, 두꺼운 어깨 방어대, 거친 수염, 손에 든 권총, 뒤로 은빛 전투순양함 실루엣"},
+  {id:"kerrigan_ghost",no:"002",ko:"사라 케리건",en:"Sarah Kerrigan",g:"mythic",u:"starcraft",f:"terran",k:"unit",role:"유령 요원",skill:"텔레파시 교란",pass:"정답 XP +",look:"검은 유령 슈트, 주황빛 눈, 뾰족하게 뻗은 적발, 어깨의 사이오닉 emitter"},
+  {id:"marine",no:"003",ko:"해병",en:"Marine",g:"common",u:"starcraft",f:"terran",k:"unit",role:"전선 병사",skill:"자극제 질주",pass:"코인 +",look:"파란 CMC 강화복, 붉게 빛나는 바이저, 가슴의 숫자 패치, 거대한 C-14 소총"},
+  {id:"scv",no:"004",ko:"건설 로봇 SCV",en:"SCV",g:"common",u:"starcraft",f:"terran",k:"unit",role:"건설 워커",skill:"긴급 수리",pass:"힌트 +",look:"노란 산업용 강화복, 집게 팔, 등짐 공구함, 흙먼지 낀 무릎"},
+  {id:"medic",no:"005",ko:"메딕",en:"Medic",g:"rare",u:"starcraft",f:"terran",k:"unit",role:"전투 의무병",skill:"나노 치유광",pass:"하트 회복 +",look:"흰색·청록 의무복, 십자 표식, 어깨의 나노 분사기, 온화한 눈빛"},
+  {id:"firebat",no:"006",ko:"화염방사병",en:"Firebat",g:"rare",u:"starcraft",f:"terran",k:"unit",role:"근접 화염",skill:"소각 사거리",pass:"콤보 XP +",look:"주황 장갑복, 이중 화염 노즐, 등 뒤 연료 탱크, 바이저의 붉은 불빛"},
+  {id:"goliath",no:"007",ko:"골리앗",en:"Goliath",g:"rare",u:"starcraft",f:"terran",k:"unit",role:"대공 워커",skill:"쌍열 미사일",pass:"방어 실드 +",look:"회색 이족 보행 병기, 어깨의 미사일 포드, 붉은 조준등, 무거운 발판"},
+  {id:"siege_tank",no:"008",ko:"시즈 탱크",en:"Siege Tank",g:"epic",u:"starcraft",f:"terran",k:"unit",role:"공성 전차",skill:"공성 모드",pass:"코인 +",look:"청회색 장갑 전차, 길게 뻗은 주포, 삼각 받침, 포구의 열기"},
+  {id:"viking",no:"009",ko:"바이킹",en:"Viking",g:"epic",u:"starcraft",f:"terran",k:"unit",role:"가변 전투기",skill:"공중 강습",pass:"XP +",look:"회색-주황 가변 전투기, 날개 접힌 워커 형태, 조종석의 청록 빛"},
+  {id:"banshee",no:"010",ko:"밴시",en:"Banshee",g:"epic",u:"starcraft",f:"terran",k:"unit",role:"은밀 폭격기",skill:"음파 폭격",pass:"회피 실드 +",look:"검은 삼각 폭격기, 하단 음파 포드, 보랏빛 추진광, 흐릿한 스텔스 윤곽"},
+  {id:"ghost",no:"011",ko:"유령",en:"Ghost",g:"epic",u:"starcraft",f:"terran",k:"unit",role:"저격 요원",skill:"핵 표적 지정",pass:"정답 XP +",look:"회색 유령 슈트, 긴 저격 소총, 얼굴 절반의 바이저, 어깨의 핵 조준 장치"},
+  {id:"thor",no:"012",ko:"토르",en:"Thor",g:"legendary",u:"starcraft",f:"terran",k:"unit",role:"초중량 워커",skill:"토르 해머",pass:"방어 실드 +",look:"거대한 청회색 워커, 양팔의 250mm 포, 등 뒤 미사일 포드, 번개 문양"},
+  {id:"battlecruiser",no:"013",ko:"전투순양함",en:"Battlecruiser",g:"legendary",u:"starcraft",f:"terran",k:"unit",role:"우주 전함",skill:"야마토 포",pass:"코인 +",look:"은빛 장갑의 거대 우주함, 함교의 푸른 창, 전면 주포, 하단 엔진의 청록 화염"},
+  {id:"science_vessel",no:"014",ko:"과학선",en:"Science Vessel",g:"rare",u:"starcraft",f:"terran",k:"unit",role:"지원 함선",skill:"방어 매트릭스",pass:"힌트 +",look:"둥근 회색 지원함, 하단의 초록 스캔 구체, 측면 안테나, 푸른 계기판"},
+  {id:"kerrigan_qob",no:"015",ko:"군단의 여왕 케리건",en:"Queen of Blades",g:"secret",u:"starcraft",f:"zerg",k:"unit",role:"군단 지휘관",skill:"군단 소집",pass:"모든 보상 +",look:"보랏빛 키틴 갑각, 거대한 뼈 날개, 머리에서 뻗은 촉수, 황금빛 눈"},
+  {id:"zergling",no:"016",ko:"저글링",en:"Zergling",g:"common",u:"starcraft",f:"zerg",k:"unit",role:"돌격형",skill:"무리 사냥",pass:"콤보 XP +",look:"갈색 키틴 껍질, 낫처럼 굽은 앞발, 등 가시, 작고 날렵한 몸"},
+  {id:"hydralisk",no:"017",ko:"히드라리스크",en:"Hydralisk",g:"rare",u:"starcraft",f:"zerg",k:"unit",role:"원거리 사격",skill:"가시 갈기",pass:"코인 +",look:"뱀처럼 긴 상체, 낫 팔, 등에서 솟은 가시 갈기, 초록 점액"},
+  {id:"baneling",no:"018",ko:"맹독충",en:"Baneling",g:"rare",u:"starcraft",f:"zerg",k:"unit",role:"자폭형",skill:"산성 폭발",pass:"폭발 XP +",look:"둥근 초록 주머니 몸, 갈라진 입, 흐르는 산성 액체, 짧은 다리"},
+  {id:"roach",no:"019",ko:"바퀴",en:"Roach",g:"rare",u:"starcraft",f:"zerg",k:"unit",role:"방어형",skill:"재생 점액",pass:"방어 실드 +",look:"낮게 깔린 갑각 몸, 등판의 홈, 끈적한 재생 점액, 네 개의 굵은 다리"},
+  {id:"mutalisk",no:"020",ko:"뮤탈리스크",en:"Mutalisk",g:"epic",u:"starcraft",f:"zerg",k:"unit",role:"공중 타격",skill:"글레이브 반동",pass:"코인 +",look:"보랏빛 박쥐 날개, 갈고리 꼬리, 날카로운 부리, 공중에서 감긴 몸"},
+  {id:"corruptor",no:"021",ko:"타락귀",en:"Corruptor",g:"epic",u:"starcraft",f:"zerg",k:"unit",role:"대공형",skill:"산성 포자",pass:"방어 실드 +",look:"푸른 갑각의 부유체, 두 쌍의 얇은 날개, 아래로 늘어진 포자 주머니"},
+  {id:"ultralisk",no:"022",ko:"울트라리스크",en:"Ultralisk",g:"legendary",u:"starcraft",f:"zerg",k:"unit",role:"돌파형",skill:"카이저 블레이드",pass:"방어 실드 +",look:"거대한 회갈색 갑각, 머리의 거대한 뼈 칼날, 네 다리, 등판의 능선"},
+  {id:"brood_lord",no:"023",ko:"무리 군주",en:"Brood Lord",g:"legendary",u:"starcraft",f:"zerg",k:"unit",role:"공성형",skill:"브루들링",pass:"코인 +",look:"거대한 날개와 주름진 몸, 아래로 매달린 군체 주머니, 창백한 눈"},
+  {id:"leviathan",no:"024",ko:"레비아탄",en:"Leviathan",g:"mythic",u:"starcraft",f:"zerg",k:"unit",role:"우주 군체",skill:"생체 포격",pass:"XP +",look:"우주를 덮는 거대 생체 함, 유기적 갑판, 촉수 포문, 보랏빛 생체광"},
+  {id:"queen",no:"025",ko:"퀸",en:"Queen",g:"rare",u:"starcraft",f:"zerg",k:"unit",role:"군체 관리",skill:"군체 점막",pass:"힌트 +",look:"보라 갑각의 여왕체, 등판의 산란 주머니, 가느다란 팔, 점막 덩굴"},
+  {id:"overlord",no:"026",ko:"대군주",en:"Overlord",g:"common",u:"starcraft",f:"zerg",k:"unit",role:"정찰 수송",skill:"감시 시야",pass:"힌트 +",look:"둥근 부유 주머니, 아래로 늘어진 촉수, 작은 눈, 느린 부양감"},
+  {id:"defiler",no:"027",ko:"디파일러",en:"Defiler",g:"epic",u:"starcraft",f:"zerg",k:"unit",role:"저주형",skill:"암흑 구름",pass:"정답 XP +",look:"검은 점액 몸, 짧은 다리, 등판의 분비샘, 보랏빛 독무"},
+  {id:"infested_terran",no:"028",ko:"감염된 테란",en:"Infested Terran",g:"rare",u:"starcraft",f:"zerg",k:"unit",role:"돌격형",skill:"감염 폭발",pass:"폭발 XP +",look:"찢어진 해병 강화복, 새어 나온 촉수, 초록 감염 조직, 꺼진 바이저"},
+  {id:"artanis",no:"029",ko:"아르타니스",en:"Artanis",g:"mythic",u:"starcraft",f:"protoss",k:"unit",role:"최고위 집행관",skill:"궤도 소환",pass:"XP +",look:"황금 장갑의 프로토스 지휘관, 푸른 견갑, 빛나는 눈, 뒤로 궤도 지원선"},
+  {id:"zealot",no:"030",ko:"질럿",en:"Zealot",g:"common",u:"starcraft",f:"protoss",k:"unit",role:"근접 전사",skill:"사이오닉 돌진",pass:"콤보 XP +",look:"황금 장갑, 푸른 천, 양팔의 사이오닉 날, 투구의 붉은 눈"},
+  {id:"dragoon",no:"031",ko:"용기병",en:"Dragoon",g:"rare",u:"starcraft",f:"protoss",k:"unit",role:"중거리 사격",skill:"위상 분열포",pass:"방어 실드 +",look:"네 다리 기계 보행체, 그 안에 담긴 프로토스 전사, 푸른 위상포"},
+  {id:"high_templar",no:"032",ko:"고위 기사",en:"High Templar",g:"epic",u:"starcraft",f:"protoss",k:"unit",role:"사이오닉 술사",skill:"사이오닉 폭풍",pass:"XP +",look:"긴 황금 예복, 떠 있는 어깨 장식, 손끝의 푸른 번개, 빛나는 눈"},
+  {id:"dark_templar",no:"033",ko:"암흑 기사",en:"Dark Templar",g:"epic",u:"starcraft",f:"protoss",k:"unit",role:"은밀 암살",skill:"은폐 베기",pass:"회피 실드 +",look:"검은 망토와 황금 장갑, 초록 사이오닉 날, 그림자에 잠긴 얼굴"},
+  {id:"archon",no:"034",ko:"집정관",en:"Archon",g:"legendary",u:"starcraft",f:"protoss",k:"unit",role:"융합 존재",skill:"사이오닉 파동",pass:"XP +",look:"두 전사의 빛이 뭉친 푸른 에너지 존재, 떠 있는 갑옷 조각, 번개 장막"},
+  {id:"carrier",no:"035",ko:"캐리어",en:"Carrier",g:"legendary",u:"starcraft",f:"protoss",k:"unit",role:"항공모함",skill:"요격기 출격",pass:"코인 +",look:"거대한 황금-청색 항공모함, 양옆의 요격기 격납고, 중앙의 빛나는 코어"},
+  {id:"mothership",no:"036",ko:"모선",en:"Mothership",g:"mythic",u:"starcraft",f:"protoss",k:"unit",role:"공중 요새",skill:"소용돌이",pass:"모든 보상 +",look:"거대한 원반형 모선, 중앙의 소용돌이 코어, 주위를 도는 빛 고리, 별빛 장막"},
+  {id:"phoenix",no:"037",ko:"불사조",en:"Phoenix",g:"rare",u:"starcraft",f:"protoss",k:"unit",role:"공중 요격",skill:"과열 사격",pass:"코인 +",look:"날렵한 황금 전투기, 접힌 날개, 두 개의 쌍열 포, 푸른 추진광"},
+  {id:"stalker",no:"038",ko:"추적자",en:"Stalker",g:"rare",u:"starcraft",f:"protoss",k:"unit",role:"기동 사격",skill:"점멸",pass:"회피 실드 +",look:"네 다리 기계체, 상단의 프로토스 전사, 어깨의 위상포, 보랏빛 점멸 잔상"},
+  {id:"colossus",no:"039",ko:"거신",en:"Colossus",g:"epic",u:"starcraft",f:"protoss",k:"unit",role:"광역 화력",skill:"열광선",pass:"XP +",look:"거대한 네 다리 황금 병기, 양옆의 열광선 발사구, 높이 솟은 몸체"},
+  {id:"adept",no:"040",ko:"사도",en:"Adept",g:"rare",u:"starcraft",f:"protoss",k:"unit",role:"기동 근접",skill:"그림자 이동",pass:"힌트 +",look:"가벼운 황금 갑옷, 두 개의 사이오닉 날, 푸른 그림자 잔상"},
+  {id:"observer",no:"041",ko:"관측선",en:"Observer",g:"common",u:"starcraft",f:"protoss",k:"unit",role:"정찰",skill:"은폐 정찰",pass:"힌트 +",look:"작은 구형 정찰 드론, 중앙의 푸른 눈, 주위를 도는 금속 링"},
+  {id:"immortal",no:"042",ko:"불멸자",en:"Immortal",g:"epic",u:"starcraft",f:"protoss",k:"unit",role:"중장갑 돌파",skill:"보호막 강화",pass:"방어 실드 +",look:"네 다리 중장갑 보행체, 상단의 프로토스 전사, 푸른 보호막, 양팔의 위상 분열포"},
+  {id:"anduin",no:"043",ko:"안두인 린",en:"Anduin Wrynn",g:"legendary",u:"warcraft",f:"alliance",k:"unit",role:"사제왕",skill:"빛의 치유",pass:"하트 회복 +",look:"흰-금빛 사제 예복, 어깨의 사자 문장, 손에 든 빛의 지팡이, 온화한 눈"},
+  {id:"jaina",no:"044",ko:"자이나 프라우드무어",en:"Jaina Proudmoore",g:"epic",u:"warcraft",f:"alliance",k:"unit",role:"대마법사",skill:"서리 폭풍",pass:"XP +",look:"푸른 마법사 로브, 금발의 긴 머리, 손끝의 얼음 결정, 떠 있는 서리 마법진"},
+  {id:"muradin",no:"045",ko:"무라딘 브론즈비어드",en:"Muradin Bronzebeard",g:"legendary",u:"warcraft",f:"alliance",k:"unit",role:"산왕",skill:"천둥 망치",pass:"방어 실드 +",look:"두꺼운 갈색 수염의 드워프, 짙은 청색 갑옷, 양날 망치, 등 뒤 망토"},
+  {id:"footman",no:"046",ko:"보병",en:"Footman",g:"common",u:"warcraft",f:"alliance",k:"unit",role:"방패병",skill:"방패벽",pass:"방어 실드 +",look:"은빛 사자 방패, 푸른 서코트, 철 투구, 짧은 검"},
+  {id:"rifleman",no:"047",ko:"소총병",en:"Rifleman",g:"common",u:"warcraft",f:"alliance",k:"unit",role:"원거리 사격",skill:"일제 사격",pass:"코인 +",look:"갈색 가죽 조끼, 긴 머스킷, 탄약 벨트, 사자 문장 완장"},
+  {id:"knight",no:"048",ko:"기사",en:"Knight",g:"rare",u:"warcraft",f:"alliance",k:"unit",role:"중기병",skill:"돌격 창",pass:"코인 +",look:"은빛 판금 갑옷, 긴 창, 말의 갑주, 사자 문장 방패"},
+  {id:"paladin",no:"049",ko:"성기사",en:"Paladin",g:"epic",u:"warcraft",f:"alliance",k:"unit",role:"성전사",skill:"신성한 빛",pass:"하트 회복 +",look:"금빛 판금 갑옷, 빛나는 망치, 성스러운 후광, 흰 망토"},
+  {id:"mage",no:"050",ko:"마법사",en:"Mage",g:"rare",u:"warcraft",f:"alliance",k:"unit",role:"전투 마법",skill:"화염구",pass:"XP +",look:"보랏빛 로브, 뾰족한 모자, 손의 불꽃, 어깨의 마법 룬"},
+  {id:"gryphon_rider",no:"051",ko:"그리핀 기수",en:"Gryphon Rider",g:"legendary",u:"warcraft",f:"alliance",k:"unit",role:"공중 기병",skill:"망치 강하",pass:"코인 +",look:"흰 깃털의 그리핀, 갈색 가죽 안장, 드워프 기수, 날개 펼친 역동적 자세"},
+  {id:"dwarf_sniper",no:"052",ko:"드워프 저격수",en:"Dwarf Sniper",g:"rare",u:"warcraft",f:"alliance",k:"unit",role:"장거리 사격",skill:"산탄 사격",pass:"정답 XP +",look:"청색 사격복의 드워프, 긴 소총, 조준경, 어깨의 탄띠"},
+  {id:"water_elemental",no:"053",ko:"물의 정령",en:"Water Elemental",g:"epic",u:"warcraft",f:"alliance",k:"unit",role:"소환수",skill:"파도 강타",pass:"회피 실드 +",look:"푸른 물로 빚은 거인, 소용돌이 팔, 물방울 갑옷, 빛나는 눈"},
+  {id:"light_guardian",no:"054",ko:"빛의 수호자",en:"Light Guardian",g:"rare",u:"warcraft",f:"alliance",k:"unit",role:"수호자",skill:"빛의 방패",pass:"방어 실드 +",look:"황금빛 반투명 수호천사, 빛의 창, 넓은 날개, 성스러운 후광"},
+  {id:"thrall",no:"055",ko:"스랄",en:"Thrall",g:"mythic",u:"warcraft",f:"horde",k:"unit",role:"대족장",skill:"정령의 분노",pass:"모든 보상 +",look:"푸른 피부의 오크, 검은 늑대 갑옷, 손의 번개, 등 뒤의 정령 토템"},
+  {id:"garrosh",no:"056",ko:"가로쉬 헬스크림",en:"Garrosh Hellscream",g:"legendary",u:"warcraft",f:"horde",k:"unit",role:"전쟁군주",skill:"광란의 도끼",pass:"콤보 XP +",look:"거대한 오크 전사, 뾰족한 어깨 갑주, 양날 도끼, 전투의 흉터"},
+  {id:"cairne",no:"057",ko:"케른 블러드후프",en:"Cairne Bloodhoof",g:"legendary",u:"warcraft",f:"horde",k:"unit",role:"타우렌 족장",skill:"대지 강타",pass:"방어 실드 +",look:"거대한 타우렌, 나무 토템 기둥, 갈색 털, 뿔과 장식 깃털"},
+  {id:"voljin",no:"058",ko:"볼진",en:"Vol'jin",g:"epic",u:"warcraft",f:"horde",k:"unit",role:"암살자 족장",skill:"독침",pass:"회피 실드 +",look:"보랏빛 트롤, 긴 창, 어깨의 부두 가면, 날카로운 이빨"},
+  {id:"grunt",no:"059",ko:"그런트",en:"Grunt",g:"common",u:"warcraft",f:"horde",k:"unit",role:"도끼병",skill:"전투 함성",pass:"콤보 XP +",look:"초록 오크 보병, 단순한 가죽 갑옷, 한 손 도끼, 투박한 투구"},
+  {id:"headhunter",no:"060",ko:"머리 사냥꾼",en:"Headhunter",g:"rare",u:"warcraft",f:"horde",k:"unit",role:"투창병",skill:"독창 던지기",pass:"XP +",look:"트롤 투창병, 긴 창, 부두 장식, 민첩한 자세"},
+  {id:"tauren",no:"061",ko:"타우렌 전사",en:"Tauren Warrior",g:"epic",u:"warcraft",f:"horde",k:"unit",role:"중장갑 돌격",skill:"토템 강타",pass:"방어 실드 +",look:"갈색 털의 타우렌, 나무 토템, 가죽 갑주, 넓은 어깨"},
+  {id:"shaman",no:"062",ko:"주술사",en:"Shaman",g:"epic",u:"warcraft",f:"horde",k:"unit",role:"정령 술사",skill:"연쇄 번개",pass:"XP +",look:"늑대 가죽 어깨, 손의 번개, 허리의 토템, 부족 문양"},
+  {id:"wyvern_rider",no:"063",ko:"와이번 기수",en:"Wyvern Rider",g:"rare",u:"warcraft",f:"horde",k:"unit",role:"공중 기병",skill:"독침 투하",pass:"코인 +",look:"가죽 날개의 와이번, 오크 기수, 뒤로 늘어진 꼬리, 창"},
+  {id:"goblin_sapper",no:"064",ko:"고블린 폭탄병",en:"Goblin Sapper",g:"rare",u:"warcraft",f:"horde",k:"unit",role:"폭파 전문",skill:"대형 폭탄",pass:"폭발 XP +",look:"작은 고블린, 고글, 커다란 폭탄 가방, 심지에 붙은 불꽃"},
+  {id:"kodo_beast",no:"065",ko:"코도 야수",en:"Kodo Beast",g:"epic",u:"warcraft",f:"horde",k:"unit",role:"수송 야수",skill:"대지 울림",pass:"코인 +",look:"거대한 도마뱀 코도, 등 위의 북과 짐, 뿔, 무거운 발"},
+  {id:"spirit_wolf",no:"066",ko:"정령 늑대",en:"Spirit Wolf",g:"rare",u:"warcraft",f:"horde",k:"unit",role:"추적자",skill:"늑대의 본능",pass:"회피 실드 +",look:"푸른 반투명 늑대, 흐르는 정령 안개, 빛나는 눈, 달리는 자세"},
+  {id:"tyrande",no:"067",ko:"티란데 위스퍼윈드",en:"Tyrande Whisperwind",g:"mythic",u:"warcraft",f:"nightelf",k:"unit",role:"대사제",skill:"엘룬의 빛",pass:"하트 회복 +",look:"은빛 장식의 사제복, 긴 청록 머리, 달빛 활, 머리의 달 문양"},
+  {id:"malfurion",no:"068",ko:"말퓨리온 스톰레이지",en:"Malfurion Stormrage",g:"legendary",u:"warcraft",f:"nightelf",k:"unit",role:"대드루이드",skill:"회오리",pass:"XP +",look:"사슴뿔과 깃털 장식, 갈색 드루이드 로브, 지팡이, 자연의 빛"},
+  {id:"illidan",no:"069",ko:"일리단 스톰레이지",en:"Illidan Stormrage",g:"legendary",u:"warcraft",f:"nightelf",k:"unit",role:"악마 사냥꾼",skill:"안광",pass:"회피 실드 +",look:"검은 뿔, 눈가리개, 등 뒤의 거대한 박쥐 날개, 초록 마법 문신"},
+  {id:"archer",no:"070",ko:"아처",en:"Archer",g:"common",u:"warcraft",f:"nightelf",k:"unit",role:"궁수",skill:"달빛 화살",pass:"코인 +",look:"보랏빛-은빛 궁수복, 긴 활, 달빛 화살, 민첩한 자세"},
+  {id:"huntress",no:"071",ko:"사냥꾼",en:"Huntress",g:"rare",u:"warcraft",f:"nightelf",k:"unit",role:"월광 기병",skill:"달빛 낫",pass:"코인 +",look:"검은 호랑이 등에 탄 여전사, 초승달 낫, 은빛 갑주"},
+  {id:"dryad",no:"072",ko:"드라이어드",en:"Dryad",g:"rare",u:"warcraft",f:"nightelf",k:"unit",role:"독 마법",skill:"독창",pass:"힌트 +",look:"사슴 다리의 숲 정령, 나뭇잎 갑옷, 독 묻은 창, 작은 뿔"},
+  {id:"keeper",no:"073",ko:"숲의 수호자",en:"Keeper of the Grove",g:"epic",u:"warcraft",f:"nightelf",k:"unit",role:"숲의 수호자",skill:"평화의 가시",pass:"방어 실드 +",look:"나무 몸의 수호자, 사슴뿔, 지팡이, 흐르는 자연 마법"},
+  {id:"hippogryph",no:"074",ko:"히포그리프",en:"Hippogryph",g:"rare",u:"warcraft",f:"nightelf",k:"unit",role:"공중 기병",skill:"발톱 강하",pass:"회피 실드 +",look:"사슴뿔의 독수리-사슴 혼합 생물, 활짝 펼친 날개, 야광 깃털"},
+  {id:"ancient_protector",no:"075",ko:"고대의 수호자",en:"Ancient Protector",g:"epic",u:"warcraft",f:"nightelf",k:"unit",role:"나무 정령",skill:"뿌리 속박",pass:"방어 실드 +",look:"거대한 나무 얼굴의 수호자, 덩굴 팔, 뿌리 발, 이끼 갑옷"},
+  {id:"moonwell_priestess",no:"076",ko:"달샘 사제",en:"Moonwell Priestess",g:"rare",u:"warcraft",f:"nightelf",k:"unit",role:"치유사",skill:"달샘 축복",pass:"하트 회복 +",look:"은빛 사제복, 손의 달빛 물, 달샘 배경, 온화한 표정"},
+  {id:"lich_king",no:"077",ko:"리치 왕",en:"The Lich King",g:"secret",u:"warcraft",f:"undead",k:"unit",role:"죽음의 군주",skill:"죽음의 한기",pass:"모든 보상 +",look:"프로즌 스로운에 앉은 거대 갑주, 푸른 서리 왕관, 눈에서 새는 푸른 빛, 서리 검"},
+  {id:"sylvanas",no:"078",ko:"실바나스 윈드러너",en:"Sylvanas Windrunner",g:"mythic",u:"warcraft",f:"undead",k:"unit",role:"포세이큰 여왕",skill:"어둠의 화살",pass:"회피 실드 +",look:"검은 망토의 여왕, 붉은 눈, 검은 활, 어깨의 해골 장식"},
+  {id:"kelthuzad",no:"079",ko:"켈투자드",en:"Kel'Thuzad",g:"legendary",u:"warcraft",f:"undead",k:"unit",role:"리치",skill:"서리 폭발",pass:"XP +",look:"해골 얼굴의 리치, 보랏빛 로브, 얼음 지팡이, 떠 있는 서리 마법진"},
+  {id:"acolyte",no:"080",ko:"수행사제",en:"Acolyte",g:"common",u:"warcraft",f:"undead",k:"unit",role:"소환사",skill:"어둠의 봉사",pass:"힌트 +",look:"낡은 보랏빛 로브, 해골 지팡이, 그림자에 가린 얼굴, 등불"},
+  {id:"ghoul",no:"081",ko:"구울",en:"Ghoul",g:"common",u:"warcraft",f:"undead",k:"unit",role:"시체 병사",skill:"시체 먹기",pass:"콤보 XP +",look:"마른 회색 시체, 길쭉한 팔, 찢어진 살점, 굽은 등"},
+  {id:"crypt_fiend",no:"082",ko:"크립트 피언드",en:"Crypt Fiend",g:"rare",u:"warcraft",f:"undead",k:"unit",role:"지하 습격",skill:"거미줄",pass:"회피 실드 +",look:"거미 하반신의 언데드, 뼈 갑주, 거미줄, 창"},
+  {id:"necromancer",no:"083",ko:"강령술사",en:"Necromancer",g:"rare",u:"warcraft",f:"undead",k:"unit",role:"소환 마법",skill:"해골 소환",pass:"XP +",look:"검은 로브의 강령술사, 해골 지팡이, 떠 있는 룬, 창백한 손"},
+  {id:"undead_banshee",no:"084",ko:"밴시",en:"Banshee",g:"epic",u:"warcraft",f:"undead",k:"unit",role:"영혼 공격",skill:"비명",pass:"회피 실드 +",look:"떠 있는 반투명 여성 영혼, 찢긴 흰 드레스, 푸른 입김, 흐느끼는 얼굴"},
+  {id:"frost_wyrm",no:"085",ko:"서리 고룡",en:"Frost Wyrm",g:"legendary",u:"warcraft",f:"undead",k:"unit",role:"공중 냉기",skill:"서리 숨결",pass:"방어 실드 +",look:"뼈만 남은 거대 용, 푸른 서리 날개, 해골 머리, 얼음 숨결"},
+  {id:"abomination",no:"086",ko:"어보미네이션",en:"Abomination",g:"epic",u:"warcraft",f:"undead",k:"unit",role:"육중 돌격",skill:"고기 갈고리",pass:"방어 실드 +",look:"거대한 봉제 시체, 창자를 든 손, 갈고리, 철제 바느질 자국"},
+  {id:"gargoyle",no:"087",ko:"가고일",en:"Gargoyle",g:"common",u:"warcraft",f:"undead",k:"unit",role:"공중 정찰",skill:"돌변",pass:"힌트 +",look:"돌 조각의 가고일, 박쥐 날개, 뾰족한 발톱, 석상 같은 회색"},
+  {id:"death_knight",no:"088",ko:"죽음의 기사",en:"Death Knight",g:"epic",u:"warcraft",f:"undead",k:"unit",role:"기병 지휘",skill:"죽음의 고삐",pass:"콤보 XP +",look:"검은 판금 갑주, 해골 투구, 푸른 룬 검, 언데드 군마"},
+  {id:"sheep",no:"001",ko:"양",en:"Sheep",g:"common",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"coin",look:"둥글고 푹신한 흰 양, 검은 얼굴과 다리, 작은 초원, 순한 눈"},
+  {id:"chicken",no:"002",ko:"닭",en:"Chicken",g:"common",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"xp",look:"통통한 흰 닭, 붉은 볏, 노란 부리, 바닥을 쪼는 자세"},
+  {id:"frog",no:"003",ko:"개구리",en:"Frog",g:"common",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"speak",look:"연두색 개구리, 큰 눈, 물방울, 연잎 위에 앉은 모습"},
+  {id:"deer",no:"004",ko:"사슴",en:"Deer",g:"rare",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"xp",look:"갈색 사슴, 작은 뿔, 흰 점무늬, 숲의 안개"},
+  {id:"scantid",no:"005",ko:"스캔티드",en:"Scantid",g:"epic",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"shield",look:"네 다리의 사막 생물, 등판의 결정판, 긴 꼬리, 모래빛 갑각"},
+  {id:"kakaru",no:"006",ko:"카카루",en:"Kakaru",g:"rare",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"speak",look:"긴 다리의 새, 화려한 깃털, 부채꼴 꼬리, 들판"},
+  {id:"ragnasaur",no:"007",ko:"라그나사우르",en:"Ragnasaur",g:"epic",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"coin",look:"작은 공룡, 붉은 등판, 날카로운 발톱, 화산재 바닥"},
+  {id:"ursadon",no:"008",ko:"우르사돈",en:"Ursadon",g:"legendary",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"shield",look:"북극곰처럼 큰 털북숭이 야수, 두꺼운 앞발, 얼음 결정, 푸른 눈"},
+  {id:"baby_murloc",no:"009",ko:"아기 멜록",en:"Baby Murloc",g:"rare",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"coin",look:"아기 멜록, 큰 눈, 물갈퀴 손, 등지느러미, 물가의 조약돌"},
+  {id:"wisp",no:"010",ko:"위습",en:"Wisp",g:"rare",u:"critter",f:"nightelf",k:"pet",role:"동반자",skill:"",pass:"speak",look:"작은 푸른 빛 정령, 흐르는 꼬리, 반투명 몸, 달빛 숲"},
+  {id:"larva",no:"011",ko:"라바",en:"Larva",g:"common",u:"starcraft",f:"zerg",k:"pet",role:"동반자",skill:"",pass:"xp",look:"통통한 보랏빛 애벌레, 마디 몸, 작은 눈, 점막 위"},
+  {id:"moonkin_hatchling",no:"012",ko:"아기 문킨",en:"Moonkin Hatchling",g:"epic",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"shield",look:"통통한 올빼미-곰 새끼, 깃털과 털, 작은 뿔, 달빛"},
+  {id:"kodo_calf",no:"013",ko:"코도 송아지",en:"Kodo Calf",g:"rare",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"coin",look:"아기 코도, 짧은 뿔, 등에 작은 북, 갈색 비늘"},
+  {id:"snowshoe_rabbit",no:"014",ko:"눈토끼",en:"Snowshoe Rabbit",g:"common",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"luck",look:"흰 겨울 털의 토끼, 긴 귀, 눈밭, 분홍 코"},
+  {id:"baby_hydralisk",no:"015",ko:"아기 히드라리스크",en:"Hydralisk Hatchling",g:"rare",u:"starcraft",f:"zerg",k:"pet",role:"동반자",skill:"",pass:"xp",look:"작은 히드라리스크, 아직 짧은 낫팔, 등 가시, 보랏빛 점액"},
+  {id:"probe",no:"016",ko:"아기 탐사정",en:"Probe",g:"rare",u:"starcraft",f:"protoss",k:"pet",role:"동반자",skill:"",pass:"coin",look:"작은 황금 탐사정, 떠 있는 단일 눈, 집게 팔, 푸른 빛"},
+  {id:"zergling_pup",no:"017",ko:"아기 저글링",en:"Zergling Pup",g:"common",u:"starcraft",f:"zerg",k:"pet",role:"동반자",skill:"",pass:"xp",look:"갓 태어난 저글링, 큰 눈, 작은 낫발, 갈색 껍질"},
+  {id:"gryphon_hatchling",no:"018",ko:"아기 그리핀",en:"Gryphon Hatchling",g:"epic",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"shield",look:"솜털 같은 아기 그리핀, 작은 날개, 독수리 부리, 하늘빛"},
+  {id:"wyvern_hatchling",no:"019",ko:"아기 와이번",en:"Wyvern Hatchling",g:"rare",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"speak",look:"아기 와이번, 가죽 날개, 작은 뿔, 호기심 많은 눈"},
+  {id:"moonlight_fawn",no:"020",ko:"달빛 새끼사슴",en:"Moonlight Fawn",g:"legendary",u:"critter",f:"critter",k:"pet",role:"동반자",skill:"",pass:"luck",look:"은빛 털의 새끼사슴, 달빛 반점, 작은 뿔, 반짝이는 발자국"},
+  {id:"command_center",no:"001",ko:"커맨드 센터",en:"Command Center",g:"legendary",u:"starcraft",f:"terran",k:"bg",role:"fortress",skill:"",pass:"",look:"테란의 거대한 청회색 지휘 기지, 착륙 패드와 안테나, 황혼의 사막"},
+  {id:"barracks",no:"002",ko:"배럭",en:"Barracks",g:"rare",u:"starcraft",f:"terran",k:"bg",role:"bunker",skill:"",pass:"",look:"낮은 테란 병영, 철제 셔터, 훈련장, 붉은 경고등"},
+  {id:"bunker",no:"003",ko:"벙커",en:"Bunker",g:"common",u:"starcraft",f:"terran",k:"bg",role:"bunker",skill:"",pass:"",look:"반쯤 땅에 박힌 철근 콘크리트 벙커, 사격구, 모래주머니"},
+  {id:"starport",no:"004",ko:"스타포트",en:"Starport",g:"epic",u:"starcraft",f:"terran",k:"bg",role:"platform",skill:"",pass:"",look:"하늘로 뻗은 테란 발진 플랫폼, 활주로, 푸른 추진광"},
+  {id:"hatchery",no:"005",ko:"해처리",en:"Hatchery",g:"rare",u:"starcraft",f:"zerg",k:"bg",role:"hive",skill:"",pass:"",look:"살아 있는 유기적 군체 둥지, 점막, 맥동하는 난막, 보랏빛"},
+  {id:"spire",no:"006",ko:"스파이어",en:"Spire",g:"epic",u:"starcraft",f:"zerg",k:"bg",role:"spire",skill:"",pass:"",look:"거대한 뼈 탑, 둥지 구멍, 공중을 도는 그림자, 보랏빛 하늘"},
+  {id:"evolution_chamber",no:"007",ko:"진화의 구덩이",en:"Evolution Chamber",g:"common",u:"starcraft",f:"zerg",k:"bg",role:"hive",skill:"",pass:"",look:"점액이 고인 진화 웅덩이, 유기적 관, 초록 증기"},
+  {id:"infested_hive",no:"008",ko:"감염된 하이브",en:"Infested Hive",g:"legendary",u:"starcraft",f:"zerg",k:"bg",role:"hive",skill:"",pass:"",look:"거대하게 자란 감염 군체, 촉수, 붉은 생체광, 잿빛 하늘"},
+  {id:"nexus",no:"009",ko:"넥서스",en:"Nexus",g:"legendary",u:"starcraft",f:"protoss",k:"bg",role:"nexus",skill:"",pass:"",look:"황금빛 프로토스 넥서스, 떠 있는 결정, 사이오닉 빛기둥"},
+  {id:"photon_cannon",no:"010",ko:"포토 캐논",en:"Photon Cannon",g:"common",u:"starcraft",f:"protoss",k:"bg",role:"tower",skill:"",pass:"",look:"황금 장식의 방어 포탑, 결정 발광, 사막 절벽"},
+  {id:"cybernetics_core",no:"011",ko:"사이버네틱스 코어",en:"Cybernetics Core",g:"rare",u:"starcraft",f:"protoss",k:"bg",role:"nexus",skill:"",pass:"",look:"청금색 프로토스 연구 시설, 떠 있는 고리, 푸른 회로"},
+  {id:"templar_archives",no:"012",ko:"기사단 기록보관소",en:"Templar Archives",g:"epic",u:"starcraft",f:"protoss",k:"bg",role:"nexus",skill:"",pass:"",look:"고대 프로토스 기록 보관소, 거대한 결정, 별빛 홀"},
+  {id:"stormwind_castle",no:"013",ko:"스톰윈드 성",en:"Stormwind Castle",g:"mythic",u:"warcraft",f:"alliance",k:"bg",role:"castle",skill:"",pass:"",look:"웅장한 흰 돌 성, 푸른 지붕, 사자 깃발, 성문 앞 대로"},
+  {id:"town_hall",no:"014",ko:"타운홀",en:"Town Hall",g:"common",u:"warcraft",f:"alliance",k:"bg",role:"town",skill:"",pass:"",look:"목조·석조 마을 회관, 붉은 지붕, 시장 광장, 깃발"},
+  {id:"alliance_barracks",no:"015",ko:"얼라이언스 배럭",en:"Alliance Barracks",g:"rare",u:"warcraft",f:"alliance",k:"bg",role:"town",skill:"",pass:"",look:"푸른 지붕의 병영, 훈련 마당, 사자 문장, 갑옷 걸이"},
+  {id:"cathedral",no:"016",ko:"빛의 성당",en:"Cathedral of Light",g:"epic",u:"warcraft",f:"alliance",k:"bg",role:"cathedral",skill:"",pass:"",look:"높은 첨탑의 성당, 스테인드글라스, 성스러운 빛줄기"},
+  {id:"orgrimmar_fortress",no:"017",ko:"오그리마 요새",en:"Orgrimmar Fortress",g:"mythic",u:"warcraft",f:"horde",k:"bg",role:"fortress",skill:"",pass:"",look:"붉은 흙과 철제 가시의 오크 요새, 해골 장식, 전쟁 북"},
+  {id:"great_hall",no:"018",ko:"그레이트 홀",en:"Great Hall",g:"rare",u:"warcraft",f:"horde",k:"bg",role:"town",skill:"",pass:"",look:"짐승 가죽 천막과 목조 대회관, 모닥불, 토템"},
+  {id:"totem_camp",no:"019",ko:"토템 야영지",en:"Totem Camp",g:"common",u:"warcraft",f:"horde",k:"bg",role:"totem",skill:"",pass:"",look:"여러 개의 조각 토템, 모래 바닥, 주술의 연기"},
+  {id:"wyvern_nest",no:"020",ko:"와이번 둥지",en:"Wyvern Nest",g:"epic",u:"warcraft",f:"horde",k:"bg",role:"nest",skill:"",pass:"",look:"절벽에 걸린 거대 둥지, 가죽 날개, 알, 붉은 황혼"},
+  {id:"moonwell",no:"021",ko:"달샘",en:"Moonwell",g:"legendary",u:"warcraft",f:"nightelf",k:"bg",role:"grove",skill:"",pass:"",look:"달빛이 고인 신성한 샘, 은빛 물, 돌 테두리, 밤의 숲"},
+  {id:"world_tree",no:"022",ko:"세계수",en:"World Tree",g:"mythic",u:"warcraft",f:"nightelf",k:"bg",role:"tree",skill:"",pass:"",look:"하늘을 덮는 거대한 세계수, 빛나는 잎, 뿌리 사이의 도시"},
+  {id:"ancient_grove",no:"023",ko:"고대의 숲",en:"Ancient Grove",g:"rare",u:"warcraft",f:"nightelf",k:"bg",role:"grove",skill:"",pass:"",look:"거대한 고목과 이끼, 반딧불, 달빛 내린 숲길"},
+  {id:"moonlit_glade",no:"024",ko:"달빛 숲",en:"Moonlit Glade",g:"common",u:"warcraft",f:"nightelf",k:"bg",role:"grove",skill:"",pass:"",look:"고요한 달빛 숲, 작은 개울, 은빛 풀"},
+  {id:"necropolis",no:"025",ko:"네크로폴리스",en:"Necropolis",g:"legendary",u:"warcraft",f:"undead",k:"bg",role:"crypt",skill:"",pass:"",look:"하늘에 떠 있는 해골 요새, 푸른 서리, 보랏빛 구름"},
+  {id:"ziggurat",no:"026",ko:"지구라트",en:"Ziggurat",g:"rare",u:"warcraft",f:"undead",k:"bg",role:"crypt",skill:"",pass:"",look:"서리 깃든 계단식 탑, 해골 문양, 푸른 횃불"},
+  {id:"undercity",no:"027",ko:"언더시티",en:"Undercity",g:"epic",u:"warcraft",f:"undead",k:"bg",role:"crypt",skill:"",pass:"",look:"지하 도시의 녹색 운하, 석조 아치, 희미한 등불"},
+  {id:"frozen_throne",no:"028",ko:"프로즌 스로운",en:"Frozen Throne",g:"mythic",u:"warcraft",f:"undead",k:"bg",role:"throne",skill:"",pass:"",look:"얼음 절벽 위의 왕좌, 푸른 서리 폭풍, 검은 갑주 실루엣"},
+  {id:"tavern",no:"029",ko:"선술집",en:"Tavern",g:"rare",u:"warcraft",f:"neutral",k:"bg",role:"tavern",skill:"",pass:"",look:"따뜻한 불빛의 목조 선술집, 간판, 말뚝, 눈 내린 거리"},
+  {id:"goblin_shop",no:"030",ko:"고블린 상점",en:"Goblin Shop",g:"epic",u:"warcraft",f:"neutral",k:"bg",role:"tavern",skill:"",pass:"",look:"온갖 장치가 걸린 고블린 상점, 톱니바퀴 간판, 초록 연기"},
+  {id:"forgotten_temple",no:"031",ko:"잊힌 신전",en:"Forgotten Temple",g:"common",u:"warcraft",f:"neutral",k:"bg",role:"temple",skill:"",pass:"",look:"덩굴에 덮인 돌 신전, 이끼 낀 기둥, 고요한 빛"},
+];
+const JP_CARDS = JP_UNITS.map(function (c) {
+  return Object.assign({}, c, {
+    uni: UNI[c.u] || UNI.warcraft,
+    fac: FAC[c.f] || FAC.neutral
+  });
+});
+const JP_BY_ID = {};
+JP_CARDS.forEach(function (c) { JP_BY_ID[c.id] = c; });
+const KIND_KO = { unit: '캐릭터', pet: '펫', bg: '건물 배경' };
+
+const PACKS = [
+  { id: 'sc',     name: '스타크래프트 소환', sub: '테란 · 저그 · 프로토스 유닛', cur: 'mineral', price: 120,
+    kind: 'unit', universe: 'starcraft', color: '#5fd6e6', icon: '⚔️',
+    rates: { common: 46, rare: 27, epic: 16, legendary: 8, mythic: 2.4, secret: 0.6 } },
+  { id: 'wc',     name: '워크래프트 소환', sub: '얼라이언스 · 호드 · 나이트엘프 · 언데드', cur: 'mineral', price: 120,
+    kind: 'unit', universe: 'warcraft', color: '#d9b269', icon: '🛡️',
+    rates: { common: 46, rare: 27, epic: 16, legendary: 8, mythic: 2.4, secret: 0.6 } },
+  { id: 'critter', name: '중립동물 펫 팩', sub: '양 · 스캔티드 · 우르사돈 · 아기 멜록 …', cur: 'mineral', price: 95,
+    kind: 'pet', universe: null, color: '#8fd08a', icon: '🐾',
+    rates: { common: 48, rare: 33, epic: 15, legendary: 4 } },
+  { id: 'review', name: '오답 복습 팩', sub: '오답을 되새겨 얻는 에픽+ 전술 카드', cur: 'reviewTicket', price: 1,
+    kind: 'unit', universe: null, color: '#ff9a7a', icon: '🔁', minOrder: 2,
+    rates: { epic: 55, legendary: 30, mythic: 12, secret: 3 } },
+  { id: 'premium', name: '전술 프리미엄 팩', sub: '에픽 이상 확정 · 시크릿 2%', cur: 'gem', price: 40,
+    kind: 'unit', universe: null, color: '#a98cff', icon: '💎', minOrder: 2,
+    rates: { epic: 60, legendary: 30, mythic: 8, secret: 2 } },
+  { id: 'daily',  name: '일일 무료 소환', sub: '하루 1회 · 전 유니버스', cur: 'free', price: 0,
+    kind: null, universe: null, color: '#63f0cf', icon: '🎁', hidden: true,
+    rates: { common: 55, rare: 26, epic: 13, legendary: 5, mythic: 0.8, secret: 0.2 } },
+  { id: 'petPremium', name: '프리미엄 펫 알', sub: '에픽 이상 펫 확정', cur: 'gem', price: 25,
+    kind: 'pet', universe: null, color: '#63d4a8', icon: '🥚', hidden: true, minOrder: 2,
+    rates: { epic: 76, legendary: 24 } }
+];
+const PACK_BY_ID = {};
+PACKS.forEach(function (p) { PACK_BY_ID[p.id] = p; });
+
+const AURAS = [
+  { id: 'aura_cyan',   name: '시안 사이오닉 오라', price: 12, cur: 'gem', color: '#5fd6e6', desc: '카드 테두리에 차가운 사이오닉 광휘' },
+  { id: 'aura_gold',   name: '골드 커맨더 오라',   price: 18, cur: 'gem', color: '#d9b269', desc: '지휘관 카드에 금빛 서사 광휘' },
+  { id: 'aura_violet', name: '바이올렛 공허 오라', price: 15, cur: 'gem', color: '#a98cff', desc: '공허의 보랏빛 잔광' }
+];
+
+const PET_PASS = {
+  coin:   { ko: '수확',       ico: '⛏️', desc: '정답마다 미네랄 추가' },
+  xp:     { ko: '촉진',       ico: '⚡', desc: '정답 XP 추가' },
+  shield: { ko: '보호막',     ico: '🛡️', desc: '판당 1회 오답 하트 보호' },
+  speak:  { ko: '발음 도우미', ico: '🔊', desc: '듣기 발음 표시 · 말하기 보너스' },
+  luck:   { ko: '행운',       ico: '🍀', desc: '시크릿 확률 미세 상승' }
+};
+
+/* 진영별 지휘관 대사 — 성인 전술/동료 톤 */
+const LEADER_LINES = {
+  terran:    { ok: ['좋은 판단이야. 다음 목표로.', '정확해. 이대로 밀고 나가.', '그렇지. 지휘관은 결과로 말하지.'], bad: ['한 끗 차이야. 다시 읽어 봐.', '괜찮아. 전장은 한 번에 안 끝나.', '틀린 걸 기록했어. 그게 이득이야.'], hint: ['이쪽은 아니야. 하나 지웠다.', '증거를 하나 뺐어. 남은 걸 봐.'] },
+  zerg:      { ok: ['군체는 정답을 기억한다.', '냄새가 맞았어. 계속 가.', '살아남았다. 다음 사냥감.', '좋아. 본능이 날카로워.'], bad: ['먹잇감을 놓쳤어. 다시.', '고통은 정보야. 한 번 더.', '이번엔 달라. 천천히.'], hint: ['약한 고리를 잘랐다.', '하나 덜어냈다. 남은 걸 물어.'], },
+  protoss:   { ok: ['빛이 너의 판단을 인정한다.', '정확하다. 고결한 승리다.', '집중이 곧 힘이다. 계속.', '길이 열렸다. 나아가라.'], bad: ['흔들렸다. 다시 빛을 맞춰라.', '패배가 아니다. 배움이다.', '한 번 더. 정신을 집중해.'], hint: ['어둠 하나를 걷어냈다.', '빛이 답의 방향을 가리킨다.'] },
+  alliance:  { ok: ['훌륭하다. 기사는 결과로 말하지.', '정확한 일격이었다.', '명예로운 판단이야.', '계속 나아가자. 길은 열렸다.'], bad: ['아직이다. 침착하게 다시.', '검을 고쳐 잡자. 한 번 더.', '실수는 훈련의 일부다.'], hint: ['의심스러운 길 하나를 지웠다.', '남은 선택지를 보게.'] },
+  horde:     { ok: ['강하다! 그게 호드의 답이다.', '정확하게 박았다.', '계속 가. 전장은 넓다.', '좋아, 한 번 더 밀어붙여.'], bad: ['아직 부족해. 다시 휘둘러.', '피는 흘렸지만 뼈는 멀쩡해.', '한 번 더. 이번엔 정확하게.'], hint: ['약해 빠진 길 하나를 쳐냈다.', '남은 놈들만 봐.'] },
+  nightelf:  { ok: ['달빛이 너와 함께한다.', '고요하게 정확했어.', '숲이 길을 기억할 거야.', '좋아. 흐름을 타고 있어.'], bad: ['숨을 고르고 다시 봐.', '달빛은 급하지 않아. 한 번 더.', '괜찮아. 다시 길을 찾자.'], hint: ['그림자 하나를 걷어냈다.', '남은 달빛을 따라봐.'] },
+  undead:    { ok: ['죽은 자도 정답은 안다.', '정확해. 살아남았군.', '냉정한 판단이야. 계속.', '좋아. 다음 시체를 위해.'], bad: ['실수도 기록된다. 다시.', '한 번 죽었다고 끝은 아니야.', '침착해. 아직 기회는 있어.'], hint: ['쓸모없는 길을 지웠다.', '남은 걸 골라. 서두르지 마.'] },
+  critter:   { ok: ['좋아, 같이 더 멀리 가자.', '정답! 발걸음이 가벼워.', '이 조합, 꽤 잘 맞네.', '한 번 더 가 볼까.'], bad: ['괜찮아. 한 번 더 해보자.', '이번엔 천천히, 같이.', '실수해도 동행은 계속돼.'], hint: ['하나 골라줬어. 이건 아니야.', '남은 걸 같이 보자.'] },
+  neutral:   { ok: ['정확해. 좋은 거래다.', '그 판단, 값어치 있어.', '계속 가. 정보는 쌓인다.'], bad: ['다시 봐. 손해는 짧게.', '한 번 더. 정보는 남았다.'], hint: ['한쪽 문을 닫았다.', '남은 선택지를 봐.'] }
+};
+const LEADER_VOICE = {
+  jim_raynor: { ok: ['좋아. 지휘관의 판단은 결과로 증명되지.', '정확해. 이대로 다음 목표로.'], bad: ['한 끗이야. 다시 읽어 봐.', '전장은 한 번에 안 끝나. 복기하자.'], hint: ['한쪽 길을 지웠다. 남은 걸 봐.'] },
+  kerrigan_qob: { ok: ['군체는 정답을 기억한다.', '좋아. 본능이 살아 있네.'], bad: ['먹잇감을 놓쳤어. 다시.', '고통은 정보다. 한 번 더.'], hint: ['약한 고리를 잘랐다.'] },
+  artanis: { ok: ['빛이 네 판단을 인정한다.', '정확하다. 고결한 승리다.'], bad: ['흔들렸다. 다시 빛을 맞춰라.', '패배가 아니다. 배움이다.'], hint: ['어둠 하나를 걷어냈다.'] },
+  thrall: { ok: ['강하다. 그게 호드의 답이다.', '정확하게 박았다.'], bad: ['아직 부족해. 다시 휘둘러.', '피는 흘렸지만 뼈는 멀쩡해.'], hint: ['약한 길 하나를 쳐냈다.'] },
+  illidan: { ok: ['준비된 자만이 기회를 잡지.', '정확해. 망설임은 없었다.'], bad: ['아직 준비가 부족해. 다시.', '어둠 속에서도 답은 보여.'], hint: ['한 길을 태워 없앴다.'] },
+  sylvanas: { ok: ['냉정하고 정확해. 좋아.', '정답. 살아남은 자의 몫이야.'], bad: ['실수도 기록된다. 다시.', '침착해. 아직 기회는 있어.'], hint: ['쓸모없는 길을 지웠다.'] },
+  lich_king: { ok: ['죽은 자도 정답은 안다.', '정확해. 살아남았군.'], bad: ['한 번 죽었다고 끝은 아니야.', '냉정하게. 다시.'], hint: ['한쪽 문을 닫았다.'] },
+  tyrande: { ok: ['달빛이 너와 함께한다.', '고요하게 정확했어.'], bad: ['숨을 고르고 다시 봐.', '달빛은 급하지 않아.'], hint: ['그림자 하나를 걷어냈다.'] }
+};
+const LEADER_QUOTES = {
+  terran: ['전장은 읽는 자가 이긴다.', '목표는 하나다. 정확하게.', '준비됐나? 시작하지.'],
+  zerg: ['군체는 하나다. 너도.', '본능을 믿어라.', '사냥은 짧게, 기억은 길게.'],
+  protoss: ['집중하라. 길은 하나다.', '빛은 준비된 자에게 온다.', '고요 속에서 답을 찾아라.'],
+  alliance: ['명예는 준비에서 온다.', '한 걸음씩, 정확하게.', '길을 열었다. 나가자.'],
+  horde: ['전장에서 배운다.', '한 번 더, 더 세게.', '호드는 혼자 싸우지 않는다.'],
+  nightelf: ['달빛은 서두르지 않는다.', '흐름을 읽어라.', '조용히, 정확하게.'],
+  undead: ['기록은 남는다. 실수까지.', '냉정하게. 그게 이득이다.', '죽음도 학습이다.'],
+  critter: ['같이 가면 더 멀리 간다.', '작은 발걸음이 쌓인다.', '오늘도 한 걸음.'],
+  neutral: ['정보가 곧 값이다.', '짧게 보고, 정확하게.', '다음 거래를 준비하자.']
+};
+
+/* ---------- 유틸 ---------- */
+function p5num(n) { return Number(n) || 0; }
+function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+function hexA(hex, a) {
+  const h = String(hex || '#5fd6e6').replace('#', '');
+  const v = h.length === 3 ? h.split('').map(function (x) { return x + x; }).join('') : h;
+  const n = parseInt(v, 16) || 0;
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function jpCard(id) { return JP_BY_ID[id] || null; }
+function kindCards(kind) { return JP_CARDS.filter(function (c) { return c.k === kind; }); }
+function ownedCount() { return Object.keys((P && P.units) || {}).filter(function (id) { return !!P.units[id]; }).length; }
+function cardCount(id) { return (P && P.units && P.units[id]) || 0; }
+function gradeDef(g) { return GRADES[g] || GRADES.common; }
+function facOf(c) { return FAC[c && c.f] || FAC.neutral; }
+function curIcon(cur) { return cur === 'mineral' ? '⛏️' : cur === 'gold' ? '🪙' : cur === 'gem' ? '💎' : cur === 'reviewTicket' ? '📜' : cur === 'ticket' ? '🎟️' : '✨'; }
+function curName(cur) { return cur === 'mineral' ? '미네랄' : cur === 'gold' ? '골드' : cur === 'gem' ? '보석' : cur === 'reviewTicket' ? '오답 티켓' : cur === 'ticket' ? '만능 소환권' : '무료'; }
+function curBalance(cur) {
+  if (!P) return 0;
+  if (cur === 'mineral') return p5num(P.coins);
+  if (cur === 'gold') return p5num(P.gold);
+  if (cur === 'gem') return p5num(P.gems);
+  if (cur === 'reviewTicket') return p5num(P.reviewTickets);
+  if (cur === 'ticket') return p5num(P.tickets);
+  return 0;
+}
+function spendCur(cur, n) {
+  if (curBalance(cur) < n) return false;
+  if (cur === 'mineral') P.coins -= n;
+  else if (cur === 'gold') P.gold -= n;
+  else if (cur === 'gem') P.gems -= n;
+  else if (cur === 'reviewTicket') P.reviewTickets -= n;
+  else if (cur === 'ticket') P.tickets -= n;
+  return true;
+}
+function addCur(cur, n) {
+  if (!P || !n) return;
+  if (cur === 'mineral') P.coins = p5num(P.coins) + n;
+  else if (cur === 'gold') P.gold = p5num(P.gold) + n;
+  else if (cur === 'gem') P.gems = p5num(P.gems) + n;
+  else if (cur === 'reviewTicket') P.reviewTickets = p5num(P.reviewTickets) + n;
+  else if (cur === 'ticket') P.tickets = p5num(P.tickets) + n;
+}
+function petBondLv(id) {
+  if (!P || !id) return 0;
+  return clamp(1 + Math.floor(p5num((P.bond || {})[id]) / 25), 1, 10);
+}
+function petPassive(id) {
+  const c = jpCard(id);
+  if (!c || c.k !== 'pet') return null;
+  return PET_PASS[c.pass] || PET_PASS.coin;
+}
+function leaderId() { return (P && P.equips && P.equips.unit) || ''; }
+function petId() { return (P && P.equips && P.equips.pet) || ''; }
+function bgId() { return (P && P.equips && P.equips.bg) || ''; }
+function auraId() { return (P && P.equips && P.equips.aura) || ''; }
+function affinity(id) { return p5num((P && P.aff || {})[id]); }
+function affinityLv(id) { return clamp(1 + Math.floor(affinity(id) / 10), 1, 10); }
+function unitPassBonus(c) {
+  const p = String((c && c.pass) || '');
+  return {
+    coin: (p.indexOf('코인') >= 0 || p.indexOf('모든 보상') >= 0) ? 2 : 0,
+    xp: (p.indexOf('XP') >= 0 || p.indexOf('모든 보상') >= 0) ? 1 : 0,
+    shield: p.indexOf('실드') >= 0,
+    hint: p.indexOf('힌트') >= 0
+  };
+}
+
+/* ---------- 세이브 확장 ---------- */
+function ensureRPG() {
+  if (!P) return;
+  if (!P.units || typeof P.units !== 'object' || Array.isArray(P.units)) P.units = {};
+  if (!Array.isArray(P.bgOwned)) P.bgOwned = [];
+  if (!Array.isArray(P.auras)) P.auras = [];
+  if (!P.equips || typeof P.equips !== 'object') P.equips = { unit: '', pet: '', bg: '', aura: '' };
+  ['unit', 'pet', 'bg', 'aura'].forEach(function (k) { if (typeof P.equips[k] !== 'string') P.equips[k] = ''; });
+  if (!P.aff || typeof P.aff !== 'object') P.aff = {};
+  if (!P.bond || typeof P.bond !== 'object') P.bond = {};
+  if (!P.gacha || typeof P.gacha !== 'object') P.gacha = { freeDate: '', total: 0, dup: 0 };
+  if (typeof P.gacha.freeDate !== 'string') P.gacha.freeDate = '';
+  P.gacha.total = p5num(P.gacha.total);
+  P.gacha.dup = p5num(P.gacha.dup);
+  if (typeof P.dailyFreePullDate !== 'string') P.dailyFreePullDate = P.gacha.freeDate || '';
+  P.tickets = p5num(P.tickets);
+  P.reviewTickets = p5num(P.reviewTickets);
+  P.gold = p5num(P.gold);
+  P.gems = p5num(P.gems);
+  P.shards = p5num(P.shards);
+  P.hintTokens = p5num(P.hintTokens);
+  if (!P.rpg || typeof P.rpg !== 'object') P.rpg = { seed: 0 };
+  if (!P.rpg.seed && !futureLocked) seedRPG();
+  /* 장착한 카드가 사라졌으면 슬롯을 비운다 */
+  if (P.equips.unit && !(P.units[P.equips.unit] && jpCard(P.equips.unit))) P.equips.unit = '';
+  if (P.equips.pet && !(P.units[P.equips.pet] && jpCard(P.equips.pet))) P.equips.pet = '';
+  if (P.equips.bg && P.bgOwned.indexOf(P.equips.bg) < 0) P.equips.bg = '';
+  if (P.equips.aura && P.auras.indexOf(P.equips.aura) < 0) P.equips.aura = '';
+  if (P.equips.unit && jpCard(P.equips.unit).k !== 'unit') P.equips.unit = '';
+  if (P.equips.pet && jpCard(P.equips.pet).k !== 'pet') P.equips.pet = '';
+}
+function seedRPG() {
+  /* 새 세이브/기존 세이브 모두 1회: 첫 지휘관과 펫, 배경, 소환 재화 */
+  P.units = P.units || {};
+  if (!Object.keys(P.units).length) {
+    ['marine', 'sheep'].forEach(function (id) { if (jpCard(id)) P.units[id] = 1; });
+  }
+  if (!P.bgOwned || !P.bgOwned.length) P.bgOwned = ['moonlit_glade'];
+  P.coins = p5num(P.coins) + 300;
+  P.gold = p5num(P.gold) + 20;
+  P.gems = p5num(P.gems) + 5;
+  if (!P.equips || typeof P.equips !== 'object') P.equips = { unit: '', pet: '', bg: '', aura: '' };
+  if (!P.equips.unit && P.units.marine) P.equips.unit = 'marine';
+  if (!P.equips.pet && P.units.sheep) P.equips.pet = 'sheep';
+  if (!P.equips.bg) P.equips.bg = 'moonlit_glade';
+  P.rpg = { seed: 1, seededAt: Date.now() };
+  try { saveP(); } catch (e) {}
+}
+function normalizeExtra(out, raw) {
+  const src = raw || {};
+  out.v = clamp(p5num(src.v) || 3, 3, SAVE_VERSION);
+  out.units = (src.units && typeof src.units === 'object' && !Array.isArray(src.units)) ? src.units : {};
+  out.bgOwned = Array.isArray(src.bgOwned) ? src.bgOwned.filter(function (id) { const c = jpCard(id); return c && c.k === 'bg'; }) : [];
+  out.auras = Array.isArray(src.auras) ? src.auras.filter(function (id) { return AURAS.some(function (a) { return a.id === id; }); }) : [];
+  const eq = (src.equips && typeof src.equips === 'object') ? src.equips : {};
+  out.equips = {
+    unit: (typeof eq.unit === 'string' && jpCard(eq.unit) && jpCard(eq.unit).k === 'unit' && out.units[eq.unit]) ? eq.unit : '',
+    pet: (typeof eq.pet === 'string' && jpCard(eq.pet) && jpCard(eq.pet).k === 'pet' && out.units[eq.pet]) ? eq.pet : '',
+    bg: (typeof eq.bg === 'string' && out.bgOwned.indexOf(eq.bg) >= 0) ? eq.bg : '',
+    aura: (typeof eq.aura === 'string' && out.auras.indexOf(eq.aura) >= 0) ? eq.aura : ''
+  };
+  out.aff = (src.aff && typeof src.aff === 'object' && !Array.isArray(src.aff)) ? src.aff : {};
+  out.bond = (src.bond && typeof src.bond === 'object' && !Array.isArray(src.bond)) ? src.bond : {};
+  const g = (src.gacha && typeof src.gacha === 'object') ? src.gacha : {};
+  out.gacha = { freeDate: typeof g.freeDate === 'string' ? g.freeDate : '', total: p5num(g.total), dup: p5num(g.dup) };
+  out.dailyFreePullDate = typeof src.dailyFreePullDate === 'string' ? src.dailyFreePullDate : out.gacha.freeDate;
+  out.tickets = p5num(src.tickets);
+  out.reviewTickets = p5num(src.reviewTickets);
+  out.gold = p5num(src.gold);
+  out.gems = p5num(src.gems);
+  out.shards = p5num(src.shards);
+  out.hintTokens = p5num(src.hintTokens);
+  out.rpg = (src.rpg && typeof src.rpg === 'object') ? src.rpg : { seed: 0 };
+  /* 알 수 없는 id 정리 (미래 카드가 사라져도 세이브는 보존) */
+  Object.keys(out.units).forEach(function (id) {
+    if (!jpCard(id) || jpCard(id).k === 'bg') delete out.units[id];
+  });
+  out.v = SAVE_VERSION;
+  return out;
+}
+
+/* ---------- 그림 : manifest 오버라이드 + 엠블럼 ---------- */
+function loadJpManifest() {
+  if (typeof fetch !== 'function') return;
+  fetch('assets/jp-units/manifest.json', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('manifest ' + r.status);
+    return r.json();
+  }).then(function (m) {
+    const items = (m && typeof m.items === 'object' && m.items && !Array.isArray(m.items)) ? m.items : {};
+    const safe = {};
+    Object.keys(items).forEach(function (id) {
+      const v = items[id];
+      if (!v || typeof v !== 'object') return;
+      const one = {};
+      ['head', 'full', 'art'].forEach(function (k) {
+        if (typeof v[k] === 'string' && v[k] && v[k].indexOf('data:') !== 0 && v[k].indexOf('javascript:') !== 0) one[k] = v[k];
+      });
+      if (Object.keys(one).length) safe[id] = one;
+    });
+    jpManifest = { loaded: true, items: safe };
+    try { renderRPG(); } catch (e) {}
+  }).catch(function () { jpManifest = { loaded: false, items: {} }; });
+}
+function artFor(c, size) {
+  if (!c || !jpManifest.items[c.id]) return '';
+  const m = jpManifest.items[c.id];
+  if (c.k === 'unit') return size === 'head' ? (m.head || m.full || '') : (m.full || m.head || '');
+  return m.art || m.full || '';
+}
+let sigSeq = 0;
+function sigilSVG(f, cls) {
+  const col = (FAC[f] || FAC.neutral).color;
+  const open = '<svg class="sig ' + (cls || '') + '" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  const st = 'stroke="' + col + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  let body = '';
+  if (f === 'terran') body = '<path d="M24 5 L41 14.5 V33.5 L24 43 L7 33.5 V14.5 Z" ' + st + '/><path d="M15 20 L24 15 L33 20" ' + st + '/><path d="M15 28 L24 23 L33 28" ' + st + '/>';
+  else if (f === 'zerg') body = '<path d="M9 11 C22 14 30 22 36 39" ' + st + '/><path d="M17 7 C26 16 30 26 32 41" ' + st + '/><path d="M26 6 C33 17 35 28 35 41" ' + st + '/><path d="M12 20 L7 15 M19 26 L14 21" ' + st + '/>';
+  else if (f === 'protoss') body = '<path d="M24 4 L39 24 L24 44 L9 24 Z" ' + st + '/><path d="M24 14 L31 24 L24 34 L17 24 Z" ' + st + '/><circle cx="24" cy="24" r="2" fill="' + col + '"/>';
+  else if (f === 'alliance') body = '<path d="M12 8 H36 V26 C36 34 30 39.5 24 42.5 C18 39.5 12 34 12 26 Z" ' + st + '/><path d="M24 14 V34 M17 21 H31" ' + st + '/>';
+  else if (f === 'horde') body = '<circle cx="24" cy="24" r="13" ' + st + '/><path d="M14 14 L34 34 M34 14 L14 34" ' + st + '/><path d="M24 6 L24 10 M24 38 L24 42 M5 24 L9 24 M39 24 L43 24" ' + st + '/>';
+  else if (f === 'nightelf') body = '<path d="M31 8 A17 17 0 1 0 31 40 A13.5 13.5 0 1 1 31 8" ' + st + '/><path d="M24 18 C29 22 29 29 24 33" ' + st + '/>';
+  else if (f === 'undead') body = '<path d="M24 7 C14 7 9 14 9 22 C9 28 12 31 15 34 V40 H33 V34 C36 31 39 28 39 22 C39 14 34 7 24 7 Z" ' + st + '/><circle cx="18" cy="21" r="2.4" fill="' + col + '"/><circle cx="30" cy="21" r="2.4" fill="' + col + '"/><path d="M21 40 V35 M24 40 V35 M27 40 V35" ' + st + '/>';
+  else if (f === 'critter') body = '<circle cx="24" cy="30" r="7" ' + st + '/><circle cx="13" cy="20" r="3.4" ' + st + '/><circle cx="21" cy="15" r="3.4" ' + st + '/><circle cx="30" cy="15" r="3.4" ' + st + '/><circle cx="38" cy="20" r="3.4" ' + st + '/>';
+  else body = '<circle cx="24" cy="24" r="14" ' + st + '/><path d="M24 12 V36 M16 19 H32" ' + st + '/>';
+  return open + body + '</svg>';
+}
+function scaleSig(c, opacity) {
+  return sigilSVG(c.f).replace('<svg ', '<svg style="opacity:' + (opacity || 1) + '" ');
+}
+/* 건물 배경 — 진영 팔레트의 계단식 실루엣 + 하늘 그라데이션 */
+function sceneSVG(scene, f, opts) {
+  const o = opts || {};
+  const fac = FAC[f] || FAC.neutral;
+  const col = o.color || fac.color;
+  const uid = 'sc' + (++sigSeq);
+  const h = o.h || 200;
+  const open = '<svg viewBox="0 0 320 214" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  const defs = '<defs><linearGradient id="' + uid + 'a" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="' + col + '" stop-opacity=".30"/><stop offset=".55" stop-color="#0b1626" stop-opacity=".92"/><stop offset="1" stop-color="#070c15"/></linearGradient>' +
+    '<radialGradient id="' + uid + 'b" cx=".5" cy=".22" r=".7"><stop offset="0" stop-color="' + col + '" stop-opacity=".55"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="' + uid + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a2c"/><stop offset="1" stop-color="#05090f"/></linearGradient>' +
+    '<linearGradient id="' + uid + 'd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5f83"/><stop offset="1" stop-color="#1b324a"/></linearGradient></defs>';
+  const sky = '<rect width="320" height="214" fill="url(#' + uid + 'c)"/><rect width="320" height="214" fill="url(#' + uid + 'a)"/><ellipse cx="160" cy="52" rx="150" ry="72" fill="url(#' + uid + 'b)"/>';
+  const stars = '<g fill="#cfe4ff" opacity=".35"><circle cx="36" cy="30" r="1"/><circle cx="284" cy="42" r=".9"/><circle cx="232" cy="20" r=".7"/><circle cx="96" cy="52" r=".7"/><circle cx="262" cy="88" r=".6"/><circle cx="58" cy="86" r=".6"/></g>';
+  const dark = '#060b13';
+  let art = '';
+  const s = scene || 'town';
+  if (s === 'fortress') {
+    art = '<g fill="url(#' + uid + 'c)" stroke="' + col + '" stroke-opacity=".25">' +
+      '<path d="M40 190 V132 h26 v-14 h18 v14 h34 v58 z"/><path d="M108 190 V104 h34 v86 z"/><path d="M138 190 V126 h24 v-22 h20 v22 h28 v64 z"/>' +
+      '<path d="M206 190 V112 h40 v78 z"/><path d="M244 190 V138 h34 v52 z"/></g>' +
+      '<g fill="' + col + '" opacity=".18"><rect x="52" y="150" width="6" height="14"/><rect x="70" y="150" width="6" height="14"/><rect x="120" y="124" width="8" height="16"/><rect x="152" y="146" width="6" height="12"/><rect x="220" y="132" width="8" height="14"/></g>' +
+      '<path d="M126 190 V150 h16 v40" fill="#0a1421"/><path d="M160 88 V64 l16 6 -16 6" fill="' + col + '" opacity=".55"/><path d="M160 64 V96" stroke="' + col + '" stroke-opacity=".6"/>' +
+      '<rect y="186" width="320" height="28" fill="' + dark + '"/><rect y="186" width="320" height="2" fill="' + col + '" opacity=".3"/>';
+  } else if (s === 'bunker') {
+    art = '<rect y="186" width="320" height="28" fill="' + dark + '"/>' +
+      '<path d="M52 188 V142 L86 124 H230 L268 142 V188 Z" fill="#0c1624" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M96 152 H224 V166 H96 Z" fill="#050a12" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<path d="M120 158 H200" stroke="' + col + '" stroke-opacity=".55" stroke-width="2"/>' +
+      '<path d="M60 138 L86 124 H230 L256 138" stroke="' + col + '" stroke-opacity=".3" fill="none"/>' +
+      '<g fill="' + col + '" opacity=".16"><circle cx="74" cy="178" r="10"/><circle cx="246" cy="178" r="9"/></g>';
+  } else if (s === 'platform') {
+    art = '<ellipse cx="160" cy="196" rx="150" ry="16" fill="' + dark + '"/>' +
+      '<path d="M28 196 L64 150 H256 L292 196 Z" fill="#0b1524" stroke="' + col + '" stroke-opacity=".22"/>' +
+      '<path d="M108 150 L126 96 H194 L212 150" fill="#0d1a2b" stroke="' + col + '" stroke-opacity=".28"/>' +
+      '<path d="M126 96 H194" stroke="' + col + '" stroke-opacity=".55" stroke-width="2"/>' +
+      '<path d="M160 96 V54" stroke="' + col + '" stroke-opacity=".4"/><circle cx="160" cy="50" r="4" fill="' + col + '" opacity=".7"/>' +
+      '<path d="M64 150 H256" stroke="' + col + '" stroke-opacity=".35"/>';
+  } else if (s === 'hive') {
+    art = '<ellipse cx="160" cy="182" rx="126" ry="20" fill="#0a1320" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M96 186 C86 158 108 136 142 138 C152 120 184 118 196 136 C228 132 246 156 236 184 Z" fill="#151024" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<path d="M140 138 C150 116 178 116 190 136" fill="none" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<g stroke="' + col + '" stroke-opacity=".32" fill="none"><path d="M86 190 C70 170 66 152 52 146"/><path d="M234 190 C252 168 258 152 274 146"/><path d="M120 190 C112 174 114 160 106 150"/></g>' +
+      '<g fill="' + col + '" opacity=".5"><ellipse cx="140" cy="152" rx="9" ry="12"/><ellipse cx="176" cy="148" rx="7" ry="10"/><ellipse cx="160" cy="170" rx="6" ry="8"/></g>' +
+      '<g fill="#7ff0cd" opacity=".5"><circle cx="68" cy="120" r="2"/><circle cx="250" cy="112" r="2"/><circle cx="110" cy="96" r="1.5"/></g>';
+  } else if (s === 'spire') {
+    art = '<ellipse cx="160" cy="196" rx="120" ry="14" fill="' + dark + '"/>' +
+      '<path d="M132 194 L146 92 L152 44 L160 74 L168 44 L176 92 L188 194 Z" fill="#100d1c" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<path d="M110 194 L132 120 L140 194 Z" fill="#0b0914" stroke="' + col + '" stroke-opacity=".2"/>' +
+      '<path d="M186 194 L196 132 L214 194 Z" fill="#0b0914" stroke="' + col + '" stroke-opacity=".2"/>' +
+      '<g fill="' + col + '" opacity=".4"><ellipse cx="156" cy="108" rx="4" ry="7"/><ellipse cx="166" cy="100" rx="3" ry="6"/><ellipse cx="150" cy="138" rx="3" ry="5"/></g>';
+  } else if (s === 'nexus') {
+    art = '<ellipse cx="160" cy="198" rx="120" ry="12" fill="' + dark + '"/>' +
+      '<path d="M118 196 L138 150 H182 L202 196 Z" fill="#0c1826" stroke="' + col + '" stroke-opacity=".22"/>' +
+      '<path d="M160 150 L176 120 L160 88 L144 120 Z" fill="' + col + '" opacity=".22" stroke="' + col + '" stroke-opacity=".6"/>' +
+      '<ellipse cx="160" cy="120" rx="42" ry="12" fill="none" stroke="' + col + '" stroke-opacity=".45"/>' +
+      '<ellipse cx="160" cy="120" rx="24" ry="6" fill="' + col + '" opacity=".12"/>' +
+      '<path d="M160 88 V70" stroke="' + col + '" stroke-opacity=".5"/><circle cx="160" cy="66" r="3" fill="' + col + '"/>';
+  } else if (s === 'tower') {
+    art = '<ellipse cx="160" cy="196" rx="120" ry="12" fill="' + dark + '"/>' +
+      '<path d="M140 196 V132 H180 V196 Z" fill="#0c1826" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M136 132 L160 104 L184 132 Z" fill="' + col + '" opacity=".2" stroke="' + col + '" stroke-opacity=".5"/>' +
+      '<circle cx="160" cy="120" r="4" fill="' + col + '"/>' +
+      '<path d="M146 196 V150 H174 V196" fill="none" stroke="' + col + '" stroke-opacity=".2"/>';
+  } else if (s === 'castle') {
+    art = '<rect y="188" width="320" height="26" fill="' + dark + '"/>' +
+      '<path d="M40 188 V128 h30 v-18 h18 v18 h20 v60 z" fill="#101a2a" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M212 188 V120 h24 v-20 h20 v20 h24 v68 z" fill="#101a2a" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M108 188 V112 h104 v76 z" fill="#0d1726" stroke="' + col + '" stroke-opacity=".28"/>' +
+      '<path d="M128 112 V92 L160 74 L192 92 V112" fill="' + col + '" opacity=".16" stroke="' + col + '" stroke-opacity=".35"/>' +
+      '<path d="M146 188 V156 C146 144 174 144 174 156 V188" fill="#050a12" stroke="' + col + '" stroke-opacity=".35"/>' +
+      '<g fill="' + col + '" opacity=".3"><rect x="118" y="128" width="6" height="14"/><rect x="196" y="128" width="6" height="14"/><rect x="52" y="146" width="5" height="12"/><rect x="240" y="140" width="5" height="12"/></g>' +
+      '<path d="M160 74 V56 l10 4 -10 4" fill="' + col + '" opacity=".5"/>';
+  } else if (s === 'town') {
+    art = '<rect y="190" width="320" height="24" fill="' + dark + '"/>' +
+      '<path d="M44 190 V150 L80 124 L116 150 V190 Z" fill="#0d1726" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M120 190 V140 L160 110 L200 140 V190 Z" fill="#101a2a" stroke="' + col + '" stroke-opacity=".28"/>' +
+      '<path d="M204 190 V154 L238 130 L272 154 V190 Z" fill="#0d1726" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M80 124 L74 116 M160 110 L160 100 M238 130 L244 122" stroke="' + col + '" stroke-opacity=".4"/>' +
+      '<g fill="' + col + '" opacity=".35"><rect x="66" y="160" width="10" height="12"/><rect x="148" y="148" width="12" height="14"/><rect x="228" y="162" width="10" height="12"/></g>';
+  } else if (s === 'cathedral') {
+    art = '<rect y="190" width="320" height="24" fill="' + dark + '"/>' +
+      '<path d="M104 190 V128 h112 v62 z" fill="#0e1826" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M126 128 V96 L160 58 L194 96 V128" fill="' + col + '" opacity=".13" stroke="' + col + '" stroke-opacity=".4"/>' +
+      '<path d="M160 58 V40" stroke="' + col + '" stroke-opacity=".6"/><circle cx="160" cy="36" r="3" fill="' + col + '"/>' +
+      '<circle cx="160" cy="110" r="13" fill="none" stroke="' + col + '" stroke-opacity=".5"/><path d="M160 97 V123 M147 110 H173" stroke="' + col + '" stroke-opacity=".35"/>' +
+      '<path d="M144 190 V152 C144 142 176 142 176 152 V190" fill="#050a12" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<path d="M70 190 V150 h18 v40 M232 190 V150 h18 v40" fill="#0b1421" stroke="' + col + '" stroke-opacity=".18"/>';
+  } else if (s === 'totem') {
+    art = '<rect y="190" width="320" height="24" fill="' + dark + '"/>' +
+      '<g stroke="' + col + '" stroke-opacity=".4" fill="#0d1726">' +
+      '<path d="M84 192 V118 h20 v74 z"/><path d="M140 192 V100 h22 v92 z"/><path d="M202 192 V124 h20 v68 z"/><path d="M252 192 V112 h18 v80 z"/></g>' +
+      '<g fill="' + col + '" opacity=".35"><path d="M84 124 l10 -10 10 10" fill="none" stroke="' + col + '"/><circle cx="94" cy="140" r="3"/><path d="M140 106 l11 -12 11 12" fill="none" stroke="' + col + '"/><circle cx="151" cy="128" r="3"/><circle cx="212" cy="144" r="3"/><circle cx="261" cy="132" r="2.5"/></g>' +
+      '<path d="M40 190 C80 178 120 186 160 182 C210 176 250 186 290 178" stroke="' + col + '" stroke-opacity=".2" fill="none"/>';
+  } else if (s === 'nest') {
+    art = '<path d="M0 214 V150 L60 132 L120 150 V214 Z" fill="#0a111c"/><path d="M200 214 V142 L260 126 L320 146 V214 Z" fill="#0a111c"/>' +
+      '<path d="M108 168 C130 150 190 150 212 168 C200 186 120 186 108 168 Z" fill="#0d1726" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<g fill="' + col + '" opacity=".22" stroke="' + col + '" stroke-opacity=".35"><ellipse cx="142" cy="166" rx="9" ry="12"/><ellipse cx="162" cy="172" rx="8" ry="11"/><ellipse cx="180" cy="164" rx="7" ry="10"/></g>' +
+      '<path d="M212 160 C240 146 260 150 276 162" stroke="' + col + '" stroke-opacity=".35" fill="none"/><path d="M108 160 C82 146 62 148 46 160" stroke="' + col + '" stroke-opacity=".3" fill="none"/>';
+  } else if (s === 'grove') {
+    art = '<ellipse cx="160" cy="196" rx="140" ry="18" fill="' + dark + '"/>' +
+      '<path d="M0 196 C60 178 100 192 160 186 C220 180 270 194 320 182 V214 H0 Z" fill="#08111a"/>' +
+      '<g fill="#0c1a22" stroke="' + col + '" stroke-opacity=".22"><path d="M44 196 L52 132 h6 L66 196 Z"/><circle cx="50" cy="122" r="26"/><path d="M258 196 L266 138 h6 L280 196 Z"/><circle cx="270" cy="130" r="22"/></g>' +
+      '<ellipse cx="160" cy="180" rx="56" ry="15" fill="' + col + '" opacity=".16" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<ellipse cx="160" cy="178" rx="34" ry="8" fill="' + col + '" opacity=".25"/>' +
+      '<circle cx="122" cy="70" r="14" fill="#e8f6ff" opacity=".7"/><circle cx="122" cy="70" r="20" fill="#e8f6ff" opacity=".12"/>' +
+      '<g fill="#c6fff4" opacity=".5"><circle cx="86" cy="110" r="1.4"/><circle cx="228" cy="96" r="1.4"/><circle cx="206" cy="140" r="1.2"/></g>';
+  } else if (s === 'tree') {
+    art = '<ellipse cx="160" cy="200" rx="140" ry="14" fill="' + dark + '"/>' +
+      '<path d="M146 200 L152 96 h16 L174 200 Z" fill="#0c1720" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M152 150 L112 132 M168 150 L210 128 M154 176 L120 166 M166 176 L200 168" stroke="' + col + '" stroke-opacity=".28"/>' +
+      '<g fill="#0d1d26" stroke="' + col + '" stroke-opacity=".22"><circle cx="160" cy="62" r="58"/><circle cx="104" cy="86" r="36"/><circle cx="216" cy="84" r="34"/><circle cx="160" cy="108" r="40"/></g>' +
+      '<g fill="' + col + '" opacity=".25"><circle cx="130" cy="64" r="3"/><circle cx="188" cy="54" r="2.4"/><circle cx="110" cy="94" r="2"/><circle cx="206" cy="104" r="2.6"/></g>' +
+      '<path d="M160 8 V30" stroke="' + col + '" stroke-opacity=".4"/>';
+  } else if (s === 'crypt') {
+    art = '<rect y="190" width="320" height="24" fill="' + dark + '"/>' +
+      '<path d="M92 190 L114 148 H206 L228 190 Z" fill="#0d1626" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M112 148 L132 110 H188 L208 148 Z" fill="#0f1a2c" stroke="' + col + '" stroke-opacity=".25"/>' +
+      '<path d="M134 110 L160 82 L186 110" fill="' + col + '" opacity=".16" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<path d="M148 190 V162 C148 152 172 152 172 162 V190" fill="#050a12" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<g fill="' + col + '" opacity=".3"><rect x="108" y="168" width="6" height="10"/><rect x="206" y="168" width="6" height="10"/></g>' +
+      '<path d="M0 196 C60 190 90 198 160 194 C230 190 270 198 320 192" stroke="' + col + '" stroke-opacity=".18" fill="none"/>';
+  } else if (s === 'throne') {
+    art = '<rect y="192" width="320" height="22" fill="' + dark + '"/>' +
+      '<path d="M112 192 L124 120 L136 150 L148 104 L160 148 L172 104 L184 150 L196 120 L208 192 Z" fill="' + col + '" opacity=".18" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<path d="M140 192 V150 h40 v42" fill="#080f1b" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<path d="M160 128 V96" stroke="' + col + '" stroke-opacity=".5"/><path d="M150 104 h20" stroke="' + col + '" stroke-opacity=".4"/>' +
+      '<g fill="#dffaff" opacity=".5"><circle cx="120" cy="164" r="2"/><circle cx="206" cy="156" r="2"/><circle cx="96" cy="176" r="1.6"/><circle cx="228" cy="178" r="1.6"/></g>';
+  } else if (s === 'tavern') {
+    art = '<rect y="192" width="320" height="22" fill="' + dark + '"/>' +
+      '<path d="M76 192 V140 L122 108 L168 140 V192 Z" fill="#0f1724" stroke="' + col + '" stroke-opacity=".28"/>' +
+      '<path d="M168 192 V152 L206 128 L244 152 V192 Z" fill="#0d1522" stroke="' + col + '" stroke-opacity=".24"/>' +
+      '<rect x="150" y="96" width="5" height="26" fill="' + col + '" opacity=".4"/><circle cx="152" cy="94" r="5" fill="' + col + '" opacity=".55"/>' +
+      '<path d="M100 168 h22 v24 h-22 z" fill="' + col + '" opacity=".25"/><path d="M196 164 h20 v18 h-20 z" fill="' + col + '" opacity=".18"/>' +
+      '<path d="M68 192 H252" stroke="' + col + '" stroke-opacity=".25"/>';
+  } else if (s === 'temple') {
+    art = '<rect y="192" width="320" height="22" fill="' + dark + '"/>' +
+      '<path d="M66 192 V126 H254 V192 Z" fill="#0d1724" stroke="' + col + '" stroke-opacity=".22"/>' +
+      '<path d="M58 126 L160 86 L262 126 Z" fill="' + col + '" opacity=".13" stroke="' + col + '" stroke-opacity=".3"/>' +
+      '<g stroke="' + col + '" stroke-opacity=".3"><path d="M92 192 V134 M120 192 V134 M148 192 V134 M172 192 V134 M200 192 V134 M228 192 V134"/></g>' +
+      '<path d="M140 192 V158 C140 148 180 148 180 158 V192" fill="#050a12" stroke="' + col + '" stroke-opacity=".28"/>' +
+      '<path d="M0 200 C80 192 240 196 320 190" stroke="' + col + '" stroke-opacity=".15" fill="none"/>';
+  } else {
+    art = '<path d="M0 214 V170 L70 120 L130 168 L200 110 L270 162 L320 140 V214 Z" fill="#0a1320"/>' +
+      '<path d="M0 214 V186 L90 160 L170 188 L250 158 L320 182 V214 Z" fill="#070d16"/>' +
+      '<path d="M70 120 L96 132 L130 168" stroke="' + col + '" stroke-opacity=".2" fill="none"/>';
+  }
+  /* 플레이스홀더 아트가 다크 UI에서도 형태를 읽을 수 있게 선/면 대비를 보정 */
+  art = art.replace(/stroke-opacity="\.(1|2|3)\d*"/g, 'stroke-opacity=".55"')
+           .replace(/fill="#0(5|6|7|8|9|a|b|c|d)[0-9a-f]{4}"/g, 'fill="#2a4a68"')
+           .split('url(#' + uid + 'c)').join('url(#' + uid + 'd)');
+  return open + defs + sky + stars + art + '</svg>';
+}
+function defaultScene(c) {
+  if (!c) return 'grove';
+  if (c.k === 'bg') return c.role || 'town';
+  if (c.k === 'pet') return c.f === 'critter' ? 'grove' : (c.f === 'zerg' ? 'hive' : c.f === 'protoss' ? 'nexus' : 'grove');
+  const m = { terran: 'fortress', zerg: 'hive', protoss: 'nexus', alliance: 'castle', horde: 'totem', nightelf: 'grove', undead: 'crypt', critter: 'grove', neutral: 'tavern' };
+  return m[c.f] || 'town';
+}
+function equippedScene() {
+  const b = jpCard(bgId());
+  return b ? (b.role || defaultScene(b)) : null;
+}
+function emblemHTML(c, opacity) {
+  return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">' + sigilSVG(c.f).replace('<svg ', '<svg style="width:100%;height:100%;opacity:' + (opacity == null ? .85 : opacity) + '" ') + '</div>';
+}
+function cardArtHTML(c, opts) {
+  const o = opts || {};
+  const g = gradeDef(c.g);
+  const lock = o.locked ? '<span class="ca-lock">🔒</span>' : '';
+  const src = (!o.locked && artFor(c, o.size === 'detail' ? 'full' : 'head')) || '';
+  const img = src ? '<img class="ca-img" alt="" src="' + attr(src) + '" onerror="this.style.display=\'none\'">' : '';
+  const bgCard = o.bg ? jpCard(o.bg) : null;
+  const scene = c.k === 'bg' ? c.role : (bgCard && bgCard.role ? bgCard.role : (equippedScene() || defaultScene(c)));
+  const bg = '<div class="ca-bg">' + sceneSVG(scene, c.f) + '</div><div class="ca-shade"></div>';
+  /* 그림이 있든 없든 엠블럼은 항상 뒤에 깔아 둔다 — PNG 로드 실패 시 깨진 이미지 대신 엠블럼이 보인다 */
+  const em = '<div class="ca-emblem">' + sigilSVG(c.f) + '</div>';
+  const count = (!o.bare && cardCount(c.id) > 1) ? '<span class="ca-count">×' + cardCount(c.id) + '</span>' : '';
+  const sub = c.k === 'unit' ? (c.role || '') : c.k === 'pet' ? ('LV.' + (o.bondLv || 1) + ' · ' + (PET_PASS[c.pass] ? PET_PASS[c.pass].ko : '동반자')) : (FAC[c.f] || FAC.neutral).ko;
+  const bare = !!o.bare;
+  let auraCSS = '';
+  const au = auraId() && o.aura ? AURAS.filter(function (a) { return a.id === auraId(); })[0] : null;
+  if (au) auraCSS = ';box-shadow:0 0 0 1px ' + au.color + '88,0 0 14px ' + au.color + '33';
+  return '<div class="card-art ' + c.g + ' ' + (o.bgClass || '') + (bare ? ' bare' : '') + '" style="--gc:' + g.color + ';--gc2:' + g.color + auraCSS + '">' +
+    bg + em + img +
+    (bare ? '' : '<span class="ca-grade"><span class="grade-' + c.g + '" style="--gc:' + g.color + ';display:inline-block"><span class="g-tag">' + g.ko + '</span></span></span>' + count + lock) +
+    (bare ? '' : '<div class="ca-nameplate"><div class="ca-name">' + esc(c.ko) + '</div><div class="ca-sub">' + esc(sub) + '</div></div>') +
+  '</div>';
+}
+
+/* ---------- 로스터 검증 · 게이트 · 스냅샷 ---------- */
+function poolFor(packId) {
+  const p = PACK_BY_ID[packId];
+  if (!p) return [];
+  return JP_CARDS.filter(function (c) {
+    if (p.kind && c.k !== p.kind) return false;
+    if (p.universe && c.u !== p.universe) return false;
+    if (p.minOrder && GRADES[c.g].order < p.minOrder) return false;
+    if (c.k === 'bg') return false;
+    return true;
+  });
+}
+function validateRoster() {
+  const issues = [];
+  const ids = {};
+  const byGrade = {};
+  const byKind = { unit: 0, pet: 0, bg: 0 };
+  if (!Array.isArray(JP_UNITS) || !JP_UNITS.length) issues.push('로스터 없음');
+  JP_CARDS.forEach(function (c, i) {
+    if (!c || typeof c !== 'object') { issues.push('카드[' + i + '] 형식 오류'); return; }
+    if (!c.id || typeof c.id !== 'string') { issues.push('카드[' + i + '] id 없음'); return; }
+    if (ids[c.id]) issues.push('중복 id: ' + c.id);
+    ids[c.id] = 1;
+    if (!c.ko) issues.push(c.id + ' 이름 없음');
+    if (!GRADES[c.g]) issues.push(c.id + ' 등급 오류: ' + c.g);
+    else byGrade[c.g] = (byGrade[c.g] || 0) + 1;
+    if (!FAC[c.f]) issues.push(c.id + ' 진영 오류: ' + c.f);
+    if (!UNI[c.u]) issues.push(c.id + ' 유니버스 오류: ' + c.u);
+    if (!KIND_KO[c.k]) issues.push(c.id + ' 타입 오류: ' + c.k);
+    else byKind[c.k] = (byKind[c.k] || 0) + 1;
+  });
+  if (JP_CARDS.length !== 139) issues.push('카드 ' + JP_CARDS.length + '종 (139 기대)');
+  ['unit', 'pet', 'bg'].forEach(function (k) { if (!byKind[k]) issues.push(k + ' 카드 없음'); });
+  PACKS.forEach(function (p) {
+    const pool = poolFor(p.id);
+    if (!pool.length) issues.push(p.id + ' 풀 비어 있음');
+    let sum = 0;
+    Object.keys(p.rates || {}).forEach(function (g) {
+      if (!GRADES[g]) { issues.push(p.id + ' 확률 등급 오류: ' + g); return; }
+      sum += p.rates[g];
+      if (p.rates[g] > 0 && !pool.some(function (c) { return c.g === g; })) issues.push(p.id + ' ' + g + ' 풀 없음');
+    });
+    if (Math.abs(sum - 100) > 0.01) issues.push(p.id + ' 확률 합 ' + sum.toFixed(2));
+  });
+  return { ok: issues.length === 0, issues: issues, total: JP_CARDS.length, byGrade: byGrade, byKind: byKind };
+}
+function gachaGate(packId) {
+  const issues = [];
+  let roster = null;
+  try { roster = validateRoster(); } catch (e) { roster = { ok: false, issues: ['로스터 예외: ' + ((e && e.message) || e)] }; }
+  if (!roster.ok) issues.push.apply(issues, (roster.issues || []).slice(0, 12));
+  const pack = PACK_BY_ID[packId];
+  if (!pack) issues.push('없는 팩: ' + packId);
+  else {
+    let sum = 0;
+    Object.keys(pack.rates || {}).forEach(function (g) {
+      if (!GRADES[g]) { issues.push('등급 오류: ' + g); return; }
+      sum += pack.rates[g];
+      if (pack.rates[g] > 0 && !poolFor(packId).some(function (c) { return c.g === g; })) issues.push(g + ' 풀 없음');
+    });
+    if (Math.abs(sum - 100) > 0.01) issues.push('확률 합 ' + sum.toFixed(2));
+    if (poolFor(packId).length < 5) issues.push('풀이 5장 미만');
+    if (!pack.kind && packId !== 'daily') issues.push('팩 타입 없음');
+    /* manifest에 로스터 밖 id가 있어도 게임 진행을 막지는 않는다 (그림만 무시) */
+  }
+  return { ok: issues.length === 0, issues: issues, roster: roster };
+}
+function pullSnapshot() {
+  return {
+    units: Object.assign({}, P.units || {}),
+    bgOwned: (P.bgOwned || []).slice(),
+    auras: (P.auras || []).slice(),
+    coins: p5num(P.coins), gold: p5num(P.gold), gems: p5num(P.gems),
+    tickets: p5num(P.tickets), reviewTickets: p5num(P.reviewTickets), shards: p5num(P.shards),
+    gacha: Object.assign({}, P.gacha || {}),
+    dailyFreePullDate: P.dailyFreePullDate || ''
+  };
+}
+function restorePullSnapshot(s) {
+  if (!s) return;
+  P.units = Object.assign({}, s.units);
+  P.bgOwned = s.bgOwned.slice();
+  P.auras = s.auras.slice();
+  P.coins = s.coins; P.gold = s.gold; P.gems = s.gems;
+  P.tickets = s.tickets; P.reviewTickets = s.reviewTickets; P.shards = s.shards;
+  P.gacha = Object.assign({}, s.gacha);
+  P.dailyFreePullDate = s.dailyFreePullDate || '';
+}
+function rollGrade(rates, luck) {
+  let r = Math.random() * 100;
+  if (luck) {
+    /* 행운 펫: 시크릿/신화 쪽으로 아주 조금 밀어준다 */
+    const bonus = Math.min(1.2, luck * 0.12);
+    const secret = rates.secret || 0;
+    if (secret > 0 && Math.random() < bonus / 100) return 'secret';
+    r = Math.max(0, r - bonus);
+  }
+  let acc = 0;
+  for (let i = 0; i < GRADE_ORDER.length; i++) {
+    const g = GRADE_ORDER[i];
+    if (!rates[g]) continue;
+    acc += rates[g];
+    if (r < acc) return g;
+  }
+  const keys = GRADE_ORDER.filter(function (g) { return rates[g] > 0; });
+  return keys[keys.length - 1] || 'common';
+}
+function pickCard(packId, grade) {
+  const pool = poolFor(packId).filter(function (c) { return c.g === grade; });
+  if (!pool.length) return null;
+  return pool[Math.floor(Math.random() * pool.length)] || null;
+}
+function applyPull(c) {
+  if (!c || !jpCard(c.id)) return null;
+  const wasOwned = cardCount(c.id) > 0;
+  const dup = wasOwned;
+  if (!wasOwned) P.units[c.id] = 1;
+  else P.units[c.id] = cardCount(c.id) + 1;
+  let shards = 0, ticket = 0;
+  if (dup) {
+    shards = gradeDef(c.g).shard;
+    P.shards = p5num(P.shards) + shards;
+    P.gacha.dup = p5num(P.gacha.dup) + 1;
+    if (P.gacha.dup % 3 === 0) { P.tickets = p5num(P.tickets) + 1; ticket = 1; }
+  }
+  return { c: c, isNew: !wasOwned, dup: dup, shards: shards, ticket: ticket };
+}
+function doPull(packId, n, opts) {
+  opts = opts || {};
+  const pack = PACK_BY_ID[packId];
+  if (!pack) { toast('팩을 찾을 수 없어요.'); return; }
+  ensureRPG();
+  const gate = gachaGate(packId);
+  if (!gate.ok) {
+    try { console.error('[jp] 소환 중단 — 점검 실패:', packId, gate.issues); } catch (e) {}
+    toast('⚠️ 이 팩은 아직 준비 중이에요. 재화는 쓰지 않았어요.');
+    return;
+  }
+  if (opts.free) {
+    if ((P.gacha.freeDate || P.dailyFreePullDate) === dayKey(0)) { toast('오늘 무료 소환은 이미 받았어요.'); return; }
+  } else if (!spendAllowed(pack.cur, pack.price * n)) {
+    toast(curIcon(pack.cur) + ' ' + curName(pack.cur) + '이(가) 부족해요.');
+    return;
+  }
+  const snap = pullSnapshot();
+  if (!opts.free) spendCur(pack.cur, pack.price * n);
+  const luck = petPassive(petId()) && jpCard(petId()).pass === 'luck' ? petBondLv(petId()) : 0;
+  const results = [];
+  let skipped = 0;
+  for (let i = 0; i < n; i++) {
+    let g = rollGrade(pack.rates, luck);
+    if (n >= 5 && i === n - 1 && gradeDef(g).order < (pack.minOrder || 2)) {
+      const up = poolFor(packId).some(function (c) { return c.g === 'epic'; }) ? 'epic' : g;
+      g = up;
+    }
+    const c = pickCard(packId, g);
+    if (!c) { skipped++; continue; }
+    const one = applyPull(c);
+    if (one) results.push(one);
+  }
+  if (skipped) {
+    if (!opts.free) P[pack.cur === 'mineral' ? 'coins' : pack.cur === 'gold' ? 'gold' : pack.cur === 'gem' ? 'gems' : pack.cur === 'reviewTicket' ? 'reviewTickets' : 'tickets'] += skipped * pack.price;
+    try { console.warn('[jp] 빈 풀로 ' + skipped + '회 건너뜀:', packId); } catch (e) {}
+  }
+  if (!results.length) {
+    restorePullSnapshot(snap);
+    saveP(); renderRPG();
+    toast('⚠️ 지금은 뽑을 수 있는 카드가 없어요. 재화는 그대로예요.');
+    return;
+  }
+  if (opts.free) { P.gacha.freeDate = dayKey(0); P.dailyFreePullDate = dayKey(0); }
+  P.gacha.total = p5num(P.gacha.total) + results.length;
+  saveP();
+  playTone('win');
+  showPullResult(results, pack);
+  renderRPG();
+}
+function spendAllowed(cur, price) {
+  if (cur === 'free') return true;
+  return curBalance(cur) >= price;
+}
+function showPullResult(results, pack) {
+  const gc = results.reduce(function (a, b) { return gradeDef(b.c.g).order > gradeDef(a.c.g).order ? b : a; }, results[0]);
+  const dupShards = results.reduce(function (s, r) { return s + (r.shards || 0); }, 0);
+  const tickets = results.reduce(function (s, r) { return s + (r.ticket || 0); }, 0);
+  const news = results.filter(function (r) { return r.isNew; }).length;
+  const html = '<div class="modal-h"><div class="modal-t">' + pack.icon + ' ' + esc(pack.name) + ' 결과</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<div class="pull-wrap ' + (results.length === 1 ? 'one' : '') + '">' +
+      results.map(function (r, i) {
+        const G = gradeDef(r.c.g);
+        return '<div class="pcard" style="border-color:' + G.color + '55;animation-delay:' + (i * 45) + 'ms">' +
+          (r.isNew ? '<span class="pc-new">NEW</span>' : '<span class="pc-dup">+' + r.shards + '</span>') +
+          '<div class="pc-art" style="--gc:' + G.color + '">' + cardArtHTML(r.c, { bare: true }) + '</div>' +
+          '<div class="pc-n">' + esc(r.c.ko) + '</div>' +
+          '<div class="pc-tier" style="color:' + G.color + '">' + G.ko + '</div></div>';
+      }).join('') +
+    '</div>' +
+    '<div class="cm-block" style="margin-top:2px"><div class="bt">새 카드 <b style="color:#8df0d3">' + news + '</b>장 · 중복 조각 <b style="color:#d9b269">+' + dupShards + '</b>' +
+      (tickets ? ' · 만능 소환권 <b style="color:#5fd6e6">+' + tickets + '</b>' : '') +
+      '<br><span style="color:#6d82a4;font-size:10px">중복 3회마다 만능 소환권 1장 · 조각 20개는 원하는 팩 1회로 교환</span></div></div>' +
+    '<div style="display:flex;gap:7px;margin-top:11px">' +
+      '<button class="mini-btn" style="flex:1;padding:11px" data-close="1">확인</button>' +
+      '<button class="mini-btn gold" style="flex:1;padding:11px" onclick="closeModal();doPull(\'' + pack.id + '\',1)">한 번 더</button>' +
+    '</div>';
+  openJpModal(html);
+  if (gradeDef(gc.c.g).order >= 4) { playTone('win'); try { exploreSpark(); } catch (e) {} }
+}
+
+/* ---------- 모달 ---------- */
+function openJpModal(inner, cls) {
+  let m = document.getElementById('jpModal');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'jpModal';
+    m.className = 'modal-backdrop';
+    document.body.appendChild(m);
+  }
+  m.innerHTML = '<div class="modal-card ' + (cls || '') + '">' + inner + '</div>';
+  m.style.display = 'flex';
+  m.onclick = function (e) { if (e.target === m) closeModal(); };
+  m.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = closeModal; });
+}
+function closeModal() {
+  const m = document.getElementById('jpModal');
+  if (m) { m.style.display = 'none'; m.innerHTML = ''; }
+}
+function exploreSpark() {
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.textContent = '✦';
+    s.style.cssText = 'position:fixed;left:50%;top:45%;color:#d9b269;font-size:' + (8 + Math.random() * 14) + 'px;pointer-events:none;z-index:999;transition:transform .9s ease-out,opacity .9s;opacity:1';
+    document.body.appendChild(s);
+    const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 120;
+    requestAnimationFrame(function () { s.style.transform = 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d + 'px)'; s.style.opacity = '0'; });
+    setTimeout(function () { s.remove(); }, 950);
+  }
+}
+
+/* ---------- 소환 탭 ---------- */
+function renderGachaTab() {
+  const el = $('tabGacha');
+  if (!el || !P) return;
+  ensureRPG();
+  const freeReady = (P.gacha.freeDate || P.dailyFreePullDate) !== dayKey(0);
+  const dailyPack = PACK_BY_ID.daily;
+  let h = '<div class="section-label">SUMMON · 전술 소환</div>';
+  h += '<div class="free-banner"><span style="font-size:20px">🎁</span><div><b>일일 무료 소환</b><span>하루 1회 · 모든 유니버스에서 1장</span></div>' +
+    '<button onclick="doPull(\'daily\',1,{free:true})" ' + (freeReady ? '' : 'disabled style="opacity:.4"') + '>' + (freeReady ? '무료 소환' : '오늘 완료') + '</button></div>';
+  h += '<div class="wallet" style="margin-bottom:11px">' +
+    '<button class="wchip" onclick="openTicketExchange()">🎟️ 만능 소환권 <b>' + p5num(P.tickets) + '</b></button>' +
+    '<span class="wchip">📜 오답 티켓 <b>' + p5num(P.reviewTickets) + '</b></span>' +
+    '<span class="wchip gold">🪙 <b>' + p5num(P.gold) + '</b></span>' +
+    '<span class="wchip gem">💎 <b>' + p5num(P.gems) + '</b></span></div>';
+  PACKS.filter(function (p) { return !p.hidden; }).forEach(function (p) {
+    const pool = poolFor(p.id);
+    const can = curBalance(p.cur) >= p.price;
+    const onlyAvail = Object.keys(p.rates).filter(function (g) { return p.rates[g] > 0; });
+    h += '<div class="pack-card" style="--pc:' + p.color + '">' +
+      '<div class="pack-top"><div class="pack-emblem">' + sceneSVG(p.id === 'critter' ? 'grove' : p.id === 'sc' ? 'nexus' : p.id === 'review' ? 'crypt' : 'castle', p.id === 'sc' ? 'protoss' : p.id === 'wc' ? 'alliance' : 'critter') + '</div>' +
+        '<div style="flex:1;min-width:0"><div class="pack-name">' + p.icon + ' ' + esc(p.name) + '</div><div class="pack-sub">' + esc(p.sub) + ' · ' + pool.length + '종</div></div>' +
+        '<span class="faction-badge" style="--fc:' + p.color + '"><i></i>' + (p.cur === 'free' ? 'FREE' : curName(p.cur)) + '</span></div>' +
+      '<div class="pack-rates">' + onlyAvail.map(function (g) { return gradeProbPill(g, p.rates[g]); }).join('') + '</div>' +
+      '<div class="pack-foot">' +
+        '<button class="pull" onclick="doPull(\'' + p.id + '\',1)" ' + (can ? '' : 'disabled') + '>1회 · ' + curIcon(p.cur) + ' ' + p.price + '</button>' +
+        '<button onclick="doPull(\'' + p.id + '\',5)" ' + (curBalance(p.cur) >= p.price * 5 ? '' : 'disabled') + '>5회 · ' + curIcon(p.cur) + ' ' + (p.price * 5) + '</button>' +
+      '</div>' +
+      '<div style="font-size:9px;color:#6d82a4;margin-top:6px">5회 소환은 마지막 1장 에픽 이상 확정</div>' +
+    '</div>';
+  });
+  h += '<div class="empty-note" style="margin-top:8px">' + (validateRoster().ok ? '로스터 검증 통과 · ' + JP_CARDS.length + '종' : '⚠️ 로스터 점검 필요') +
+    ' · 조각 <b>' + p5num(P.shards) + '</b> / 20 → 팩 1회 교환</div>';
+  el.innerHTML = h;
+}
+function gradeProbPill(g, v) {
+  const G = gradeDef(g);
+  return '<span class="rate-pill" style="color:' + G.color + '">' + G.ko + ' ' + (v % 1 ? v.toFixed(1) : v) + '%</span>';
+}
+function openTicketExchange() {
+  if (!P) return;
+  if (p5num(P.tickets) < 1) { toast('만능 소환권이 없어요. 중복 3회마다 1장씩 받아요.'); return; }
+  const html = '<div class="modal-h"><div class="modal-t">🎟️ 만능 소환권</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<p class="modal-sub">원하는 팩을 골라 무료로 1회 소환합니다. 소환권 ' + p5num(P.tickets) + '장 보유.</p>' +
+    PACKS.filter(function (p) { return !p.hidden && p.id !== 'petPremium'; }).map(function (p) {
+      return '<div class="shop-item"><span class="si-icon">' + p.icon + '</span><div class="si-main"><div class="si-name">' + esc(p.name) + '</div><div class="si-desc">' + esc(p.sub) + '</div></div>' +
+        '<button class="si-price gem" onclick="useTicket(\'' + p.id + '\')">사용</button></div>';
+    }).join('');
+  openJpModal(html);
+}
+function useTicket(packId) {
+  if (p5num(P.tickets) < 1) { toast('소환권이 부족해요.'); return; }
+  const gate = gachaGate(packId);
+  if (!gate.ok) { toast('이 팩은 준비 중이에요. 소환권은 쓰지 않았어요.'); return; }
+  P.tickets -= 1;
+  closeModal();
+  const pack = PACK_BY_ID[packId];
+  const snap = pullSnapshot();
+  const g = rollGrade(pack.rates, 0);
+  const c = pickCard(packId, g);
+  if (!c) { restorePullSnapshot(snap); saveP(); toast('뽑을 카드가 없어 소환권을 돌려드렸어요.'); return; }
+  const one = applyPull(c);
+  saveP(); playTone('win');
+  showPullResult([one], pack);
+  renderRPG();
+}
+
+/* ---------- 상점 ---------- */
+let SHOP_CAT = 'pack';
+function renderShopTab() {
+  const el = $('tabShop');
+  if (!el || !P) return;
+  ensureRPG();
+  const cats = [['pack', '카드팩'], ['pet', '펫'], ['bg', '건물 배경'], ['aura', '오라'], ['boost', '부스터']];
+  let h = '<div class="shop-head"><div class="shop-title">🏪 전술 상점<small>SUPPLY DEPOT</small></div>' +
+    '<div class="wallet" style="margin:0"><span class="wchip">⛏️ <b>' + p5num(P.coins) + '</b></span><span class="wchip gold">🪙 <b>' + p5num(P.gold) + '</b></span><span class="wchip gem">💎 <b>' + p5num(P.gems) + '</b></span></div></div>';
+  h += '<div class="shop-tabs">' + cats.map(function (c) {
+    return '<button class="shop-tab ' + (SHOP_CAT === c[0] ? 'on' : '') + '" onclick="setShopCat(\'' + c[0] + '\')">' + c[1] + '</button>';
+  }).join('') + '</div>';
+  if (SHOP_CAT === 'pack') {
+    h += '<div class="section-label">CARD PACK</div>';
+    PACKS.filter(function (p) { return !p.hidden; }).forEach(function (p) {
+      h += shopRow(p.icon, p.name, p.sub + ' · 1회', p.cur, p.price, 'doPull(\'' + p.id + '\',1)');
+    });
+    h += '<div class="section-label">SHARD EXCHANGE</div>' +
+      shopRow('🧩', '조각 교환', '조각 20개 → 스타크래프트 팩 1회', 'shard', 20, 'exchangeShards()');
+  } else if (SHOP_CAT === 'pet') {
+    h += '<div class="section-label">PET SUPPLY</div>' +
+      shopRow('🥚', '중립동물 펫 알', '펫 1장 · 노멀~레전더리', 'mineral', 90, 'buyShop(\'petEgg\')') +
+      shopRow('💠', '프리미엄 펫 알', '에픽 이상 펫 확정', 'gem', 25, 'buyShop(\'petPremium\')') +
+      shopRow('🍖', '펫 간식', '장착한 펫 친밀도 +25 (최대 Lv.10)', 'gold', 15, 'buyShop(\'petSnack\')') +
+      '<div class="empty-note">펫은 대표 캐릭터와 별도 슬롯에 장착됩니다. 친밀도가 오르면 패시브가 강해져요.</div>';
+  } else if (SHOP_CAT === 'bg') {
+    h += ['starcraft','warcraft','critter'].map(function (uu) {
+      const list = kindCards('bg').filter(function (b) { return b.u === uu; });
+      if (!list.length) return '';
+      return '<div class="section-label">' + (UNI[uu] ? UNI[uu].ko : uu) + ' · ' + list.length + '</div><div class="bg-grid">' + list.map(function (b) {
+      const owned = (P.bgOwned || []).indexOf(b.id) >= 0;
+      const price = bgPrice(b);
+      const can = owned || curBalance(price.cur) >= price.n;
+      return '<div class="bg-tile ' + (owned ? 'on' : '') + (can ? '' : ' locked') + '" onclick="' + (owned ? 'equipBg(\'' + b.id + '\')' : (can ? 'buyBg(\'' + b.id + '\')' : 'toast(\'재화가 부족해요.\')')) + '">' +
+        sceneSVG(b.role, b.f) + '<div class="bt-veil"></div>' +
+        '<div class="bt-n">' + esc(b.ko) + '</div>' +
+        (owned ? '<span class="bt-lock" style="color:#5fd6e6">✓</span>' : '<span class="bt-lock">' + curIcon(price.cur) + ' ' + price.n + '</span>') +
+      '</div>';
+      }).join('') + '</div>';
+    }).join('');
+  } else if (SHOP_CAT === 'aura') {
+    h += '<div class="section-label">AURA</div>' + AURAS.map(function (a) {
+      const owned = (P.auras || []).indexOf(a.id) >= 0;
+      const eq = auraId() === a.id;
+      return '<div class="shop-item"><span class="si-icon" style="color:' + a.color + ';border-color:' + a.color + '55">✦</span>' +
+        '<div class="si-main"><div class="si-name">' + esc(a.name) + '</div><div class="si-desc">' + esc(a.desc) + '</div></div>' +
+        '<button class="si-price ' + (eq ? 'gem' : '') + '" onclick="' + (owned ? 'equipAura(\'' + a.id + '\')' : (p5num(P.gems) >= a.price ? 'buyAura(\'' + a.id + '\')' : 'toast(\'보석이 부족해요.\')')) + '">' + (eq ? '장착 중' : owned ? '장착' : '💎 ' + a.price) + '</button></div>';
+    }).join('');
+  } else {
+    h += '<div class="section-label">BOOSTER</div>' +
+      shopRow('❤️', '하트 충전', '하트를 최대치로', 'mineral', 60, 'buyShop(\'hearts\')') +
+      shopRow('💡', '파트너 힌트 +1', '판당 1회 제한을 한 번 더', 'mineral', 120, 'buyShop(\'hint\')') +
+      shopRow('⚡', 'XP 2배 3일', '모든 학습 XP 2배 (중첩 가능)', 'gold', 100, 'buyShop(\'xpboost\')') +
+      shopRow('📜', '오답 티켓', '오답 복습 팩 1회', 'gold', 30, 'buyShop(\'reviewTicket\')') +
+      '<div class="empty-note">미네랄은 문제 정답·스테이지, 골드는 3성·미션, 보석은 완주 보상에서 쌓입니다.</div>';
+  }
+  el.innerHTML = h;
+}
+function setShopCat(c) { SHOP_CAT = c; playTone('tap'); renderShopTab(); }
+function shopRow(icon, name, desc, cur, price, action) {
+  const bal = cur === 'shard' ? p5num(P.shards) : curBalance(cur);
+  const can = bal >= price;
+  return '<div class="shop-item"><span class="si-icon">' + icon + '</span><div class="si-main"><div class="si-name">' + esc(name) + '</div><div class="si-desc">' + esc(desc) + '</div></div>' +
+    '<button class="si-price ' + (cur === 'gold' ? 'gold' : cur === 'gem' ? 'gem' : '') + (can ? '' : ' disabled') + '" onclick="' + (can ? action : 'toast(\'재화가 부족해요.\')') + '">' + curIcon(cur) + ' ' + price + '</button></div>';
+}
+function bgPrice(b) {
+  const p = { common: [250, 'mineral'], rare: [400, 'mineral'], epic: [45, 'gold'], legendary: [100, 'gold'], mythic: [28, 'gem'], secret: [40, 'gem'] }[b.g] || [300, 'mineral'];
+  return { n: p[0], cur: p[1] };
+}
+function exchangeShards() {
+  if (p5num(P.shards) < 20) { toast('조각이 20개 필요해요.'); return; }
+  const gate = gachaGate('sc');
+  if (!gate.ok) { toast('팩 점검 중이에요. 조각은 그대로예요.'); return; }
+  P.shards -= 20;
+  const pack = PACK_BY_ID.sc;
+  const snap = pullSnapshot();
+  const c = pickCard('sc', rollGrade(pack.rates, 0));
+  if (!c) { restorePullSnapshot(snap); saveP(); toast('뽑을 카드가 없어 조각을 돌려드렸어요.'); return; }
+  const one = applyPull(c);
+  saveP(); playTone('win'); showPullResult([one], pack); renderRPG();
+}
+function buyShop(id) {
+  ensureRPG();
+  if (id === 'petEgg') {
+    if (p5num(P.coins) < 90) return toast('미네랄이 부족해요.');
+    const gate = gachaGate('critter');
+    if (!gate.ok) return toast('펫 팩 점검 중이에요. 미네랄은 쓰지 않았어요.');
+    P.coins -= 90;
+    const pack = PACK_BY_ID.critter;
+    const snap = pullSnapshot();
+    const c = pickCard('critter', rollGrade(pack.rates, 0));
+    if (!c) { restorePullSnapshot(snap); saveP(); return toast('펫이 없어 미네랄을 돌려드렸어요.'); }
+    const one = applyPull(c);
+    saveP(); playTone('win'); showPullResult([one], pack); renderRPG(); return;
+  }
+  if (id === 'petPremium') { doPull('petPremium', 1); return; }
+  if (id === 'petSnack') {
+    const pid = petId();
+    if (!pid) return toast('먼저 소환 탭에서 펫을 장착해 주세요.');
+    if (p5num(P.gold) < 15) return toast('골드가 부족해요.');
+    P.gold -= 15;
+    P.bond[pid] = p5num(P.bond[pid]) + 25;
+    saveP(); playTone('ok'); renderRPG();
+    toast('🍖 ' + jpCard(pid).ko + ' 친밀도 상승 · Lv.' + petBondLv(pid));
+    return;
+  }
+  if (id === 'hearts') {
+    if (p5num(P.coins) < 60) return toast('미네랄이 부족해요.');
+    P.coins -= 60; P.hearts = 5; saveP(); renderTopbar(); renderGameHud(); renderRPG();
+    return toast('❤️ 하트를 가득 채웠어요.');
+  }
+  if (id === 'hint') {
+    if (p5num(P.coins) < 120) return toast('미네랄이 부족해요.');
+    P.coins -= 120; P.hintTokens = p5num(P.hintTokens) + 1; saveP(); renderRPG();
+    return toast('💡 파트너 힌트 +1');
+  }
+  if (id === 'xpboost') {
+    if (p5num(P.gold) < 100) return toast('골드가 부족해요.');
+    P.gold -= 100;
+    const base = boostOn() ? P.xpBoostUntil : dayKey(0);
+    P.xpBoostUntil = addDays(base, boostOn() ? 3 : 2);
+    saveP(); renderGameHud(); renderRPG();
+    return toast('⚡ XP 2배 3일 적용!');
+  }
+  if (id === 'reviewTicket') {
+    if (p5num(P.gold) < 30) return toast('골드가 부족해요.');
+    P.gold -= 30; P.reviewTickets = p5num(P.reviewTickets) + 1; saveP(); renderRPG();
+    return toast('📜 오답 티켓 +1');
+  }
+}
+function buyBg(id) {
+  const b = jpCard(id);
+  if (!b) return;
+  if ((P.bgOwned || []).indexOf(id) >= 0) { equipBg(id); return; }
+  const price = bgPrice(b);
+  if (!spendCur(price.cur, price.n)) return toast(curName(price.cur) + '이(가) 부족해요.');
+  P.bgOwned.push(id);
+  P.equips.bg = id;
+  saveP(); playTone('win'); renderRPG();
+  toast('🏛️ ' + b.ko + ' 배경을 샀어요. 카드에 적용됩니다.');
+}
+function equipBg(id) {
+  if ((P.bgOwned || []).indexOf(id) < 0) return;
+  P.equips.bg = id; saveP(); playTone('tap'); renderRPG();
+  const b = jpCard(id);
+  toast((b ? b.ko : '배경') + ' 장착 — 지휘관 카드 뒤에 적용');
+}
+function buyAura(id) {
+  const a = AURAS.filter(function (x) { return x.id === id; })[0];
+  if (!a) return;
+  if (!spendCur(a.cur, a.price)) return toast('보석이 부족해요.');
+  P.auras.push(id);
+  P.equips.aura = id;
+  saveP(); playTone('win'); renderRPG();
+  toast('✦ ' + a.name + ' 장착');
+}
+function equipAura(id) {
+  if ((P.auras || []).indexOf(id) < 0) return;
+  P.equips.aura = P.equips.aura === id ? '' : id;
+  saveP(); playTone('tap'); renderRPG();
+}
+
+/* ---------- 도감 ---------- */
+let CODEX_FILTER = { kind: 'unit', uni: 'all', fac: 'all', grade: 'all', own: 'all' };
+function renderCodexTab() {
+  const el = $('tabCodex');
+  if (!el || !P) return;
+  ensureRPG();
+  const F = CODEX_FILTER;
+  let list = JP_CARDS.filter(function (c) {
+    if (F.kind !== 'all' && c.k !== F.kind) return false;
+    if (F.uni !== 'all' && c.u !== F.uni) return false;
+    if (F.fac !== 'all' && c.f !== F.fac) return false;
+    if (F.grade !== 'all' && c.g !== F.grade) return false;
+    if (F.own === 'own' && !cardCount(c.id)) return false;
+    if (F.own === 'lock' && cardCount(c.id)) return false;
+    return true;
+  });
+  list.sort(function (a, b) {
+    const oa = cardCount(a.id) ? 0 : 1, ob = cardCount(b.id) ? 0 : 1;
+    if (oa !== ob) return oa - ob;
+    return gradeDef(b.g).order - gradeDef(a.g).order || a.no.localeCompare(b.no);
+  });
+  const own = list.filter(function (c) { return cardCount(c.id); }).length;
+  let h = '<div class="section-label">CODEX · 전술 도감</div>';
+  h += '<div class="codex-count"><span><b>' + own + '</b> / ' + list.length + ' 보유</span><span>장착 배경 <b>' + (jpCard(bgId()) ? esc(jpCard(bgId()).ko) : '미지정') + '</b></span></div>';
+  h += '<div class="codex-filter">' + [['unit', '캐릭터'], ['pet', '펫'], ['bg', '건물'], ['all', '전체']].map(function (k) {
+    return '<button class="cf-btn ' + (F.kind === k[0] ? 'on' : '') + '" onclick="setCodex(\'kind\',\'' + k[0] + '\')">' + k[1] + '</button>';
+  }).join('') + '</div>';
+  h += '<div class="codex-filter">' + [['all', '전 유니버스'], ['starcraft', '스타'], ['warcraft', '워크'], ['critter', '크리처']].map(function (k) {
+    return '<button class="cf-btn ' + (F.uni === k[0] ? 'on' : '') + '" onclick="setCodex(\'uni\',\'' + k[0] + '\')">' + k[1] + '</button>';
+  }).join('') + '</div>';
+  const facList = F.uni === 'starcraft' ? ['terran','zerg','protoss'] : F.uni === 'warcraft' ? ['alliance','horde','nightelf','undead','neutral'] : F.uni === 'critter' ? ['critter'] : [];
+  if (facList.length) {
+    h += '<div class="codex-filter"><button class="cf-btn ' + (F.fac === 'all' ? 'on' : '') + '" onclick="setCodex(\'fac\',\'all\')">전 진영</button>' + facList.map(function (k) {
+      return '<button class="cf-btn ' + (F.fac === k ? 'on' : '') + '" style="color:' + (FAC[k] ? FAC[k].color : '#8fa3bf') + '" onclick="setCodex(\'fac\',\'' + k + '\')">' + (FAC[k] ? FAC[k].ko : k) + '</button>';
+    }).join('') + '</div>';
+  }
+  h += '<div class="codex-filter">' + [['all', '전 등급']].concat(GRADE_ORDER.map(function (g) { return [g, gradeDef(g).ko]; })).map(function (k) {
+    return '<button class="cf-btn ' + (F.grade === k[0] ? 'on' : '') + '" onclick="setCodex(\'grade\',\'' + k[0] + '\')" style="' + (k[0] !== 'all' ? 'color:' + gradeDef(k[0]).color : '') + '">' + k[1] + '</button>';
+  }).join('') + '</div>';
+  h += '<div class="codex-grid">' + list.map(function (c) {
+    const n = cardCount(c.id);
+    return '<button class="codex-cell" style="border:0;background:none;padding:0;text-align:left" onclick="openCardModal(\'' + c.id + '\')">' +
+      cardArtHTML(c, { locked: !n, bondLv: petBondLv(c.id), size: 'grid' }) + '</button>';
+  }).join('') + '</div>';
+  if (!list.length) h += '<div class="empty-note">조건에 맞는 카드가 없어요.</div>';
+  h += '<button class="mini-btn" style="width:100%;margin-top:10px" onclick="openDex()">📖 이전 카드 도감 (' + (P.cards || []).length + '/' + CARDS.length + ')</button>';
+  el.innerHTML = h;
+}
+function setCodex(k, v) {
+  CODEX_FILTER[k] = v;
+  if (k === 'uni') CODEX_FILTER.fac = 'all';
+  if (k === 'kind' && v !== 'unit' && v !== 'pet') CODEX_FILTER.kind = v;
+  playTone('tap'); renderCodexTab();
+}
+
+/* ---------- 지휘관 홈 ---------- */
+function renderCmdHero() {
+  ensureRPG();
+  const lid = leaderId(), pid = petId();
+  const lu = jpCard(lid), pe = jpCard(pid), bgc = jpCard(bgId());
+  const scene = bgc ? bgc.role : (lu ? defaultScene(lu) : 'fortress');
+  const fac = lu ? lu.f : 'neutral';
+  const quote = (LEADER_QUOTES[fac] || LEADER_QUOTES.neutral)[0];
+  const html = lu ?
+    '<div class="cmd-hero">' +
+      '<div class="cmd-bg">' + sceneSVG(scene, fac) + '</div><div class="cmd-veil"></div>' +
+      '<div class="cmd-body">' +
+        '<div class="cmd-portrait">' + cardArtHTML(lu, { size: 'grid', bgClass: 'cmd-card', bare: true, aura: true }) +
+          (pe ? '<div class="pet-mini">' + cardArtHTML(pe, { size: 'grid', bare: true }) + '</div>' : '') + '</div>' +
+        '<div class="cmd-info">' +
+          '<div class="cmd-kicker">COMMANDER · ' + (lu.fac ? lu.fac.en : '') + '</div>' +
+          '<div class="cmd-name">' + esc(lu.ko) + '</div>' +
+          '<div class="cmd-sub">' + esc(lu.role) + ' · 친밀도 Lv.' + affinityLv(lu.id) + '</div>' +
+          '<div class="cmd-meta"><span class="faction-badge" style="--fc:' + lu.fac.color + '"><i></i>' + lu.fac.ko + '</span>' +
+            (pe ? '<span class="faction-badge" style="--fc:' + (pe.fac ? pe.fac.color : '#8fd08a') + '"><i></i>펫 ' + esc(pe.ko) + ' Lv.' + petBondLv(pe.id) + '</span>' : '') +
+            (bgc ? '<span class="cmd-lv">🏛️ ' + esc(bgc.ko) + '</span>' : '') + '</div>' +
+          '<div class="cmd-quote">"' + esc(quote) + '"</div>' +
+          '<div class="wallet"><span class="wchip">⛏️ <b>' + p5num(P.coins) + '</b></span><span class="wchip gold">🪙 <b>' + p5num(P.gold) + '</b></span><span class="wchip gem">💎 <b>' + p5num(P.gems) + '</b></span><span class="wchip">🎟️ <b>' + p5num(P.tickets) + '</b></span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="position:relative;z-index:1;display:flex;gap:6px;padding:0 12px 11px">' +
+        '<button class="mini-btn" style="flex:1" onclick="openCardModal(\'' + lu.id + '\')">카드 상세</button>' +
+        '<button class="mini-btn gold" style="flex:1" onclick="switchTabByName(\'gacha\')">소환</button>' +
+        '<button class="mini-btn" style="flex:1" onclick="switchTabByName(\'codex\')">도감</button>' +
+      '</div>' +
+    '</div>' :
+    '<div class="empty-hero"><b>지휘관을 소환하세요</b><span>첫 캐릭터 카드를 뽑아 대표 지휘관으로 장착하면 학습 코칭과 파트너 힌트가 열립니다.</span><br>' +
+      '<button class="mini-btn gold" onclick="switchTabByName(\'gacha\')">⚔️ 소환 탭 열기</button></div>';
+  ['cmdHero', 'startCmd'].forEach(function (id) {
+    const el = $(id);
+    if (el) el.innerHTML = html;
+  });
+}
+
+/* ---------- 카드 상세 ---------- */
+function openCardModal(id) {
+  const c = jpCard(id);
+  if (!c) return;
+  ensureRPG();
+  const n = cardCount(id);
+  const G = gradeDef(c.g);
+  const bg = (P.equips.bg && c.k === 'unit') ? P.equips.bg : '';
+  const isLeader = leaderId() === id;
+  const isPet = id === petId();
+  let stats = '';
+  if (c.k === 'unit') {
+    const seed = id.split('').reduce(function (a, ch) { return a + ch.charCodeAt(0); }, 0);
+    const a = 55 + (seed % 41), b = 45 + ((seed >> 2) % 46), d = 40 + ((seed >> 3) % 51);
+    stats = statRow('화력', a) + statRow('내구', b) + statRow('전술', d);
+  }
+  const pass = c.k === 'pet' ? petPassive(id) : null;
+  const aff = affinity(id);
+  let actions = '';
+  if (c.k === 'unit') {
+    actions = '<button class="' + (isLeader ? 'on' : 'gold') + '" onclick="equipUnit(\'' + id + '\')" ' + (n ? '' : 'disabled') + '>' + (isLeader ? '✓ 대표 지휘관' : '대표 지휘관 장착') + '</button>' +
+      '<button onclick="openBgPicker()" ' + (n ? '' : 'disabled') + '>건물 배경 바꾸기</button>';
+  } else if (c.k === 'pet') {
+    actions = '<button class="' + (isPet ? 'on' : 'gold') + '" onclick="equipPet(\'' + id + '\')" ' + (n ? '' : 'disabled') + '>' + (isPet ? '✓ 동반 펫' : '펫 슬롯 장착') + '</button>' +
+      '<button onclick="buyShop(\'petSnack\')" ' + (isPet ? '' : 'disabled') + '>🍖 간식 주기</button>';
+  } else {
+    const owned = (P.bgOwned || []).indexOf(id) >= 0;
+    const price = bgPrice(c);
+    actions = '<button class="wide ' + (bgId() === id ? 'on' : (owned ? '' : 'gold')) + '" onclick="' + (owned ? 'equipBg(\'' + id + '\')' : 'buyBg(\'' + id + '\')') + '">' +
+      (bgId() === id ? '✓ 장착 중' : owned ? '이 배경 장착' : curIcon(price.cur) + ' ' + price.n + ' 에 구매') + '</button>';
+  }
+  const statsHtml = stats ? '<div class="cm-stats">' + stats + '</div>' : '';
+  const skillHtml = c.skill ? '<div class="cm-block"><div class="bl">UNIQUE SKILL</div><div class="skill-line"><span class="skill-ico">✦</span><div><div class="skill-name">' + esc(c.skill) + '</div><div class="skill-desc">' + esc(c.role) + ' 전용 전술</div></div></div></div>' : '';
+  const passHtml = (c.pass || pass) ? '<div class="cm-block"><div class="bl">PASSIVE</div><div class="skill-line"><span class="skill-ico">' + ((pass && pass.ico) || '◈') + '</span><div><div class="skill-name">' + esc((pass && pass.ko) || c.pass || '동반 효과') + '</div><div class="skill-desc">' + esc((pass && pass.desc) || (c.k === 'unit' ? '대표 지휘관으로 장착하면 학습 보상에 반영됩니다.' : '펫 친밀도에 따라 효과가 커집니다.')) + '</div></div></div></div>' : '';
+  const ownHtml = c.k === 'unit' ? '<div class="cm-block"><div class="bl">AFFINITY</div><div class="stat-row"><span class="sl">친밀도</span><span class="stat-bar"><i style="width:' + clamp(aff, 0, 100) + '%"></i></span><b>' + aff + '</b></div><div class="skill-desc">정답마다 +1 · Lv.' + affinityLv(id) + ' (최대 10) · 레벨마다 정답 XP 보너스</div></div>' : '';
+  const html = '<div class="modal-h"><div class="modal-t">' + (c.k === 'bg' ? '🏛️ 건물 배경' : c.k === 'pet' ? '🐾 동반 펫' : '⚔️ 전술 카드') + '</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<div class="card-modal-grid">' +
+      '<div class="card-big"><div style="--gc:' + G.color + '">' + cardArtHTML(c, { size: 'detail', bg: bg || undefined, bondLv: petBondLv(id), aura: id === leaderId() }) + '</div>' +
+        '<div style="margin-top:6px;text-align:center"><span class="faction-badge" style="--fc:' + c.fac.color + '"><i></i>' + c.fac.ko + '</span></div></div>' +
+      '<div><div class="cm-kicker">' + (c.uni ? c.uni.code : '') + ' · NO.' + c.no + '</div>' +
+        '<div class="cm-name">' + esc(c.ko) + '</div><div class="cm-en">' + esc(c.en) + '</div>' +
+        '<div class="cm-tags"><span class="g-tag grade-' + c.g + '" style="--gc:' + G.color + '">' + G.ko + '</span><span class="cm-role">' + esc(c.role || '') + '</span>' +
+          '<span class="cm-role">' + (n ? '보유 ×' + n : '미보유') + '</span></div>' +
+        statsHtml +
+        '<div class="cm-block" style="margin-top:8px"><div class="bl">FIELD NOTES</div><div class="bt">' + esc(c.look || '') + '</div></div>' +
+      '</div>' +
+    '</div>' +
+    skillHtml + passHtml + ownHtml +
+    '<div class="cm-actions">' + actions + '<button class="wide" onclick="closeModal()">닫기</button></div>';
+  openJpModal(html);
+}
+function statRow(label, v) {
+  return '<div class="stat-row"><span class="sl">' + label + '</span><span class="stat-bar"><i style="width:' + clamp(v, 0, 100) + '%"></i></span><b>' + v + '</b></div>';
+}
+function equipUnit(id) {
+  if (!cardCount(id)) return toast('아직 보유하지 않은 카드예요.');
+  if (jpCard(id).k !== 'unit') return;
+  P.equips.unit = id; saveP(); playTone('ok'); closeModal(); renderRPG();
+  toast('⚔️ ' + jpCard(id).ko + ' 대표 지휘관 장착');
+}
+function equipPet(id) {
+  if (!cardCount(id)) return toast('아직 보유하지 않은 카드예요.');
+  if (jpCard(id).k !== 'pet') return;
+  P.equips.pet = id; saveP(); playTone('ok'); closeModal(); renderRPG();
+  toast('🐾 ' + jpCard(id).ko + ' 동반 장착');
+}
+function openBgPicker() {
+  if (!P) return;
+  const own = (P.bgOwned || []).map(jpCard).filter(Boolean);
+  const html = '<div class="modal-h"><div class="modal-t">🏛️ 건물 배경</div><button class="modal-x" data-close="1">✕</button></div>' +
+    '<p class="modal-sub">보유한 배경을 지휘관 카드 뒤에 적용합니다. 상점에서 더 살 수 있어요.</p>' +
+    (own.length ? '<div class="bg-grid">' + own.map(function (b) {
+      return '<div class="bg-tile ' + (bgId() === b.id ? 'on' : '') + '" onclick="equipBg(\'' + b.id + '\');closeModal()">' + sceneSVG(b.role, b.f) +
+        '<div class="bt-veil"></div><div class="bt-n">' + esc(b.ko) + '</div></div>';
+    }).join('') + '</div>' : '<div class="empty-note">보유한 배경이 없어요. 상점 → 건물 배경에서 구매하세요.</div>') +
+    '<button class="primary-btn" style="margin-top:12px" onclick="closeModal();switchTabByName(\'shop\')">상점에서 배경 보기</button>';
+  openJpModal(html);
+}
+
+/* ---------- 학습 연동 : 지휘관 · 펫 · 파트너 힌트 ---------- */
+function leaderNow() { return jpCard(leaderId()); }
+function leaderLine(kind) {
+  const c = leaderNow();
+  const f = c ? c.f : 'neutral';
+  let pool = (LEADER_LINES[f] || LEADER_LINES.neutral)[kind] || LEADER_LINES.neutral[kind] || [''];
+  if (c && LEADER_VOICE[c.id] && LEADER_VOICE[c.id][kind] && LEADER_VOICE[c.id][kind].length) pool = LEADER_VOICE[c.id][kind];
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function leaderStripHTML() {
+  const c = leaderNow();
+  if (!c) return '';
+  const p = jpCard(petId());
+  return '<div class="leader-strip" style="--gc:' + gradeDef(c.g).color + '">' +
+    '<div class="ls-portrait">' + cardArtHTML(c, { size: 'grid', bare: true }) + '</div>' +
+    '<div style="flex:1;min-width:0"><div class="ls-name">' + esc(c.ko) + ' <span class="g-tag grade-' + c.g + '" style="--gc:' + gradeDef(c.g).color + '">' + gradeDef(c.g).ko + '</span></div>' +
+      '<div class="ls-line">' + esc(c.role) + ' · 친밀도 Lv.' + affinityLv(c.id) + (p ? ' · ' + esc(p.ko) + ' Lv.' + petBondLv(p.id) : '') + '</div></div>' +
+    (p ? '<div class="pet-mini">' + cardArtHTML(p, { size: 'grid', bare: true }) + '</div>' : '') +
+  '</div>';
+}
+function coachLeadHTML(kind, text) {
+  const c = leaderNow();
+  if (!c) return '';
+  return '<div class="coach-lead" style="--gc:' + gradeDef(c.g).color + '">' +
+    '<div class="cl-portrait">' + cardArtHTML(c, { bare: true }) + '</div>' +
+    '<div style="flex:1"><div class="cl-name">' + esc(c.ko) + ' · ' + facOf(c).ko + '</div>' +
+    '<div class="cl-text">' + esc(text || leaderLine(kind || 'ok')) + '</div></div></div>';
+}
+function partnerHintHTML() {
+  const c = leaderNow();
+  if (!c) return '';
+  const left = p5num(P.hintTokens);
+  return '<div class="partner-hint"><button id="partnerHintBtn" onclick="usePartnerHint()">💡 ' + esc(c.ko) + '의 힌트' + (left ? ' (여분 ' + left + ')' : '') + '</button><span>판당 1회 · 보기 하나 제거</span></div>';
+}
+function usePartnerHint() {
+  if (!currentQuiz || currentQuiz.answered) return;
+  const c = leaderNow();
+  if (!c) { toast('먼저 대표 지휘관을 장착해 주세요.'); return; }
+  if (currentQuiz.partnerHintUsed) {
+    if (p5num(P.hintTokens) > 0) { P.hintTokens -= 1; }
+    else { toast('이번 판 파트너 힌트는 이미 썼어요.'); return; }
+  }
+  const q = currentQuiz.questions[currentQuiz.idx];
+  const it = q.item;
+  let correct = null;
+  if (q.type === 'blank') correct = q.parts[q.blankIdx];
+  else if (q.type === 'k_choice') correct = q.answerId;
+  else if (q.type === 'hira_char') correct = it.id;
+  else if (q.type === 'hira_read') correct = it.read;
+  else if (q.type !== 'build' && q.type !== 'speak') correct = it.id;
+  let removed = false;
+  if (correct) {
+    const btns = document.querySelectorAll('#quizBody .opt-btn');
+    for (let i = 0; i < btns.length; i++) {
+      const oc = btns[i].getAttribute('onclick') || '';
+      if (oc.indexOf(String(correct)) < 0 && !btns[i].classList.contains('gone')) {
+        btns[i].classList.add('gone');
+        removed = true;
+        break;
+      }
+    }
+  }
+  currentQuiz.partnerHintUsed = true;
+  P.aff[c.id] = Math.min(100, affinity(c.id) + 1);
+  saveP();
+  playTone('ok');
+  const btn = $('partnerHintBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '💡 힌트 사용됨'; }
+  const fb = $('fbBar');
+  if (!removed) {
+    if (fb) {
+      fb.className = 'feedback-bar plain';
+      fb.innerHTML = coachLeadHTML('hint', it.read ? leaderLine('hint') + ' · [' + it.read + ']' : leaderLine('hint'));
+    }
+  } else if (fb && !currentQuiz.answered) {
+    fb.className = 'feedback-bar plain';
+    fb.innerHTML = coachLeadHTML('hint');
+  }
+}
+
+/* ---------- 홈/탭 렌더 ---------- */
+let activeTab = 'stages';
+function renderRPG() {
+  if (!P) return;
+  ensureRPG();
+  renderCmdHero();
+  if (activeTab === 'gacha') renderGachaTab();
+  if (activeTab === 'shop') renderShopTab();
+  if (activeTab === 'codex') renderCodexTab();
+}
+function switchRPGTab(name) {
+  activeTab = name;
+  renderRPG();
+  if (name === 'gacha') renderGachaTab();
+  if (name === 'shop') renderShopTab();
+  if (name === 'codex') renderCodexTab();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 로스터 점검 노출 (테스트/디버그) ---------- */
+window.JPRPG = {
+  units: function () { return JP_CARDS; },
+  owned: function () { return P ? Object.keys(P.units || {}) : []; },
+  validateRoster: validateRoster,
+  gachaGate: gachaGate,
+  pullSnapshot: pullSnapshot,
+  restorePullSnapshot: restorePullSnapshot,
+  doPull: doPull,
+  applyPull: applyPull,
+  equipUnit: equipUnit,
+  equipPet: equipPet,
+  equipBg: equipBg,
+  buyShop: buyShop,
+  bgPrice: bgPrice,
+  price: bgPrice,
+  packs: PACKS,
+  packById: PACK_BY_ID,
+  poolFor: poolFor,
+  state: function () { return P; },
+  manifest: function () { return jpManifest; }
+};
+
+/* ---------- 이벤트 연결 ---------- */
+function wireJp() {
+  if (!P) return;
+  ensureRPG();
+  renderCmdHero();
+  loadJpManifest();
+}
+
+
+/* =====================================================================
    시작
    ===================================================================== */
 initProfiles();
 $('showReadingToggle').checked = showReading;
 checkAttendance();
 renderAll();
+if (typeof wireJp === 'function') wireJp();
 probeCoachVideos();
 showScreen('screenStart');
 
