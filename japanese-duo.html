@@ -1419,7 +1419,9 @@
     }
     .cmd-bg{position:absolute; inset:0; opacity:.9}
     .cmd-bg svg{width:100%; height:100%; display:block}
+    .cmd-bg img{width:100%; height:100%; object-fit:cover; display:block}
     .cmd-veil{position:absolute; inset:0; background:linear-gradient(90deg, rgba(7,12,21,.30) 0%, rgba(7,12,21,.68) 55%, rgba(7,12,21,.92) 100%)}
+    .cmd-veil.strong{background:linear-gradient(90deg, rgba(7,12,21,.30) 0%, rgba(7,12,21,.70) 42%, rgba(7,12,21,.90) 72%, rgba(7,12,21,.96) 100%)}
     .cmd-body{position:relative; z-index:1; display:flex; gap:11px; padding:12px; align-items:center}
     .cmd-portrait{width:86px; height:104px; flex-shrink:0; position:relative}
     .cmd-info{flex:1; min-width:0}
@@ -1452,6 +1454,9 @@
     .card-art .ca-emblem{position:absolute; left:50%; top:40%; transform:translate(-50%,-50%); width:64%; height:52%; display:flex; align-items:center; justify-content:center}
     .card-art .ca-emblem svg{width:100%; height:100%; filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
     .card-art img.ca-img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center bottom; padding:6px 4px 0}
+    .card-art .ca-bgimg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+    .card-art.bgcard .ca-img{inset:0; width:100%; height:100%; object-fit:cover; object-position:center; padding:0}
+    .card-art.bgcard .ca-emblem{display:none}
     .card-art .ca-nameplate{position:absolute; left:0; right:0; bottom:0; padding:6px 7px 7px; z-index:2}
     .card-art .ca-name{font-size:10.5px; font-weight:800; color:#f2f6ff; letter-spacing:-.01em; line-height:1.25; text-shadow:0 2px 6px rgba(0,0,0,.8)}
     .card-art .ca-sub{font-size:8px; color:rgba(201,215,235,.75); margin-top:1px; letter-spacing:.02em}
@@ -1571,6 +1576,7 @@
     .bg-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px}
     .bg-tile{position:relative; border:1px solid var(--edge); border-radius:8px; overflow:hidden; aspect-ratio:16/9; background:#0a1320}
     .bg-tile svg{width:100%; height:100%; display:block}
+    .bg-tile img.bt-art{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
     .bg-tile .bt-veil{position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,12,21,.05), rgba(7,12,21,.85))}
     .bg-tile .bt-n{position:absolute; left:6px; right:6px; bottom:5px; font-size:9.5px; font-weight:800; color:var(--ink); text-shadow:0 2px 6px #000}
     .bg-tile.on{border-color:rgba(95,214,230,.6); box-shadow:0 0 0 1px rgba(95,214,230,.25)}
@@ -6049,6 +6055,11 @@ function artFor(c, size) {
   if (c.k === 'unit') return size === 'head' ? (m.head || m.full || '') : (m.full || m.head || '');
   return m.art || m.full || '';
 }
+/* 건물 배경 PNG (manifest art) — 없으면 ''로 두고 기존 sceneSVG 폴백을 쓴다 */
+function bgArtSrc(id) {
+  const m = id && jpManifest.items ? jpManifest.items[id] : null;
+  return (m && (m.art || m.full)) || '';
+}
 let sigSeq = 0;
 function sigilSVG(f, cls) {
   const col = (FAC[f] || FAC.neutral).color;
@@ -6245,7 +6256,9 @@ function cardArtHTML(c, opts) {
   const img = src ? '<img class="ca-img" alt="" src="' + attr(src) + '" onerror="this.style.display=\'none\'">' : '';
   const bgCard = o.bg ? jpCard(o.bg) : null;
   const scene = c.k === 'bg' ? c.role : (bgCard && bgCard.role ? bgCard.role : (equippedScene() || defaultScene(c)));
-  const bg = '<div class="ca-bg">' + sceneSVG(scene, c.f) + '</div><div class="ca-shade"></div>';
+  /* 배경 카드 자신은 ca-img(cover)로 그림을 보여 주므로 ca-bg에는 art를 또 깔지 않는다 */
+  const bgArt = c.k === 'bg' ? '' : bgArtSrc(bgCard ? bgCard.id : bgId());
+  const bg = '<div class="ca-bg">' + (bgArt ? '<img class="ca-bgimg" alt="" src="' + attr(bgArt) + '">' : sceneSVG(scene, c.f)) + '</div><div class="ca-shade"></div>';
   /* 그림이 있든 없든 엠블럼은 항상 뒤에 깔아 둔다 — PNG 로드 실패 시 깨진 이미지 대신 엠블럼이 보인다 */
   const em = '<div class="ca-emblem">' + sigilSVG(c.f) + '</div>';
   const count = (!o.bare && cardCount(c.id) > 1) ? '<span class="ca-count">×' + cardCount(c.id) + '</span>' : '';
@@ -6254,7 +6267,7 @@ function cardArtHTML(c, opts) {
   let auraCSS = '';
   const au = auraId() && o.aura ? AURAS.filter(function (a) { return a.id === auraId(); })[0] : null;
   if (au) auraCSS = ';box-shadow:0 0 0 1px ' + au.color + '88,0 0 14px ' + au.color + '33';
-  return '<div class="card-art ' + c.g + ' ' + (o.bgClass || '') + (bare ? ' bare' : '') + '" style="--gc:' + g.color + ';--gc2:' + g.color + auraCSS + '">' +
+  return '<div class="card-art ' + c.g + ' ' + (o.bgClass || '') + (c.k === 'bg' ? ' bgcard' : '') + (bare ? ' bare' : '') + '" style="--gc:' + g.color + ';--gc2:' + g.color + auraCSS + '">' +
     bg + em + img +
     (bare ? '' : '<span class="ca-grade"><span class="grade-' + c.g + '" style="--gc:' + g.color + ';display:inline-block"><span class="g-tag">' + g.ko + '</span></span></span>' + count + lock) +
     (bare ? '' : '<div class="ca-nameplate"><div class="ca-name">' + esc(c.ko) + '</div><div class="ca-sub">' + esc(sub) + '</div></div>') +
@@ -6600,7 +6613,7 @@ function renderShopTab() {
       const price = bgPrice(b);
       const can = owned || curBalance(price.cur) >= price.n;
       return '<div class="bg-tile ' + (owned ? 'on' : '') + (can ? '' : ' locked') + '" onclick="' + (owned ? 'equipBg(\'' + b.id + '\')' : (can ? 'buyBg(\'' + b.id + '\')' : 'toast(\'재화가 부족해요.\')')) + '">' +
-        sceneSVG(b.role, b.f) + '<div class="bt-veil"></div>' +
+        (bgArtSrc(b.id) ? '<img class="bt-art" alt="" src="' + attr(bgArtSrc(b.id)) + '">' : sceneSVG(b.role, b.f)) + '<div class="bt-veil"></div>' +
         '<div class="bt-n">' + esc(b.ko) + '</div>' +
         (owned ? '<span class="bt-lock" style="color:#5fd6e6">✓</span>' : '<span class="bt-lock">' + curIcon(price.cur) + ' ' + price.n + '</span>') +
       '</div>';
@@ -6791,9 +6804,10 @@ function renderCmdHero() {
   const scene = bgc ? bgc.role : (lu ? defaultScene(lu) : 'fortress');
   const fac = lu ? lu.f : 'neutral';
   const quote = (LEADER_QUOTES[fac] || LEADER_QUOTES.neutral)[0];
+  const heroBgArt = bgc ? bgArtSrc(bgc.id) : '';
   const html = lu ?
     '<div class="cmd-hero">' +
-      '<div class="cmd-bg">' + sceneSVG(scene, fac) + '</div><div class="cmd-veil"></div>' +
+      '<div class="cmd-bg">' + (heroBgArt ? '<img alt="" src="' + attr(heroBgArt) + '">' : sceneSVG(scene, fac)) + '</div><div class="cmd-veil' + (heroBgArt ? ' strong' : '') + '"></div>' +
       '<div class="cmd-body">' +
         '<div class="cmd-portrait">' + cardArtHTML(lu, { size: 'grid', bgClass: 'cmd-card', bare: true, aura: true }) +
           (pe ? '<div class="pet-mini">' + cardArtHTML(pe, { size: 'grid', bare: true }) + '</div>' : '') + '</div>' +
@@ -6894,7 +6908,7 @@ function openBgPicker() {
   const html = '<div class="modal-h"><div class="modal-t">🏛️ 건물 배경</div><button class="modal-x" data-close="1">✕</button></div>' +
     '<p class="modal-sub">보유한 배경을 지휘관 카드 뒤에 적용합니다. 상점에서 더 살 수 있어요.</p>' +
     (own.length ? '<div class="bg-grid">' + own.map(function (b) {
-      return '<div class="bg-tile ' + (bgId() === b.id ? 'on' : '') + '" onclick="equipBg(\'' + b.id + '\');closeModal()">' + sceneSVG(b.role, b.f) +
+      return '<div class="bg-tile ' + (bgId() === b.id ? 'on' : '') + '" onclick="equipBg(\'' + b.id + '\');closeModal()">' + (bgArtSrc(b.id) ? '<img class="bt-art" alt="" src="' + attr(bgArtSrc(b.id)) + '">' : sceneSVG(b.role, b.f)) +
         '<div class="bt-veil"></div><div class="bt-n">' + esc(b.ko) + '</div></div>';
     }).join('') + '</div>' : '<div class="empty-note">보유한 배경이 없어요. 상점 → 건물 배경에서 구매하세요.</div>') +
     '<button class="primary-btn" style="margin-top:12px" onclick="closeModal();switchTabByName(\'shop\')">상점에서 배경 보기</button>';
