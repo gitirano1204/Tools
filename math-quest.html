@@ -117,6 +117,14 @@ img{display:block}
 .banner .b-n{margin-left:auto;font-size:11px;font-weight:900;background:rgba(255,255,255,.28);
   border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 9px;flex:none}
 
+/* 저장 보호 배너 (상위 버전 저장 · 백업 실패) */
+.saveguard{display:flex;align-items:flex-start;gap:9px;margin-top:10px;padding:10px 12px;border-radius:14px;
+  background:#fff5e0;border:2px solid #f0c98a;color:#7c4f08;font-size:11.5px;font-weight:800;line-height:1.55;
+  box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.saveguard .sg-e{font-size:20px;line-height:1;flex:none}
+.saveguard b{display:block;font-size:12.5px;font-weight:900;color:#6d4405;margin-bottom:2px}
+.saveguard span{display:block}
+
 /* units */
 .unit{margin-top:12px;border-radius:var(--r);background:var(--card);border:2.5px solid var(--line);
   box-shadow:var(--shadow);overflow:hidden}
@@ -630,6 +638,10 @@ img{display:block}
     </div>
   </div>
   <div class="lvbar"><i id="lvFill" style="width:0%"></i></div>
+  <div class="saveguard" id="saveGuard" style="display:none" role="status" aria-live="polite">
+    <span class="sg-e" id="saveGuardE">🛡️</span>
+    <span><b id="saveGuardT"></b><span id="saveGuardD"></span></span>
+  </div>
 
   <!-- ===== 학습 ===== -->
   <section class="tabpage on" id="page-home">
@@ -1359,10 +1371,12 @@ function buildRoster() {
     (POOL[c.tier] || (POOL[c.tier] = [])).push(c);
   });
 }
-/* ---- 로스터 검증: 216종 · 중복 id · 등급 · origin ---- */
+/* ---- 로스터 검증: 216종 · 중복 id · 등급 · origin · 잘못된 데이터 · 빈 풀 ----
+   실행할 때마다 실제 COOKIES/POOL 을 다시 검사한다 (캐시하지 않음) — 뽑기 직전 검사가 최신 상태를 보도록. */
 function validateRoster() {
   const issues = [];
   const ids = {};
+  const rawTier = {};
   let total = 0, official = 0, original = 0;
   const byTier = {};
   [['RAW_COOKIES', RAW_COOKIES], ['RAW_OFFICIAL_ADD', RAW_OFFICIAL_ADD], ['RAW_ORIGINALS', RAW_ORIGINALS], ['RAW_OFFICIAL_ADD2', RAW_OFFICIAL_ADD2]].forEach(function (g) {
@@ -1370,26 +1384,56 @@ function validateRoster() {
     if (!Array.isArray(arr)) { issues.push(name + ' 배열 없음'); return; }
     arr.forEach(function (r, i) {
       total++;
-      const id = r && r[0];
+      if (!r || typeof r !== 'object') { issues.push(name + '[' + i + '] 항목 형식 오류'); return; }
+      const id = r[0];
       if (!id || typeof id !== 'string') { issues.push(name + '[' + i + '] id 없음'); return; }
       if (ids[id]) issues.push('중복 id: ' + id);
       ids[id] = 1;
+      rawTier[id] = r[2];
       if (!TIERS[r[2]]) issues.push(id + ' 등급 오류: ' + r[2]);
       else byTier[r[2]] = (byTier[r[2]] || 0) + 1;
-      if (!r[1]) issues.push(id + ' 이름 없음');
+      if (!r[1] || typeof r[1] !== 'string') issues.push(id + ' 이름 없음');
       if (name === 'RAW_ORIGINALS') original++; else official++;
     });
   });
   if (total !== 216) issues.push('원본 로스터 ' + total + '종 (216 기대)');
   if (official !== 201) issues.push('공식 ' + official + '종 (201 기대)');
   if (original !== 15) issues.push('오리지널 ' + original + '종 (15 기대)');
-  /* 실제로 만들어진 COOKIES 기준 origin/중복도 확인 */
+
+  /* 실제로 만들어진 COOKIES 기준: id·이름·등급·origin·중복 + 원본 등급과 일치하는지 */
   const built = {};
-  (COOKIES || []).forEach(function (c) {
+  (COOKIES || []).forEach(function (c, i) {
+    if (!c || typeof c !== 'object') { issues.push('COOKIES[' + i + '] 항목 형식 오류'); return; }
+    if (!c.id || typeof c.id !== 'string') { issues.push('COOKIES[' + i + '] id 없음'); return; }
     if (built[c.id]) issues.push('COOKIES 중복 id: ' + c.id);
     built[c.id] = 1;
+    if (!c.ko || typeof c.ko !== 'string') issues.push(c.id + ' 이름 없음');
+    if (!TIERS[c.tier]) issues.push(c.id + ' 등급 오류: ' + c.tier);
     if (c.origin !== 'official' && c.origin !== 'original') issues.push(c.id + ' origin 오류: ' + c.origin);
+    if (!c.gen && rawTier[c.id] !== undefined && rawTier[c.id] !== c.tier) {
+      issues.push(c.id + ' 등급 불일치 (원본 ' + rawTier[c.id] + ' / 카드 ' + c.tier + ')');
+    }
   });
+
+  /* 가챠 풀: 등급별 배열 · 빈 풀 · 풀 안 항목의 등급 일치 · 중복 · 로스터에 없는 id · 직접 만든 쿠키 */
+  const inPool = {};
+  if (!isPlainObj(POOL)) {
+    issues.push('가챠 풀 없음');
+  } else {
+    TIER_ORDER.forEach(function (t) {
+      const arr = POOL[t];
+      if (!Array.isArray(arr)) { issues.push('풀 없음: ' + t); return; }
+      if (!arr.length) issues.push('빈 풀: ' + t + ' (뽑을 쿠키 없음)');
+      arr.forEach(function (c, i) {
+        if (!c || typeof c !== 'object' || !c.id || typeof c.id !== 'string') { issues.push('풀 ' + t + '[' + i + '] 항목 형식 오류'); return; }
+        if (c.tier !== t) issues.push('등급 불일치: ' + c.id + ' (풀 ' + t + ' / 카드 ' + c.tier + ')');
+        if (!built[c.id]) issues.push('풀에만 있는 쿠키: ' + c.id);
+        if (inPool[c.id]) issues.push('풀 중복 id: ' + c.id);
+        inPool[c.id] = 1;
+        if (c.gen) issues.push('풀에 직접 만든 쿠키: ' + c.id);
+      });
+    });
+  }
   return { ok: issues.length === 0, total: total, official: official, original: original, byTier: byTier, issues: issues };
 }
 function officialCount() { return COOKIES.filter(function (c) { return c.origin === 'official'; }).length; }
@@ -2475,7 +2519,9 @@ let MIGRATED = false;
 
 const SAVE_BACKUP_KEY = 'pikl_math_quest_v1_backup_v1';         // v1 원본을 그대로 보관 (손실 없는 승격)
 const SAVE_MALFORMED_KEY = 'pikl_math_quest_v1_backup_malformed'; // 읽지 못한 저장도 지우지 않고 보관
-let SAVE_BLOCKED = false;   // 백업 실패/손상 → SAVE_KEY 덮어쓰기 금지
+const SAVE_FUTURE_KEY = 'pikl_math_quest_v1_backup_future';      // 현재(SAVE_VERSION)보다 높은 버전의 원본 보관 — 절대 덮어쓰지 않음
+let SAVE_BLOCKED = false;   // 백업 실패/손상/상위 버전 → SAVE_KEY 덮어쓰기 금지
+let FUTURE_SAVE = null;     // 상위 버전 저장을 만났을 때의 기록 { v, backedUp, backupKey, rawLen }
 let MIGRATION = { ran: false, ok: true, backupKey: null, changes: [], reason: '', before: null, after: null };
 
 function isPlainObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
@@ -2511,6 +2557,12 @@ function save() {
       try { console.warn('[math-quest] 저장 보류 — 백업에 실패했거나 저장이 손상되어 원본을 덮어쓰지 않습니다.'); } catch (e) {}
       return false;
     }
+    /* 상위(미래) 버전 상태를 하위 버전 번호로 낮춰 저장하지 않는다 */
+    if (Number(state.v) > SAVE_VERSION) {
+      SAVE_BLOCKED = true;
+      try { console.warn('[math-quest] 저장 보류 — 상위 버전 상태입니다 (state.v=' + state.v + ' > ' + SAVE_VERSION + ')'); } catch (e) {}
+      return false;
+    }
     state.v = SAVE_VERSION;
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
     return true;
@@ -2524,6 +2576,17 @@ function save() {
    - 빠진 하위 필드는 기본값으로 채우고, 날짜가 같으면 daily 진행을 유지한다.
    - 무엇이 어떻게 바뀌었는지 전/후 diff를 남긴다 (MIGRATION.changes / console.info). */
 function migrateState(raw) {
+  /* 1) 상위(미래) 버전 저장은 마이그레이션하지 않는다 — 버전을 낮추면 이후 저장에서 데이터가 손상된다.
+     2) 객체가 아니면 손대지 않는다. 어느 쪽이든 원본 문자열은 건드리지 않고 기록만 남긴다. */
+  const guardV = isPlainObj(raw) ? (Number(raw.v) || 1) : 0;
+  if (!isPlainObj(raw) || guardV > SAVE_VERSION) {
+    const why = isPlainObj(raw) ? 'future-version' : 'malformed';
+    const before = isPlainObj(raw) ? JSON.stringify(raw) : String(raw);
+    MIGRATION = { ran: false, ok: false, backupKey: MIGRATION && MIGRATION.backupKey || null, changes: [], reason: why,
+                  prevV: guardV, newV: SAVE_VERSION, before: before, after: null };
+    try { console.warn('[math-quest] 마이그레이션 건너뜀 (' + why + ', v' + guardV + ') — 원본 유지'); } catch (e) {}
+    return { prevV: guardV, changes: [], before: before, after: null, skipped: why };
+  }
   const before = JSON.stringify(raw);
   const base = defaultState();
   const prevV = Number(raw.v) || 1;
@@ -2690,6 +2753,25 @@ function load() {
   }
 
   const prevV = Number(raw.v) || 1;
+
+  /* ---- 상위(미래) 버전 저장: 읽지도, 승격하지도, 덮어쓰지도 않는다 ---- */
+  if (prevV > SAVE_VERSION) {
+    const bk = saveRawBackup(rawStr, SAVE_FUTURE_KEY);   // 원본 문자열 그대로 별도 키에 보관 + 다시 읽어 검증
+    SAVE_BLOCKED = true;                                  // 이번 실행은 모든 저장 차단
+    FUTURE_SAVE = { v: prevV, backedUp: !!bk.ok, backupKey: bk.key, rawLen: rawStr.length };
+    MIGRATION = { ran: false, ok: !!bk.ok, backupKey: bk.key, changes: [], reason: 'future-version',
+                  prevV: prevV, newV: SAVE_VERSION, before: rawStr, after: null, futureV: prevV };
+    try {
+      console.error('[math-quest] 상위 버전(v' + prevV + ') 저장 데이터 — 이 앱(v' + SAVE_VERSION + ')은 읽기 전용으로 둡니다. 원본 보관: ' + (bk.key || '실패'));
+    } catch (e) {}
+    showSaveGuard('더 새로운 버전(v' + prevV + ')의 저장 데이터를 찾았어요',
+      (bk.ok
+        ? '지금 앱은 v' + SAVE_VERSION + '이라 이 데이터는 그대로 보관만 했어요. 이번 실행에서는 저장이 잠겨 있어 새 기록은 남지 않아요. 최신 버전 앱에서 열어 주세요.'
+        : '이 데이터를 덮어쓰지 않았어요(백업도 실패). 이번 실행은 저장이 잠겨 있어 새 기록은 남지 않아요. 최신 버전 앱에서 열어 주세요.'));
+    setTimeout(function () { toast('🛡️ 상위 버전 저장 데이터 — 이번 실행은 저장하지 않아요.'); }, 800);
+    return;
+  }
+
   const needMigrate = prevV < SAVE_VERSION;
   let backup = { ok: true, key: null };
   if (needMigrate) {
@@ -2699,6 +2781,7 @@ function load() {
       SAVE_BLOCKED = true;
       MIGRATION = { ran: true, ok: false, backupKey: null, changes: [], reason: 'backup-failed', before: rawStr, after: null };
       try { console.error('[math-quest] v1 백업 실패 — 저장을 덮어쓰지 않고 이번 실행은 읽기 전용으로 둡니다.'); } catch (e) {}
+      showSaveGuard('예전 저장 백업에 실패했어요', '원본을 덮어쓰지 않았어요. 이번 실행에서는 저장이 잠겨 있어 새 기록은 남지 않아요.', '⚠️');
       setTimeout(function () { toast('⚠️ 예전 저장 백업에 실패해서 저장을 잠시 멈췄어요. 새로고침 전까지 기록되지 않아요.'); }, 900);
     }
   }
@@ -2728,6 +2811,16 @@ function toast(msg, ms) {
   box.appendChild(d);
   setTimeout(function () { d.style.transition = 'opacity .3s'; d.style.opacity = '0'; }, (ms || 2200) - 300);
   setTimeout(function () { if (d.parentNode) d.remove(); }, ms || 2200);
+}
+/* 저장 보호 안내 배너: 상위 버전 저장 감지 · 백업 실패 시 화면 상단에 계속 보인다 */
+function showSaveGuard(title, detail, icon) {
+  const box = $('saveGuard');
+  if (!box) return;
+  const t = $('saveGuardT'), d = $('saveGuardD'), e = $('saveGuardE');
+  if (t) t.textContent = title || '';
+  if (d) d.textContent = detail || '';
+  if (e) e.textContent = icon || '🛡️';
+  box.style.display = 'flex';
 }
 function floaty(txt) {
   const d = document.createElement('div');
@@ -3334,15 +3427,37 @@ function pickCookie(tier) {
   }
   return c;
 }
+/* 뽑기 실행 전 게이트: 로스터(중복 id·등급·잘못된 데이터·빈 풀) + 이 오븐의 확률표를 함께 검사.
+   실패하면 doPull 은 티켓·코인·보유량을 전혀 건드리지 않고 돌아간다. */
+function gachaGate(packId) {
+  const issues = [];
+  let roster = null, rates = null;
+  try { roster = validateRoster(); } catch (e) { roster = { ok: false, issues: ['로스터 검증 예외: ' + ((e && e.message) || e)] }; }
+  try { rates = verifyRates(); } catch (e) { rates = { ok: false, rows: [], bad: [], error: String((e && e.message) || e) }; }
+  if (!roster.ok) issues.push.apply(issues, (roster.issues || []).slice(0, 12));
+  const pack = PACK_BY_ID[packId];
+  if (!pack) {
+    issues.push('없는 오븐: ' + packId);
+  } else {
+    const row = (rates.rows || []).filter(function (r) { return r.id === packId; })[0];
+    if (!row) issues.push('확률표 없음: ' + packId);
+    else if (!row.ok) issues.push.apply(issues, row.issues || []);
+    /* 이 오븐에서 확률이 0보다 큰 등급은 풀이 비어 있으면 안 된다 */
+    Object.keys(pack.rates || {}).forEach(function (t) {
+      if ((pack.rates[t] || 0) > 0 && !(POOL && POOL[t] && POOL[t].length)) issues.push(t + ' 풀이 비어 있음');
+    });
+  }
+  return { ok: issues.length === 0, issues: issues, roster: roster, rates: rates };
+}
+
 function doPull(packId, n, free) {
   const pack = PACK_BY_ID[packId];
   if (!pack) { toast('오븐을 찾을 수 없어요. 다시 골라 주세요.'); return; }
-  /* 뽑기 전 점검: 확률표·풀이 비어 있으면 티켓을 쓰지 않고 깔끔하게 중단 */
-  const chk = verifyRates();
-  const row = chk.rows.filter(function (r) { return r.id === packId; })[0];
-  if (!row || !row.ok) {
-    try { console.error('[math-quest] 뽑기 중단 — 점검 실패:', packId, row && row.issues); } catch (e) {}
-    toast('⚠️ 이 오븐은 아직 준비 중이에요. 다른 오븐을 골라 주세요!');
+  /* 뽑기 전 점검: 로스터 검증 + 확률표·빈 풀 검사. 실패하면 티켓 차감 전에 중단 (코인·티켓·보유량 변화 0) */
+  const gate = gachaGate(packId);
+  if (!gate.ok) {
+    try { console.error('[math-quest] 뽑기 중단 — 점검 실패:', packId, gate.issues); } catch (e) {}
+    toast('⚠️ 이 오븐은 아직 준비 중이에요. 티켓은 쓰지 않았어요 — 다른 오븐을 골라 주세요!');
     return;
   }
   playCue('gacha');
@@ -3350,6 +3465,7 @@ function doPull(packId, n, free) {
     if (state.tickets < n) { toast('🎟️ 티켓이 부족해요. 상점에서 살 수 있어요!'); setTab('shop'); return; }
     state.tickets -= n;
   }
+  const snap = { tickets: state.tickets, coins: state.coins, dup: state.dup, owned: Object.assign({}, state.owned) };
   const results = [];
   let skipped = 0;
   for (let i = 0; i < n; i++) {
@@ -3378,8 +3494,10 @@ function doPull(packId, n, free) {
     try { console.warn('[math-quest] 빈 풀로 ' + skipped + '회를 건너뛰었습니다.'); } catch (e) {}
   }
   if (!results.length) {
+    /* 한 장도 나오지 않았으면 코인·티켓·보유량·중복 게이지를 뽑기 전으로 되돌린다 */
+    state.tickets = snap.tickets; state.coins = snap.coins; state.dup = snap.dup; state.owned = snap.owned;
     save(); renderHeader(); renderGacha();
-    toast('⚠️ 지금은 뽑을 수 있는 쿠키가 없어요. 잠시 후 다시 시도해 주세요.');
+    toast('⚠️ 지금은 뽑을 수 있는 쿠키가 없어요. 티켓은 그대로예요.');
     return;
   }
   if (free) state.daily.free = 1;
@@ -4563,7 +4681,8 @@ function init() {
   /* 로스터 · 확률 런타임 점검 */
   const rosterCheck = validateRoster();
   if (!rosterCheck.ok) {
-    try { console.warn('[math-quest] 쿠키 로스터 점검 실패:', rosterCheck.issues); } catch (e) {}
+    try { console.warn('[math-quest] 쿠키 로스터 점검 실패 — 뽑기를 잠금:', rosterCheck.issues.slice(0, 12)); } catch (e) {}
+    setTimeout(function () { toast('⚠️ 쿠키 목록 점검이 필요해요. 뽑기는 잠시 막아 뒀어요.'); }, 1200);
   } else {
     try { console.info('[math-quest] 쿠키 로스터 OK — ' + rosterCheck.total + '종 (공식 ' + rosterCheck.official + ' · 오리지널 ' + rosterCheck.original + ')'); } catch (e) {}
   }
@@ -4599,7 +4718,10 @@ function init() {
     TIERS: TIERS, TIER_ORDER: TIER_ORDER, SKINS: SKINS, verifyRates: verifyRates, ratesSum: ratesSum,
     cardHTML: cardHTML, cardOf: cardOf, cookieStats: cookieStats, addCardExp: addCardExp,
     buildRoster: buildRoster, genOriginal: genOriginal, metaFor: metaFor,
-    validateRoster: validateRoster, get migration() { return MIGRATION; }, setLead: setLead,
+    validateRoster: validateRoster, gachaGate: gachaGate, get migration() { return MIGRATION; }, setLead: setLead,
+    get saveBlocked() { return SAVE_BLOCKED; }, get futureSave() { return FUTURE_SAVE; }, SAVE_VERSION: SAVE_VERSION,
+    SAVE_KEY: SAVE_KEY, SAVE_BACKUP_KEY: SAVE_BACKUP_KEY, SAVE_MALFORMED_KEY: SAVE_MALFORMED_KEY, SAVE_FUTURE_KEY: SAVE_FUTURE_KEY,
+    showSaveGuard: showSaveGuard,
     applyCustom: applyCustom, syncCustomViews: syncCustomViews, syncCustomUnlocks: syncCustomUnlocks,
     customOf: customOf, HATS: HATS, OUTFITS: OUTFITS, BACKGROUNDS: BACKGROUNDS, SKIN_BY_ID: SKIN_BY_ID,
     startBgm: startBgm, stopBgm: stopBgm, pauseBgm: pauseBgm, setVol: setVol,
