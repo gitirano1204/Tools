@@ -5457,7 +5457,7 @@ function renderReviewBoard() {
     '<div class="rc-head">🔁 오늘의 복습<span class="rc-count' + (due.length ? '' : ' zero') + '">' + due.length + '단어</span></div>' +
     '<div class="rc-sub">' + (due.length
       ? (due.length > REVIEW_BATCH
-        ? '밀린 복습 ' + due.length + '단어! 한 판에 ' + REVIEW_BATCH + '개씩 가볍게 점검하자.'
+        ? '복습할 단어 ' + due.length + '개! 한 판에 ' + REVIEW_BATCH + '개씩 가볍게 점검하자.'
         : '오늘 다시 보면 기억이 오래가. 최대 ' + Math.min(due.length, REVIEW_BATCH) + '개를 한 판으로 점검하자!')
       : (unseen ? '오늘 복습은 다 끝났어! 아직 안 본 신규 단어 ' + unseen + '개가 기다려.' : '모든 단어를 한 번씩 봤어. 복습으로 실력을 굳히자!')) + '</div>';
   if (prev.length) {
