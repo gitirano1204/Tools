@@ -6887,6 +6887,8 @@ function leaderStripHTML() {
 function coachLeadHTML(kind, text) {
   const c = leaderNow();
   if (!c) return '';
+  /* 키즈 모드는 기존 코치 톤을 유지한다 */
+  if (typeof currentQuiz !== 'undefined' && currentQuiz && currentQuiz.mode === 'kids') return '';
   return '<div class="coach-lead" style="--gc:' + gradeDef(c.g).color + '">' +
     '<div class="cl-portrait">' + cardArtHTML(c, { bare: true }) + '</div>' +
     '<div style="flex:1"><div class="cl-name">' + esc(c.ko) + ' · ' + facOf(c).ko + '</div>' +
