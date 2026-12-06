@@ -292,7 +292,7 @@ img{display:block}
 .pose-spin img{animation:spin2 6s ease-in-out infinite}
 .sk-frame img{position:relative;z-index:2}
 .sk-frame .sk-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none}
-@keyframes spin2{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+@keyframes spin2{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
 
 /* ---------- shop ---------- */
 .shopsel{display:flex;gap:6px;margin-bottom:10px}
@@ -585,6 +585,17 @@ img{display:block}
 
 /* 퀴즈 코치 스트립의 스킨/모자 프레임 */
 .coach .sk-frame{flex:none;border-radius:50%;background:#fff6ec;border:2px solid var(--line);padding:2px;box-sizing:border-box}
+/* 대표 카드 배경을 홈 히어로·퀴즈 코치 프레임에도 그대로 (5개 화면 동기화) */
+.hero-art .sk-frame{border-radius:18px}
+.sk-frame.cbg-default{background:linear-gradient(180deg,#ffe9cf,#ffdcb8)}
+.sk-frame.cbg-sakura{background:radial-gradient(circle at 22% 20%,#ffd7e6 12%,transparent 13%),radial-gradient(circle at 76% 34%,#ffcfe0 10%,transparent 11%),linear-gradient(180deg,#fff2f7,#ffdfec 70%,#ffcfe0)}
+.sk-frame.cbg-night{background:radial-gradient(circle at 50% 24%,#6a589c,#2b2447 68%,#1a1630)}
+.sk-frame.cbg-gold{background:radial-gradient(circle at 50% 30%,#fff3c4,#ffd977 62%,#e9ab2c)}
+.sk-frame.cbg-abyss{background:radial-gradient(circle at 50% 20%,#4b2f6b,#241436 60%,#12091e)}
+.sk-frame.cbg-mint{background:linear-gradient(180deg,#e2fbf4,#bfeadd 70%,#9edbc8)}
+.sk-frame.cbg-peach{background:linear-gradient(180deg,#fff3e2,#ffdfc2 70%,#ffc9a0)}
+.mcard .mc-hat{position:absolute;top:1px;right:3px;font-size:14px;line-height:1;z-index:4;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.mcard .mc-out{position:absolute;bottom:1px;left:3px;font-size:13px;line-height:1;z-index:4;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
 .coach .sk-frame > img{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:0;background:transparent;border-radius:0}
 
 /* 내 캐릭터 탭 */
@@ -962,8 +973,8 @@ const RAW_OFFICIAL_ADD = [
   ['shining-glitter', '샤이닝글리터 쿠키', 'legend', '무대를 반짝이게 만드는 슈퍼스타.', 0, { el: '빛', role: '지원', pers: '반짝이는 무대의 슈퍼스타', superEpic: true, skill: ['글리터 스테이지', '무대 조명이 쏟아져 아군의 사기를 높여요.'] }]
 ];
 
-/* ---------------- 공식 쿠키 추가 2차 (누락분 92종, 2026-12 기준) ----------------
-   쿠키런: 킹덤 한국/글로벌 서버에서 플레이 가능한 쿠키 중 빠져 있던 92종.
+/* ---------------- 공식 쿠키 추가 2차 (누락 공식 92종 + BTS 7종 = 총 99종, 2026-12 기준) ----------------
+   쿠키런: 킹덤 한국/글로벌 서버에서 플레이 가능한 쿠키 중 빠져 있던 공식 92종.
    - 용(Dragon)·레전더리는 legend, 슈퍼 에픽은 legend(superEpic), 스페셜은 epic으로 묶었어요.
    - 제외: 플레이 불가 NPC(어둠마녀), 각성 에인션트 5종(기존 에인션트와 같은 캐릭터),
      중국(텐센트) 서버 한정 4종(백리·등사·비취·견환).
@@ -1249,13 +1260,13 @@ const BASE_HEAD = {};
 RAW_COOKIES.forEach(function (r) { BASE_HEAD[r[0]] = 1; });   // 기존 63종은 로컬 얼굴 그림이 있음
 function assetFor(c) {
   const m = ASSET_MAP[c.id] || {};
-  const idx = cookieNum(c.id);
   return {
     /* 로컬에 실제로 있는 그림만 경로로 씁니다. 없으면 빈 값 → SVG 플레이스홀더(404 요청 없음) */
     head: m.head || (BASE_HEAD[c.id] ? ('assets/cookies/' + c.id + '-head.png') : ''),
     full: m.full || ASSET_FULL[c.id] || null,
-    skinWinter: m.skinWinter || (ASSET_DIRS.characters + '/cookie_' + idx + '-skin-winter.png'),
-    bg: m.bg || (ASSET_DIRS.characters + '/cookie_' + idx + '-bg.png')
+    /* manifest에 등록된 경우에만 요청 — 없는 파일 경로를 미리 만들어 404를 내지 않음 */
+    skinWinter: m.skinWinter || '',
+    bg: m.bg || ''
   };
 }
 function placeholderSVG(c) {
@@ -1279,19 +1290,24 @@ function placeholderSVG(c) {
     '<circle cx="36" cy="46" r="5" fill="#fff" opacity=".45"/></svg>';
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
-/* 모든 이미지는 head → placeholder 순서로 자동 대체 (깨진 이미지 0개) */
+/* 모든 이미지는 지정 → 대체 → SVG 플레이스홀더 순서로 자동 대체.
+   onerror를 즉시 떼어 내 같은 실패가 무한 반복되지 않게 한다. */
 function imgError(img) {
-  const step = +(img.getAttribute('data-step') || 0);
+  if (!img) return;
+  img.onerror = null;                                   // 같은 이미지에서 중복 실행 금지
+  if (img.getAttribute('data-err-done') === '1') return;
+  const step = +(img.getAttribute('data-step') || '0');
   if (step === 0 && img.getAttribute('data-fb')) {
     img.setAttribute('data-step', '1');
+    img.onerror = function () { imgError(img); };        // 대체 이미지도 실패하면 다음 단계로
     img.src = img.getAttribute('data-fb');
     return;
   }
-  if (step <= 1) {
-    img.setAttribute('data-step', '2');
-    img.onerror = null;
-    img.src = img.getAttribute('data-ph') || '';
-  }
+  img.setAttribute('data-step', '2');
+  img.setAttribute('data-err-done', '1');
+  const ph = img.getAttribute('data-ph');
+  if (ph && img.src !== ph) img.src = ph;
+  else { img.style.visibility = 'hidden'; }             // 플레이스홀더까지 실패하면 깨진 아이콘 대신 숨김
 }
 if (typeof window !== 'undefined') window.MQF = { imgError: imgError };
 function imgHTML(src, alt, size, c, style) {
@@ -1343,6 +1359,39 @@ function buildRoster() {
     (POOL[c.tier] || (POOL[c.tier] = [])).push(c);
   });
 }
+/* ---- 로스터 검증: 216종 · 중복 id · 등급 · origin ---- */
+function validateRoster() {
+  const issues = [];
+  const ids = {};
+  let total = 0, official = 0, original = 0;
+  const byTier = {};
+  [['RAW_COOKIES', RAW_COOKIES], ['RAW_OFFICIAL_ADD', RAW_OFFICIAL_ADD], ['RAW_ORIGINALS', RAW_ORIGINALS], ['RAW_OFFICIAL_ADD2', RAW_OFFICIAL_ADD2]].forEach(function (g) {
+    const name = g[0], arr = g[1];
+    if (!Array.isArray(arr)) { issues.push(name + ' 배열 없음'); return; }
+    arr.forEach(function (r, i) {
+      total++;
+      const id = r && r[0];
+      if (!id || typeof id !== 'string') { issues.push(name + '[' + i + '] id 없음'); return; }
+      if (ids[id]) issues.push('중복 id: ' + id);
+      ids[id] = 1;
+      if (!TIERS[r[2]]) issues.push(id + ' 등급 오류: ' + r[2]);
+      else byTier[r[2]] = (byTier[r[2]] || 0) + 1;
+      if (!r[1]) issues.push(id + ' 이름 없음');
+      if (name === 'RAW_ORIGINALS') original++; else official++;
+    });
+  });
+  if (total !== 216) issues.push('원본 로스터 ' + total + '종 (216 기대)');
+  if (official !== 201) issues.push('공식 ' + official + '종 (201 기대)');
+  if (original !== 15) issues.push('오리지널 ' + original + '종 (15 기대)');
+  /* 실제로 만들어진 COOKIES 기준 origin/중복도 확인 */
+  const built = {};
+  (COOKIES || []).forEach(function (c) {
+    if (built[c.id]) issues.push('COOKIES 중복 id: ' + c.id);
+    built[c.id] = 1;
+    if (c.origin !== 'official' && c.origin !== 'original') issues.push(c.id + ' origin 오류: ' + c.origin);
+  });
+  return { ok: issues.length === 0, total: total, official: official, original: original, byTier: byTier, issues: issues };
+}
 function officialCount() { return COOKIES.filter(function (c) { return c.origin === 'official'; }).length; }
 function originalCount() { return COOKIES.filter(function (c) { return c.origin === 'original'; }).length; }
 
@@ -1371,6 +1420,7 @@ function addCardExp(id, n) {
   if (up) {
     toast('⭐ ' + (COOKIE_BY_ID[id] ? COOKIE_BY_ID[id].ko : '내 캐릭터') + ' 카드 Lv.' + c.lv + '!');
     playCue('levelup'); confetti(18);
+    if (id === state.lead) { syncCustomUnlocks(); renderMyChar(); }
   }
   save();
 }
@@ -1449,7 +1499,58 @@ function customOf() {
   if (!state.custom.hat) state.custom.hat = 'none';
   if (!state.custom.outfit) state.custom.outfit = 'none';
   if (!state.custom.bg) state.custom.bg = 'default';
+  if (!state.custom.unlocked || typeof state.custom.unlocked !== 'object') state.custom.unlocked = defaultCustom().unlocked;
   return state.custom;
+}
+function customList(kind) { return kind === 'hat' ? HATS : kind === 'outfit' ? OUTFITS : BACKGROUNDS; }
+function customItem(kind, id) {
+  const list = customList(kind);
+  for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function customUnlockedFor(kind, lv) {
+  return customList(kind).filter(function (i) { return (i.lv || 1) <= lv; }).map(function (i) { return i.id; });
+}
+/* custom.unlocked 를 대표 카드 레벨 기준 해금 목록과 항상 일치시킨다.
+   레벨 미만(잠긴) 아이템이 장착돼 있으면 기본값으로 되돌린다. */
+function syncCustomUnlocks() {
+  const cu = customOf();
+  const leadId = (state.lead && state.owned[state.lead]) ? state.lead : (Object.keys(state.owned)[0] || 'gingerbrave');
+  const lv = cardOf(leadId).lv;
+  ['hat', 'outfit', 'bg'].forEach(function (k) {
+    const allowed = customUnlockedFor(k, lv);
+    cu.unlocked[k] = allowed;
+    const cur = cu[k];
+    const item = customItem(k, cur);
+    if (!item || allowed.indexOf(cur) < 0) cu[k] = (k === 'bg' ? 'default' : 'none');
+  });
+  return cu;
+}
+/* 대표 쿠키·모자·소품·스킨·배경 변경을 5개 화면에 즉시 반영 */
+function syncCustomViews() {
+  syncCustomUnlocks();
+  renderHeader();
+  renderHome();          // 홈 대표 히어로
+  renderMyChar();        // 내 캐릭터 프리뷰
+  renderCodex();         // 도감 미니 카드
+  renderSkin();          // 스킨 탭
+  renderQuizCoach();     // 문제 풀이 코치
+  refreshOpenCookieModal();  // 카드 상세
+}
+function renderQuizCoach() {
+  const slot = $('coachArt');
+  if (!slot || !QUIZ) return;
+  const lead = leadCookie();
+  slot.innerHTML = art(lead, { size: 44, hat: true, bg: true });
+}
+let OPEN_COOKIE_ID = null;
+function refreshOpenCookieModal() {
+  if (!OPEN_COOKIE_ID) return;
+  const mask = $('mask'), box = document.querySelector('#modal .gen-prev');
+  if (!mask || !mask.classList.contains('on') || !box) return;
+  const c = COOKIE_BY_ID[OPEN_COOKIE_ID];
+  if (!c) return;
+  box.innerHTML = cardHTML(c, { reveal: false, full: true });
 }
 
 /* ---------------- 단원 · 스테이지 ---------------- */
@@ -2372,54 +2473,249 @@ function defaultState() {
 let state = defaultState();
 let MIGRATED = false;
 
+const SAVE_BACKUP_KEY = 'pikl_math_quest_v1_backup_v1';         // v1 원본을 그대로 보관 (손실 없는 승격)
+const SAVE_MALFORMED_KEY = 'pikl_math_quest_v1_backup_malformed'; // 읽지 못한 저장도 지우지 않고 보관
+let SAVE_BLOCKED = false;   // 백업 실패/손상 → SAVE_KEY 덮어쓰기 금지
+let MIGRATION = { ran: false, ok: true, backupKey: null, changes: [], reason: '', before: null, after: null };
+
+function isPlainObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
+/* 로스터(원본 216종)에 이미 있는 id인지 — 오리지널/커스텀 추가 시 충돌 방지 */
+function rawIdSet() {
+  if (!rawIdSet._s) {
+    const s = {};
+    [RAW_COOKIES, RAW_OFFICIAL_ADD, RAW_ORIGINALS, RAW_OFFICIAL_ADD2].forEach(function (arr) {
+      (arr || []).forEach(function (r) { if (r && r[0]) s[r[0]] = 1; });
+    });
+    rawIdSet._s = s;
+  }
+  return rawIdSet._s;
+}
+/* 원본 문자열을 전용 키에 백업하고, 다시 읽어 확인까지 한다. 실패하면 {ok:false} */
+function saveRawBackup(rawStr, slot) {
+  if (!rawStr) return { ok: false, key: null, error: 'empty' };
+  try {
+    let key = slot;
+    const prev = localStorage.getItem(slot);
+    if (prev !== null && prev !== rawStr) key = slot + '_' + Date.now().toString(36);  // 기존 백업은 지우지 않고 옆에 하나 더
+    localStorage.setItem(key, rawStr);
+    const back = localStorage.getItem(key);
+    return { ok: back === rawStr, key: back === rawStr ? key : null };
+  } catch (e) {
+    return { ok: false, key: null, error: String((e && e.message) || e) };
+  }
+}
+
 function save() {
   try {
+    if (SAVE_BLOCKED) {
+      try { console.warn('[math-quest] 저장 보류 — 백업에 실패했거나 저장이 손상되어 원본을 덮어쓰지 않습니다.'); } catch (e) {}
+      return false;
+    }
     state.v = SAVE_VERSION;
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-  } catch (e) {}
+    return true;
+  } catch (e) {
+    try { console.warn('[math-quest] 저장 실패', e); } catch (e2) {}
+    return false;
+  }
 }
-/* 기존 v1 저장(20문제·코인·티켓·쿠키·숙련도·스킨·하트·일일목표)을 그대로 살려서 v2로 승격 */
+
+/* 기존 v1 저장(20문제·코인·티켓·쿠키·숙련도·스킨·하트·일일목표)을 그대로 살려서 v2로 승격
+   - 빠진 하위 필드는 기본값으로 채우고, 날짜가 같으면 daily 진행을 유지한다.
+   - 무엇이 어떻게 바뀌었는지 전/후 diff를 남긴다 (MIGRATION.changes / console.info). */
 function migrateState(raw) {
+  const before = JSON.stringify(raw);
   const base = defaultState();
   const prevV = Number(raw.v) || 1;
-  Object.keys(base).forEach(function (k) { if (raw[k] === undefined) raw[k] = base[k]; });
-  if (!raw.owned || typeof raw.owned !== 'object') raw.owned = base.owned;
-  if (!raw.skins || typeof raw.skins !== 'object') raw.skins = base.skins;
-  if (!raw.equip || typeof raw.equip !== 'object') raw.equip = {};
-  if (!raw.mastery || typeof raw.mastery !== 'object') raw.mastery = {};
-  if (!Array.isArray(raw.wrong)) raw.wrong = [];
-  if (!raw.skillStats || typeof raw.skillStats !== 'object') raw.skillStats = {};
-  if (!raw.stats || typeof raw.stats !== 'object') raw.stats = base.stats;
-  if (!raw.cards || typeof raw.cards !== 'object') raw.cards = {};
-  if (!raw.custom || typeof raw.custom !== 'object') raw.custom = defaultCustom();
-  if (!raw.custom.unlocked || typeof raw.custom.unlocked !== 'object') raw.custom.unlocked = defaultCustom().unlocked;
+  const changes = [];
+  const note = function (path, from, to) {
+    if (changes.length < 80) changes.push({ path: path, from: from, to: to });
+  };
+  const keepNum = function (path, cur, dflt, min) {
+    const lo = (min === undefined) ? 0 : min;
+    if (typeof cur === 'number' && isFinite(cur) && cur >= lo) return cur;
+    const n = Number(cur);
+    const val = (cur !== '' && cur !== null && cur !== undefined && isFinite(n) && n >= lo) ? n : dflt;
+    note(path, (cur === undefined ? '(없음)' : cur), val);
+    return val;
+  };
+  const keepObj = function (path, cur) {
+    if (isPlainObj(cur)) return cur;
+    note(path, (cur === undefined ? '(없음)' : (Array.isArray(cur) ? '배열' : cur)), '{}');
+    return {};
+  };
+  const keepArr = function (path, cur) {
+    if (Array.isArray(cur)) return cur;
+    note(path, (cur === undefined ? '(없음)' : typeof cur), '[]');
+    return [];
+  };
+
+  /* --- 재화 · 레벨 --- */
+  raw.coins = keepNum('coins', raw.coins, 0);
+  raw.tickets = keepNum('tickets', raw.tickets, 0);
+  raw.xp = keepNum('xp', raw.xp, 0);
+  raw.level = Math.max(1, Math.min(30, Math.floor(keepNum('level', raw.level, 1, 1))));
+  raw.boost = keepNum('boost', raw.boost, 0);
+  raw.dup = keepNum('dup', raw.dup, 0);
+  if (typeof raw.sound !== 'boolean') { note('sound', raw.sound, true); raw.sound = true; }
+  if (typeof raw.welcome !== 'boolean') { note('welcome', raw.welcome, false); raw.welcome = false; }
+  if (typeof raw.firstGift !== 'boolean') { note('firstGift', raw.firstGift, false); raw.firstGift = false; }
+
+  /* --- 보유 쿠키 · 대표 --- */
+  raw.owned = keepObj('owned', raw.owned);
+  Object.keys(raw.owned).forEach(function (k) {
+    const n = Number(raw.owned[k]);
+    if (!isFinite(n) || n < 1) { note('owned.' + k, raw.owned[k], 1); raw.owned[k] = 1; }
+    else raw.owned[k] = Math.floor(n);
+  });
+  if (!Object.keys(raw.owned).length) { note('owned', '{}', '{gingerbrave:1}'); raw.owned = { gingerbrave: 1 }; }
+  if (typeof raw.lead !== 'string' || !raw.owned[raw.lead]) {
+    const first = Object.keys(raw.owned)[0] || 'gingerbrave';
+    note('lead', raw.lead, first);
+    raw.lead = first;
+  }
+
+  /* --- 스킨 · 장착 --- */
+  raw.skins = keepObj('skins', raw.skins);
+  if (!raw.skins.plain) { note('skins.plain', raw.skins.plain, 1); raw.skins.plain = 1; }
+  raw.equip = keepObj('equip', raw.equip);
+  Object.keys(raw.equip).forEach(function (k) {
+    if (!raw.skins[raw.equip[k]]) { note('equip.' + k, raw.equip[k], 'plain'); delete raw.equip[k]; }  // 없는 스킨은 기본으로
+  });
+
+  /* --- 학습 기록 --- */
+  raw.mastery = keepObj('mastery', raw.mastery);
+  raw.skillStats = keepObj('skillStats', raw.skillStats);
+  raw.wrong = keepArr('wrong', raw.wrong).filter(function (w) { return w && typeof w.skill === 'string' && isFinite(w.seed); });
+  raw.cards = keepObj('cards', raw.cards);
+  Object.keys(raw.cards).forEach(function (k) { if (!isPlainObj(raw.cards[k])) { note('cards.' + k, raw.cards[k], '{}'); raw.cards[k] = {}; } });
+
+  /* --- 통계 --- */
+  const hadStats = isPlainObj(raw.stats);
+  raw.stats = keepObj('stats', raw.stats);
+  ['solved', 'correct', 'stages', 'perfect'].forEach(function (k) {
+    raw.stats[k] = Math.floor(keepNum('stats.' + k, raw.stats[k], (hadStats ? 0 : 0)));
+  });
+  if (raw.stats.correct > raw.stats.solved) { note('stats.correct', raw.stats.correct, raw.stats.solved); raw.stats.correct = raw.stats.solved; }
+
+  /* --- 하트 --- */
+  raw.hearts = keepObj('hearts', raw.hearts);
+  raw.hearts.n = Math.max(0, Math.min(HEART_MAX, Math.floor(keepNum('hearts.n', raw.hearts.n, HEART_MAX))));
+  const now = Date.now();
+  let ht = keepNum('hearts.t', raw.hearts.t, now);
+  if (!ht || ht > now + 60 * 1000 || ht < Date.UTC(2000, 0, 1)) { note('hearts.t', raw.hearts.t, now); ht = now; }
+  raw.hearts.t = ht;
+
+  /* --- 일일 목표: 같은 날이면 진행 유지, 날짜가 바뀌었을 때만 초기화 --- */
+  const today = todayStr();
+  if (!isPlainObj(raw.daily)) {
+    note('daily', raw.daily, '새로 시작');
+    raw.daily = freshDaily();
+  } else if (raw.daily.date !== today) {
+    note('daily', { date: raw.daily.date, solved: raw.daily.solved, free: raw.daily.free, goalClaimed: raw.daily.goalClaimed }, '새 날로 초기화');
+    raw.daily = freshDaily();
+  } else {
+    raw.daily.date = today;
+    raw.daily.solved = Math.floor(keepNum('daily.solved', raw.daily.solved, 0));
+    raw.daily.free = Math.min(1, Math.floor(keepNum('daily.free', raw.daily.free, 0)));
+    if (typeof raw.daily.goalClaimed !== 'boolean') { note('daily.goalClaimed', raw.daily.goalClaimed, false); raw.daily.goalClaimed = false; }
+  }
+
+  /* --- 꾸미기 --- */
+  raw.custom = keepObj('custom', raw.custom);
+  if (!isPlainObj(raw.custom.unlocked)) raw.custom.unlocked = defaultCustom().unlocked;
   ['hat', 'outfit', 'bg'].forEach(function (k) {
     if (!raw.custom[k]) raw.custom[k] = (k === 'bg' ? 'default' : 'none');
     if (!Array.isArray(raw.custom.unlocked[k])) raw.custom.unlocked[k] = [raw.custom[k]];
   });
-  if (!Array.isArray(raw.generated)) raw.generated = [];
-  raw.generated = raw.generated.filter(function (g) { return g && g.id && g.ko && TIERS[g.tier]; });
-  if (!raw.audio || typeof raw.audio !== 'object') raw.audio = { bgm: false, sfx: raw.sound !== false, vol: 0.7 };
+
+  /* --- 오디오 --- */
+  if (!isPlainObj(raw.audio)) {
+    const from = raw.audio;
+    raw.audio = { bgm: false, sfx: raw.sound !== false, vol: 0.7 };
+    note('audio', (from === undefined ? '(없음)' : from), raw.audio);
+  }
   if (raw.sound === undefined) raw.sound = raw.audio.sfx !== false;
   raw.audio.sfx = raw.sound !== false;
-  if (typeof raw.audio.vol !== 'number' || raw.audio.vol < 0 || raw.audio.vol > 1) raw.audio.vol = 0.7;
+  if (typeof raw.audio.vol !== 'number' || !isFinite(raw.audio.vol) || raw.audio.vol < 0 || raw.audio.vol > 1) {
+    note('audio.vol', raw.audio.vol, 0.7);
+    raw.audio.vol = 0.7;
+  }
   raw.audio.bgm = !!raw.audio.bgm;
+
+  /* --- 직접 만든 오리지널: 형식 검사 + id 충돌/중복 제거 --- */
+  raw.generated = keepArr('generated', raw.generated).filter(function (g) {
+    return g && typeof g.id === 'string' && g.ko && TIERS[g.tier] && !rawIdSet()[g.id];
+  });
+  const seenGen = {};
+  raw.generated = raw.generated.filter(function (g) {
+    if (seenGen[g.id]) { note('generated.' + g.id, '중복', '제거'); return false; }
+    seenGen[g.id] = 1; return true;
+  });
+  Object.keys(raw.owned).forEach(function (id) {
+    if (!rawIdSet()[id] && !seenGen[id]) { note('owned.' + id, '로스터에 없는 id', '제거'); delete raw.owned[id]; }
+  });
+
   raw.v = SAVE_VERSION;
-  return { v: prevV };
+  const after = JSON.stringify(raw);
+  MIGRATION.changes = changes;
+  MIGRATION.before = before;
+  MIGRATION.after = after;
+  if (changes.length || prevV < SAVE_VERSION) {
+    try {
+      console.info('[math-quest] 저장 데이터 승격 전/후 diff (' + (before === after ? '변경 없음' : changes.length + '건') + ')',
+        { prevV: prevV, newV: SAVE_VERSION, changes: changes });
+    } catch (e) {}
+  }
+  return { prevV: prevV, changes: changes, before: before, after: after };
 }
+
 function load() {
-  let raw = null;
-  try { raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { raw = null; }
-  if (!raw || typeof raw !== 'object') return;
+  let rawStr = null, raw = null, parseErr = null;
+  try { rawStr = localStorage.getItem(SAVE_KEY); } catch (e) { rawStr = null; }
+  if (rawStr) { try { raw = JSON.parse(rawStr); } catch (e) { parseErr = e; raw = null; } }
+
+  /* 읽지 못한 저장: 지우지 않고 전용 키에 보관. 보관에 실패하면 절대 덮어쓰지 않는다. */
+  if (!isPlainObj(raw)) {
+    if (rawStr) {
+      const bk = saveRawBackup(rawStr, SAVE_MALFORMED_KEY);
+      SAVE_BLOCKED = !bk.ok;
+      MIGRATION = { ran: true, ok: bk.ok, backupKey: bk.key, changes: [], reason: 'malformed', before: rawStr, after: null };
+      try { console.error('[math-quest] 저장 데이터가 손상되었습니다. 원본 보관:', bk.key || '실패', parseErr && parseErr.message); } catch (e) {}
+      setTimeout(function () {
+        toast(bk.ok ? '⚠️ 저장 파일을 읽지 못했어요. 원본은 백업해 두었어요.' : '⚠️ 저장 파일을 읽지 못했어요. 원본을 그대로 두었어요.');
+      }, 800);
+    }
+    return;
+  }
+
+  const prevV = Number(raw.v) || 1;
+  const needMigrate = prevV < SAVE_VERSION;
+  let backup = { ok: true, key: null };
+  if (needMigrate) {
+    /* v1 → v2 승격 전에 원본 문자열을 그대로 백업. 실패하면 SAVE_KEY는 건드리지 않는다. */
+    backup = saveRawBackup(rawStr, SAVE_BACKUP_KEY);
+    if (!backup.ok) {
+      SAVE_BLOCKED = true;
+      MIGRATION = { ran: true, ok: false, backupKey: null, changes: [], reason: 'backup-failed', before: rawStr, after: null };
+      try { console.error('[math-quest] v1 백업 실패 — 저장을 덮어쓰지 않고 이번 실행은 읽기 전용으로 둡니다.'); } catch (e) {}
+      setTimeout(function () { toast('⚠️ 예전 저장 백업에 실패해서 저장을 잠시 멈췄어요. 새로고침 전까지 기록되지 않아요.'); }, 900);
+    }
+  }
+
   const info = migrateState(raw);
-  MIGRATED = info.v < SAVE_VERSION;
-  if (!raw.daily || !raw.daily.date || raw.daily.date !== todayStr()) raw.daily = freshDaily();
-  if (!raw.hearts || typeof raw.hearts.n !== 'number') raw.hearts = defaultState().hearts;
-  if (typeof raw.coins !== 'number') raw.coins = 0;
-  if (typeof raw.tickets !== 'number') raw.tickets = 0;
+  MIGRATION.prevV = prevV;
+  MIGRATION.newV = SAVE_VERSION;
+  MIGRATED = needMigrate;
+  if (needMigrate) {
+    MIGRATION.ran = true;
+    MIGRATION.ok = backup.ok && !SAVE_BLOCKED;
+    MIGRATION.backupKey = backup.key;
+  }
   state = raw;
+  syncCustomUnlocks();
   refillHearts(false);
-  if (MIGRATED) save();
+  if (MIGRATED && !SAVE_BLOCKED) save();
 }
 
 /* ---------------- 작은 도구 ---------------- */
@@ -2468,7 +2764,7 @@ const SOUND_FILES = {
   click: 'assets/sounds/click.mp3', skin: 'assets/sounds/skin-change.mp3',
   bgm: 'assets/sounds/bgm.mp3'
 };
-const AUDIO = { ctx: null, unlocked: false, fileOK: {}, bgmTimer: null, bgmAudio: null };
+const AUDIO = { ctx: null, unlocked: false, fileOK: {}, bgmTimer: null, bgmAudio: null, resumePromise: null, bgmStarting: false };
 let SOUND_MANIFEST = null;      // assets/sounds/manifest.json 의 files 배열
 function audioState() {
   if (!state.audio) state.audio = { bgm: false, sfx: state.sound !== false, vol: 0.7 };
@@ -2485,12 +2781,33 @@ function ac() {
   }
   return AUDIO.ctx;
 }
-/* 모바일 첫 터치에서 오디오 잠금 해제 */
-function unlockAudio() {
+/* AudioContext.resume()은 비동기 — 성공/실패를 모두 조용히 처리하고 같은 재시도를 겹치지 않게 한다 */
+function resumeAudio() {
   const c = ac();
-  if (!c) return;
-  if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
-  AUDIO.unlocked = true;
+  if (!c) return Promise.resolve(false);
+  if (c.state === 'running') { AUDIO.unlocked = true; return Promise.resolve(true); }
+  if (AUDIO.resumePromise) return AUDIO.resumePromise;
+  try {
+    AUDIO.resumePromise = Promise.resolve(c.resume()).then(function () {
+      AUDIO.resumePromise = null;
+      AUDIO.unlocked = (c.state === 'running');
+      return AUDIO.unlocked;
+    }).catch(function (e) {
+      AUDIO.resumePromise = null;
+      AUDIO.unlocked = false;
+      try { console.info('[math-quest] 오디오 잠금 해제 대기 중 (첫 터치 필요):', (e && e.name) || e); } catch (e2) {}
+      return false;
+    });
+    return AUDIO.resumePromise;
+  } catch (e) {
+    AUDIO.resumePromise = null;
+    return Promise.resolve(false);
+  }
+}
+/* 모바일 첫 터치/클릭에서 오디오 잠금 해제 */
+function unlockAudio() {
+  if (!ac()) return;
+  resumeAudio();
 }
 function beep(freq, dur, type, v, delay) {
   if (!audioOn()) return;
@@ -2542,19 +2859,26 @@ const CUES = {
 };
 /* assets/sounds/*.mp3 가 있으면 파일을, 없으면 신스음을 씁니다 (에러 없음) */
 function playCue(name) {
-  if (!audioOn()) return;
+  if (!audioOn()) return;          // 음소거 상태면 파일·신스 모두 재생하지 않음
   unlockAudio();
+  let fell = false;
+  const synth = function () {
+    if (fell) return;
+    fell = true;
+    const fn = CUES[name] || CUES.click;
+    try { fn(); } catch (e) {}
+  };
   if (SOUND_MANIFEST && SOUND_MANIFEST.indexOf(name + '.mp3') > -1 && SOUND_FILES[name]) {
     try {
       const a = new Audio(SOUND_FILES[name]);
       a.volume = vol();
+      a.onerror = function () { a.onerror = null; try { a.pause(); } catch (e) {} synth(); };   // 파일 실패 → 신스로
       const p = a.play();
-      if (p && p.catch) p.catch(function () {});
+      if (p && p.catch) p.catch(function () { try { a.pause(); } catch (e) {} synth(); });
       return;
-    } catch (e) {}
+    } catch (e) { /* 아래 신스로 */ }
   }
-  const fn = CUES[name] || CUES.click;
-  try { fn(); } catch (e) {}
+  synth();
 }
 function sfxOk() { playCue('correct'); }
 function sfxNo() { playCue('wrong'); }
@@ -2563,6 +2887,7 @@ function sfxWin() { playCue('clear'); }
 /* 배경음악 — 파일이 있으면 반복 재생, 없으면 잔잔한 신스 아르페지오 */
 const BGM_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46];
 function bgmBeep(freq, dur, v, delay) {
+  if (!audioState().bgm) return;    // BGM을 끄면 신스음도 즉시 멈춤
   const c = ac();
   if (!c) return;
   try {
@@ -2576,19 +2901,8 @@ function bgmBeep(freq, dur, v, delay) {
     o.start(t0); o.stop(t0 + dur + 0.05);
   } catch (e) {}
 }
-function startBgm() {
-  if (AUDIO.bgmTimer || AUDIO.bgmAudio) return;
-  unlockAudio();
-  if (SOUND_MANIFEST && SOUND_MANIFEST.indexOf('bgm.mp3') > -1) {
-    try {
-      AUDIO.bgmAudio = new Audio(SOUND_FILES.bgm);
-      AUDIO.bgmAudio.loop = true;
-      AUDIO.bgmAudio.volume = vol() * 0.6;
-      const p = AUDIO.bgmAudio.play();
-      if (p && p.catch) p.catch(function () {});
-      return;
-    } catch (e) { AUDIO.bgmAudio = null; }
-  }
+function bgmSynthLoop() {
+  if (AUDIO.bgmTimer || !audioState().bgm) return;
   let i = 0;
   AUDIO.bgmTimer = setInterval(function () {
     if (!audioState().bgm) return;
@@ -2598,9 +2912,54 @@ function startBgm() {
     i++;
   }, 460);
 }
-function stopBgm() {
+/* 탭 전환·visibilitychange·unload에서 겹쳐 호출돼도 타이머/오디오가 하나만 남게 한다 */
+function startBgm() {
+  if (!audioState().bgm) return;
+  if (AUDIO.bgmTimer) return;                       // 이미 신스 루프가 돌고 있음
+  if (AUDIO.bgmAudio) {                             // 파일 BGM이 있으면 재개만
+    try {
+      const p = AUDIO.bgmAudio.play();
+      if (p && p.catch) p.catch(function () { AUDIO.bgmAudio = null; bgmSynthLoop(); });
+    } catch (e) { AUDIO.bgmAudio = null; bgmSynthLoop(); }
+    return;
+  }
+  if (AUDIO.bgmStarting) return;                    // 시작 중복 방지
+  AUDIO.bgmStarting = true;
+  unlockAudio();
+  if (SOUND_MANIFEST && SOUND_MANIFEST.indexOf('bgm.mp3') > -1) {
+    try {
+      const a = new Audio(SOUND_FILES.bgm);
+      a.loop = true;
+      a.volume = vol() * 0.6;
+      a.onerror = function () {
+        a.onerror = null;
+        try { a.pause(); } catch (e) {}
+        if (AUDIO.bgmAudio === a) AUDIO.bgmAudio = null;
+        AUDIO.bgmStarting = false;
+        bgmSynthLoop();                              // 파일 실패 → 신스 BGM
+      };
+      AUDIO.bgmAudio = a;
+      const p = a.play();
+      if (p && p.catch) p.catch(function () {
+        if (AUDIO.bgmAudio === a) AUDIO.bgmAudio = null;
+        try { a.pause(); } catch (e) {}
+        bgmSynthLoop();
+      });
+      AUDIO.bgmStarting = false;
+      return;
+    } catch (e) { AUDIO.bgmAudio = null; }
+  }
+  AUDIO.bgmStarting = false;
+  bgmSynthLoop();
+}
+function pauseBgm() {
   if (AUDIO.bgmTimer) { clearInterval(AUDIO.bgmTimer); AUDIO.bgmTimer = null; }
-  if (AUDIO.bgmAudio) { try { AUDIO.bgmAudio.pause(); } catch (e) {} AUDIO.bgmAudio = null; }
+  if (AUDIO.bgmAudio) { try { AUDIO.bgmAudio.pause(); } catch (e) {} }
+}
+function stopBgm() {
+  AUDIO.bgmStarting = false;
+  pauseBgm();
+  AUDIO.bgmAudio = null;
 }
 function setBgm(on) {
   audioState().bgm = !!on;
@@ -2618,7 +2977,9 @@ function setSfx(on) {
 function setVol(v) {
   audioState().vol = Math.max(0, Math.min(1, v));
   save();
-  $('volTxt').textContent = Math.round(audioState().vol * 100) + '%';
+  if (AUDIO.bgmAudio) { try { AUDIO.bgmAudio.volume = vol() * 0.6; } catch (e) {} }   // 재생 중인 BGM에 즉시 반영
+  const txt = $('volTxt');
+  if (txt) txt.textContent = Math.round(audioState().vol * 100) + '%';
 }
 
 /* ---------------- 레벨/재화 ---------------- */
@@ -2678,10 +3039,10 @@ function art(c, opts) {
   const skin = SKIN_BY_ID[opts.skin || skinOf(c.id)] || SKIN_BY_ID.plain;
   const src = (opts.full && c.full) ? c.full : c.head;
   const badge = (!opts.noBadge && SKIN_BADGE[skin.id]) ? '<span class="sk-badge">' + SKIN_BADGE[skin.id] + '</span>' : '';
-  let overlay = skin.img ? '<img class="sk-overlay sk-overlay-img" src="' + skin.img + '" alt="" onerror="this.remove()">' : '';
+  let overlay = skin.img ? '<img class="sk-overlay sk-overlay-img" src="' + skin.img + '" alt="" onerror="this.onerror=null;this.remove()">' : '';
   /* manifest에 cookie_001-skin-winter.png 가 등록된 쿠키는 산타 스킨에서 그 그림을 겹쳐 그려요 */
   if (skin.id === 'santa' && ASSET_MAP[c.id] && ASSET_MAP[c.id].skinWinter) {
-    overlay += '<img class="sk-overlay sk-overlay-img" src="' + ASSET_MAP[c.id].skinWinter + '" alt="" onerror="this.remove()">';
+    overlay += '<img class="sk-overlay sk-overlay-img" src="' + ASSET_MAP[c.id].skinWinter + '" alt="" onerror="this.onerror=null;this.remove()">';
   }
   var extra = '';
   if (opts.hat) {
@@ -2697,7 +3058,12 @@ function art(c, opts) {
         'px;z-index:5;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))" aria-hidden="true">' + o.emoji + '</span>';
     }
   }
-  return '<span class="sk-frame ' + skin.cls + '" style="width:' + size + 'px;height:' + size + 'px">' +
+  let cbg = '';
+  if (opts.bg) {
+    const b0 = BG_BY_ID[(state.custom || {}).bg];
+    cbg = ' ' + ((b0 && b0.cls) ? b0.cls.replace('bg-', 'cbg-') : 'cbg-default');
+  }
+  return '<span class="sk-frame ' + skin.cls + cbg + '" style="width:' + size + 'px;height:' + size + 'px">' +
     imgHTML(src, c.ko, size, c, 'width:auto;height:auto;max-width:' + size + 'px;max-height:' + size + 'px;object-fit:contain;position:relative;z-index:2') +
     badge + extra + overlay + '</span>';
 }
@@ -2751,12 +3117,16 @@ function miniCardHTML(c) {
   const T = TIERS[c.tier] || TIERS.common;
   const card = cardOf(c.id);
   const mm = c.metaInfo || metaFor(c);
+  const cuM = state.custom || {};
+  const isLeadM = (c.id === state.lead);
+  const hatM = (isLeadM && HAT_BY_ID[cuM.hat] && cuM.hat !== 'none') ? '<span class="mc-hat">' + HAT_BY_ID[cuM.hat].emoji + '</span>' : '';
+  const outM = (isLeadM && OUTFIT_BY_ID[cuM.outfit] && cuM.outfit !== 'none') ? '<span class="mc-out">' + OUTFIT_BY_ID[cuM.outfit].emoji + '</span>' : '';
   const EL_BG2 = { '불': 'bg-peach', '물': 'bg-mint', '바람': 'bg-mint', '땅': 'bg-peach', '빛': 'bg-gold', '어둠': 'bg-night', '얼음': 'bg-night', '풀': 'bg-mint', '독': 'bg-abyss', '번개': 'bg-gold', '별': 'bg-night', '달': 'bg-night' };
   const bg = (c.id === state.lead && BG_BY_ID[(state.custom || {}).bg] && BG_BY_ID[state.custom.bg].cls)
     ? BG_BY_ID[state.custom.bg].cls : (c.tier === 'beast' ? 'bg-abyss' : (EL_BG2[mm.el] || ''));
   return '<button class="mcard t-' + c.tier + (state.lead === c.id ? ' lead' : '') + '" data-cookie="' + c.id + '">' +
     (state.owned[c.id] > 1 ? '<span class="cnt">×' + state.owned[c.id] + '</span>' : '') +
-    '<span class="mc-art ' + bg + '">' + art(c, { size: 62, skin: skinOf(c.id) }) + '</span>' +
+    '<span class="mc-art ' + bg + '">' + art(c, { size: 62, skin: skinOf(c.id) }) + hatM + outM + '</span>' +
     '<span class="mc-n">' + esc(c.ko.replace(' 쿠키', '')) + '</span>' +
     '<span class="mc-b"><span class="mc-r">' + T.en + '</span><span class="mc-lv">Lv.' + card.lv + '</span></span>' +
     '<span class="mc-stars">' + ('★'.repeat(card.stars) || '·') + '</span></button>';
@@ -2814,7 +3184,7 @@ function renderHome() {
   const hearts = heartsNow();
   $('heroBox').innerHTML =
     '<div class="hero-in">' +
-      '<div class="hero-art">' + art(c, { size: 108, full: true, hat: true }) + '</div>' +
+      '<div class="hero-art">' + art(c, { size: 108, full: true, hat: true, bg: true }) + '</div>' +
       '<div class="hero-meta">' +
         '<div class="hero-name">' + esc(c.ko) + ' ' + tierChip(c.tier) + '</div>' +
         '<div style="font-size:11px;font-weight:800;color:var(--ink2);margin-top:2px">대표 쿠키 · ' +
@@ -2940,32 +3310,56 @@ function renderGacha() {
   $('packHint').textContent = (PACK_BY_ID[SEL_PACK] || {}).name + ' 선택됨';
 }
 function rollTier(rates) {
+  if (!rates) return null;
   const r = Math.random() * 100;
   let acc = 0;
   for (let i = 0; i < TIER_ORDER.length; i++) {
     const t = TIER_ORDER[i];
-    if (!rates[t]) continue;
+    if (!rates[t] || rates[t] <= 0) continue;
     acc += rates[t];
     if (r < acc) return t;
   }
-  return TIER_ORDER.filter(function (t) { return rates[t]; })[0];
+  return TIER_ORDER.filter(function (t) { return rates[t] > 0; })[0] || null;
 }
 function pickCookie(tier) {
   const pool = POOL[tier];
-  return pool[Math.floor(Math.random() * pool.length)];
+  if (!pool || !pool.length) {
+    try { console.error('[math-quest] 빈 가챠 풀 — 등급:', tier); } catch (e) {}
+    return null;
+  }
+  const c = pool[Math.floor(Math.random() * pool.length)];
+  if (!c || !c.id || !TIERS[c.tier]) {
+    try { console.error('[math-quest] 잘못된 쿠키 데이터 — 등급:', tier, c); } catch (e) {}
+    return null;
+  }
+  return c;
 }
 function doPull(packId, n, free) {
   const pack = PACK_BY_ID[packId];
+  if (!pack) { toast('오븐을 찾을 수 없어요. 다시 골라 주세요.'); return; }
+  /* 뽑기 전 점검: 확률표·풀이 비어 있으면 티켓을 쓰지 않고 깔끔하게 중단 */
+  const chk = verifyRates();
+  const row = chk.rows.filter(function (r) { return r.id === packId; })[0];
+  if (!row || !row.ok) {
+    try { console.error('[math-quest] 뽑기 중단 — 점검 실패:', packId, row && row.issues); } catch (e) {}
+    toast('⚠️ 이 오븐은 아직 준비 중이에요. 다른 오븐을 골라 주세요!');
+    return;
+  }
   playCue('gacha');
   if (!free) {
     if (state.tickets < n) { toast('🎟️ 티켓이 부족해요. 상점에서 살 수 있어요!'); setTab('shop'); return; }
     state.tickets -= n;
   }
   const results = [];
+  let skipped = 0;
   for (let i = 0; i < n; i++) {
     let tier = rollTier(pack.rates);
-    if (n >= 5 && i === n - 1 && TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf('epic')) tier = 'epic';
+    if (n >= 5 && i === n - 1 && TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf('epic')) {
+      const up = TIER_ORDER.slice(TIER_ORDER.indexOf('epic')).filter(function (t) { return POOL[t] && POOL[t].length; });
+      if (up.length) tier = up[0];
+    }
     const c = pickCookie(tier);
+    if (!c) { skipped++; continue; }
     const isNew = !state.owned[c.id];
     let coins = 0, ticket = 0;
     if (isNew) { state.owned[c.id] = 1; }
@@ -2978,6 +3372,15 @@ function doPull(packId, n, free) {
       if (state.dup % 3 === 0) { state.tickets += 1; ticket = 1; }
     }
     results.push({ c: c, isNew: isNew, coins: coins, ticket: ticket });
+  }
+  if (skipped) {
+    if (!free) state.tickets += skipped;           // 뽑지 못한 횟수는 티켓으로 돌려줌
+    try { console.warn('[math-quest] 빈 풀로 ' + skipped + '회를 건너뛰었습니다.'); } catch (e) {}
+  }
+  if (!results.length) {
+    save(); renderHeader(); renderGacha();
+    toast('⚠️ 지금은 뽑을 수 있는 쿠키가 없어요. 잠시 후 다시 시도해 주세요.');
+    return;
   }
   if (free) state.daily.free = 1;
   save();
@@ -3090,32 +3493,38 @@ function buy(id) {
     state.coins -= 1200; state.tickets += 5; save(); renderHeader(); renderShop();
     toast('🎟️ 티켓 5장을 받았어요!'); sfxWin(); return;
   }
-  if (id === 'ancient5') {
-    if (state.coins < 1400) return toast('코인이 부족해요. ');
-    state.coins -= 1400; save(); renderHeader();
-    const pack = PACK_BY_ID.ancient;
-    const results = [];
-    for (let i = 0; i < 5; i++) {
-      let tier = rollTier(pack.rates);
-      if (i === 4 && TIER_ORDER.indexOf(tier) < 3) tier = 'epic';
-      results.push(applyPull(pickCookie(tier)));
-    }
-    save(); renderHeader(); showPullResult(results, pack); return;
+  if (id === 'ancient5') { return pullShopPack('ancient', 1400); }
+  if (id === 'dark5') { return pullShopPack('dark', 1800); }
+}
+/* 상점 5연권도 뽑기와 같은 안전 점검을 거친다 (빈 풀이면 코인을 쓰지 않음) */
+function pullShopPack(packId, price) {
+  const pack = PACK_BY_ID[packId];
+  const row = verifyRates().rows.filter(function (r) { return r.id === packId; })[0];
+  if (!pack || !row || !row.ok) {
+    try { console.error('[math-quest] 상점 뽑기 중단 — 점검 실패:', packId, row && row.issues); } catch (e) {}
+    toast('⚠️ 이 카드팩은 아직 준비 중이에요. 잠시 후 다시 시도해 주세요!');
+    return;
   }
-  if (id === 'dark5') {
-    if (state.coins < 1800) return toast('코인이 부족해요.');
-    state.coins -= 1800; save(); renderHeader();
-    const pack = PACK_BY_ID.dark;
-    const results = [];
-    for (let i = 0; i < 5; i++) {
-      let tier = rollTier(pack.rates);
-      if (i === 4 && TIER_ORDER.indexOf(tier) < 3) tier = 'epic';
-      results.push(applyPull(pickCookie(tier)));
+  if (state.coins < price) return toast('코인이 부족해요.');
+  state.coins -= price; save(); renderHeader();
+  const results = [];
+  for (let i = 0; i < 5; i++) {
+    let tier = rollTier(pack.rates);
+    if (i === 4 && TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf('epic')) {
+      const up = TIER_ORDER.slice(TIER_ORDER.indexOf('epic')).filter(function (t) { return POOL[t] && POOL[t].length; });
+      if (up.length) tier = up[0];
     }
-    save(); renderHeader(); showPullResult(results, pack); return;
+    const one = applyPull(pickCookie(tier));
+    if (one) results.push(one);
   }
+  if (!results.length) { state.coins += price; save(); renderHeader(); toast('⚠️ 뽑을 수 있는 쿠키가 없어 코인을 돌려드렸어요.'); return; }
+  save(); renderHeader(); showPullResult(results, pack);
 }
 function applyPull(c) {
+  if (!c || !c.id || !TIERS[c.tier]) {
+    try { console.error('[math-quest] 잘못된 쿠키 결과 — 건너뜀:', c); } catch (e) {}
+    return null;
+  }
   const isNew = !state.owned[c.id];
   let coins = 0, ticket = 0;
   if (isNew) state.owned[c.id] = 1;
@@ -3188,6 +3597,7 @@ function renderCodex() {
 function openCookie(id) {
   const c = COOKIE_BY_ID[id];
   if (!c) return;
+  OPEN_COOKIE_ID = id;
   const n = state.owned[id] || 0;
   if (!n) { toast('아직 만나지 못한 쿠키예요. 뽑기로 만나 보자!'); return; }
   const m = c.metaInfo || metaFor(c);
@@ -3274,6 +3684,7 @@ function saveGenerated(gid) {
   if (!g) return;
   if (state.generated.length >= GEN_MAX) { toast('생성기는 ' + GEN_MAX + '마리까지예요.'); return; }
   if (state.generated.some(function (x) { return x.id === gid; })) { toast('이미 등록했어요.'); return; }
+  if (rawIdSet()[gid] || COOKIE_BY_ID[gid]) { toast('같은 ID의 쿠키가 이미 있어요. 다시 뽑아 주세요.'); return; }
   if (state.coins < GEN_COST) { toast('🍬 코인이 부족해요. 문제를 더 풀어 볼까요?'); return; }
   state.coins -= GEN_COST;
   state.generated.push(g);
@@ -3366,15 +3777,23 @@ function applyCustom(kind, id) {
     sfxNo();
     return;
   }
+  /* 해금 목록과 어긋나면 장착 금지 (구매·해금 전 아이템) */
+  const unlocked = (cu.unlocked && cu.unlocked[kind]) || customUnlockedFor(kind, card.lv);
+  if (unlocked.indexOf(id) < 0) {
+    toast('🔒 아직 열리지 않았어요. 대표 카드를 Lv.' + (item.lv || 1) + '까지 올려 주세요!');
+    sfxNo();
+    return;
+  }
   if (kind === 'hat') cu.hat = id;
   if (kind === 'outfit') cu.outfit = id;
   if (kind === 'bg') cu.bg = id;
   save();
-  renderMyChar(); renderHome(); renderCodex();
+  syncCustomViews();
   playCue('skin');
   toast((item.emoji && item.emoji !== '—' ? item.emoji + ' ' : '🎨 ') + item.name + ' 적용!');
 }
 function renderMyChar() {
+  syncCustomUnlocks();
   const cu = customOf();
   const lead = leadCookie();
   const card = cardOf(lead.id);
@@ -3543,7 +3962,7 @@ function renderQ() {
     '</div>' +
     '<div class="opts" id="optWrap">' + optsHtml + '</div>' +
     '<div id="hintSlot"></div>' +
-    '<div class="coach" id="coachBox">' + art(lead, { size: 44, hat: true }) + '<div><div class="c-n">' + esc(lead.ko) + ' 코치</div>' +
+    '<div class="coach" id="coachBox"><span id="coachArt">' + art(lead, { size: 44, hat: true, bg: true }) + '</span><div><div class="c-n">' + esc(lead.ko) + ' 코치</div>' +
       '<div class="c-t" id="coachTxt">천천히 읽고 골라 봐. 틀려도 괜찮아!</div></div></div>' +
     '<div style="height:2px"></div>';
   $('qFoot').innerHTML =
@@ -3804,7 +4223,7 @@ function openModal(html) {
   $('modal').innerHTML = html;
   $('mask').classList.add('on');
 }
-function closeModal() { $('mask').classList.remove('on'); }
+function closeModal() { $('mask').classList.remove('on'); OPEN_COOKIE_ID = null; }
 
 /* ---------------- 탭 ---------------- */
 let TAB = 'home';
@@ -3828,7 +4247,7 @@ function setLead(id) {
   cardOf(id);
   save();
   closeModal();
-  renderHeader(); renderHome(); renderCodex(); renderMyChar(); renderSkin();
+  syncCustomViews();
   playCue('skin');
   toast('⭐ 대표 쿠키를 ' + COOKIE_BY_ID[id].ko + '(으)로 바꿨어요!');
 }
@@ -3837,7 +4256,7 @@ function wearSkinForLead(sid) {
   if (!SKIN_BY_ID[sid]) return;
   state.equip[lead.id] = sid;
   save();
-  renderHeader(); renderHome(); renderMyChar(); renderSkin(); renderCodex();
+  syncCustomViews();
   playCue('skin');
   toast('👗 ' + SKIN_BY_ID[sid].name + ' 착용!');
 }
@@ -3851,14 +4270,35 @@ function mcSkinTap(sid) {
   state.skins[sid] = 1;
   state.equip[lead.id] = sid;
   save();
-  renderHeader(); renderMyChar(); renderSkin(); renderShop(); renderCodex(); renderHome();
+  renderShop();
+  syncCustomViews();
   confetti(14); playCue('skin');
   toast('👗 ' + s.name + ' 샀어요! 바로 입혔어요.');
 }
 function ratesSum(rates) { return TIER_ORDER.reduce(function (s, t) { return s + (rates[t] || 0); }, 0); }
+function rateIssues(rates) {
+  const issues = [];
+  if (!isPlainObj(rates)) { issues.push('rates 없음'); return issues; }
+  Object.keys(rates).forEach(function (t) {
+    if (TIER_ORDER.indexOf(t) < 0) issues.push('알 수 없는 등급: ' + t);
+    else if (typeof rates[t] !== 'number' || !isFinite(rates[t])) issues.push(t + ' 확률이 숫자가 아님');
+    else if (rates[t] < 0) issues.push(t + ' 확률이 음수');
+  });
+  TIER_ORDER.forEach(function (t) {
+    const v = rates[t];
+    if (typeof v === 'number' && v > 0 && !(POOL[t] && POOL[t].length)) issues.push(t + ' 풀이 비어 있음');
+  });
+  return issues;
+}
+/* 모든 오븐: rates 존재 · 0 이상 · 합계 100 · 확률>0 등급의 풀이 비어 있지 않은지 */
 function verifyRates() {
-  const rows = PACKS.map(function (p) { return { id: p.id, name: p.name, sum: ratesSum(p.rates) }; });
-  const bad = rows.filter(function (r) { return Math.abs(r.sum - 100) > 1e-9; });
+  const rows = PACKS.map(function (p) {
+    const issues = rateIssues(p.rates);
+    const sum = ratesSum(p.rates || {});
+    if (isPlainObj(p.rates) && Math.abs(sum - 100) > 1e-9) issues.push('합계 ' + sum + '%');
+    return { id: p.id, name: p.name, sum: sum, issues: issues, ok: issues.length === 0 };
+  });
+  const bad = rows.filter(function (r) { return !r.ok; });
   return { ok: bad.length === 0, rows: rows, bad: bad };
 }
 function openRates() {
@@ -3890,6 +4330,12 @@ function bindEvents() {
   ['pointerdown', 'touchstart', 'keydown'].forEach(function (evName) {
     document.addEventListener(evName, function () { unlockAudio(); }, { passive: true });
   });
+  /* 탭을 벗어나면 BGM을 멈추고, 돌아오면 하나만 다시 켠다 (중복 타이머 방지) */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) pauseBgm();
+    else if (audioState().bgm) startBgm();
+  });
+  window.addEventListener('pagehide', function () { stopBgm(); });
 
   document.addEventListener('click', function (ev) {
     const t = ev.target;
@@ -3953,16 +4399,17 @@ function bindEvents() {
     const wear = hit('[data-wear]');
     if (wear) {
       const p = wear.getAttribute('data-wear').split('|');
+      if (!state.skins[p[1]]) { toast('🔒 아직 보유하지 않은 스킨이에요.'); return; }
       state.equip[p[0]] = p[1]; save(); closeModal();
-      renderHome(); renderMyChar();
-      renderSkin(); renderCodex();
+      syncCustomViews();
       toast('👗 ' + SKIN_BY_ID[p[1]].name + ' 착용!'); playCue('skin'); return;
     }
 
     const equip = hit('[data-equip]');
     if (equip) {
       const sid = equip.getAttribute('data-equip');
-      state.equip[state.lead] = sid; save(); renderSkin(); renderHome(); renderMyChar(); renderCodex();
+      if (!state.skins[sid]) { toast('🔒 아직 보유하지 않은 스킨이에요.'); return; }
+      state.equip[state.lead] = sid; save(); syncCustomViews();
       toast('👗 ' + SKIN_BY_ID[sid].name + ' 착용!'); playCue('skin'); return;
     }
 
@@ -4078,8 +4525,9 @@ function loadManifests() {
         if (!j || !Array.isArray(j.characters)) return;
         let changed = false;
         j.characters.forEach(function (ch) {
-          if (!ch || !ch.id) return;
-          ASSET_MAP[ch.id] = { head: ch.head || '', full: ch.full || '', skinWinter: ch.skinWinter || '', bg: ch.bg || '' };
+          if (!ch || !ch.id || typeof ch.id !== 'string') return;
+          const str = function (v) { return (typeof v === 'string' && v.length < 300 && /^[^\s"'<>:\\]+\.(png|webp|jpe?g|gif|svg)(\?[^\s"'<>]*)?$/i.test(v)) ? v : ''; };
+          ASSET_MAP[ch.id] = { head: str(ch.head), full: str(ch.full), skinWinter: str(ch.skinWinter), bg: str(ch.bg) };
           changed = true;
         });
         if (changed) {
@@ -4111,10 +4559,16 @@ function init() {
   renderSkin();
   renderMyChar();
   loadManifests();
-  /* 확률 런타임 점검 */
+  /* 로스터 · 확률 런타임 점검 */
+  const rosterCheck = validateRoster();
+  if (!rosterCheck.ok) {
+    try { console.warn('[math-quest] 쿠키 로스터 점검 실패:', rosterCheck.issues); } catch (e) {}
+  } else {
+    try { console.info('[math-quest] 쿠키 로스터 OK — ' + rosterCheck.total + '종 (공식 ' + rosterCheck.official + ' · 오리지널 ' + rosterCheck.original + ')'); } catch (e) {}
+  }
   const rateCheck = verifyRates();
   if (!rateCheck.ok) {
-    try { console.warn('[math-quest] 뽑기 확률 합계 오류:', rateCheck.bad); } catch (e) {}
+    try { console.warn('[math-quest] 뽑기 확률/풀 점검 오류:', rateCheck.bad); } catch (e) {}
   }
   if (MIGRATED) {
     setTimeout(function () { toast('💾 예전 저장 데이터를 그대로 이어받았어요 (코인·티켓·쿠키 유지)'); }, 900);
@@ -4144,6 +4598,12 @@ function init() {
     TIERS: TIERS, TIER_ORDER: TIER_ORDER, SKINS: SKINS, verifyRates: verifyRates, ratesSum: ratesSum,
     cardHTML: cardHTML, cardOf: cardOf, cookieStats: cookieStats, addCardExp: addCardExp,
     buildRoster: buildRoster, genOriginal: genOriginal, metaFor: metaFor,
+    validateRoster: validateRoster, get migration() { return MIGRATION; }, setLead: setLead,
+    applyCustom: applyCustom, syncCustomViews: syncCustomViews, syncCustomUnlocks: syncCustomUnlocks,
+    customOf: customOf, HATS: HATS, OUTFITS: OUTFITS, BACKGROUNDS: BACKGROUNDS, SKIN_BY_ID: SKIN_BY_ID,
+    startBgm: startBgm, stopBgm: stopBgm, pauseBgm: pauseBgm, setVol: setVol,
+    rawIdSet: rawIdSet, saveGenerated: saveGenerated, applyPull: applyPull, buy: buy,
+    get GEN_PENDING() { return GEN_PENDING; },
     playCue: playCue, audio: AUDIO, setSfx: setSfx, setBgm: setBgm,
     nextStageOf: nextStageOf, openRates: openRates,
     setState: function (s) {
