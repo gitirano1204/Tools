@@ -1168,9 +1168,60 @@
     .sp-diff { font-size: 20px; font-weight: 900; letter-spacing: 2px; margin-top: 2px; }
     .sp-diff .ok { color: #065f46; }
     .sp-diff .no { color: #dc2626; background: #fee2e2; border-radius: 4px; text-decoration: underline wavy #dc2626; }
+    .sp-diff .no.extra { color: #b91c1c; background: #fecaca; text-decoration: line-through wavy #b91c1c; }
+    .sp-diff-sum { font-size: 11.5px; font-weight: 800; color: #9a3412; margin-top: 4px; }
     .sp-typed { font-size: 12.5px; font-weight: 800; color: #7f1d1d; margin-top: 4px; }
+    /* ===== 읽지 못한 세이브 경고 ===== */
+    .save-warn { border: 2px solid #fecaca; border-bottom-width: 5px; background: #fef2f2; color: #7f1d1d; border-radius: 16px; padding: 12px 13px; margin-bottom: 12px; }
+    .save-warn .sw-t { font-weight: 900; font-size: 13.5px; }
+    .save-warn .sw-s { font-size: 12px; font-weight: 700; line-height: 1.45; margin: 4px 0 9px; }
 
     .boost-note { margin-top: 8px; font-size: 12px; font-weight: 800; color: #0e7490; text-align: center; }
+
+    /* ===== 📱 모바일 390px 이하 미세 조정 (가로 스크롤·버튼 잘림 방지) ===== */
+    @media (max-width: 420px) {
+      main { padding: 12px 12px 26px; }
+      header.topbar { padding: 9px 10px; }
+      .brand { font-size: 13px; }
+      .hud-card { padding: 11px 11px; }
+      .hud-grid { gap: 5px; }
+      .tile { padding: 7px 3px; }
+      .tile-k { font-size: 11px; letter-spacing: -0.3px; }
+      .tile-v { font-size: 14px; }
+      .tile-v small { font-size: 11px; }
+      .tabs { gap: 4px; }
+      .tab-btn { padding: 9px 2px; font-size: 11px; letter-spacing: -0.3px; }
+      .setting-chip { padding: 9px 5px; font-size: 11.5px; }
+      .settings-card { padding: 11px 10px; }
+      .goal-chips { gap: 4px; }
+      .goal-chip { padding: 7px 1px; font-size: 11px; }
+      .goal-chip b { font-size: 13px; }
+      .sc-row { gap: 4px; }
+      .sc-btn { min-width: 0; flex: 1 1 30%; padding: 9px 3px; font-size: 11.5px; letter-spacing: -0.2px; }
+      .rp-cell { padding: 8px 8px; }
+      .rp-cell .k { font-size: 11px; letter-spacing: -0.2px; }
+      .rp-cell .v { font-size: 18px; }
+      .rp-cell .v small { font-size: 11px; }
+      .modal-card { padding: 12px; border-radius: 16px; max-width: 100%; }
+      .modal { padding: 8px; }
+      .sp-diff { font-size: 18px; letter-spacing: 1px; }
+      .sp-diff-wrap { padding: 8px 9px; }
+      .tile-btn { min-width: 33px; height: 40px; font-size: 17px; }
+      .tile-slot { min-width: 27px; height: 38px; font-size: 17px; }
+      .q-word { font-size: 30px; }
+      .opt-btn { padding: 12px 12px; font-size: 15px; }
+      .hud-coach { padding: 5px 7px; font-size: 11px; }
+      .rp-sec span { font-size: 11px; }
+    }
+    @media (max-width: 360px) {
+      main { padding: 10px 9px 24px; }
+      .hud-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tile-k { font-size: 10.5px; }
+      .tab-btn { font-size: 10.5px; }
+      .sc-btn { flex: 1 1 44%; }
+      .goal-chip b { font-size: 12px; }
+      .rp-cell .v { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -1190,6 +1241,7 @@
   </header>
 
   <main id="screenHome">
+    <div id="saveWarn"></div>
     <div id="partnerStrip"></div>
     <div id="hud"></div>
     <div id="reviewBoard"></div>
@@ -2244,8 +2296,9 @@ const ALL_WORDS = STAGES.flatMap(s => s.words.map(w => ({ ...w, stageId: s.id, l
 const ELEM_WORDS = STAGES.filter(s => s.gentle).flatMap(s => s.words.map(w => ({ ...w, stageId: s.id })));   /* 초등 163단어 */
 const WORD_BY_ID = {};
 ALL_WORDS.forEach(w => { if (!WORD_BY_ID[w.id]) WORD_BY_ID[w.id] = w; });
-const STORAGE_KEY = 'pikl_eng_quest_v1';
+const STORAGE_KEY = 'pikl_eng_quest_v1';   /* ⚠️ 절대 변경 금지 — 기존 세이브 호환의 기준 */
 const SCHEMA_VERSION = 2;           /* V2.1 학습 시스템(날짜별 복습·리포트·백업) */
+const CORRUPT_BACKUP_KEY = 'pikl_eng_quest_v1_corrupt';   /* 읽지 못한 원본 보관용 — 기본값 덮어쓰기 방지 */
 const AUTO_NEXT_MS = 3000;          /* 정답일 때만 3초 뒤 자동 넘김 (오답은 수동) */
 const DAILY_GOAL_DEFAULT = 10;      /* 새 사용자 기본 목표 */
 const DAILY_GOAL_OPTIONS = [5, 10, 15, 20];
@@ -2315,6 +2368,15 @@ const LEVELS = [
 ];
 
 /* ---------- 상태 저장 (기존 v1 데이터 하위 호환) ---------- */
+/* 세이브를 읽지 못한 경우(JSON 손상·구조 이상·마이그레이션 예외)에는
+   기본 상태로 localStorage를 덮어쓰지 않는다. 메모리에서만 안전하게 동작하고,
+   원본 문자열은 CORRUPT_BACKUP_KEY에 그대로 보관해 복원 경로를 남긴다. */
+let stateLoadIssue = null;   /* null | 'parse' | 'shape' | 'migrate' */
+function markLoadIssue(kind, rawText, base) {
+  stateLoadIssue = kind;
+  try { if (rawText) localStorage.setItem(CORRUPT_BACKUP_KEY, rawText); } catch (e) {}
+  return base;
+}
 function defaultState() {
   return {
     xp: 0, hearts: 5, stars: {}, cards: [], wrongIds: [], unlockAll: false, soundOn: true,
@@ -2338,13 +2400,32 @@ function defaultState() {
 }
 function loadState() {
   const base = defaultState();
+  let rawText = null;
+  try { rawText = localStorage.getItem(STORAGE_KEY); } catch (e) { rawText = null; }
+  if (rawText === null || rawText === '') return base;      /* 첫 실행 — 저장된 기록 없음 */
   let raw = null;
-  try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { raw = null; }
-  if (!raw || typeof raw !== 'object') return base;
+  try { raw = JSON.parse(rawText); } catch (e) { return markLoadIssue('parse', rawText, base); }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return markLoadIssue('shape', rawText, base);
   const s = Object.assign({}, base, raw);
-  s.stars = Object.assign({}, raw.stars || {});
-  s.cards = Array.isArray(raw.cards) ? raw.cards.slice() : [];
-  s.wrongIds = Array.isArray(raw.wrongIds) ? raw.wrongIds.slice() : [];
+  /* 별점: 0~3 정수만 유효, 나머지는 기존 값을 지우지 않고 0으로 정규화 */
+  s.stars = {};
+  if (raw.stars && typeof raw.stars === 'object' && !Array.isArray(raw.stars)) {
+    Object.keys(raw.stars).forEach(function (k) {
+      const v = raw.stars[k];
+      if (k && typeof v === 'number' && isFinite(v) && v >= 0) s.stars[k] = Math.min(3, Math.floor(v));
+    });
+  }
+  /* 카드: 문자열만, 중복 제거 (모르는 카드 id도 보존 — 기존 기록 보호) */
+  s.cards = (Array.isArray(raw.cards) ? raw.cards : []).filter(function (x, i, a) {
+    return typeof x === 'string' && x && a.indexOf(x) === i;
+  });
+  /* 오답 목록: 문자열만, 중복 제거. 존재하는 단어가 아니어도 지우지 않고 보관한다 */
+  s.wrongIds = (Array.isArray(raw.wrongIds) ? raw.wrongIds : []).filter(function (x, i, a) {
+    return typeof x === 'string' && x && a.indexOf(x) === i;
+  });
+  if (raw.stats !== undefined && (!raw.stats || typeof raw.stats !== 'object' || Array.isArray(raw.stats))) {
+    return markLoadIssue('shape', rawText, base);   /* 단어별 기록이 깨진 세이브는 덮어쓰지 않는다 */
+  }
   s.stats = Object.assign({}, raw.stats || {});
   /* ===== 🧠 V2.0 숙련도 마이그레이션 (기존 r/w·XP·별점은 그대로) ===== */
   Object.keys(s.stats).forEach(function (id) {
@@ -2363,18 +2444,37 @@ function loadState() {
   if (typeof s.reviewCap.date !== 'string') s.reviewCap.date = '';
   if (typeof s.reviewCap.n !== 'number' || isNaN(s.reviewCap.n)) s.reviewCap.n = 0;
   s.reviewCap.n = Math.max(0, Math.floor(s.reviewCap.n));
-  s.att = Object.assign({ dates: [], best: 0 }, raw.att || {});
-  s.att.dates = Array.isArray(s.att.dates) ? s.att.dates.slice() : [];
-  s.daily = Object.assign({ date: '', answered: 0, correct: 0 }, raw.daily || {});
-  if (typeof s.xp !== 'number') s.xp = 0;
+  s.att = Object.assign({ dates: [], best: 0 }, (raw.att && typeof raw.att === 'object' && !Array.isArray(raw.att)) ? raw.att : {});
+  s.att.dates = (Array.isArray(s.att.dates) ? s.att.dates : []).filter(function (x, i, a) { return typeof x === 'string' && a.indexOf(x) === i; });
+  if (typeof s.att.best !== 'number' || isNaN(s.att.best)) s.att.best = 0;
+  s.daily = Object.assign({ date: '', answered: 0, correct: 0 }, (raw.daily && typeof raw.daily === 'object' && !Array.isArray(raw.daily)) ? raw.daily : {});
+  if (typeof s.daily.date !== 'string') s.daily.date = '';
+  if (typeof s.daily.answered !== 'number' || isNaN(s.daily.answered)) s.daily.answered = 0;
+  if (typeof s.daily.correct !== 'number' || isNaN(s.daily.correct)) s.daily.correct = 0;
+  if (typeof s.xp !== 'number' || !isFinite(s.xp) || s.xp < 0) s.xp = 0;
   if (typeof s.hearts !== 'number' || isNaN(s.hearts)) s.hearts = 5;
-  if (typeof s.speedBest !== 'number') s.speedBest = 0;
+  s.hearts = Math.max(0, Math.min(5, Math.floor(s.hearts)));
+  if (typeof s.speedBest !== 'number' || isNaN(s.speedBest)) s.speedBest = 0;   /* 기존 최고 기록 보존 */
+  if (typeof s.speedDate !== 'string') s.speedDate = '';
   if (COACH_ORDER.indexOf(s.coach) < 0 && s.coach !== 'random') s.coach = 'pikl';
   if (typeof s.autoNext !== 'boolean') s.autoNext = true;
   /* ===== 🎴 6등급·3팩 마이그레이션 (v1 세이브 100% 보존) ===== */
   if (!s.gacha || typeof s.gacha !== 'object') s.gacha = {};
   const gg = s.gacha;
-  gg.owned = (gg.owned && typeof gg.owned === 'object') ? gg.owned : {};
+  gg.owned = (gg.owned && typeof gg.owned === 'object' && !Array.isArray(gg.owned)) ? gg.owned : {};
+  /* 🎴 기존 소유 기록의 모양을 보존하며 정규화 (1/true 같은 예전 값도 수집 기록으로 인정) */
+  Object.keys(gg.owned).forEach(function (slug) {
+    const v = gg.owned[slug];
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      if (typeof v.count !== 'number' || !isFinite(v.count) || v.count < 1) v.count = 1;
+      if (typeof v.lv !== 'number' || !isFinite(v.lv) || v.lv < 1) v.lv = 1;
+      v.lv = Math.min(5, Math.floor(v.lv));
+      v.count = Math.floor(v.count);
+      if (typeof v.at !== 'number' || !isFinite(v.at)) v.at = 0;
+    } else {
+      gg.owned[slug] = { count: (typeof v === 'number' && v > 0) ? Math.floor(v) : 1, lv: 1, at: 0 };
+    }
+  });
   const num = function (v) { return (typeof v === 'number' && !isNaN(v)) ? v : 0; };
   gg.tickets = num(gg.tickets);          /* 기존 뽑기권 = 어느 팩에나 쓰는 만능 티켓 */
   gg.elemTickets = num(gg.elemTickets);
@@ -2455,10 +2555,20 @@ function loadState() {
       s.srs[w.id] = { last: '', next: todayStr(), stage: Math.min(2, stars - 1), urgent: false, longTerm: false };
     });
   });
-  /* 오답 목록에만 있던 단어는 긴급 복습으로 */
-  (Array.isArray(raw.wrongIds) ? raw.wrongIds : []).forEach(function (id) {
-    if (!WORD_BY_ID[id] || s.srs[id]) return;
-    s.srs[id] = { last: '', next: todayStr(), stage: 0, urgent: true, longTerm: false };
+  /* 오답 목록(wrongIds) 단어는 기존 SRS 기록이 이미 있어도 반드시 긴급 복습으로 보정한다.
+     · wrongIds에만 있던 단어 → 긴급 복습 대상으로 새로 등록
+     · 이미 SRS가 있던 단어 → urgent=true, 다음 복습일이 미래면 오늘로 당김(기존 일정을 뒤로 미루지는 않음) */
+  const today0 = todayStr();
+  s.wrongIds.forEach(function (id) {
+    if (!WORD_BY_ID[id]) return;             /* 현재 단어장에 없는 id는 목록에만 보존 */
+    const rec = s.srs[id];
+    if (!rec) {
+      s.srs[id] = { last: '', next: today0, stage: 0, urgent: true, longTerm: false };
+      return;
+    }
+    rec.urgent = true;
+    if (typeof rec.stage !== 'number' || isNaN(rec.stage)) rec.stage = 0;
+    if (!rec.next || rec.next > today0) rec.next = today0;
   });
   if (!s.learnLog || typeof s.learnLog !== 'object' || Array.isArray(s.learnLog)) s.learnLog = {};
   Object.keys(s.learnLog).forEach(function (k) {
@@ -2470,16 +2580,33 @@ function loadState() {
     day.nw = Array.isArray(day.nw) ? day.nw : [];
     day.rv = Array.isArray(day.rv) ? day.rv : [];
   });
+  /* 예전 세이브(learnLog 이전)의 오늘 학습량을 리포트 기록으로 이어 준다 */
+  const today1 = todayStr();
+  if (s.daily && s.daily.date === today1 && (s.daily.answered || 0) > 0) {
+    if (!s.learnLog[today1]) s.learnLog[today1] = { a: 0, c: 0, nw: [], rv: [] };
+    const lg = s.learnLog[today1];
+    if (typeof lg.a !== 'number' || isNaN(lg.a) || lg.a < s.daily.answered) lg.a = s.daily.answered;
+    if (typeof lg.c !== 'number' || isNaN(lg.c) || lg.c < (s.daily.correct || 0)) lg.c = s.daily.correct || 0;
+  }
   const logDays = Object.keys(s.learnLog).sort();
   if (logDays.length > 60) logDays.slice(0, logDays.length - 60).forEach(function (k) { delete s.learnLog[k]; });
   return s;
 }
-let state = loadState();
-/* V2.1 마이그레이션 결과를 즉시 세이브에 반영 (다음 실행부터 새 필드가 유지) */
+let state;
+try {
+  state = loadState();
+} catch (e) {
+  /* 마이그레이션 도중 예외가 나도 원본을 덮어쓰지 않는다 */
+  let rawText = null;
+  try { rawText = localStorage.getItem(STORAGE_KEY); } catch (e2) {}
+  state = markLoadIssue('migrate', rawText, defaultState());
+}
+/* V2.1 마이그레이션 결과를 즉시 세이브에 반영 (다음 실행부터 새 필드가 유지)
+   단, 세이브를 읽지 못한 경우에는 저장 금지(기본값 덮어쓰기 방지) */
 try { saveState(); } catch (e) {}
 /* 첫 접속 웰컴 무료 뽑기권 1장 — 세이브에 바로 반영(새로고침해도 안 사라짐) */
 try {
-  if (!localStorage.getItem('pikl_eng_gacha_welcome_v2')) {
+  if (!stateLoadIssue && !localStorage.getItem('pikl_eng_gacha_welcome_v2')) {
     state.gacha.tickets = (state.gacha.tickets || 0) + 1;
     localStorage.setItem('pikl_eng_gacha_welcome_v2', '1');
     saveState();
@@ -2495,6 +2622,8 @@ let lastWrongWords = [];
 const preloadedVideos = {};
 
 function saveState() {
+  /* 손상된 세이브를 기본 상태로 자동 덮어쓰지 않는다 (복원으로만 회복) */
+  if (stateLoadIssue) return;
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
@@ -2847,13 +2976,31 @@ function srsUpdate(id, isOk) {
   if (!r) r = { last: '', next: today, stage: 0, urgent: false, longTerm: false };
   let longTerm = false;
   if (isOk) {
-    if (!r.last) { r.stage = 0; r.next = today; }                         /* 첫 학습 → 당일 재확인 */
-    else if (r.stage === 0 && r.last === today) { r.stage = 1; r.next = addDaysStr(today, SRS_INTERVALS[1]); }
-    else { r.stage = Math.min(SRS_MAX_STAGE, (r.stage || 0) + 1); r.next = addDaysStr(today, SRS_INTERVALS[r.stage]); }
+    const stage = Math.max(0, Math.min(SRS_MAX_STAGE, Math.round(r.stage || 0)));
+    if (!r.last) {
+      /* ① 첫 학습 정답 → 당일 재확인 (오늘 한 번 더 보게) */
+      r.stage = 0; r.next = today;
+    } else if (r.last === today) {
+      if (stage === 0) {
+        /* ② 당일 재확인 정답 → +1일 */
+        r.stage = 1; r.next = addDaysStr(today, SRS_INTERVALS[1]);
+      } else {
+        /* ③ 같은 날 또 정답 → 단계·다음 복습일 그대로 (하루 만에 껑충 뛰지 않게) */
+        r.stage = stage; if (!r.next) r.next = today;
+      }
+    } else if (today > r.last) {
+      /* ④ 날짜가 바뀐 뒤 정답 → 다음 단계로 */
+      r.stage = Math.min(SRS_MAX_STAGE, stage + 1);
+      r.next = addDaysStr(today, SRS_INTERVALS[r.stage]);
+    } else {
+      /* 기기 시계가 뒤로 간 경우: 일정을 되돌리지 않고 유지 */
+      r.stage = stage; if (!r.next) r.next = today;
+    }
     r.urgent = false;
     if (r.stage >= 3 && !r.longTerm) { r.longTerm = true; longTerm = true; }   /* 7일 간격까지 살아남은 단어 = 장기 기억 */
   } else {
-    r.stage = 0; r.next = today; r.urgent = true;   /* 장기 기억은 한 번 달성하면 계속 보존 */
+    /* 오답 → 오늘 다시, 긴급 표시. 장기 기억은 한 번 달성하면 계속 보존 */
+    r.stage = 0; r.next = today; r.urgent = true;
   }
   r.last = today;
   state.srs[id] = r;
@@ -2904,10 +3051,13 @@ function learnLogDay() {
   if (typeof d.c !== 'number' || isNaN(d.c)) d.c = 0;
   return d;
 }
-function learnLogRecord(w, isOk, wasNew) {
+function learnLogRecord(w, isOk, wasNew, skipWords) {
   const d = learnLogDay();
   d.a++;
   if (isOk) d.c++;
+  /* ⚡ 스피드 게임은 문제 수·정답 수에만 포함(일일 목표·리포트), 신규/복습 단어 수에는 넣지 않는다.
+     SRS 일정에도 넣지 않는다(srsUpdate 호출부에서 제외) — 집계 기준을 한곳에서 일관되게 유지. */
+  if (skipWords) return;
   if (wasNew) { if (d.nw.indexOf(w.id) < 0) d.nw.push(w.id); }
   /* 오늘 처음 배운 단어는 신규로만 세고, 예전에 배운 단어를 맞힐 때만 복습 완료로 센다 */
   else if (isOk && d.nw.indexOf(w.id) < 0) { if (d.rv.indexOf(w.id) < 0) d.rv.push(w.id); }
@@ -2954,6 +3104,30 @@ function renderTop() {
   if (qs) qs.textContent = soundOn ? '🔊' : '🔇';
 }
 
+function renderSaveWarning() {
+  const el = document.getElementById('saveWarn');
+  if (!el) return;
+  if (!stateLoadIssue) { el.innerHTML = ''; el.style.display = 'none'; return; }
+  /* 경고를 놓치지 않도록 첫 표시 때 홈을 맨 위로 (스크롤 복원 방지) */
+  if (!renderSaveWarning._scrolled) {
+    renderSaveWarning._scrolled = true;
+    const toTop = function () {
+      try { window.scrollTo(0, 0); } catch (e) {}
+      try { const m = document.getElementById('screenHome'); if (m) m.scrollTop = 0; } catch (e) {}
+    };
+    toTop();
+    setTimeout(toTop, 60);   /* 레이아웃이 잡힌 뒤 한 번 더 — 스크롤 앵커링 방지 */
+    setTimeout(toTop, 300);
+  }
+  const why = stateLoadIssue === 'parse' ? '저장된 데이터가 손상됐어' : stateLoadIssue === 'shape' ? '저장된 데이터 형식이 달랐어' : '데이터를 옮기는 중 문제가 생겼어';
+  el.style.display = 'block';
+  el.innerHTML = '<div class="save-warn">' +
+    '<div class="sw-t">⚠️ 기존 학습 기록을 읽지 못했어</div>' +
+    '<div class="sw-s">' + why + '요. <b>새 기록은 저장하지 않고</b> 예전 파일을 덮어쓰지 않았어. 기기에 원본을 보관해 뒀으니, 백업 파일이 있으면 복원해 줘!</div>' +
+    '<button class="sc-btn" onclick="askRestore()">⬆️ 백업 파일로 복원</button>' +
+  '</div>';
+}
+
 function renderHUD() {
   const el = document.getElementById('hud');
   if (!el) return;
@@ -2974,12 +3148,12 @@ function renderHUD() {
       '<div class="xp-bar-wrap"><div class="xp-bar" style="width:' + li.pct + '%"></div>' +
         '<span class="xp-txt">' + state.xp + ' XP' + (li.nextTitle ? (' · ' + li.curXp + '/' + li.need) : '') + '</span></div>' +
       '<div class="hud-grid">' +
-        tile('🎯 오늘 푼 단어', d.answered + '<small>/' + dailyGoal() + '</small>', 'mini-gauge', pct) +
+        tile('🎯 오늘 푼 문제', d.answered + '<small>/' + dailyGoal() + '</small>', 'mini-gauge', pct) +
         tile('🔥 연속 출석', streak + '<small>일</small>') +
         tile('⚡ 스피드 최고', (state.speedBest || 0) + '<small>문제</small>') +
         tile('🃏 도감', state.cards.length + '<small>/' + CARDS.length + '</small>') +
         tile('🔁 오답 대기', state.wrongIds.length + '<small>개</small>') +
-        tile('✅ 오늘 정답률', (d.answered ? acc + '<small>%</small>' : '-')) +
+        tile('✅ 오늘 정답률', (d.answered ? acc + '<small>%</small>' : '0<small>%</small>')) +
       '</div>' +
     '</div>';
 }
@@ -3352,6 +3526,8 @@ function pickKindFor(w, i, ctx) {
 }
 function launchQuiz(mode, words, isSpeed) {
   clearAuto();
+  /* 이전 판 타이머가 남아 있으면 중복 실행되므로 반드시 정리 */
+  if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
   if (!words || !words.length) { toast('출제할 단어가 없어요!'); return; }
   if (state.hearts <= 0) state.hearts = 5;
   const stageInfo = STAGES.find(s => s.id === mode);
@@ -3530,6 +3706,11 @@ function tilesHTML(w) {
 function renderTileState() {
   if (!quiz || !quiz.tile) return;
   const t = quiz.tile;
+  /* 슬롯 표시도 직접 입력과 같은 철자 비교(alignChars) 결과를 쓴다 */
+  const typedNow = t.answer.map(function (i) { return t.pool[i].ch; }).join('');
+  const al = quiz.answered ? alignChars(t.chars.join(''), typedNow) : null;
+  const matchAt = {};
+  if (al) al.ops.forEach(function (o) { if (o.t === 'ok') matchAt[o.ti] = true; });
   const slots = document.querySelectorAll('#tileSlots .tile-slot');
   for (let pos = 0; pos < slots.length; pos++) {
     const el = slots[pos];
@@ -3538,7 +3719,7 @@ function renderTileState() {
     if (idx === undefined || idx === null) { el.textContent = ''; continue; }
     el.textContent = t.pool[idx].ch;
     el.classList.add('filled');
-    if (quiz.answered) el.classList.add(t.pool[idx].ch === t.chars[pos] ? 'hit' : 'miss');
+    if (quiz.answered) el.classList.add(matchAt[pos] ? 'hit' : 'miss');
   }
   const btns = document.querySelectorAll('#tilePool .tile-btn');
   for (let i = 0; i < btns.length; i++) {
@@ -3695,17 +3876,57 @@ function spellHintHTML(en) {
   return '<div class="spell-hint" id="spellHint">' + hintBoxesHTML(en, false) + '</div>' +
     '<div class="spell-count">' + letterCount(en) + '글자 · 첫 글자 힌트</div>';
 }
-/* 틀린 철자 강조 — 맞은 글자는 초록, 틀린 자리는 빨간 물결선 */
+/* 🔤 철자 비교 공통 엔진 — 직접 입력·글자 조각 배열 모두 이 결과 하나만 쓴다.
+   LCS(최장 공통 부분 수열)로 글자를 맞춰 보고, 맞은 글자(ok)·틀린/빠진 글자(no)·
+   추가로 입력한 글자(extra)를 구분한다. 길이가 달라도, 중간이 틀려도, 대소문자가 달라도 처리. */
+function alignChars(correct, typed) {
+  const a = Array.from(String(correct == null ? '' : correct));
+  const b = Array.from(String(typed == null ? '' : typed));
+  const n = a.length, m = b.length;
+  const dp = [];
+  for (let i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      dp[i][j] = (a[i].toLowerCase() === b[j].toLowerCase())
+        ? dp[i + 1][j + 1] + 1
+        : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const ops = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i].toLowerCase() === b[j].toLowerCase()) { ops.push({ t: 'ok', c: a[i], ti: i, tj: j }); i++; j++; }
+    else if (dp[i + 1][j] > dp[i][j + 1]) { ops.push({ t: 'del', c: a[i], ti: i }); i++; }
+    else if (dp[i][j + 1] > dp[i + 1][j]) { ops.push({ t: 'ins', c: b[j], tj: j }); j++; }
+    else { ops.push({ t: 'sub', c: a[i], typed: b[j], ti: i, tj: j }); i++; j++; }
+  }
+  while (i < n) { ops.push({ t: 'del', c: a[i], ti: i }); i++; }
+  while (j < m) { ops.push({ t: 'ins', c: b[j], tj: j }); j++; }
+  let ok = 0, bad = 0, extra = 0;
+  ops.forEach(function (o) {
+    if (o.t === 'ok') ok++;
+    else if (o.t === 'ins') extra++;
+    else bad++;
+  });
+  return { a: a, b: b, ops: ops, ok: ok, bad: bad, extra: extra };
+}
+/* 틀린 철자 강조 — 맞은 글자는 초록, 틀린·빠진 글자와 추가 입력한 글자는 빨간색 */
 function spellDiffHTML(correct, typed) {
-  const a = Array.from(String(correct));
-  const b = Array.from(String(typed || ''));
-  const cells = a.map(function (ch, i) {
-    const same = (b[i] || '').toLowerCase() === ch.toLowerCase();
-    return '<span class="' + (same ? 'ok' : 'no') + '">' + (ch === ' ' ? '&nbsp;' : esc(ch)) + '</span>';
+  const al = alignChars(correct, typed);
+  const cells = al.ops.map(function (o) {
+    let cls = 'ok', title = '', ch = o.c;
+    if (o.t === 'sub') { cls = 'no'; title = '틀린 글자 (쓴 답: ' + o.typed + ')'; }
+    else if (o.t === 'del') { cls = 'no'; title = '빠진 글자'; }
+    else if (o.t === 'ins') { cls = 'no extra'; title = '추가로 입력한 글자'; }
+    return '<span class="' + cls + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' +
+      (ch === ' ' ? '&nbsp;' : esc(ch)) + '</span>';
   }).join('');
+  const sum = '맞은 글자 ' + al.ok + ' · 틀린 글자 ' + al.bad + (al.extra ? ' · 추가 입력 ' + al.extra : '') +
+    ' · 정답 ' + al.a.length + '글자 / 내 답 ' + al.b.length + '글자';
   return '<div class="sp-diff-wrap">' +
     '<div class="sp-diff-k">틀린 철자를 빨갛게 표시했어. 한 글자씩 다시 봐!</div>' +
     '<div class="sp-diff">' + cells + '</div>' +
+    '<div class="sp-diff-sum">' + sum + '</div>' +
     (typed ? '<div class="sp-typed">내가 쓴 답: ' + esc(typed) + '</div>' : '') +
   '</div>';
 }
@@ -3796,7 +4017,7 @@ function submitQ() {
   /* 🗓️ V2.1: 날짜별 복습 일정 + 이번 판 오답 기록(이미 오답인 단어도 반드시 이번 판 목록에)
      스피드 게임은 뜻을 보지 않고 찍는 놀이라 복습 일정에는 넣지 않는다(스테이지·오답 복습만) */
   const sres = quiz.isSpeed ? { longTerm: false, stage: 0, next: todayStr(), first: false } : srsUpdate(w.id, isOk);
-  learnLogRecord(w, isOk, wasNew);
+  learnLogRecord(w, isOk, wasNew, quiz.isSpeed);
   if (isOk) {
     state.wrongIds = state.wrongIds.filter(x => x !== w.id);
     quiz.missStreak = 0;
@@ -3853,7 +4074,7 @@ function submitQ() {
     state.gacha.tickets = (state.gacha.tickets || 0) + 2;
     setTimeout(function () {
       if (soundOn) playTone('stamp');
-      toast('🎯 오늘 목표 ' + dailyGoal() + '단어 달성! 🎟️ 만능 뽑기권 +2');
+      toast('🎯 오늘 목표 ' + dailyGoal() + '문제 달성! 🎟️ 만능 뽑기권 +2');
       renderGachaHome();
     }, 450);
   }
@@ -4547,6 +4768,21 @@ const POKEDEX = [
 ];
 const POKE_BY_SLUG = {};
 POKEDEX.forEach(function (p) { POKE_BY_SLUG[p.slug] = p; if (!p.pack) p.pack = 'elem'; });
+/* 135종 도감 호환 점검 — 저장된 owned slug와 현재 POKEDEX를 100% 대조 */
+function pokedexCompatReport() {
+  const known = {};
+  POKEDEX.forEach(function (p) { known[p.slug] = true; });
+  const owned = (state.gacha && state.gacha.owned) || {};
+  const keys = Object.keys(owned);
+  const unknown = keys.filter(function (k) { return !known[k]; });
+  return {
+    pokedexTotal: POKEDEX.length,
+    pokedexUnique: Object.keys(known).length,
+    ownedTotal: keys.length,
+    ownedKnown: keys.length - unknown.length,
+    unknownSlugs: unknown
+  };
+}
 
 /* ================= 🎒 3단계 카드팩 ================= */
 /* ================= 🎒 3개 전용 카드팩 (초등·중1·오답) ================= */
@@ -5506,8 +5742,18 @@ function reportHTML() {
   const d = dailyCount();
   const t = todayStr();
   const day = state.learnLog[t] || { a: 0, c: 0, nw: [], rv: [] };
-  const answered = d.answered || 0;
-  const acc = answered ? Math.round((d.correct || 0) / answered * 100) : 0;
+  /* 오늘 수치는 학습 기록(learnLog) 기준 — HUD의 daily와 같은 퀴즈 집계를 쓴다 */
+  const answered = Math.max(day.a || 0, d.answered || 0);
+  const correct = Math.max(day.c || 0, d.correct || 0);
+  const acc = answered ? Math.round(correct / answered * 100) : 0;
+  /* ① 현재 오답 대기(state.wrongIds) ② 누적 오답 단어(고유, stats.w>0) ③ 누적 오답 횟수(Σstats.w)를 분리 */
+  const wrongNow = (state.wrongIds || []).length;
+  let wrongWords = 0, wrongTimes = 0;
+  ALL_WORDS.forEach(function (w) {
+    const st = state.stats[w.id];
+    const n = (st && typeof st.w === 'number' && isFinite(st.w)) ? st.w : 0;
+    if (n > 0) { wrongWords++; wrongTimes += n; }
+  });
   let weak = 0, studied = 0;
   ALL_WORDS.forEach(function (w) {
     const st = state.stats[w.id];
@@ -5537,7 +5783,7 @@ function reportHTML() {
     const hC = x.c ? Math.max(2, Math.round(x.c / maxA * 56)) : 0;
     return '<div class="rp-day">' +
       '<div class="rp-bars"><div class="rp-bar" style="height:' + hA + 'px;"></div>' + (hC ? '<div class="rp-bar ok" style="height:' + hC + 'px;"></div>' : '') + '</div>' +
-      '<div class="rp-dow">' + x.dow + '</div><div class="rp-num">' + (x.a || '-') + '</div></div>';
+      '<div class="rp-dow">' + x.dow + '</div><div class="rp-num">' + (x.a || 0) + '</div></div>';
   }).join('');
   const weekA = days.reduce(function (s, x) { return s + x.a; }, 0);
   const weekC = days.reduce(function (s, x) { return s + x.c; }, 0);
@@ -5559,12 +5805,15 @@ function reportHTML() {
   return '<div class="rp-head"><b>👨‍👩‍👧 보호자 학습 리포트</b><span>' + t + '</span></div>' +
     '<div class="rp-grid">' +
       '<div class="rp-cell"><div class="k">오늘 푼 문제</div><div class="v">' + answered + '<small>문제</small></div></div>' +
-      '<div class="rp-cell good"><div class="k">오늘 정답률</div><div class="v">' + (answered ? acc + '<small>%</small>' : '-') + '</div></div>' +
+      '<div class="rp-cell good"><div class="k">오늘 정답률</div><div class="v">' + acc + '<small>%</small></div></div>' +
       '<div class="rp-cell"><div class="k">신규 학습 단어</div><div class="v">' + (day.nw ? day.nw.length : 0) + '<small>개</small></div></div>' +
       '<div class="rp-cell"><div class="k">복습 완료 단어</div><div class="v">' + (day.rv ? day.rv.length : 0) + '<small>개</small></div></div>' +
-      '<div class="rp-cell warn"><div class="k">기억이 부족한 단어</div><div class="v">' + weak + '<small>개</small></div></div>' +
-      '<div class="rp-cell"><div class="k">누적 오답 단어</div><div class="v">' + state.wrongIds.length + '<small>개</small></div></div>' +
+      '<div class="rp-cell warn"><div class="k">현재 오답 대기</div><div class="v">' + wrongNow + '<small>개</small></div></div>' +
+      '<div class="rp-cell warn"><div class="k">누적 오답 단어</div><div class="v">' + wrongWords + '<small>개</small></div></div>' +
+      '<div class="rp-cell warn"><div class="k">누적 오답 횟수</div><div class="v">' + wrongTimes + '<small>번</small></div></div>' +
+      '<div class="rp-cell"><div class="k">기억이 부족한 단어</div><div class="v">' + weak + '<small>개</small></div></div>' +
     '</div>' +
+    '<div class="sc-note" style="margin-top:6px;">현재 오답 대기 = 아직 다시 맞히지 못한 단어 · 누적 오답 단어 = 지금까지 한 번이라도 틀린 단어(고유) · 누적 오답 횟수 = 틀린 총 횟수</div>' +
     '<div class="rp-sec">😣 어려워하는 단어 TOP 10 <span>틀린 횟수 순</span></div>' +
     '<div class="rp-top">' + topHTML + '</div>' +
     '<div class="rp-sec">📅 최근 7일 학습 현황 <span>이번 주 ' + weekA + '문제 · 정답률 ' + (weekA ? Math.round(weekC / weekA * 100) : 0) + '%</span></div>' +
@@ -5589,6 +5838,121 @@ function closeReport() {
 }
 
 /* ================= 💾 JSON 백업 & 복원 ================= */
+/* 복원 전 검증 — 잘못된 파일은 기존 저장 데이터를 절대 건드리지 않는다. */
+function isPlainObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+function isNumIn(v, lo, hi) { return typeof v === 'number' && isFinite(v) && v >= lo && v <= hi; }
+function isDateStr(v) {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const p = v.split('-'), y = +p[0], mo = +p[1], d = +p[2];
+  if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+  const dt = new Date(y, mo - 1, d);
+  return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d;
+}
+function isStrArray(v, max) { return Array.isArray(v) && v.length <= max && v.every(function (x) { return typeof x === 'string'; }); }
+
+function validateBackupPayload(data) {
+  const fail = function (reason) { return { ok: false, reason: reason }; };
+  if (!isPlainObj(data)) return fail('JSON 최상위가 객체가 아니에요.');
+  let body = data, ver;
+  const wrapped = (data.state !== undefined || data.app !== undefined || data.key !== undefined);
+  if (wrapped) {
+    if (data.app !== undefined && data.app !== '영단어 탐험대') return fail('앱 식별 정보(app)가 달라요.');
+    if (data.key !== undefined && data.key !== STORAGE_KEY) return fail('저장 키(key)가 달라요.');
+    if (!isPlainObj(data.state)) return fail('학습 데이터(state)가 없어요.');
+    body = data.state;
+    ver = (data.schemaVersion !== undefined) ? data.schemaVersion : body.schemaVersion;
+  } else {
+    ver = body.schemaVersion;
+  }
+  if (ver !== undefined && ver !== null) {
+    if (typeof ver !== 'number' || !isFinite(ver) || [1, 2].indexOf(ver) < 0) return fail('지원하지 않는 백업 버전이에요 (v' + String(ver) + ').');
+  }
+  if (!isNumIn(body.xp, 0, 1e9)) return fail('xp 값이 숫자가 아니거나 범위를 벗어났어요.');
+  if (body.hearts !== undefined && !isNumIn(body.hearts, 0, 99)) return fail('hearts 값이 올바르지 않아요.');
+  if (body.schemaVersion !== undefined && body.schemaVersion !== null && !isNumIn(body.schemaVersion, 1, 2)) return fail('state의 schemaVersion이 올바르지 않아요.');
+  /* stars */
+  if (body.stars !== undefined) {
+    if (!isPlainObj(body.stars)) return fail('stars 형식이 올바르지 않아요.');
+    const ks = Object.keys(body.stars);
+    if (ks.length > 2000) return fail('stars 항목이 너무 많아요.');
+    for (let i = 0; i < ks.length; i++) {
+      if (!isNumIn(body.stars[ks[i]], 0, 3)) return fail('별점 값이 올바르지 않아요 (' + ks[i] + ').');
+    }
+  }
+  /* stats */
+  if (!isPlainObj(body.stats)) return fail('stats 형식이 올바르지 않아요.');
+  const statKeys = Object.keys(body.stats);
+  if (statKeys.length > 5000) return fail('stats 항목이 너무 많아요.');
+  for (let i = 0; i < statKeys.length; i++) {
+    const st = body.stats[statKeys[i]];
+    if (!isPlainObj(st)) return fail('단어 기록 형식이 올바르지 않아요 (' + statKeys[i] + ').');
+    const numFields = ['r', 'w', 'streak'];
+    for (let f = 0; f < numFields.length; f++) {
+      const fv = st[numFields[f]];
+      if (fv !== undefined && !isNumIn(fv, 0, 1e6)) return fail('단어 기록 숫자가 올바르지 않아요 (' + statKeys[i] + '.' + numFields[f] + ').');
+    }
+    if (st.mastery !== undefined && !isNumIn(st.mastery, 0, 3)) return fail('숙련도 값이 올바르지 않아요 (' + statKeys[i] + ').');
+    if (st.m3 !== undefined && typeof st.m3 !== 'boolean') return fail('숙련도 완료 표시가 올바르지 않아요 (' + statKeys[i] + ').');
+    if (st.r === undefined && st.w === undefined && st.mastery === undefined) return fail('단어 기록이 비어 있어요 (' + statKeys[i] + ').');
+  }
+  /* cards / wrongIds */
+  if (body.cards !== undefined && !isStrArray(body.cards, 5000)) return fail('cards 배열 형식이 올바르지 않아요.');
+  if (body.wrongIds !== undefined && !isStrArray(body.wrongIds, 5000)) return fail('wrongIds 배열 형식이 올바르지 않아요.');
+  /* srs */
+  if (body.srs !== undefined) {
+    if (!isPlainObj(body.srs)) return fail('srs 형식이 올바르지 않아요.');
+    const sk = Object.keys(body.srs);
+    if (sk.length > 5000) return fail('srs 항목이 너무 많아요.');
+    for (let i = 0; i < sk.length; i++) {
+      const r = body.srs[sk[i]];
+      if (!isPlainObj(r)) return fail('복습 일정 형식이 올바르지 않아요 (' + sk[i] + ').');
+      if (r.last !== undefined && r.last !== '' && !isDateStr(r.last)) return fail('복습 마지막 날짜가 올바르지 않아요 (' + sk[i] + ').');
+      if (!isDateStr(r.next)) return fail('다음 복습일이 올바르지 않아요 (' + sk[i] + ').');
+      if (!isNumIn(r.stage, 0, SRS_MAX_STAGE)) return fail('복습 단계가 올바르지 않아요 (' + sk[i] + ').');
+      if (r.urgent !== undefined && typeof r.urgent !== 'boolean') return fail('긴급 표시가 올바르지 않아요 (' + sk[i] + ').');
+      if (r.longTerm !== undefined && typeof r.longTerm !== 'boolean') return fail('장기 기억 표시가 올바르지 않아요 (' + sk[i] + ').');
+    }
+  }
+  /* learnLog */
+  if (body.learnLog !== undefined) {
+    if (!isPlainObj(body.learnLog)) return fail('learnLog 형식이 올바르지 않아요.');
+    const lk = Object.keys(body.learnLog);
+    if (lk.length > 400) return fail('학습 기록 날짜가 너무 많아요.');
+    for (let i = 0; i < lk.length; i++) {
+      if (!isDateStr(lk[i])) return fail('학습 기록 날짜 형식이 올바르지 않아요 (' + lk[i] + ').');
+      const d2 = body.learnLog[lk[i]];
+      if (!isPlainObj(d2)) return fail('학습 기록 형식이 올바르지 않아요 (' + lk[i] + ').');
+      if (d2.a !== undefined && !isNumIn(d2.a, 0, 1e6)) return fail('푼 문제 수가 올바르지 않아요 (' + lk[i] + ').');
+      if (d2.c !== undefined && !isNumIn(d2.c, 0, 1e6)) return fail('맞힌 문제 수가 올바르지 않아요 (' + lk[i] + ').');
+      if (d2.nw !== undefined && !isStrArray(d2.nw, 5000)) return fail('신규 단어 목록이 올바르지 않아요 (' + lk[i] + ').');
+      if (d2.rv !== undefined && !isStrArray(d2.rv, 5000)) return fail('복습 단어 목록이 올바르지 않아요 (' + lk[i] + ').');
+    }
+  }
+  /* gacha & owned */
+  if (body.gacha !== undefined) {
+    if (!isPlainObj(body.gacha)) return fail('gacha 형식이 올바르지 않아요.');
+    const g = body.gacha;
+    const numKeys = ['tickets', 'elemTickets', 'midTickets', 'wrongTickets', 'pityHigh', 'pityMyth', 'pityUR', 'total', 'wrongClears', 'dupCount'];
+    for (let i = 0; i < numKeys.length; i++) {
+      if (g[numKeys[i]] !== undefined && !isNumIn(g[numKeys[i]], 0, 1e7)) return fail('뽑기 기록 숫자가 올바르지 않아요 (' + numKeys[i] + ').');
+    }
+    if (g.partner !== undefined && g.partner !== null && typeof g.partner !== 'string') return fail('파트너 정보가 올바르지 않아요.');
+    if (g.packsSeen !== undefined && !isStrArray(g.packsSeen, 20)) return fail('카드팩 기록이 올바르지 않아요.');
+    if (g.owned !== undefined) {
+      if (!isPlainObj(g.owned)) return fail('owned 형식이 올바르지 않아요.');
+      const ok = Object.keys(g.owned);
+      if (ok.length > 2000) return fail('owned 항목이 너무 많아요.');
+      for (let i = 0; i < ok.length; i++) {
+        const ov = g.owned[ok[i]];
+        const t = typeof ov;
+        if (!(t === 'number' || t === 'boolean' || isPlainObj(ov))) return fail('owned 값 형식이 올바르지 않아요 (' + ok[i] + ').');
+      }
+    }
+    if (g.bonds !== undefined && !isPlainObj(g.bonds)) return fail('bonds 형식이 올바르지 않아요.');
+  }
+  return { ok: true, state: body };
+}
+
 function exportBackup() {
   try {
     const payload = {
@@ -5631,28 +5995,36 @@ function onRestoreFile(input) {
       input.value = '';
       return;
     }
-    const body = (data && typeof data === 'object' && data.state && typeof data.state === 'object') ? data.state : data;
-    const ver = (data && typeof data === 'object' && typeof data.schemaVersion === 'number') ? data.schemaVersion : (body && body.schemaVersion);
-    if (!body || typeof body !== 'object' || typeof body.xp !== 'number' || !body.stats || typeof body.stats !== 'object') {
-      alert('❌ 이 파일은 영단어 탐험대 백업 파일이 아니에요.\n(필요한 항목이 없어요: xp, stats)');
-      input.value = '';
-      return;
-    }
-    if (ver !== undefined && ver !== null && [1, 2].indexOf(ver) < 0) {
-      alert('❌ 지원하지 않는 백업 버전이에요 (v' + ver + ').\n이 앱의 백업 파일인지 확인해 줘.');
+    const v = validateBackupPayload(data);
+    if (!v.ok) {
+      alert('❌ 이 파일은 복원하지 않았어요.\n' + v.reason + '\n\n지금 기기의 학습 기록은 그대로예요.');
       input.value = '';
       return;
     }
     if (!confirm('지금 기록을 이 백업으로 덮어쓸까요?\n복원하면 카드·경험치·숙련도·오답 목록이 그대로 돌아옵니다.')) { input.value = ''; return; }
+    const prevRaw = (function () { try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; } })();
     try {
-      const merged = Object.assign({}, body, { schemaVersion: SCHEMA_VERSION });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      /* 검증된 항목만, 이 앱이 아는 필드만 골라 쓴다 (모르는 구조로 저장하지 않음) */
+      const write = {};
+      const baseKeys = Object.keys(defaultState());
+      baseKeys.forEach(function (k) { if (v.state[k] !== undefined) write[k] = v.state[k]; });
+      write.schemaVersion = SCHEMA_VERSION;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(write));
+      stateLoadIssue = null;
       state = loadState();
+      if (stateLoadIssue) throw new Error('복원한 데이터를 다시 읽지 못했어요.');
       saveState();
       alert('✅ 복원 완료! 화면을 새로 불러올게.');
       location.reload();
     } catch (e) {
-      alert('❌ 복원 중 오류가 났어: ' + e.message);
+      /* 복원 도중 문제가 생기면 기존 기록으로 되돌린다 */
+      try {
+        if (prevRaw === null) localStorage.removeItem(STORAGE_KEY);
+        else localStorage.setItem(STORAGE_KEY, prevRaw);
+      } catch (e2) {}
+      stateLoadIssue = null;
+      try { state = loadState(); } catch (e3) { state = defaultState(); }
+      alert('❌ 복원 중 오류가 났어. 기존 기록은 그대로 두었어.\n(' + e.message + ')');
     }
     input.value = '';
   };
@@ -5661,6 +6033,7 @@ function onRestoreFile(input) {
 }
 
 function renderAll() {
+  renderSaveWarning();
   renderTop();
   renderHUD();
   renderReviewBoard();
