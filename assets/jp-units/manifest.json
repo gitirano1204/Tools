@@ -21,6 +21,8 @@
     "artanis": { "head": "assets/jp-units/unit_029-head.png", "full": "assets/jp-units/unit_029-full.png" },
     "thrall": { "head": "assets/jp-units/unit_055-head.png", "full": "assets/jp-units/unit_055-full.png" },
     "tyrande": { "head": "assets/jp-units/unit_067-head.png", "full": "assets/jp-units/unit_067-full.png" },
+    "lich_king": { "head": "assets/jp-units/unit_077-head.png", "full": "assets/jp-units/unit_077-full.png" },
+    "sylvanas": { "head": "assets/jp-units/unit_078-head.png", "full": "assets/jp-units/unit_078-full.png" },
     "sheep": { "art": "assets/jp-units/pet_001.png" },
     "ursadon": { "art": "assets/jp-units/pet_008.png" },
     "command_center": { "art": "assets/jp-units/bg_001.png" },
