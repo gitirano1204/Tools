@@ -2445,6 +2445,21 @@ function loadState() {
       urgent: (st.mastery || 0) === 0, longTerm: false
     };
   });
+  /* 별점만 있던 예전 기록도 복습 큐로 (단어별 기록이 없는 단어) */
+  const rawStars = (raw.stars && typeof raw.stars === 'object') ? raw.stars : {};
+  STAGES.forEach(function (st) {
+    const stars = rawStars[st.id] || 0;
+    if (stars < 1) return;
+    (st.words || []).forEach(function (w) {
+      if (s.srs[w.id]) return;
+      s.srs[w.id] = { last: '', next: todayStr(), stage: Math.min(2, stars - 1), urgent: false, longTerm: false };
+    });
+  });
+  /* 오답 목록에만 있던 단어는 긴급 복습으로 */
+  (Array.isArray(raw.wrongIds) ? raw.wrongIds : []).forEach(function (id) {
+    if (!WORD_BY_ID[id] || s.srs[id]) return;
+    s.srs[id] = { last: '', next: todayStr(), stage: 0, urgent: true, longTerm: false };
+  });
   if (!s.learnLog || typeof s.learnLog !== 'object' || Array.isArray(s.learnLog)) s.learnLog = {};
   Object.keys(s.learnLog).forEach(function (k) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) { delete s.learnLog[k]; return; }
@@ -5441,7 +5456,9 @@ function renderReviewBoard() {
   let html = '<div class="review-card">' +
     '<div class="rc-head">🔁 오늘의 복습<span class="rc-count' + (due.length ? '' : ' zero') + '">' + due.length + '단어</span></div>' +
     '<div class="rc-sub">' + (due.length
-      ? '오늘 다시 보면 기억이 오래가. 최대 ' + Math.min(due.length, REVIEW_BATCH) + '개를 한 판으로 점검하자!'
+      ? (due.length > REVIEW_BATCH
+        ? '밀린 복습 ' + due.length + '단어! 한 판에 ' + REVIEW_BATCH + '개씩 가볍게 점검하자.'
+        : '오늘 다시 보면 기억이 오래가. 최대 ' + Math.min(due.length, REVIEW_BATCH) + '개를 한 판으로 점검하자!')
       : (unseen ? '오늘 복습은 다 끝났어! 아직 안 본 신규 단어 ' + unseen + '개가 기다려.' : '모든 단어를 한 번씩 봤어. 복습으로 실력을 굳히자!')) + '</div>';
   if (prev.length) {
     html += '<div class="rc-prev">' + prev.map(function (x) {
