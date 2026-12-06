@@ -1,7 +1,7 @@
 ﻿번호,id,타입,등급,유니버스,진영,한글이름,영문이름,역할/장면,고유스킬,패시브,외형 묘사(발주용),헤드파일,풀파일,펫/배경파일,발주 상태
-001,jim_raynor,캐릭터,레전더리,starcraft,terran,짐 레이너,Jim Raynor,지휘관,궤도 폭격 지원,지휘 경험치 +,"붉은 스카웃 슈트, 두꺼운 어깨 방어대, 거친 수염, 손에 든 권총, 뒤로 은빛 전투순양함 실루엣",unit_001-head.png,unit_001-full.png,,PNG 대기
+001,jim_raynor,캐릭터,레전더리,starcraft,terran,짐 레이너,Jim Raynor,지휘관,궤도 폭격 지원,지휘 경험치 +,"붉은 스카웃 슈트, 두꺼운 어깨 방어대, 거친 수염, 손에 든 권총, 뒤로 은빛 전투순양함 실루엣",unit_001-head.png,unit_001-full.png,,적용 완료
 002,kerrigan_ghost,캐릭터,신화,starcraft,terran,사라 케리건,Sarah Kerrigan,유령 요원,텔레파시 교란,정답 XP +,"검은 유령 슈트, 주황빛 눈, 뾰족하게 뻗은 적발, 어깨의 사이오닉 emitter",unit_002-head.png,unit_002-full.png,,PNG 대기
-003,marine,캐릭터,노멀,starcraft,terran,해병,Marine,전선 병사,자극제 질주,코인 +,"파란 CMC 강화복, 붉게 빛나는 바이저, 가슴의 숫자 패치, 거대한 C-14 소총",unit_003-head.png,unit_003-full.png,,PNG 대기
+003,marine,캐릭터,노멀,starcraft,terran,해병,Marine,전선 병사,자극제 질주,코인 +,"파란 CMC 강화복, 붉게 빛나는 바이저, 가슴의 숫자 패치, 거대한 C-14 소총",unit_003-head.png,unit_003-full.png,,적용 완료
 004,scv,캐릭터,노멀,starcraft,terran,건설 로봇 SCV,SCV,건설 워커,긴급 수리,힌트 +,"노란 산업용 강화복, 집게 팔, 등짐 공구함, 흙먼지 낀 무릎",unit_004-head.png,unit_004-full.png,,PNG 대기
 005,medic,캐릭터,레어,starcraft,terran,메딕,Medic,전투 의무병,나노 치유광,하트 회복 +,"흰색·청록 의무복, 십자 표식, 어깨의 나노 분사기, 온화한 눈빛",unit_005-head.png,unit_005-full.png,,PNG 대기
 006,firebat,캐릭터,레어,starcraft,terran,화염방사병,Firebat,근접 화염,소각 사거리,콤보 XP +,"주황 장갑복, 이중 화염 노즐, 등 뒤 연료 탱크, 바이저의 붉은 불빛",unit_006-head.png,unit_006-full.png,,PNG 대기
@@ -13,7 +13,7 @@
 012,thor,캐릭터,레전더리,starcraft,terran,토르,Thor,초중량 워커,토르 해머,방어 실드 +,"거대한 청회색 워커, 양팔의 250mm 포, 등 뒤 미사일 포드, 번개 문양",unit_012-head.png,unit_012-full.png,,PNG 대기
 013,battlecruiser,캐릭터,레전더리,starcraft,terran,전투순양함,Battlecruiser,우주 전함,야마토 포,코인 +,"은빛 장갑의 거대 우주함, 함교의 푸른 창, 전면 주포, 하단 엔진의 청록 화염",unit_013-head.png,unit_013-full.png,,PNG 대기
 014,science_vessel,캐릭터,레어,starcraft,terran,과학선,Science Vessel,지원 함선,방어 매트릭스,힌트 +,"둥근 회색 지원함, 하단의 초록 스캔 구체, 측면 안테나, 푸른 계기판",unit_014-head.png,unit_014-full.png,,PNG 대기
-015,kerrigan_qob,캐릭터,시크릿,starcraft,zerg,군단의 여왕 케리건,Queen of Blades,군단 지휘관,군단 소집,모든 보상 +,"보랏빛 키틴 갑각, 거대한 뼈 날개, 머리에서 뻗은 촉수, 황금빛 눈",unit_015-head.png,unit_015-full.png,,PNG 대기
+015,kerrigan_qob,캐릭터,시크릿,starcraft,zerg,군단의 여왕 케리건,Queen of Blades,군단 지휘관,군단 소집,모든 보상 +,"보랏빛 키틴 갑각, 거대한 뼈 날개, 머리에서 뻗은 촉수, 황금빛 눈",unit_015-head.png,unit_015-full.png,,적용 완료
 016,zergling,캐릭터,노멀,starcraft,zerg,저글링,Zergling,돌격형,무리 사냥,콤보 XP +,"갈색 키틴 껍질, 낫처럼 굽은 앞발, 등 가시, 작고 날렵한 몸",unit_016-head.png,unit_016-full.png,,PNG 대기
 017,hydralisk,캐릭터,레어,starcraft,zerg,히드라리스크,Hydralisk,원거리 사격,가시 갈기,코인 +,"뱀처럼 긴 상체, 낫 팔, 등에서 솟은 가시 갈기, 초록 점액",unit_017-head.png,unit_017-full.png,,PNG 대기
 018,baneling,캐릭터,레어,starcraft,zerg,맹독충,Baneling,자폭형,산성 폭발,폭발 XP +,"둥근 초록 주머니 몸, 갈라진 입, 흐르는 산성 액체, 짧은 다리",unit_018-head.png,unit_018-full.png,,PNG 대기
@@ -27,7 +27,7 @@
 026,overlord,캐릭터,노멀,starcraft,zerg,대군주,Overlord,정찰 수송,감시 시야,힌트 +,"둥근 부유 주머니, 아래로 늘어진 촉수, 작은 눈, 느린 부양감",unit_026-head.png,unit_026-full.png,,PNG 대기
 027,defiler,캐릭터,에픽,starcraft,zerg,디파일러,Defiler,저주형,암흑 구름,정답 XP +,"검은 점액 몸, 짧은 다리, 등판의 분비샘, 보랏빛 독무",unit_027-head.png,unit_027-full.png,,PNG 대기
 028,infested_terran,캐릭터,레어,starcraft,zerg,감염된 테란,Infested Terran,돌격형,감염 폭발,폭발 XP +,"찢어진 해병 강화복, 새어 나온 촉수, 초록 감염 조직, 꺼진 바이저",unit_028-head.png,unit_028-full.png,,PNG 대기
-029,artanis,캐릭터,신화,starcraft,protoss,아르타니스,Artanis,최고위 집행관,궤도 소환,XP +,"황금 장갑의 프로토스 지휘관, 푸른 견갑, 빛나는 눈, 뒤로 궤도 지원선",unit_029-head.png,unit_029-full.png,,PNG 대기
+029,artanis,캐릭터,신화,starcraft,protoss,아르타니스,Artanis,최고위 집행관,궤도 소환,XP +,"황금 장갑의 프로토스 지휘관, 푸른 견갑, 빛나는 눈, 뒤로 궤도 지원선",unit_029-head.png,unit_029-full.png,,적용 완료
 030,zealot,캐릭터,노멀,starcraft,protoss,질럿,Zealot,근접 전사,사이오닉 돌진,콤보 XP +,"황금 장갑, 푸른 천, 양팔의 사이오닉 날, 투구의 붉은 눈",unit_030-head.png,unit_030-full.png,,PNG 대기
 031,dragoon,캐릭터,레어,starcraft,protoss,용기병,Dragoon,중거리 사격,위상 분열포,방어 실드 +,"네 다리 기계 보행체, 그 안에 담긴 프로토스 전사, 푸른 위상포",unit_031-head.png,unit_031-full.png,,PNG 대기
 032,high_templar,캐릭터,에픽,starcraft,protoss,고위 기사,High Templar,사이오닉 술사,사이오닉 폭풍,XP +,"긴 황금 예복, 떠 있는 어깨 장식, 손끝의 푸른 번개, 빛나는 눈",unit_032-head.png,unit_032-full.png,,PNG 대기
@@ -53,7 +53,7 @@
 052,dwarf_sniper,캐릭터,레어,warcraft,alliance,드워프 저격수,Dwarf Sniper,장거리 사격,산탄 사격,정답 XP +,"청색 사격복의 드워프, 긴 소총, 조준경, 어깨의 탄띠",unit_052-head.png,unit_052-full.png,,PNG 대기
 053,water_elemental,캐릭터,에픽,warcraft,alliance,물의 정령,Water Elemental,소환수,파도 강타,회피 실드 +,"푸른 물로 빚은 거인, 소용돌이 팔, 물방울 갑옷, 빛나는 눈",unit_053-head.png,unit_053-full.png,,PNG 대기
 054,light_guardian,캐릭터,레어,warcraft,alliance,빛의 수호자,Light Guardian,수호자,빛의 방패,방어 실드 +,"황금빛 반투명 수호천사, 빛의 창, 넓은 날개, 성스러운 후광",unit_054-head.png,unit_054-full.png,,PNG 대기
-055,thrall,캐릭터,신화,warcraft,horde,스랄,Thrall,대족장,정령의 분노,모든 보상 +,"푸른 피부의 오크, 검은 늑대 갑옷, 손의 번개, 등 뒤의 정령 토템",unit_055-head.png,unit_055-full.png,,PNG 대기
+055,thrall,캐릭터,신화,warcraft,horde,스랄,Thrall,대족장,정령의 분노,모든 보상 +,"푸른 피부의 오크, 검은 늑대 갑옷, 손의 번개, 등 뒤의 정령 토템",unit_055-head.png,unit_055-full.png,,적용 완료
 056,garrosh,캐릭터,레전더리,warcraft,horde,가로쉬 헬스크림,Garrosh Hellscream,전쟁군주,광란의 도끼,콤보 XP +,"거대한 오크 전사, 뾰족한 어깨 갑주, 양날 도끼, 전투의 흉터",unit_056-head.png,unit_056-full.png,,PNG 대기
 057,cairne,캐릭터,레전더리,warcraft,horde,케른 블러드후프,Cairne Bloodhoof,타우렌 족장,대지 강타,방어 실드 +,"거대한 타우렌, 나무 토템 기둥, 갈색 털, 뿔과 장식 깃털",unit_057-head.png,unit_057-full.png,,PNG 대기
 058,voljin,캐릭터,에픽,warcraft,horde,볼진,Vol'jin,암살자 족장,독침,회피 실드 +,"보랏빛 트롤, 긴 창, 어깨의 부두 가면, 날카로운 이빨",unit_058-head.png,unit_058-full.png,,PNG 대기
@@ -65,7 +65,7 @@
 064,goblin_sapper,캐릭터,레어,warcraft,horde,고블린 폭탄병,Goblin Sapper,폭파 전문,대형 폭탄,폭발 XP +,"작은 고블린, 고글, 커다란 폭탄 가방, 심지에 붙은 불꽃",unit_064-head.png,unit_064-full.png,,PNG 대기
 065,kodo_beast,캐릭터,에픽,warcraft,horde,코도 야수,Kodo Beast,수송 야수,대지 울림,코인 +,"거대한 도마뱀 코도, 등 위의 북과 짐, 뿔, 무거운 발",unit_065-head.png,unit_065-full.png,,PNG 대기
 066,spirit_wolf,캐릭터,레어,warcraft,horde,정령 늑대,Spirit Wolf,추적자,늑대의 본능,회피 실드 +,"푸른 반투명 늑대, 흐르는 정령 안개, 빛나는 눈, 달리는 자세",unit_066-head.png,unit_066-full.png,,PNG 대기
-067,tyrande,캐릭터,신화,warcraft,nightelf,티란데 위스퍼윈드,Tyrande Whisperwind,대사제,엘룬의 빛,하트 회복 +,"은빛 장식의 사제복, 긴 청록 머리, 달빛 활, 머리의 달 문양",unit_067-head.png,unit_067-full.png,,PNG 대기
+067,tyrande,캐릭터,신화,warcraft,nightelf,티란데 위스퍼윈드,Tyrande Whisperwind,대사제,엘룬의 빛,하트 회복 +,"은빛 장식의 사제복, 긴 청록 머리, 달빛 활, 머리의 달 문양",unit_067-head.png,unit_067-full.png,,적용 완료
 068,malfurion,캐릭터,레전더리,warcraft,nightelf,말퓨리온 스톰레이지,Malfurion Stormrage,대드루이드,회오리,XP +,"사슴뿔과 깃털 장식, 갈색 드루이드 로브, 지팡이, 자연의 빛",unit_068-head.png,unit_068-full.png,,PNG 대기
 069,illidan,캐릭터,레전더리,warcraft,nightelf,일리단 스톰레이지,Illidan Stormrage,악마 사냥꾼,안광,회피 실드 +,"검은 뿔, 눈가리개, 등 뒤의 거대한 박쥐 날개, 초록 마법 문신",unit_069-head.png,unit_069-full.png,,PNG 대기
 070,archer,캐릭터,노멀,warcraft,nightelf,아처,Archer,궁수,달빛 화살,코인 +,"보랏빛-은빛 궁수복, 긴 활, 달빛 화살, 민첩한 자세",unit_070-head.png,unit_070-full.png,,PNG 대기
@@ -87,14 +87,14 @@
 086,abomination,캐릭터,에픽,warcraft,undead,어보미네이션,Abomination,육중 돌격,고기 갈고리,방어 실드 +,"거대한 봉제 시체, 창자를 든 손, 갈고리, 철제 바느질 자국",unit_086-head.png,unit_086-full.png,,PNG 대기
 087,gargoyle,캐릭터,노멀,warcraft,undead,가고일,Gargoyle,공중 정찰,돌변,힌트 +,"돌 조각의 가고일, 박쥐 날개, 뾰족한 발톱, 석상 같은 회색",unit_087-head.png,unit_087-full.png,,PNG 대기
 088,death_knight,캐릭터,에픽,warcraft,undead,죽음의 기사,Death Knight,기병 지휘,죽음의 고삐,콤보 XP +,"검은 판금 갑주, 해골 투구, 푸른 룬 검, 언데드 군마",unit_088-head.png,unit_088-full.png,,PNG 대기
-001,sheep,펫,노멀,critter,critter,양,Sheep,동반자,,coin,"둥글고 푹신한 흰 양, 검은 얼굴과 다리, 작은 초원, 순한 눈",,,pet_001.png,PNG 대기
+001,sheep,펫,노멀,critter,critter,양,Sheep,동반자,,coin,"둥글고 푹신한 흰 양, 검은 얼굴과 다리, 작은 초원, 순한 눈",,,pet_001.png,적용 완료
 002,chicken,펫,노멀,critter,critter,닭,Chicken,동반자,,xp,"통통한 흰 닭, 붉은 볏, 노란 부리, 바닥을 쪼는 자세",,,pet_002.png,PNG 대기
 003,frog,펫,노멀,critter,critter,개구리,Frog,동반자,,speak,"연두색 개구리, 큰 눈, 물방울, 연잎 위에 앉은 모습",,,pet_003.png,PNG 대기
 004,deer,펫,레어,critter,critter,사슴,Deer,동반자,,xp,"갈색 사슴, 작은 뿔, 흰 점무늬, 숲의 안개",,,pet_004.png,PNG 대기
 005,scantid,펫,에픽,critter,critter,스캔티드,Scantid,동반자,,shield,"네 다리의 사막 생물, 등판의 결정판, 긴 꼬리, 모래빛 갑각",,,pet_005.png,PNG 대기
 006,kakaru,펫,레어,critter,critter,카카루,Kakaru,동반자,,speak,"긴 다리의 새, 화려한 깃털, 부채꼴 꼬리, 들판",,,pet_006.png,PNG 대기
 007,ragnasaur,펫,에픽,critter,critter,라그나사우르,Ragnasaur,동반자,,coin,"작은 공룡, 붉은 등판, 날카로운 발톱, 화산재 바닥",,,pet_007.png,PNG 대기
-008,ursadon,펫,레전더리,critter,critter,우르사돈,Ursadon,동반자,,shield,"북극곰처럼 큰 털북숭이 야수, 두꺼운 앞발, 얼음 결정, 푸른 눈",,,pet_008.png,PNG 대기
+008,ursadon,펫,레전더리,critter,critter,우르사돈,Ursadon,동반자,,shield,"북극곰처럼 큰 털북숭이 야수, 두꺼운 앞발, 얼음 결정, 푸른 눈",,,pet_008.png,적용 완료
 009,baby_murloc,펫,레어,critter,critter,아기 멜록,Baby Murloc,동반자,,coin,"아기 멜록, 큰 눈, 물갈퀴 손, 등지느러미, 물가의 조약돌",,,pet_009.png,PNG 대기
 010,wisp,펫,레어,critter,nightelf,위습,Wisp,동반자,,speak,"작은 푸른 빛 정령, 흐르는 꼬리, 반투명 몸, 달빛 숲",,,pet_010.png,PNG 대기
 011,larva,펫,노멀,starcraft,zerg,라바,Larva,동반자,,xp,"통통한 보랏빛 애벌레, 마디 몸, 작은 눈, 점막 위",,,pet_011.png,PNG 대기
@@ -107,7 +107,7 @@
 018,gryphon_hatchling,펫,에픽,critter,critter,아기 그리핀,Gryphon Hatchling,동반자,,shield,"솜털 같은 아기 그리핀, 작은 날개, 독수리 부리, 하늘빛",,,pet_018.png,PNG 대기
 019,wyvern_hatchling,펫,레어,critter,critter,아기 와이번,Wyvern Hatchling,동반자,,speak,"아기 와이번, 가죽 날개, 작은 뿔, 호기심 많은 눈",,,pet_019.png,PNG 대기
 020,moonlight_fawn,펫,레전더리,critter,critter,달빛 새끼사슴,Moonlight Fawn,동반자,,luck,"은빛 털의 새끼사슴, 달빛 반점, 작은 뿔, 반짝이는 발자국",,,pet_020.png,PNG 대기
-001,command_center,건물배경,레전더리,starcraft,terran,커맨드 센터,Command Center,fortress,,,"테란의 거대한 청회색 지휘 기지, 착륙 패드와 안테나, 황혼의 사막",,,bg_001.png,PNG 대기
+001,command_center,건물배경,레전더리,starcraft,terran,커맨드 센터,Command Center,fortress,,,"테란의 거대한 청회색 지휘 기지, 착륙 패드와 안테나, 황혼의 사막",,,bg_001.png,적용 완료
 002,barracks,건물배경,레어,starcraft,terran,배럭,Barracks,bunker,,,"낮은 테란 병영, 철제 셔터, 훈련장, 붉은 경고등",,,bg_002.png,PNG 대기
 003,bunker,건물배경,노멀,starcraft,terran,벙커,Bunker,bunker,,,"반쯤 땅에 박힌 철근 콘크리트 벙커, 사격구, 모래주머니",,,bg_003.png,PNG 대기
 004,starport,건물배경,에픽,starcraft,terran,스타포트,Starport,platform,,,"하늘로 뻗은 테란 발진 플랫폼, 활주로, 푸른 추진광",,,bg_004.png,PNG 대기
@@ -115,23 +115,23 @@
 006,spire,건물배경,에픽,starcraft,zerg,스파이어,Spire,spire,,,"거대한 뼈 탑, 둥지 구멍, 공중을 도는 그림자, 보랏빛 하늘",,,bg_006.png,PNG 대기
 007,evolution_chamber,건물배경,노멀,starcraft,zerg,진화의 구덩이,Evolution Chamber,hive,,,"점액이 고인 진화 웅덩이, 유기적 관, 초록 증기",,,bg_007.png,PNG 대기
 008,infested_hive,건물배경,레전더리,starcraft,zerg,감염된 하이브,Infested Hive,hive,,,"거대하게 자란 감염 군체, 촉수, 붉은 생체광, 잿빛 하늘",,,bg_008.png,PNG 대기
-009,nexus,건물배경,레전더리,starcraft,protoss,넥서스,Nexus,nexus,,,"황금빛 프로토스 넥서스, 떠 있는 결정, 사이오닉 빛기둥",,,bg_009.png,PNG 대기
+009,nexus,건물배경,레전더리,starcraft,protoss,넥서스,Nexus,nexus,,,"황금빛 프로토스 넥서스, 떠 있는 결정, 사이오닉 빛기둥",,,bg_009.png,적용 완료
 010,photon_cannon,건물배경,노멀,starcraft,protoss,포토 캐논,Photon Cannon,tower,,,"황금 장식의 방어 포탑, 결정 발광, 사막 절벽",,,bg_010.png,PNG 대기
 011,cybernetics_core,건물배경,레어,starcraft,protoss,사이버네틱스 코어,Cybernetics Core,nexus,,,"청금색 프로토스 연구 시설, 떠 있는 고리, 푸른 회로",,,bg_011.png,PNG 대기
 012,templar_archives,건물배경,에픽,starcraft,protoss,기사단 기록보관소,Templar Archives,nexus,,,"고대 프로토스 기록 보관소, 거대한 결정, 별빛 홀",,,bg_012.png,PNG 대기
-013,stormwind_castle,건물배경,신화,warcraft,alliance,스톰윈드 성,Stormwind Castle,castle,,,"웅장한 흰 돌 성, 푸른 지붕, 사자 깃발, 성문 앞 대로",,,bg_013.png,PNG 대기
+013,stormwind_castle,건물배경,신화,warcraft,alliance,스톰윈드 성,Stormwind Castle,castle,,,"웅장한 흰 돌 성, 푸른 지붕, 사자 깃발, 성문 앞 대로",,,bg_013.png,적용 완료
 014,town_hall,건물배경,노멀,warcraft,alliance,타운홀,Town Hall,town,,,"목조·석조 마을 회관, 붉은 지붕, 시장 광장, 깃발",,,bg_014.png,PNG 대기
 015,alliance_barracks,건물배경,레어,warcraft,alliance,얼라이언스 배럭,Alliance Barracks,town,,,"푸른 지붕의 병영, 훈련 마당, 사자 문장, 갑옷 걸이",,,bg_015.png,PNG 대기
 016,cathedral,건물배경,에픽,warcraft,alliance,빛의 성당,Cathedral of Light,cathedral,,,"높은 첨탑의 성당, 스테인드글라스, 성스러운 빛줄기",,,bg_016.png,PNG 대기
-017,orgrimmar_fortress,건물배경,신화,warcraft,horde,오그리마 요새,Orgrimmar Fortress,fortress,,,"붉은 흙과 철제 가시의 오크 요새, 해골 장식, 전쟁 북",,,bg_017.png,PNG 대기
+017,orgrimmar_fortress,건물배경,신화,warcraft,horde,오그리마 요새,Orgrimmar Fortress,fortress,,,"붉은 흙과 철제 가시의 오크 요새, 해골 장식, 전쟁 북",,,bg_017.png,적용 완료
 018,great_hall,건물배경,레어,warcraft,horde,그레이트 홀,Great Hall,town,,,"짐승 가죽 천막과 목조 대회관, 모닥불, 토템",,,bg_018.png,PNG 대기
 019,totem_camp,건물배경,노멀,warcraft,horde,토템 야영지,Totem Camp,totem,,,"여러 개의 조각 토템, 모래 바닥, 주술의 연기",,,bg_019.png,PNG 대기
 020,wyvern_nest,건물배경,에픽,warcraft,horde,와이번 둥지,Wyvern Nest,nest,,,"절벽에 걸린 거대 둥지, 가죽 날개, 알, 붉은 황혼",,,bg_020.png,PNG 대기
-021,moonwell,건물배경,레전더리,warcraft,nightelf,달샘,Moonwell,grove,,,"달빛이 고인 신성한 샘, 은빛 물, 돌 테두리, 밤의 숲",,,bg_021.png,PNG 대기
+021,moonwell,건물배경,레전더리,warcraft,nightelf,달샘,Moonwell,grove,,,"달빛이 고인 신성한 샘, 은빛 물, 돌 테두리, 밤의 숲",,,bg_021.png,적용 완료
 022,world_tree,건물배경,신화,warcraft,nightelf,세계수,World Tree,tree,,,"하늘을 덮는 거대한 세계수, 빛나는 잎, 뿌리 사이의 도시",,,bg_022.png,PNG 대기
 023,ancient_grove,건물배경,레어,warcraft,nightelf,고대의 숲,Ancient Grove,grove,,,"거대한 고목과 이끼, 반딧불, 달빛 내린 숲길",,,bg_023.png,PNG 대기
 024,moonlit_glade,건물배경,노멀,warcraft,nightelf,달빛 숲,Moonlit Glade,grove,,,"고요한 달빛 숲, 작은 개울, 은빛 풀",,,bg_024.png,PNG 대기
-025,necropolis,건물배경,레전더리,warcraft,undead,네크로폴리스,Necropolis,crypt,,,"하늘에 떠 있는 해골 요새, 푸른 서리, 보랏빛 구름",,,bg_025.png,PNG 대기
+025,necropolis,건물배경,레전더리,warcraft,undead,네크로폴리스,Necropolis,crypt,,,"하늘에 떠 있는 해골 요새, 푸른 서리, 보랏빛 구름",,,bg_025.png,적용 완료
 026,ziggurat,건물배경,레어,warcraft,undead,지구라트,Ziggurat,crypt,,,"서리 깃든 계단식 탑, 해골 문양, 푸른 횃불",,,bg_026.png,PNG 대기
 027,undercity,건물배경,에픽,warcraft,undead,언더시티,Undercity,crypt,,,"지하 도시의 녹색 운하, 석조 아치, 희미한 등불",,,bg_027.png,PNG 대기
 028,frozen_throne,건물배경,신화,warcraft,undead,프로즌 스로운,Frozen Throne,throne,,,"얼음 절벽 위의 왕좌, 푸른 서리 폭풍, 검은 갑주 실루엣",,,bg_028.png,PNG 대기

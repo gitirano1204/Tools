@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "generated": "2026-12-06",
   "note": "PNG를 assets/jp-units/ 에 넣은 뒤 items 에 id별 경로를 등록하면 앱이 자동으로 그림을 씁니다. 등록하지 않은 카드는 진영 엠블럼 플레이스홀더로 표시되며 깨진 이미지 요청을 보내지 않습니다.",
   "paths": {
@@ -14,5 +14,20 @@
       "art": "assets/jp-units/bg_XXX.png"
     }
   },
-  "items": {}
+  "items": {
+    "jim_raynor": { "head": "assets/jp-units/unit_001-head.png", "full": "assets/jp-units/unit_001-full.png" },
+    "marine": { "head": "assets/jp-units/unit_003-head.png", "full": "assets/jp-units/unit_003-full.png" },
+    "kerrigan_qob": { "head": "assets/jp-units/unit_015-head.png", "full": "assets/jp-units/unit_015-full.png" },
+    "artanis": { "head": "assets/jp-units/unit_029-head.png", "full": "assets/jp-units/unit_029-full.png" },
+    "thrall": { "head": "assets/jp-units/unit_055-head.png", "full": "assets/jp-units/unit_055-full.png" },
+    "tyrande": { "head": "assets/jp-units/unit_067-head.png", "full": "assets/jp-units/unit_067-full.png" },
+    "sheep": { "art": "assets/jp-units/pet_001.png" },
+    "ursadon": { "art": "assets/jp-units/pet_008.png" },
+    "command_center": { "art": "assets/jp-units/bg_001.png" },
+    "nexus": { "art": "assets/jp-units/bg_009.png" },
+    "stormwind_castle": { "art": "assets/jp-units/bg_013.png" },
+    "orgrimmar_fortress": { "art": "assets/jp-units/bg_017.png" },
+    "moonwell": { "art": "assets/jp-units/bg_021.png" },
+    "necropolis": { "art": "assets/jp-units/bg_025.png" }
+  }
 }
