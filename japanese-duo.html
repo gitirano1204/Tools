@@ -1705,6 +1705,7 @@
     /* 카드 아트: 배경은 하단 파노라마, 상단은 진영 그라데이션 */
     .card-art{background:radial-gradient(95% 70% at 50% 8%, color-mix(in srgb, var(--gc) 26%, transparent), transparent 62%), linear-gradient(180deg,#0e1a2b,#080f1a)}
     .card-art .ca-bg{inset:auto 0 0 0; height:64%}
+    .card-art .ca-bg.art{inset:0; height:auto}
     .card-art .ca-emblem{top:30%; height:44%}
     .card-art .ca-shade{background:linear-gradient(180deg, rgba(7,12,21,.10) 0%, rgba(7,12,21,0) 46%, rgba(7,12,21,.30) 74%, rgba(7,12,21,.86) 100%)}
 
@@ -6262,9 +6263,10 @@ function cardArtHTML(c, opts) {
   const img = src ? '<img class="ca-img" alt="" src="' + attr(src) + '" onerror="this.style.display=\'none\'">' : '';
   const bgCard = o.bg ? jpCard(o.bg) : null;
   const scene = c.k === 'bg' ? c.role : (bgCard && bgCard.role ? bgCard.role : (equippedScene() || defaultScene(c)));
-  /* 배경 카드 자신은 ca-img(cover)로 그림을 보여 주므로 ca-bg에는 art를 또 깔지 않는다 */
-  const bgArt = c.k === 'bg' ? '' : bgArtSrc(bgCard ? bgCard.id : bgId());
-  const bg = '<div class="ca-bg">' + (bgArt ? '<img class="ca-bgimg" alt="" src="' + attr(bgArt) + '">' : sceneSVG(scene, c.f)) + '</div><div class="ca-shade"></div>';
+  /* 배경 카드 자신은 ca-img(cover)로 그림을 보여 주므로 ca-bg에는 art를 또 깔지 않는다.
+     아트가 없는 카드는 기존 sceneSVG 밴드를 그대로 두고, 자기 그림이 있는 카드에만 배경 PNG를 full-bleed로 깐다 */
+  const bgArt = (c.k === 'bg' || !src) ? '' : bgArtSrc(bgCard ? bgCard.id : bgId());
+  const bg = '<div class="ca-bg' + (bgArt ? ' art' : '') + '">' + (bgArt ? '<img class="ca-bgimg" alt="" src="' + attr(bgArt) + '">' : sceneSVG(scene, c.f)) + '</div><div class="ca-shade"></div>';
   /* 그림이 있든 없든 엠블럼은 항상 뒤에 깔아 둔다 — PNG 로드 실패 시 깨진 이미지 대신 엠블럼이 보인다 */
   const em = '<div class="ca-emblem">' + sigilSVG(c.f) + '</div>';
   const count = (!o.bare && cardCount(c.id) > 1) ? '<span class="ca-count">×' + cardCount(c.id) + '</span>' : '';
