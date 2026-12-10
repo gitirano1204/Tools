@@ -4468,12 +4468,12 @@ const TYPE_COLORS = {
   '바위': ['#e3d7a8', '#9a7f3e']
 };
 const GRADES = {
-  normal: { key: 'normal', label: '노멀', stars: '●', odds: '42%', c1: '#e2e8f0', c2: '#94a3b8', glow: 'rgba(148,163,184,.45)', weight: 42, xp: 10 },
-  rare:   { key: 'rare',   label: '레어', stars: '◆', odds: '27%', c1: '#bfdbfe', c2: '#2563eb', glow: 'rgba(37,99,235,.6)',   weight: 27, xp: 25 },
-  epic:   { key: 'epic',   label: '에픽', stars: '◆◆', odds: '18%', c1: '#e9d5ff', c2: '#9333ea', glow: 'rgba(168,85,247,.7)',  weight: 18, xp: 60 },
-  legend: { key: 'legend', label: '레전더리', stars: '◆◆◆', odds: '9%', c1: '#fde68a', c2: '#f59e0b', glow: 'rgba(245,158,11,.78)', weight: 9, xp: 140 },
-  myth:   { key: 'myth',   label: '신화', stars: '★', odds: '3.2%', c1: '#fda4af', c2: '#be123c', glow: 'rgba(244,63,94,.82)', weight: 3.2, xp: 320 },
-  secret: { key: 'secret', label: '시크릿', stars: '✦', odds: '0.8%', c1: '#a5f3fc', c2: '#0f172a', glow: 'rgba(56,189,248,.85)', weight: 0.8, xp: 700 }
+  normal: { key: 'normal', label: '노멀', stars: '●', odds: '46%', c1: '#e2e8f0', c2: '#94a3b8', glow: 'rgba(148,163,184,.45)', weight: 46, xp: 10 },
+  rare:   { key: 'rare',   label: '레어', stars: '◆', odds: '28%', c1: '#bfdbfe', c2: '#2563eb', glow: 'rgba(37,99,235,.6)',   weight: 28, xp: 25 },
+  epic:   { key: 'epic',   label: '에픽', stars: '◆◆', odds: '16%', c1: '#e9d5ff', c2: '#9333ea', glow: 'rgba(168,85,247,.7)',  weight: 16, xp: 60 },
+  legend: { key: 'legend', label: '레전더리', stars: '◆◆◆', odds: '7%', c1: '#fde68a', c2: '#f59e0b', glow: 'rgba(245,158,11,.78)', weight: 7, xp: 140 },
+  myth:   { key: 'myth',   label: '신화', stars: '★', odds: '2.5%', c1: '#fda4af', c2: '#be123c', glow: 'rgba(244,63,94,.82)', weight: 2.5, xp: 320 },
+  secret: { key: 'secret', label: '시크릿', stars: '✦', odds: '0.5%', c1: '#a5f3fc', c2: '#0f172a', glow: 'rgba(56,189,248,.85)', weight: 0.5, xp: 700 }
 };
 const GRADE_ORDER = ['normal', 'rare', 'epic', 'legend', 'myth', 'secret'];
 const POKEDEX = [
@@ -4860,8 +4860,8 @@ function addPackTickets(packId, n, why, silent) {
   renderGachaHome();
   if (!silent) { playTone('stamp'); toast('🎟️ [' + packTag(packId) + '] 티켓 +' + n + (why ? ' · ' + why : '')); }
 }
-const PITY_SOFT = 8;    /* 8뽑 연속 레전더리 미만 → 레전더리+ 확정 */
-const PITY_HARD = 40;   /* 40뽑 → 신화 확정(천장) */
+const PITY_SOFT = 12;   /* 12뽑 연속 레전더리 미만 → 레전더리+ 확정 */
+const PITY_HARD = 50;   /* 50뽑 → 신화 확정(천장) */
 let packBusy = false, revFlipped = false, rolling = false, currentReveal = null;
 
 function ownedCount() { return Object.keys(state.gacha.owned || {}).length; }
@@ -4940,8 +4940,8 @@ function rollCard(packId) {
   const pityH = g.pityHigh || 0, pityM = g.pityMyth || 0;
   let grade;
   if (pityM >= PITY_HARD - 1) grade = 'myth';
-  else if (pityH >= PITY_SOFT) grade = pickGradeInPack({ legend: 62, myth: 26, secret: 12 }, pid);
-  else grade = pickGradeInPack({ normal: 42, rare: 27, epic: 18, legend: 9, myth: 3.2, secret: 0.8 }, pid);
+  else if (pityH >= PITY_SOFT) grade = pickGradeInPack({ legend: 75, myth: 20, secret: 5 }, pid);
+  else grade = pickGradeInPack({ normal: 46, rare: 28, epic: 16, legend: 7, myth: 2.5, secret: 0.5 }, pid);
   const pool = POKEDEX.filter(function (p) { return p.pack === pid && p.grade === grade; });
   const p = pool[Math.floor(Math.random() * pool.length)] || packCards(packById(pid))[0] || POKEDEX[0];
   const own = g.owned[p.slug];
