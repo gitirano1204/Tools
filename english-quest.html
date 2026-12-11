@@ -69,6 +69,7 @@
 
     /* ===== HUD 대시보드 ===== */
     #hud { scroll-margin-top: 72px; }
+    #tabMap { scroll-margin-top: 64px; }
     .hud-card {
       border: 2px solid #e0e7ff; border-bottom-width: 5px; border-radius: 18px;
       padding: 13px 14px; background: linear-gradient(160deg, #f5f7ff, #ffffff); margin-bottom: 12px;
@@ -158,7 +159,7 @@
     .setting-chip b { color: var(--primary-dark); }
     .setting-chip.on b { color: var(--green-dark); }
 
-    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 12px; }
     .tab-btn {
       padding: 9px 4px; border: 2px solid var(--border); border-bottom-width: 4px;
       border-radius: 13px; background: #fff; font-weight: 800; font-size: 12px;
@@ -1178,6 +1179,119 @@
 
     .boost-note { margin-top: 8px; font-size: 12px; font-weight: 800; color: #0e7490; text-align: center; }
 
+
+    /* ===== 🗺️ V3.0 에피소드 맵 · 별 보상 · 하드 모드 ===== */
+    .hero-ver { font-size: 11px; font-weight: 900; background: rgba(255,255,255,.25); border-radius: 8px; padding: 2px 6px; vertical-align: middle; }
+    .ep-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: -4px 0 12px; }
+    .ep-sum-item { background: #fff; border: 1.5px solid var(--border); border-radius: 13px; padding: 8px 6px; text-align: center; }
+    .ep-sum-item b { display: block; font-size: 15px; font-weight: 900; color: #b45309; }
+    .ep-sum-item span { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+    .ep-list-head { display: flex; align-items: baseline; justify-content: space-between; font-size: 13px; font-weight: 900; color: var(--primary-dark); margin: 14px 0 8px; }
+    .ep-list-head span { font-size: 11px; font-weight: 800; color: var(--muted); }
+    .ep-list { display: flex; flex-direction: column; gap: 10px; }
+    .ep-card { display: flex; align-items: center; gap: 11px; border: 2px solid var(--border); border-bottom-width: 5px; border-radius: 16px; background: #fff; padding: 11px 12px; cursor: pointer; }
+    .ep-card:active { transform: translateY(2px); }
+    .ep-card.locked { opacity: .62; background: #f9fafb; }
+    .ep-thumb { width: 52px; height: 52px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; box-shadow: inset 0 -3px 0 rgba(0,0,0,.16); }
+    .ep-info { flex: 1; min-width: 0; }
+    .ep-name { font-size: 14px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ep-meta { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ep-bar { height: 7px; border-radius: 999px; background: #eef2f7; margin-top: 6px; overflow: hidden; }
+    .ep-bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .ep-bar-sub { font-size: 10.5px; font-weight: 800; color: #94a3b8; margin-top: 3px; }
+    .ep-right { text-align: right; flex-shrink: 0; }
+    .ep-crown { font-size: 13px; letter-spacing: 1px; margin-bottom: 2px; }
+    .ep-go { display: inline-block; background: var(--primary); color: #fff; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 4px 10px; }
+    .ep-card.locked .ep-go { background: #9ca3af; }
+    .ep-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .ep-back { border: 1.5px solid var(--border); background: #fff; border-radius: 10px; padding: 7px 10px; font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer; color: var(--text); flex-shrink: 0; }
+    .ep-title { font-weight: 900; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ep-mode { display: flex; gap: 5px; background: #eef2ff; border-radius: 13px; padding: 4px; margin-bottom: 10px; }
+    .ep-mode button { flex: 1; border: none; background: transparent; font-family: inherit; font-weight: 900; font-size: 12.5px; color: #6366f1; padding: 9px 4px; border-radius: 10px; cursor: pointer; }
+    .ep-mode button.on { background: #fff; color: #3730a3; box-shadow: 0 2px 6px rgba(79,70,229,.22); }
+    .ep-mode button:disabled { color: #9ca3af; cursor: not-allowed; }
+    .ep-locknote { font-size: 11.5px; font-weight: 800; color: #92400e; background: #fffbeb; border: 1.5px dashed #fcd34d; border-radius: 11px; padding: 8px 10px; margin-bottom: 10px; }
+    .ep-map { position: relative; border: 2px solid #e0e7ff; border-radius: 20px; background: linear-gradient(180deg, #f8faff, #eef2ff); overflow: hidden; margin-bottom: 12px; }
+    .ep-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ep-node { position: absolute; transform: translateX(-50%); width: 76px; display: flex; flex-direction: column; align-items: center; padding: 0; border: none; background: none; font-family: inherit; cursor: pointer; }
+    .ep-node-bubble { position: relative; width: 62px; height: 62px; border-radius: 50%; background: #fff; border: 3px solid #c7d2fe; border-bottom-width: 6px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 12px rgba(30,41,59,.13); }
+    .ep-node-ico { font-size: 27px; line-height: 1; }
+    .ep-node.done .ep-node-bubble { background: linear-gradient(160deg, #fffbeb, #fef3c7); border-color: #fbbf24; border-bottom-color: #d97706; }
+    .ep-node.next .ep-node-bubble { border-color: #6366f1; border-bottom-color: #4338ca; animation: epPulse 1.7s ease-in-out infinite; }
+    .ep-node.locked { cursor: not-allowed; }
+    .ep-node.locked .ep-node-bubble { background: #f3f4f6; border-color: #d1d5db; border-bottom-color: #b6bcc6; box-shadow: none; }
+    @keyframes epPulse { 0%,100% { transform: scale(1); box-shadow: 0 6px 12px rgba(99,102,241,.2); } 50% { transform: scale(1.07); box-shadow: 0 6px 18px rgba(99,102,241,.45); } }
+    .ep-node-no { position: absolute; top: -7px; left: -5px; min-width: 22px; height: 22px; padding: 0 3px; border-radius: 999px; background: #6366f1; color: #fff; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+    .ep-node.done .ep-node-no { background: #d97706; }
+    .ep-node.locked .ep-node-no { background: #9ca3af; }
+    .ep-node-stars { margin-top: 3px; font-size: 13px; letter-spacing: 1px; line-height: 1; padding: 1px 5px; border-radius: 999px; background: rgba(255,255,255,.9); box-shadow: 0 1px 2px rgba(30,41,59,.08); }
+    .ep-node-stars i { font-style: normal; color: #b6c2d9; }
+    .ep-node-stars i.on { color: #f59e0b; text-shadow: 0 1px 0 #fff; }
+    .ep-node.locked .ep-node-stars { background: rgba(255,255,255,.65); }
+    .ep-node-name { margin-top: 2px; font-size: 10px; font-weight: 800; color: #475569; line-height: 1.16; max-width: 84px; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 1px 0 #fff, 0 0 4px #fff; }
+    .ep-node.locked .ep-node-name { color: #94a3b8; }
+    .ep-reward { border: 2px solid #fcd34d; border-bottom-width: 5px; border-radius: 18px; background: linear-gradient(165deg, #fffbeb, #fff); padding: 12px 13px; margin-bottom: 10px; }
+    .ep-rw-head { display: flex; align-items: baseline; justify-content: space-between; font-size: 12.5px; font-weight: 900; color: #92400e; }
+    .ep-rw-star { font-size: 15px; font-weight: 900; color: #b45309; }
+    .ep-rw-track { position: relative; height: 14px; border-radius: 999px; background: #fef3c7; border: 1.5px solid #fcd34d; margin: 8px 0 5px; overflow: hidden; }
+    .ep-rw-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #fbbf24, #f59e0b); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+    .ep-rw-mark { position: absolute; top: 0; width: 2px; height: 100%; background: rgba(180,83,9,.35); }
+    .ep-rw-sub { font-size: 11px; font-weight: 800; color: #a16207; }
+    .ep-chests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 9px; }
+    .ep-chest { display: flex; flex-direction: column; align-items: center; gap: 1px; border: 2px solid #e5e7eb; border-bottom-width: 4px; border-radius: 14px; background: #fff; padding: 8px 3px; font-family: inherit; cursor: pointer; }
+    .ep-chest .ch-ic { font-size: 23px; line-height: 1.1; filter: grayscale(1); opacity: .55; }
+    .ep-chest .ch-t { font-size: 11px; font-weight: 900; color: #6b7280; }
+    .ep-chest .ch-s { font-size: 9.5px; font-weight: 800; color: #9ca3af; }
+    .ep-chest.ready { border-color: #f59e0b; background: #fffbeb; animation: epChest 1.5s ease-in-out infinite; }
+    .ep-chest.ready .ch-ic { filter: none; opacity: 1; }
+    .ep-chest.ready .ch-t { color: #b45309; }
+    .ep-chest.ready .ch-s { color: #d97706; }
+    @keyframes epChest { 0%,100% { box-shadow: 0 0 0 rgba(245,158,11,0); } 50% { box-shadow: 0 0 12px rgba(245,158,11,.55); } }
+    .ep-chest.done { background: #f0fdf4; border-color: #86efac; cursor: default; }
+    .ep-chest.done .ch-ic { filter: none; opacity: 1; }
+    .ep-chest.done .ch-t { color: #15803d; }
+    .ep-chest.done .ch-s { color: #16a34a; }
+    .ep-rw-legend { font-size: 10px; font-weight: 700; color: #b45309; margin-top: 8px; line-height: 1.35; }
+    .ep-note { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.5; padding: 0 2px; }
+    .fb-pair { margin-top: 6px; font-size: 12px; font-weight: 800; color: #5b21b6; background: #f5f3ff; border-radius: 9px; padding: 6px 8px; }
+    .col-card.master-card.unlocked { border-color: #f59e0b; background: linear-gradient(180deg, #fffbeb, #fef3c7); }
+    .col-card.master-card .col-emoji { filter: drop-shadow(0 2px 5px rgba(245,158,11,.7)); }
+    .ep-badges { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .ep-badge { border: 1.5px solid var(--border); border-radius: 12px; background: #f9fafb; padding: 7px 8px; font-size: 10.5px; font-weight: 800; color: #94a3b8; display: flex; flex-direction: column; gap: 1px; }
+    .ep-badge.on { border-color: #fbbf24; background: #fffbeb; color: #92400e; }
+    .ep-badge b { font-size: 11px; }
+    .ep-badge i { font-style: normal; font-size: 9.5px; color: #a16207; }
+
+
+    /* ===== 🍬 V3.0 상점 · 연속 출석 보상 ===== */
+    .candy-bar-btn { width: 100%; display: flex; align-items: center; gap: 6px; border: 2px solid #fcd34d; border-bottom-width: 4px; border-radius: 14px; background: linear-gradient(135deg,#fffbeb,#fef3c7); color: #92400e; font-family: inherit; font-size: 12px; font-weight: 900; padding: 8px 11px; cursor: pointer; margin-bottom: 8px; }
+    .candy-bar-btn .cb-ic { font-size: 16px; }
+    .candy-bar-btn b { font-size: 15px; font-variant-numeric: tabular-nums; }
+    .candy-bar-btn .cb-k { font-weight: 800; color: #b45309; }
+    .candy-bar-btn .cb-hint { margin-left: 4px; font-size: 11px; background: #fff; border: 1px solid #fcd34d; border-radius: 999px; padding: 1px 7px; }
+    .candy-bar-btn .cb-go { margin-left: auto; font-size: 11.5px; color: #fff; background: #f59e0b; border-radius: 999px; padding: 3px 9px; }
+    .shop-panel.shop-panel-inline { max-width: none; margin: 0 0 10px; padding: 16px 13px 14px; }
+    .shop-owned { font-size: 10.5px; font-weight: 900; color: #fcd34d; background: rgba(251,191,36,.16); border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
+    .streak-ms-wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 10px; }
+    .streak-ms { display: flex; flex-direction: column; align-items: center; gap: 1px; border: 2px solid #e5e7eb; border-bottom-width: 4px; border-radius: 12px; background: #fff; padding: 6px 2px; font-family: inherit; cursor: pointer; }
+    .streak-ms .sm-ic { font-size: 18px; line-height: 1.15; filter: grayscale(1); opacity: .45; }
+    .streak-ms .sm-d { font-size: 11px; font-weight: 900; color: #6b7280; }
+    .streak-ms .sm-s { font-size: 9px; font-weight: 800; color: #9ca3af; }
+    .streak-ms.ready { border-color: #f59e0b; background: #fffbeb; animation: epChest 1.5s ease-in-out infinite; }
+    .streak-ms.ready .sm-ic { filter: none; opacity: 1; }
+    .streak-ms.ready .sm-d, .streak-ms.ready .sm-s { color: #b45309; }
+    .streak-ms.done { background: #f0fdf4; border-color: #86efac; cursor: default; }
+    .streak-ms.done .sm-ic { filter: none; opacity: 1; }
+    .streak-ms.done .sm-d { color: #15803d; }
+    .streak-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 7px; }
+    .streak-badge { font-size: 10px; font-weight: 900; border-radius: 999px; padding: 2px 7px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+    .stc-choice { width: 100%; display: flex; align-items: center; gap: 10px; border: 2px solid #e5e7eb; border-bottom-width: 4px; border-radius: 14px; background: #fff; padding: 10px 12px; font-family: inherit; cursor: pointer; margin-bottom: 8px; text-align: left; }
+    .stc-choice:active { transform: translateY(2px); }
+    .stc-choice .stc-em { font-size: 24px; flex-shrink: 0; }
+    .stc-choice .stc-main { flex: 1; display: flex; flex-direction: column; }
+    .stc-choice .stc-main b { font-size: 13px; font-weight: 900; }
+    .stc-choice .stc-main i { font-style: normal; font-size: 11px; color: #6b7280; font-weight: 700; }
+    .stc-choice .stc-go { font-size: 11.5px; font-weight: 900; color: #fff; background: #6366f1; border-radius: 999px; padding: 5px 10px; }
     /* ===== 📱 모바일 390px 이하 미세 조정 (가로 스크롤·버튼 잘림 방지) ===== */
     @media (max-width: 420px) {
       main { padding: 12px 12px 26px; }
@@ -1256,17 +1370,21 @@
     <div id="settingsBoard"></div>
     <div id="coachBar"></div>
 
+    <div id="candyBar"></div>
+
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('map', this)">🗺️ 탐험</button>
-      <button class="tab-btn" onclick="switchTab('dex', this)">🃏 도감 (<span id="dexCount">0</span>/<span id="dexTotal">29</span>)</button>
-      <button class="tab-btn" onclick="switchTab('wrong', this)">🔁 오답 (<span id="wrongCount">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('dex', this)">🃏 도감 <span id="dexCount">0</span></button>
+      <button class="tab-btn" onclick="switchTab('wrong', this)">🔁 오답 <span id="wrongCount">0</span></button>
       <button class="tab-btn" onclick="switchTab('book', this)">📖 단어장</button>
+      <button class="tab-btn" onclick="switchTab('shop', this)">🍬 상점</button>
     </div>
 
     <div id="tabMap"></div>
     <div id="tabDex" style="display:none;"></div>
     <div id="tabWrong" style="display:none;"></div>
     <div id="tabBook" style="display:none;"></div>
+    <div id="tabShop" style="display:none;"></div>
   </main>
 
   <main id="screenQuiz" style="display:none;">
@@ -1283,6 +1401,7 @@
   <div id="packOverlay" class="pack-ov" style="display:none;"><div id="packStage"></div></div>
   <div id="cardView" class="view-ov" style="display:none;" onclick="if(event.target===this)closeCardView()"><div id="cardViewInner" style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:320px;"></div></div>
   <div id="coachModal" class="modal" style="display:none;" onclick="if(event.target===this)closeCoachModal()"></div>
+  <div id="streakModal" class="modal" style="display:none;"><div class="modal-card" id="streakModalCard"></div></div>
   <div id="reportModal" class="modal" style="display:none;" onclick="if(event.target===this)closeReport()"><div id="reportCard" class="modal-card report-card"></div></div>
   <input type="file" id="restoreInput" accept=".json,application/json" style="display:none;" onchange="onRestoreFile(this)" />
 </div>
@@ -2292,12 +2411,398 @@ const CARDS = [
   { id: "c40", emoji: "🏡", name: "이웃 삐클", desc: "8과 심화 클리어 보상", hidden: false }
 ];
 
+
+/* ================= 🗺️ V3.0 에피소드 정의 =================
+   기존 66스테이지(id)는 그대로 두고, 화면에서 묶어 보여 주는 '에피소드'만 새로 만든다.
+   → 세이브의 state.stars 키(e1, l1_1 …)가 바뀌지 않으므로 기존 기록 100% 호환. */
+function _eRange(a, b) { const o = []; for (let i = a; i <= b; i++) o.push('e' + i); return o; }
+const EPISODES = [
+  { id: 'ep_e1', track: 'elem', icon: '🌱', name: '기초 1 · 첫걸음 마을', sub: '초등 기초 1~7', stages: _eRange(1, 7),
+    c1: '#bbf7d0', c2: '#15803d', master: { emoji: '🐣', name: '첫걸음 마스터' } },
+  { id: 'ep_e2', track: 'elem', icon: '🌈', name: '기초 2 · 색과 마음 언덕', sub: '초등 기초 8~14', stages: _eRange(8, 14),
+    c1: '#c7d2fe', c2: '#4338ca', master: { emoji: '🌈', name: '무지개 수호자' } },
+  { id: 'ep_e3', track: 'elem', icon: '🏘️', name: '기초 3 · 우리 동네 골목', sub: '초등 기초 15~20', stages: _eRange(15, 20),
+    c1: '#fde68a', c2: '#b45309', master: { emoji: '🦉', name: '골목길 지킴이' } },
+  { id: 'ep_e4', track: 'elem', icon: '🍁', name: '기초 4 · 계절과 직업 광장', sub: '초등 기초 21~26', stages: _eRange(21, 26),
+    c1: '#fdba74', c2: '#c2410c', master: { emoji: '🍁', name: '계절의 지배자' } }
+];
+(function () {
+  const META = [
+    { icon: '🍭', theme: '나를 찾는 숲', c1: '#fbcfe8', c2: '#be185d', m: '🦄', mn: '나를 찾은 자' },
+    { icon: '🎈', theme: '학교 언덕', c1: '#bfdbfe', c2: '#1d4ed8', m: '🎈', mn: '학교 언덕의 수호자' },
+    { icon: '🌍', theme: '초록 지구 섬', c1: '#a7f3d0', c2: '#047857', m: '🐋', mn: '초록 지구의 수호자' },
+    { icon: '📜', theme: '지혜의 서고', c1: '#e9d5ff', c2: '#6b21a8', m: '📜', mn: '지혜 서고의 수호자' },
+    { icon: '🗺️', theme: '한국 여행 해안', c1: '#a5f3fc', c2: '#0e7490', m: '🐬', mn: '여행 해안의 수호자' },
+    { icon: '🎨', theme: '예술의 미술관', c1: '#fecaca', c2: '#b91c1c', m: '🖼️', mn: '미술관의 수호자' },
+    { icon: '🍳', theme: '맛있는 세상', c1: '#fed7aa', c2: '#c2410c', m: '🍳', mn: '맛있는 세상의 수호자' },
+    { icon: '🤗', theme: '함께 사는 마을', c1: '#ddd6fe', c2: '#5b21b6', m: '🤗', mn: '함께 사는 마을의 수호자' }
+  ];
+  META.forEach(function (meta, i) {
+    const n = i + 1;
+    EPISODES.push({
+      id: 'ep_l' + n, track: 'mid', icon: meta.icon, name: 'Lesson ' + n + ' · ' + meta.theme, sub: '중1 교과서 Lesson ' + n,
+      stages: ['l' + n + '_1', 'l' + n + '_2', 'l' + n + '_3', 'l' + n + 'a', 'l' + n + 'b'],
+      c1: meta.c1, c2: meta.c2, master: { emoji: meta.m, name: meta.mn }
+    });
+  });
+})();
+
+/* 👑 에피소드 올별(3/3) 전용 마스터 카드 — 일반 뽑기에서는 절대 나오지 않는다 */
+EPISODES.forEach(function (ep) {
+  CARDS.push({
+    id: 'm_' + ep.id, emoji: ep.master.emoji, name: ep.master.name,
+    desc: ep.name.split('·').pop().trim() + ' 올별 보상 · 뽑기 불가', hidden: true, master: true, ep: ep.id
+  });
+});
 const ALL_WORDS = STAGES.flatMap(s => s.words.map(w => ({ ...w, stageId: s.id, lesson: s.lesson })));
 const ELEM_WORDS = STAGES.filter(s => s.gentle).flatMap(s => s.words.map(w => ({ ...w, stageId: s.id })));   /* 초등 163단어 */
 const WORD_BY_ID = {};
 ALL_WORDS.forEach(w => { if (!WORD_BY_ID[w.id]) WORD_BY_ID[w.id] = w; });
+
+/* ================= 🗺️ V3.0 에피소드 맵 · 별 보상 · 하드 모드 ================= */
+let mapEp = null;          /* 열어 둔 에피소드 id (null이면 에피소드 목록) */
+let mapMode = 'normal';    /* 'normal' | 'hard' */
+const STAGE_BY_ID = {};
+STAGES.forEach(function (st) { STAGE_BY_ID[st.id] = st; });
+const EP_BY_ID = {};
+EPISODES.forEach(function (ep) { EP_BY_ID[ep.id] = ep; });
+const WORD_BY_EN = {};
+ALL_WORDS.forEach(function (w) { const k = String(w.en || '').toLowerCase(); if (k && !WORD_BY_EN[k]) WORD_BY_EN[k] = w; });
+
+/* ---------- 유의어·반의어 짝 (하드 모드 3번 스테이지용) ---------- */
+const SYN_PAIRS = {
+  'big': 'huge', 'huge': 'giant', 'giant': 'big',
+  'love': 'like', 'like': 'love',
+  'wonderful': 'fantastic', 'fantastic': 'wonderful',
+  'kind': 'friendly', 'friendly': 'kind',
+  'smart': 'wise', 'wise': 'smart',
+  'tip': 'advice', 'advice': 'tip',
+  'trust': 'believe in', 'believe in': 'trust',
+  'easy': 'simple', 'simple': 'easy',
+  'pretty': 'cute', 'cute': 'pretty',
+  'scared': 'be afraid of', 'be afraid of': 'scared',
+  'get ready': 'prepare', 'prepare': 'get ready'
+};
+const ANT_PAIRS = {
+  'up': 'down', 'down': 'up', 'open': 'close', 'close': 'open',
+  'fast': 'slow', 'slow': 'fast', 'long': 'short', 'short': 'long',
+  'new': 'old', 'old': 'new', 'many': 'few', 'few': 'many',
+  'full': 'empty', 'empty': 'full', 'good': 'bad', 'bad': 'good',
+  'pretty': 'ugly', 'ugly': 'pretty', 'strong': 'weak', 'weak': 'strong',
+  'happy': 'sad', 'sad': 'happy', 'big': 'small', 'small': 'big',
+  'hot': 'cold', 'cold': 'hot', 'cheap': 'expensive', 'expensive': 'cheap',
+  'buy': 'sell', 'sell': 'buy', 'sweet': 'sour', 'sour': 'sweet',
+  'dirty': 'clean', 'clean': 'dirty', 'brave': 'shy', 'shy': 'brave',
+  'thin': 'thick', 'thick': 'thin', 'boring': 'interesting', 'interesting': 'boring'
+};
+
+/* ---------- 하드(심화) 스테이지 — 에피소드마다 3개 ---------- */
+const HARD_STAGES = [];
+const HARD_BY_ID = {};
+function hardStagesOf(ep) { return HARD_STAGES.filter(function (h) { return h.ep === ep.id; }); }
+function spreadPick(list, n, avoid) {
+  const out = [];
+  const src = (list || []).filter(function (w) { return !avoid || avoid.indexOf(w) < 0; });
+  if (!src.length) return out;
+  const step = src.length / n;
+  for (let i = 0; i < n; i++) {
+    const w = src[Math.min(src.length - 1, Math.floor(i * step))];
+    if (w && out.indexOf(w) < 0) out.push(w);
+  }
+  return out;
+}
+(function buildHardStages() {
+  const DEFS = [
+    { no: 1, icon: '⌨️', title: '철자의 달인' },
+    { no: 2, icon: '📖', title: '문맥의 눈' },
+    { no: 3, icon: '🔎', title: '유의어·반의어 추론' }
+  ];
+  EPISODES.forEach(function (ep) {
+    const pool = [];
+    ep.stages.forEach(function (id) {
+      const st = STAGE_BY_ID[id];
+      if (!st) return;
+      (st.words || []).forEach(function (w) { if (pool.indexOf(w) < 0) pool.push(w); });
+    });
+    if (!pool.length) return;
+    const isSingle = function (w) { return String(w.en).indexOf(' ') < 0 && /^[a-zA-Z]{3,10}$/.test(w.en); };
+    const simple = pool.filter(isSingle);
+    const blankable = pool.filter(function (w) { return !!blankHTML(w); });
+    const w1 = spreadPick(simple.length >= 5 ? simple : pool, 8);
+    const w2 = spreadPick(blankable, 8, w1);
+    /* 🔎 3번 스테이지: 유의어·반의어 짝이 있는 단어를 먼저 채우고, 나머지는 문맥 추론으로 */
+    const pairPool = pool.filter(function (w) {
+      const k = String(w.en).toLowerCase();
+      return !!(ANT_PAIRS[k] && WORD_BY_EN[ANT_PAIRS[k]]) || !!(SYN_PAIRS[k] && WORD_BY_EN[SYN_PAIRS[k]]);
+    });
+    const w3 = spreadPick(pairPool, 4).filter(function (w) { return w1.indexOf(w) < 0 && w2.indexOf(w) < 0; });
+    spreadPick(pool, 8, w1.concat(w2).concat(w3)).forEach(function (w) { if (w3.length < 8) w3.push(w); });
+    const plan1 = w1.map(function () { return { kind: 'spell' }; });
+    const plan2 = w2.map(function (w, i) {
+      const single = isSingle(w);
+      return { kind: (single && i % 2 === 0) ? 'blank_spell' : 'blank' };
+    });
+    const plan3 = w3.map(function (w, i) {
+      const key = String(w.en).toLowerCase();
+      const ant = ANT_PAIRS[key], syn = SYN_PAIRS[key];
+      /* 둘 다 있으면 번갈아 나오게 해서 문제 유형이 한쪽으로 몰리지 않도록 */
+      if (ant && syn && WORD_BY_EN[ant] && WORD_BY_EN[syn]) {
+        return i % 2 === 0 ? { kind: 'ant', answerWord: WORD_BY_EN[ant] } : { kind: 'syn', answerWord: WORD_BY_EN[syn] };
+      }
+      if (ant && WORD_BY_EN[ant]) return { kind: 'ant', answerWord: WORD_BY_EN[ant] };
+      if (syn && WORD_BY_EN[syn]) return { kind: 'syn', answerWord: WORD_BY_EN[syn] };
+      return { kind: blankHTML(w) ? 'blank_en' : 'ko_to_en' };
+    });
+    const sets = [{ w: w1, plan: plan1 }, { w: w2, plan: plan2 }, { w: w3, plan: plan3 }];
+    DEFS.forEach(function (def, di) {
+      const set = sets[di];
+      if (!set.w.length) return;
+      const hs = {
+        id: 'hd_' + ep.id + '_' + def.no, ep: ep.id, hno: def.no, icon: def.icon,
+        title: '하드 ' + def.no + ' · ' + def.title, short: def.title,
+        pack: ep.track === 'elem' ? 'elem' : 'mid', gentle: false, hard: true,
+        round: set.w.length, words: set.w, plan: set.plan
+      };
+      HARD_STAGES.push(hs);
+      HARD_BY_ID[hs.id] = hs;
+      STAGE_BY_ID[hs.id] = hs;
+    });
+  });
+})();
+
+/* ---------- 에피소드 계산 도우미 ---------- */
+function stageShortName(title) {
+  const parts = String(title || '').split('·');
+  return (parts.length > 1 ? parts[parts.length - 1] : (title || '')).trim();
+}
+function epStagesOf(ep) {
+  return (ep.stages || []).map(function (id) { return STAGE_BY_ID[id]; }).filter(function (st) { return !!st; });
+}
+function starSumOf(list) { let n = 0; for (let i = 0; i < list.length; i++) n += (state.stars[list[i].id] || 0); return n; }
+function epStarSum(ep, mode) { return starSumOf(mode === 'hard' ? hardStagesOf(ep) : epStagesOf(ep)); }
+function epClearedNum(ep) { return epStagesOf(ep).filter(function (st) { return (state.stars[st.id] || 0) >= 1; }).length; }
+function epWordNum(ep) { let n = 0; epStagesOf(ep).forEach(function (st) { n += (st.words || []).length; }); return n; }
+function epOfStage(id) {
+  for (let i = 0; i < EPISODES.length; i++) {
+    if (EPISODES[i].stages.indexOf(id) >= 0) return EPISODES[i];
+  }
+  const hs = HARD_BY_ID[id];
+  return hs ? EP_BY_ID[hs.ep] || null : null;
+}
+function hardUnlockedFor(ep) {
+  if (state.unlockAll) return true;
+  const list = epStagesOf(ep);
+  if (!list.length) return false;
+  return list.every(function (st) { return (state.stars[st.id] || 0) >= 1; });
+}
+function hardStageUnlocked(ep, idx) {
+  if (!hardUnlockedFor(ep)) return false;
+  if (idx === 0 || state.unlockAll) return true;
+  const list = hardStagesOf(ep);
+  const prev = list[idx - 1];
+  return !!prev && (state.stars[prev.id] || 0) >= 1;
+}
+function epNodeStarsHTML(n) {
+  let out = '';
+  for (let i = 0; i < 3; i++) out += '<i class="' + (i < n ? 'on' : '') + '">' + (i < n ? '★' : '☆') + '</i>';
+  return out;
+}
+function epChestThresholds(max) { return [Math.ceil(max / 3), Math.ceil((max * 2) / 3), max]; }
+function chestKey(epId, mode, tier) { return epId + ':' + mode + ':c' + tier; }
+function chestClaimed(epId, mode, tier) { return !!(state.chests && state.chests[chestKey(epId, mode, tier)]); }
+function epReadyChests(ep, mode) {
+  const nodes = epNodeList(ep, mode);
+  const got = starSumOf(nodes);
+  const th = epChestThresholds(nodes.length * 3);
+  let n = 0;
+  for (let t = 1; t <= 3; t++) if (got >= th[t - 1] && !chestClaimed(ep.id, mode, t)) n++;
+  return n;
+}
+
+/* 노말·하드 공통 노드 목록 */
+function epNodeList(ep, mode) {
+  const nodes = [];
+  if (mode === 'hard') {
+    hardStagesOf(ep).forEach(function (hs, i) {
+      nodes.push({
+        id: hs.id, no: hs.hno, icon: hs.icon, name: hs.short, stars: state.stars[hs.id] || 0,
+        unlocked: hardStageUnlocked(ep, i), hard: true
+      });
+    });
+    return nodes;
+  }
+  epStagesOf(ep).forEach(function (st) {
+    const idx = STAGES.indexOf(st);
+    nodes.push({
+      id: st.id, no: nodes.length + 1, icon: st.icon, name: stageShortName(st.title),
+      stars: state.stars[st.id] || 0, unlocked: isUnlocked(idx), gentle: !!st.gentle
+    });
+  });
+  return nodes;
+}
+
+/* ---------- 화면: 에피소드 목록 ---------- */
+function openEpisode(id) {
+  if (!EP_BY_ID[id]) return;
+  playTone('tap');
+  mapEp = id;
+  mapMode = 'normal';
+  renderMap();
+  scrollHomeTop();
+}
+function closeEpisode() { playTone('tap'); mapEp = null; renderMap(); scrollHomeTop(); }
+function setMapMode(mode) {
+  const ep = EP_BY_ID[mapEp];
+  if (!ep) return;
+  if (mode === 'hard' && !hardUnlockedFor(ep)) { playTone('bad'); toast('🔒 이 에피소드 노말 스테이지를 모두 깨면 하드가 열려!'); return; }
+  playTone('tap');
+  mapMode = mode;
+  renderMap();
+  scrollHomeTop();
+}
+function scrollHomeTop() {
+  /* 화면 맨 위(대시보드)가 아니라 탐험 지도가 바로 보이게 스크롤 */
+  const el = document.getElementById('tabMap');
+  try { if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+}
+function epNodeTap(epId, mode, i) {
+  const ep = EP_BY_ID[epId];
+  if (!ep) return;
+  const nd = epNodeList(ep, mode)[i];
+  if (!nd) return;
+  if (!nd.unlocked) { playTone('bad'); toast(mode === 'hard' ? '🔒 앞 하드 스테이지를 먼저 깨자!' : '🔒 앞 스테이지를 먼저 깨야 열려!'); return; }
+  if (mode === 'hard') startHardStage(nd.id);
+  else startStage(nd.id);
+}
+function startHardStage(id) {
+  const hs = HARD_BY_ID[id];
+  if (!hs) return;
+  playTone('tap');
+  launchQuiz(hs.id, hs.words, false, { plan: hs.plan, hard: true });
+}
+
+/* ---------- 화면: 지그재그 발판 맵 ---------- */
+function epMapHTML(ep, nodes, mode) {
+  const n = nodes.length;
+  if (!n) return '';
+  const ROW = 118, TOP = 62, BOT = 76;
+  const H = TOP + (n - 1) * ROW + BOT;
+  const xAt = function (i) { return 50 + 18 * Math.sin((i * Math.PI) / 2); };
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const x = xAt(i).toFixed(2), y = TOP + i * ROW;
+    if (i === 0) { d += 'M' + x + ' ' + y; continue; }
+    const px = xAt(i - 1).toFixed(2), py = TOP + (i - 1) * ROW;
+    d += ' C' + px + ' ' + (py + 50) + ' ' + x + ' ' + (y - 50) + ' ' + x + ' ' + y;
+  }
+  const got = starSumOf(nodes);
+  const pct = Math.round((got / (n * 3)) * 100);
+  let nextIdx = -1;
+  for (let i = 0; i < n; i++) { if (nodes[i].unlocked && nodes[i].stars < 3) { nextIdx = i; break; } }
+  let html = '<div class="ep-map" style="height:' + H + 'px">' +
+    '<svg viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="' + d + '" fill="none" stroke="#dbe3f4" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + d + '" fill="none" stroke="#fbbf24" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' +
+      '<path d="' + d + '" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" stroke-dasharray="5 8" opacity="0.9"/>' +
+    '</svg>';
+  nodes.forEach(function (nd, i) {
+    const x = xAt(i).toFixed(2), y = TOP + i * ROW - 31;
+    const cls = nd.stars > 0 ? 'done' : (nd.unlocked ? (i === nextIdx ? 'next' : '') : 'locked');
+    html += '<button class="ep-node ' + cls + '" style="left:' + x + '%;top:' + y + 'px" ' +
+      'onclick="epNodeTap(\'' + ep.id + '\',\'' + mode + '\',' + i + ')" aria-label="' + esc(nd.name) + '">' +
+      '<span class="ep-node-bubble"><span class="ep-node-ico">' + (nd.unlocked ? nd.icon : '🔒') + '</span>' +
+      '<span class="ep-node-no">' + nd.no + '</span></span>' +
+      '<span class="ep-node-stars">' + epNodeStarsHTML(nd.stars) + '</span>' +
+      '<span class="ep-node-name">' + esc(nd.name) + '</span>' +
+    '</button>';
+  });
+  return html + '</div>';
+}
+
+/* ---------- 화면: 별 진행도 + 3단계 보상 상자 ---------- */
+function epChestHTML(ep, mode, nodes, tier, got) {
+  const th = epChestThresholds(nodes.length * 3);
+  const need = th[tier - 1];
+  const done = chestClaimed(ep.id, mode, tier);
+  const ready = !done && got >= need;
+  const icon = tier === 3 ? (mode === 'hard' ? '💎' : '👑') : (tier === 2 ? '🎁' : '🎟️');
+  const label = tier === 3 ? '올별' : tier + '/3';
+  const sub = done ? '수령 완료' : ready ? '받기!' : '★' + need;
+  return '<button class="ep-chest ' + (done ? 'done' : '') + (ready ? ' ready' : '') + '" ' + (done ? 'disabled' : '') +
+    ' onclick="claimChest(\'' + ep.id + '\',\'' + mode + '\',' + tier + ')">' +
+    '<span class="ch-ic">' + (done ? '✅' : icon) + '</span>' +
+    '<span class="ch-t">' + label + '</span>' +
+    '<span class="ch-s">' + sub + '</span></button>';
+}
+function epRewardHTML(ep, mode, nodes) {
+  const max = nodes.length * 3;
+  const got = starSumOf(nodes);
+  const pct = max ? Math.round((got / max) * 100) : 0;
+  const th = epChestThresholds(max);
+  const readyN = epReadyChests(ep, mode);
+  let marks = '';
+  for (let t = 1; t <= 2; t++) marks += '<i class="ep-rw-mark" style="left:' + Math.round((th[t - 1] / max) * 100) + '%"></i>';
+  return '<div class="ep-reward">' +
+    '<div class="ep-rw-head"><span>' + (mode === 'hard' ? '🔥 하드 별 모으기' : '🗺️ 노말 별 모으기') + '</span>' +
+      '<span class="ep-rw-star">★ ' + got + ' / ' + max + '</span></div>' +
+    '<div class="ep-rw-track"><div class="ep-rw-fill" style="width:' + pct + '%"></div>' + marks + '</div>' +
+    '<div class="ep-rw-sub">' + (readyN ? '🎁 받을 수 있는 보상 상자 ' + readyN + '개! 상자를 눌러 받아.' : (got >= max ? '✅ 이 에피소드 별을 모두 모았어!' : '별을 모으면 아래 상자가 열려.')) + '</div>' +
+    '<div class="ep-chests">' + [1, 2, 3].map(function (t) { return epChestHTML(ep, mode, nodes, t, got); }).join('') + '</div>' +
+    '<div class="ep-rw-legend">🎟️ 1/3 전용 티켓 +3 · 🎁 2/3 만능 뽑기권 +1 · ' +
+      (mode === 'hard' ? '💎 올별 하드 마스터 배지 + 만능 3장 + 800 XP' : '👑 올별 마스터 카드(뽑기 불가) + 배지 + 만능 2장') + '</div>' +
+  '</div>';
+}
+
+/* ---------- 보상 수령 ---------- */
+function claimChest(epId, mode, tier) {
+  const ep = EP_BY_ID[epId];
+  if (!ep) return;
+  const nodes = epNodeList(ep, mode);
+  const max = nodes.length * 3;
+  const got = starSumOf(nodes);
+  const th = epChestThresholds(max);
+  const need = th[tier - 1];
+  if (!state.chests || typeof state.chests !== 'object') state.chests = {};
+  if (chestClaimed(epId, mode, tier)) { toast('이미 받은 보상이야 ✅'); return; }
+  if (got < need) { playTone('bad'); toast('★ ' + need + '개를 모으면 열려! 지금 ★' + got + '개'); return; }
+  const pack = ep.track === 'elem' ? 'elem' : 'mid';
+  const lines = [];
+  if (tier === 1) {
+    addPackTickets(pack, 3, null, true);
+    state.xp += 150; addCandy(30);
+    lines.push('🎟️ 전용 티켓 +3', '🍬 사탕 +30', '+150 XP');
+  } else if (tier === 2) {
+    state.gacha.tickets = (state.gacha.tickets || 0) + 1;
+    state.xp += 300; addCandy(60);
+    lines.push('🎟️ 만능 뽑기권 +1', '🍬 사탕 +60', '+300 XP');
+  } else if (mode === 'normal') {
+    const card = CARDS.find(function (c) { return c.id === 'm_' + ep.id; });
+    if (card && state.cards.indexOf(card.id) < 0) state.cards.push(card.id);
+    state.gacha.tickets = (state.gacha.tickets || 0) + 2;
+    state.hearts = 5;
+    state.xp += 500; addCandy(150);
+    if (!Array.isArray(state.masterBadges)) state.masterBadges = [];
+    if (state.masterBadges.indexOf(ep.id) < 0) state.masterBadges.push(ep.id);
+    lines.push('👑 ' + (card ? card.emoji + ' ' + card.name : '마스터 카드'), '🏅 마스터 배지', '🎟️ 만능 뽑기권 +2', '🍬 사탕 +150', '+500 XP', '❤️ 하트 풀충전');
+  } else {
+    state.gacha.tickets = (state.gacha.tickets || 0) + 3;
+    state.hearts = 5;
+    state.xp += 800; addCandy(200);
+    if (!Array.isArray(state.masterBadges)) state.masterBadges = [];
+    const hk = epId + ':hard';
+    if (state.masterBadges.indexOf(hk) < 0) state.masterBadges.push(hk);
+    lines.push('💎 하드 마스터 배지', '🎟️ 만능 뽑기권 +3', '🍬 사탕 +200', '+800 XP', '❤️ 하트 풀충전');
+  }
+  state.chests[chestKey(epId, mode, tier)] = true;
+  saveState();
+  playTone('win');
+  renderTop();
+  renderAll();
+  celebrate('🎁 보상 획득!', lines.join(' · '));
+}
+
 const STORAGE_KEY = 'pikl_eng_quest_v1';   /* ⚠️ 절대 변경 금지 — 기존 세이브 호환의 기준 */
-const SCHEMA_VERSION = 2;           /* V2.1 학습 시스템(날짜별 복습·리포트·백업) */
+const SCHEMA_VERSION = 3;           /* V3.0 에피소드 맵·별 보상·하드 모드 (V2.1 학습 시스템 포함) */
 const CORRUPT_BACKUP_KEY = 'pikl_eng_quest_v1_corrupt';   /* 읽지 못한 원본 보관용 — 기본값 덮어쓰기 방지 */
 const AUTO_NEXT_MS = 3000;          /* 정답일 때만 3초 뒤 자동 넘김 (오답은 수동) */
 const DAILY_GOAL_DEFAULT = 10;      /* 새 사용자 기본 목표 */
@@ -2395,7 +2900,15 @@ function defaultState() {
       owned: {}, partner: null, pityHigh: 0, pityMyth: 0, pityUR: 0, total: 0,
       lastGoal: '', pack: 'elem', packsSeen: ['elem'], wrongClears: 0, bonds: {},
       dupCount: 0, giftPatch1: false, dailyFreePullDate: ''
-    }
+    },
+    /* ===== V3.0 에피소드 별 보상 ===== */
+    chests: {},          /* 'ep_l1:normal:c1' → true (받은 보상 상자) */
+    masterBadges: [],    /* 'ep_l1' (노말 올별) · 'ep_l1:hard' (하드 올별) */
+    /* ===== 🍬 V3.0 사탕 지갑 · 아이템 · 연속 출석 보상 ===== */
+    candy: 0,                           /* 게임 안 유일한 재화 — 정답·클리어·별 보상·출석으로 획득 */
+    items: { spellHint: 0 },            /* 🔤 스펠링 힌트권 */
+    streakRewards: {},                  /* 연속 출석 마일스톤(일) → 수령한 '연속 시작일' */
+    streakBadges: []                    /* '7' · '14' · '30' */
   };
 }
 function loadState() {
@@ -2518,6 +3031,36 @@ function loadState() {
   /* ===== 🧭 V2.1 학습 시스템 마이그레이션 (기존 세이브 100% 보존) =====
      · 저장 키(pikl_eng_quest_v1)와 기존 필드(xp·별점·카드·뽑기·오답·친밀도)는 그대로 둔다.
      · 새 필드만 안전한 기본값으로 채운다. */
+  /* ===== 🗺️ V3.0 에피소드 보상 기록 (없으면 빈 값으로 시작 — 기존 세이브 그대로) ===== */
+  s.chests = {};
+  if (raw.chests && typeof raw.chests === 'object' && !Array.isArray(raw.chests)) {
+    Object.keys(raw.chests).forEach(function (k) {
+      if (/^[A-Za-z0-9_]+:(normal|hard):c[123]$/.test(k) && raw.chests[k] === true) s.chests[k] = true;
+    });
+  }
+  s.masterBadges = (Array.isArray(raw.masterBadges) ? raw.masterBadges : []).filter(function (x, i, a) {
+    return typeof x === 'string' && x && a.indexOf(x) === i;
+  });
+  /* ===== 🍬 사탕 지갑 — 예전 '파트너별 사탕'을 그대로 이어받는다 ===== */
+  let legacyCandy = 0;
+  Object.keys(s.gacha.bonds || {}).forEach(function (k) {
+    const b = s.gacha.bonds[k];
+    if (b && typeof b.c === 'number' && b.c > 0) legacyCandy += Math.floor(b.c);
+  });
+  if (typeof raw.candy === 'number' && isFinite(raw.candy) && raw.candy >= 0) s.candy = Math.floor(raw.candy);
+  else s.candy = Math.min(99999, legacyCandy);
+  if (!s.items || typeof s.items !== 'object' || Array.isArray(s.items)) s.items = {};
+  s.items.spellHint = (typeof s.items.spellHint === 'number' && s.items.spellHint > 0) ? Math.floor(s.items.spellHint) : 0;
+  s.streakRewards = {};
+  if (raw.streakRewards && typeof raw.streakRewards === 'object' && !Array.isArray(raw.streakRewards)) {
+    Object.keys(raw.streakRewards).forEach(function (k) {
+      const v = raw.streakRewards[k];
+      if (/^\d+$/.test(k) && typeof v === 'string') s.streakRewards[k] = v;
+    });
+  }
+  s.streakBadges = (Array.isArray(raw.streakBadges) ? raw.streakBadges : []).filter(function (x, i, a) {
+    return typeof x === 'string' && x && a.indexOf(x) === i;
+  });
   s.schemaVersion = SCHEMA_VERSION;
   s.dailyGoal = (DAILY_GOAL_OPTIONS.indexOf(raw.dailyGoal) >= 0) ? raw.dailyGoal : DAILY_GOAL_DEFAULT;
   if (typeof s.longTerm !== 'number' || isNaN(s.longTerm)) s.longTerm = 0;
@@ -3190,6 +3733,101 @@ function renderMasteryBoard() {
     '</div>';
 }
 
+/* ---------- 🔥 연속 출석 보상 (V3.0) ---------- */
+const STREAK_MILESTONES = [
+  { d: 3, icon: '🎟️', name: '만능 뽑기권 1장 + 사탕 30' },
+  { d: 5, icon: '❤️', name: '하트 풀충전 + 사탕 50' },
+  { d: 7, icon: '🎁', name: '7일 개근 선택 보상 (3개 중 1)', choice: true },
+  { d: 14, icon: '🏅', name: '만능 2장 + 사탕 200 + 14일 배지' },
+  { d: 30, icon: '👑', name: '만능 3장 + 사탕 500 + 전설 배지' }
+];
+function streakInfo() {
+  const set = new Set(state.att.dates || []);
+  const today = todayStr();
+  const d = new Date();
+  if (!set.has(dstr(d))) d.setDate(d.getDate() - 1);   /* 오늘 아직 안 찍었으면 어제까지로 계산 */
+  let n = 0, startDs = dstr(d);
+  while (set.has(dstr(d))) { n++; startDs = dstr(d); d.setDate(d.getDate() - 1); }
+  return { streak: n, start: n ? startDs : today, todayDone: set.has(today) };
+}
+function streakClaimed(m, start) { return !!((state.streakRewards || {})[String(m)] === start); }
+function grantStreakBadge(k) {
+  if (!Array.isArray(state.streakBadges)) state.streakBadges = [];
+  if (state.streakBadges.indexOf(k) < 0) state.streakBadges.push(k);
+}
+function streakClaim(d) {
+  const ms = STREAK_MILESTONES.find(function (m) { return m.d === d; });
+  if (!ms) return;
+  const info = streakInfo();
+  if (info.streak < ms.d) { playTone('bad'); toast('🔥 ' + ms.d + '일 연속 출석이 되면 받을 수 있어! (지금 ' + info.streak + '일)'); return; }
+  if (streakClaimed(ms.d, info.start)) { toast('이번 연속 출석에서는 이미 받았어 ✅'); return; }
+  if (ms.choice) { openStreakChoice(); return; }
+  const lines = [];
+  if (ms.d === 3) {
+    state.gacha.tickets = (state.gacha.tickets || 0) + 1; addCandy(30);
+    lines.push('🎟️ 만능 뽑기권 +1', '🍬 사탕 +30');
+  } else if (ms.d === 5) {
+    state.hearts = 5; addCandy(50);
+    lines.push('❤️ 하트 풀충전', '🍬 사탕 +50');
+  } else if (ms.d === 14) {
+    state.gacha.tickets = (state.gacha.tickets || 0) + 2; addCandy(200); grantStreakBadge('14');
+    lines.push('🎟️ 만능 뽑기권 +2', '🍬 사탕 +200', '🏅 14일 배지');
+  } else if (ms.d === 30) {
+    state.gacha.tickets = (state.gacha.tickets || 0) + 3; addCandy(500); grantStreakBadge('30');
+    lines.push('🎟️ 만능 뽑기권 +3', '🍬 사탕 +500', '👑 전설 배지');
+  }
+  state.streakRewards[String(ms.d)] = info.start;
+  saveState();
+  playTone('win');
+  renderAll();
+  celebrate('🔥 ' + ms.d + '일 연속 출석!', lines.join(' · '));
+}
+function openStreakChoice() {
+  const info = streakInfo();
+  if (info.streak < 7 || streakClaimed(7, info.start)) { toast('7일 연속 출석이 되면 받을 수 있어!'); return; }
+  const el = document.getElementById('streakModal');
+  const card = document.getElementById('streakModalCard');
+  if (!el || !card) return;
+  playTone('tap');
+  card.innerHTML =
+    '<div style="text-align:center;">' +
+      '<div style="font-size:34px;line-height:1.1">🎁</div>' +
+      '<div style="font-weight:900;font-size:16px;margin:4px 0 2px">7일 개근 선택 보상!</div>' +
+      '<div style="font-size:12px;color:#6b7280;font-weight:700;margin-bottom:12px">아래 3개 중 <b>하나만</b> 골라. (이번 연속 출석에서 1회)</div>' +
+    '</div>' +
+    [ { k: 'ticket', e: '🎟️', t: '만능 뽑기권 2장', s: '어느 팩에나 쓰는 뽑기권' },
+      { k: 'candy', e: '🍬', t: '사탕 150개', s: '상점에서 뽑기권·힌트권으로 교환' },
+      { k: 'heal', e: '❤️', t: '하트 풀충전 + 힌트권 3장', s: '철자 힌트 3번 + 하트 5/5' } ]
+      .map(function (o) {
+        return '<button class="stc-choice" onclick="takeStreakChoice(\'' + o.k + '\')">' +
+          '<span class="stc-em">' + o.e + '</span>' +
+          '<span class="stc-main"><b>' + o.t + '</b><i>' + o.s + '</i></span>' +
+          '<span class="stc-go">선택</span></button>';
+      }).join('');
+  el.style.display = 'flex';
+}
+function closeStreakModal() {
+  const el = document.getElementById('streakModal');
+  const card = document.getElementById('streakModalCard');
+  if (card) card.innerHTML = '';
+  if (el) el.style.display = 'none';
+}
+function takeStreakChoice(key) {
+  const info = streakInfo();
+  if (info.streak < 7 || streakClaimed(7, info.start)) { closeStreakModal(); return; }
+  const lines = [];
+  if (key === 'ticket') { state.gacha.tickets = (state.gacha.tickets || 0) + 2; lines.push('🎟️ 만능 뽑기권 +2'); }
+  else if (key === 'candy') { addCandy(150); lines.push('🍬 사탕 +150'); }
+  else { state.hearts = 5; state.items.spellHint = (state.items.spellHint || 0) + 3; lines.push('❤️ 하트 풀충전', '🔤 힌트권 +3'); }
+  grantStreakBadge('7');
+  state.streakRewards['7'] = info.start;
+  saveState();
+  playTone('win');
+  closeStreakModal();
+  renderAll();
+  celebrate('🎁 7일 개근 보상!', lines.join(' · '));
+}
+
 function renderStamp() {
   const el = document.getElementById('stampBoard');
   if (!el) return;
@@ -3200,19 +3838,35 @@ function renderStamp() {
     days.push({ ds: dstr(d), dow: '일월화수목금토'[d.getDay()], today: i === 0 });
   }
   const stamped = new Set(state.att.dates || []);
-  const streak = calcStreak();
+  const info = streakInfo();
+  const streak = info.streak;
   const todayDone = stamped.has(todayStr());
-  const nx = nextRewardInfo(streak);
+  const badges = (Array.isArray(state.streakBadges) ? state.streakBadges.slice() : []).sort(function (a, b) { return (+a) - (+b); });
+  const nextMs = STREAK_MILESTONES.find(function (m) { return streak < m.d; }) || null;
   el.innerHTML =
     '<div class="stamp-card">' +
-      '<div class="stamp-head"><span>📅 7일 출석 스탬프</span><span class="stamp-streak">🔥 연속 ' + streak + '일 · 최고 ' + (state.att.best || 0) + '일</span></div>' +
+      '<div class="stamp-head"><span>📅 연속 출석</span><span class="stamp-streak">🔥 ' + streak + '일 · 최고 ' + (state.att.best || 0) + '일</span></div>' +
       '<div class="stamp-strip">' +
         days.map(d => '<div class="stamp-day ' + (stamped.has(d.ds) ? 'on' : '') + ' ' + (d.today ? 'today' : '') + '">' +
           '<div class="stamp-dot">' + (stamped.has(d.ds) ? '⭐' : '') + '</div>' +
           '<div class="stamp-dow">' + d.dow + '</div></div>').join('') +
       '</div>' +
-      '<div class="stamp-foot">🎁 3일 연속 +30 XP · 7일 연속 +100 XP & 하트 풀충전<br>' +
-        '다음 보너스까지 <b>' + nx.left + '일</b>! (' + nx.m + '일 연속 ' + nx.reward + ')</div>' +
+      '<div class="streak-ms-wrap">' + STREAK_MILESTONES.map(function (m) {
+        const done = streak >= m.d && streakClaimed(m.d, info.start);
+        const ready = streak >= m.d && !done;
+        return '<button class="streak-ms' + (done ? ' done' : '') + (ready ? ' ready' : '') + '" ' + (done ? 'disabled' : '') +
+          ' onclick="streakClaim(' + m.d + ')" title="' + esc(m.name) + '">' +
+          '<span class="sm-ic">' + (done ? '✅' : m.icon) + '</span>' +
+          '<span class="sm-d">' + m.d + '일</span>' +
+          '<span class="sm-s">' + (done ? '완료' : ready ? '받기!' : '🔒') + '</span></button>';
+      }).join('') + '</div>' +
+      (badges.length ? '<div class="streak-badges">' + badges.map(function (b) {
+        return '<span class="streak-badge">' + (b === '30' ? '👑' : b === '14' ? '🏅' : '🎁') + ' ' + b + '일 개근</span>';
+      }).join('') + '</div>' : '') +
+      '<div class="stamp-foot">' +
+        (nextMs ? '다음 마일스톤 <b>' + nextMs.d + '일</b> · ' + esc(nextMs.name) + ' (앞으로 ' + (nextMs.d - streak) + '일)' : '🏆 연속 출석 마일스톤을 모두 받았어!') +
+        '<br>도장은 문제를 풀면 자동으로 찍혀. 3일마다 +30 XP · 7일마다 +100 XP & 하트 충전도 그대로!' +
+      '</div>' +
       '<button class="stamp-go" ' + (todayDone ? 'disabled' : '') + ' onclick="stampToday()">' +
         (todayDone ? '✅ 오늘 출석 완료!' : '✅ 오늘 출석 도장 찍기') + '</button>' +
     '</div>';
@@ -3243,7 +3897,7 @@ function switchTab(name, btn) {
   playTone('tap');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  ['map', 'dex', 'wrong', 'book'].forEach(t => {
+  ['map', 'dex', 'wrong', 'book', 'shop'].forEach(t => {
     const el = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
     if (el) el.style.display = t === name ? 'block' : 'none';
   });
@@ -3265,57 +3919,92 @@ function toggleUnlockAll() {
 function renderMap() {
   const wrap = document.getElementById('tabMap');
   if (!wrap) return;
-  const cleared = Object.values(state.stars).filter(v => v > 0).length;
-  const elemN = STAGES.filter(s => stagePackOf(s) === 'elem').length;
+  const ep = mapEp ? EP_BY_ID[mapEp] : null;
+  wrap.innerHTML = ep ? epDetailHTML(ep) : epListHTML();
+}
+
+/* ---------- 에피소드 목록 ---------- */
+function epListHTML() {
+  const normalStars = STAGES.reduce(function (a, st) { return a + (state.stars[st.id] || 0); }, 0);
+  const hardStars = HARD_STAGES.reduce(function (a, hs) { return a + (state.stars[hs.id] || 0); }, 0);
+  const badges = Array.isArray(state.masterBadges) ? state.masterBadges : [];
   let html =
     '<div class="hero-banner">' +
-      '<div><div class="hero-title">영단어 탐험대 (초등 기초~중1)</div>' +
-      '<div class="hero-sub">총 ' + ALL_WORDS.length + '개 핵심 어휘 · 🌱 초등 ' + elemN + ' + 📘 중1 ' + (STAGES.length - elemN) + ' 스테이지</div></div>' +
-      '<div class="hero-badge">' + cleared + ' / ' + STAGES.length + '<br>스테이지</div>' +
+      '<div><div class="hero-title">영단어 탐험대 <span class="hero-ver">V3.0</span></div>' +
+      '<div class="hero-sub">' + ALL_WORDS.length + '개 어휘 · ' + EPISODES.length + '개 에피소드 · 하드 ' + HARD_STAGES.length + '스테이지</div></div>' +
+      '<div class="hero-badge">★ ' + normalStars + ' / ' + (STAGES.length * 3) + '<br>노말 별</div>' +
+    '</div>' +
+    '<div class="ep-summary">' +
+      '<div class="ep-sum-item"><b>★ ' + normalStars + '</b><span>노말 별 / ' + (STAGES.length * 3) + '</span></div>' +
+      '<div class="ep-sum-item"><b>🔥 ' + hardStars + '</b><span>하드 별 / ' + (HARD_STAGES.length * 3) + '</span></div>' +
+      '<div class="ep-sum-item"><b>👑 ' + badges.filter(function (b) { return b.indexOf(':') < 0; }).length + '</b><span>마스터 배지 / ' + EPISODES.length + '</span></div>' +
     '</div>' +
     '<div class="unlock-bar">' +
       '<span>' + (state.unlockAll ? '🔓 전체 스테이지 자유 모드' : '🔒 순서대로 깨며 도감 열기') + '</span>' +
       '<button class="unlock-btn" onclick="toggleUnlockAll()">' + (state.unlockAll ? '순서대로 잠그기' : '전체 다 열기') + '</button>' +
     '</div>' +
-    partnerZoneHTML();
+    partnerZoneHTML() +
+    '<div class="ep-list-head">🗺️ 에피소드 <span>발판 별 3개를 모아 보상 상자를 열어!</span></div>' +
+    '<div class="ep-list">';
 
-  const buddyMon = partnerMon();
-  const nextId = buddyMon ? nextStageId() : null;
-  let lastLesson = '';
-  STAGES.forEach((st, idx) => {
-    if (st.lesson !== lastLesson) {
-      lastLesson = st.lesson;
-      html += '<div class="lesson-head"><span>' + st.lesson + '</span></div>';
-    }
-    const unlocked = isUnlocked(idx);
-    const stars = state.stars[st.id] || 0;
-    const starStr = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-    const weak = st.words.filter(w => state.wrongIds.indexOf(w.id) >= 0).length;
-    const rounds = Math.min(st.round || 10, st.words.length);
-    const tag = st.gentle ? '🌱 초등' : '📘 중1';
+  EPISODES.forEach(function (ep) {
+    const list = epStagesOf(ep);
+    if (!list.length) return;
+    const stars = starSumOf(list);
+    const max = list.length * 3;
+    const pct = Math.max(2, Math.round((stars / max) * 100));
+    const open = isUnlocked(STAGES.indexOf(list[0]));
+    const hard = hardStagesOf(ep);
+    const hardStars = starSumOf(hard);
+    const hasBadge = badges.indexOf(ep.id) >= 0;
+    const hasHardBadge = badges.indexOf(ep.id + ':hard') >= 0;
     html +=
-      '<div class="stage-card ' + (!unlocked ? 'locked' : stars > 0 ? 'done' : '') + (st.gentle ? ' gentle' : '') + '" onclick="' + (unlocked ? "startStage('" + st.id + "')" : '') + '">' +
-        '<div class="stage-left">' +
-          '<div class="stage-icon">' + (unlocked ? st.icon : '🔒') + '</div>' +
-          '<div><div class="stage-title">' + st.title + '</div>' +
-          '<div class="stage-sub">' + tag + ' · ' + st.words.length + '단어 · ' + rounds + '문제' + (st.gentle ? ' · 하트 부담 없음' : '') + (st.blank ? ' · 📖 문맥 빈칸' : '') + (weak ? ' · 🔁 오답 ' + weak : '') + '</div></div>' +
+      '<div class="ep-card' + (open ? '' : ' locked') + '" onclick="openEpisode(\'' + ep.id + '\')">' +
+        '<div class="ep-thumb" style="background:linear-gradient(150deg,' + ep.c1 + ',' + ep.c2 + ')">' + ep.icon + '</div>' +
+        '<div class="ep-info">' +
+          '<div class="ep-name">' + esc(ep.name) + '</div>' +
+          '<div class="ep-meta">' + list.length + '스테이지 · ' + epWordNum(ep) + '단어 · 🔥 하드 ' + hard.length + (open ? '' : ' · 🔒 앞 에피소드 먼저') + '</div>' +
+          '<div class="ep-bar"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="ep-bar-sub">★ ' + stars + '/' + max + ' · 클리어 ' + epClearedNum(ep) + '/' + list.length + ' · 🔥 ' + hardStars + '/' + (hard.length * 3) + '</div>' +
         '</div>' +
-        (st.id === nextId ? '<div class="stage-buddy"><img src="assets/pokemon/' + buddyMon.slug + '.png" alt="' + esc(buddyMon.ko) + '"><i>같이 가!</i></div>' : '') +
-        '<div class="stage-right">' +
-          '<div class="stars" style="color:' + (stars > 0 ? '#f59e0b' : '#d1d5db') + '">' + starStr + '</div>' +
-          '<span class="stage-pill">' + (!unlocked ? '잠김' : stars > 0 ? '복습' : '도전') + '</span>' +
+        '<div class="ep-right">' +
+          (hasBadge || hasHardBadge ? '<div class="ep-crown">' + (hasBadge ? '👑' : '') + (hasHardBadge ? '💎' : '') + '</div>' : '') +
+          '<div class="ep-go">' + (open ? '입장' : '잠김') + '</div>' +
         '</div>' +
       '</div>';
   });
-
-  html +=
+  html += '</div>' +
     '<div class="minigame-card" onclick="startSpeedGame()">' +
       '<div class="stage-left"><div class="stage-icon" style="background:#e9d5ff;">⚡</div>' +
       '<div><div class="stage-title" style="color:#6b21a8;">오늘의 60초 스피드 챌린지</div>' +
       '<div class="stage-sub">최고 ' + (state.speedBest || 0) + '문제 · 히든 도감 카드 3종 도전!</div></div></div>' +
       '<span class="stage-pill" style="background:#9333ea;">시작!</span>' +
     '</div>';
-  wrap.innerHTML = html;
+  return html;
+}
+
+/* ---------- 에피소드 상세 (지그재그 발판 + 별 보상) ---------- */
+function epDetailHTML(ep) {
+  const hardReady = hardUnlockedFor(ep);
+  const mode = (mapMode === 'hard' && hardReady) ? 'hard' : 'normal';
+  const nodes = epNodeList(ep, mode);
+  const got = starSumOf(nodes);
+  return '<div class="ep-top">' +
+      '<button class="ep-back" onclick="closeEpisode()">← 목록</button>' +
+      '<div class="ep-title">' + ep.icon + ' ' + esc(ep.name) + '</div>' +
+    '</div>' +
+    '<div class="ep-mode">' +
+      '<button class="' + (mode === 'normal' ? 'on' : '') + '" onclick="setMapMode(\'normal\')">🗺️ 노말 ' + epStagesOf(ep).length + '</button>' +
+      '<button class="' + (mode === 'hard' ? 'on' : '') + '" onclick="setMapMode(\'hard\')"' + (hardReady ? '' : ' disabled') + '>🔥 하드 ' + hardStagesOf(ep).length + (hardReady ? '' : ' 🔒') + '</button>' +
+    '</div>' +
+    (!hardReady ? '<div class="ep-locknote">🔒 하드(심화)는 이 에피소드의 노말 스테이지를 모두 깨면 열려요!</div>' : '') +
+    epMapHTML(ep, nodes, mode) +
+    epRewardHTML(ep, mode, nodes) +
+    '<div class="ep-note">' + (mode === 'hard'
+      ? '⌨️ 철자 직접 입력 · 📖 예문 빈칸 채우기 · 🔎 유의어·반의어·문맥 추론! 노말보다 어려운 문제로 별 3개에 도전. 정답률 85%면 별 3개야.'
+      : (got >= nodes.length * 3
+          ? '✅ 이 에피소드 노말 별을 모두 모았어! 하드에도 도전해 봐.'
+          : '발판을 누르면 스테이지가 시작돼. 별 3개를 모으면 그 스테이지 완벽 클리어! (정답률 90% 별3 · 70% 별2 · 50% 별1)')) + '</div>';
 }
 
 function renderDex() {
@@ -3324,8 +4013,10 @@ function renderDex() {
   const stageCards = CARDS.filter(c => !c.coach && !c.hidden && !c.basic);
   const basicCards = CARDS.filter(c => c.basic);
   const coachCards = CARDS.filter(c => c.coach);
-  const hiddenCards = CARDS.filter(c => c.hidden);
+  const hiddenCards = CARDS.filter(c => c.hidden && !c.master);
+  const masterCards = CARDS.filter(c => c.master);
   const has = id => state.cards.indexOf(id) >= 0;
+  const badges = Array.isArray(state.masterBadges) ? state.masterBadges : [];
   wrap.innerHTML =
     renderPokeBinderHTML() +
     '<div class="dex-sec" style="margin-top:22px;">🌱 초등 업적 카드 <span class="sec-count">' + basicCards.filter(c => has(c.id)).length + '/' + basicCards.length + '</span></div>' +
@@ -3337,13 +4028,26 @@ function renderDex() {
     '<div class="dex-sec">🎭 삐크루 코치 카드 (' + coachCards.filter(c => state.cards.indexOf(c.id) >= 0).length + '/' + coachCards.length + ')</div>' +
     '<div class="col-grid">' + coachCards.map(cardHTML).join('') + '</div>' +
     '<div class="dex-sec">🎁 히든 카드</div>' +
-    '<div class="col-grid">' + hiddenCards.map(cardHTML).join('') + '</div>';
+    '<div class="col-grid">' + hiddenCards.map(cardHTML).join('') + '</div>' +
+    '<div class="dex-sec" style="margin-top:22px;">👑 에피소드 마스터 카드 <span class="sec-count">' + masterCards.filter(c => has(c.id)).length + '/' + masterCards.length + '</span></div>' +
+    '<div class="dex-note">에피소드 별을 <b>모두(올별)</b> 모으면 그 에피소드 전용 마스터 카드가 와요. 일반 뽑기에서는 절대 나오지 않아요!</div>' +
+    '<div class="col-grid">' + masterCards.map(cardHTML).join('') + '</div>' +
+    '<div class="dex-sec" style="margin-top:22px;">🏅 마스터 배지 <span class="sec-count">' + badges.length + '/' + (EPISODES.length * 2) + '</span></div>' +
+    '<div class="dex-note">👑 노말 올별 · 💎 하드 올별을 달성하면 배지가 붙어요.</div>' +
+    '<div class="ep-badges">' +
+      EPISODES.map(function (ep) {
+        const n = badges.indexOf(ep.id) >= 0, h = badges.indexOf(ep.id + ':hard') >= 0;
+        return '<div class="ep-badge' + (n ? ' on' : '') + '">' +
+          '<span>' + (n ? '👑' : '·') + ' ' + esc(ep.name.split('·').pop().trim()) + (h ? ' 💎' : '') + '</span>' +
+          '<i>' + (n && h ? '노말+하드 올별' : n ? '노말 올별' : h ? '하드 올별' : '올별 도전 중') + '</i></div>';
+      }).join('') +
+    '</div>';
 }
 function cardHTML(c) {
   const has = state.cards.indexOf(c.id) >= 0;
-  return '<div class="col-card ' + (has ? 'unlocked' : 'locked') + ' ' + (c.hidden ? 'hidden-card' : '') + ' ' + (c.coach ? 'coach-card' : '') + '">' +
-    '<div class="col-emoji">' + (has ? c.emoji : (c.hidden ? '🎁' : '❓')) + '</div>' +
-    '<div class="col-name">' + (has ? esc(c.name) : (c.hidden ? '히든 카드' : '미획득')) + '</div>' +
+  return '<div class="col-card ' + (has ? 'unlocked' : 'locked') + ' ' + (c.hidden ? 'hidden-card' : '') + ' ' + (c.coach ? 'coach-card' : '') + ' ' + (c.master ? 'master-card' : '') + '">' +
+    '<div class="col-emoji">' + (has ? c.emoji : (c.master ? '👑' : (c.hidden ? '🎁' : '❓'))) + '</div>' +
+    '<div class="col-name">' + (has ? esc(c.name) : (c.master ? '👑 마스터' : (c.hidden ? '히든 카드' : '미획득'))) + '</div>' +
     '<div class="col-desc">' + esc(c.desc) + '</div>' +
   '</div>';
 }
@@ -3524,24 +4228,40 @@ function pickKindFor(w, i, ctx) {
   if (ctx.blankMode) return i % 2 === 0 ? 'blank' : 'ko_to_en';
   return i % 2 === 0 ? 'en_to_ko' : 'ko_to_en';
 }
-function launchQuiz(mode, words, isSpeed) {
+function launchQuiz(mode, words, isSpeed, opts) {
   clearAuto();
   /* 이전 판 타이머가 남아 있으면 중복 실행되므로 반드시 정리 */
   if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
   if (!words || !words.length) { toast('출제할 단어가 없어요!'); return; }
   if (state.hearts <= 0) state.hearts = 5;
-  const stageInfo = STAGES.find(s => s.id === mode);
+  const stageInfo = STAGE_BY_ID[mode];
+  const plan = (opts && opts.plan) ? opts.plan : null;
+  const hardMode = !!(opts && opts.hard) || !!(stageInfo && stageInfo.hard);
   /* 기초 스테이지 + 기초 단어만 모은 오답 복습은 '부담 없이' 모드 */
-  const gentle = !!(stageInfo && stageInfo.gentle) ||
-    ((mode === 'wrong' || mode === 'review') && words.length > 0 && words.every(w => !!w.pr));
+  const gentle = hardMode ? false : (!!(stageInfo && stageInfo.gentle) ||
+    ((mode === 'wrong' || mode === 'review') && words.length > 0 && words.every(w => !!w.pr)));
   const blankMode = !!(stageInfo && stageInfo.blank);
   const qs = words.map((w, i) => {
-    const others = shuffle(ALL_WORDS.filter(x => x.id !== w.id && x.en.toLowerCase() !== w.en.toLowerCase() && x.ko !== w.ko)).slice(0, 3);
-    const kind = pickKindFor(w, i, { isSpeed: isSpeed, gentle: gentle, blankMode: blankMode });
-    return { word: w, kind: kind, choices: shuffle([w].concat(others)) };
+    const pl = plan && plan[i] ? plan[i] : null;
+    const banIds = [w.id];
+    if (pl && pl.answerWord) banIds.push(pl.answerWord.id);
+    const notSame = function (x) { return banIds.indexOf(x.id) < 0 && x.en.toLowerCase() !== w.en.toLowerCase() && x.ko !== w.ko; };
+    const kind = pl ? pl.kind : pickKindFor(w, i, { isSpeed: isSpeed, gentle: gentle, blankMode: blankMode });
+    /* 유의어·반의어는 같은 스테이지 단어를 우선 보기로 → 단어 종류가 비슷해 더 어렵고 문맥에 맞다 */
+    let others;
+    if (kind === 'syn' || kind === 'ant') {
+      const local = shuffle(words.filter(function (x) { return notSame(x) && String(x.en).indexOf(' ') < 0; })).slice(0, 2);
+      others = local.concat(shuffle(ALL_WORDS.filter(notSame)).slice(0, 3 - local.length));
+    } else {
+      others = shuffle(ALL_WORDS.filter(notSame)).slice(0, 3);
+    }
+    const answer = (pl && pl.answerWord && (kind === 'syn' || kind === 'ant')) ? pl.answerWord : w;
+    const q = { word: w, kind: kind, choices: shuffle([answer].concat(others)) };
+    if (pl && pl.answerWord) { q.answerId = pl.answerWord.id; q.answerWord = pl.answerWord; }
+    return q;
   });
   quiz = {
-    mode: mode, isSpeed: isSpeed, gentle: gentle, blankMode: blankMode, qs: qs, idx: 0, ok: 0, combo: 0, maxCombo: 0,
+    mode: mode, isSpeed: isSpeed, gentle: gentle, hard: hardMode, blankMode: blankMode, qs: qs, idx: 0, ok: 0, combo: 0, maxCombo: 0,
     pickedId: null, answered: false, answeredAt: 0, timeLeft: 60, hintUsed: false, buddyXp: 0, mastered: 0, shards: 0,
     coach: (state.coach === 'random' ? rollCoach() : currentCoachKey()),
     xpStart: state.xp, wrongWords: [],
@@ -3621,10 +4341,11 @@ function usePartnerHint() {
   if (!partnerHintReady()) { playTone('bad'); toast('💡 파트너 힌트는 친밀도 Lv.2부터 쓸 수 있어!'); return; }
   if (quiz.hintUsed) return;
   const w = q.word;
+  const keepId = q.answerId || w.id;
   const btns = Array.prototype.slice.call(document.querySelectorAll('#optWrap .opt-btn'));
   const wrongs = btns.filter(function (b) {
     const oc = b.getAttribute('onclick') || '';
-    return oc.indexOf("'" + w.id + "'") < 0 && b.style.display !== 'none';
+    return oc.indexOf("'" + keepId + "'") < 0 && b.style.display !== 'none';
   });
   if (!wrongs.length) return;
   const victim = wrongs[Math.floor(Math.random() * wrongs.length)];
@@ -3658,10 +4379,11 @@ function useReviewBoost() {
   const q = quiz.qs[quiz.idx];
   if (!q || q.kind === 'spell' || q.kind === 'tiles') { toast('🐾 이 문제는 보기 지우기 힌트를 쓸 수 없어'); return; }
   const w = q.word;
+  const keepId = q.answerId || w.id;
   const btns = Array.prototype.slice.call(document.querySelectorAll('#optWrap .opt-btn'));
   const wrongs = btns.filter(function (bb) {
     const oc = bb.getAttribute('onclick') || '';
-    return oc.indexOf("'" + w.id + "'") < 0 && bb.style.display !== 'none';
+    return oc.indexOf("'" + keepId + "'") < 0 && bb.style.display !== 'none';
   });
   if (!wrongs.length) return;
   wrongs.slice(0, 2).forEach(function (bb) { bb.style.display = 'none'; });
@@ -3746,12 +4468,13 @@ function tileUndo(pos) {
   renderTileState();
 }
 /* 연속 오답 완충: 보기 하나를 미리 지워 준다 */
-function applyBoostHint(w) {
+function applyBoostHint(w, ansId) {
   const note = document.getElementById('confirmNote');
   if (!note) return;
+  const keep = ansId || w.id;
   const btns = Array.prototype.slice.call(document.querySelectorAll('#optWrap .opt-btn'));
   const wrongs = btns.filter(function (b) {
-    return (b.getAttribute('onclick') || '').indexOf("'" + w.id + "'") < 0 && b.style.display !== 'none';
+    return (b.getAttribute('onclick') || '').indexOf("'" + keep + "'") < 0 && b.style.display !== 'none';
   });
   if (wrongs.length) wrongs[Math.floor(Math.random() * wrongs.length)].style.display = 'none';
   const dn = document.createElement('div');
@@ -3835,6 +4558,55 @@ function renderQ() {
       '<div class="spell-count" style="text-align:center;">' + letterCount(w.en) + '글자 · 조각을 눌러 놓고, 슬롯을 누르면 뺄 수 있어</div>' +
       tailHTML(false);
     renderTileState();
+  } else if (q.kind === 'syn' || q.kind === 'ant') {
+    body.innerHTML =
+      partnerQHTML() + comboHTML +
+      reviewTag +
+      '<div class="q-type">' + qType(q.kind === 'syn' ? '🔎 심화 · 뜻이 가장 비슷한 단어는?' : '🔄 심화 · 뜻이 반대인 단어는?') + '</div>' +
+      '<div class="q-box"><div class="q-word">' + esc(w.en) + '</div>' +
+        '<div class="q-pr">' + esc(w.ko) + '</div>' +
+        '<button class="tts-btn" onclick="speakEN(\'' + jsq(w.en) + '\')">🔊 발음 듣기</button></div>' +
+      '<div class="options" id="optWrap">' +
+        q.choices.map(c => '<button class="opt-btn" onclick="pickOpt(\'' + c.id + '\', this)">' + esc(c.en) + '</button>').join('') +
+      '</div>' +
+      tailHTML(false);
+  } else if (q.kind === 'blank_en') {
+    const line = blankHTML(w);
+    body.innerHTML =
+      partnerQHTML() + comboHTML +
+      reviewTag +
+      '<div class="q-type">' + qType('📖 심화 · 문맥 빈칸에 들어갈 영어 단어를 고르세요') + '</div>' +
+      '<div class="q-box">' +
+        (line ? '<div class="q-ex">' + line + '</div>' : '<div class="q-meaning">"' + esc(w.ko) + '"</div>') +
+        '<button class="tts-btn" onclick="speakEx(\'' + jsq(w.ex || '') + '\')">🔉 문장 듣기</button>' +
+      '</div>' +
+      '<div class="options" id="optWrap">' +
+        q.choices.map(c => '<button class="opt-btn" onclick="pickOpt(\'' + c.id + '\', this)">' + esc(c.en) + '</button>').join('') +
+      '</div>' +
+      tailHTML(false);
+  } else if (q.kind === 'blank_spell') {
+    const line = blankHTML(w);
+    body.innerHTML =
+      partnerQHTML() + comboHTML +
+      reviewTag +
+      '<div class="q-type">' + qType('⌨️ 심화 · 빈칸에 들어갈 단어를 직접 입력!') + '</div>' +
+      '<div class="q-box">' +
+        (line ? '<div class="q-ex">' + line + '</div>' : '<div class="q-meaning">"' + esc(w.ko) + '"</div>') +
+        '<button class="tts-btn" onclick="speakEx(\'' + jsq(w.ex || '') + '\')">🔉 문장 듣기</button>' +
+        '<button class="tts-btn" style="margin-left:6px;" onclick="speakEN(\'' + jsq(w.en) + '\')">🔊 단어 듣기</button>' +
+      '</div>' +
+      spellHintHTML(w.en) +
+      spellItemHTML() +
+      '<input class="spell-input" id="spellInput" type="text" inputmode="latin" lang="en" ' +
+        'autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" ' +
+        'placeholder="빈칸에 들어갈 영단어" oninput="onSpellInput(this)" ' +
+        'onkeydown="if(event.key===\'Enter\'){event.preventDefault(); if(this.value.trim()) submitQ();}" />' +
+      '<div class="spell-warn" id="spellWarn">🔤 영문 키보드로 바꿔 주세요! (한글은 입력되지 않아요)</div>' +
+      '<div class="spell-tip">💡 폰 키보드가 한글이면 🌐 버튼으로 English로 바꿔!</div>' +
+      tailHTML(false);
+    const cn2 = document.getElementById('confirmNote');
+    if (cn2) cn2.innerHTML = '입력을 마치면 <b>정답 확인</b>을 눌러! (Enter도 돼)';
+    setTimeout(() => { const el = document.getElementById('spellInput'); if (el) el.focus(); }, 120);
   } else {
     body.innerHTML =
       partnerQHTML() + comboHTML +
@@ -3843,6 +4615,7 @@ function renderQ() {
       '<div class="q-box"><div class="q-meaning">"' + esc(w.ko) + '"</div>' +
       '<button class="tts-btn" onclick="speakEN(\'' + jsq(w.en) + '\')">🔊 발음 힌트</button>' + slowBtnHTML(w.en) + '</div>' +
       spellHintHTML(w.en) +
+      spellItemHTML() +
       '<input class="spell-input" id="spellInput" type="text" inputmode="latin" lang="en" ' +
         'autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" ' +
         'placeholder="영단어 입력" oninput="onSpellInput(this)" ' +
@@ -3854,7 +4627,7 @@ function renderQ() {
     if (cn) cn.innerHTML = '입력을 마치면 <b>정답 확인</b>을 눌러! (Enter도 돼)';
     setTimeout(() => { const el = document.getElementById('spellInput'); if (el) el.focus(); }, 120);
   }
-  if (quiz.boost && !quiz.isSpeed && ['en_to_ko', 'ko_to_en', 'blank', 'hint'].indexOf(q.kind) >= 0) applyBoostHint(w);
+  if (quiz.boost && !quiz.isSpeed && ['en_to_ko', 'ko_to_en', 'blank', 'blank_en', 'hint', 'syn', 'ant'].indexOf(q.kind) >= 0) applyBoostHint(w, q.answerId);
 }
 
 function hintBoxesHTML(en, showLast) {
@@ -3875,6 +4648,36 @@ function letterCount(en) { return Array.from(en).filter(c => /[a-zA-Z]/.test(c))
 function spellHintHTML(en) {
   return '<div class="spell-hint" id="spellHint">' + hintBoxesHTML(en, false) + '</div>' +
     '<div class="spell-count">' + letterCount(en) + '글자 · 첫 글자 힌트</div>';
+}
+/* 🔤 상점에서 산 스펠링 힌트권 — 철자 입력 문제에서 글자 2개를 더 공개 */
+function spellItemHTML() {
+  const n = (state.items && state.items.spellHint) || 0;
+  if (n <= 0) return '';
+  return '<button class="phint-btn" id="hintItemBtn" onclick="useSpellHintItem()">🔤 힌트권으로 글자 2개 더 보기 (보유 ' + n + '장)</button>';
+}
+function useSpellHintItem() {
+  if (!quiz || quiz.answered || quiz.done) return;
+  const q = quiz.qs[quiz.idx];
+  if (!q || (q.kind !== 'spell' && q.kind !== 'blank_spell')) return;
+  if (!state.items || (state.items.spellHint || 0) <= 0) { playTone('bad'); toast('🔤 힌트권이 없어! 🍬 상점에서 살 수 있어'); return; }
+  const boxes = Array.prototype.slice.call(document.querySelectorAll('#spellHint .hint-box'));
+  const hidden = boxes.filter(function (b) { return b.getAttribute('data-i') !== null && !b.classList.contains('rev'); });
+  if (!hidden.length) { toast('더 보여 줄 글자가 없어! 바로 입력해 봐'); return; }
+  const chars = Array.from(String(q.word.en));
+  const pick = hidden.sort(function () { return Math.random() - 0.5; }).slice(0, Math.min(2, hidden.length));
+  pick.forEach(function (b) {
+    const i = +b.getAttribute('data-i');
+    if (chars[i] && chars[i] !== ' ') { b.textContent = chars[i]; b.classList.add('rev'); }
+  });
+  state.items.spellHint -= 1;
+  saveState();
+  playTone('tap');
+  toast('🔤 글자 ' + pick.length + '개를 더 공개! (힌트권 ' + state.items.spellHint + '장 남음)');
+  const btn = document.getElementById('hintItemBtn');
+  if (btn) {
+    if (state.items.spellHint <= 0) btn.disabled = true;
+    btn.textContent = '🔤 힌트권 (보유 ' + state.items.spellHint + '장)';
+  }
 }
 /* 🔤 철자 비교 공통 엔진 — 직접 입력·글자 조각 배열 모두 이 결과 하나만 쓴다.
    LCS(최장 공통 부분 수열)로 글자를 맞춰 보고, 맞은 글자(ok)·틀린/빠진 글자(no)·
@@ -3992,7 +4795,8 @@ function submitQ() {
   if (!q) { finishQuiz(); return; }
   const w = q.word;
   let isOk = false;
-  if (q.kind === 'spell') {
+  const answerId = q.answerId || w.id;
+  if (q.kind === 'spell' || q.kind === 'blank_spell') {
     const el = document.getElementById('spellInput');
     const val = (el ? el.value : '').trim().toLowerCase().replace(/\s+/g, ' ');
     quiz.spellTyped = val;
@@ -4003,7 +4807,7 @@ function submitQ() {
     quiz.tileTyped = val;
     isOk = (val === String(w.en).toLowerCase());
   } else {
-    isOk = (quiz.pickedId === w.id);
+    isOk = (quiz.pickedId === answerId);
   }
 
   quiz.answered = true;
@@ -4056,10 +4860,12 @@ function submitQ() {
     if (pill) { pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
     const qPill = document.getElementById('quizXpPill');
     if (qPill) { qPill.classList.remove('bump'); void qPill.offsetWidth; qPill.classList.add('bump'); }
-    /* 🐾 파트너: 정답마다 사탕 +1 */
+    /* 🍬 정답마다 사탕 +1 (파트너가 있으면 친밀도도 함께) */
     if (partnerMon()) {
       addBond(1);
       setTimeout(function () { updatePartnerStrip('ok'); floatFX('🍬 +1', 'combo'); }, 60);
+    } else {
+      addCandy(1);
     }
   } else {
     playTone('bad');
@@ -4108,15 +4914,18 @@ function showFeedback(isOk, w) {
   /* 고른 보기·슬롯에 정답/오답 표시 */
   if (quiz.qs[quiz.idx]) {
     const qk = quiz.qs[quiz.idx].kind;
-    if (qk !== 'spell' && qk !== 'tiles') {
+    const ansId = quiz.qs[quiz.idx].answerId || w.id;
+    if (qk === 'spell' || qk === 'blank_spell') {
+      /* 직접 입력 문제: 철자 비교(diff)는 아래 fbBar에서 보여 준다 */
+    } else if (qk === 'tiles') {
+      renderTileState();
+    } else {
       const all = document.querySelectorAll('#optWrap .opt-btn');
       for (let i = 0; i < all.length; i++) {
         const oc = all[i].getAttribute('onclick') || '';
-        if (oc.indexOf("'" + w.id + "'") >= 0) all[i].classList.add('correct');
+        if (oc.indexOf("'" + ansId + "'") >= 0) all[i].classList.add('correct');
       }
       if (!isOk && quiz.lastBtn) quiz.lastBtn.classList.add('wrong');
-    } else {
-      renderTileState();
     }
   }
   const fb = document.getElementById('fbBar');
@@ -4126,21 +4935,24 @@ function showFeedback(isOk, w) {
       '<button class="mini-tts" style="border-color:#bfdbfe;color:#1d4ed8;" onclick="speakEx(\'' + jsq(w.ex) + '\')">🔉 예문</button></div>'
     : '';
   const qNow = quiz.qs[quiz.idx];
-  const typed = qNow ? (qNow.kind === 'spell' ? quiz.spellTyped : qNow.kind === 'tiles' ? quiz.tileTyped : '') : '';
-  const diffHTML = (!isOk && (qNow && (qNow.kind === 'spell' || qNow.kind === 'tiles')) && typed)
-    ? spellDiffHTML(w.en, typed)
+  const isTypedKind = !!qNow && (qNow.kind === 'spell' || qNow.kind === 'blank_spell' || qNow.kind === 'tiles');
+  const typed = qNow ? (qNow.kind === 'tiles' ? quiz.tileTyped : (qNow.kind === 'spell' || qNow.kind === 'blank_spell') ? quiz.spellTyped : '') : '';
+  const diffHTML = (!isOk && isTypedKind && typed) ? spellDiffHTML(w.en, typed) : '';
+  const pairHTML = (qNow && (qNow.kind === 'syn' || qNow.kind === 'ant') && qNow.answerWord)
+    ? '<div class="fb-pair">' + (qNow.kind === 'syn' ? '≈ 뜻이 비슷한 단어' : '↔ 뜻이 반대인 단어') + ' : <b>' +
+      esc(qNow.answerWord.en) + '</b> = ' + esc(qNow.answerWord.ko) + '<br>문제 단어 <b>' + esc(w.en) + '</b> = ' + esc(w.ko) + '</div>'
     : '';
   if (fb) {
     if (isOk) {
       fb.className = 'feedback-bar ok';
       fb.innerHTML = '<div class="fb-title">🎉 정답!</div><div class="fb-tip">' + esc(w.en) + ' <b>=</b> ' + esc(w.ko) + prTag +
-        ' <button class="mini-tts" onclick="speakEN(\'' + jsq(w.en) + '\', true)">🐢 천천히</button></div>' + exHTML;
+        ' <button class="mini-tts" onclick="speakEN(\'' + jsq(w.en) + '\', true)">🐢 천천히</button></div>' + pairHTML + exHTML;
     } else {
       fb.className = 'feedback-bar bad';
       fb.innerHTML = '<div class="fb-title">😅 아깝다! 정답은:</div>' +
         '<div class="fb-tip"><b>' + esc(w.en) + '</b> = ' + esc(w.ko) + prTag + ' ' +
         '<button class="mini-tts" onclick="speakEN(\'' + jsq(w.en) + '\')">🔊 발음 듣기</button>' +
-        ' <button class="mini-tts" onclick="speakEN(\'' + jsq(w.en) + '\', true)">🐢 천천히</button></div>' + diffHTML + exHTML +
+        ' <button class="mini-tts" onclick="speakEN(\'' + jsq(w.en) + '\', true)">🐢 천천히</button></div>' + pairHTML + diffHTML + exHTML +
         '<div class="fb-note">⏸️ 오답은 자동으로 넘어가지 않아요. 발음 듣고 뜻을 확인한 뒤 <b>다음 문제</b>를 직접 눌러요.' +
         (quiz.boost ? '<br>🌱 연속으로 틀렸으니 다음 문제는 오답 보기 하나를 미리 지울게. 천천히 해도 돼!' : '') + '</div>';
     }
@@ -4273,12 +5085,16 @@ function finishQuiz() {
   } else {
     if (q.mode !== 'wrong' && q.mode !== 'review') {
       prevStars = state.stars[q.mode] || 0;
-      starEarned = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0;
+      /* 하드(심화)는 철자 입력·빈칸이라 조금 더 너그럽게: 85% 별3 · 65% 별2 · 45% 별1 */
+      starEarned = q.hard
+        ? (ratio >= 0.85 ? 3 : ratio >= 0.65 ? 2 : ratio >= 0.45 ? 1 : 0)
+        : (ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0);
       if (starEarned > (state.stars[q.mode] || 0)) state.stars[q.mode] = starEarned;
-      const st = STAGES.find(s => s.id === q.mode);
-      if (starEarned >= 1 && st && state.cards.indexOf(st.cardId) < 0) {
+      const st = STAGE_BY_ID[q.mode];
+      if (starEarned >= 1 && st && st.cardId && state.cards.indexOf(st.cardId) < 0) {
         state.cards.push(st.cardId);
-        newCards.push(CARDS.find(c => c.id === st.cardId));
+        const nc = CARDS.find(c => c.id === st.cardId);
+        if (nc) newCards.push(nc);
       }
       if (STAGES.every(s => (state.stars[s.id] || 0) >= 1) && state.cards.indexOf('h3') < 0) {
         state.cards.push('h3');
@@ -4321,7 +5137,7 @@ function finishQuiz() {
     if (ratio >= 0.8) tk += 1;
     state.gacha.reviewClears = (state.gacha.reviewClears || 0) + 1;
   } else {
-    const stc = STAGES.find(s => s.id === q.mode);
+    const stc = STAGE_BY_ID[q.mode];
     if (stc && starEarned >= 1) {
       const packId = stagePackOf(stc);
       const perfect = (q.ok === total) || starEarned >= 3;
@@ -4343,6 +5159,11 @@ function finishQuiz() {
   }
   if (q.maxCombo >= 10) tk += 1;
   if (tk) state.gacha.tickets = (state.gacha.tickets || 0) + tk;
+  /* 🍬 사탕 — 스테이지 클리어·재도전·오답/복습 완주 */
+  let candyGet = 0;
+  if (!isSpeed && starEarned >= 1) candyGet += (prevStars === 0 ? 10 : 3) + (q.hard ? 5 : 0);
+  if (!isSpeed && (q.mode === 'wrong' || q.mode === 'review') && q.ok >= Math.max(1, Math.ceil(total * 0.6))) candyGet += 5;
+  if (candyGet) addCandy(candyGet);
   saveState();
   renderTop();
   renderAll();
@@ -4380,6 +5201,9 @@ function finishQuiz() {
   if (tk) {
     ticketMsg += '<div class="card-get" style="border-color:#fcd34d;background:#fffbeb;color:#92400e;">🎟️ 만능 뽑기권 +' + tk + '장! 어느 팩에나 쓸 수 있어.</div>';
   }
+  if (candyGet) {
+    ticketMsg += '<div class="card-get" style="border-color:#fcd34d;background:#fffbeb;color:#92400e;">🍬 사탕 +' + candyGet + '개! (보유 ' + candyCount() + '개) · 🍬 상점에서 뽑기권·힌트권으로 바꿀 수 있어.</div>';
+  }
   if (capNote) {
     ticketMsg += '<div class="card-get" style="border-color:#cbd5e1;background:#f8fafc;color:#475569;">⏳ ' + capNote + '</div>';
   }
@@ -4415,6 +5239,19 @@ function finishQuiz() {
       ' · 친밀도 UP! CP ' + cpOf(pm, buddyOf(pm.slug)).toLocaleString('en-US') + '</div>';
   }
 
+  /* 🎁 에피소드 별 보상 상자가 새로 열렸는지 확인 */
+  let chestMsg = '';
+  const epOfNow = (isSpeed || q.mode === 'wrong' || q.mode === 'review') ? null : epOfStage(q.mode);
+  if (epOfNow) {
+    const cmMode = (STAGE_BY_ID[q.mode] && STAGE_BY_ID[q.mode].hard) ? 'hard' : 'normal';
+    const readyN = epReadyChests(epOfNow, cmMode);
+    if (readyN > 0) {
+      chestMsg = '<div class="card-get" style="border-color:#fbbf24;background:#fffbeb;color:#92400e;">🎁 <b>' + esc(epOfNow.name) + '</b> 별 보상 상자 ' + readyN + '개가 열렸어! ' +
+        '<div style="margin-top:8px;"><button class="primary-btn" style="margin-top:0;" onclick="exitQuiz();openEpisode(\'' + epOfNow.id + '\')">🗺️ 지도에서 보상 받기</button></div></div>';
+      setTimeout(function () { try { playTone('stamp'); } catch (e) {} toast('🎁 에피소드 보상 상자가 열렸어!'); }, 900);
+    }
+  }
+
   const wrongHTML = wrong.length
     ? '<div class="result-wrong">' +
         '<div class="rw-head">❌ 이번 판 오답 ' + wrong.length + '개 <span>(오답노트에 자동 저장)</span></div>' +
@@ -4443,6 +5280,7 @@ function finishQuiz() {
       srsMsg +
       ticketMsg +
       buddyMsg +
+      chestMsg +
       wrongHTML +
       '<button class="primary-btn" onclick="exitQuiz()">탐험 지도로 돌아가기</button>' +
       (isSpeed ? '<button class="primary-btn purple" onclick="startSpeedGame()">⚡ 다시 도전</button>' : '') +
@@ -5049,7 +5887,7 @@ function renderGachaHome() {
   });
   h += '</div>';
   const pm = partnerMon();
-  h += '<button class="shop-bar-btn" onclick="openCandyShop()">🍬 파트너 사탕 상점 · 보유 ' + (pm ? (buddyOf(pm.slug).c || 0) : 0) + '개 → 하트·파워업·만능 티켓</button>';
+  h += '<button class="shop-bar-btn" onclick="openCandyShop()">🍬 사탕 상점 · 보유 ' + candyCount() + '개 → 뽑기권·힌트권·하트</button>';
   el.innerHTML = h;
 }
 
@@ -5064,7 +5902,7 @@ function renderPartner() {
       '<div class="ps-img"><img src="assets/pokemon/' + p.slug + '.png" alt="' + esc(p.ko) + '"></div>' +
       '<div><div class="ps-k">오늘의 파트너 · [' + packTag(p.pack) + ']</div>' +
       '<div class="ps-n">' + esc(p.ko) + ' <span style="background:' + g.c2 + '">' + g.label + '</span></div>' +
-      '<div class="ps-meta">🍬 사탕 ' + buddyOf(p.slug).c + ' · 💖 친밀도 Lv.' + buddyOf(p.slug).lv + ' (' + buddyOf(p.slug).a + '/10) · CP ' + cpOf(p, buddyOf(p.slug)).toLocaleString('en-US') +
+      '<div class="ps-meta">🍬 사탕 ' + candyCount() + ' · 💖 친밀도 Lv.' + buddyOf(p.slug).lv + ' (' + buddyOf(p.slug).a + '/10) · CP ' + cpOf(p, buddyOf(p.slug)).toLocaleString('en-US') +
       (partnerXpBonus() ? ' · 🐾 +' + partnerXpBonus() + ' XP' : '') + '</div></div>' +
       '<div class="ps-go">카드 보기 →</div>' +
     '</div>';
@@ -5491,11 +6329,22 @@ function partnerCheer(kind) {
   const a = L[kind] || L.idle;
   return a[Math.floor(Math.random() * a.length)];
 }
-function addBond(n) {
+/* 🍬 사탕 지갑 — 게임 안 유일한 재화. 파트너가 없어도 모이고 쓸 수 있다. */
+function candyCount() { return Math.max(0, Math.floor(Number(state.candy) || 0)); }
+function addCandy(n) {
+  const v = Math.floor(Number(n) || 0);
+  if (!v) return candyCount();
+  state.candy = Math.max(0, candyCount() + v);
   const p = partnerMon();
-  if (!p || !n) return null;
+  if (p) buddyOf(p.slug).c = state.candy;   /* 파트너 카드 표시용 미러 */
+  return state.candy;
+}
+function addBond(n) {
+  if (!n) return null;
+  addCandy(n);
+  const p = partnerMon();
+  if (!p) { saveState(); return null; }
   const b = buddyOf(p.slug);
-  b.c += n;
   b.earned = (b.earned || 0) + n;
   b.a += 1;
   let up = false;
@@ -5505,14 +6354,14 @@ function addBond(n) {
   return b;
 }
 function buddyChipsHTML(p, b) {
-  return '🍬 <b>' + b.c + '</b> · 💖 <b>' + b.a + '</b>/10 · CP <b>' + cpOf(p, b).toLocaleString('en-US') + '</b>';
+  return '🍬 <b>' + candyCount() + '</b> · 💖 <b>' + b.a + '</b>/10 · CP <b>' + cpOf(p, b).toLocaleString('en-US') + '</b>';
 }
 function updatePartnerStrip(kind) {
   const p = partnerMon();
   if (!p) return;
   const b = buddyOf(p.slug);
   const c = document.getElementById('pqCandy');
-  if (c) { c.textContent = '🍬 ' + b.c; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
+  if (c) { c.textContent = '🍬 ' + candyCount(); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
   const cp = document.getElementById('pqCp');
   if (cp) cp.textContent = 'CP ' + cpOf(p, b).toLocaleString('en-US');
   const ch = document.getElementById('pqCheer');
@@ -5535,12 +6384,12 @@ function partnerZoneHTML() {
       '<div class="pz-top"><b>' + esc(p.ko) + '</b><span class="pz-grade" style="background:' + g.c2 + '">' + g.label + '</span>' +
         '<span class="pz-cp">CP ' + cpOf(p, b).toLocaleString('en-US') + '</span></div>' +
       '<div class="pz-cheer">"' + esc(partnerCheer('idle')) + '"</div>' +
-      '<div class="pz-meta">🍬 사탕 ' + b.c + ' · 💖 친밀도 Lv.' + b.lv + ' (' + b.a + '/10)</div>' +
+      '<div class="pz-meta">🍬 사탕 ' + candyCount() + ' · 💖 친밀도 Lv.' + b.lv + ' (' + b.a + '/10)</div>' +
       '<div class="pz-meta" style="color:#7c3aed;">' + (partnerHintReady()
         ? (partnerXpBonus() ? '🐾 정답 +' + partnerXpBonus() + ' XP · 💡 파트너 힌트 준비 완료' : '💡 파트너 힌트 준비 완료 · Lv.2부터 정답 +2 XP')
         : '🐾 Lv.2부터 정답 +2 XP · 💡 파트너 힌트 해금') + '</div>' +
       '<div class="pz-bar"><i style="width:' + (b.a * 10) + '%"></i></div>' +
-      '<button class="pz-shop" onclick="event.stopPropagation();openCandyShop()">🍬 사탕 상점 (보유 ' + b.c + '개)</button>' +
+      '<button class="pz-shop" onclick="event.stopPropagation();openCandyShop()">🍬 사탕 상점 (보유 ' + candyCount() + '개)</button>' +
     '</div>' +
     '<button class="pz-btn" onclick="event.stopPropagation();openPartnerPicker()">교체</button></div>';
 }
@@ -5552,7 +6401,7 @@ function partnerQHTML() {
     '<div class="pq-txt"><div class="pq-nm">' + esc(p.ko) + ' <span class="pq-cp" id="pqCp">CP ' + cpOf(p, b).toLocaleString('en-US') + '</span>' +
     (partnerXpBonus() ? '<span class="pq-cp" style="color:#7c3aed;">🐾 +' + partnerXpBonus() + ' XP</span>' : '') + '</div>' +
     '<div class="pq-cheer" id="pqCheer">' + esc(partnerCheer('idle')) + '</div></div>' +
-    '<div class="pq-candy" id="pqCandy">🍬 ' + b.c + '</div></div>';
+    '<div class="pq-candy" id="pqCandy">🍬 ' + candyCount() + '</div></div>';
 }
 function openPartnerPicker() {
   const el = document.getElementById('cardView');
@@ -5585,13 +6434,60 @@ function equipPartner(slug) {
   playTone('win');
   toast('🐾 ' + p.ko + ' 파트너 장착! 이제 지도와 퀴즈에서 같이 응원해');
 }
-/* ================= 🍬 파트너 사탕 상점 ================= */
+/* ================= 🍬 사탕 상점 (V3.0) ================= */
 const CANDY_SHOP = [
-  { id: 'heart', emoji: '❤️', name: '하트 1개 회복', cost: 5, desc: '퀴즈 한 판 더 달릴 힘! 하트 5/5로 풀충전 (이미 가득이면 교환 불가)' },
-  { id: 'power', emoji: '⚡', name: '파트너 파워업', cost: 10, desc: 'CP +150 · 친밀도 +2. Lv.2 부터 정답 XP 보너스 +2, 💡파트너 힌트 해금!' },
-  { id: 'ticket', emoji: '🎟️', name: '만능 뽑기권 1장', cost: 15, desc: '어느 팩에나 쓰는 뽑기권으로 교환' },
-  { id: 'hyper', emoji: '👑', name: '하이퍼 트레이닝', cost: 25, desc: 'CP +450 · 친밀도 Lv.UP. 레벨이 오를수록 정답 XP 보너스가 커져요' }
+  { id: 'heart', emoji: '❤️', name: '하트 풀충전', cost: 5, desc: '하트를 5/5로 채워요. 한 판 더 달릴 힘!' },
+  { id: 'elemTicket', emoji: '🌱', name: '초등 전용 티켓 1장', cost: 8, desc: '기초 탐험가 팩에서 1장 뽑기' },
+  { id: 'midTicket', emoji: '📘', name: '중1 전용 티켓 1장', cost: 8, desc: '교과서 마스터 팩에서 1장 뽑기' },
+  { id: 'ticket', emoji: '🎟️', name: '만능 뽑기권 1장', cost: 15, desc: '어느 팩에나 쓰는 뽑기권' },
+  { id: 'premium', emoji: '⭐', name: '프리미엄 뽑기권', cost: 40, desc: '만능 1장 + 다음 뽑기 레전더리 이상 확정 (천장 게이지 즉시 충전)' },
+  { id: 'hint', emoji: '🔤', name: '스펠링 힌트권 1장', cost: 6, desc: '철자 입력 문제에서 글자를 2개 더 공개' },
+  { id: 'power', emoji: '⚡', name: '진화 사탕 (파워업)', cost: 10, desc: 'CP +150 · 친밀도 +2 · 정답 XP 보너스' },
+  { id: 'hyper', emoji: '👑', name: '하이퍼 트레이닝', cost: 25, desc: 'CP +450 · 친밀도 Lv.UP' }
 ];
+let shopBusy = false;
+function shopItemHTML(it) {
+  const c = candyCount();
+  const partnerOnly = (it.id === 'power' || it.id === 'hyper');
+  const hasPartner = !!partnerMon();
+  const full = it.id === 'heart' && state.hearts >= 5;
+  const canBuy = !full && c >= it.cost && (!partnerOnly || hasPartner);
+  const owned = it.id === 'hint' ? (state.items.spellHint || 0) : 0;
+  const label = full ? '가득' : (!hasPartner && partnerOnly) ? '파트너 필요' : (c >= it.cost ? '🍬 ' + it.cost : (it.cost - c) + '개 부족');
+  return '<div class="shop-item' + (canBuy ? ' on' : '') + '">' +
+    '<div class="shop-em">' + it.emoji + '</div>' +
+    '<div class="shop-main"><div class="shop-nm">' + it.name + (owned ? '<span class="shop-owned">보유 ' + owned + '</span>' : '') + '</div>' +
+    '<div class="shop-ds">' + it.desc + '</div></div>' +
+    '<button class="shop-btn" ' + (canBuy ? '' : 'disabled ') + 'onclick="buyCandy(\'' + it.id + '\')">' + label + '</button>' +
+  '</div>';
+}
+function shopHTML() {
+  return '<div class="shop-panel shop-panel-inline">' +
+    '<div class="gv-head">🍬 사탕 상점</div>' +
+    '<div class="shop-candy">🍬 ' + candyCount() + '개 <span>· 문제를 풀고 스테이지를 깨면 쌓여요</span></div>' +
+    '<div class="shop-wrap">' + CANDY_SHOP.map(shopItemHTML).join('') + '</div>' +
+    '<div class="pp-note">정답 +1 · 스테이지 첫 클리어 +10 (하드 +15) · 별 보상 상자 · 연속 출석으로 사탕이 모여요. 사탕을 써도 파트너 친밀도(💖)와 CP는 그대로!</div>' +
+  '</div>';
+}
+function renderShop() {
+  const el = document.getElementById('tabShop');
+  if (el) el.innerHTML = shopHTML();
+}
+function gotoShop() {
+  const btns = document.querySelectorAll('.tab-btn');
+  switchTab('shop', btns[btns.length - 1]);
+  const el = document.getElementById('tabShop');
+  try { if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+}
+function renderCandyBar() {
+  const el = document.getElementById('candyBar');
+  if (!el) return;
+  const hint = (state.items && state.items.spellHint) || 0;
+  el.innerHTML = '<button class="candy-bar-btn" onclick="gotoShop()">' +
+    '<span class="cb-ic">🍬</span><b>' + candyCount() + '</b><span class="cb-k">사탕</span>' +
+    (hint ? '<span class="cb-hint">🔤 힌트 ' + hint + '장</span>' : '') +
+    '<span class="cb-go">상점 →</span></button>';
+}
 function openCandyShop() {
   const el = document.getElementById('cardView');
   if (!el) return;
@@ -5602,65 +6498,61 @@ function openCandyShop() {
 function renderCandyShop() {
   const inner = document.getElementById('cardViewInner');
   if (!inner) return;
-  const p = partnerMon();
-  const b = p ? buddyOf(p.slug) : null;
-  const c = b ? (b.c || 0) : 0;
-  let h = '<div class="shop-panel">' +
-    '<div class="gv-head">🍬 파트너 사탕 상점</div>' +
-    '<div class="shop-candy">🍬 ' + c + '개 <span>· ' + (p ? esc(p.ko) + '의 사탕' : '파트너를 먼저 골라 줘') + '</span></div>' +
-    '<div class="shop-wrap">';
-  CANDY_SHOP.forEach(function (it) {
-    const full = it.id === 'heart' && state.hearts >= 5;
-    const ok = !!p && !full && c >= it.cost;
-    const label = full ? '하트 가득' : (ok ? '🍬 ' + it.cost + '개' : it.cost + '개 필요');
-    h += '<div class="shop-item' + (ok ? ' on' : '') + '">' +
-      '<div class="shop-em">' + it.emoji + '</div>' +
-      '<div class="shop-main"><div class="shop-nm">' + it.name + '</div><div class="shop-ds">' + it.desc + '</div></div>' +
-      '<button class="shop-btn" ' + (ok ? '' : 'disabled ') + 'onclick="buyCandy(\'' + it.id + '\')">' + label + '</button>' +
-    '</div>';
-  });
-  h += '</div>' +
-    '<div class="pp-note">🍬 사탕은 정답·스테이지 클리어로 모여요. 친밀도 Lv.2부터 💡파트너 힌트(오답 보기 1개 지우기, 판당 1회), 정답마다 🐾 추가 XP! 상점에서 써도 누적 사탕 기록은 그대로라 CP가 떨어지지 않아요.</div>' +
-    '<button class="cv-btn" onclick="closeCardView()" style="max-width:300px;">닫기</button>' +
-    '</div>';
-  inner.innerHTML = h;
+  inner.innerHTML = shopHTML() + '<button class="cv-btn" onclick="closeCardView()" style="max-width:300px;">닫기</button>';
 }
 function buyCandy(itemId) {
-  const p = partnerMon();
-  if (!p) { playTone('bad'); toast('먼저 파트너 포켓몬을 골라 줘!'); return; }
+  if (shopBusy) return;
   const it = CANDY_SHOP.find(function (x) { return x.id === itemId; });
   if (!it) return;
-  const b = buddyOf(p.slug);
   if (it.id === 'heart' && state.hearts >= 5) { playTone('bad'); toast('❤️ 하트가 이미 가득 차 있어! (5/5)'); return; }
-  if ((b.c || 0) < it.cost) { playTone('bad'); toast('🍬 사탕이 부족해! ' + it.name + '은 ' + it.cost + '개 필요 (보유 ' + b.c + '개)'); return; }
-  b.c -= it.cost;
+  if ((it.id === 'power' || it.id === 'hyper') && !partnerMon()) { playTone('bad'); toast('먼저 파트너 포켓몬을 골라 줘!'); return; }
+  const wallet = candyCount();
+  if (wallet < it.cost) { playTone('bad'); toast('🍬 사탕이 부족해! ' + it.name + '은 ' + it.cost + '개 필요 (보유 ' + wallet + '개)'); return; }
+  shopBusy = true;
+  state.candy = wallet - it.cost;   /* 잔액 검증 후 즉시 차감 → 연타해도 한 번만 결제 */
+  const p = partnerMon();
+  const b = p ? buddyOf(p.slug) : null;
   let msg = '', lvUp = false;
   if (it.id === 'heart') {
     state.hearts = 5;
     msg = '❤️ 하트 5개 충전 완료!';
+  } else if (it.id === 'elemTicket') {
+    state.gacha.elemTickets = (state.gacha.elemTickets || 0) + 1;
+    msg = '🌱 초등 전용 티켓 +1장!';
+  } else if (it.id === 'midTicket') {
+    state.gacha.midTickets = (state.gacha.midTickets || 0) + 1;
+    msg = '📘 중1 전용 티켓 +1장!';
+  } else if (it.id === 'ticket') {
+    state.gacha.tickets = (state.gacha.tickets || 0) + 1;
+    msg = '🎟️ 만능 뽑기권 +1장!';
+  } else if (it.id === 'premium') {
+    state.gacha.tickets = (state.gacha.tickets || 0) + 1;
+    state.gacha.pityHigh = Math.max(state.gacha.pityHigh || 0, PITY_SOFT);
+    msg = '⭐ 프리미엄 뽑기권! 만능 1장 + 다음 뽑기 레전더리 이상 확정';
+  } else if (it.id === 'hint') {
+    state.items.spellHint = (state.items.spellHint || 0) + 1;
+    msg = '🔤 스펠링 힌트권 +1장! (철자 문제에서 사용)';
   } else if (it.id === 'power') {
     b.bonusCp = (b.bonusCp || 0) + 150;
     b.a += 2;
     if (b.a >= 10) { b.a -= 10; b.lv += 1; lvUp = true; }
     msg = '⚡ ' + p.ko + ' 파워업! CP +150 · 친밀도 +2';
-  } else if (it.id === 'ticket') {
-    state.gacha.tickets = (state.gacha.tickets || 0) + 1;
-    msg = '🎟️ 만능 뽑기권 +1장! 어느 팩에나 써 봐';
   } else if (it.id === 'hyper') {
     b.bonusCp = (b.bonusCp || 0) + 450;
     b.hyper = (b.hyper || 0) + 1;
     b.lv += 1;
     b.a = 0;
     lvUp = true;
-    msg = '👑 하이퍼 트레이닝 완료! CP +450 · 친밀도 Lv.' + b.lv + ' · 정답 XP +' + ((b.lv - 1) * 2);
+    msg = '👑 하이퍼 트레이닝 완료! CP +450 · 친밀도 Lv.' + b.lv;
   }
+  if (b) b.c = candyCount();
   saveState();
   playTone('win');
   renderAll();
   renderCandyShop();
-  toast(msg);
+  toast(msg + ' · 남은 사탕 ' + candyCount() + '개');
   if (lvUp) setTimeout(function () { celebrate('💖 친밀도 Lv.' + b.lv + '!', p.ko + '와(과) 더 가까워졌어!'); }, 350);
-  else setTimeout(function () { celebrate('🍬 교환 완료!', it.name + ' · 남은 사탕 ' + b.c + '개'); }, 300);
+  setTimeout(function () { shopBusy = false; }, 400);
 }
 function nextStageId() {
   for (let i = 0; i < STAGES.length; i++) {
@@ -5865,11 +6757,11 @@ function validateBackupPayload(data) {
     ver = body.schemaVersion;
   }
   if (ver !== undefined && ver !== null) {
-    if (typeof ver !== 'number' || !isFinite(ver) || [1, 2].indexOf(ver) < 0) return fail('지원하지 않는 백업 버전이에요 (v' + String(ver) + ').');
+    if (typeof ver !== 'number' || !isFinite(ver) || [1, 2, 3].indexOf(ver) < 0) return fail('지원하지 않는 백업 버전이에요 (v' + String(ver) + ').');
   }
   if (!isNumIn(body.xp, 0, 1e9)) return fail('xp 값이 숫자가 아니거나 범위를 벗어났어요.');
   if (body.hearts !== undefined && !isNumIn(body.hearts, 0, 99)) return fail('hearts 값이 올바르지 않아요.');
-  if (body.schemaVersion !== undefined && body.schemaVersion !== null && !isNumIn(body.schemaVersion, 1, 2)) return fail('state의 schemaVersion이 올바르지 않아요.');
+  if (body.schemaVersion !== undefined && body.schemaVersion !== null && !isNumIn(body.schemaVersion, 1, 3)) return fail('state의 schemaVersion이 올바르지 않아요.');
   /* stars */
   if (body.stars !== undefined) {
     if (!isPlainObj(body.stars)) return fail('stars 형식이 올바르지 않아요.');
@@ -6049,6 +6941,8 @@ function renderAll() {
   renderDex();
   renderWrong();
   renderBook();
+  renderShop();
+  renderCandyBar();
 }
 /* 🎁 티켓 수급 개선 기념 1회 선물 — giftPatch1 플래그가 없는 유저에게만 */
 function grantTicketGiftPatch1() {
