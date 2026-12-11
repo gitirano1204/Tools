@@ -5871,7 +5871,6 @@ function cardFaceHTML(p, o) {
   const cls = 'pcard g-' + p.grade + ((p.shiny && !locked) ? ' is-shiny' : '') + (p.special ? ' is-special' : '') + (locked ? ' is-locked' : '');
   const style = '--g1:' + g.c1 + ';--g2:' + g.c2 + ';--a:' + primary[0] + ';--b:' + primary[1];
   const tags = [];
-  if (p.special) tags.push('✨ 상엽 스페셜');
   if (!locked) {
     if (p.shiny) tags.push('이로치');
     if (p.mega) tags.push('메가진화');
