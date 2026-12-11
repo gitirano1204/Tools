@@ -855,6 +855,8 @@
     }
 
     .bind-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    /* 카드 보기 모달 안의 도감 그리드(지정 소환 고르기)는 카드 비율을 꾸욱 유지 */
+    #cardViewInner > .bind-grid { flex: 0 0 auto; width: 100%; align-items: start; }
     .bcell { cursor: pointer; transition: transform .15s ease; }
     .bcell:active { transform: scale(.97); }
     .bind-draw {
