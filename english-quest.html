@@ -743,6 +743,68 @@
     .pcard.g-secret.is-locked .pc-mn, .pcard.g-secret.is-locked .pc-dmg { color: #94a3b8; }
     .pcard.g-secret.is-locked .pc-grade { background: #334155; box-shadow: none; }
 
+    /* ===== ✨ 상엽 스페셜 카드 (전용 홀로 프레임 + 금빛 리본) ===== */
+    .pcard.is-special {
+      background: linear-gradient(150deg, #fde68a, #a855f7 42%, #38bdf8 68%, #fde68a);
+      box-shadow: 0 3px 14px rgba(168,85,247,.45), inset 0 0 0 .6cqw rgba(255,255,255,.45);
+      animation: syGlow 3.2s ease-in-out infinite;
+    }
+    @keyframes syGlow {
+      0%,100% { box-shadow: 0 3px 12px rgba(168,85,247,.4), inset 0 0 0 .6cqw rgba(255,255,255,.42); }
+      50% { box-shadow: 0 4px 26px rgba(56,189,248,.72), 0 0 34px rgba(251,191,36,.5), inset 0 0 0 .6cqw rgba(255,255,255,.62); }
+    }
+    .pcard.is-special .pc-in { background: linear-gradient(170deg,#fffdf7,#f7f1ff 55%,#fde8ff); border-color: rgba(253,230,138,.92); }
+    .pcard.is-special .pc-aura { opacity: .40; animation: auraSpin 9s linear infinite; }
+    .pcard.is-special .pc-holo { opacity: .34; animation: holoSweep 4.2s linear infinite; }
+    .pcard.is-special .pc-grade { background: linear-gradient(135deg,#7c3aed,#f472b6); box-shadow: 0 0 10px rgba(168,85,247,.75); }
+    .pcard.is-special.is-locked { filter: saturate(.42); animation: none; }
+    .pc-special {
+      position: absolute; left: 1.6cqw; top: 1.4cqw; z-index: 6;
+      font-size: 7.5px; font-size: 3.5cqw; font-weight: 900; color: #fff; letter-spacing: .2px;
+      padding: .5cqw 1.6cqw; border-radius: 999px; white-space: nowrap;
+      background: linear-gradient(120deg,#f59e0b,#a855f7 55%,#6366f1);
+      box-shadow: 0 1px 5px rgba(76,29,149,.5); text-shadow: 0 1px 1px rgba(0,0,0,.3);
+    }
+
+    /* ===== ✨ 상엽 스페셜 뽑기 배너 · 상점 구역 ===== */
+    .sy-card {
+      margin-top: 10px; padding: 12px 13px; border-radius: 16px;
+      background: linear-gradient(135deg,#fef3c7,#ede9fe 55%,#e0f2fe);
+      border: 2px solid #c4b5fd; box-shadow: 0 3px 10px rgba(124,58,237,.16);
+    }
+    .sy-top { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+    .sy-badge {
+      font-size: 12px; font-weight: 900; color: #fff; padding: 3px 9px; border-radius: 999px;
+      background: linear-gradient(120deg,#f59e0b,#a855f7 60%,#6366f1);
+      box-shadow: 0 1px 5px rgba(76,29,149,.35); white-space: nowrap;
+    }
+    .sy-n { font-size: 11.5px; font-weight: 900; color: #5b21b6; }
+    .sy-sub { font-size: 11.5px; font-weight: 700; color: #4c1d95; line-height: 1.5; margin: 7px 0 9px; }
+    .sy-btns { display: flex; gap: 6px; }
+    .sy-btns button {
+      flex: 1; border: none; border-radius: 11px; padding: 9px 6px; font-family: inherit;
+      font-size: 12px; font-weight: 900; cursor: pointer; color: #fff;
+      background: linear-gradient(150deg,#8b5cf6,#6d28d9); box-shadow: 0 2px 0 #4c1d95;
+    }
+    .sy-btns button.ghost { background: #fff; color: #6d28d9; border: 2px solid #c4b5fd; box-shadow: none; }
+    .sy-shop-head {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin: 16px 0 8px; font-size: 13px; font-weight: 900; color: #4c1d95;
+    }
+    .sy-shop-head span { font-size: 11px; font-weight: 800; color: #7c3aed; }
+    .sy-odds-h { margin: 14px 0 6px; font-size: 12.5px; font-weight: 900; color: #4c1d95; }
+    .sy-odds-row {
+      display: flex; align-items: baseline; gap: 8px; justify-content: space-between;
+      padding: 7px 10px; border-radius: 10px; background: #faf7ff; border: 1px solid #ede9fe;
+      margin-bottom: 5px; font-size: 11.5px; font-weight: 700; color: #4b5563;
+    }
+    .sy-odds-row b { color: #5b21b6; font-weight: 900; }
+    .sy-odds-row span { text-align: right; }
+    .sy-pick-tag {
+      margin-top: 5px; text-align: center; font-size: 11px; font-weight: 900; color: #6d28d9;
+      background: #f5f3ff; border: 1.5px solid #ddd6fe; border-radius: 999px; padding: 3px 6px;
+    }
+
     /* ===== 팩/등급 필터·등급 미리보기·오답 보상 ===== */
     .dex-filter { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
     .dex-filter::-webkit-scrollbar { display: none; }
@@ -1272,7 +1334,7 @@
     .candy-bar-btn .cb-go { margin-left: auto; font-size: 11.5px; color: #fff; background: #f59e0b; border-radius: 999px; padding: 3px 9px; }
     .shop-panel.shop-panel-inline { max-width: none; margin: 0 0 10px; padding: 16px 13px 14px; }
     .shop-owned { font-size: 10.5px; font-weight: 900; color: #fcd34d; background: rgba(251,191,36,.16); border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
-    .streak-ms-wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 10px; }
+    .streak-ms-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 10px; }
     .streak-ms { display: flex; flex-direction: column; align-items: center; gap: 1px; border: 2px solid #e5e7eb; border-bottom-width: 4px; border-radius: 12px; background: #fff; padding: 6px 2px; font-family: inherit; cursor: pointer; }
     .streak-ms .sm-ic { font-size: 18px; line-height: 1.15; filter: grayscale(1); opacity: .45; }
     .streak-ms .sm-d { font-size: 11px; font-weight: 900; color: #6b7280; }
@@ -2899,7 +2961,8 @@ function defaultState() {
       tickets: 0, elemTickets: 0, midTickets: 0, wrongTickets: 0,
       owned: {}, partner: null, pityHigh: 0, pityMyth: 0, pityUR: 0, total: 0,
       lastGoal: '', pack: 'elem', packsSeen: ['elem'], wrongClears: 0, bonds: {},
-      dupCount: 0, giftPatch1: false, dailyFreePullDate: ''
+      dupCount: 0, giftPatch1: false, dailyFreePullDate: '',
+      syTickets: 0, syShards: 0   /* ✨ 상엽 스페셜 전용 티켓·파편 */
     },
     /* ===== V3.0 에피소드 별 보상 ===== */
     chests: {},          /* 'ep_l1:normal:c1' → true (받은 보상 상자) */
@@ -2999,6 +3062,8 @@ function loadState() {
   gg.total = num(gg.total);
   gg.wrongClears = num(gg.wrongClears);
   gg.dupCount = num(gg.dupCount);          /* 🃏 중복 카드 게이지 (3회마다 만능 티켓 +1) */
+  gg.syTickets = num(gg.syTickets);          /* ✨ 상엽 스페셜 뽑기권 */
+  gg.syShards = num(gg.syShards);            /* ✨ 상엽 스페셜 파편 (4개 = 티켓 1장) */
   if (typeof gg.giftPatch1 !== 'boolean') gg.giftPatch1 = false;
   /* 🎁 하루 1회 무료 뽑기 — 마지막으로 무료 뽑기를 쓴 날짜(YYYY-MM-DD, 로컬). 기존 세이브는 ''로 시작해 오늘 바로 1회 가능 */
   if (typeof gg.dailyFreePullDate !== 'string') gg.dailyFreePullDate = '';
@@ -3021,10 +3086,10 @@ function loadState() {
   const PACK_MAP = { p1: 'elem', p2: 'mid', p3: 'wrong' };
   if (typeof gg.pack !== 'string') gg.pack = 'elem';
   if (PACK_MAP[gg.pack]) gg.pack = PACK_MAP[gg.pack];
-  if (['elem', 'mid', 'wrong'].indexOf(gg.pack) < 0) gg.pack = 'elem';
+  if (['elem', 'mid', 'wrong', 'sy'].indexOf(gg.pack) < 0) gg.pack = 'elem';
   let seen = Array.isArray(gg.packsSeen) ? gg.packsSeen.slice() : ['elem'];
   seen = seen.map(function (x) { return PACK_MAP[x] || x; }).filter(function (x, i, a) {
-    return ['elem', 'mid', 'wrong'].indexOf(x) >= 0 && a.indexOf(x) === i;
+    return ['elem', 'mid', 'wrong', 'sy'].indexOf(x) >= 0 && a.indexOf(x) === i;
   });
   if (!seen.length) seen = ['elem'];
   gg.packsSeen = seen;
@@ -3738,6 +3803,7 @@ const STREAK_MILESTONES = [
   { d: 3, icon: '🎟️', name: '만능 뽑기권 1장 + 사탕 30' },
   { d: 5, icon: '❤️', name: '하트 풀충전 + 사탕 50' },
   { d: 7, icon: '🎁', name: '7일 개근 선택 보상 (3개 중 1)', choice: true },
+  { d: 10, icon: '✨', name: '✨ 상엽 스페셜 선택 (에픽 지정 · 전설 랜덤)', choice: true },
   { d: 14, icon: '🏅', name: '만능 2장 + 사탕 200 + 14일 배지' },
   { d: 30, icon: '👑', name: '만능 3장 + 사탕 500 + 전설 배지' }
 ];
@@ -3761,7 +3827,7 @@ function streakClaim(d) {
   const info = streakInfo();
   if (info.streak < ms.d) { playTone('bad'); toast('🔥 ' + ms.d + '일 연속 출석이 되면 받을 수 있어! (지금 ' + info.streak + '일)'); return; }
   if (streakClaimed(ms.d, info.start)) { toast('이번 연속 출석에서는 이미 받았어 ✅'); return; }
-  if (ms.choice) { openStreakChoice(); return; }
+  if (ms.choice) { openStreakChoice(ms.d); return; }
   const lines = [];
   if (ms.d === 3) {
     state.gacha.tickets = (state.gacha.tickets || 0) + 1; addCandy(30);
@@ -3782,13 +3848,34 @@ function streakClaim(d) {
   renderAll();
   celebrate('🔥 ' + ms.d + '일 연속 출석!', lines.join(' · '));
 }
-function openStreakChoice() {
+function openStreakChoice(d) {
+  d = d || 7;
   const info = streakInfo();
-  if (info.streak < 7 || streakClaimed(7, info.start)) { toast('7일 연속 출석이 되면 받을 수 있어!'); return; }
+  if (info.streak < d) { toast('🔥 ' + d + '일 연속 출석이 되면 받을 수 있어! (지금 ' + info.streak + '일)'); return; }
+  if (streakClaimed(d, info.start)) { toast('이번 연속 출석에서는 이미 받았어 ✅'); return; }
   const el = document.getElementById('streakModal');
   const card = document.getElementById('streakModalCard');
   if (!el || !card) return;
   playTone('tap');
+  /* ✨ 10일 연속 출석 — 상엽 스페셜 선택 보상 */
+  if (d === 10) {
+    card.innerHTML =
+      '<div style="text-align:center;">' +
+        '<div style="font-size:34px;line-height:1.1">✨</div>' +
+        '<div style="font-weight:900;font-size:16px;margin:4px 0 2px">10일 연속 출석 · 상엽 스페셜!</div>' +
+        '<div style="font-size:12px;color:#6b7280;font-weight:700;margin-bottom:12px">상엽이가 직접 만든 카드 중 <b>하나를 골라</b> 받아. (이번 연속 출석에서 1회)</div>' +
+      '</div>' +
+      [ { k: 'syEpic', e: '💜', t: '에픽 스페셜 지정 1장', s: '상엽 에픽 8종 중 원하는 카드' },
+        { k: 'syLegend', e: '🌟', t: '전설 스페셜 랜덤 1장', s: '상엽 전설 6종 중 1장 (운에 맡기기)' } ]
+        .map(function (o) {
+          return '<button class="stc-choice" onclick="takeStreakSpecial(\'' + o.k + '\')">' +
+            '<span class="stc-em">' + o.e + '</span>' +
+            '<span class="stc-main"><b>' + o.t + '</b><i>' + o.s + '</i></span>' +
+            '<span class="stc-go">선택</span></button>';
+        }).join('');
+    el.style.display = 'flex';
+    return;
+  }
   card.innerHTML =
     '<div style="text-align:center;">' +
       '<div style="font-size:34px;line-height:1.1">🎁</div>' +
@@ -3811,6 +3898,14 @@ function closeStreakModal() {
   const card = document.getElementById('streakModalCard');
   if (card) card.innerHTML = '';
   if (el) el.style.display = 'none';
+}
+function takeStreakSpecial(key) {
+  const info = streakInfo();
+  if (info.streak < 10 || streakClaimed(10, info.start)) { closeStreakModal(); toast('10일 연속 출석 보상은 이미 받았어!'); return; }
+  if (key === 'syEpic') { closeStreakModal(); openSpecialPicker('epic', 'streak', 0); return; }
+  state.streakRewards['10'] = info.start;
+  closeStreakModal();
+  grantSpecialRandom('legend', '🔥 10일 연속 출석 보상');
 }
 function takeStreakChoice(key) {
   const info = streakInfo();
@@ -3930,7 +4025,7 @@ function epListHTML() {
   const badges = Array.isArray(state.masterBadges) ? state.masterBadges : [];
   let html =
     '<div class="hero-banner">' +
-      '<div><div class="hero-title">영단어 탐험대 <span class="hero-ver">V3.0</span></div>' +
+      '<div><div class="hero-title">영단어 탐험대 <span class="hero-ver">V3.1</span></div>' +
       '<div class="hero-sub">' + ALL_WORDS.length + '개 어휘 · ' + EPISODES.length + '개 에피소드 · 하드 ' + HARD_STAGES.length + '스테이지</div></div>' +
       '<div class="hero-badge">★ ' + normalStars + ' / ' + (STAGES.length * 3) + '<br>노말 별</div>' +
     '</div>' +
@@ -5603,9 +5698,59 @@ const POKEDEX = [
     moves: [{ n: '섀도다이브', d: 130 }, { n: '드래곤테일', d: 100 }], flavor: "반전세계에서 질서를 지키는 추방자." },
   { slug: "darkrai", ko: "다크라이", no: 491, type: ["악"], hp: 320, grade: "secret", pack: "wrong", legend: true,
     moves: [{ n: '악몽', d: 110 }, { n: '다크홀', d: 0 }], flavor: "달 없는 밤에 찾아와 악몽을 보여 주는 그림자." },
+  /* ===== [✨ 상엽 스페셜] 상엽이가 직접 만든 포켓몬 의인화 14종 ===== */
+  { slug: "sy-crawdaunt", ko: "가재장군", no: 9002, type: ["물", "악"], hp: 400, grade: "epic", pack: "sy", special: true,
+    moves: [{ n: '찝게딱지', d: 140 }, { n: '깜짝베기', d: 120 }], flavor: "집게 한 방에 웃음이 터지는 상엽표 가재 대장." },
+  { slug: "sy-poliwrath", ko: "강챙이", no: 9003, type: ["물", "격투"], hp: 410, grade: "epic", pack: "sy", special: true,
+    moves: [{ n: '폭포오르기', d: 150 }, { n: '인파이트', d: 135 }], flavor: "나이스한 주먹과 조용한 눈빛, 물가의 정직한 강자." },
+  { slug: "sy-altaria", ko: "파비코리", no: 9007, type: ["드래곤", "페어리"], hp: 395, grade: "epic", pack: "sy", special: true,
+    moves: [{ n: '드래곤크루', d: 140 }, { n: '문블래스트', d: 130 }], flavor: "구름을 이불 삼아 하늘을 나는 다정한 드래곤." },
+  { slug: "sy-toedscruel", ko: "토오", no: 9008, type: ["독", "땅"], hp: 400, grade: "epic", pack: "sy", special: true,
+    moves: [{ n: '땅고르기', d: 130 }, { n: '독찌르기', d: 140 }], flavor: "느긋한 말투 뒤에 숨은 독버섯의 진심." },
+  { slug: "sy-mawile", ko: "입치트", no: 9009, type: ["강철", "페어리"], hp: 415, grade: "epic", pack: "sy", special: true,
+    moves: [{ n: '아이언헤드', d: 155 }, { n: '치근거리기', d: 135 }], flavor: "큰 입은 무섭지만, 속은 달콤한 페어리." },
+  { slug: "sy-froslass", ko: "눈여아", no: 9010, type: ["얼음", "고스트"], hp: 405, grade: "epic", pack: "sy", special: true,
+    moves: [{ n: '눈보라', d: 145 }, { n: '섀도볼', d: 135 }], flavor: "눈송이처럼 조용히 나타나 마음을 얼리는 아가씨." },
+  { slug: "sy-tsareena", ko: "마스카나", no: 9011, type: ["풀", "악"], hp: 410, grade: "epic", pack: "sy", special: true,
+    moves: [{ n: '트로피컬킥', d: 155 }, { n: '깜짝베기', d: 125 }], flavor: "당당한 걸음걸이 하나로 숲을 주무르는 여왕." },
+  { slug: "sy-delphox", ko: "테르나", no: 9012, type: ["불꽃"], hp: 405, grade: "epic", pack: "sy", special: true,
+    moves: [{ n: '화염방사', d: 155 }, { n: '사이코키네시스', d: 125 }], flavor: "불꽃 지팡이를 든, 조용히 타오르는 마법 소녀." },
+  { slug: "sy-galar-thunder", ko: "가라르썬더", no: 9001, type: ["전기", "격투"], hp: 450, grade: "legend", pack: "sy", special: true, legend: true,
+    moves: [{ n: '썬더프리패스', d: 175 }, { n: '인파이트', d: 165 }], flavor: "번개처럼 달려와 한 방에 끝내는 가라르의 승부사." },
+  { slug: "sy-annihilape", ko: "저승갓숭", no: 9004, type: ["격투", "고스트"], hp: 465, grade: "legend", pack: "sy", special: true, legend: true,
+    moves: [{ n: '분노의주먹', d: 185 }, { n: '섀도크루', d: 155 }], flavor: "분노가 끝내 영혼이 되어 돌아온 격투의 화신." },
+  { slug: "sy-greninja", ko: "개굴닌자", no: 9005, type: ["물", "악"], hp: 445, grade: "legend", pack: "sy", special: true, legend: true,
+    moves: [{ n: '수리검연격', d: 175 }, { n: '깜짝베기', d: 155 }], flavor: "물의 수리검으로 밤을 가르는 그림자 닌자." },
+  { slug: "sy-metagross", ko: "메타그로스", no: 9006, type: ["강철", "에스퍼"], hp: 470, grade: "legend", pack: "sy", special: true, legend: true,
+    moves: [{ n: '코멧펀치', d: 185 }, { n: '사이코키네시스', d: 165 }], flavor: "강철의 별이 빛나는, 계산이 끝난 싸움의 지배자." },
+  { slug: "sy-latias-latios", ko: "라티아스 & 라티오스", no: 9013, type: ["드래곤", "에스퍼"], hp: 460, grade: "legend", pack: "sy", special: true, legend: true,
+    moves: [{ n: '러스터퍼지', d: 190 }, { n: '용성군', d: 175 }], flavor: "둘이 함께라서 더 강한, 하늘을 나는 쌍둥이 전설." },
+  { slug: "sy-primarina", ko: "누리레느", no: 9014, type: ["물", "페어리"], hp: 455, grade: "legend", pack: "sy", special: true, legend: true,
+    moves: [{ n: '물의파동', d: 175 }, { n: '문포스', d: 165 }], flavor: "노래 한 소절로 바다를 잔잔하게 만드는 스타." }
 ];
 const POKE_BY_SLUG = {};
 POKEDEX.forEach(function (p) { POKE_BY_SLUG[p.slug] = p; if (!p.pack) p.pack = 'elem'; });
+/* ===== ✨ 상엽 스페셜 14종 — 같은 등급 안에서도 훨씬 낮은 확률로 등장 ===== */
+const SPECIAL_CARDS = POKEDEX.filter(function (p) { return p.special; });
+const SPECIAL_WEIGHT = { epic: 0.12, legend: 0.06 };   /* 일반 카드 1장 = 1.0 기준 상대 무게 */
+function specialPoolOf(grade) { return SPECIAL_CARDS.filter(function (p) { return p.grade === grade; }); }
+function specialTickets() { const v = state.gacha.syTickets; return (typeof v === 'number' && v > 0) ? v : 0; }
+function specialShards() { const v = state.gacha.syShards; return (typeof v === 'number' && v > 0) ? v : 0; }
+/* 일반·만능·프리미엄 뽑기: 등급을 먼저 뽑고, 그 등급 안에서 상엽 스페셜은 낮은 무게로 섞인다 */
+function pickPullCard(pid, grade) {
+  const normal = POKEDEX.filter(function (p) { return p.pack === pid && p.grade === grade && !p.special; });
+  const sp = specialPoolOf(grade);
+  if (!normal.length) {
+    if (sp.length) return sp[Math.floor(Math.random() * sp.length)];
+    return packCards(packById(pid))[0] || POKEDEX[0];
+  }
+  const w = SPECIAL_WEIGHT[grade] || 0;
+  const mass = sp.length * w;
+  if (mass > 0 && Math.random() * (normal.length + mass) < mass) {
+    return sp[Math.floor(Math.random() * sp.length)];
+  }
+  return normal[Math.floor(Math.random() * normal.length)];
+}
 /* 135종 도감 호환 점검 — 저장된 owned slug와 현재 POKEDEX를 100% 대조 */
 function pokedexCompatReport() {
   const known = {};
@@ -5630,7 +5775,9 @@ const PACKS = [
   { id: 'mid', tag: '중1 전용', name: '교과서 마스터 팩', emoji: '📘', tint: ['#93c5fd', '#1d4ed8'], card: ['#bfdbfe', '#1d4ed8'],
     desc: '중1 교과서 45종', condText: '중1 3판 클리어 · XP 300 중 하나' },
   { id: 'wrong', tag: '오답 전용', name: '어둠의 복습 팩', emoji: '🔁', tint: ['#c4b5fd', '#4c1d95'], card: ['#ddd6fe', '#4c1d95'],
-    desc: '오답 복습 45종', condText: '오답 3개 이상 쌓기 · 복습 1회' }
+    desc: '오답 복습 45종', condText: '오답 3개 이상 쌓기 · 복습 1회' },
+  { id: 'sy', tag: '상엽 스페셜', name: '상엽의 창작 팩', emoji: '✨', tint: ['#fde68a', '#7c3aed'], card: ['#ede9fe', '#6d28d9'],
+    desc: '상엽 창작 14종 (에픽 8 · 전설 6)', condText: '✨ 스페셜 티켓 · 사탕 상점 · 10일 연속 출석', special: true }
 ];
 function packById(id) { for (let i = 0; i < PACKS.length; i++) if (PACKS[i].id === id) return PACKS[i]; return PACKS[0]; }
 function packCards(pk) { return POKEDEX.filter(function (p) { return p.pack === pk.id; }); }
@@ -5641,6 +5788,7 @@ function stageCleared(id) { return (state.stars[id] || 0) >= 1; }
 function countCleared(list) { return list.filter(function (s) { return stageCleared(s.id); }).length; }
 function midCleared() { return countCleared(STAGES.filter(function (s) { return stagePackOf(s) === 'mid'; })); }
 function packConds(pk) {
+  if (pk.special) return [];
   if (pk.id === 'mid') return [
     { label: '중1 스테이지', cur: midCleared(), need: 3 },
     { label: 'XP', cur: state.xp, need: 300 }
@@ -5651,7 +5799,9 @@ function packConds(pk) {
   return [];
 }
 function packUnlocked(pk) {
-  if (!pk || pk.id === 'elem') return true;
+  if (!pk) return false;
+  if (pk.special) return true;   /* ✨ 상엽 스페셜은 항상 도감에 보이고, 뽑기에는 전용 티켓이 필요해 */
+  if (pk.id === 'elem') return true;
   /* 전용 티켓을 이미 손에 들었으면 팩은 열려 있어요 (업데이트 선물·상점 교환 티켓도 바로 사용)
      — 복습을 모두 맞혀 오답이 0개가 되어도 받은 티켓을 쓸 수 있어야 해요 */
   if (packTickets(pk.id) > 0) return true;
@@ -5670,7 +5820,7 @@ function packNearCond(pk) {
 }
 
 /* ---------- 🎟️ 티켓: 팩 전용 + 만능(기존 tickets) ---------- */
-function packTicketKey(packId) { return packId === 'mid' ? 'midTickets' : packId === 'wrong' ? 'wrongTickets' : 'elemTickets'; }
+function packTicketKey(packId) { return packId === 'mid' ? 'midTickets' : packId === 'wrong' ? 'wrongTickets' : packId === 'sy' ? 'syTickets' : 'elemTickets'; }
 function packTickets(packId) {
   const v = state.gacha[packTicketKey(packId)];
   return (typeof v === 'number' && v > 0) ? v : 0;
@@ -5681,12 +5831,17 @@ function universalTickets() { return typeof state.gacha.tickets === 'number' && 
 function dailyFreeUsed() { return (state.gacha.dailyFreePullDate || '') === todayStr(); }
 function dailyFreePack() {
   const cur = packById(state.gacha.pack || 'elem');
+  if (cur.special) return packById('elem');   /* 무료 뽑기로 상엽 스페셜이 나오지 않게 */
   return packUnlocked(cur) ? cur : packById('elem');
 }
-function canDrawPack(packId) { return packTickets(packId) > 0 || universalTickets() > 0; }
+function canDrawPack(packId) {
+  if (packId === 'sy') return specialTickets() > 0;   /* 스페셜은 전용 티켓으로만 */
+  return packTickets(packId) > 0 || universalTickets() > 0;
+}
 function spendPackTicket(packId) {
   const k = packTicketKey(packId);
   if ((state.gacha[k] || 0) > 0) { state.gacha[k] -= 1; return k; }
+  if (packId === 'sy') return null;
   if (universalTickets() > 0) { state.gacha.tickets -= 1; return 'tickets'; }
   return null;
 }
@@ -5709,9 +5864,10 @@ function cardFaceHTML(p, o) {
   const locked = !!o.locked;
   const g = GRADES[p.grade] || GRADES.normal;
   const primary = locked ? ['#cbd5e1', '#94a3b8'] : (TYPE_COLORS[p.type[0]] || ['#cbd5e1', '#94a3b8']);
-  const cls = 'pcard g-' + p.grade + ((p.shiny && !locked) ? ' is-shiny' : '') + (locked ? ' is-locked' : '');
+  const cls = 'pcard g-' + p.grade + ((p.shiny && !locked) ? ' is-shiny' : '') + (p.special ? ' is-special' : '') + (locked ? ' is-locked' : '');
   const style = '--g1:' + g.c1 + ';--g2:' + g.c2 + ';--a:' + primary[0] + ';--b:' + primary[1];
   const tags = [];
+  if (p.special) tags.push('✨ 상엽 스페셜');
   if (!locked) {
     if (p.shiny) tags.push('이로치');
     if (p.mega) tags.push('메가진화');
@@ -5735,6 +5891,7 @@ function cardFaceHTML(p, o) {
   });
   h += '</div>';
   h += '<div class="pc-art"><span class="pc-aura"></span>';
+  if (p.special) h += '<span class="pc-special">✨ 상엽 스페셜</span>';
   h += '<img src="assets/pokemon/' + p.slug + '.png" alt="' + esc(locked ? '미획득 카드' : p.ko) + '" loading="lazy" decoding="async">';
   h += '<span class="pc-holo"></span><span class="pc-glare"></span>';
   h += '<span class="pc-grade">' + (locked ? '???' : g.label) + '</span>';
@@ -5772,18 +5929,12 @@ function pickGradeInPack(weights, packId) {
   return 'normal';
 }
 
-function rollCard(packId) {
+/* 공통 카드 지급 — 뽑기·상점 소환·10일 보상 모두 이 함수를 거친다 */
+function awardCard(p, opts) {
+  opts = opts || {};
   const g = state.gacha;
-  const pid = packId || g.pack || 'elem';
-  const pityH = g.pityHigh || 0, pityM = g.pityMyth || 0;
-  let grade;
-  if (pityM >= PITY_HARD - 1) grade = 'myth';
-  else if (pityH >= PITY_SOFT) grade = pickGradeInPack({ legend: 75, myth: 20, secret: 5 }, pid);
-  else grade = pickGradeInPack({ normal: 46, rare: 28, epic: 16, legend: 7, myth: 2.5, secret: 0.5 }, pid);
-  const pool = POKEDEX.filter(function (p) { return p.pack === pid && p.grade === grade; });
-  const p = pool[Math.floor(Math.random() * pool.length)] || packCards(packById(pid))[0] || POKEDEX[0];
   const own = g.owned[p.slug];
-  let isNew = false, lv = 1, bonus = 0, dupPayback = 0;
+  let isNew = false, lv = 1, bonus = 0, dupPayback = 0, candyBack = 0, shardGain = 0, shardTicket = false;
   if (own) {
     own.count = (own.count || 1) + 1;
     lv = Math.min(5, (own.lv || 1) + 1);
@@ -5797,15 +5948,49 @@ function rollCard(packId) {
       g.tickets = (g.tickets || 0) + 1;
       dupPayback = 1;
     }
+    /* ✨ 상엽 스페셜 중복 → 진화 사탕 + 스페셜 파편 (4개 = 스페셜 티켓 1장) */
+    if (p.special) {
+      candyBack = p.grade === 'legend' ? 200 : 80;
+      shardGain = p.grade === 'legend' ? 2 : 1;
+      addCandy(candyBack);
+      g.syShards = (g.syShards || 0) + shardGain;
+      if (g.syShards >= 4) { g.syShards -= 4; g.syTickets = (g.syTickets || 0) + 1; shardTicket = true; }
+    }
   } else {
     g.owned[p.slug] = { count: 1, lv: 1, at: Date.now() };
     isNew = true;
   }
-  const high = (p.grade === 'legend' || p.grade === 'myth' || p.grade === 'secret');
-  const top = (p.grade === 'myth' || p.grade === 'secret');
-  g.pityHigh = high ? 0 : pityH + 1;
-  g.pityMyth = top ? 0 : pityM + 1;
-  return { p: p, grade: p.grade, isNew: isNew, lv: lv, bonus: bonus, dupPayback: dupPayback, dupCount: g.dupCount || 0 };
+  if (!opts.noPity) {
+    const pityH = g.pityHigh || 0, pityM = g.pityMyth || 0;
+    const high = (p.grade === 'legend' || p.grade === 'myth' || p.grade === 'secret');
+    const top = (p.grade === 'myth' || p.grade === 'secret');
+    g.pityHigh = high ? 0 : pityH + 1;
+    g.pityMyth = top ? 0 : pityM + 1;
+  }
+  return { p: p, grade: p.grade, isNew: isNew, lv: lv, bonus: bonus, dupPayback: dupPayback,
+    dupCount: g.dupCount || 0, candyBack: candyBack, shardGain: shardGain, shardTicket: shardTicket };
+}
+
+/* ✨ 상엽 스페셜 전용 뽑기 — 에픽 88% · 전설 12% (같은 등급 안에서는 균등) */
+const SPECIAL_DRAW_LEGEND_RATE = 0.12;
+function rollSpecialCard() {
+  const grade = Math.random() < SPECIAL_DRAW_LEGEND_RATE ? 'legend' : 'epic';
+  const pool = specialPoolOf(grade);
+  const p = pool[Math.floor(Math.random() * pool.length)] || SPECIAL_CARDS[0];
+  return awardCard(p, { noPity: true });
+}
+
+function rollCard(packId) {
+  const g = state.gacha;
+  const pid = packId || g.pack || 'elem';
+  if (pid === 'sy') return rollSpecialCard();
+  const pityH = g.pityHigh || 0, pityM = g.pityMyth || 0;
+  let grade;
+  if (pityM >= PITY_HARD - 1) grade = 'myth';
+  else if (pityH >= PITY_SOFT) grade = pickGradeInPack({ legend: 75, myth: 20, secret: 5 }, pid);
+  else grade = pickGradeInPack({ normal: 46, rare: 28, epic: 16, legend: 7, myth: 2.5, secret: 0.5 }, pid);
+  const p = pickPullCard(pid, grade);
+  return awardCard(p);
 }
 
 function addTickets(n, why, silent) {
@@ -5876,9 +6061,11 @@ function renderGachaHome() {
       '<div class="pk-main">' +
         '<div class="pk-nm">[' + pk.tag + '] ' + pk.name + '</div>' +
         '<div class="pk-ds">' + pk.desc + ' · ' + ownN + '/' + cards.length + '장</div>' +
-        '<div class="pk-cond">🎟️ ' + pk.tag + ' 티켓 <b>' + need + '장</b> + 만능 <b>' + t + '장</b></div>' +
+        '<div class="pk-cond">' + (pk.special
+          ? '✨ 스페셜 티켓 <b>' + need + '장</b> · 에픽 88% / 전설 12%'
+          : '🎟️ ' + pk.tag + ' 티켓 <b>' + need + '장</b> + 만능 <b>' + t + '장</b>') + '</div>' +
         (open
-          ? '<div class="pk-cond" style="color:#047857;">✅ ' + (ready ? '바로 뽑을 수 있어요!' : '티켓을 모아 봐요') + '</div>'
+          ? '<div class="pk-cond" style="color:#047857;">✅ ' + (ready ? '바로 뽑을 수 있어요!' : (pk.special ? '스페셜 티켓을 모으면 전설 12%!' : '티켓을 모아 봐요')) + '</div>'
           : '<div class="pk-bar"><i style="width:' + Math.round(packRatio(pk) * 100) + '%"></i></div>' +
             '<div class="pk-cond">🔒 ' + pk.condText + '<br><span class="pk-near">가장 가까운 조건 · ' + near.label + ' ' + Math.min(near.cur, near.need) + '/' + near.need + '</span></div>') +
       '</div>' +
@@ -5886,6 +6073,19 @@ function renderGachaHome() {
     '</div>';
   });
   h += '</div>';
+  /* ===== ✨ 상엽 스페셜 전용 배너 ===== */
+  const syOwn = SPECIAL_CARDS.filter(function (p) { return !!(g.owned || {})[p.slug]; }).length;
+  h += '<div class="sy-card">' +
+      '<div class="sy-top"><span class="sy-badge">✨ 상엽 스페셜</span>' +
+        '<span class="sy-n">모은 카드 <b>' + syOwn + '/' + SPECIAL_CARDS.length + '</b></span></div>' +
+      '<div class="sy-sub">상엽이가 직접 만든 14종 (에픽 8 · 전설 6) · 최상급 능력치<br>' +
+        '🎟️ 스페셜 티켓 <b>' + specialTickets() + '</b>장 · ✨ 파편 <b>' + specialShards() + '</b>/4' +
+        (specialShards() >= 3 ? ' · 하나만 더 모으면 티켓 +1!' : '') + '</div>' +
+      '<div class="sy-btns">' +
+        '<button onclick="openSpecialDraw()">✨ 스페셜 뽑기</button>' +
+        '<button class="ghost" onclick="openSpecialOdds()">확률 보기</button>' +
+        '<button class="ghost" onclick="gotoSpecialDex()">도감</button>' +
+      '</div></div>';
   const pm = partnerMon();
   h += '<button class="shop-bar-btn" onclick="openCandyShop()">🍬 사탕 상점 · 보유 ' + candyCount() + '개 → 뽑기권·힌트권·하트</button>';
   el.innerHTML = h;
@@ -5972,6 +6172,7 @@ function renderPokeBinderHTML() {
         '<span class="sec-count">' + ownN + '/' + all.length + '</span>' +
         (open ? '' : '<span class="pk-head-lock">🔒 ' + pk.condText + '</span>') +
       '</div>' +
+      (pk.special ? '<div class="dex-note">✨ <b>상엽이가 직접 만든 14종!</b> 일반 뽑기에 낮은 확률로 섞이거나, 🍬 상점의 스페셜 티켓·소환권, 🔥 10일 연속 출석으로 만나요. 같은 카드가 중복되면 🍬 사탕과 ✨ 파편으로 바뀌어요.</div>' : '') +
       '<div class="bind-grid">' +
       (list.length ? list.map(function (p) {
         const has = !!(g.owned || {})[p.slug];
@@ -6005,12 +6206,12 @@ function renderPackIntro() {
   const st = document.getElementById('packStage');
   if (!st) return;
   const pk = packById(state.gacha.pack || 'elem');
-  const own = packTickets(pk.id), uni = universalTickets();
+  const own = packTickets(pk.id), uni = pk.special ? 0 : universalTickets();
   const bk = ballKindForPack(pk.id);
   const cards = packCards(pk);
   const ownN = cards.filter(function (p) { return !!(state.gacha.owned || {})[p.slug]; }).length;
   st.innerHTML =
-    '<div class="pack-hint">' + ((own + uni) > 0 ? pk.tag + ' 카드 팩을 터치해서 열어 봐!' : '이 팩 티켓이 없어요') + '</div>' +
+    '<div class="pack-hint">' + ((own + uni) > 0 ? pk.tag + ' 카드 팩을 터치해서 열어 봐!' : (pk.special ? '스페셜 티켓이 없어요 — 🍬 상점·10일 연속 출석으로 모아 봐!' : '이 팩 티켓이 없어요')) + '</div>' +
     '<div class="pack" style="--pc1:' + pk.tint[0] + ';--pc2:' + pk.tint[1] + '" onclick="openPackNow()">' +
       '<div class="pack-shine"></div>' +
       '<div class="pack-top" style="letter-spacing:1.5px;">[' + pk.tag + '] PACK</div>' +
@@ -6018,7 +6219,9 @@ function renderPackIntro() {
       '<div class="pball ' + bk + '"></div>' +
       '<div class="pack-bot">' + pk.name + '</div>' +
     '</div>' +
-    '<div class="pack-foot">🎟️ ' + pk.tag + ' <b>' + own + '</b>장 + 만능 <b>' + uni + '</b>장 · ' + pk.name + ' <b>' + ownN + '/' + cards.length + '</b></div>' +
+    '<div class="pack-foot">' + (pk.special
+      ? '✨ 스페셜 티켓 <b>' + own + '</b>장 · 에픽 88% / 전설 12%'
+      : '🎟️ ' + pk.tag + ' <b>' + own + '</b>장 + 만능 <b>' + uni + '</b>장') + ' · ' + pk.name + ' <b>' + ownN + '/' + cards.length + '</b></div>' +
     '<button class="pack-x" onclick="closePack()">닫기</button>';
 }
 
@@ -6035,6 +6238,10 @@ function openPack(packId) {
   saveState();
   if (!canDrawPack(pk.id)) {
     playTone('bad');
+    if (pk.special) {
+      toast('✨ 스페셜 티켓이 없어! 🍬 사탕 상점에서 사거나 10일 연속 출석 보상으로 받아 봐 (지금 ' + specialTickets() + '장)');
+      return;
+    }
     const how = pk.id === 'elem' ? '초등 스테이지를 깨면 1장(만점 2장)!' : pk.id === 'mid' ? '중1 스테이지를 깨면 1장(만점 2장)!' : '오답 복습을 60% 이상 맞히면 2장!';
     toast('🎟️ [' + pk.tag + '] 티켓이 없어! ' + how + ' (만능 뽑기권 ' + universalTickets() + '장도 쓸 수 있어)');
     return;
@@ -6088,7 +6295,7 @@ function renderDailyGiftStage() {
   const st = document.getElementById('packStage');
   if (!st) return;
   const sel = packById(dailyPackPick || dailyFreePack().id);
-  const unlocked = PACKS.filter(function (pk) { return packUnlocked(pk); });
+  const unlocked = PACKS.filter(function (pk) { return packUnlocked(pk) && !pk.special; });
   let chips = '';
   if (unlocked.length > 1) {
     chips = '<div class="dg-packs">' + unlocked.map(function (pk) {
@@ -6151,7 +6358,7 @@ function showReveal(res) {
   const rb = (res.grade === 'myth' || res.grade === 'secret') ? 'master' : ballKindForPack(p.pack);
   const st = document.getElementById('packStage');
   if (!st) return;
-  const left = packTickets(pk.id) + universalTickets();
+  const left = pk.special ? packTickets(pk.id) : packTickets(pk.id) + universalTickets();
   st.innerHTML =
     '<div class="rev-rays" style="--rc:' + g.glow + '"></div>' +
     '<div class="rev-flip" id="revFlip" onclick="flipReveal()">' +
@@ -6162,11 +6369,13 @@ function showReveal(res) {
       '<div class="rev-badge" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '">' + g.label + '</div>' +
       '<div class="rev-name">' + esc(p.ko) + (res.isNew ? '<span class="rev-new">NEW!</span>' : '') + '</div>' +
       '<div class="rev-sub">[' + pk.tag + '] · ' + (p.shiny ? '이로치 · ' : '') + (p.mega ? '메가진화 · ' : '') + p.type.join('/') + ' · HP ' + p.hp + '</div>' +
+      (p.special ? '<div class="rev-free" style="background:linear-gradient(135deg,#fef3c7,#ede9fe);border-color:#c4b5fd;color:#5b21b6;">✨ 상엽이가 직접 만든 스페셜 카드!</div>' : '') +
       (res.free ? '<div class="rev-free">🎁 오늘의 무료 뽑기로 받은 카드!</div>' : '') +
       (res.isNew ? '' : '<div class="rev-dup">중복 획득! 강화 Lv.' + res.lv + ' · 보너스 +' + res.bonus + ' XP<br>' +
+        (res.candyBack ? '🍬 사탕 +' + res.candyBack + ' · ✨ 파편 +' + res.shardGain + (res.shardTicket ? '<br>✨ 파편 4개 모음! <b>스페셜 티켓 +1</b>' : ' (파편 ' + specialShards() + '/4)') + '<br>' : '') +
         (res.dupPayback ? '🎟️ 중복 3회 보너스! <b>만능 뽑기권 +1</b>' : '🎟️ 중복 게이지 ' + (res.dupCount || 0) + '/3') + '</div>') +
       '<div class="rev-btns">' +
-        '<button class="rev-btn gold" ' + (left <= 0 ? 'disabled ' : '') + 'onclick="drawAgain()">한 장 더 (🎟️ ' + left + ')</button>' +
+        '<button class="rev-btn gold" ' + (left <= 0 ? 'disabled ' : '') + 'onclick="drawAgain()">한 장 더 (' + (pk.special ? '✨ ' : '🎟️ ') + left + ')</button>' +
         '<button class="rev-btn" onclick="closePack(true)">도감에 넣기</button>' +
       '</div>' +
     '</div>';
@@ -6192,7 +6401,11 @@ function flipReveal() {
 
 function drawAgain() {
   const pid = state.gacha.pack || 'elem';
-  if (!canDrawPack(pid)) { toast('🎟️ 티켓이 없어! ' + (pid === 'wrong' ? '오답을 복습하면 오답 전용 티켓을 받아' : '스테이지를 깨서 모아 봐')); return; }
+  if (!canDrawPack(pid)) {
+    toast(pid === 'sy' ? '✨ 스페셜 티켓이 다 썼어! 🍬 상점·10일 연속 출석으로 더 모아 봐'
+      : '🎟️ 티켓이 없어! ' + (pid === 'wrong' ? '오답을 복습하면 오답 전용 티켓을 받아' : '스테이지를 깨서 모아 봐'));
+    return;
+  }
   revFlipped = false; currentReveal = null;
   const ov = document.getElementById('packOverlay');
   if (ov) ov.classList.remove('lit');
@@ -6215,6 +6428,117 @@ function closePack(gotoDex) {
     const b = document.getElementById('bindSec');
     if (b && b.scrollIntoView) setTimeout(function () { b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
   }
+}
+
+/* ================= ✨ 상엽 스페셜 (전용 뽑기·확률표·지정 소환) ================= */
+function openSpecialDraw() { openPack('sy'); }
+function gotoSpecialDex() {
+  const btns = document.querySelectorAll('.tab-btn');
+  let dexBtn = null;
+  for (let i = 0; i < btns.length; i++) { if (btns[i].textContent.indexOf('도감') >= 0) { dexBtn = btns[i]; break; } }
+  dexPack = 'sy';
+  switchTab('dex', dexBtn);
+  renderDex();
+  const b = document.getElementById('bindSec');
+  if (b && b.scrollIntoView) setTimeout(function () { b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+}
+function specialGradeProb(gr) { return gr === 'epic' ? 0.16 : gr === 'legend' ? 0.07 : 0; }
+function fmtPct(x, d) {
+  let s = (x * 100).toFixed(typeof d === 'number' ? d : 2);
+  s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+/* 일반·만능·프리미엄 뽑기에 상엽 스페셜이 섞여 나올 확률을 그대로 계산해서 보여 준다 */
+function openSpecialOdds() {
+  const el = document.getElementById('cardView');
+  const inner = document.getElementById('cardViewInner');
+  if (!el || !inner) return;
+  const ep = specialPoolOf('epic'), lg = specialPoolOf('legend');
+  let h = '<div class="gv-head">✨ 상엽 스페셜 확률</div>' +
+    '<div class="pp-note">상엽이가 직접 만든 14종 — 에픽 8종 · 전설 6종. 일반 뽑기보다 훨씬 어렵게 나와요.</div>' +
+    '<div class="sy-odds-h">✨ 스페셜 뽑기 (스페셜 티켓 1장)</div>' +
+    '<div class="sy-odds-row"><b>에픽</b><span>' + fmtPct(1 - SPECIAL_DRAW_LEGEND_RATE, 0) + '% · 8종 균등 (각 ' + fmtPct((1 - SPECIAL_DRAW_LEGEND_RATE) / ep.length, 2) + '%)</span></div>' +
+    '<div class="sy-odds-row"><b>전설</b><span>' + fmtPct(SPECIAL_DRAW_LEGEND_RATE, 0) + '% · 6종 균등 (각 ' + fmtPct(SPECIAL_DRAW_LEGEND_RATE / lg.length, 2) + '%)</span></div>' +
+    '<div class="sy-odds-h">🎴 일반·만능·프리미엄 팩 뽑기에서 섞임</div>' +
+    '<div class="pp-note" style="margin:0 0 6px">등급(에픽 16% · 레전더리 7%)을 먼저 뽑고, 그 안에서 스페셜 카드는 일반 카드보다 낮은 무게로 섞여요.</div>';
+  PACKS.filter(function (pk) { return !pk.special; }).forEach(function (pk) {
+    ['epic', 'legend'].forEach(function (gr) {
+      const normal = POKEDEX.filter(function (p) { return p.pack === pk.id && p.grade === gr && !p.special; }).length;
+      const sp = specialPoolOf(gr);
+      if (!normal || !sp.length) return;
+      const mass = sp.length * (SPECIAL_WEIGHT[gr] || 0);
+      const within = mass / (normal + mass);
+      const overall = specialGradeProb(gr) * within;
+      h += '<div class="sy-odds-row"><b>' + pk.emoji + ' ' + pk.tag + ' · ' + GRADES[gr].label + '</b>' +
+        '<span>' + fmtPct(specialGradeProb(gr), 0) + '% × ' + fmtPct(within, 2) + '% = <b>' + fmtPct(overall, 2) + '%</b> (카드 1장 ' + fmtPct(overall / sp.length, 2) + '%)</span></div>';
+    });
+  });
+  h += '<div class="pp-note">🍬 상점 소환권은 확률 없이 원하는 카드를 바로 받아요. 같은 카드가 또 나오면 🍬 사탕(에픽 +80 · 전설 +200)과 ✨ 파편(1~2개, 4개 = 티켓 1장)으로 바뀐다!</div>' +
+    '<button class="cv-btn" onclick="closeCardView()" style="max-width:300px;">닫기</button>';
+  inner.innerHTML = h;
+  el.style.display = 'flex';
+  playTone('tap');
+}
+
+/* 지정 소환 — 상점(사탕 차감) 또는 10일 연속 출석 보상 */
+let specialPickCtx = null;
+function openSpecialPicker(grade, mode, cost) {
+  const el = document.getElementById('cardView');
+  const inner = document.getElementById('cardViewInner');
+  if (!el || !inner) return;
+  const pool = specialPoolOf(grade);
+  if (!pool.length) return;
+  specialPickCtx = { grade: grade, mode: mode, cost: cost || 0 };
+  const lab = GRADES[grade].label;
+  let h = '<div class="gv-head">✨ 상엽 스페셜 ' + lab + ' 지정 소환</div>' +
+    '<div class="pp-note">' + (mode === 'shop'
+      ? '🍬 사탕 ' + specialPickCtx.cost + '개를 쓰고 1장을 골라. (보유 ' + candyCount() + '개 · 부족하면 받을 수 없어)'
+      : '🔥 10일 연속 출석 보상! 아래에서 1장 골라.') + '</div>' +
+    '<div class="bind-grid">' + pool.map(function (p) {
+      const has = !!(state.gacha.owned || {})[p.slug];
+      return '<div class="bcell" onclick="chooseSpecial(\'' + p.slug + '\')">' + cardFaceHTML(p) +
+        '<div class="sy-pick-tag">' + (has ? '보유 중 · 중복 가능' : 'NEW!') + '</div></div>';
+    }).join('') + '</div>' +
+    '<button class="cv-btn" onclick="closeCardView()" style="max-width:300px;">그만두기</button>';
+  inner.innerHTML = h;
+  el.style.display = 'flex';
+  playTone('tap');
+}
+
+function chooseSpecial(slug) {
+  const ctx = specialPickCtx;
+  if (!ctx) return;
+  const p = POKE_BY_SLUG[slug];
+  if (!p || !p.special || p.grade !== ctx.grade) return;
+  if (ctx.mode === 'shop') {
+    if (candyCount() < ctx.cost) { playTone('bad'); toast('🍬 사탕이 부족해! ' + ctx.cost + '개 필요 (보유 ' + candyCount() + '개)'); return; }
+    state.candy = candyCount() - ctx.cost;
+  } else if (ctx.mode === 'streak') {
+    const info = streakInfo();
+    if (info.streak < 10 || streakClaimed(10, info.start)) { closeCardView(); toast('10일 연속 출석 보상은 이미 받았어!'); return; }
+    state.streakRewards['10'] = info.start;
+  }
+  const why = ctx.mode === 'shop' ? '🍬 사탕 ' + ctx.cost + '개' : '🔥 10일 연속 출석';
+  specialPickCtx = null;
+  grantSpecialCard(p, why);
+}
+
+function grantSpecialCard(p, why) {
+  const res = awardCard(p, { noPity: true });
+  const pm = partnerMon();
+  if (pm) buddyOf(pm.slug).c = candyCount();
+  saveState();
+  closeCardView();
+  renderAll();
+  playTone('win');
+  const sub = (res.isNew ? 'NEW! 도감에 새로 추가!' : '중복! 강화 Lv.' + res.lv + ' · 🍬 사탕 +' + res.candyBack + ' · ✨ 파편 +' + res.shardGain) +
+    (res.shardTicket ? ' · ✨ 파편 4개 → 스페셜 티켓 +1' : '') + (why ? ' · ' + why : '');
+  celebrate('✨ ' + p.ko + ' 획득!', sub);
+}
+function grantSpecialRandom(grade, why) {
+  const pool = specialPoolOf(grade);
+  if (!pool.length) return;
+  grantSpecialCard(pool[Math.floor(Math.random() * pool.length)], why);
 }
 
 function openCardView(slug) {
@@ -6443,7 +6767,18 @@ const CANDY_SHOP = [
   { id: 'premium', emoji: '⭐', name: '프리미엄 뽑기권', cost: 40, desc: '만능 1장 + 다음 뽑기 레전더리 이상 확정 (천장 게이지 즉시 충전)' },
   { id: 'hint', emoji: '🔤', name: '스펠링 힌트권 1장', cost: 6, desc: '철자 입력 문제에서 글자를 2개 더 공개' },
   { id: 'power', emoji: '⚡', name: '진화 사탕 (파워업)', cost: 10, desc: 'CP +150 · 친밀도 +2 · 정답 XP 보너스' },
-  { id: 'hyper', emoji: '👑', name: '하이퍼 트레이닝', cost: 25, desc: 'CP +450 · 친밀도 Lv.UP' }
+  { id: 'hyper', emoji: '👑', name: '하이퍼 트레이닝', cost: 25, desc: 'CP +450 · 친밀도 Lv.UP' },
+  /* ===== ✨ 상엽 스페셜 전용 (기존 5~40개보다 훨씬 비싼 고가 상품) ===== */
+  { id: 'syTicket', emoji: '✨', name: '상엽 스페셜 뽑기권 1장', cost: 55, special: true,
+    desc: '스페셜 뽑기 1회 · 에픽 88% / 전설 12%' },
+  { id: 'syEpicRandom', emoji: '🎲', name: '에픽 스페셜 랜덤 소환권', cost: 130, special: true, grade: 'epic',
+    desc: '상엽 에픽 8종 중 1장 랜덤 · 중복이면 사탕·파편' },
+  { id: 'syEpicPick', emoji: '💜', name: '에픽 스페셜 지정 소환권', cost: 150, special: true, grade: 'epic',
+    desc: '상엽 에픽 8종 중 원하는 1장을 직접 골라서' },
+  { id: 'syLegendRandom', emoji: '🌟', name: '전설 스페셜 랜덤 소환권', cost: 300, special: true, grade: 'legend',
+    desc: '상엽 전설 6종 중 1장 랜덤 · HP 445~470 최상급' },
+  { id: 'syLegendPick', emoji: '👑', name: '전설 스페셜 지정 소환권', cost: 350, special: true, grade: 'legend',
+    desc: '상엽 전설 6종 중 원하는 1장을 직접 골라서' }
 ];
 let shopBusy = false;
 function shopItemHTML(it) {
@@ -6452,7 +6787,16 @@ function shopItemHTML(it) {
   const hasPartner = !!partnerMon();
   const full = it.id === 'heart' && state.hearts >= 5;
   const canBuy = !full && c >= it.cost && (!partnerOnly || hasPartner);
-  const owned = it.id === 'hint' ? (state.items.spellHint || 0) : 0;
+  const owned = it.id === 'hint' ? (state.items.spellHint || 0) : (it.id === 'syTicket' ? specialTickets() : 0);
+  if (it.special) {
+    const canBuySy = c >= it.cost;
+    return '<div class="shop-item sy-shop-item' + (canBuySy ? ' on' : '') + '">' +
+      '<div class="shop-em">' + it.emoji + '</div>' +
+      '<div class="shop-main"><div class="shop-nm">' + it.name + (owned ? '<span class="shop-owned">보유 ' + owned + '</span>' : '') + '</div>' +
+      '<div class="shop-ds">' + it.desc + '</div></div>' +
+      '<button class="shop-btn" ' + (canBuySy ? '' : 'disabled ') + 'onclick="buyCandy(\'' + it.id + '\')">' + (canBuySy ? '🍬 ' + it.cost : (it.cost - c) + '개 부족') + '</button>' +
+    '</div>';
+  }
   const label = full ? '가득' : (!hasPartner && partnerOnly) ? '파트너 필요' : (c >= it.cost ? '🍬 ' + it.cost : (it.cost - c) + '개 부족');
   return '<div class="shop-item' + (canBuy ? ' on' : '') + '">' +
     '<div class="shop-em">' + it.emoji + '</div>' +
@@ -6465,7 +6809,9 @@ function shopHTML() {
   return '<div class="shop-panel shop-panel-inline">' +
     '<div class="gv-head">🍬 사탕 상점</div>' +
     '<div class="shop-candy">🍬 ' + candyCount() + '개 <span>· 문제를 풀고 스테이지를 깨면 쌓여요</span></div>' +
-    '<div class="shop-wrap">' + CANDY_SHOP.map(shopItemHTML).join('') + '</div>' +
+    '<div class="shop-wrap">' + CANDY_SHOP.filter(function (x) { return !x.special; }).map(shopItemHTML).join('') + '</div>' +
+    '<div class="sy-shop-head">✨ 상엽 스페셜 소환 <span>고가 상품 · 확률 없이 원하는 카드도!</span></div>' +
+    '<div class="shop-wrap">' + CANDY_SHOP.filter(function (x) { return x.special; }).map(shopItemHTML).join('') + '</div>' +
     '<div class="pp-note">정답 +1 · 스테이지 첫 클리어 +10 (하드 +15) · 별 보상 상자 · 연속 출석으로 사탕이 모여요. 사탕을 써도 파트너 친밀도(💖)와 CP는 그대로!</div>' +
   '</div>';
 }
@@ -6506,6 +6852,12 @@ function buyCandy(itemId) {
   if (!it) return;
   if (it.id === 'heart' && state.hearts >= 5) { playTone('bad'); toast('❤️ 하트가 이미 가득 차 있어! (5/5)'); return; }
   if ((it.id === 'power' || it.id === 'hyper') && !partnerMon()) { playTone('bad'); toast('먼저 파트너 포켓몬을 골라 줘!'); return; }
+  /* ✨ 지정 소환은 카드를 고른 뒤에 사탕을 내도록 미리 차감하지 않는다 */
+  if (it.id === 'syEpicPick' || it.id === 'syLegendPick') {
+    if (candyCount() < it.cost) { playTone('bad'); toast('🍬 사탕이 부족해! ' + it.name + '은 ' + it.cost + '개 필요 (보유 ' + candyCount() + '개)'); return; }
+    openSpecialPicker(it.grade, 'shop', it.cost);
+    return;
+  }
   const wallet = candyCount();
   if (wallet < it.cost) { playTone('bad'); toast('🍬 사탕이 부족해! ' + it.name + '은 ' + it.cost + '개 필요 (보유 ' + wallet + '개)'); return; }
   shopBusy = true;
@@ -6544,6 +6896,13 @@ function buyCandy(itemId) {
     b.a = 0;
     lvUp = true;
     msg = '👑 하이퍼 트레이닝 완료! CP +450 · 친밀도 Lv.' + b.lv;
+  } else if (it.id === 'syTicket') {
+    state.gacha.syTickets = specialTickets() + 1;
+    msg = '✨ 상엽 스페셜 뽑기권 +1장! (에픽 88% · 전설 12%)';
+  } else if (it.id === 'syEpicRandom' || it.id === 'syLegendRandom') {
+    shopBusy = false;
+    grantSpecialRandom(it.grade, '🍬 사탕 ' + it.cost + '개');
+    return;
   }
   if (b) b.c = candyCount();
   saveState();
@@ -6565,7 +6924,7 @@ function nextStageId() {
   }
   return null;
 }
-function ballKindForPack(packId) { return packId === 'mid' ? 'great' : packId === 'wrong' ? 'ultra' : 'poke'; }
+function ballKindForPack(packId) { return packId === 'sy' ? 'master' : packId === 'mid' ? 'great' : packId === 'wrong' ? 'ultra' : 'poke'; }
 function ballName(k) { return k === 'great' ? '슈퍼볼' : k === 'ultra' ? '하이퍼볼' : k === 'master' ? '마스터볼' : '몬스터볼'; }
 
 /* ================= 🗓️ V2.1 홈: 오늘의 복습 · 학습 설정 ================= */
