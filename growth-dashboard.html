@@ -166,7 +166,7 @@
   .legend{display:flex;align-items:center;gap:8px;font-size:8.5px;font-weight:700;color:var(--ink3)}
   .sw{width:7px;height:7px;border-radius:2px;display:inline-block;margin-right:3px}
   .sw.nv{background:var(--nv)} .sw.ts{background:var(--ts)}
-  .panes{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0}
+  .panes{display:flex;flex-direction:column;gap:6px;flex:1 1 0;min-height:0}
   .pane{display:flex;flex-direction:column;gap:2px;flex:1 1 0;min-height:0}
   .pane-head{display:flex;align-items:center;justify-content:space-between;font-size:8px;font-weight:800;color:var(--ink3);letter-spacing:.03em}
   .pane-head .nm{color:var(--ink2)}
@@ -185,7 +185,7 @@
   .xaxis{display:flex;gap:3px;padding-top:3px;border-top:1px solid var(--line2)}
   .xaxis .x{flex:1 1 0;text-align:center;font-size:8px;font-weight:700;color:var(--ink3);letter-spacing:-0.02em}
   .xaxis .x.now{color:var(--orange);font-weight:900}
-  .chart-foot{font-size:8px;color:var(--ink3);font-weight:600;letter-spacing:-0.01em;display:flex;justify-content:space-between;gap:6px}
+  .chart-foot{font-size:8.5px;color:var(--ink3);font-weight:600;letter-spacing:-0.01em;display:flex;justify-content:space-between;gap:6px;line-height:1.2}
   .chart-foot .warn{color:var(--amber)}
 
   .mile{display:flex;align-items:center;gap:7px;background:rgba(249,115,22,.07);border:1px solid rgba(249,115,22,.22);border-radius:10px;padding:6px 9px}
@@ -705,8 +705,12 @@
   }
   function shortName(name){
     var s = String(name || "");
-    s = s.replace(/^2026\s*/, "").replace(/공모전|이벤트/g, "").trim();
-    return s.length > 16 ? s.slice(0, 16) + "…" : s;
+    s = s.replace(/^2026\s*/, "")
+         .replace(/아이디어·기술\s*공모전/, "공모")
+         .replace(/공모전|이벤트/g, "")
+         .replace(/\s+/g, " ")
+         .trim();
+    return s.length > 15 ? s.slice(0, 15) + "…" : s;
   }
   function nextDeadline(items){
     var today = todayKST();
@@ -717,7 +721,7 @@
       if (d < today) return;
       if (!best || d < String(best.deadline).slice(0,10)) best = it;
     });
-    return best ? { deadline: best.deadline, short: shortName(best.name) } : null;
+    return best ? { deadline: best.deadline, short: best.short || shortName(best.name) } : null;
   }
 
   /* ---------------- 상세 탭 ---------------- */
