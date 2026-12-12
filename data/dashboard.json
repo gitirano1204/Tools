@@ -1,0 +1,87 @@
+{
+  "schema": 2,
+  "site": {
+    "brand_en": "JEONG TIKKEUL",
+    "brand_ko": "삐크루 성장 리포트",
+    "footer": "PICK CREW · BUILDING EVERY DAY",
+    "timezone": "Asia/Seoul"
+  },
+  "updated_at": "2026-12-12T21:30:00+09:00",
+  "stale_after_hours": 24,
+  "naver": {
+    "name": "정티끌",
+    "handle": "tikkeul_zip",
+    "url": "https://blog.naver.com/tikkeul_zip",
+    "posts": 151,
+    "posts_basis": "2026-12-12 21:16 글 목록 총계 실측",
+    "latest_views": {
+      "metric": "일간 조회수",
+      "value": 165,
+      "measured_at": "2026-12-11T14:22:00+09:00",
+      "partial": true,
+      "basis": "블로그 관리자 일간 현황 (집계 중)"
+    },
+    "today_views": null,
+    "views_7d": null,
+    "views_7d_basis": "7일 합계는 관리자 통계에서 확인된 값이 없어 미수집",
+    "top_sources": [
+      { "label": "네이버 통합검색 (모바일)", "share": 29.79 },
+      { "label": "Bing", "share": 26.95 },
+      { "label": "Threads (l.threads.com)", "share": 1.42 }
+    ],
+    "sources_basis": "2026-12-11 14:22 유입경로",
+    "sources_note": "네이버 검색 계열 합계 약 67%",
+    "top_keywords": [
+      { "keyword": "신한 밸런스게임 12월11일", "share": 7.8 },
+      { "keyword": "skull and bones", "share": 2.84 }
+    ],
+    "keywords_basis": "2026-12-11 14:22 유입검색어"
+  },
+  "tistory": {
+    "name": "보라",
+    "handle": "tirano81",
+    "url": "https://tirano81.tistory.com",
+    "posts": 111,
+    "posts_basis": "2026-12-12 21:17 사이트맵 실측 (일반 글 110 + 공지 1)",
+    "subscribers": 10,
+    "subscribers_basis": "2026-12-11 13:12 관리자 통계",
+    "latest_views": {
+      "metric": "당일 조회수",
+      "value": 41,
+      "measured_at": "2026-12-11T13:12:00+09:00",
+      "partial": true,
+      "basis": "방문 통계 화면 (집계 중)"
+    },
+    "latest_visitors": {
+      "metric": "당일 방문자",
+      "value": 36,
+      "measured_at": "2026-12-11T13:12:00+09:00",
+      "partial": true,
+      "basis": "방문 통계 화면 (집계 중)"
+    },
+    "views_7d": null,
+    "visitors_7d": null,
+    "top_sources": [
+      { "label": "SNS", "share": 17.7 },
+      { "label": "검색", "share": 1.0 },
+      { "label": "기타", "share": 81.3 }
+    ],
+    "sources_basis": "2026-12-08 유입경로 (누적)",
+    "top_keywords": [
+      { "keyword": "뮤즈 한국 출시", "count": 22, "source": "다음 검색" }
+    ],
+    "keywords_basis": "2026-12-11 13:12 검색 유입 상위"
+  },
+  "events_summary": {
+    "participated": 6,
+    "active": 5,
+    "pending": 5,
+    "won": 1,
+    "next_deadline": "2026-12-14T18:00:00+09:00",
+    "derived_from": "data/events.json"
+  },
+  "milestone": {
+    "date": "2026-12-11",
+    "text": "티스토리 구독자 10명 · 네이버 통합검색 모바일 1위 회복"
+  }
+}

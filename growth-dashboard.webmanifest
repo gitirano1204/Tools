@@ -1,0 +1,18 @@
+{
+  "name": "정티끌 성장 대시보드",
+  "short_name": "정티끌 성장",
+  "description": "정티끌·보라 채널 성장 리포트 — 폰 한 화면 캡처용 성장 대시보드",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./growth-dashboard.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "icons": [
+    { "src": "assets/growth/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/growth/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/growth/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

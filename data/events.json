@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-12T21:30:00+09:00",
+  "privacy_note": "공개 저장소입니다. 개인 메모·계정·연락처·주소는 담지 않습니다. 공개된 이벤트 정보와 진행 상태만 수록합니다.",
+  "status_legend": {
+    "ACTIVE": "응모·공모 접수 중",
+    "PENDING": "접수 마감 · 발표/결과 대기",
+    "WON": "당첨 확인",
+    "LOST": "미당첨 확인",
+    "CLOSED": "종료"
+  },
+  "items": [
+    {
+      "id": "smart-city-ai-01",
+      "name": "2026 국가시범도시 AI 아이디어·기술 공모전 (Track 01)",
+      "org": null,
+      "status": "ACTIVE",
+      "deadline": "2026-12-14T18:00:00+09:00",
+      "announce": "2026-12",
+      "prize": "Track 01 총 6점 · 240만원 (대상 100만원)",
+      "winners": 6,
+      "count": 1,
+      "url": "https://smartcity-ai.kr/",
+      "note": "개인 참가 전용, 홈페이지 접수만 가능"
+    },
+    {
+      "id": "ebs-aisol-3",
+      "name": "EBS AI이솦 3종 이벤트",
+      "org": "EBS",
+      "status": "ACTIVE",
+      "deadline": "2026-12-16",
+      "announce": "2026-12-21",
+      "prize": "참가 학생 GS25 5,000원권",
+      "winners": null,
+      "count": 1,
+      "url": "https://ai.ebs.co.kr/",
+      "note": "초·중·고 대상 3종"
+    },
+    {
+      "id": "danjong-60-slogan",
+      "name": "제60회 단종문화제 슬로건 공모전",
+      "org": "(재)영월문화관광재단",
+      "status": "ACTIVE",
+      "deadline": "2026-12-17T23:59:00+09:00",
+      "announce": "2026-12-24",
+      "prize": "총상금 200만원 (대상 100만원)",
+      "winners": 6,
+      "count": 1,
+      "url": "https://danjong.ywfestival.com/",
+      "note": "슬로건 10자 이내 + 의미설명"
+    },
+    {
+      "id": "jeju-jag-name",
+      "name": "제주중앙여자중학교 새 학교명 공모전",
+      "org": "제주중앙여자중학교",
+      "status": "ACTIVE",
+      "deadline": "2026-12-18T18:00:00+09:00",
+      "announce": "2027-01-11",
+      "prize": "총상금 105만원 (최우수 1 · 우수 2 · 장려 3)",
+      "winners": 6,
+      "count": 1,
+      "url": "https://school.jje.go.kr/jag/",
+      "note": "2028 남녀공학 전환에 따른 교명 공모"
+    },
+    {
+      "id": "ai-testbed-orchestrator",
+      "name": "모두의 AI 실험실 오케스트레이터 베타 이벤트",
+      "org": "과학기술정보통신부 · NIA",
+      "status": "ACTIVE",
+      "deadline": "2026-12-28",
+      "announce": null,
+      "prize": "iPad Pro 11 256GB 1명 · iPhone 18 PRO 1명 · 투썸 1만원 100명",
+      "winners": null,
+      "count": 1,
+      "url": "https://aitestbed.kr/",
+      "note": "4만 포인트 전액 소진 시 참여"
+    },
+    {
+      "id": "kosis-2026-11",
+      "name": "KOSIS 11월 통계찾기 퀴즈",
+      "org": "국가통계포털(KOSIS)",
+      "status": "PENDING",
+      "deadline": null,
+      "announce": null,
+      "prize": null,
+      "winners": null,
+      "count": 1,
+      "url": "https://kosis.kr/",
+      "note": "100점 제출 완료 · 발표 대기"
+    },
+    {
+      "id": "public-survey-2026-12-02",
+      "name": "12월 2주 공공기관 설문·경품",
+      "org": "경기도뉴스포털 · 행정안전부 · 서울온 · 통일+센터",
+      "status": "PENDING",
+      "deadline": null,
+      "announce": null,
+      "prize": null,
+      "winners": null,
+      "count": 4,
+      "url": null,
+      "note": "4곳 제출 · 결과 미확인"
+    },
+    {
+      "id": "literacy-selfcheck",
+      "name": "국가문해교육센터 문해능력 자가진단",
+      "org": "국가문해교육센터",
+      "status": "WON",
+      "deadline": null,
+      "announce": "2026-12-04",
+      "prize": "컴포즈커피 아메리카노(Hot) 1잔",
+      "winners": null,
+      "count": 1,
+      "url": null,
+      "note": "당첨 확인 · 쿠폰 유효 2027-01-03"
+    }
+  ]
+}

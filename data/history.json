@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "unit": "조회수",
+  "range": { "from": "2026-12-06", "to": "2026-12-12" },
+  "days": [
+    {
+      "date": "2026-12-06",
+      "naver": { "views": 4, "visitors": 3, "partial": false, "basis": "12-07 관리자 통계(전일 확정)" },
+      "tistory": { "views": null, "visitors": null, "partial": false, "basis": null }
+    },
+    {
+      "date": "2026-12-07",
+      "naver": { "views": null, "visitors": null, "partial": false, "basis": null },
+      "tistory": { "views": 14, "visitors": null, "partial": false, "basis": "12-08 관리자 통계(전일 확정)" }
+    },
+    {
+      "date": "2026-12-08",
+      "naver": { "views": null, "visitors": null, "partial": false, "basis": null },
+      "tistory": { "views": 6, "visitors": 4, "partial": true, "basis": "12-08 오전 집계 중" }
+    },
+    {
+      "date": "2026-12-09",
+      "naver": { "views": null, "visitors": null, "partial": false, "basis": null },
+      "tistory": { "views": null, "visitors": null, "partial": false, "basis": null }
+    },
+    {
+      "date": "2026-12-10",
+      "naver": { "views": null, "visitors": null, "partial": false, "basis": null },
+      "tistory": { "views": 25, "visitors": 15, "partial": false, "basis": "12-11 관리자 통계(전일 확정)" }
+    },
+    {
+      "date": "2026-12-11",
+      "naver": { "views": 165, "visitors": null, "partial": true, "basis": "12-11 14:22 집계 중" },
+      "tistory": { "views": 41, "visitors": 36, "partial": true, "basis": "12-11 13:12 집계 중" }
+    },
+    {
+      "date": "2026-12-12",
+      "naver": { "views": null, "visitors": null, "partial": false, "basis": null },
+      "tistory": { "views": null, "visitors": null, "partial": false, "basis": null }
+    }
+  ],
+  "notes": [
+    "값이 없는 날은 null입니다. 화면에는 0이 아니라 — 또는 빈 칸(미수집)으로 표시합니다.",
+    "◐ 표시는 하루가 끝나기 전에 읽은 값(집계 중)입니다.",
+    "네이버 조회수와 티스토리 조회수는 집계 기준이 달라 합산하지 않습니다."
+  ]
+}
