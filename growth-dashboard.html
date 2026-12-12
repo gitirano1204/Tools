@@ -159,7 +159,7 @@
     background:linear-gradient(160deg,#111A2C 0%,#0D1524 100%);
     border:1px solid var(--line);border-radius:var(--r);
     padding:9px 10px 7px;display:flex;flex-direction:column;gap:5px;
-    flex:1 1 auto;min-height:96px;max-height:246px;
+    flex:1 1 auto;min-height:150px;max-height:360px;
   }
   .chart-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
   .chart-head .t{font-size:10px;font-weight:800;color:var(--ink2);letter-spacing:.02em}
@@ -688,7 +688,7 @@
       return !isNum(a.views) && !isNum(b.views);
     }).length;
     el("chartWarn").innerHTML = missing
-      ? '<span class="warn">미수집 ' + missing + '/' + days.length + '일</span>'
+      ? '<span class="warn">둘 다 미수집 ' + missing + '일</span>'
       : '<span>7일 전부 실측</span>';
   }
 
