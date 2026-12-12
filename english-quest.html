@@ -1095,6 +1095,24 @@
     .mc-bar > i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #34d399, #10b981); transition: width .5s cubic-bezier(.2,.8,.2,1); }
     .mc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .mc-cell { text-align: center; border-radius: 12px; padding: 9px 3px; border: 1.5px solid transparent; }
+    .mc-cell.clickable { cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+    .mc-cell.clickable:active { transform: translateY(2px); }
+    .mc-cell.clickable:hover { box-shadow: 0 0 0 2px rgba(99,102,241,.18); }
+    .mc-tap { display: block; font-style: normal; font-size: 9.5px; font-weight: 900; color: #c2410c; margin-top: 1px; letter-spacing: -.2px; }
+    .mc-tap.todo { color: #6b7280; }
+    .mcl-wrap { width: 100%; background: #fff; border-radius: 16px; padding: 13px 13px 11px; box-shadow: 0 8px 24px rgba(15,23,42,.18); }
+    .mcl-head { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 900; color: #1e293b; }
+    .mcl-head span { font-size: 12px; color: #4338ca; }
+    .mcl-note { font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 4px 0 7px; line-height: 1.45; }
+    .mcl-row { display: flex; align-items: center; gap: 7px; padding: 7px 2px; border-top: 1px solid #f1f5f9; }
+    .mcl-en { font-size: 14px; font-weight: 900; color: #0f172a; }
+    .mcl-ko { flex: 1; min-width: 0; font-size: 11.5px; font-weight: 700; color: #475569; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mcl-b { flex-shrink: 0; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; }
+    .mcl-b.m0 { background: #f1f5f9; color: #64748b; }
+    .mcl-b.m1 { background: #fef3c7; color: #b45309; }
+    .mcl-b.m2 { background: #ffedd5; color: #c2410c; }
+    .mcl-b.m3 { background: #d1fae5; color: #047857; }
+    .mcl-tts { flex-shrink: 0; border: 1.5px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; border-radius: 9px; font-size: 12px; padding: 2px 6px; cursor: pointer; }
     .mc-cell b { display: block; font-size: 21px; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; }
     .mc-cell span { font-size: 12px; font-weight: 800; color: #374151; }
     .mc-cell.done { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
@@ -1233,9 +1251,16 @@
     .sp-diff-wrap { margin-top: 9px; padding: 9px 11px; border-radius: 12px; background: #fff; border: 1.5px solid #fecaca; text-align: left; }
     .sp-diff-k { font-size: 11.5px; font-weight: 800; color: var(--muted); }
     .sp-diff { font-size: 20px; font-weight: 900; letter-spacing: 2px; margin-top: 2px; }
-    .sp-diff .ok { color: #065f46; }
-    .sp-diff .no { color: #dc2626; background: #fee2e2; border-radius: 4px; text-decoration: underline wavy #dc2626; }
-    .sp-diff .no.extra { color: #b91c1c; background: #fecaca; text-decoration: line-through wavy #b91c1c; }
+    .sp-diff-row { display: flex; align-items: flex-start; gap: 6px; margin-top: 5px; }
+    .sp-diff-lbl { flex: 0 0 34px; font-size: 11px; font-weight: 900; color: #64748b; line-height: 27px; text-align: right; letter-spacing: -.3px; }
+    .sp-diff-cells { display: flex; flex-wrap: wrap; gap: 3px; }
+    .sp-diff-c { display: inline-block; min-width: 17px; text-align: center; font-size: 20px; font-weight: 900; line-height: 27px; border-radius: 4px; }
+    .sp-diff-c.ok { color: #065f46; }
+    .sp-diff-c.no { color: #dc2626; background: #fee2e2; text-decoration: underline wavy #dc2626; }
+    .sp-diff-c.extra { color: #b91c1c; background: #fecaca; text-decoration: line-through wavy #b91c1c; }
+    .sp-diff-c.miss { color: #dc2626; background: #fee2e2; text-decoration: underline wavy #dc2626; }
+    .sp-diff-c.hole { color: #94a3b8; background: #f1f5f9; }
+    .sp-diff-c.void { color: transparent; }
     .sp-diff-sum { font-size: 11.5px; font-weight: 800; color: #9a3412; margin-top: 4px; }
     .sp-typed { font-size: 12.5px; font-weight: 800; color: #7f1d1d; margin-top: 4px; }
     /* ===== 읽지 못한 세이브 경고 ===== */
@@ -1385,6 +1410,8 @@
       .modal-card { padding: 12px; border-radius: 16px; max-width: 100%; }
       .modal { padding: 8px; }
       .sp-diff { font-size: 18px; letter-spacing: 1px; }
+      .sp-diff-c { font-size: 18px; line-height: 25px; min-width: 15px; }
+      .sp-diff-lbl { flex-basis: 31px; line-height: 25px; font-size: 10.5px; }
       .sp-diff-wrap { padding: 8px 9px; }
       .tile-btn { min-width: 33px; height: 40px; font-size: 17px; }
       .tile-slot { min-width: 27px; height: 38px; font-size: 17px; }
@@ -3776,30 +3803,84 @@ function tile(k, v, kind, pct) {
 }
 
 /* 🧠 초등 163단어 기억 현황판 */
-function renderMasteryBoard() {
-  const el = document.getElementById('masteryBoard');
-  if (!el) return;
-  const total = ELEM_WORDS.length;
-  let done = 0, review = 0, todo = 0;
+function masteryBuckets() {
+  const out = { done: [], review: [], todo: [] };
   ELEM_WORDS.forEach(function (w) {
     const m = masteryOf(w.id);
     const wrong = state.wrongIds.indexOf(w.id) >= 0;
-    if (m >= 3) done++;
-    else if (m >= 1 || wrong) review++;
-    else todo++;
+    if (wrong) out.review.push(w);
+    else if (m >= 3) out.done.push(w);
+    else if (m >= 1) out.review.push(w);
+    else out.todo.push(w);
   });
+  return out;
+}
+function renderMasteryBoard() {
+  const el = document.getElementById('masteryBoard');
+  if (!el) return;
+  const b = masteryBuckets();
+  const total = ELEM_WORDS.length;
+  const done = b.done.length, review = b.review.length, todo = b.todo.length;
   const pct = total ? Math.round(done / total * 100) : 0;
   el.innerHTML =
     '<div class="mastery-card">' +
       '<div class="mc-head"><span>🧠 초등 ' + total + '단어 기억 현황</span><span class="mc-pct">' + pct + '%</span></div>' +
       '<div class="mc-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="mc-grid">' +
-        '<div class="mc-cell done"><b>' + done + '</b><span>기억 완료</span></div>' +
-        '<div class="mc-cell review"><b>' + review + '</b><span>복습 필요</span></div>' +
-        '<div class="mc-cell todo"><b>' + todo + '</b><span>아직 학습 전</span></div>' +
+        '<div class="mc-cell done clickable" onclick="openMasteryList(\'done\')" role="button" tabindex="0" aria-label="기억 완료 단어 목록 보기"><b>' + done + '</b><span>기억 완료</span></div>' +
+        '<div class="mc-cell review clickable" onclick="startMasteryReview()" role="button" tabindex="0" aria-label="복습 필요 단어 바로 복습하기"><b>' + review + '</b><span>복습 필요</span><em class="mc-tap">누르면 복습 ▶</em></div>' +
+        '<div class="mc-cell todo clickable" onclick="openMasteryList(\'todo\')" role="button" tabindex="0" aria-label="아직 학습 전 단어 목록 보기"><b>' + todo + '</b><span>아직 학습 전</span><em class="mc-tap todo">목록 보기</em></div>' +
       '</div>' +
       '<div class="mc-foot">🧩 숙련도 조각 ' + (state.masteryShards || 0) + '/' + MASTERY_SHARD_GOAL + ' · 5개 모으면 만능 뽑기권 +1</div>' +
     '</div>';
+}
+/* 🔁 복습 필요 칸 → 바로 복습 세션 (0개면 안내 토스트) */
+function startMasteryReview() {
+  const list = masteryBuckets().review;
+  playTone('tap');
+  if (!list.length) {
+    toast('🌱 지금 복습이 필요한 초등 단어가 없어! 기억 완료를 향해 가고 있어 🎉');
+    return;
+  }
+  const words = shuffle(list.slice()).slice(0, REVIEW_BATCH);
+  launchQuiz('review', words, false);
+}
+/* ✅ 기억 완료 · 🌱 아직 학습 전 칸 → 단어 목록 모달 (학습 전은 바로 시작도 가능) */
+function openMasteryList(kind) {
+  const b = masteryBuckets();
+  const conf = kind === 'done'
+    ? { title: '✅ 기억 완료', words: b.done, note: '연속 정답으로 3단계까지 올라온 단어들이야. 칸을 누르면 언제든 다시 볼 수 있어.' }
+    : kind === 'todo'
+      ? { title: '🌱 아직 학습 전', words: b.todo, note: '아직 제대로 맞힌 적이 없는 단어들이야. 아래 버튼으로 바로 학습을 시작할 수 있어.' }
+      : { title: '🔁 복습 필요', words: b.review, note: '1~2단계에 머물렀거나 오답이 있는 단어들이야.' };
+  const el = document.getElementById('cardView');
+  const inner = document.getElementById('cardViewInner');
+  if (!el || !inner) return;
+  playTone('tap');
+  const rows = conf.words.length ? conf.words.map(function (w) {
+    const m = masteryOf(w.id);
+    const lab = m >= 3 ? '3단계' : m === 2 ? '2단계' : m === 1 ? '1단계' : '새 단어';
+    return '<div class="mcl-row"><span class="mcl-en">' + esc(w.en) + '</span>' +
+      '<span class="mcl-ko">' + esc(w.ko) + '</span>' +
+      '<span class="mcl-b m' + m + '">' + lab + '</span>' +
+      '<button class="mcl-tts" onclick="speakEN(\'' + jsq(w.en) + '\')" aria-label="발음 듣기">🔊</button></div>';
+  }).join('') : '<div class="mcl-note">해당하는 단어가 없어요.</div>';
+  inner.innerHTML = '<div class="mcl-wrap">' +
+    '<div class="mcl-head">' + conf.title + '<span>' + conf.words.length + '개</span></div>' +
+    '<div class="mcl-note">' + conf.note + '</div>' +
+    rows +
+    (kind === 'todo' && conf.words.length
+      ? '<button class="cv-btn" onclick="startMasteryList(\'todo\')">🌱 이 단어들 학습 시작</button>' : '') +
+    '<button class="cv-btn" style="background:#e2e8f0;color:#334155;box-shadow:0 3px 0 #94a3b8;" onclick="closeCardView()">닫기</button>' +
+  '</div>';
+  el.style.display = 'flex';
+}
+function startMasteryList(kind) {
+  const b = masteryBuckets();
+  const list = kind === 'todo' ? b.todo : b.review;
+  closeCardView();
+  if (!list.length) { toast('🌱 시작할 단어가 없어!'); return; }
+  launchQuiz('review', shuffle(list.slice()).slice(0, REVIEW_BATCH), false);
 }
 
 /* ---------- 🔥 연속 출석 보상 (V3.0) ---------- */
@@ -4029,7 +4110,7 @@ function epListHTML() {
   const badges = Array.isArray(state.masterBadges) ? state.masterBadges : [];
   let html =
     '<div class="hero-banner">' +
-      '<div><div class="hero-title">영단어 탐험대 <span class="hero-ver">V3.1</span></div>' +
+      '<div><div class="hero-title">영단어 탐험대 <span class="hero-ver">V3.2</span></div>' +
       '<div class="hero-sub">' + ALL_WORDS.length + '개 어휘 · ' + EPISODES.length + '개 에피소드 · 하드 ' + HARD_STAGES.length + '스테이지</div></div>' +
       '<div class="hero-badge">★ ' + normalStars + ' / ' + (STAGES.length * 3) + '<br>노말 별</div>' +
     '</div>' +
@@ -4812,24 +4893,32 @@ function alignChars(correct, typed) {
   });
   return { a: a, b: b, ops: ops, ok: ok, bad: bad, extra: extra };
 }
-/* 틀린 철자 강조 — 맞은 글자는 초록, 틀린·빠진 글자와 추가 입력한 글자는 빨간색 */
+/* 틀린 철자 강조 — 내 답 / 정답을 두 줄로 나눠서 보여 준다.
+   한 줄에 섞어 붙이면 6글자 단어처럼 보여 정답을 오해하니, 자리(칸)는 맞추되 줄은 반드시 분리한다. */
 function spellDiffHTML(correct, typed) {
   const al = alignChars(correct, typed);
-  const cells = al.ops.map(function (o) {
-    let cls = 'ok', title = '', ch = o.c;
-    if (o.t === 'sub') { cls = 'no'; title = '틀린 글자 (쓴 답: ' + o.typed + ')'; }
-    else if (o.t === 'del') { cls = 'no'; title = '빠진 글자'; }
-    else if (o.t === 'ins') { cls = 'no extra'; title = '추가로 입력한 글자'; }
-    return '<span class="' + cls + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' +
-      (ch === ' ' ? '&nbsp;' : esc(ch)) + '</span>';
+  const cell = function (cls, ch, title) {
+    const body = (ch === ' ') ? '&nbsp;' : esc(ch);
+    return '<span class="sp-diff-c ' + cls + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + body + '</span>';
+  };
+  const mine = al.ops.map(function (o) {
+    if (o.t === 'ok') return cell('ok', o.c);
+    if (o.t === 'sub') return cell('no', o.typed, '틀린 글자 (정답: ' + o.c + ')');
+    if (o.t === 'del') return cell('hole', '_', '빠진 자리 (정답: ' + o.c + ')');
+    return cell('extra', o.c, '추가로 입력한 글자');
+  }).join('');
+  const answer = al.ops.map(function (o) {
+    if (o.t === 'ok') return cell('ok', o.c);
+    if (o.t === 'sub' || o.t === 'del') return cell('miss', o.c, '이 글자가 빠졌거나 틀렸어');
+    return cell('void', '\u00a0');   /* 내 답에만 있는 글자 자리 — 칸만 맞춰 둔다 */
   }).join('');
   const sum = '맞은 글자 ' + al.ok + ' · 틀린 글자 ' + al.bad + (al.extra ? ' · 추가 입력 ' + al.extra : '') +
     ' · 정답 ' + al.a.length + '글자 / 내 답 ' + al.b.length + '글자';
   return '<div class="sp-diff-wrap">' +
-    '<div class="sp-diff-k">틀린 철자를 빨갛게 표시했어. 한 글자씩 다시 봐!</div>' +
-    '<div class="sp-diff">' + cells + '</div>' +
+    '<div class="sp-diff-k">틀린 철자를 빨갛게 표시했어. 내 답과 정답을 한 글자씩 비교해 봐!</div>' +
+    '<div class="sp-diff-row"><span class="sp-diff-lbl">내 답</span><span class="sp-diff-cells">' + mine + '</span></div>' +
+    '<div class="sp-diff-row"><span class="sp-diff-lbl">정답</span><span class="sp-diff-cells">' + answer + '</span></div>' +
     '<div class="sp-diff-sum">' + sum + '</div>' +
-    (typed ? '<div class="sp-typed">내가 쓴 답: ' + esc(typed) + '</div>' : '') +
   '</div>';
 }
 function paintSpellHint(val) {
@@ -5734,26 +5823,18 @@ const POKEDEX = [
 ];
 const POKE_BY_SLUG = {};
 POKEDEX.forEach(function (p) { POKE_BY_SLUG[p.slug] = p; if (!p.pack) p.pack = 'elem'; });
-/* ===== ✨ 상엽 스페셜 14종 — 같은 등급 안에서도 훨씬 낮은 확률로 등장 ===== */
+/* ===== ✨ 상엽 스페셜 14종 — 일반 팩에는 절대 섞이지 않는다 (V3.2) =====
+   획득 경로: ✨ 상엽 스페셜 팩(스페셜 티켓) · 🍬 사탕 상점 고가 소환권 · 🔥 10일 연속 출석 보상 */
 const SPECIAL_CARDS = POKEDEX.filter(function (p) { return p.special; });
-const SPECIAL_WEIGHT = { epic: 0.12, legend: 0.06 };   /* 일반 카드 1장 = 1.0 기준 상대 무게 */
 function specialPoolOf(grade) { return SPECIAL_CARDS.filter(function (p) { return p.grade === grade; }); }
 function specialTickets() { const v = state.gacha.syTickets; return (typeof v === 'number' && v > 0) ? v : 0; }
 function specialShards() { const v = state.gacha.syShards; return (typeof v === 'number' && v > 0) ? v : 0; }
-/* 일반·만능·프리미엄 뽑기: 등급을 먼저 뽑고, 그 등급 안에서 상엽 스페셜은 낮은 무게로 섞인다 */
+/* 일반·만능·프리미엄 뽑기(초등·중1·오답 팩): 스페셜 카드를 제외한 일반 카드만 뽑는다 */
 function pickPullCard(pid, grade) {
   const normal = POKEDEX.filter(function (p) { return p.pack === pid && p.grade === grade && !p.special; });
-  const sp = specialPoolOf(grade);
-  if (!normal.length) {
-    if (sp.length) return sp[Math.floor(Math.random() * sp.length)];
-    return packCards(packById(pid))[0] || POKEDEX[0];
-  }
-  const w = SPECIAL_WEIGHT[grade] || 0;
-  const mass = sp.length * w;
-  if (mass > 0 && Math.random() * (normal.length + mass) < mass) {
-    return sp[Math.floor(Math.random() * sp.length)];
-  }
-  return normal[Math.floor(Math.random() * normal.length)];
+  if (normal.length) return normal[Math.floor(Math.random() * normal.length)];
+  const anyGrade = POKEDEX.filter(function (p) { return p.pack === pid && !p.special; });
+  return anyGrade[0] || POKEDEX.filter(function (p) { return !p.special; })[0] || POKEDEX[0];
 }
 /* 135종 도감 호환 점검 — 저장된 owned slug와 현재 POKEDEX를 100% 대조 */
 function pokedexCompatReport() {
@@ -6175,7 +6256,7 @@ function renderPokeBinderHTML() {
         '<span class="sec-count">' + ownN + '/' + all.length + '</span>' +
         (open ? '' : '<span class="pk-head-lock">🔒 ' + pk.condText + '</span>') +
       '</div>' +
-      (pk.special ? '<div class="dex-note">✨ <b>상엽이가 직접 만든 14종!</b> 일반 뽑기에 낮은 확률로 섞이거나, 🍬 상점의 스페셜 티켓·소환권, 🔥 10일 연속 출석으로 만나요. 같은 카드가 중복되면 🍬 사탕과 ✨ 파편으로 바뀌어요.</div>' : '') +
+      (pk.special ? '<div class="dex-note">✨ <b>상엽이가 직접 만든 14종!</b> 일반 뽑기에서는 나오지 않아요. ✨ 전용 팩(스페셜 티켓), 🍬 상점의 스페셜 뽑기권·소환권, 🔥 10일 연속 출석으로만 만나요. 같은 카드가 중복되면 🍬 사탕과 ✨ 파편으로 바뀌어요.</div>' : '') +
       '<div class="bind-grid">' +
       (list.length ? list.map(function (p) {
         const has = !!(g.owned || {})[p.slug];
@@ -6445,38 +6526,28 @@ function gotoSpecialDex() {
   const b = document.getElementById('bindSec');
   if (b && b.scrollIntoView) setTimeout(function () { b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
 }
-function specialGradeProb(gr) { return gr === 'epic' ? 0.16 : gr === 'legend' ? 0.07 : 0; }
 function fmtPct(x, d) {
   let s = (x * 100).toFixed(typeof d === 'number' ? d : 2);
   s = s.replace(/0+$/, '').replace(/\.$/, '');
   return s;
 }
-/* 일반·만능·프리미엄 뽑기에 상엽 스페셜이 섞여 나올 확률을 그대로 계산해서 보여 준다 */
+/* ✨ 상엽 스페셜은 일반 팩에서 나오지 않는다 — 전용 팩·상점·10일 출석 경로만 안내한다 */
 function openSpecialOdds() {
   const el = document.getElementById('cardView');
   const inner = document.getElementById('cardViewInner');
   if (!el || !inner) return;
   const ep = specialPoolOf('epic'), lg = specialPoolOf('legend');
   let h = '<div class="gv-head">✨ 상엽 스페셜 확률</div>' +
-    '<div class="pp-note">상엽이가 직접 만든 14종 — 에픽 8종 · 전설 6종. 일반 뽑기보다 훨씬 어렵게 나와요.</div>' +
+    '<div class="pp-note">상엽이가 직접 만든 14종 — 에픽 8종 · 전설 6종.<br>초등·중1·오답 팩 같은 일반 뽑기에서는 <b>나오지 않아요</b>.</div>' +
     '<div class="sy-odds-h">✨ 스페셜 뽑기 (스페셜 티켓 1장)</div>' +
     '<div class="sy-odds-row"><b>에픽</b><span>' + fmtPct(1 - SPECIAL_DRAW_LEGEND_RATE, 0) + '% · 8종 균등 (각 ' + fmtPct((1 - SPECIAL_DRAW_LEGEND_RATE) / ep.length, 2) + '%)</span></div>' +
     '<div class="sy-odds-row"><b>전설</b><span>' + fmtPct(SPECIAL_DRAW_LEGEND_RATE, 0) + '% · 6종 균등 (각 ' + fmtPct(SPECIAL_DRAW_LEGEND_RATE / lg.length, 2) + '%)</span></div>' +
-    '<div class="sy-odds-h">🎴 일반·만능·프리미엄 팩 뽑기에서 섞임</div>' +
-    '<div class="pp-note" style="margin:0 0 6px">등급(에픽 16% · 레전더리 7%)을 먼저 뽑고, 그 안에서 스페셜 카드는 일반 카드보다 낮은 무게로 섞여요.</div>';
-  PACKS.filter(function (pk) { return !pk.special; }).forEach(function (pk) {
-    ['epic', 'legend'].forEach(function (gr) {
-      const normal = POKEDEX.filter(function (p) { return p.pack === pk.id && p.grade === gr && !p.special; }).length;
-      const sp = specialPoolOf(gr);
-      if (!normal || !sp.length) return;
-      const mass = sp.length * (SPECIAL_WEIGHT[gr] || 0);
-      const within = mass / (normal + mass);
-      const overall = specialGradeProb(gr) * within;
-      h += '<div class="sy-odds-row"><b>' + pk.emoji + ' ' + pk.tag + ' · ' + GRADES[gr].label + '</b>' +
-        '<span>' + fmtPct(specialGradeProb(gr), 0) + '% × ' + fmtPct(within, 2) + '% = <b>' + fmtPct(overall, 2) + '%</b> (카드 1장 ' + fmtPct(overall / sp.length, 2) + '%)</span></div>';
-    });
-  });
-  h += '<div class="pp-note">🍬 상점 소환권은 확률 없이 원하는 카드를 바로 받아요. 같은 카드가 또 나오면 🍬 사탕(에픽 +80 · 전설 +200)과 ✨ 파편(1~2개, 4개 = 티켓 1장)으로 바뀐다!</div>' +
+    '<div class="sy-odds-h">🎟️ 모으는 방법</div>' +
+    '<div class="sy-odds-row"><b>✨ 전용 팩</b><span>스페셜 티켓 1장 = 1뽑 (에픽 88% · 전설 12%)</span></div>' +
+    '<div class="sy-odds-row"><b>🍬 사탕 상점</b><span>스페셜 뽑기권 55개 · 랜덤 소환권 · 지정 소환권(확률 없이 선택)</span></div>' +
+    '<div class="sy-odds-row"><b>🔥 10일 연속 출석</b><span>에픽 지정 1장 또는 전설 랜덤 1장</span></div>' +
+    '<div class="sy-odds-row"><b>✨ 파편 4개</b><span>스페셜 카드 중복 획득 시 1~2개 → 4개 모으면 스페셜 티켓 +1</span></div>' +
+    '<div class="pp-note">🍬 상점 소환권은 확률 없이 원하는 카드를 바로 받아요. 같은 카드가 또 나오면 🍬 사탕(에픽 +80 · 전설 +200)과 ✨ 파편(1~2개, 4개 = 티켓 1장)으로 바뀐다!</div>' +
     '<button class="cv-btn" onclick="closeCardView()" style="max-width:300px;">닫기</button>';
   inner.innerHTML = h;
   el.style.display = 'flex';
