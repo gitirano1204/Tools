@@ -6,7 +6,7 @@
     "footer": "PICK CREW · BUILDING EVERY DAY",
     "timezone": "Asia/Seoul"
   },
-  "updated_at": "2026-12-12T21:30:00+09:00",
+  "updated_at": "2026-12-12T21:45:00+09:00",
   "stale_after_hours": 24,
   "naver": {
     "name": "정티끌",
@@ -25,15 +25,30 @@
     "views_7d": null,
     "views_7d_basis": "7일 합계는 관리자 통계에서 확인된 값이 없어 미수집",
     "top_sources": [
-      { "label": "네이버 통합검색 (모바일)", "share": 29.79 },
-      { "label": "Bing", "share": 26.95 },
-      { "label": "Threads (l.threads.com)", "share": 1.42 }
+      {
+        "label": "네이버 통합검색 (모바일)",
+        "share": 29.79
+      },
+      {
+        "label": "Bing",
+        "share": 26.95
+      },
+      {
+        "label": "Threads (l.threads.com)",
+        "share": 1.42
+      }
     ],
     "sources_basis": "2026-12-11 14:22 유입경로",
     "sources_note": "네이버 검색 계열 합계 약 67%",
     "top_keywords": [
-      { "keyword": "신한 밸런스게임 12월11일", "share": 7.8 },
-      { "keyword": "skull and bones", "share": 2.84 }
+      {
+        "keyword": "신한 밸런스게임 12월11일",
+        "share": 7.8
+      },
+      {
+        "keyword": "skull and bones",
+        "share": 2.84
+      }
     ],
     "keywords_basis": "2026-12-11 14:22 유입검색어"
   },
@@ -62,13 +77,26 @@
     "views_7d": null,
     "visitors_7d": null,
     "top_sources": [
-      { "label": "SNS", "share": 17.7 },
-      { "label": "검색", "share": 1.0 },
-      { "label": "기타", "share": 81.3 }
+      {
+        "label": "SNS",
+        "share": 17.7
+      },
+      {
+        "label": "검색",
+        "share": 1.0
+      },
+      {
+        "label": "기타",
+        "share": 81.3
+      }
     ],
     "sources_basis": "2026-12-08 유입경로 (누적)",
     "top_keywords": [
-      { "keyword": "뮤즈 한국 출시", "count": 22, "source": "다음 검색" }
+      {
+        "keyword": "뮤즈 한국 출시",
+        "count": 22,
+        "source": "다음 검색"
+      }
     ],
     "keywords_basis": "2026-12-11 13:12 검색 유입 상위"
   },
