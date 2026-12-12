@@ -380,7 +380,7 @@
       </div>
       <div class="xaxis" id="xaxis"></div>
       <div class="chart-foot">
-        <span>빈 칸 = 미수집(0 아님) · ◐ 집계 중</span>
+        <span>빈 칸 = 미수집 · ◐ = 집계 중</span>
         <span id="chartWarn"></span>
       </div>
     </div>
@@ -688,7 +688,7 @@
       return !isNum(a.views) && !isNum(b.views);
     }).length;
     el("chartWarn").innerHTML = missing
-      ? '<span class="warn">둘 다 미수집 ' + missing + '일</span>'
+      ? '<span class="warn">미수집 ' + missing + '일</span>'
       : '<span>7일 전부 실측</span>';
   }
 
