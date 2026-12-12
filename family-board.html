@@ -1261,8 +1261,9 @@
 
       <section class="set-sec">
         <h3>🔔 폰 알림</h3>
-        <label class="switch-row"><span>오늘 일정 30분 전 · 기념일 알림</span><input type="checkbox" id="notifyToggle" /></label>
+        <label class="switch-row"><span>일정 30분 전 · 기념일 · 새 글(요청·메모·공지·할 일)</span><input type="checkbox" id="notifyToggle" /></label>
         <div class="notify-state" id="notifyState">이 브라우저에서 알림을 허용하면 울려요. (페이지가 열려 있을 때)</div>
+        <p class="hint">누군가 새 글을 올리면 게시판이 켜져 있거나 백그라운드에 살아있을 때 30초마다 확인해 알려줘요. 앱을 완전히 종료한 상태의 OS 푸시는 아직 안 돼요.</p>
         <div class="btn-row"><button type="button" data-act="test-notify">알림 테스트</button></div>
       </section>
 
@@ -1276,7 +1277,7 @@
         <div class="btn-row"><button type="button" data-act="export-data">백업 파일로 저장</button></div>
       </section>
 
-      <p class="set-foot">우리집 냉장고 게시판 v2.0 · 레트로 대시보드<br>삐클이 우리 가족을 위해 만들었어요 🧲</p>
+      <p class="set-foot">우리집 냉장고 게시판 v2.1 · 레트로 대시보드<br>삐클이 우리 가족을 위해 만들었어요 🧲</p>
     </section>
   </div>
 </main>
@@ -1311,8 +1312,12 @@
   var WHO_KEY = 'familyBoard.who';
   var NOTI_KEY = 'familyBoard.notify';
   var NOTIFIED_KEY = 'familyBoard.notified';
+  var SEEN_KEY = 'familyBoard.seen';
 
   var COLS = ['events', 'requests', 'notes', 'notices', 'todos'];
+  // 새 글이 올라오면 알림을 띄우는 칸들이에요(일정은 30분 전 알림이 따로 있어요).
+  var NEW_POST_COLS = ['requests', 'notes', 'notices', 'todos'];
+  var NET_TIMEOUT_MS = 10000;   // 서버가 10초 안에 대답하지 않으면 끊고 실패로 처리해요.
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   var MEMBERS = [
     { id: 'dad', name: '아빠', color: '#2563eb' },
@@ -1477,7 +1482,7 @@
   };
   if (!memberById(ui.member)) ui.member = 'dad';
 
-  var SYNC = { url: '', busy: false, pending: false, lastOk: 0, status: 'local' };
+  var SYNC = { url: '', busy: false, pending: false, lastOk: 0, status: 'local', startedAt: 0 };
   var pushTimer = null;
   var toastTimer = null;
 
@@ -1991,6 +1996,7 @@
     var item = { id: uid(), u: Date.now(), created: Date.now(), who: ui.member };
     for (var k in data) { if (Object.prototype.hasOwnProperty.call(data, k)) item[k] = data[k]; }
     state[col].push(item);
+    if (NEW_POST_COLS.indexOf(col) >= 0) markSeen(col, item.id);
     touch();
     return item;
   }
@@ -2130,20 +2136,75 @@
     pushTimer = setTimeout(function () { pushTimer = null; pushState(false); }, 700);
   }
 
+  /* 10초 타임아웃이 붙은 fetch — 응답이 없으면 끊고 실패로 처리해요.
+     (예전엔 응답이 안 오면 주황불 '맞추는 중'이 그대로 멈춰 있었어요.) */
+  function timedFetch(url, opts, ms) {
+    var limit = Number(ms) > 0 ? Number(ms) : NET_TIMEOUT_MS;
+    var options = {};
+    for (var k in (opts || {})) { if (Object.prototype.hasOwnProperty.call(opts, k)) options[k] = opts[k]; }
+    var ctrl = null;
+    try { if (typeof AbortController !== 'undefined') ctrl = new AbortController(); } catch (e) { ctrl = null; }
+    if (ctrl) options.signal = ctrl.signal;
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var timer = null;
+      function finish(fn, val) {
+        if (settled) return;
+        settled = true;
+        if (timer) { clearTimeout(timer); timer = null; }
+        fn(val);
+      }
+      function timeoutErr() {
+        var e = new Error('시간 초과 (' + Math.round(limit / 1000) + '초)');
+        e.name = 'TimeoutError';
+        return e;
+      }
+      timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) { /* 이미 끝났어요 */ } }
+        finish(reject, timeoutErr());
+      }, limit);
+      var req;
+      try {
+        req = fetch(url, options);
+      } catch (e) {
+        finish(reject, e);
+        return;
+      }
+      req.then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }).then(function (j) {
+        finish(resolve, j);
+      }, function (err) {
+        if (err && err.name === 'AbortError') err = timeoutErr();
+        finish(reject, err);
+      });
+    });
+  }
+
+  // 오래 붙잡혀 있는 동기화를 강제로 풀어요(응답이 끊겨 finally가 늦게 오는 경우 대비).
+  function releaseStuckSync(ms) {
+    if (!SYNC.busy) return false;
+    var stuck = SYNC.startedAt ? (Date.now() - SYNC.startedAt) : 0;
+    if (stuck <= (Number(ms) || 0)) return false;
+    console.warn('[family-board] 멈춰 있던 동기화를 풀어요 (' + Math.round(stuck / 1000) + '초)');
+    SYNC.busy = false;
+    SYNC.startedAt = 0;
+    return true;
+  }
+
   function pushState(manual) {
     if (!SYNC.url) return;
     if (SYNC.busy) { SYNC.pending = true; return; }
     SYNC.busy = true;
+    SYNC.startedAt = Date.now();
     setSync('saving');
-    fetch(SYNC.url, {
+    timedFetch(SYNC.url, {
       method: 'POST',
       redirect: 'follow',
       cache: 'no-store',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ v: 1, state: state })
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
     }).then(function (j) {
       if (j && j.ok === false) throw new Error(j.error || '서버 오류');
       SYNC.lastOk = Date.now();
@@ -2154,6 +2215,7 @@
       if (manual) toast('저장에 실패했어요. 설정의 주소와 배포 권한을 확인해 주세요.');
     }).finally(function () {
       SYNC.busy = false;
+      SYNC.startedAt = 0;
       if (SYNC.pending) { SYNC.pending = false; syncNow(false); }
     });
   }
@@ -2177,19 +2239,24 @@
 
   function pullRemote() {
     var url = SYNC.url + (SYNC.url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
-    return fetch(url, { method: 'GET', redirect: 'follow', cache: 'no-store' }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }).catch(function (err) {
+    return timedFetch(url, { method: 'GET', redirect: 'follow', cache: 'no-store' }).catch(function (err) {
       // 사파리·구글 스크립트에서 CORS가 막히면 JSONP로 한 번 더 시도해요.
+      // 다만 시간 초과(응답 없음)면 또 기다리지 않고 바로 실패로 알려요.
+      if (err && (err.name === 'TimeoutError' || err.name === 'AbortError')) throw err;
       return jsonpGet(url).catch(function () { throw err; });
     });
   }
 
   function syncNow(manual) {
     if (!SYNC.url) { if (manual) { setTab('settings'); toast('설정에서 구글 연동 주소를 먼저 넣어 주세요'); } return; }
-    if (SYNC.busy) { SYNC.pending = true; return; }
+    if (SYNC.busy) {
+      // 알약을 눌렀거나 20초 넘게 붙잡혀 있으면 강제로 풀고 새로 붙어요.
+      var released = releaseStuckSync(manual ? NET_TIMEOUT_MS + 2000 : NET_TIMEOUT_MS * 2);
+      if (!released) { SYNC.pending = true; return; }
+      SYNC.pending = false;
+    }
     SYNC.busy = true;
+    SYNC.startedAt = Date.now();
     setSync('saving');
     var needPush = false;
     pullRemote().then(function (j) {
@@ -2201,6 +2268,7 @@
       var remoteKey = stateKey(remote);
       state = merged;
       saveState();
+      checkNewPosts(merged);
       SYNC.lastOk = Date.now();
       if (after !== before) { renderAll(); }
       if (after !== remoteKey) { needPush = true; }
@@ -2208,9 +2276,10 @@
     }).catch(function (err) {
       console.warn('[family-board] 동기화 실패', err);
       setSync('error');
-      if (manual) toast('동기화에 실패했어요. 설정의 주소를 확인해 주세요.');
+      if (manual) toast('동기화에 실패했어요. 잠시 뒤 자동으로 다시 시도할게요');
     }).finally(function () {
       SYNC.busy = false;
+      SYNC.startedAt = 0;
       if (needPush) { pushState(false); }
       else if (SYNC.pending) { SYNC.pending = false; syncNow(false); }
     });
@@ -2221,7 +2290,7 @@
     idle: '연결 중',
     saving: '맞추는 중',
     synced: '동기화됨',
-    error: '연결 안 됨'
+    error: '동기화 실패 · 재시도'
   };
 
   function setSync(status) {
@@ -2369,10 +2438,10 @@
     }
     var p = Notification.permission;
     el.notifyState.textContent = p === 'granted'
-      ? '✅ 알림 허용됨 · 페이지가 열려 있을 때 30분 전에 울려요 (아이폰은 앱을 열어둘 때만)'
+      ? '✅ 알림 허용됨 · 일정 30분 전·기념일·새 글이 울려요 (백그라운드에서 살아있을 때 30초마다 확인)'
       : p === 'denied'
         ? '🚫 브라우저에서 알림이 차단되어 있어요 (주소창 옆 자물쇠 → 알림 허용)'
-        : '폰 알림을 허용하면 일정 30분 전과 기념일에 울려요 (아이폰은 앱을 열어둘 때만)';
+        : '폰 알림을 허용하면 일정 30분 전·기념일·새 글이 울려요 (앱을 완전히 끄면 오지 않아요)';
   }
 
   function readNotified() {
@@ -2396,6 +2465,105 @@
     } catch (e) { return; }
     done.push(key);
     writeNotified(done);
+  }
+
+  /* ══════════════════════════════════════════
+     새 글(요청·메모·공지·할 일) 알림
+     ══════════════════════════════════════════ */
+  var NEW_POST_LABEL = {
+    requests: '🙋 새 요청',
+    notes: '📌 새 메모',
+    notices: '📢 새 공지',
+    todos: '✅ 새 할 일'
+  };
+  var seenIds = null;   // 이 기기가 이미 알고 있던 글 ID 기준선(첫 로드 때 폭탄 방지)
+
+  function readSeen() {
+    try {
+      var o = JSON.parse(localStorage.getItem(SEEN_KEY) || 'null');
+      if (o && typeof o === 'object') return o;
+    } catch (e) { /* 무시 */ }
+    return null;
+  }
+  function writeSeen(map) {
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(map)); } catch (e) { /* 무시 */ }
+  }
+  function snapshotSeen(s) {
+    var out = {};
+    NEW_POST_COLS.forEach(function (col) {
+      out[col] = (s[col] || []).map(function (x) { return String(x.id); });
+    });
+    return out;
+  }
+  // 내가 이 기기에서 올린 글은 '이미 본 글'로 표시해서 내 알림은 울리지 않아요.
+  function markSeen(col, id) {
+    try {
+      if (!seenIds) seenIds = readSeen() || snapshotSeen(state);
+      if (!seenIds[col]) seenIds[col] = [];
+      var sid = String(id);
+      if (seenIds[col].indexOf(sid) < 0) seenIds[col].push(sid);
+      writeSeen(seenIds);
+    } catch (e) { /* 알림 기준선 저장 실패는 넘어가요 */ }
+  }
+
+  function pushNotify(title, body, tag) {
+    if (!notifyEnabled() || !('Notification' in window) || Notification.permission !== 'granted') return;
+    try {
+      new Notification(title, {
+        body: body,
+        icon: 'assets/family-board-icon-192.png',
+        badge: 'assets/family-board-icon-192.png',
+        tag: tag || 'family-board'
+      });
+    } catch (e) { /* 알림이 막혔어도 화면 토스트로는 알려요 */ }
+  }
+
+  function checkNewPosts(merged) {
+    if (!seenIds) seenIds = readSeen();
+    if (!seenIds) { seenIds = snapshotSeen(merged); writeSeen(seenIds); return; }
+
+    var fresh = [];
+    NEW_POST_COLS.forEach(function (col) {
+      var prev = {};
+      (seenIds[col] || []).forEach(function (id) { prev[String(id)] = 1; });
+      (merged[col] || []).forEach(function (it) {
+        var id = String(it.id);
+        if (prev[id]) return;
+        prev[id] = 1;
+        if ((Number(it.u) || 0) <= SEED_U) return;   // 처음 넣어 둔 기본 글은 조용히 넘어가요
+        var label = (col === 'todos' && it.kind === 'shop') ? '🛒 장보기' : (NEW_POST_LABEL[col] || '📝 새 글');
+        var text = String(it.text || it.title || '').replace(/\s+/g, ' ').trim();
+        if (text.length > 42) text = text.slice(0, 42) + '…';
+        fresh.push({
+          col: col,
+          id: id,
+          label: label,
+          who: it.who ? memberName(it.who) : '',
+          text: text
+        });
+      });
+      seenIds[col] = (merged[col] || []).map(function (x) { return String(x.id); });
+    });
+    writeSeen(seenIds);
+    if (!fresh.length) return;
+
+    var done = readNotified();
+    var lines = [];
+    fresh.forEach(function (f) {
+      var key = 'post:' + f.col + ':' + f.id;
+      if (done.indexOf(key) >= 0) return;
+      done.push(key);
+      lines.push(f.label + (f.who ? ' · ' + f.who : '') + (f.text ? ' · ' + f.text : ''));
+    });
+    if (!lines.length) return;
+    writeNotified(done);
+
+    var title = lines.length === 1
+      ? ('냉장고 게시판 · ' + lines[0])
+      : ('냉장고 게시판 · 새 글 ' + lines.length + '개');
+    var body = lines.slice(0, 3).join('\n') + (lines.length > 3 ? '\n외 ' + (lines.length - 3) + '개' : '');
+    pushNotify(title, body, 'family-board-new-posts');
+    toast(lines.length === 1 ? (lines[0] + ' 글이 올라왔어요') : ('새 글 ' + lines.length + '개가 올라왔어요'));
   }
 
   function checkNotify() {
@@ -2955,20 +3123,26 @@
 
     if (SYNC.url) setTimeout(function () { syncNow(false); }, 500);
     setInterval(function () {
-      if (document.visibilityState === 'visible' && SYNC.url) syncNow(false);
+      // 백그라운드에 살아있어도 30초마다 확인해 새 글 알림이 울리게 해요.
+      if (SYNC.url) syncNow(false);
     }, 30000);
+
+    // 응답이 끊겨 finally가 늦게 와도 주황불이 멈춰 있지 않게 5초마다 감시해요.
+    setInterval(function () {
+      if (releaseStuckSync(NET_TIMEOUT_MS * 2 + 5000)) { setSync('error'); }
+    }, 5000);
 
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') {
         renderClock();
-        if (SYNC.url) syncNow(false);
+        if (SYNC.url) { releaseStuckSync(NET_TIMEOUT_MS + 2000); syncNow(false); }
         weatherLoad(false);
         checkNotify();
       }
     });
 
     window.addEventListener('online', function () {
-      if (SYNC.url) syncNow(false);
+      if (SYNC.url) { releaseStuckSync(NET_TIMEOUT_MS); syncNow(false); }
       weatherLoad(true);
     });
     setInterval(checkNotify, 60000);
