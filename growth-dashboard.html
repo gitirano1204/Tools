@@ -839,7 +839,8 @@
           '<div class="ev-top"><span class="ev-name">' + esc(it.name) + cnt + '</span>' +
             '<span class="st ' + esc(it.status) + '">' + esc(stLabel) + '</span></div>' +
           '<div class="ev-meta">' +
-            (it.deadline ? '<span class="dd">마감 <b>' + esc(dayLabel(it.deadline)) + ' ' + esc(ddText(n)) + '</b></span>' : '<span>마감 <b>미확인</b></span>') +
+            (it.deadline ? '<span class="dd">마감 <b>' + esc(dayLabel(it.deadline)) + ' ' + esc(ddText(n)) + '</b></span>'
+                          : (it.status === 'ACTIVE' ? '<span>마감 <b>미확인</b></span>' : '')) +
             (it.announce ? '<span>발표 <b>' + esc(String(it.announce).slice(0,10)) + '</b></span>' : '') +
             '<span>주관 <b>' + (it.org ? esc(it.org) : "미확인") + '</b></span>' +
           '</div>' +
