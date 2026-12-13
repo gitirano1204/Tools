@@ -6,7 +6,7 @@
     "footer": "PICK CREW · BUILDING EVERY DAY",
     "timezone": "Asia/Seoul"
   },
-  "updated_at": "2026-12-13T09:15:00+09:00",
+  "updated_at": "2026-12-13T09:18:00+09:00",
   "stale_after_hours": 24,
   "naver": {
     "name": "정티끌",
@@ -26,31 +26,43 @@
     "views_7d_basis": "Creator Advisor 일간 조회수 7일(12/06~12/12) 합계",
     "top_sources": [
       {
+        "label": "네이버 블로그검색 (모바일)",
+        "share": 33.12
+      },
+      {
         "label": "네이버 통합검색 (모바일)",
-        "share": 29.79
+        "share": 28.66
+      },
+      {
+        "label": "네이버 통합검색 (PC)",
+        "share": 17.83
       },
       {
         "label": "Bing",
-        "share": 26.95
-      },
-      {
-        "label": "Threads (l.threads.com)",
-        "share": 1.42
+        "share": 14.65
       }
     ],
-    "sources_basis": "2026-12-11 14:22 유입경로",
-    "sources_note": "네이버 검색 계열 합계 약 67%",
+    "sources_basis": "2026-12-12 유입분석 (일간)",
+    "sources_note": "네이버 검색 계열 합계 82.79%",
     "top_keywords": [
       {
-        "keyword": "신한 밸런스게임 12월11일",
-        "share": 7.8
+        "keyword": "토스 두근두근 1등",
+        "share": 3.82
       },
       {
-        "keyword": "skull and bones",
-        "share": 2.84
+        "keyword": "하나원큐 축구퀴즈",
+        "share": 3.82
+      },
+      {
+        "keyword": "신한쏠퀴즈",
+        "share": 3.18
+      },
+      {
+        "keyword": "카카오 ai 퀴즈",
+        "share": 1.91
       }
     ],
-    "keywords_basis": "2026-12-11 14:22 유입검색어"
+    "keywords_basis": "2026-12-12 네이버 블로그검색 모바일 유입어"
   },
   "tistory": {
     "name": "보라",
