@@ -1429,6 +1429,214 @@
       .goal-chip b { font-size: 12px; }
       .rp-cell .v { font-size: 16px; }
     }
+
+    /* ================= ⚔️ V4.0 스테이지 배틀 모드 (다크 RPG HUD) ================= */
+    body.battle-mode { background: #05070f; }
+    body.battle-mode .topbar { display: none; }
+    body.battle-mode #screenQuiz { padding: 0; height: 100dvh; overflow: hidden; }
+    body.battle-mode .quiz-head { display: none; }
+    body.battle-mode #quizBody { height: 100dvh; overflow: hidden; }
+
+    .bt-wrap {
+      height: 100dvh; display: flex; flex-direction: column; overflow: hidden; position: relative;
+      background: radial-gradient(140% 90% at 50% -12%, #17264f 0%, #0a1124 46%, #04060d 100%);
+      color: #e8eefc; font-family: inherit; font-weight: 800;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bt-top { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 7px 10px 5px; }
+    .bt-exit, .bt-snd {
+      width: 34px; height: 34px; flex: 0 0 auto; border-radius: 10px; cursor: pointer;
+      border: 1px solid rgba(148,163,184,.32); background: rgba(13,21,42,.72); color: #cbd5e1;
+      font-size: 15px; font-family: inherit; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .bt-title { flex: 1; min-width: 0; line-height: 1.18; }
+    .bt-title b { display: block; font-size: 13px; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bt-title span { display: block; font-size: 10.5px; color: #7f9cc9; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .bt-arena {
+      position: relative; flex: 0 0 auto; height: 56dvh; max-height: 470px; min-height: 240px; margin: 0 8px; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(96,165,250,.24);
+      background:
+        radial-gradient(78% 56% at 80% 16%, rgba(56,189,248,.20), transparent 72%),
+        radial-gradient(72% 58% at 16% 92%, rgba(168,85,247,.18), transparent 74%),
+        linear-gradient(160deg, #0f1930 0%, #0a1122 56%, #060a14 100%);
+      box-shadow: inset 0 0 54px rgba(37,99,235,.22), inset 0 1px 0 rgba(148,197,255,.14);
+    }
+    .bt-arena::before {
+      content: ''; position: absolute; left: -20%; right: -20%; bottom: -6%; height: 62%;
+      background-image: linear-gradient(rgba(96,165,250,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,.16) 1px, transparent 1px);
+      background-size: 26px 26px; transform: perspective(300px) rotateX(62deg); transform-origin: bottom center; opacity: .5;
+    }
+    .bt-arena::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(90% 70% at 50% 110%, rgba(15,23,42,.9), transparent 62%);
+    }
+
+    .bt-wild { position: absolute; top: 7px; right: 7px; left: 30%; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; z-index: 3; }
+    .bt-plate {
+      display: flex; align-items: center; gap: 5px; width: 100%; padding: 3px 7px; border-radius: 8px;
+      background: rgba(5,10,22,.78); border: 1px solid rgba(125,211,252,.32); font-size: 10px;
+    }
+    .bt-plate b { font-size: 12px; color: #e0f2fe; letter-spacing: .2px; }
+    .bt-lv { color: #67e8f9; font-size: 10px; font-weight: 900; }
+    .bt-types { margin-left: auto; color: #93b4dd; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+    .bt-hpbar {
+      position: relative; width: 100%; height: 10px; border-radius: 99px; overflow: hidden;
+      background: #060c1b; border: 1px solid rgba(125,211,252,.4); box-shadow: 0 0 10px rgba(34,211,238,.18);
+    }
+    .bt-ghost {
+      position: absolute; top: 0; left: 0; bottom: 0; width: 100%; opacity: .55;
+      background: linear-gradient(90deg, #e2e8f0, #94a3b8);
+      transition: width 1.05s cubic-bezier(.2,.7,.2,1) .12s;
+    }
+    .bt-fill {
+      position: absolute; top: 0; left: 0; bottom: 0; width: 100%;
+      background: linear-gradient(90deg, #22d3ee, #2563eb 62%, #8b5cf6);
+      box-shadow: 0 0 12px rgba(56,189,248,.8);
+      transition: width .42s cubic-bezier(.2,.8,.2,1), background .3s ease;
+    }
+    .bt-fill.low { background: linear-gradient(90deg, #f59e0b, #ef4444 60%, #b91c1c); box-shadow: 0 0 12px rgba(248,113,113,.8); }
+    .bt-hptxt { font-size: 9px; color: #8fb0d8; font-weight: 900; letter-spacing: .3px; margin-top: -1px; }
+    .bt-wild-img { position: relative; width: clamp(126px, 40vw, 204px); aspect-ratio: 1; margin-top: 2px; animation: btFloat 3.4s ease-in-out infinite; }
+    .bt-wild-img::before, .bt-mine-img::before {
+      content: ''; position: absolute; inset: 6%; border-radius: 50%; z-index: -1;
+      background: radial-gradient(circle, rgba(56,189,248,.30), rgba(56,189,248,0) 66%);
+    }
+    .bt-mine-img::before { background: radial-gradient(circle, rgba(129,140,248,.30), rgba(129,140,248,0) 66%); }
+    .bt-wild-img img { width: 100%; height: 100%; object-fit: contain; display: block;
+      filter: drop-shadow(0 16px 16px rgba(0,0,0,.62)) drop-shadow(0 0 18px rgba(56,189,248,.26)); }
+    .bt-wild-img::after, .bt-mine-img::after {
+      content: ''; position: absolute; left: 10%; right: 10%; bottom: 0; height: 15%; z-index: -1;
+      border-radius: 50%; background: radial-gradient(ellipse at center, rgba(2,6,16,.9), rgba(2,6,16,0) 72%);
+    }
+
+    .bt-mine { position: absolute; left: 6px; bottom: 6px; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; z-index: 3; }
+    .bt-mine-img { position: relative; width: clamp(100px, 32vw, 164px); aspect-ratio: 1; animation: btFloat 2.9s ease-in-out infinite .35s; }
+    .bt-mine-img img { width: 100%; height: 100%; object-fit: contain; display: block;
+      filter: drop-shadow(0 14px 14px rgba(0,0,0,.58)) drop-shadow(0 0 12px rgba(129,140,248,.3)); }
+    .bt-mine-tag {
+      margin-bottom: 2px; padding: 2px 7px; border-radius: 7px; font-size: 9.5px; color: #c7d2fe; font-weight: 900;
+      background: rgba(5,10,22,.66); border: 1px solid rgba(129,140,248,.36); white-space: nowrap;
+    }
+    .bt-horizon {
+      position: absolute; left: 4%; right: 4%; top: 52%; height: 1px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(125,211,252,.32), rgba(168,85,247,.28), transparent);
+    }
+    .bt-glow {
+      position: absolute; left: 50%; top: 50%; width: 70%; aspect-ratio: 2.4; transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(56,189,248,.10), transparent 70%); pointer-events: none;
+    }
+
+    .bt-combo {
+      position: absolute; left: 8px; top: 8px; z-index: 4; display: none; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, #f97316, #dc2626); box-shadow: 0 4px 14px rgba(239,68,68,.45);
+    }
+    .bt-combo.on { display: flex; animation: comboPop .3s cubic-bezier(.2,1.5,.4,1); }
+    .bt-combo.crit { background: linear-gradient(135deg, #facc15, #f59e0b 55%, #b45309); color: #231402; box-shadow: 0 0 18px rgba(250,204,21,.7); }
+    .bt-combo i { font-style: normal; font-size: 10px; letter-spacing: .06em; }
+
+    .bt-fx { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+    .bt-slash { position: absolute; right: 3%; top: 12%; width: 56%; height: 34%; }
+    .bt-slash i, .bt-slash b {
+      position: absolute; display: block; border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #fff 45%, #7dd3fc 55%, transparent);
+      filter: drop-shadow(0 0 10px #38bdf8); transform: rotate(-24deg);
+    }
+    .bt-slash i { left: 0; right: 14%; top: 34%; height: 7px; }
+    .bt-slash b { left: 18%; right: 0; top: 56%; height: 4px; transform: rotate(-34deg); opacity: .85; }
+    .bt-slash.on { animation: btSlash .4s ease-out forwards; }
+    .bt-slash.crit i { height: 11px; box-shadow: 0 0 22px #facc15; background: linear-gradient(90deg, transparent, #fff 45%, #fde047 58%, transparent); }
+    .bt-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 72% 30%, rgba(255,255,255,.9), transparent 56%); }
+    .bt-flash.on { animation: btFlash .32s ease-out; }
+    .bt-dmg {
+      position: absolute; right: 15%; top: 33%; font-size: clamp(26px, 8vw, 38px); font-weight: 900; color: #fff;
+      text-shadow: 0 0 14px rgba(56,189,248,.95), 0 3px 0 #0f172a; animation: btDmg 1s ease-out forwards;
+    }
+    .bt-dmg.crit { color: #fde047; font-size: clamp(23px, 6.6vw, 32px); text-shadow: 0 0 20px rgba(250,204,21,.95), 0 3px 0 #7c2d12; }
+    .bt-dmg.miss { color: #fca5a5; font-size: clamp(24px, 7vw, 34px); text-shadow: 0 0 16px rgba(248,113,113,.9), 0 3px 0 #2b0b0b; }
+    .bt-ko {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: clamp(44px, 15vw, 74px); font-weight: 900; color: #fde047; letter-spacing: .06em;
+      text-shadow: 0 0 28px rgba(250,204,21,.9), 0 6px 0 #7c2d12; animation: btKo .62s ease-out forwards;
+    }
+    .bt-wild-img.hit { animation: btShake .36s ease; }
+    .bt-wild-img.dodge { animation: btDodge .36s ease; }
+    .bt-mine-img.wobble { animation: btWobble .4s ease; }
+
+    .bt-fb {
+      position: absolute; left: 7px; right: 7px; bottom: 6px; z-index: 6; display: none; align-items: center; gap: 7px;
+      padding: 5px 8px; border-radius: 11px; background: rgba(5,10,22,.94); border: 1px solid rgba(125,211,252,.35);
+    }
+    .bt-fb.on { display: flex; animation: btFbIn .16s ease-out; }
+    .bt-fb.ok { border-color: rgba(74,222,128,.62); box-shadow: 0 0 16px rgba(34,197,94,.22); }
+    .bt-fb.bad { border-color: rgba(248,113,113,.62); box-shadow: 0 0 16px rgba(239,68,68,.2); }
+    .bt-fb .fig { font-size: 15px; flex: 0 0 auto; }
+    .bt-fb .txt { min-width: 0; flex: 1; line-height: 1.15; }
+    .bt-fb .t { font-size: 10px; font-weight: 900; color: #93c5fd; letter-spacing: .05em; }
+    .bt-fb.ok .t { color: #6ee7b7; }
+    .bt-fb.bad .t { color: #fca5a5; }
+    .bt-fb .t b { font-size: 13px; }
+    .bt-fb .w { font-size: 11.5px; font-weight: 900; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bt-fb .w i { font-style: normal; color: #64748b; }
+    .bt-fb .w .ltr { color: #fde047; }
+    .bt-fb .mini-tts { margin-left: 0; flex: 0 0 auto; padding: 3px 6px; font-size: 11px; background: rgba(15,23,42,.9); color: #e2e8f0; border-color: rgba(148,163,184,.5); }
+
+    .bt-q { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 6px 14px 8px; text-align: center; }
+    .bt-qtype { font-size: 9.5px; letter-spacing: .1em; color: #67e8f9; font-weight: 900; }
+    .bt-prompt { margin: 1px 0 0; font-size: clamp(26px, 7.8vw, 34px); font-weight: 900; color: #fff; letter-spacing: .4px; line-height: 1.15; text-shadow: 0 0 18px rgba(56,189,248,.32); }
+    .bt-sub { font-size: 12.5px; color: #a5b4d4; font-weight: 800; line-height: 1.25; margin-top: 2px; }
+    .bt-sub b { color: #e0e7ff; }
+    .bt-mask { display: flex; gap: 3px; justify-content: center; align-items: flex-end; padding: 1px 0 4px; }
+    .bt-mask span { min-width: 15px; text-align: center; font-size: clamp(22px, 6.6vw, 29px); font-weight: 900; color: #e2e8f0; border-bottom: 2px solid rgba(125,211,252,.45); line-height: 1.2; }
+    .bt-mask span.blank { color: #fde047; border-bottom-color: #facc15; animation: btPulse 1.15s ease-in-out infinite; }
+    .bt-mask span.sp { min-width: 9px; border-bottom: none; }
+
+    .bt-opts { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 0 10px 10px; }
+    .bt-opts.locked { pointer-events: none; }
+    .bt-opt {
+      min-height: 54px; padding: 7px 9px; border-radius: 13px; cursor: pointer; font-family: inherit;
+      border: 1px solid rgba(148,163,184,.34); border-bottom: 3px solid rgba(148,163,184,.42);
+      background: linear-gradient(180deg, rgba(30,41,59,.94), rgba(13,21,40,.97));
+      color: #e2e8f0; font-size: 14.5px; font-weight: 800; line-height: 1.24; text-align: center;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .08s ease, box-shadow .16s ease;
+    }
+    .bt-opt:active { transform: translateY(1px); }
+    .bt-opt.ok { border-color: #34d399; background: linear-gradient(180deg, #065f46, #033b2b); color: #d1fae5; box-shadow: 0 0 16px rgba(52,211,153,.45); }
+    .bt-opt.no { border-color: #f87171; background: linear-gradient(180deg, #7f1d1d, #430a0a); color: #fee2e2; }
+    .bt-opt.dim { opacity: .35; }
+    .bt-opts.letters .bt-opt { font-size: clamp(22px, 6.6vw, 27px); min-height: 48px; letter-spacing: .04em; }
+
+    .bt-clear { padding: 2px 0 4px; text-align: center; }
+    .bt-clear-tag { font-size: 11px; font-weight: 900; letter-spacing: .22em; color: #f59e0b; }
+    .bt-clear-stars { font-size: 34px; color: #fbbf24; letter-spacing: 4px; text-shadow: 0 0 18px rgba(251,191,36,.5); }
+
+    @keyframes btFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes btShake { 0%, 100% { transform: translateX(0); } 18% { transform: translateX(-9px) rotate(-3deg); } 46% { transform: translateX(8px) rotate(3deg); } 76% { transform: translateX(-4px); } }
+    @keyframes btDodge { 0%, 100% { transform: translateX(0); } 40% { transform: translateX(14px) rotate(6deg); } }
+    @keyframes btWobble { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-6px) rotate(-4deg); } 70% { transform: translateX(5px) rotate(3deg); } }
+    @keyframes btSlash { 0% { opacity: 0; transform: scale(.72) rotate(-10deg); } 26% { opacity: 1; } 100% { opacity: 0; transform: scale(1.16) rotate(5deg); } }
+    @keyframes btFlash { 0% { opacity: 0; } 24% { opacity: .9; } 100% { opacity: 0; } }
+    @keyframes btDmg { 0% { opacity: 0; transform: translateY(12px) scale(.62); } 20% { opacity: 1; transform: translateY(0) scale(1.16); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px) scale(1); } }
+    @keyframes btKo { 0% { opacity: 0; transform: scale(.5); } 30% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes btFbIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    @keyframes btPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+    @media (max-height: 780px) {
+      .bt-q { padding: 5px 12px 4px; }
+      .bt-prompt { font-size: clamp(23px, 7vw, 30px); }
+      .bt-sub { font-size: 11.5px; }
+      .bt-opt { min-height: 50px; font-size: 13.8px; padding: 6px 8px; }
+      .bt-opts { gap: 6px; padding: 0 9px 8px; }
+      .bt-wild-img { width: clamp(108px, 34vw, 160px); }
+      .bt-mine-img { width: clamp(86px, 27vw, 130px); }
+    }
+    @media (max-width: 366px) {
+      .bt-opt { font-size: 13px; min-height: 50px; }
+      .bt-plate b { font-size: 11px; }
+      .bt-types { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -3002,7 +3210,9 @@ function defaultState() {
     candy: 0,                           /* 게임 안 유일한 재화 — 정답·클리어·별 보상·출석으로 획득 */
     items: { spellHint: 0 },            /* 🔤 스펠링 힌트권 */
     streakRewards: {},                  /* 연속 출석 마일스톤(일) → 수령한 '연속 시작일' */
-    streakBadges: []                    /* '7' · '14' · '30' */
+    streakBadges: [],                   /* '7' · '14' · '30' */
+    /* ===== ⚔️ V4.0 스테이지 배틀 진행 저장 (앱을 꺼도 몬스터 HP·콤보 유지) ===== */
+    battle: null
   };
 }
 function loadState() {
@@ -3137,6 +3347,8 @@ function loadState() {
   s.masterBadges = (Array.isArray(raw.masterBadges) ? raw.masterBadges : []).filter(function (x, i, a) {
     return typeof x === 'string' && x && a.indexOf(x) === i;
   });
+  /* ⚔️ 진행 중인 스테이지 배틀 — 형식이 맞을 때만 되살리고, 아니면 버린다 */
+  s.battle = (typeof btSanitize === 'function') ? btSanitize(raw.battle) : null;
   /* ===== 🍬 사탕 지갑 — 예전 '파트너별 사탕'을 그대로 이어받는다 ===== */
   let legacyCandy = 0;
   Object.keys(s.gacha.bonds || {}).forEach(function (k) {
@@ -3576,7 +3788,7 @@ function stampToday(opts) {
   saveState();
   renderAll();
   playTone(bonus ? 'win' : 'stamp');
-  celebrate((bonus ? (s % 7 === 0 ? '🏆' : '🎁') : '✅') + ' 출석 도장!', msg || ('연속 ' + s + '일째 · 오늘도 왔구나!'));
+  if (!(opts && opts.silent)) celebrate((bonus ? (s % 7 === 0 ? '🏆' : '🎁') : '✅') + ' 출석 도장!', msg || ('연속 ' + s + '일째 · 오늘도 왔구나!'));
   return true;
 }
 
@@ -4110,7 +4322,7 @@ function epListHTML() {
   const badges = Array.isArray(state.masterBadges) ? state.masterBadges : [];
   let html =
     '<div class="hero-banner">' +
-      '<div><div class="hero-title">영단어 탐험대 <span class="hero-ver">V3.2</span></div>' +
+      '<div><div class="hero-title">영단어 탐험대 <span class="hero-ver">V4.0</span></div>' +
       '<div class="hero-sub">' + ALL_WORDS.length + '개 어휘 · ' + EPISODES.length + '개 에피소드 · 하드 ' + HARD_STAGES.length + '스테이지</div></div>' +
       '<div class="hero-badge">★ ' + normalStars + ' / ' + (STAGES.length * 3) + '<br>노말 별</div>' +
     '</div>' +
@@ -4415,6 +4627,8 @@ function launchQuiz(mode, words, isSpeed, opts) {
   if (!words || !words.length) { toast('출제할 단어가 없어요!'); return; }
   if (state.hearts <= 0) state.hearts = 5;
   const stageInfo = STAGE_BY_ID[mode];
+  /* ⚔️ V4.0: 노말·하드 스테이지는 시험지 채점 대신 야생 몬스터 HP 배틀로 진행 */
+  if (stageInfo && !isSpeed) return launchBattle(mode);
   const plan = (opts && opts.plan) ? opts.plan : null;
   const hardMode = !!(opts && opts.hard) || !!(stageInfo && stageInfo.hard);
   /* 기초 스테이지 + 기초 단어만 모은 오답 복습은 '부담 없이' 모드 */
@@ -4488,6 +4702,8 @@ function exitQuiz() {
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   quiz = null;
   document.body.classList.remove('quiz-mode');
+  document.body.classList.remove('battle-mode');
+  BT = null;
   document.getElementById('screenQuiz').style.display = 'none';
   document.getElementById('screenHome').style.display = 'block';
   renderAll();
@@ -5255,7 +5471,7 @@ function finishQuiz() {
   if (!quiz || quiz.done) return;
   const q = quiz;
   q.done = true;
-  const total = q.qs.length;
+  const total = q.battle ? Math.max(1, q.totalAsk || 1) : q.qs.length;
   const ratio = total ? (q.ok / total) : 0;
   const isSpeed = q.isSpeed;
   playTone('win');
@@ -5274,9 +5490,12 @@ function finishQuiz() {
     if (q.mode !== 'wrong' && q.mode !== 'review') {
       prevStars = state.stars[q.mode] || 0;
       /* 하드(심화)는 철자 입력·빈칸이라 조금 더 너그럽게: 85% 별3 · 65% 별2 · 45% 별1 */
-      starEarned = q.hard
-        ? (ratio >= 0.85 ? 3 : ratio >= 0.65 ? 2 : ratio >= 0.45 ? 1 : 0)
-        : (ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0);
+      /* ⚔️ 배틀은 몬스터 HP를 0으로 만든 순간이 곧 클리어 → 최소 별 1개 보장 */
+      starEarned = q.battle
+        ? (ratio >= 0.85 ? 3 : ratio >= 0.65 ? 2 : 1)
+        : (q.hard
+          ? (ratio >= 0.85 ? 3 : ratio >= 0.65 ? 2 : ratio >= 0.45 ? 1 : 0)
+          : (ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0));
       if (starEarned > (state.stars[q.mode] || 0)) state.stars[q.mode] = starEarned;
       const st = STAGE_BY_ID[q.mode];
       if (starEarned >= 1 && st && st.cardId && state.cards.indexOf(st.cardId) < 0) {
@@ -5451,16 +5670,25 @@ function finishQuiz() {
     : '<div class="rw-none">' + (isSpeed ? '⚡ 60초 종료! 다음 판엔 한 문제만 더 잡아보자!' : '🎉 이번 판은 전부 정답이야! 완벽해!') + '</div>';
 
   const body = document.getElementById('quizBody');
-  body.innerHTML =
-    '<div class="result-box">' +
-      coachRowHTML(q.coach, mood, null, true) +
-      '<div style="font-size:54px;">' + tt[0] + '</div>' +
+  const headHTML = q.battle
+    ? '<div class="bt-clear">' +
+        '<div class="bt-clear-tag">STAGE CLEAR</div>' +
+        '<div class="bt-clear-stars">' + '★'.repeat(Math.max(0, starEarned)) + '☆'.repeat(Math.max(0, 3 - starEarned)) + '</div>' +
+        '<h2 style="margin:2px 0 4px;">' + esc(btStageTitle(STAGE_BY_ID[q.mode] || {})) + ' 클리어!</h2>' +
+        '<p style="color:var(--muted);font-weight:700;font-size:13px;margin:0;">' +
+          '몬스터 HP 0! ' + total + '문제 중 <b>' + q.ok + '개</b> 정답 · 정답률 <b>' + accPct + '%</b> · 최대 ' + q.maxCombo + '콤보</p>' +
+      '</div>'
+    : '<div style="font-size:54px;">' + tt[0] + '</div>' +
       '<h2 style="margin:8px 0 6px;">' + tt[1] + '</h2>' +
       '<p style="color:var(--muted);font-weight:700;font-size:13px;margin:0;">' +
         (isSpeed
           ? '60초 동안 <b>' + q.ok + '문제</b> 정답! · 최고 기록 ' + (state.speedBest || 0) + '문제'
           : total + '문제 중 <b>' + q.ok + '개</b> 정답 · 정답률 <b>' + accPct + '%</b> · 최대 ' + q.maxCombo + '콤보') +
-      '</p>' +
+      '</p>';
+  body.innerHTML =
+    '<div class="result-box">' +
+      coachRowHTML(q.coach, mood, null, true) +
+      headHTML +
       '<div class="result-xp">+' + gained + ' XP</div>' +
       cardMsg +
       packMsg +
@@ -5471,6 +5699,7 @@ function finishQuiz() {
       chestMsg +
       wrongHTML +
       '<button class="primary-btn" onclick="exitQuiz()">탐험 지도로 돌아가기</button>' +
+      (q.battle ? btNextStageBtnHTML(q.mode) : '') +
       (isSpeed ? '<button class="primary-btn purple" onclick="startSpeedGame()">⚡ 다시 도전</button>' : '') +
     '</div>';
   bindCoachVideos(body);
@@ -7355,6 +7584,557 @@ function onRestoreFile(input) {
   };
   reader.onerror = function () { alert('❌ 파일을 읽지 못했어요.'); input.value = ''; };
   reader.readAsText(f);
+}
+
+/* ================================================================================
+   ⚔️ V4.0 스테이지 배틀 모드  (고사양 모바일 RPG · 야생 몬스터 HP 깎기)
+   · 실패·리셋·하트 차감 없음 — 오답은 MISS(0 데미지), 콤보만 리셋
+   · 몬스터 HP 0 = 무조건 클리어(최소 별 1), 진행 상태는 state.battle에 저장
+   · 정답 20 / 3콤보 30 / 5콤보 이상 크리티컬 35
+   ================================================================================ */
+const BT_DMG_BASE = 20;
+const BT_DMG_COMBO = 30;
+const BT_DMG_CRIT = 35;
+const BT_COMBO_MID = 3;
+const BT_COMBO_CRIT = 5;
+let BT = null;   /* 진행 중인 배틀 런타임 (null이면 배틀 아님) */
+
+function btSanitize(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const st = STAGE_BY_ID[raw.stageId];
+  if (!st) return null;
+  const hp = Number(raw.hp);
+  if (!(hp > 0)) return null;
+  const max = Number(raw.max) > 0 ? Math.floor(Number(raw.max)) : btHpFor(st);
+  return {
+    stageId: raw.stageId,
+    hp: Math.min(Math.floor(hp), max),
+    max: max,
+    combo: Math.max(0, Math.floor(Number(raw.combo) || 0)),
+    maxCombo: Math.max(0, Math.floor(Number(raw.maxCombo) || 0)),
+    ok: Math.max(0, Math.floor(Number(raw.ok) || 0)),
+    total: Math.max(0, Math.floor(Number(raw.total) || 0)),
+    queue: (Array.isArray(raw.queue) ? raw.queue : []).filter(function (id) { return typeof id === 'string' && !!WORD_BY_ID[id]; }),
+    retry: (Array.isArray(raw.retry) ? raw.retry : [])
+      .filter(function (r) { return r && typeof r.id === 'string' && !!WORD_BY_ID[r.id]; })
+      .map(function (r) { return { id: r.id, due: Math.max(0, Math.floor(Number(r.due) || 0)) }; }),
+    at: Number(raw.at) || Date.now()
+  };
+}
+
+function btIsBoss(st) {
+  if (!st) return false;
+  if (st.hard) return st.hno === 3;
+  const ep = epOfStage(st.id);
+  if (!ep) return false;
+  return ep.stages[ep.stages.length - 1] === st.id;
+}
+function btHpFor(st) {
+  const boss = btIsBoss(st);
+  if (st && st.hard) return boss ? 160 : 120;
+  return boss ? 150 : 100;
+}
+function btWildMon(stageId) {
+  const st = STAGE_BY_ID[stageId];
+  const ep = epOfStage(stageId);
+  let pack = (st && st.pack) || '';
+  if (!pack) pack = (ep && ep.track === 'elem') || (st && st.gentle) ? 'elem' : 'mid';
+  let pool = POKEDEX.filter(function (p) { return (p.pack || 'elem') === pack; });
+  if (!pool.length) pool = POKEDEX.slice();
+  const boss = btIsBoss(st);
+  let cand = pool;
+  if (boss) {
+    const strong = pool.filter(function (p) { return ['epic', 'legend', 'myth', 'secret'].indexOf(p.grade) >= 0; });
+    if (strong.length) cand = strong;
+  }
+  let h = 7;
+  String(stageId).split('').forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) % 100003; });
+  let mon = cand[h % cand.length];
+  const pm = partnerMon();
+  if (pm && mon && mon.slug === pm.slug && cand.length > 1) {
+    const alt = cand[(h + 1) % cand.length];
+    if (alt && alt.slug !== pm.slug) mon = alt;
+  }
+  return { mon: mon, boss: boss };
+}
+function btMyMon() {
+  const p = partnerMon();
+  if (p) return p;
+  const owned = Object.keys((state.gacha && state.gacha.owned) || {});
+  for (let i = 0; i < owned.length; i++) { if (POKE_BY_SLUG[owned[i]]) return POKE_BY_SLUG[owned[i]]; }
+  return POKE_BY_SLUG['pikachu'] || POKEDEX[0];
+}
+function btPickQueue(st) {
+  if (!st || !st.words || !st.words.length) return [];
+  const n = Math.min(st.round || 10, st.words.length);
+  return weightedPick(st.words, n).map(function (w) { return w.id; });
+}
+function btStageTitle(st) {
+  const ep = epOfStage(st.id);
+  if (st && st.hard) {
+    const e2 = EP_BY_ID[st.ep];
+    if (e2) return e2.name;
+  }
+  return (ep && ep.name) || (st && (st.title || st.short)) || '스테이지';
+}
+
+/* ---------- 진입 ---------- */
+function launchBattle(stageId) {
+  const st = STAGE_BY_ID[stageId];
+  if (!st) return;
+  quiz = {
+    mode: stageId, isSpeed: false, gentle: false, hard: !!st.hard, blankMode: false,
+    qs: [], idx: 0, ok: 0, combo: 0, maxCombo: 0,
+    pickedId: null, answered: false, answeredAt: 0, timeLeft: 60, hintUsed: true,
+    buddyXp: 0, mastered: 0, shards: 0,
+    coach: (state.coach === 'random' ? rollCoach() : currentCoachKey()),
+    xpStart: state.xp, wrongWords: [], battle: null,
+    reviewIds: [], missStreak: 0, boost: false, boostUsed: true,
+    tile: null, spellTyped: '', tileTyped: '', longTerm: 0, totalAsk: 0
+  };
+  preloadCoachVideos(quiz.coach);
+  renderTop();
+  document.body.classList.add('quiz-mode');
+  document.body.classList.add('battle-mode');
+  document.getElementById('screenHome').style.display = 'none';
+  const sq = document.getElementById('screenQuiz');
+  sq.style.display = 'block';
+  sq.scrollTop = 0;
+  const rs = document.getElementById('quizRightStat');
+  if (rs) rs.innerHTML = '<span>⚔️ BATTLE</span>';
+  btStart(stageId);
+  syncQuizStats();
+}
+
+function btStart(stageId) {
+  const st = STAGE_BY_ID[stageId];
+  if (!st) return;
+  const saved = btSanitize(state.battle);
+  const resume = !!(saved && saved.stageId === stageId);
+  const b = resume ? saved : {
+    stageId: stageId, hp: btHpFor(st), max: btHpFor(st),
+    combo: 0, maxCombo: 0, ok: 0, total: 0,
+    queue: btPickQueue(st), retry: [], at: Date.now()
+  };
+  if (!b.queue.length) b.queue = btPickQueue(st);
+  state.battle = b;
+  const info = btWildMon(stageId);
+  BT = {
+    b: b, st: st, mon: info.mon, boss: info.boss, my: btMyMon(),
+    locked: false, phase: 'q', cur: null, wrongWords: [], buddyXp: 0, mastered: 0, shards: 0, longTerm: 0, fxToken: 0
+  };
+  btPaint(resume);
+  btNextQ();
+  saveState();
+}
+
+/* ---------- 화면 그리기 ---------- */
+function btPaint(resume) {
+  const body = document.getElementById('quizBody');
+  if (!body || !BT) return;
+  const st = BT.st, mon = BT.mon, my = BT.my, b = BT.b;
+  const lv = (function () {
+    const epi = EPISODES.indexOf(epOfStage(st.id));
+    const base = 5 + Math.max(0, epi) * 3 + (st.hno || 0);
+    return BT.boss ? base + 16 : (st.hard ? base + 8 : base);
+  })();
+  const types = ((mon && mon.type) || []).join(' · ');
+  const pct = Math.max(0, Math.min(100, (b.hp / b.max) * 100));
+  const cp = partnerMon() ? partnerCP() : ((my && my.hp ? my.hp * 2 : 120));
+  body.innerHTML =
+    '<div class="bt-wrap" id="btWrap">' +
+      '<div class="bt-top">' +
+        '<button class="bt-exit" onclick="exitQuiz()" aria-label="나가기">✕</button>' +
+        '<div class="bt-title"><b>' + esc(st.title || st.short || '스테이지') + '</b>' +
+          '<span>' + esc(btStageTitle(st)) + (st.hard ? ' · HARD' : '') + (BT.boss ? ' · BOSS' : '') + ' · HP ' + b.hp + '/' + b.max + '</span></div>' +
+        '<button class="bt-snd" onclick="toggleSound()" aria-label="소리">' + (soundOn ? '🔊' : '🔇') + '</button>' +
+      '</div>' +
+      '<div class="bt-arena" id="btArena">' +
+        '<div class="bt-glow"></div><div class="bt-horizon"></div>' +
+        '<div class="bt-wild">' +
+          '<div class="bt-plate"><span class="bt-lv">Lv.' + lv + '</span><b>' + esc(mon.ko) + '</b>' +
+            '<span class="bt-types">' + esc(types) + '</span></div>' +
+          '<div class="bt-hpbar"><div class="bt-ghost" id="btGhost" style="width:' + pct + '%"></div>' +
+            '<div class="bt-fill" id="btFill" style="width:' + pct + '%"></div></div>' +
+          '<div class="bt-hptxt" id="btHpTxt">HP ' + b.hp + ' / ' + b.max + '</div>' +
+          '<div class="bt-wild-img" id="btWildImg"><img src="assets/pokemon/' + esc(mon.slug) + '.png" alt="' + esc(mon.ko) + '"></div>' +
+        '</div>' +
+        '<div class="bt-combo" id="btCombo"></div>' +
+        '<div class="bt-mine">' +
+          '<div class="bt-mine-tag">' + esc(my.ko) + ' · CP ' + cp.toLocaleString('en-US') + '</div>' +
+          '<div class="bt-mine-img" id="btMineImg"><img src="assets/pokemon/' + esc(my.slug) + '.png" alt="' + esc(my.ko) + '"></div>' +
+        '</div>' +
+        '<div class="bt-fx" id="btFx"></div>' +
+        '<div class="bt-fb" id="btFb"></div>' +
+      '</div>' +
+      '<div class="bt-q" id="btQ"></div>' +
+      '<div class="bt-opts" id="btOpts"></div>' +
+    '</div>';
+  btComboPaint();
+  if (resume) toast('💾 저장된 전투를 이어서 시작! ' + mon.ko + ' HP ' + b.hp);
+}
+
+function btComboPaint() {
+  const el = document.getElementById('btCombo');
+  if (!el || !BT) return;
+  const c = BT.b.combo;
+  if (c >= 2) {
+    const crit = c >= BT_COMBO_CRIT;
+    el.className = 'bt-combo on' + (crit ? ' crit' : '');
+    el.innerHTML = (crit ? '⚡ x' + c + ' <i>CRITICAL</i>' : '🔥 x' + c + ' <i>COMBO</i>');
+  } else {
+    el.className = 'bt-combo';
+    el.innerHTML = '';
+  }
+}
+function btPaintHp() {
+  if (!BT) return;
+  const b = BT.b;
+  const pct = Math.max(0, Math.min(100, (b.hp / b.max) * 100));
+  const fill = document.getElementById('btFill');
+  const ghost = document.getElementById('btGhost');
+  const txt = document.getElementById('btHpTxt');
+  const title = document.querySelector('#btWrap .bt-title span');
+  if (fill) { fill.style.width = pct + '%'; fill.classList.toggle('low', pct <= 30); }
+  if (ghost) ghost.style.width = pct + '%';
+  if (txt) txt.textContent = 'HP ' + b.hp + ' / ' + b.max;
+  if (title) title.textContent = btStageTitle(BT.st) + (BT.st.hard ? ' · HARD' : '') + (BT.boss ? ' · BOSS' : '') + ' · HP ' + b.hp + '/' + b.max;
+}
+
+/* ---------- 출제 ---------- */
+function btNextQ() {
+  if (!BT) return;
+  const b = BT.b;
+  let w = null;
+  const due = (b.retry || []).filter(function (r) { return r.due <= b.total; });
+  if (due.length) {
+    w = WORD_BY_ID[due[0].id] || null;
+    b.retry = b.retry.filter(function (r) { return r !== due[0]; });
+  }
+  while (!w && b.queue.length) {
+    const id = b.queue.shift();
+    if (WORD_BY_ID[id]) w = WORD_BY_ID[id];
+  }
+  if (!w) {
+    b.queue = btPickQueue(BT.st);
+    while (!w && b.queue.length) {
+      const id = b.queue.shift();
+      if (WORD_BY_ID[id]) w = WORD_BY_ID[id];
+    }
+  }
+  if (!w) { BT.locked = true; return; }
+  BT.cur = btMakeQ(w, b.total);
+  BT.phase = 'q';
+  BT.locked = false;
+  btPaintQ();
+  saveState();
+}
+
+function btMakeQ(w, n) {
+  const en = String(w.en || '');
+  const canSpell = /^[a-zA-Z]{3,12}$/.test(en);
+  let kind;
+  if (BT.st.hard) kind = (n % 2 === 0 && canSpell) ? 'spell1' : (n % 3 === 0 ? 'en_to_ko' : 'ko_to_en');
+  else kind = (n % 3 === 0 && canSpell) ? 'spell1' : (n % 2 === 0 ? 'ko_to_en' : 'en_to_ko');
+  const q = { word: w, kind: kind };
+  if (kind === 'spell1') {
+    const chars = Array.from(en);
+    const idxs = [];
+    chars.forEach(function (ch, i) { if (/[a-zA-Z]/.test(ch)) idxs.push(i); });
+    let pool = idxs.filter(function (i) { return i > 0 && i < chars.length - 1; });
+    if (!pool.length) pool = idxs;
+    const li = pool[Math.floor(Math.random() * pool.length)];
+    const ans = chars[li].toLowerCase();
+    const visible = {};
+    chars.forEach(function (ch) { visible[String(ch).toLowerCase()] = 1; });
+    const near = {
+      a: 'eoiu', e: 'aiou', i: 'aeou', o: 'aeiu', u: 'aoie',
+      b: 'dpt', d: 'bptg', p: 'bdqt', t: 'bdps', c: 'ksg', k: 'cgq',
+      s: 'czx', m: 'nwr', n: 'mrh', r: 'lnw', l: 'rnt', g: 'jqc',
+      h: 'nkb', w: 'vmy', y: 'uiv', f: 'vth', v: 'fuw', q: 'guo',
+      j: 'gqi', x: 'zkc', z: 'sxc'
+    };
+    const cand = [];
+    (near[ans] || '').split('').forEach(function (ch) { if (ch && ch !== ans && !visible[ch] && cand.indexOf(ch) < 0) cand.push(ch); });
+    shuffle('abcdefghijklmnopqrstuvwxyz'.split('')).forEach(function (ch) {
+      if (cand.length < 3 && ch !== ans && !visible[ch] && cand.indexOf(ch) < 0) cand.push(ch);
+    });
+    q.letterIdx = li;
+    q.maskChars = chars;
+    q.answer = ans;
+    q.letters = shuffle([ans].concat(cand.slice(0, 3)));
+  } else {
+    const notSame = function (x) {
+      return x.id !== w.id && String(x.en).toLowerCase() !== en.toLowerCase() && x.ko !== w.ko;
+    };
+    q.answerId = w.id;
+    q.choices = shuffle([w].concat(shuffle(ALL_WORDS.filter(notSame)).slice(0, 3)));
+  }
+  return q;
+}
+
+function btPaintQ() {
+  const q = BT && BT.cur;
+  const qEl = document.getElementById('btQ');
+  const oEl = document.getElementById('btOpts');
+  const fb = document.getElementById('btFb');
+  if (!q || !qEl || !oEl) return;
+  if (fb) { fb.className = 'bt-fb'; fb.innerHTML = ''; }
+  const w = q.word;
+  let type = '', prompt = '', sub = '', opts = '';
+  let letters = false;
+  if (q.kind === 'en_to_ko') {
+    type = 'ENGLISH → MEANING';
+    prompt = '<div class="bt-prompt">' + esc(w.en) + '</div>' +
+      (w.pr ? '<div class="bt-sub" style="color:#a78bfa;">[ ' + esc(w.pr) + ' ]</div>' : '');
+    sub = '이 단어의 뜻을 골라 공격!';
+    opts = q.choices.map(function (c) {
+      return '<button class="bt-opt" data-correct="' + (c.id === w.id ? '1' : '0') + '" onclick="btPick(this)">' + esc(c.ko) + '</button>';
+    }).join('');
+  } else if (q.kind === 'ko_to_en') {
+    type = 'MEANING → ENGLISH';
+    prompt = '<div class="bt-prompt">' + esc(w.ko) + '</div>';
+    sub = '알맞은 영단어로 공격!';
+    opts = q.choices.map(function (c) {
+      return '<button class="bt-opt" data-correct="' + (c.id === w.id ? '1' : '0') + '" onclick="btPick(this)">' + esc(c.en) + '</button>';
+    }).join('');
+  } else {
+    type = 'SPELLING · 빈 글자 완성';
+    letters = true;
+    const boxes = q.maskChars.map(function (ch, i) {
+      if (i === q.letterIdx) return '<span class="blank">?</span>';
+      if (ch === ' ') return '<span class="sp"></span>';
+      return '<span>' + esc(ch) + '</span>';
+    }).join('');
+    prompt = '<div class="bt-mask">' + boxes + '</div>';
+    sub = '<b>' + esc(w.ko) + '</b> — 빈 글자를 골라 공격!';
+    opts = q.letters.map(function (ch) {
+      return '<button class="bt-opt" data-correct="' + (ch === q.answer ? '1' : '0') + '" onclick="btPick(this)">' + ch + '</button>';
+    }).join('');
+  }
+  qEl.innerHTML = '<div class="bt-qtype">' + type + '</div>' + prompt + '<div class="bt-sub">' + sub + '</div>';
+  oEl.className = 'bt-opts' + (letters ? ' letters' : '');
+  oEl.innerHTML = opts;
+}
+
+/* ---------- 판정 ---------- */
+function btPick(btn) {
+  if (!BT || BT.locked || BT.phase !== 'q' || !BT.cur) return;
+  const q = BT.cur;
+  const b = BT.b;
+  BT.locked = true;
+  BT.phase = 'fb';
+  const oEl = document.getElementById('btOpts');
+  if (oEl) oEl.classList.add('locked');
+  const isOk = btn && btn.getAttribute('data-correct') === '1';
+  if (btn) btn.classList.add(isOk ? 'ok' : 'no');
+  if (oEl) {
+    const all = oEl.querySelectorAll('.bt-opt');
+    for (let i = 0; i < all.length; i++) {
+      const el = all[i];
+      if (el === btn) continue;
+      if (el.getAttribute('data-correct') === '1') el.classList.add('ok');
+      else el.classList.add('dim');
+    }
+  }
+  btRecord(q.word, isOk);
+  let dmg = 0;
+  let crit = false;
+  if (isOk) {
+    if (b.combo >= BT_COMBO_CRIT) { dmg = BT_DMG_CRIT; crit = true; }
+    else if (b.combo >= BT_COMBO_MID) dmg = BT_DMG_COMBO;
+    else dmg = BT_DMG_BASE;
+    b.hp = Math.max(0, b.hp - dmg);
+  }
+  btFx(isOk, dmg, crit);
+  btPaintHp();
+  btComboPaint();
+  btFeedback(isOk, q, dmg, crit);
+  try { renderTop(); syncQuizStats(); } catch (e) {}
+  saveState();
+  const wait = isOk ? 800 : 980;
+  setTimeout(function () {
+    if (!BT || !quiz) return;
+    if (BT.b.hp <= 0) btWin();
+    else btNextQ();
+  }, wait);
+}
+
+function btRecord(w, isOk) {
+  const b = BT.b;
+  const d = dailyCount();
+  d.answered++;
+  if (isOk) d.correct++;
+  b.total++;
+  if (isOk) {
+    b.ok++;
+    b.combo++;
+    if (b.combo > b.maxCombo) b.maxCombo = b.combo;
+  } else {
+    b.combo = 0;
+    if (!b.retry) b.retry = [];
+    if (!b.retry.some(function (r) { return r.id === w.id; })) {
+      b.retry.push({ id: w.id, due: b.total + 3 + Math.floor(Math.random() * 2) });
+    }
+    if (!BT.wrongWords.some(function (x) { return x.id === w.id; })) BT.wrongWords.push(w);
+  }
+  const stBefore = state.stats[w.id];
+  const wasNew = !stBefore || ((stBefore.r || 0) + (stBefore.w || 0)) === 0;
+  const mres = updateMastery(w.id, isOk);
+  const sres = srsUpdate(w.id, isOk);
+  learnLogRecord(w, isOk, wasNew, false);
+  if (isOk) state.wrongIds = state.wrongIds.filter(function (x) { return x !== w.id; });
+  else if (state.wrongIds.indexOf(w.id) < 0) state.wrongIds.push(w.id);
+  if (sres.longTerm) {
+    state.longTerm = (state.longTerm || 0) + 1;
+    BT.longTerm = (BT.longTerm || 0) + 1;
+    if (state.longTerm % LONG_TERM_SHARD_GOAL === 0) {
+      state.gacha.tickets = (state.gacha.tickets || 0) + 1;
+      setTimeout(function () { if (soundOn) playTone('win'); toast('🧠 장기 기억 ' + state.longTerm + '단어 달성! 🎟️ 만능 뽑기권 +1'); }, 700);
+    }
+  }
+  if (mres.before < 3 && mres.after >= 3) BT.mastered = (BT.mastered || 0) + 1;
+  if (mres.shard) {
+    BT.shards = (BT.shards || 0) + 1;
+    setTimeout(function () {
+      if (soundOn) playTone('stamp');
+      toast('🧩 숙련도 조각 +1 (' + state.masteryShards + '/' + MASTERY_SHARD_GOAL + ')');
+      if (mres.ticket) setTimeout(function () { if (soundOn) playTone('win'); toast('🎟️ 숙련도 조각 5개 완성! 만능 뽑기권 +1'); }, 600);
+    }, 500);
+  }
+  if (isOk) {
+    const gain = 10 + (b.combo >= 3 ? 5 : 0);
+    const buddyXp = partnerXpBonus();
+    state.xp += gain + buddyXp;
+    if (buddyXp) BT.buddyXp = (BT.buddyXp || 0) + buddyXp;
+    if (partnerMon()) addBond(1);
+    else addCandy(1);
+  }
+  try { stampToday({ quiet: true, silent: true }); } catch (e) {}
+  if (d.answered >= dailyGoal() && state.gacha.lastGoal !== todayStr()) {
+    state.gacha.lastGoal = todayStr();
+    state.gacha.tickets = (state.gacha.tickets || 0) + 2;
+    setTimeout(function () {
+      if (soundOn) playTone('stamp');
+      toast('🎯 오늘 목표 ' + dailyGoal() + '문제 달성! 🎟️ 만능 뽑기권 +2');
+    }, 450);
+  }
+  saveState();
+}
+
+/* ---------- 연출 ---------- */
+function btFx(isOk, dmg, crit) {
+  const fx = document.getElementById('btFx');
+  if (!fx) return;
+  const token = ++BT.fxToken;
+  if (isOk) {
+    const wild = document.getElementById('btWildImg');
+    const slash = document.createElement('div');
+    slash.className = 'bt-slash on' + (crit ? ' crit' : '');
+    slash.innerHTML = '<i></i><b></b>';
+    fx.appendChild(slash);
+    const flash = document.createElement('div');
+    flash.className = 'bt-flash on';
+    fx.appendChild(flash);
+    const dmgEl = document.createElement('div');
+    dmgEl.className = 'bt-dmg' + (crit ? ' crit' : '');
+    dmgEl.textContent = crit ? ('CRITICAL -' + dmg + '!') : ('-' + dmg);
+    fx.appendChild(dmgEl);
+    if (wild) { wild.classList.remove('hit'); void wild.offsetWidth; wild.classList.add('hit'); }
+    playTone(crit ? 'win' : 'ok');
+  } else {
+    const wild = document.getElementById('btWildImg');
+    const mine = document.getElementById('btMineImg');
+    const miss = document.createElement('div');
+    miss.className = 'bt-dmg miss';
+    miss.textContent = 'MISS!';
+    fx.appendChild(miss);
+    if (wild) { wild.classList.remove('dodge'); void wild.offsetWidth; wild.classList.add('dodge'); }
+    if (mine) { mine.classList.remove('wobble'); void mine.offsetWidth; mine.classList.add('wobble'); }
+    playTone('bad');
+  }
+  setTimeout(function () {
+    if (!BT || BT.fxToken !== token) return;
+    fx.innerHTML = '';
+    const wild = document.getElementById('btWildImg');
+    if (wild) wild.classList.remove('hit', 'dodge');
+  }, 1000);
+}
+
+function btFeedback(isOk, q, dmg, crit) {
+  const fb = document.getElementById('btFb');
+  if (!fb) return;
+  const w = q.word;
+  const ltr = q.kind === 'spell1' ? '<span class="ltr">' + esc(String(q.answer)) + '</span> ' : '';
+  fb.className = 'bt-fb on ' + (isOk ? 'ok' : 'bad');
+  fb.innerHTML =
+    '<div class="fig">' + (isOk ? (crit ? '⚡' : '💥') : '💨') + '</div>' +
+    '<div class="txt"><div class="t">' + (isOk ? (crit ? 'CRITICAL!' : 'HIT!') : 'MISS!') +
+      ' <b>' + (isOk ? '-' + dmg : '0') + '</b></div>' +
+      '<div class="w">' + ltr + esc(w.en) + ' <i>=</i> ' + esc(w.ko) + '</div></div>' +
+    '<button class="mini-tts" onclick="speakEN(\'' + jsq(w.en) + '\', true)">🔊</button>';
+  try { speakEN(w.en); } catch (e) {}
+}
+
+/* ---------- 클리어 ---------- */
+function btWin() {
+  if (!BT) return;
+  const b = BT.b;
+  const fx = document.getElementById('btFx');
+  if (fx) {
+    const ko = document.createElement('div');
+    ko.className = 'bt-ko';
+    ko.textContent = 'K.O.';
+    fx.appendChild(ko);
+  }
+  playTone('win');
+  const rs = document.getElementById('quizRightStat');
+  if (rs) rs.innerHTML = '<span>🏆</span>';
+  const battle = { ok: b.ok, total: b.total, maxCombo: b.maxCombo, stageId: b.stageId, hard: !!BT.st.hard };
+  const wrong = BT.wrongWords.slice();
+  state.battle = null;   /* 클리어했으니 이어하기 데이터는 비운다 */
+  saveState();
+  if (quiz) {
+    quiz.battle = battle;
+    quiz.ok = b.ok;
+    quiz.totalAsk = b.total;
+    quiz.maxCombo = b.maxCombo;
+    quiz.wrongWords = wrong;
+    quiz.buddyXp = BT.buddyXp || 0;
+    quiz.mastered = BT.mastered || 0;
+    quiz.shards = BT.shards || 0;
+    quiz.longTerm = BT.longTerm || 0;
+  }
+  BT.locked = true;
+  setTimeout(function () {
+    if (!quiz) return;
+    document.body.classList.remove('battle-mode');
+    finishQuiz();
+  }, 700);
+}
+
+function btNextStageBtnHTML(stageId) {
+  const st = STAGE_BY_ID[stageId];
+  if (!st) return '';
+  let next = null;
+  const hard = !!st.hard;
+  if (hard) {
+    const ep = EP_BY_ID[st.ep];
+    if (ep) {
+      const list = hardStagesOf(ep);
+      let i = -1;
+      for (let k = 0; k < list.length; k++) { if (list[k].id === stageId) { i = k; break; } }
+      if (i >= 0 && i < list.length - 1) next = list[i + 1].id;
+    }
+  } else {
+    const ep = epOfStage(stageId);
+    if (ep) {
+      const i = ep.stages.indexOf(stageId);
+      if (i >= 0 && i < ep.stages.length - 1) next = ep.stages[i + 1];
+    }
+  }
+  if (!next || !STAGE_BY_ID[next]) return '';
+  return '<button class="primary-btn" onclick="exitQuiz();' + (hard ? 'startHardStage' : 'startStage') + '(\'' + next + '\')">다음 스테이지 →</button>';
 }
 
 function renderAll() {
