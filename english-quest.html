@@ -4177,8 +4177,8 @@ function openStreakChoice(d) {
         '<div style="font-weight:900;font-size:16px;margin:4px 0 2px">10일 연속 출석 · 상엽 스페셜!</div>' +
         '<div style="font-size:12px;color:#6b7280;font-weight:700;margin-bottom:12px">상엽이가 직접 만든 카드 중 <b>하나를 골라</b> 받아. (이번 연속 출석에서 1회)</div>' +
       '</div>' +
-      [ { k: 'syEpic', e: '💜', t: '에픽 스페셜 지정 1장', s: '상엽 에픽 8종 중 원하는 카드' },
-        { k: 'syLegend', e: '🌟', t: '전설 스페셜 랜덤 1장', s: '상엽 전설 6종 중 1장 (운에 맡기기)' } ]
+      [ { k: 'syEpic', e: '💜', t: '에픽 스페셜 지정 1장', s: '상엽 에픽 ' + specialPoolOf('epic').length + '종 중 원하는 카드' },
+        { k: 'syLegend', e: '🌟', t: '전설 스페셜 랜덤 1장', s: '상엽 전설 ' + specialPoolOf('legend').length + '종 중 1장 (운에 맡기기)' } ]
         .map(function (o) {
           return '<button class="stc-choice" onclick="takeStreakSpecial(\'' + o.k + '\')">' +
             '<span class="stc-em">' + o.e + '</span>' +
@@ -6036,7 +6036,7 @@ const POKEDEX = [
     moves: [{ n: '섀도다이브', d: 130 }, { n: '드래곤테일', d: 100 }], flavor: "반전세계에서 질서를 지키는 추방자." },
   { slug: "darkrai", ko: "다크라이", no: 491, type: ["악"], hp: 320, grade: "secret", pack: "wrong", legend: true,
     moves: [{ n: '악몽', d: 110 }, { n: '다크홀', d: 0 }], flavor: "달 없는 밤에 찾아와 악몽을 보여 주는 그림자." },
-  /* ===== [✨ 상엽 스페셜] 상엽이가 직접 만든 포켓몬 의인화 14종 ===== */
+  /* ===== [✨ 상엽 스페셜] 상엽이가 직접 만든 17종 (포켓몬 의인화 14 + 크리스마스 창작 3) ===== */
   { slug: "sy-crawdaunt", ko: "가재장군", no: 9002, type: ["물", "악"], hp: 400, grade: "epic", pack: "sy", special: true,
     moves: [{ n: '찝게딱지', d: 140 }, { n: '깜짝베기', d: 120 }], flavor: "집게 한 방에 웃음이 터지는 상엽표 가재 대장." },
   { slug: "sy-poliwrath", ko: "강챙이", no: 9003, type: ["물", "격투"], hp: 410, grade: "epic", pack: "sy", special: true,
@@ -6064,11 +6064,18 @@ const POKEDEX = [
   { slug: "sy-latias-latios", ko: "라티아스 & 라티오스", no: 9013, type: ["드래곤", "에스퍼"], hp: 460, grade: "legend", pack: "sy", special: true, legend: true,
     moves: [{ n: '러스터퍼지', d: 190 }, { n: '용성군', d: 175 }], flavor: "둘이 함께라서 더 강한, 하늘을 나는 쌍둥이 전설." },
   { slug: "sy-primarina", ko: "누리레느", no: 9014, type: ["물", "페어리"], hp: 455, grade: "legend", pack: "sy", special: true, legend: true,
-    moves: [{ n: '물의파동', d: 175 }, { n: '문포스', d: 165 }], flavor: "노래 한 소절로 바다를 잔잔하게 만드는 스타." }
+    moves: [{ n: '물의파동', d: 175 }, { n: '문포스', d: 165 }], flavor: "노래 한 소절로 바다를 잔잔하게 만드는 스타." },
+  /* ===== [✨ 상엽 스페셜] 크리스마스 창작 3종 — 상엽이가 새로 그린 성야 시리즈 (2026-12) ===== */
+  { slug: "sy-rudolph-nocturne", ko: "루돌프 녹턴", no: 9015, type: ["얼음", "에스퍼"], hp: 462, grade: "legend", pack: "sy", special: true, legend: true,
+    moves: [{ n: '성야의달빛', d: 185 }, { n: '루돌프돌격', d: 165 }], flavor: "보름달이 뜬 성야, 은빛 뿔을 세우고 조용히 웃는 순록 왕자." },
+  { slug: "sy-snow-serenade", ko: "눈꽃 세레나", no: 9016, type: ["얼음", "페어리"], hp: 410, grade: "epic", pack: "sy", special: true,
+    moves: [{ n: '눈꽃노래', d: 150 }, { n: '프리즘리본', d: 130 }], flavor: "눈송이 리본을 매고 겨울밤의 노래를 부르는 소녀." },
+  { slug: "sy-too-santa", ko: "토오 산타", no: 9017, type: ["독", "땅"], hp: 415, grade: "epic", pack: "sy", special: true,
+    moves: [{ n: '산타의선물', d: 145 }, { n: '토오돌진', d: 135 }], flavor: "토오를 품에 안고 선물 보따리를 든 크리스마스 소녀. 토오♡" }
 ];
 const POKE_BY_SLUG = {};
 POKEDEX.forEach(function (p) { POKE_BY_SLUG[p.slug] = p; if (!p.pack) p.pack = 'elem'; });
-/* ===== ✨ 상엽 스페셜 14종 — 일반 팩에는 절대 섞이지 않는다 (V3.2) =====
+/* ===== ✨ 상엽 스페셜 17종 — 일반 팩에는 절대 섞이지 않는다 (V3.2) =====
    획득 경로: ✨ 상엽 스페셜 팩(스페셜 티켓) · 🍬 사탕 상점 고가 소환권 · 🔥 10일 연속 출석 보상 */
 const SPECIAL_CARDS = POKEDEX.filter(function (p) { return p.special; });
 function specialPoolOf(grade) { return SPECIAL_CARDS.filter(function (p) { return p.grade === grade; }); }
@@ -6107,7 +6114,7 @@ const PACKS = [
   { id: 'wrong', tag: '오답 전용', name: '어둠의 복습 팩', emoji: '🔁', tint: ['#c4b5fd', '#4c1d95'], card: ['#ddd6fe', '#4c1d95'],
     desc: '오답 복습 45종', condText: '오답 3개 이상 쌓기 · 복습 1회' },
   { id: 'sy', tag: '상엽 스페셜', name: '상엽의 창작 팩', emoji: '✨', tint: ['#fde68a', '#7c3aed'], card: ['#ede9fe', '#6d28d9'],
-    desc: '상엽 창작 14종 (에픽 8 · 전설 6)', condText: '✨ 스페셜 티켓 · 사탕 상점 · 10일 연속 출석', special: true }
+    desc: '상엽 창작 17종 (에픽 10 · 전설 7)', condText: '✨ 스페셜 티켓 · 사탕 상점 · 10일 연속 출석', special: true }
 ];
 function packById(id) { for (let i = 0; i < PACKS.length; i++) if (PACKS[i].id === id) return PACKS[i]; return PACKS[0]; }
 function packCards(pk) { return POKEDEX.filter(function (p) { return p.pack === pk.id; }); }
@@ -6407,7 +6414,7 @@ function renderGachaHome() {
   h += '<div class="sy-card">' +
       '<div class="sy-top"><span class="sy-badge">✨ 상엽 스페셜</span>' +
         '<span class="sy-n">모은 카드 <b>' + syOwn + '/' + SPECIAL_CARDS.length + '</b></span></div>' +
-      '<div class="sy-sub">상엽이가 직접 만든 14종 (에픽 8 · 전설 6) · 최상급 능력치<br>' +
+      '<div class="sy-sub">상엽이가 직접 만든 ' + SPECIAL_CARDS.length + '종 (에픽 ' + specialPoolOf('epic').length + ' · 전설 ' + specialPoolOf('legend').length + ') · 최상급 능력치<br>' +
         '🎟️ 스페셜 티켓 <b>' + specialTickets() + '</b>장 · ✨ 파편 <b>' + specialShards() + '</b>/4' +
         (specialShards() >= 3 ? ' · 하나만 더 모으면 티켓 +1!' : '') + '</div>' +
       '<div class="sy-btns">' +
@@ -6501,7 +6508,7 @@ function renderPokeBinderHTML() {
         '<span class="sec-count">' + ownN + '/' + all.length + '</span>' +
         (open ? '' : '<span class="pk-head-lock">🔒 ' + pk.condText + '</span>') +
       '</div>' +
-      (pk.special ? '<div class="dex-note">✨ <b>상엽이가 직접 만든 14종!</b> 일반 뽑기에서는 나오지 않아요. ✨ 전용 팩(스페셜 티켓), 🍬 상점의 스페셜 뽑기권·소환권, 🔥 10일 연속 출석으로만 만나요. 같은 카드가 중복되면 🍬 사탕과 ✨ 파편으로 바뀌어요.</div>' : '') +
+      (pk.special ? '<div class="dex-note">✨ <b>상엽이가 직접 만든 ' + SPECIAL_CARDS.length + '종!</b> 일반 뽑기에서는 나오지 않아요. ✨ 전용 팩(스페셜 티켓), 🍬 상점의 스페셜 뽑기권·소환권, 🔥 10일 연속 출석으로만 만나요. 같은 카드가 중복되면 🍬 사탕과 ✨ 파편으로 바뀌어요.</div>' : '') +
       '<div class="bind-grid">' +
       (list.length ? list.map(function (p) {
         const has = !!(g.owned || {})[p.slug];
@@ -6783,7 +6790,7 @@ function openSpecialOdds() {
   if (!el || !inner) return;
   const ep = specialPoolOf('epic'), lg = specialPoolOf('legend');
   let h = '<div class="gv-head">✨ 상엽 스페셜 확률</div>' +
-    '<div class="pp-note">상엽이가 직접 만든 14종 — 에픽 8종 · 전설 6종.<br>초등·중1·오답 팩 같은 일반 뽑기에서는 <b>나오지 않아요</b>.</div>' +
+    '<div class="pp-note">상엽이가 직접 만든 ' + SPECIAL_CARDS.length + '종 — 에픽 ' + ep.length + '종 · 전설 ' + lg.length + '종.<br>초등·중1·오답 팩 같은 일반 뽑기에서는 <b>나오지 않아요</b>.</div>' +
     '<div class="sy-odds-h">✨ 스페셜 뽑기 (스페셜 티켓 1장)</div>' +
     '<div class="sy-odds-row"><b>에픽</b><span>' + fmtPct(1 - SPECIAL_DRAW_LEGEND_RATE, 0) + '% · 8종 균등 (각 ' + fmtPct((1 - SPECIAL_DRAW_LEGEND_RATE) / ep.length, 2) + '%)</span></div>' +
     '<div class="sy-odds-row"><b>전설</b><span>' + fmtPct(SPECIAL_DRAW_LEGEND_RATE, 0) + '% · 6종 균등 (각 ' + fmtPct(SPECIAL_DRAW_LEGEND_RATE / lg.length, 2) + '%)</span></div>' +
@@ -7091,13 +7098,13 @@ const CANDY_SHOP = [
   { id: 'syTicket', emoji: '✨', name: '상엽 스페셜 뽑기권 1장', cost: 55, special: true,
     desc: '스페셜 뽑기 1회 · 에픽 88% / 전설 12%' },
   { id: 'syEpicRandom', emoji: '🎲', name: '에픽 스페셜 랜덤 소환권', cost: 130, special: true, grade: 'epic',
-    desc: '상엽 에픽 8종 중 1장 랜덤 · 중복이면 사탕·파편' },
+    desc: '상엽 에픽 ' + specialPoolOf('epic').length + '종 중 1장 랜덤 · 중복이면 사탕·파편' },
   { id: 'syEpicPick', emoji: '💜', name: '에픽 스페셜 지정 소환권', cost: 150, special: true, grade: 'epic',
-    desc: '상엽 에픽 8종 중 원하는 1장을 직접 골라서' },
+    desc: '상엽 에픽 ' + specialPoolOf('epic').length + '종 중 원하는 1장을 직접 골라서' },
   { id: 'syLegendRandom', emoji: '🌟', name: '전설 스페셜 랜덤 소환권', cost: 300, special: true, grade: 'legend',
-    desc: '상엽 전설 6종 중 1장 랜덤 · HP 445~470 최상급' },
+    desc: '상엽 전설 ' + specialPoolOf('legend').length + '종 중 1장 랜덤 · HP 445~470 최상급' },
   { id: 'syLegendPick', emoji: '👑', name: '전설 스페셜 지정 소환권', cost: 350, special: true, grade: 'legend',
-    desc: '상엽 전설 6종 중 원하는 1장을 직접 골라서' }
+    desc: '상엽 전설 ' + specialPoolOf('legend').length + '종 중 원하는 1장을 직접 골라서' }
 ];
 let shopBusy = false;
 function shopItemHTML(it) {
