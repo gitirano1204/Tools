@@ -10,32 +10,32 @@
     },
     {
       "date": "2026-12-07",
-      "naver": { "views": null, "visitors": null, "partial": false, "basis": null },
+      "naver": { "views": 3, "visitors": null, "partial": false, "basis": "Creator Advisor 일간 현황 (최종)" },
       "tistory": { "views": 14, "visitors": null, "partial": false, "basis": "12-08 관리자 통계(전일 확정)" }
     },
     {
       "date": "2026-12-08",
-      "naver": { "views": null, "visitors": null, "partial": false, "basis": null },
+      "naver": { "views": 6, "visitors": null, "partial": false, "basis": "Creator Advisor 일간 현황 (최종)" },
       "tistory": { "views": 6, "visitors": 4, "partial": true, "basis": "12-08 오전 집계 중" }
     },
     {
       "date": "2026-12-09",
-      "naver": { "views": null, "visitors": null, "partial": false, "basis": null },
+      "naver": { "views": 2, "visitors": null, "partial": false, "basis": "Creator Advisor 일간 현황 (최종)" },
       "tistory": { "views": null, "visitors": null, "partial": false, "basis": null }
     },
     {
       "date": "2026-12-10",
-      "naver": { "views": null, "visitors": null, "partial": false, "basis": null },
+      "naver": { "views": 159, "visitors": null, "partial": false, "basis": "Creator Advisor 일간 현황 (최종)" },
       "tistory": { "views": 25, "visitors": 15, "partial": false, "basis": "12-11 관리자 통계(전일 확정)" }
     },
     {
       "date": "2026-12-11",
-      "naver": { "views": 165, "visitors": null, "partial": true, "basis": "12-11 14:22 집계 중" },
+      "naver": { "views": 321, "visitors": null, "partial": false, "basis": "Creator Advisor 일간 현황 (최종)" },
       "tistory": { "views": 41, "visitors": 36, "partial": true, "basis": "12-11 13:12 집계 중" }
     },
     {
       "date": "2026-12-12",
-      "naver": { "views": null, "visitors": null, "partial": false, "basis": null },
+      "naver": { "views": 216, "visitors": null, "partial": false, "basis": "Creator Advisor 일간 현황 (최종)" },
       "tistory": { "views": null, "visitors": null, "partial": false, "basis": null }
     }
   ],

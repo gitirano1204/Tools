@@ -6,24 +6,24 @@
     "footer": "PICK CREW · BUILDING EVERY DAY",
     "timezone": "Asia/Seoul"
   },
-  "updated_at": "2026-12-12T21:45:00+09:00",
+  "updated_at": "2026-12-13T09:15:00+09:00",
   "stale_after_hours": 24,
   "naver": {
     "name": "정티끌",
     "handle": "tikkeul_zip",
     "url": "https://blog.naver.com/tikkeul_zip",
-    "posts": 151,
-    "posts_basis": "2026-12-12 21:16 글 목록 총계 실측",
+    "posts": 152,
+    "posts_basis": "2026-12-13 08:53 오전 퀴즈 발행 반영",
     "latest_views": {
       "metric": "일간 조회수",
-      "value": 165,
-      "measured_at": "2026-12-11T14:22:00+09:00",
-      "partial": true,
-      "basis": "블로그 관리자 일간 현황 (집계 중)"
+      "value": 216,
+      "measured_at": "2026-12-12T23:59:00+09:00",
+      "partial": false,
+      "basis": "Creator Advisor 일간 현황 (12/12 최종)"
     },
     "today_views": null,
-    "views_7d": null,
-    "views_7d_basis": "7일 합계는 관리자 통계에서 확인된 값이 없어 미수집",
+    "views_7d": 711,
+    "views_7d_basis": "Creator Advisor 일간 조회수 7일(12/06~12/12) 합계",
     "top_sources": [
       {
         "label": "네이버 통합검색 (모바일)",
