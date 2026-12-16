@@ -1569,7 +1569,7 @@ renderQuizQuestion();
 function finishQuiz(isVictory) {
 document.getElementById("quiz-progress-fill").style.width = "100%";
 if (!isVictory) {
-openModal(<div style="font-size:52px; margin-bottom:6px;">💦</div> <div class="modal-title">아쉬운 패배!</div> <p style="font-size:13px; color:var(--text-muted); line-height:1.5;"> 하트가 모두 소진되었습니다.<br>스피커 버튼으로 발음을 들으며 다시 도전해 보세요! </p> <div style="margin-top:16px; display:flex; gap:8px;"> <button class="btn-game btn-orange" style="flex:1" onclick="closeModal(); exitQuiz();">월드맵으로</button> </div>);
+openModal(`<div style="font-size:52px; margin-bottom:6px;">💦</div> <div class="modal-title">아쉬운 패배!</div> <p style="font-size:13px; color:var(--text-muted); line-height:1.5;"> 하트가 모두 소진되었습니다.<br>스피커 버튼으로 발음을 들으며 다시 도전해 보세요! </p> <div style="margin-top:16px; display:flex; gap:8px;"> <button class="btn-game btn-orange" style="flex:1" onclick="closeModal(); exitQuiz();">월드맵으로</button> </div>`);
 return;
 }
 // 별 계산 (틀린 횟수 0회 -> 3별, 1회 -> 2별, 2회 이상 -> 1별)
@@ -1592,7 +1592,7 @@ gemsEarned = 5;
 state.coins += totalCoins;
 state.gems += gemsEarned;
 saveState();
-openModal(`<div style="font-size:36px; letter-spacing:4px; margin-bottom:4px;"> ${"⭐".repeat(starsEarned)}${"☆".repeat(3 - starsEarned)} </div> <div class="modal-title">스테이지 클리어!</div> <p style="font-size:12.5px; color:var(--text-muted);"> 파트너 펫 보너스 <b>+${bonusPct}%</b>가 적용되었습니다! </p> <div class="reward-row"> <div class="reward-chip">🪙 +${totalCoins}</div> <div class="reward-chip">💎 +${gemsEarned}</div> </div> <button class="btn-game btn-green" style="width:100%;" onclick="closeModal(); exitQuiz();">보상 받기 & 맵으로</button>);
+openModal(`<div style="font-size:36px; letter-spacing:4px; margin-bottom:4px;"> ${"⭐".repeat(starsEarned)}${"☆".repeat(3 - starsEarned)} </div> <div class="modal-title">스테이지 클리어!</div> <p style="font-size:12.5px; color:var(--text-muted);"> 파트너 펫 보너스 <b>+${bonusPct}%</b>가 적용되었습니다! </p> <div class="reward-row"> <div class="reward-chip">🪙 +${totalCoins}</div> <div class="reward-chip">💎 +${gemsEarned}</div> </div> <button class="btn-game btn-green" style="width:100%;" onclick="closeModal(); exitQuiz();">보상 받기 & 맵으로</button>`);
 }
 // ==========================================
 // 7. 펫 가챠 & 성장 시스템
