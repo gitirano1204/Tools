@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>일본 여행 모험 왕국 - 여행 일본어 학습 게임</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #ff7b00;
+    --primary-dark: #c85500;
+    --secondary: #4ecdc4;
+    --secondary-dark: #2b8a84;
+    --gold: #ffd166;
+    --bg-cream: #fff6e5;
+    --card-bg: #fffdf9;
+    --card-border: #e6ccb2;
+    --text-dark: #2b1d13;
+    --text-muted: #7a5c43;
+    --shadow-soft: 0 6px 0 rgba(74, 53, 37, 0.16);
+    --shadow-btn: 0 4px 0 #b84a00;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #1f1610;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Noto Sans KR', sans-serif;
+    overflow: hidden;
+  }
+
+  .font-game {
+    font-family: 'Jua', sans-serif;
+  }
+
+  .font-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  /* 모바일 세로 화면 프레임 (100dvh 기준 꽉 채움) */
+  #app {
+    width: 100%;
+    max-width: 440px;
+    height: 100dvh;
+    background: var(--bg-cream);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+  }
+
+  /* 상단 상태바 */
+  header {
+    height: 58px;
+    background: linear-gradient(180deg, #5c4028 0%, #432c19 100%);
+    border-bottom: 3px solid #2b1a0d;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 20;
+    flex-shrink: 0;
+  }
+
+  .partner-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 2px solid #ffd166;
+    border-radius: 16px;
+    padding: 3px 10px 3px 4px;
+    cursor: pointer;
+    max-width: 185px;
+  }
+
+  .partner-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff3d6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .partner-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .partner-name {
+    font-family: 'Jua', sans-serif;
+    font-size: 13px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .partner-lv {
+    font-size: 10.5px;
+    color: #ffd166;
+    font-weight: 700;
+  }
+
+  .currency-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .currency-pill {
+    background: rgba(0, 0, 0, 0.35);
+    border: 2px solid rgba(255, 219, 130, 0.55);
+    border-radius: 14px;
+    padding: 4px 9px;
+    color: #fff;
+    font-family: 'Jua', sans-serif;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  /* 메인 콘텐츠 스크롤 영역 */
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 12px 84px;
+    scroll-behavior: smooth;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeIn 0.22s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 홈 히어로 & 전체 별 진행도 */
+  .hero-banner {
+    background: linear-gradient(135deg, #ff9f1c 0%, #ff5400 100%);
+    border: 3px solid #fff;
+    border-radius: 20px;
+    padding: 14px 16px;
+    color: #fff;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 12px;
+  }
+
+  .hero-banner h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.25);
+  }
+
+  .hero-banner p {
+    margin: 0 0 10px;
+    font-size: 12px;
+    opacity: 0.95;
+  }
+
+  .progress-bar-wrap {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    height: 18px;
+    overflow: hidden;
+    position: relative;
+    border: 1.5px solid rgba(255,255,255,0.6);
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffe066, #ffd166);
+    transition: width 0.35s ease;
+  }
+
+  .progress-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 900;
+    color: #2b1d13;
+  }
+
+  /* 자주 쓰는 상황 바로가기 */
+  .quick-access-box {
+    background: var(--card-bg);
+    border: 3px solid var(--card-border);
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Jua', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    margin: 0 0 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+
+  .quick-btn {
+    background: #fff5e4;
+    border: 2px solid #e5b880;
+    border-radius: 13px;
+    padding: 8px 6px;
+    font-family: 'Jua', sans-serif;
+    font-size: 12.5px;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    box-shadow: 0 3px 0 #d6a469;
+    transition: transform 0.1s;
+  }
+
+  .quick-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #d6a469;
+  }
+
+  .quick-btn .q-ico {
+    font-size: 18px;
+  }
+
+  /* 월드 파트 탭 */
+  .world-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+
+  .world-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .world-tab {
+    flex-shrink: 0;
+    background: #efe0c8;
+    border: 2.5px solid #c9a679;
+    border-radius: 14px;
+    padding: 7px 12px;
+    font-family: 'Jua', sans-serif;
+    font-size: 13px;
+    color: var(--text-dark);
+    cursor: pointer;
+  }
+
+  .world-tab.active {
+    background: var(--primary);
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 0 3px 0 var(--primary-dark);
+  }
+
+  /* 쿠키런 킹덤풍 월드맵 보드 */
+  .world-map-board {
+    border: 3px solid #fff;
+    border-radius: 22px;
+    padding: 14px 12px 20px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .world-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+    padding: 8px 12px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    border: 2px solid rgba(43, 29, 19, 0.12);
+  }
+
+  .world-header h2 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--text-dark);
+  }
+
+  .world-star-count {
+    font-family: 'Jua', sans-serif;
+    font-size: 13px;
+    color: #b85d00;
+  }
+
+  .stage-path {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+
+  .stage-row {
+    display: flex;
+    align-items: center;
+  }
+
+  .stage-row:nth-child(odd) {
+    justify-content: flex-start;
+    padding-left: 10px;
+  }
+
+  .stage-row:nth-child(even) {
+    justify-content: flex-end;
+    padding-right: 10px;
+  }
+
+  .stage-node {
+    width: 78%;
+    max-width: 280px;
+    background: #fffdf9;
+    border: 3px solid #5c4028;
+    border-radius: 18px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 0 #5c4028;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s;
+  }
+
+  .stage-node:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #5c4028;
+  }
+
+  .stage-node.cleared {
+    border-color: #2a9d8f;
+    box-shadow: 0 5px 0 #1f7a6e;
+    background: #f2fffc;
+  }
+
+  .stage-node.current {
+    border-color: #ff5400;
+    box-shadow: 0 5px 0 #b83b00;
+    background: #fff8eb;
+  }
+
+  .stage-node.locked {
+    opacity: 0.68;
+    filter: grayscale(0.55);
+    background: #ece6de;
+  }
+
+  .stage-badge {
+    position: absolute;
+    top: -9px;
+    left: 12px;
+    background: #5c4028;
+    color: #fff;
+    font-family: 'Jua', sans-serif;
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 8px;
+  }
+
+  .stage-node.cleared .stage-badge {
+    background: #2a9d8f;
+  }
+
+  .stage-node.current .stage-badge {
+    background: #ff5400;
+  }
+
+  .stage-icon {
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #fff0d6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stage-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .stage-title {
+    font-family: 'Jua', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stage-stars {
+    font-size: 13px;
+    margin-top: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* 퀴즈 배틀 화면 */
+  .quiz-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .btn-exit {
+    background: #6c584c;
+    color: #fff;
+    border: 2px solid #46372e;
+    border-radius: 12px;
+    padding: 6px 11px;
+    font-family: 'Jua', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .quiz-progress-wrap {
+    flex: 1;
+    height: 14px;
+    background: #e6ccb2;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #b08968;
+  }
+
+.quiz-progress-fill {
+background: #4ecdc4;
+height: 100%;
+border-radius: 8px;
+transition: width 0.3s;
+}
+.hearts-box {
+font-size: 16px;
+letter-spacing: 1px;
+}
+/* 배틀 스테이지 연출 영역 */
+.battle-arena {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+padding: 8px 18px 14px;
+height: 120px;
+position: relative;
+}
+.fighter {
+display: flex;
+flex-direction: column;
+align-items: center;
+transition: transform 0.2s;
+}
+.fighter-sprite {
+font-size: 52px;
+filter: drop-shadow(0 6px 4px rgba(0,0,0,0.35));
+animation: floatIdle 2s ease-in-out infinite;
+}
+.enemy-sprite {
+animation-delay: 0.7s;
+}
+@keyframes floatIdle {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-6px); }
+}
+.fighter-tag {
+background: rgba(0,0,0,0.55);
+color: #fff;
+font-size: 11px;
+font-weight: 700;
+padding: 2px 8px;
+border-radius: 10px;
+margin-top: 2px;
+}
+.attack-anim {
+animation: dashAttack 0.35s ease !important;
+}
+@keyframes dashAttack {
+0% { transform: translateX(0); }
+50% { transform: translateX(65px) scale(1.2); }
+100% { transform: translateX(0); }
+}
+.hurt-anim {
+animation: shakeHurt 0.35s ease !important;
+}
+@keyframes shakeHurt {
+0%, 100% { transform: translateX(0); }
+25% { transform: translateX(-10px); filter: brightness(2); }
+75% { transform: translateX(10px); }
+}
+/* 문제 카드 */
+.question-card {
+background: var(--card-bg);
+border: 3px solid var(--card-border);
+border-radius: 20px;
+padding: 16px;
+box-shadow: var(--shadow-soft);
+margin-bottom: 12px;
+text-align: center;
+}
+.q-label {
+display: inline-block;
+background: #ffe8cc;
+color: var(--primary-dark);
+font-size: 11px;
+font-weight: 900;
+padding: 3px 10px;
+border-radius: 10px;
+margin-bottom: 8px;
+}
+.q-korean {
+font-family: 'Jua', sans-serif;
+font-size: 21px;
+color: var(--text-dark);
+line-height: 1.35;
+word-break: keep-all;
+}
+.q-hint {
+font-size: 12px;
+color: var(--text-muted);
+margin-top: 6px;
+}
+/* 4지선다 선택지 */
+.options-list {
+display: flex;
+flex-direction: column;
+gap: 9px;
+}
+.option-item {
+background: #fff;
+border: 3px solid #d9b88c;
+border-radius: 16px;
+padding: 10px 12px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+box-shadow: 0 4px 0 #c9a679;
+cursor: pointer;
+transition: transform 0.1s, background 0.15s;
+}
+.option-item:active {
+transform: translateY(3px);
+box-shadow: 0 1px 0 #c9a679;
+}
+.option-item.correct {
+background: #d8f8e8;
+border-color: #2a9d8f;
+box-shadow: 0 4px 0 #1f7a6e;
+}
+.option-item.wrong {
+background: #ffe3e8;
+border-color: #ff4d6d;
+box-shadow: 0 4px 0 #c9184a;
+}
+.option-text {
+flex: 1;
+text-align: left;
+}
+.jp-main {
+font-family: 'Noto Sans JP', sans-serif;
+font-size: 16px;
+font-weight: 900;
+color: #2b1d13;
+line-height: 1.3;
+}
+.jp-sub {
+font-size: 11.5px;
+color: #7c5e46;
+margin-top: 2px;
+font-weight: 700;
+}
+.btn-tts {
+width: 38px;
+height: 38px;
+border-radius: 50%;
+background: #e0f2fe;
+border: 2px solid #38bdf8;
+color: #0284c7;
+font-size: 17px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+flex-shrink: 0;
+}
+.btn-tts:active {
+transform: scale(0.92);
+background: #bae6fd;
+}
+/* 펫 뽑기(가챠) & 펫 관리 화면 */
+.gacha-banner {
+background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+border: 3px solid #fff;
+border-radius: 22px;
+padding: 18px 14px;
+color: #fff;
+text-align: center;
+box-shadow: var(--shadow-soft);
+margin-bottom: 14px;
+}
+.gacha-egg {
+font-size: 64px;
+margin: 8px 0;
+display: inline-block;
+animation: wobbleEgg 2.2s infinite;
+}
+@keyframes wobbleEgg {
+0%, 100% { transform: rotate(0deg); }
+20% { transform: rotate(-8deg); }
+40% { transform: rotate(8deg); }
+60% { transform: rotate(-4deg); }
+80% { transform: rotate(4deg); }
+}
+.gacha-btns {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin-top: 12px;
+}
+.btn-game {
+border: 2.5px solid #fff;
+border-radius: 14px;
+padding: 10px 8px;
+font-family: 'Jua', sans-serif;
+font-size: 14px;
+color: #fff;
+cursor: pointer;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 2px;
+}
+.btn-game:active {
+transform: translateY(3px);
+box-shadow: none !important;
+}
+.btn-orange {
+background: var(--primary);
+box-shadow: 0 4px 0 var(--primary-dark);
+}
+.btn-blue {
+background: #0ea5e9;
+box-shadow: 0 4px 0 #0369a1;
+}
+.btn-green {
+background: #22c55e;
+box-shadow: 0 4px 0 #15803d;
+}
+.pet-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+}
+.pet-card {
+background: var(--card-bg);
+border: 3px solid var(--card-border);
+border-radius: 18px;
+padding: 12px 10px;
+text-align: center;
+box-shadow: var(--shadow-soft);
+position: relative;
+}
+.pet-card.equipped {
+border-color: var(--primary);
+background: #fff8eb;
+}
+.pet-card.unowned {
+opacity: 0.55;
+filter: grayscale(0.85);
+}
+.rarity-badge {
+position: absolute;
+top: 8px;
+left: 8px;
+font-size: 10px;
+font-weight: 900;
+padding: 2px 6px;
+border-radius: 8px;
+color: #fff;
+}
+.rarity-N { background: #64748b; }
+.rarity-R { background: #0ea5e9; }
+.rarity-SR { background: #a855f7; }
+.rarity-SSR { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+.pet-avatar {
+font-size: 44px;
+margin: 10px 0 4px;
+}
+.pet-title {
+font-family: 'Jua', sans-serif;
+font-size: 15px;
+color: var(--text-dark);
+}
+.pet-skill {
+font-size: 11px;
+color: var(--secondary-dark);
+font-weight: 700;
+margin: 3px 0 8px;
+}
+.pet-actions {
+display: flex;
+gap: 5px;
+}
+.pet-btn-sm {
+flex: 1;
+border: none;
+border-radius: 10px;
+padding: 6px 4px;
+font-family: 'Jua', sans-serif;
+font-size: 11.5px;
+color: #fff;
+cursor: pointer;
+}
+/* 표현집(회화사전) 화면 */
+.phrase-filter {
+display: flex;
+gap: 6px;
+overflow-x: auto;
+padding-bottom: 8px;
+margin-bottom: 10px;
+}
+.phrase-card {
+background: var(--card-bg);
+border: 2.5px solid var(--card-border);
+border-radius: 16px;
+padding: 12px;
+margin-bottom: 9px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+box-shadow: 0 3px 0 rgba(74, 53, 37, 0.15);
+}
+.phrase-ko {
+font-size: 13px;
+font-weight: 900;
+color: var(--primary-dark);
+margin-bottom: 3px;
+}
+/* 하단 내비게이션 바 */
+nav {
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+height: 68px;
+background: #4a3525;
+border-top: 3px solid #2e1f14;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+padding: 6px 10px;
+gap: 8px;
+z-index: 25;
+}
+.nav-btn {
+background: #634834;
+border: 2px solid #85634a;
+border-radius: 14px;
+color: #e6d5c3;
+font-family: 'Jua', sans-serif;
+font-size: 13px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+gap: 1px;
+}
+.nav-btn.active {
+background: var(--primary);
+border-color: #fff;
+color: #fff;
+transform: translateY(-3px);
+box-shadow: 0 3px 0 var(--primary-dark);
+}
+.nav-ico {
+font-size: 20px;
+}
+/* 모달 오버레이 */
+.modal-overlay {
+position: absolute;
+inset: 0;
+background: rgba(25, 16, 10, 0.78);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 18px;
+z-index: 50;
+animation: fadeIn 0.2s ease;
+}
+.modal-overlay.active {
+display: flex;
+}
+.modal-box {
+width: 100%;
+max-width: 360px;
+background: var(--card-bg);
+border: 4px solid var(--gold);
+border-radius: 24px;
+padding: 20px 16px;
+text-align: center;
+box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+max-height: 82vh;
+overflow-y: auto;
+}
+.modal-title {
+font-family: 'Jua', sans-serif;
+font-size: 22px;
+color: var(--text-dark);
+margin-bottom: 8px;
+}
+.reward-row {
+display: flex;
+justify-content: center;
+gap: 14px;
+margin: 14px 0;
+}
+.reward-chip {
+background: #fff3d1;
+border: 2px solid #e6b84c;
+border-radius: 14px;
+padding: 8px 14px;
+font-family: 'Jua', sans-serif;
+font-size: 16px;
+color: var(--text-dark);
+}
+.toast {
+position: absolute;
+top: 64px;
+left: 50%;
+transform: translateX(-50%);
+background: rgba(43, 29, 19, 0.94);
+color: #ffe8a3;
+font-family: 'Jua', sans-serif;
+font-size: 13px;
+padding: 8px 16px;
+border-radius: 20px;
+border: 2px solid var(--gold);
+z-index: 60;
+display: none;
+white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<div id="app">
+<!-- 상단 상태바 -->
+<header>
+<div class="partner-badge" onclick="switchTab('pets')">
+<div class="partner-icon" id="hdr-pet-icon">🦊</div>
+<div class="partner-info">
+<span class="partner-name" id="hdr-pet-name">여우요원 키츠네</span>
+<span class="partner-lv" id="hdr-pet-lv">Lv.1 · 보너스 +5%</span>
+</div>
+</div>
+<div class="currency-group">
+<div class="currency-pill">🪙 <span id="hdr-coins">500</span></div>
+<div class="currency-pill">💎 <span id="hdr-gems">30</span></div>
+</div>
+</header>
+<div class="toast" id="toast"></div>
+<!-- 메인 화면 -->
+<main>
+<!-- 1. 월드맵 & 홈 화면 -->
+<section id="screen-home" class="screen active">
+<div class="hero-banner">
+<h1 class="font-game">🇯🇵 일본 여행 모험 왕국</h1>
+<p>파트별 회화 스테이지를 깨고 여행 파트너 펫을 키워보세요!</p>
+<div class="progress-bar-wrap">
+<div class="progress-bar-fill" id="total-star-bar" style="width: 0%"></div>
+<div class="progress-text" id="total-star-text">⭐ 0 / 90 달성</div>
+</div>
+</div>
+<!-- 자주 쓰는 상황 바로가기 -->
+<div class="quick-access-box">
+<div class="section-title">
+<span>⚡ 자주 쓰는 상황 바로가기</span>
+<span style="font-size:11px; color:var(--text-muted); font-family:'Noto Sans KR'">터치 시 즉시 발음·회화</span>
+</div>
+<div class="quick-grid">
+<button class="quick-btn" onclick="openQuickModal(0)"><span class="q-ico">✈️</span>입국·교통</button>
+<button class="quick-btn" onclick="openQuickModal(1)"><span class="q-ico">🏪</span>편의점·계산</button>
+<button class="quick-btn" onclick="openQuickModal(2)"><span class="q-ico">🍜</span>식당·주문</button>
+<button class="quick-btn" onclick="openQuickModal(3)"><span class="q-ico">🏨</span>호텔·체크인</button>
+<button class="quick-btn" onclick="openQuickModal(4)"><span class="q-ico">🆘</span>길찾기·긴급</button>
+<button class="quick-btn" onclick="startRandomReview()"><span class="q-ico">🔥</span>실전 랜덤특훈</button>
+</div>
+</div>
+<!-- 월드맵 파트 선택 탭 -->
+<div class="world-tabs" id="world-tabs"></div>
+<!-- 쿠키런 킹덤풍 스테이지 맵 -->
+<div class="world-map-board" id="world-map-board">
+<div class="world-header">
+<h2 class="font-game" id="world-title">Part 1. 공항·교통</h2>
+<span id="world-star-count">⭐ 0 / 18</span>
+</div>
+<div class="stage-path" id="stage-path"></div>
+</div>
+</section>
+<!-- 2. 퀴즈 배틀 화면 -->
+<section id="screen-quiz" class="screen">
+<div class="quiz-topbar">
+<button class="btn-exit" onclick="exitQuiz()">← 후퇴</button>
+<div class="quiz-progress-wrap">
+<div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 0%"></div>
+</div>
+<div class="hearts-box" id="quiz-hearts">❤️❤️❤️</div>
+</div>
+<div class="battle-arena">
+<div class="fighter" id="player-fighter">
+<div class="fighter-sprite" id="battle-pet-sprite">🦊</div>
+<div class="fighter-tag" id="battle-pet-tag">Lv.1 파트너</div>
+</div>
+<div class="fighter" id="enemy-fighter">
+<div class="fighter-sprite enemy-sprite" id="battle-enemy-sprite">🧳</div>
+<div class="fighter-tag" id="battle-enemy-tag">입국심사관</div>
+</div>
+</div>
+<div class="question-card">
+<div class="q-label" id="q-step-label">MISSION 1 / 4</div>
+<div class="q-korean" id="q-korean">한국어 뜻이 여기에 표시됩니다</div>
+<div class="q-hint">🔊 스피커 버튼을 누르면 여성 원어민 발음을 들을 수 있어요</div>
+</div>
+<div class="options-list" id="options-list"></div>
+</section>
+<!-- 3. 펫 뽑기 & 성장 화면 -->
+<section id="screen-pets" class="screen">
+<div class="gacha-banner">
+<h2 class="font-game" style="font-size:20px;">🥚 신비의 여행 펫 부화소</h2>
+<p style="font-size:12px; opacity:0.9;">파트너 펫을 장착하고 레벨업하면 스테이지 코인 보상이 증가해요!</p>
+<div class="gacha-egg">🥚</div>
+<div class="gacha-btns">
+<button class="btn-game btn-orange" onclick="pullGacha('coin')">
+<span>일반 부화 (1회)</span>
+<span style="font-size:12px;">🪙 200 코인</span>
+</button>
+<button class="btn-game btn-blue" onclick="pullGacha('gem')">
+<span>고급 부화 (SR↑확률UP)</span>
+<span style="font-size:12px;">💎 15 젬</span>
+</button>
+</div>
+</div>
+<div class="section-title">
+<span>🐾 보유 펫 도감 & 성장</span>
+<span style="font-size:11px; color:var(--text-muted); font-family:'Noto Sans KR'">중복 뽑기 시 펫 조각 획득</span>
+</div>
+<div class="pet-grid" id="pet-grid"></div>
+</section>
+<!-- 4. 여행 회화 수첩 화면 -->
+<section id="screen-book" class="screen">
+<div class="hero-banner" style="background: linear-gradient(135deg, #2a9d8f 0%, #4ecdc4 100%);">
+<h1 class="font-game">📖 필수 여행 회화 수첩</h1>
+<p>현지에서 바로 틀어주거나 따라 읽을 수 있는 핵심 문장 모음</p>
+</div>
+<div class="phrase-filter" id="book-tabs"></div>
+<div id="phrase-list"></div>
+</section>
+</main>
+<!-- 하단 탭 내비게이션 -->
+<nav id="bottom-nav">
+<button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+<span class="nav-ico">🗺️</span>
+<span>모험 월드맵</span>
+</button>
+<button class="nav-btn" data-tab="pets" onclick="switchTab('pets')">
+<span class="nav-ico">🐾</span>
+<span>펫 뽑기·성장</span>
+</button>
+<button class="nav-btn" data-tab="book" onclick="switchTab('book')">
+<span class="nav-ico">📖</span>
+<span>상황별 회화</span>
+</button>
+</nav>
+<!-- 결과 / 가챠 / 바로가기 모달 -->
+<div class="modal-overlay" id="modal-overlay">
+<div class="modal-box" id="modal-content"></div>
+</div>
+</div>
+<script>
+// ==========================================
+// 1. 여행 일본어 데이터베이스 (5개 파트, 파트별 6스테이지 = 총 30스테이지)
+// ==========================================
+const WORLDS = [
+{
+id: 0,
+partName: "Part 1. 공항·교통",
+shortName: "✈️ 공항·교통",
+bgGradient: "linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%)",
+stages: [
+{ id: "1-1", title: "입국심사 통과", icon: "🛂", enemy: "입국심사관", phrases: [
+{ ko: "관광하러 왔습니다", jp: "観光に来ました", kana: "かんこうに きました", pron: "칸코-니 키마시타" },
+{ ko: "5일간 머무를 예정입니다", jp: "5日間滞在します", kana: "いつかかん たいざいします", pron: "이츠카칸 타이자이시마스" },
+{ ko: "여권 여기 있습니다", jp: "パスポートはこちらです", kana: "パスポートは こちらです", pron: "파스포-토와 코치라데스" },
+{ ko: "이 호텔에 묵습니다", jp: "このホテルに泊まります", kana: "このホテルに とまります", pron: "코노 호테루니 토마리마스" }
+]},
+{ id: "1-2", title: "수하물과 세관", icon: "🧳", enemy: "세관원", phrases: [
+{ ko: "제 짐이 안 나왔어요", jp: "私の荷物が出てきません", kana: "わたしの にもつが でてきません", pron: "와타시노 니모츠가 데테키마센" },
+{ ko: "신고할 물건은 없습니다", jp: "申告するものはありせん", kana: "しんこくするものは ありません", pron: "신코쿠스루모노와 아리마센" },
+{ ko: "수하물 찾는 곳은 어디인가요?", jp: "手荷物受取所はどこですか", kana: "てにもつ うけとりじょは どこですか", pron: "테니모츠 우케토리죠와 도코데스카" },
+{ ko: "이 가방은 제 것입니다", jp: "このかばんは私のです", kana: "このかばんは わたしのです", pron: "코노 카방와 와타시노데스" }
+]},
+{ id: "1-3", title: "공항철도·티켓", icon: "🚆", enemy: "역무원", phrases: [
+{ ko: "도쿄역까지 한 장 주세요", jp: "東京駅まで一枚ください", kana: "とうきょうえきまで いちまい ください", pron: "토-쿄-에키마데 이치마이 쿠다사이" },
+{ ko: "교통카드를 충전하고 싶어요", jp: "ICカードにチャージしたいです", kana: "アイシーカードに チャージしたいです", pron: "아이시-카-도니 챠-지시타이데스" },
+{ ko: "승강장은 몇 번인가요?", jp: "乗り場は何番ですか", kana: "のりばは なんばんですか", pron: "노리바와 난반데스카" },
+{ ko: "막차는 몇 시인가요?", jp: "終電は何時ですか", kana: "しゅうでんは なんじですか", pron: "슈-덴와 난지데스카" }
+]},
+{ id: "1-4", title: "환승과 길 묻기", icon: "🧭", enemy: "안내원", phrases: [
+{ ko: "신주쿠에 가려면 어떻게 가나요?", jp: "新宿へはどう行きますか", kana: "しんじゅくへは どう いきますか", pron: "신주쿠에와 도- 이키마스카" },
+{ ko: "여기서 갈아타야 하나요?", jp: "ここで乗り換えですか", kana: "ここで のりかえですか", pron: "코코데 노리카에데스카" },
+{ ko: "이 전철은 시부야에 가나요?", jp: "この電車は渋谷に行きますか", kana: "このでんしゃは しぶやに いきますか", pron: "코노 덴샤와 시부야니 이키마스카" },
+{ ko: "출구는 어느 쪽인가요?", jp: "出口はどちらですか", kana: "でぐちは どちらですか", pron: "데구치와 도치라데스카" }
+]},
+{ id: "1-5", title: "택시 탑승하기", icon: "🚕", enemy: "택시기사", phrases: [
+{ ko: "이 주소로 가 주세요", jp: "この住所までお願いします", kana: "このじゅうしょまで おねがいします", pron: "코노 쥬-쇼마데 오네가이시마스" },
+{ ko: "트렁크 좀 열어 주세요", jp: "トランクを開けてください", kana: "トランクを あけてください", pron: "토란쿠오 아케테 쿠다사이" },
+{ ko: "여기서 세워 주세요", jp: "ここで止めてください", kana: "ここで とめてください", pron: "코코데 토메테 쿠다사이" },
+{ ko: "카드로 결제할 수 있나요?", jp: "カードで払えますか", kana: "カードで はらえますか", pron: "카-도데 하라에마스카" }
+]},
+{ id: "1-6", title: "버스·코인로커", icon: "🚌", enemy: "버스기사", phrases: [
+{ ko: "코인로커는 어디에 있나요?", jp: "コインロッカーはどこにありますか", kana: "コインロッカーは どこに ありますか", pron: "코인롯카-와 도코니 아리마스카" },
+{ ko: "잔돈으로 바꿀 수 있나요?", jp: "両替できますか", kana: "りょうがえ できますか", pron: "료-가에 데키마스카" },
+{ ko: "다음 정류장에서 내립니다", jp: "次の停留所で降ります", kana: "つぎの ていりゅうじょで おります", pron: "츠기노 테이류-죠데 오리마스" },
+{ ko: "얼마나 걸리나요?", jp: "どのくらいかかりますか", kana: "どのくらい かかりますか", pron: "도노쿠라이 카카리마스카" }
+]}
+]
+},
+{
+id: 1,
+partName: "Part 2. 편의점·쇼핑",
+shortName: "🏪 편의점·쇼핑",
+bgGradient: "linear-gradient(180deg, #fde68a 0%, #fcd34d 100%)",
+stages: [
+{ id: "2-1", title: "편의점 계산대", icon: "🏪", enemy: "편의점 알바", phrases: [
+{ ko: "도시락 데워 주세요", jp: "お弁当を温めてください", kana: "おべんとうを あたためてください", pron: "오벤토-오 아타타메테 쿠다사이" },
+{ ko: "봉투는 필요 없습니다", jp: "袋はいりません", kana: "ふくろは いりません", pron: "후쿠로와 이리마센" },
+{ ko: "젓가락 두 개 주세요", jp: "お箸を二膳ください", kana: "おはしを にぜん ください", pron: "오하시오 니젠 쿠다사이" },
+{ ko: "영수증은 버려 주세요", jp: "レシートは捨ててください", kana: "レシートは すててください", pron: "레시-토와 스테테 쿠다사이" }
+]},
+{ id: "2-2", title: "결제 수단 말하기", icon: "💳", enemy: "캐셔", phrases: [
+{ ko: "교통카드로 결제할게요", jp: "交通系ICで払います", kana: "こうつうけいアイシーで はらいます", pron: "코-츠-케이 아이시-데 하라이마스" },
+{ ko: "일시불로 해 주세요", jp: "一括払いでお願いします", kana: "いっかつばらいで おねがいします", pron: "잇카츠바라이데 오네가이시마스" },
+{ ko: "현금으로 계산할게요", jp: "現金で払います", kana: "げんきんで はらいます", pron: "겐킨데 하라이마스" },
+{ ko: "포인트 카드는 없습니다", jp: "ポイントカードはありません", kana: "ポイントカードは ありません", pron: "포인토카-도와 아리마센" }
+]},
+{ id: "2-3", title: "드럭스토어 쇼핑", icon: "💊", enemy: "약국 점원", phrases: [
+{ ko: "이 상품 어디에 있나요?", jp: "この商品はどこにありますか", kana: "このしょうひんは どこに ありますか", pron: "코노 쇼-힌와 도코니 아리마스카" },
+{ ko: "인기 있는 파스 추천해 주세요", jp: "人気の湿布をおすすめしてください", kana: "にんきの しっぷを おすすめしてください", pron: "닌키노 십푸오 오스스메시테 쿠다사이" },
+{ ko: "재고가 더 있나요?", jp: "在庫はありますか", kana: "ざいこは ありますか", pron: "자이코와 아리마스카" },
+{ ko: "이거 얼마인가요?", jp: "これはいくらですか", kana: "これは いくらですか", pron: "코레와 이쿠라데스카" }
+]},
+{ id: "2-4", title: "의류점 피팅룸", icon: "👕", enemy: "패션 스태프", phrases: [
+{ ko: "입어 봐도 될까요?", jp: "試着してもいいですか", kana: "しちゃくしても いいですか", pron: "시챠쿠시테모 이이데스카" },
+{ ko: "더 큰 사이즈 있나요?", jp: "もっと大きいサイズはありますか", kana: "もっと おおきいサイズは ありますか", pron: "못토 오-키이 사이즈와 아리마스카" },
+{ ko: "다른 색상도 있나요?", jp: "他の色もありますか", kana: "ほかの いろも ありますか", pron: "호카노 이로모 아리마스카" },
+{ ko: "그냥 둘러보고 있어요", jp: "見ているだけです", kana: "みている だけです", pron: "미테이루 다케데스" }
+]},
+{ id: "2-5", title: "면세(Tax-Free)", icon: "🧾", enemy: "면세 카운터", phrases: [
+{ ko: "면세 가능한가요?", jp: "免税できますか", kana: "めんぜい できますか", pron: "멘제이 데키마스카" },
+{ ko: "면세 카운터는 어디인가요?", jp: "免税カウンターはどこですか", kana: "めんぜいカウンターは どこですか", pron: "멘제이 카운타-와 도코데스카" },
+{ ko: "세금 포함 가격인가요?", jp: "税込価格ですか", kana: "ぜいこみ かかくですか", pron: "제이코미 카카쿠데스카" },
+{ ko: "선물용으로 포장해 주세요", jp: "プレゼント用に包んでください", kana: "プレゼントように つつんでください", pron: "프레젠토요-니 츠츤데 쿠다사이" }
+]},
+{ id: "2-6", title: "교환 및 반품", icon: "🛍️", enemy: "매장 매니저", phrases: [
+{ ko: "이것과 교환하고 싶어요", jp: "これと交換したいです", kana: "これと こうかんしたいです", pron: "코레토 코-칸시타이데스" },
+{ ko: "불량품인 것 같아요", jp: "不良品みたいです", kana: "ふりょうひん みたいです", pron: "후료-힌 미타이데스" },
+{ ko: "환불할 수 있나요?", jp: "返品できますか", kana: "へんぴん できますか", pron: "헨핀 데키마스카" },
+{ ko: "이걸로 결정할게요", jp: "これにします", kana: "これに します", pron: "코레니 시마스" }
+]}
+]
+},
+{
+id: 2,
+partName: "Part 3. 식당·카페",
+shortName: "🍜 식당·카페",
+bgGradient: "linear-gradient(180deg, #fecdd3 0%, #fda4af 100%)",
+stages: [
+{ id: "3-1", title: "식당 입장·자리 안내", icon: "🏮", enemy: "식당 점원", phrases: [
+{ ko: "두 명입니다", jp: "二人です", kana: "ふたりです", pron: "후타리데스" },
+{ ko: "예약하지 않았는데 괜찮나요?", jp: "予約していませんが大丈夫ですか", kana: "よやくしていませんが だいじょうぶですか", pron: "요야쿠시테이마셍가 다이죠-부데스카" },
+{ ko: "금연석으로 부탁합니다", jp: "禁煙席をお願いします", kana: "きんえんせきを おねがいします", pron: "킨엔세키오 오네가이시마스" },
+{ ko: "얼마나 기다려야 하나요?", jp: "どのくらい待ちますか", kana: "どのくらい まちますか", pron: "도노쿠라이 마치마스카" }
+]},
+{ id: "3-2", title: "메뉴 주문하기", icon: "🍣", enemy: "셰프", phrases: [
+{ ko: "한국어 메뉴판 있나요?", jp: "韓国語のメニューはありますか", kana: "かんこくごの メニューは ありますか", pron: "칸코쿠고노 메뉴-와 아리마스카" },
+{ ko: "추천 메뉴가 무엇인가요?", jp: "おすすめは何ですか", kana: "おすすめは なんですか", pron: "오스스메와 난데스카" },
+{ ko: "이거 하나랑 생맥주 두 잔 주세요", jp: "これ一つと生ビール二つください", kana: "これひとつと なまビール ふたつ ください", pron: "코레 히토츠토 나마비-루 후타츠 쿠다사이" },
+{ ko: "주문할게요!", jp: "注文お願いします", kana: "ちゅうもん おねがいします", pron: "츄-몬 오네가이시마스" }
+]},
+{ id: "3-3", title: "식재료·취향 요청", icon: "🥢", enemy: "주방장", phrases: [
+{ ko: "고수는 빼 주세요", jp: "パクチーは抜いてください", kana: "パクチーは ぬいてください", pron: "파쿠치-와 누이테 쿠다사이" },
+{ ko: "덜 맵게 해 주세요", jp: "辛さ控えめでお願いします", kana: "からさ ひかえめで おねがいします", pron: "카라사 히카에메데 오네가이시마스" },
+{ ko: "물 좀 더 주세요", jp: "お水をおかわりください", kana: "おみずを おかわり ください", pron: "오미즈오 오카와리 쿠다사이" },
+{ ko: "앞접시 좀 주세요", jp: "取り皿をください", kana: "とりざらを ください", pron: "토리자라오 쿠다사이" }
+]},
+{ id: "3-4", title: "카페 음료 주문", icon: "☕", enemy: "바리스타", phrases: [
+{ ko: "아이스 아메리카노 톨 사이즈 주세요", jp: "アイスアメリカーノのトールください", kana: "アイスアメリカーノの トール ください", pron: "아이스 아메리카-노노 토-루 쿠다사이" },
+{ ko: "매장에서 먹고 갈게요", jp: "店内で飲みます", kana: "てんないで のみます", pron: "텐나이데 노미마스" },
+{ ko: "테이크아웃 할게요", jp: "テイクアウトでお願いします", kana: "テイクアウトで おねがいします", pron: "테이쿠아우토데 오네가이시마스" },
+{ ko: "와이파이 비밀번호가 뭔가요?", jp: "Wi-Fiのパスワードは何ですか", kana: "ワイファイの パスワードは なんですか", pron: "와이파이노 파스와-도와 난데스카" }
+]},
+{ id: "3-5", title: "맛 표현과 칭찬", icon: "😋", enemy: "맛집 사장님", phrases: [
+{ ko: "정말 맛있어요!", jp: "すごく美味しいです", kana: "すごく おいしいです", pron: "스고쿠 오이시이데스" },
+{ ko: "배불러요, 잘 먹었습니다", jp: "お腹いっぱいです、ごちそうさまでした", kana: "おなか いっぱいです、ごちそうさまでした", pron: "오나카 잇파이데스, 고치소-사마데시타" },
+{ ko: "면 추가할 수 있나요?", jp: "替え玉できますか", kana: "かえだま できますか", pron: "카에다마 데키마스카" },
+{ ko: "화장실은 어디인가요?", jp: "お手洗いはどこですか", kana: "おてあらいは どこですか", pron: "오테아라이와 도코데스카" }
+]},
+{ id: "3-6", title: "계산과 더치페이", icon: "💴", enemy: "카운터 직원", phrases: [
+{ ko: "계산 부탁합니다", jp: "お会計お願いします", kana: "おかいけい おねがいします", pron: "오카이케이 오네가이시마스" },
+{ ko: "따로따로 계산해 주세요", jp: "別々でお願いします", kana: "べつべつで おねがいします", pron: "베츠베츠데 오네가이시마스" },
+{ ko: "한꺼번에 계산할게요", jp: "まとめて払います", kana: "まとめて はらいます", pron: "마토메테 하라이마스" },
+{ ko: "자리에서 계산하나요?", jp: "テーブルで会計ですか", kana: "テーブルで かいけいですか", pron: "테-부루데 카이케이데스카" }
+]}
+]
+},
+{
+id: 3,
+partName: "Part 4. 호텔·체크인",
+shortName: "🏨 호텔·숙박",
+bgGradient: "linear-gradient(180deg, #ddd6fe 0%, #c4b5fd 100%)",
+stages: [
+{ id: "4-1", title: "프론트 체크인", icon: "🛎️", enemy: "호텔리어", phrases: [
+{ ko: "체크인 부탁합니다", jp: "チェックインをお願いします", kana: "チェックインを おねがいします", pron: "첵쿠인오 오네가이시마스" },
+{ ko: "김민수 이름으로 예약했습니다", jp: "キム・ミンスで予約しています", kana: "キム・ミンスで よやくしています", pron: "키무 민스데 요야쿠시테이마스" },
+{ ko: "조식은 몇 시부터인가요?", jp: "朝食は何時からですか", kana: "ちょうしょくは なんじからですか", pron: "쵸-쇼쿠와 난지카라데스카" },
+{ ko: "체크아웃은 몇 시인가요?", jp: "チェックアウトは何時ですか", kana: "チェックアウトは なんじですか", pron: "첵쿠아우토와 난지데스카" }
+]},
+{ id: "4-2", title: "짐 보관 서비스", icon: "🧳", enemy: "벨보이", phrases: [
+{ ko: "체크인 전인데 짐 좀 맡길 수 있나요?", jp: "チェックイン前ですが荷物を預けられますか", kana: "チェックイン まえですが にもつを あずけられますか", pron: "첵쿠인 마에데스가 니모츠오 아즈케라레마스카" },
+{ ko: "체크아웃 후에도 맡길 수 있나요?", jp: "チェックアウト後も預けられますか", kana: "チェックアウト ごも あずけられますか", pron: "첵쿠아우토 고모 아즈케라레마스카" },
+{ ko: "저녁 7시쯤 찾으러 올게요", jp: "夜7時ごろ取りに来ます", kana: "よる しちじごろ とりに きます", pron: "요루 시치지코로 토리니 키마스" },
+{ ko: "짐 보관증 여기 있습니다", jp: "預かり証はこちらです", kana: "あずかりしょうは こちらです", pron: "아즈카리쇼-와 코치라데스" }
+]},
+{ id: "4-3", title: "객실 용품 요청", icon: "🛁", enemy: "하우스키핑", phrases: [
+{ ko: "수건 좀 더 가져다주시겠어요?", jp: "タオルをもっといただけますか", kana: "タオルを もっと いただけますか", pron: "타오루오 못토 이타다케마스카" },
+{ ko: "생수 두 병 부탁드립니다", jp: "ミネラルウォーターを2本お願いします", kana: "ミネラルウォーターを にほん おねがいします", pron: "미네라루워-타-오 니혼 오네가이시마스" },
+{ ko: "객실 청소는 안 해 주셔도 돼요", jp: "部屋の掃除は不要です", kana: "へやの そうじは ふようです", pron: "헤야노 소-지와 후요-데스" },
+{ ko: "변압기 빌릴 수 있나요?", jp: "変圧器を借りられますか", kana: "へんあつきを かりられますか", pron: "헨아츠키오 카리라레마스카" }
+]},
+{ id: "4-4", title: "객실 트러블 해결", icon: "🔧", enemy: "시설 관리자", phrases: [
+{ ko: "에어컨이 작동하지 않아요", jp: "エアコンが動きません", kana: "エアコンが うごきません", pron: "에아콘가 우고키마센" },
+{ ko: "뜨거운 물이 안 나와요", jp: "お湯が出ません", kana: "おゆが でません", pron: "오유가 데마센" },
+{ ko: "방 키를 안에 두고 문이 잠겼어요", jp: "部屋に鍵を置いたままロックされました", kana: "へやに かぎを おいたまま ロックされました", pron: "헤야니 카기오 오이타마마 록쿠사레마시타" },
+{ ko: "방을 바꿀 수 있을까요?", jp: "部屋を変えてもらえますか", kana: "へやを かえて もらえますか", pron: "헤야오 카에테 모라에마스카" }
+]},
+{ id: "4-5", title: "온천·료칸 이용", icon: "♨️", enemy: "료칸 여주인", phrases: [
+{ ko: "대욕장은 몇 시까지인가요?", jp: "大浴場は何時までですか", kana: "だいよくじょうは なんじまでですか", pron: "다이요쿠죠-와 난지마데데스카" },
+{ ko: "전세탕 예약하고 싶어요", jp: "貸切風呂を予約したいです", kana: "かしきりぶろを よやくしたいです", pron: "카시키리부로오 요야쿠시타이데스" },
+{ ko: "유카타 사이즈를 바꾸고 싶어요", jp: "浴衣のサイズを変えたいです", kana: "ゆかたの サイズを かえたいです", pron: "유카타노 사이즈오 카에타이데스" },
+{ ko: "저녁 식사 시간은 몇 시인가요?", jp: "夕食の時間は何時ですか", kana: "ゆうしょくの じかんは なんじですか", pron: "유-쇼쿠노 지칸와 난지데스카" }
+]},
+{ id: "4-6", title: "체크아웃·배웅", icon: "👋", enemy: "지배인", phrases: [
+{ ko: "체크아웃 부탁합니다", jp: "チェックアウトお願いします", kana: "チェックアウト おねがいします", pron: "첵쿠아우토 오네가이시마스" },
+{ ko: "택시 한 대 불러 주시겠어요?", jp: "タクシーを一台呼んでいただけますか", kana: "タクシーを いちだい よんで いただけますか", pron: "타쿠시-오 이치다이 욘데 이타다케마스카" },
+{ ko: "숙박세는 따로 내나요?", jp: "宿泊税は別に払いますか", kana: "しゅくはくぜいは べつに はらいますか", pron: "슈쿠하쿠제이와 베츠니 하라이마스카" },
+{ ko: "덕분에 편히 쉬었습니다", jp: "おかげさまでゆっくり休めました", kana: "おかげさまで ゆっくり やすめました", pron: "오카게사마데 윳쿠리 야스메마시타" }
+]}
+]
+},
+{
+id: 4,
+partName: "Part 5. 관광·긴급상황",
+shortName: "🗼 관광·긴급",
+bgGradient: "linear-gradient(180deg, #bbf7d0 0%, #86efac 100%)",
+stages: [
+{ id: "5-1", title: "관광지 티켓·입장", icon: "🏯", enemy: "매표소 직원", phrases: [
+{ ko: "어른 두 명 입장권 주세요", jp: "大人二枚の入場券をください", kana: "おとな にまいの にゅうじょうけんを ください", pron: "오토나 니마이노 뉴-죠-켄오 쿠다사이" },
+{ ko: "재입장이 가능한가요?", jp: "再入場できますか", kana: "さいにゅうじょう できますか", pron: "사이뉴-죠- 데키마스카" },
+{ ko: "몇 시에 문을 닫나요?", jp: "何時に閉まりますか", kana: "なんじに しまりますか", pron: "난지니 시마리마스카" },
+{ ko: "한국어 가이드북 있나요?", jp: "韓国語のパンフレットはありますか", kana: "かんこくごの パンフレットは ありますか", pron: "칸코쿠고노 판후렛토와 아리마스카" }
+]},
+{ id: "5-2", title: "사진 촬영 부탁하기", icon: "📸", enemy: "친절한 현지인", phrases: [
+{ ko: "사진 좀 찍어 주시겠어요?", jp: "写真を撮っていただけますか", kana: "しゃしんを とって いただけますか", pron: "샤신오 톳테 이타다케마스카" },
+{ ko: "이 버튼만 누르시면 돼요", jp: "このボタンを押すだけです", kana: "このボタンを おすだけです", pron: "코노 보탄오 오스다케데스" },
+{ ko: "세로로 한 장 더 부탁드려요", jp: "縦でもう一枚お願いします", kana: "たてで もういちまい おねがいします", pron: "타테데 모- 이치마이 오네가이시마스" },
+{ ko: "제가 찍어 드릴까요?", jp: "お撮りしましょうか", kana: "おとり しましょうか", pron: "오토리 시마쇼-카" }
+]},
+{ id: "5-3", title: "길 잃었을 때 대처", icon: "🗺️", enemy: "파출소 경찰", phrases: [
+{ ko: "길을 잃어버렸어요", jp: "道に迷ってしまいました", kana: "みちに まよって しまいました", pron: "미치니 마욧테 시마이마시타" },
+{ ko: "이 지도의 장소로 가고 싶어요", jp: "この地図の場所に行きたいです", kana: "このちずの ばしょに いきたいです", pron: "코노 치즈노 바쇼니 이키타이데스" },
+{ ko: "걸어서 얼마나 걸리나요?", jp: "歩いてどのくらいかかりますか", kana: "あるいて どのくらい かかりますか", pron: "아루이테 도노쿠라이 카카리마스카" },
+{ ko: "근처에 지하철역이 있나요?", jp: "近くに地下鉄の駅はありますか", kana: "ちかくに ちかてつの えきは ありますか", pron: "치카쿠니 치카테츠노 에키와 아리마스카" }
+]},
+{ id: "5-4", title: "분실물·파출소 신고", icon: "🚓", enemy: "순경", phrases: [
+{ ko: "지갑을 잃어버렸어요", jp: "財布をなくしてしまいました", kana: "さいふを なくして しまいました", pron: "사이후오 나쿠시테 시마이마시타" },
+{ ko: "전철에 가방을 두고 내렸어요", jp: "電車に荷物を忘れました", kana: "でんしゃに にもつを わすれました", pron: "덴샤니 니모츠오 와스레마시타" },
+{ ko: "여권을 분실했습니다", jp: "パスポートを紛失しました", kana: "パスポートを ふんしつしました", pron: "파스포-토오 훈시츠시마시타" },
+{ ko: "분실물 센터는 어디인가요?", jp: "遺失物センターはどこですか", kana: "いしつぶつセンターは どこですか", pron: "이시츠부츠 센타-와 도코데스카" }
+]},
+{ id: "5-5", title: "약국·병원 응급상황", icon: "🏥", enemy: "의사 선생님", phrases: [
+{ ko: "배가 아프고 열이 나요", jp: "お腹が痛くて熱があります", kana: "おなかが いたくて ねつが あります", pron: "오나카가 이타쿠테 네츠가 아리마스" },
+{ ko: "감기약 주세요", jp: "風邪薬をください", kana: "かぜぐすりを ください", pron: "카제구스리오 쿠다사이" },
+{ ko: "구급차를 불러 주세요", jp: "救急車を呼んでください", kana: "きゅうきゅうしゃを よんでください", pron: "큐-큐-샤오 욘데 쿠다사이" },
+{ ko: "한국어가 가능한 병원이 있나요?", jp: "韓国語が通じる病院はありますか", kana: "かんこくごが つうじる びょういんは ありますか", pron: "칸코쿠고가 츠-지루 뵤-인와 아리마스카" }
+]},
+{ id: "5-6", title: "여행 마스터 최종관문", icon: "👑", enemy: "여행 마스터 용", phrases: [
+{ ko: "일본 여행 정말 즐거웠습니다", jp: "日本旅行はとても楽しかったです", kana: "にほんりょこうは とても たのしかったです", pron: "니혼료코-와 토테모 타노시캇타데스" },
+{ ko: "다음에 또 오고 싶어요", jp: "また今度来たいです", kana: "また こんど きたいです", pron: "마타 콘도 키타이데스" },
+{ ko: "친절하게 대해 주셔서 감사합니다", jp: "親切にしてくださりありがとうございます", kana: "しんせつに してくださり ありがとうございます", pron: "신세츠니 시테쿠다사리 아리가토- 고자이마스" },
+{ ko: "조심해서 가세요!", jp: "気をつけて帰ってください", kana: "きをつけて かえってください", pron: "키오 츠케테 카엣테 쿠다사이" }
+]}
+]
+}
+];
+// ==========================================
+// 2. 펫(동료) 데이터
+// ==========================================
+const PET_CATALOG = [
+{ id: "fox", name: "여우요원 키츠네", icon: "🦊", rarity: "N", baseBonus: 5, desc: "코인 획득 +5%" },
+{ id: "cat", name: "마네키네코 냥이", icon: "🐱", rarity: "R", baseBonus: 10, desc: "코인 획득 +10%" },
+{ id: "shiba", name: "시바견 탐험대장", icon: "🐶", rarity: "R", baseBonus: 12, desc: "코인 획득 +12%" },
+{ id: "tanuki", name: "너구리 역장님", icon: "🦝", rarity: "SR", baseBonus: 18, desc: "코인 획득 +18%" },
+{ id: "crane", name: "황금 종이학", icon: "🦢", rarity: "SR", baseBonus: 20, desc: "코인 획득 +20%" },
+{ id: "dragon", name: "후지산 수호룡", icon: "🐉", rarity: "SSR", baseBonus: 30, desc: "코인 획득 +30%" }
+];
+// ==========================================
+// 3. 상태 관리 (localStorage 영구 저장)
+// ==========================================
+const STORAGE_KEY = "jp_travel_kingdom_save_v1";
+const DEFAULT_STATE = {
+coins: 400,
+gems: 30,
+selectedWorld: 0,
+equippedPet: "fox",
+stars: {}, // { "1-1": 3, "1-2": 2 ... }
+pets: {
+fox: { owned: true, level: 1, shards: 0 }
+}
+};
+let state = loadState();
+function loadState() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+const parsed = JSON.parse(raw);
+return {
+...DEFAULT_STATE,
+...parsed,
+stars: parsed.stars || {},
+pets: { ...DEFAULT_STATE.pets, ...(parsed.pets || {}) }
+};
+} catch (e) {
+return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+}
+function saveState() {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+updateHeaderUI();
+}
+function showToast(msg) {
+const el = document.getElementById("toast");
+el.textContent = msg;
+el.style.display = "block";
+clearTimeout(window._toastTimer);
+window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2200);
+}
+// ==========================================
+// 4. Web Speech API (여성 원어민 일본어 발음)
+// ==========================================
+let preferredJaFemaleVoice = null;
+function initVoices() {
+if (!("speechSynthesis" in window)) return;
+const voices = window.speechSynthesis.getVoices();
+const jaVoices = voices.filter(v => v.lang.toLowerCase().includes("ja"));
+if (jaVoices.length > 0) {
+// 여성 원어민 음색 우선 선택 (Kyoko, Nanami, Haruka, O-Ren, Google 일본어 등)
+const femaleKeywords = ["kyoko", "nanami", "haruka", "ayumi", "sayaka", "o-ren", "female", "google 日本語"];
+preferredJaFemaleVoice =
+jaVoices.find(v => femaleKeywords.some(k => v.name.toLowerCase().includes(k))) ||
+jaVoices[0];
+}
+}
+if ("speechSynthesis" in window) {
+initVoices();
+window.speechSynthesis.onvoiceschanged = initVoices;
+}
+function speakJapanese(text, e) {
+if (e) e.stopPropagation();
+if (!("speechSynthesis" in window)) {
+showToast("이 브라우저는 음성 합성을 지원하지 않습니다.");
+return;
+}
+window.speechSynthesis.cancel();
+const utter = new SpeechSynthesisUtterance(text);
+utter.lang = "ja-JP";
+if (!preferredJaFemaleVoice) initVoices();
+if (preferredJaFemaleVoice) utter.voice = preferredJaFemaleVoice;
+utter.rate = 0.92; // 학습에 적합한 또렷한 속도
+utter.pitch = 1.12; // 여성 톤 보정
+window.speechSynthesis.speak(utter);
+}
+// ==========================================
+// 5. 헤더 & 월드맵 렌더링
+// ==========================================
+function getPetBonus(petId) {
+const meta = PET_CATALOG.find(p => p.id === petId) || PET_CATALOG[0];
+const pData = state.pets[petId] || { level: 1 };
+return meta.baseBonus + (pData.level - 1) * 3;
+}
+function updateHeaderUI() {
+document.getElementById("hdr-coins").textContent = state.coins.toLocaleString();
+document.getElementById("hdr-gems").textContent = state.gems.toLocaleString();
+const petMeta = PET_CATALOG.find(p => p.id === state.equippedPet) || PET_CATALOG[0];
+const petData = state.pets[petMeta.id] || { level: 1 };
+const bonus = getPetBonus(petMeta.id);
+document.getElementById("hdr-pet-icon").textContent = petMeta.icon;
+document.getElementById("hdr-pet-name").textContent = petMeta.name;
+document.getElementById("hdr-pet-lv").textContent = `Lv.${petData.level} · 코인 +${bonus}%`;
+}
+function getAllStagesFlat() {
+const list = [];
+WORLDS.forEach(w => w.stages.forEach(s => list.push({ ...s, worldId: w.id })));
+return list;
+}
+function isStageUnlocked(stageId) {
+const flat = getAllStagesFlat();
+const idx = flat.findIndex(s => s.id === stageId);
+if (idx <= 0) return true;
+const prevId = flat[idx - 1].id;
+return (state.stars[prevId] || 0) >= 1;
+}
+function renderHome() {
+// 전체 별 진행도
+const flat = getAllStagesFlat();
+const maxStars = flat.length * 3;
+const earnedStars = Object.values(state.stars).reduce((a, b) => a + b, 0);
+const pct = Math.round((earnedStars / maxStars) * 100);
+document.getElementById("total-star-bar").style.width = `${pct}%`;
+document.getElementById("total-star-text").textContent = `⭐ ${earnedStars} / ${maxStars} 달성 (${pct}%)`;
+// 월드 탭
+const tabsEl = document.getElementById("world-tabs");
+tabsEl.innerHTML = "";
+WORLDS.forEach(w => {
+const btn = document.createElement("button");
+btn.className = "world-tab" + (state.selectedWorld === w.id ? " active" : "");
+btn.textContent = w.shortName;
+btn.onclick = () => {
+state.selectedWorld = w.id;
+saveState();
+renderHome();
+};
+tabsEl.appendChild(btn);
+});
+// 선택된 월드 스테이지 맵
+const world = WORLDS[state.selectedWorld];
+const board = document.getElementById("world-map-board");
+board.style.background = world.bgGradient;
+document.getElementById("world-title").textContent = world.partName;
+const wStars = world.stages.reduce((acc, s) => acc + (state.stars[s.id] || 0), 0);
+document.getElementById("world-star-count").textContent = `⭐ ${wStars} / ${world.stages.length * 3}`;
+const pathEl = document.getElementById("stage-path");
+pathEl.innerHTML = "";
+world.stages.forEach(st => {
+const stars = state.stars[st.id] || 0;
+const unlocked = isStageUnlocked(st.id);
+const isCurrent = unlocked && stars === 0;
+const row = document.createElement("div");
+row.className = "stage-row";
+const node = document.createElement("div");
+node.className = "stage-node" + (stars > 0 ? " cleared" : "") + (isCurrent ? " current" : "") + (!unlocked ? " locked" : "");
+const starStr = unlocked
+? "⭐".repeat(stars) + "☆".repeat(3 - stars)
+: "🔒 잠김";
+node.innerHTML = `<span class="stage-badge">${st.id}</span> <div class="stage-icon">${st.icon}</div> <div class="stage-title">${st.title}</div> <div class="stage-stars">${starStr}</div>`;
+node.onclick = () => {
+if (!unlocked) {
+showToast("이전 스테이지를 먼저 클리어하세요!");
+return;
+}
+startStageQuiz(world.id, st.id);
+};
+row.appendChild(node);
+pathEl.appendChild(row);
+});
+}
+// ==========================================
+// 6. 퀴즈 배틀 로직
+// ==========================================
+let quizSession = null;
+function getAllPhrasesPool() {
+const pool = [];
+WORLDS.forEach(w => w.stages.forEach(s => s.phrases.forEach(p => pool.push(p))));
+return pool;
+}
+function shuffle(arr) {
+const copy = [...arr];
+for (let i = copy.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[copy[i], copy[j]] = [copy[j], copy[i]];
+}
+return copy;
+}
+function startStageQuiz(worldId, stageId) {
+const world = WORLDS[worldId];
+const stage = world.stages.find(s => s.id === stageId);
+const questions = shuffle(stage.phrases);
+quizSession = {
+mode: "stage",
+stageId: stage.id,
+stageTitle: stage.title,
+enemyName: stage.enemy,
+enemyIcon: stage.icon,
+questions,
+index: 0,
+hearts: 3,
+wrongCount: 0,
+locked: false
+};
+openQuizScreen();
+}
+function startRandomReview() {
+const all = shuffle(getAllPhrasesPool()).slice(0, 5);
+quizSession = {
+mode: "random",
+stageId: "SPECIAL",
+stageTitle: "실전 랜덤 특훈",
+enemyName: "여행 보스",
+enemyIcon: "👹",
+questions: all,
+index: 0,
+hearts: 3,
+wrongCount: 0,
+locked: false
+};
+openQuizScreen();
+}
+function openQuizScreen() {
+document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+document.getElementById("screen-quiz").classList.add("active");
+document.getElementById("bottom-nav").style.display = "none";
+const petMeta = PET_CATALOG.find(p => p.id === state.equippedPet) || PET_CATALOG[0];
+const petData = state.pets[petMeta.id] || { level: 1 };
+document.getElementById("battle-pet-sprite").textContent = petMeta.icon;
+document.getElementById("battle-pet-tag").textContent = `Lv.${petData.level} ${petMeta.name.split(" ")[0]}`;
+document.getElementById("battle-enemy-sprite").textContent = quizSession.enemyIcon;
+document.getElementById("battle-enemy-tag").textContent = quizSession.enemyName;
+renderQuizQuestion();
+}
+function exitQuiz() {
+quizSession = null;
+document.getElementById("bottom-nav").style.display = "grid";
+switchTab("home");
+}
+function renderQuizQuestion() {
+const q = quizSession.questions[quizSession.index];
+const total = quizSession.questions.length;
+document.getElementById("q-step-label").textContent = `${quizSession.stageTitle} · ${quizSession.index + 1} / ${total}`;
+document.getElementById("quiz-progress-fill").style.width = `${(quizSession.index / total) * 100}%`;
+document.getElementById("quiz-hearts").textContent =
+"❤️".repeat(quizSession.hearts) + "🖤".repeat(3 - quizSession.hearts);
+document.getElementById("q-korean").textContent = `"${q.ko}"`;
+// 오답 3개 추출
+const pool = getAllPhrasesPool().filter(item => item.jp !== q.jp);
+const distractors = shuffle(pool).slice(0, 3);
+const choices = shuffle([q, ...distractors]);
+const listEl = document.getElementById("options-list");
+listEl.innerHTML = "";
+choices.forEach(choice => {
+const item = document.createElement("div");
+item.className = "option-item";
+item.innerHTML = `<div class="option-text"> <div class="jp-main font-jp">${choice.jp}</div> <div class="jp-sub">${choice.kana} (${choice.pron})</div> </div> <button class="btn-tts" title="원어민 발음 듣기">🔊</button>;
+const ttsBtn = item.querySelector(".btn-tts");
+ttsBtn.onclick = (e) => speakJapanese(choice.jp, e);
+item.onclick = () => handleAnswer(choice, q, item);
+listEl.appendChild(item);
+});
+}
+function handleAnswer(selected, correct, cardEl) {
+if (quizSession.locked) return;
+quizSession.locked = true;
+// 선택 시 일본어 원어민 발음 자동 재생
+speakJapanese(selected.jp);
+const playerEl = document.getElementById("player-fighter");
+const enemyEl = document.getElementById("enemy-fighter");
+if (selected.jp === correct.jp) {
+cardEl.classList.add("correct");
+playerEl.classList.add("attack-anim");
+setTimeout(() => enemyEl.classList.add("hurt-anim"), 150);
+setTimeout(() => {
+playerEl.classList.remove("attack-anim");
+enemyEl.classList.remove("hurt-anim");
+quizSession.index++;
+quizSession.locked = false;
+if (quizSession.index >= quizSession.questions.length) {
+finishQuiz(true);
+} else {
+renderQuizQuestion();
+}
+}, 950);
+} else {
+cardEl.classList.add("wrong");
+quizSession.wrongCount++;
+quizSession.hearts = Math.max(0, quizSession.hearts - 1);
+document.getElementById("quiz-hearts").textContent =
+"❤️".repeat(quizSession.hearts) + "🖤".repeat(3 - quizSession.hearts);
+enemyEl.classList.add("attack-anim");
+setTimeout(() => playerEl.classList.add("hurt-anim"), 150);
+// 정답 하이라이트
+document.querySelectorAll(".option-item").forEach(el => {
+if (el.querySelector(".jp-main").textContent === correct.jp) {
+el.classList.add("correct");
+}
+});
+setTimeout(() => {
+enemyEl.classList.remove("attack-anim");
+playerEl.classList.remove("hurt-anim");
+quizSession.locked = false;
+if (quizSession.hearts <= 0) {
+finishQuiz(false);
+} else {
+quizSession.index++;
+if (quizSession.index >= quizSession.questions.length) {
+finishQuiz(true);
+} else {
+renderQuizQuestion();
+}
+}
+}, 1250);
+}
+}
+function finishQuiz(isVictory) {
+document.getElementById("quiz-progress-fill").style.width = "100%";
+if (!isVictory) {
+openModal(<div style="font-size:52px; margin-bottom:6px;">💦</div> <div class="modal-title">아쉬운 패배!</div> <p style="font-size:13px; color:var(--text-muted); line-height:1.5;"> 하트가 모두 소진되었습니다.<br>스피커 버튼으로 발음을 들으며 다시 도전해 보세요! </p> <div style="margin-top:16px; display:flex; gap:8px;"> <button class="btn-game btn-orange" style="flex:1" onclick="closeModal(); exitQuiz();">월드맵으로</button> </div>);
+return;
+}
+// 별 계산 (틀린 횟수 0회 -> 3별, 1회 -> 2별, 2회 이상 -> 1별)
+const starsEarned = quizSession.wrongCount === 0 ? 3 : (quizSession.wrongCount === 1 ? 2 : 1);
+const bonusPct = getPetBonus(state.equippedPet);
+let baseCoins = quizSession.mode === "random" ? 150 : 100 + starsEarned * 30;
+const totalCoins = Math.round(baseCoins * (1 + bonusPct / 100));
+let gemsEarned = 0;
+if (quizSession.mode === "stage") {
+const prevStars = state.stars[quizSession.stageId] || 0;
+if (starsEarned > prevStars) {
+gemsEarned = (starsEarned - prevStars) * 5;
+state.stars[quizSession.stageId] = starsEarned;
+} else {
+gemsEarned = 2; // 반복 클리어 소량 젬
+}
+} else {
+gemsEarned = 5;
+}
+state.coins += totalCoins;
+state.gems += gemsEarned;
+saveState();
+openModal(`<div style="font-size:36px; letter-spacing:4px; margin-bottom:4px;"> ${"⭐".repeat(starsEarned)}${"☆".repeat(3 - starsEarned)} </div> <div class="modal-title">스테이지 클리어!</div> <p style="font-size:12.5px; color:var(--text-muted);"> 파트너 펫 보너스 <b>+${bonusPct}%</b>가 적용되었습니다! </p> <div class="reward-row"> <div class="reward-chip">🪙 +${totalCoins}</div> <div class="reward-chip">💎 +${gemsEarned}</div> </div> <button class="btn-game btn-green" style="width:100%;" onclick="closeModal(); exitQuiz();">보상 받기 & 맵으로</button>);
+}
+// ==========================================
+// 7. 펫 가챠 & 성장 시스템
+// ==========================================
+function pullGacha(type) {
+if (type === "coin") {
+if (state.coins < 200) {
+showToast("코인이 부족합니다! (200 코인 필요)");
+return;
+}
+state.coins -= 200;
+} else {
+if (state.gems < 15) {
+showToast("젬이 부족합니다! (15 젬 필요)");
+return;
+}
+state.gems -= 15;
+}
+// 확률 테이블
+const r = Math.random() * 100;
+let targetRarity = "N";
+if (type === "coin") {
+if (r < 4) targetRarity = "SSR";
+else if (r < 18) targetRarity = "SR";
+else if (r < 55) targetRarity = "R";
+else targetRarity = "N";
+} else {
+if (r < 15) targetRarity = "SSR";
+else if (r < 48) targetRarity = "SR";
+else targetRarity = "R";
+}
+const candidates = PET_CATALOG.filter(p => p.rarity === targetRarity);
+const picked = candidates[Math.floor(Math.random() * candidates.length)];
+const isNew = !state.pets[picked.id]?.owned;
+if (isNew) {
+state.pets[picked.id] = { owned: true, level: 1, shards: 0 };
+} else {
+state.pets[picked.id].shards += 1;
+}
+saveState();
+renderPets();
+openModal(`<span class="rarity-badge rarity-${picked.rarity}" style="position:static; font-size:12px;">${picked.rarity} 등급</span> <div style="font-size:68px; margin:10px 0;">${picked.icon}</div> <div class="modal-title">${picked.name}</div> <p style="font-size:13px; color:var(--secondary-dark); font-weight:700; margin-bottom:8px;"> ${isNew ? "🎉 새로운 여행 파트너 합류!" : "✨ 중복 획득! 성장 조각 +1개 획득"} </p> <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">기본 효과: ${picked.desc}</p> <button class="btn-game btn-orange" style="width:100%;" onclick="closeModal()">확인</button>);
+}
+function equipPet(petId) {
+state.equippedPet = petId;
+saveState();
+renderPets();
+showToast("대표 파트너 펫이 변경되었습니다!");
+}
+function levelUpPet(petId) {
+const pData = state.pets[petId];
+if (!pData || !pData.owned) return;
+const costCoins = pData.level * 150;
+const needShards = 1;
+if (pData.shards < needShards && state.coins < costCoins * 2) {
+showToast(`조각 1개 또는 코인 ${costCoins * 2}개가 필요합니다.`);
+return;
+}
+if (pData.shards >= needShards) {
+if (state.coins < costCoins) {
+showToast(`강화 비용 ${costCoins} 코인이 부족합니다!`);
+return;
+}
+state.coins -= costCoins;
+pData.shards -= needShards;
+} else {
+// 조각 대신 코인 2배로 대체 강화 허용
+state.coins -= costCoins * 2;
+}
+pData.level += 1;
+saveState();
+renderPets();
+showToast(`🎊 레벨 업! Lv.${pData.level} 달성!`);
+}
+function renderPets() {
+const grid = document.getElementById("pet-grid");
+grid.innerHTML = "";
+PET_CATALOG.forEach(pet => {
+const pData = state.pets[pet.id];
+const owned = pData && pData.owned;
+const isEquipped = state.equippedPet === pet.id;
+const bonus = getPetBonus(pet.id);
+const lvCost = owned ? pData.level * 150 : 0;
+const card = document.createElement("div");
+card.className = "pet-card" + (isEquipped ? " equipped" : "") + (!owned ? " unowned" : "");
+card.innerHTML = `<span class="rarity-badge rarity-${pet.rarity}">${pet.rarity}</span> ${owned ? `<span style="position:absolute; top:8px; right:8px; font-size:11px; font-weight:900; color:var(--primary-dark);">Lv.{pData.level}</span>` : ""}
+<div class="pet-avatar">${pet.icon}</div>
+<div class="pet-title">${pet.name}</div>
+<div class="pet-skill">${owned ? `코인 보너스 +${bonus}% (조각 ${pData.shards}개)` : pet.desc}</div>
+<div class="pet-actions">
+${owned ? `
+<button class="pet-btn-sm" style="background:{isEquipped ? '#94a3b8' : '#0ea5e9'}" {isEquipped ? 'disabled' : ''} onclick="equipPet('{pet.id}')">
+{isEquipped ? '장착중' : '장착'}
+</button>
+<button class="pet-btn-sm" style="background:#22c55e" onclick="levelUpPet('${pet.id}')">
+강화 (🪙{pData.shards > 0 ? lvCost : lvCost * 2})
+</button>
+:<div style="width:100%; font-size:11px; color:var(--text-muted); font-weight:700;">미보유 (뽑기로 획득)</div>} </div> ;
+grid.appendChild(card);
+});
+}
+// ==========================================
+// 8. 자주 쓰는 상황 바로가기 & 회화 수첩
+// ==========================================
+let selectedBookWorld = 0;
+function openQuickModal(worldId) {
+const world = WORLDS[worldId];
+// 각 파트의 대표 핵심 문장 6개 추출
+const highlights = world.stages.map(s => s.phrases[0]);
+const rowsHtml = highlights.map(p => `<div class="phrase-card" style="text-align:left; margin-bottom:8px;"> <div style="flex:1;"> <div class="phrase-ko">${p.ko}</div> <div class="jp-main font-jp">${p.jp}</div> <div class="jp-sub">${p.kana} · ${p.pron}</div> </div> <button class="btn-tts" onclick="speakJapanese('${p.jp.replace(/'/g, "\\'")}', event)">🔊</button> </div>).join("");
+openModal(`<div class="modal-title">${world.shortName} 핵심 회화</div> <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">스피커를 눌러 원어민 발음을 바로 들려주세요!</p> <div>${rowsHtml}</div> <div style="display:flex; gap:8px; margin-top:10px;"> <button class="btn-game btn-orange" style="flex:1" onclick="closeModal(); state.selectedWorld=${worldId}; switchTab('home');">이 파트 스테이지 가기</button> <button class="btn-game btn-blue" style="width:80px" onclick="closeModal()">닫기</button> </div>);
+}
+function renderBook() {
+const tabsEl = document.getElementById("book-tabs");
+tabsEl.innerHTML = "";
+WORLDS.forEach(w => {
+const btn = document.createElement("button");
+btn.className = "world-tab" + (selectedBookWorld === w.id ? " active" : "");
+btn.textContent = w.shortName;
+btn.onclick = () => {
+selectedBookWorld = w.id;
+renderBook();
+};
+tabsEl.appendChild(btn);
+});
+const listEl = document.getElementById("phrase-list");
+listEl.innerHTML = "";
+const world = WORLDS[selectedBookWorld];
+world.stages.forEach(st => {
+st.phrases.forEach(p => {
+const card = document.createElement("div");
+card.className = "phrase-card";
+card.innerHTML = `<div style="flex:1;"> <div class="phrase-ko">[${st.title}] ${p.ko}</div> <div class="jp-main font-jp">${p.jp}</div> <div class="jp-sub">${p.kana} (${p.pron})</div> </div> <button class="btn-tts" title="원어민 발음 듣기">🔊</button>`;
+card.querySelector(".btn-tts").onclick = (e) => speakJapanese(p.jp, e);
+listEl.appendChild(card);
+});
+});
+}
+// ==========================================
+// 9. 탭 전환 및 모달 제어
+// ==========================================
+function switchTab(tabName) {
+document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+document.getElementById(`screen-${tabName}`).classList.add("active");
+document.querySelectorAll(".nav-btn").forEach(b => {
+b.classList.toggle("active", b.dataset.tab === tabName);
+});
+if (tabName === "home") renderHome();
+if (tabName === "pets") renderPets();
+if (tabName === "book") renderBook();
+}
+function openModal(html) {
+document.getElementById("modal-content").innerHTML = html;
+document.getElementById("modal-overlay").classList.add("active");
+}
+function closeModal() {
+document.getElementById("modal-overlay").classList.remove("active");
+}
+// 초기 실행
+updateHeaderUI();
+renderHome();
+</script>
+</body>
+</html>
+
