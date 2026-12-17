@@ -2322,19 +2322,36 @@ function switchSummonTab(kind, btn) {
 
 function renderEquipSummary() {
   const rows = [
-    { label: '수호자', value: equippedChar(), sub: equippedChar() ? `Lv.${equippedChar().level} · 골드 +${goldPctOf('characters', equippedChar())}%` : '미장착', tab: 'characters' },
-    { label: '펫', value: equippedPet(), sub: equippedPet() ? `Lv.${equippedPet().level} · 골드 +${goldPctOf('pets', equippedPet())}%` : '미장착', tab: 'pets' },
-    { label: '무기', value: equippedWeapon(), sub: equippedWeapon() ? `Lv.${equippedWeapon().level} · 공격 +${weaponAtk(equippedWeapon())} · 골드 +${weaponGoldPct(equippedWeapon())}%` : '미장착', tab: 'weapons' },
-    { label: '유물', value: equippedArtifact(), sub: equippedArtifact() ? `Lv.${equippedArtifact().level} · 골드 +${artifactGoldPct(equippedArtifact())}% · 영혼석 +${artifactCrystal(equippedArtifact())}` : '미장착', tab: 'artifacts' },
-    { label: '칭호', value: equippedTitle(), sub: equippedTitle() ? `골드 +${titleGoldPct(equippedTitle())}%` : '미장착', tab: null },
-    { label: '스킨', value: equippedSkin(), sub: equippedSkin() ? '상단 HUD 아바타 반영' : '미장착', tab: null }
+    { label: '수호자', value: equippedChar(), sub: equippedChar() ? `Lv.${equippedChar().level} · 골드 +${goldPctOf('characters', equippedChar())}%` : '미장착', key: 'characters' },
+    { label: '펫', value: equippedPet(), sub: equippedPet() ? `Lv.${equippedPet().level} · 골드 +${goldPctOf('pets', equippedPet())}%` : '미장착', key: 'pets' },
+    { label: '무기', value: equippedWeapon(), sub: equippedWeapon() ? `Lv.${equippedWeapon().level} · 공격 +${weaponAtk(equippedWeapon())} · 골드 +${weaponGoldPct(equippedWeapon())}%` : '미장착', key: 'weapons' },
+    { label: '유물', value: equippedArtifact(), sub: equippedArtifact() ? `Lv.${equippedArtifact().level} · 골드 +${artifactGoldPct(equippedArtifact())}% · 영혼석 +${artifactCrystal(equippedArtifact())}` : '미장착', key: 'artifacts' },
+    { label: '칭호', value: equippedTitle(), sub: equippedTitle() ? `골드 +${titleGoldPct(equippedTitle())}%` : '미장착', key: 'titles' },
+    { label: '스킨', value: equippedSkin(), sub: equippedSkin() ? '상단 HUD 아바타 반영' : '미장착', key: 'skins' }
   ];
   $id('equip-summary').innerHTML = rows.map(rw => `
-    <div class="equip-slot">
+    <div class="equip-slot" style="cursor:pointer;" onclick="jumpToEquip('${rw.key}')">
       <div class="slot-label">${rw.label}</div>
       <div class="slot-value">${rw.value ? rw.value.name : '—'}<small>${rw.sub}</small></div>
+      <div style="font-size:10.5px; color:var(--gold-primary);">교체 ›</div>
     </div>
   `).join('');
+}
+
+function jumpToEquip(kind) {
+  const navs = document.querySelectorAll('.nav-btn');
+  if (kind === 'titles' || kind === 'skins') {
+    switchTab('shop', navs[2]);
+    const box = $id('shop-skins');
+    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  switchTab('summon', navs[1]);
+  const subs = document.querySelectorAll('#summon-tabs .sub-tab');
+  const order = { characters: 0, pets: 1, weapons: 2, artifacts: 3 };
+  if (order[kind] !== undefined && subs[order[kind]]) switchSummonTab(kind, subs[order[kind]]);
+  const grid = $id('summon-grid');
+  if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function summonCardHtml(kind, item, isEquipped) {
