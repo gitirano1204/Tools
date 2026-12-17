@@ -2876,7 +2876,7 @@ function renderBattleQuestion() {
     <div class="fighter-row">
       <div class="fighter-meta">
         <span class="nm">${b.stage.icon} ${b.stage.enemy}</span>
-        <span class="hp">${Math.max(0, Math.round(b.enemyHp))} / ${b.enemyMax}</span>
+        <span class="hp" id="enemy-hp-num">${Math.max(0, Math.round(b.enemyHp))} / ${b.enemyMax}</span>
       </div>
       <div class="hp-track"><div class="hp-fill enemy" id="enemy-hp-bar" style="width:${enemyPct}%"></div></div>
     </div>
@@ -2884,11 +2884,11 @@ function renderBattleQuestion() {
     <div class="fighter-row">
       <div class="fighter-meta">
         <span class="nm">🦊 ${b.charName}
-          ${b.shieldLeft > 0 ? '<span class="shield-badge">🛡 수호</span>' : ''}
+          ${b.shieldLeft > 0 ? '<span class="shield-badge" id="shield-badge">🛡 수호</span>' : ''}
           ${b.boost.goldBooster ? '<span class="shield-badge" style="color:#F5D77F; border-color:rgba(212,175,55,.5)">🕯 +50%</span>' : ''}
           ${b.boost.expBooster ? '<span class="shield-badge" style="color:#A7F3D0; border-color:rgba(52,211,153,.5)">🌿 +50%</span>' : ''}
         </span>
-        <span class="hp">${Math.max(0, Math.round(b.playerHp))} / ${b.playerMax}</span>
+        <span class="hp" id="player-hp-num">${Math.max(0, Math.round(b.playerHp))} / ${b.playerMax}</span>
       </div>
       <div class="hp-track"><div class="hp-fill player" id="player-hp-bar" style="width:${playerPct}%"></div></div>
     </div>
@@ -2910,7 +2910,7 @@ function renderBattleQuestion() {
     <div class="battle-feedback" id="battle-feedback"></div>
 
     <div class="battle-actions" id="battle-actions">
-      <button class="btn-outline" onclick="speakJapanese('${q.jp.replace(/\\/g, '')}')">🔊 듣기</button>
+      <button class="btn-outline" id="replay-btn" style="display:none;" onclick="replayQuestion()">🔊 다시 듣기</button>
       <button class="btn-gold" id="next-btn" style="display:none;" onclick="nextQuestion()">다음 문제</button>
     </div>
   `;
@@ -2974,12 +2974,28 @@ function chooseOption(choiceIdx) {
   const playerBar = $id('player-hp-bar');
   if (enemyBar) enemyBar.style.width = `${Math.max(0, (b.enemyHp / b.enemyMax) * 100)}%`;
   if (playerBar) playerBar.style.width = `${Math.max(0, (b.playerHp / b.playerMax) * 100)}%`;
+  const enemyNum = $id('enemy-hp-num');
+  if (enemyNum) enemyNum.textContent = `${Math.max(0, Math.round(b.enemyHp))} / ${b.enemyMax}`;
+  const playerNum = $id('player-hp-num');
+  if (playerNum) playerNum.textContent = `${Math.max(0, Math.round(b.playerHp))} / ${b.playerMax}`;
+  if (shieldUsed) {
+    const badge = $id('shield-badge');
+    if (badge) badge.remove();
+  }
 
   const nextBtn = $id('next-btn');
+  const replayBtn = $id('replay-btn');
   const isLast = b.qIndex >= b.questions.length - 1;
   const finished = b.enemyHp <= 0 || b.playerHp <= 0 || isLast;
+  if (replayBtn) replayBtn.style.display = 'inline-block';
   nextBtn.style.display = 'inline-block';
   nextBtn.textContent = finished ? '전투 결과' : '다음 문제';
+}
+
+function replayQuestion() {
+  if (!battle) return;
+  const q = battle.questions[battle.qIndex];
+  if (q) speakJapanese(q.jp);
 }
 
 function nextQuestion() {
