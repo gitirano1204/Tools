@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>동방 견문록 : 일본어 원정 RPG</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%A9%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+KR:wght@600;700&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -374,6 +375,7 @@
     font-size: 10px;
     color: var(--gold-primary);
     letter-spacing: 0.08em;
+    word-break: keep-all;
   }
 
   .chapter-name {
@@ -386,6 +388,8 @@
     display: flex;
     align-items: center;
     gap: 5px;
+    flex-shrink: 0;
+    white-space: nowrap;
     font-size: 13px;
     font-weight: 700;
     color: var(--gold-bright);
@@ -880,12 +884,17 @@
   .battle-head {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    gap: 8px;
   }
+  .battle-head > div:first-child { flex: 1; min-width: 0; }
+  .battle-head .btn-outline { flex-shrink: 0; white-space: nowrap; }
   .battle-stage-tag {
     font-family: 'Cinzel', serif;
     font-size: 10px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+    word-break: keep-all;
     color: var(--gold-primary);
   }
   .battle-stage-name {
@@ -981,13 +990,32 @@
     color: var(--text-main);
     cursor: pointer;
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     transition: all 0.15s ease;
   }
   .option-btn:active { transform: scale(0.99); }
+  .option-btn .opt-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
   .option-btn .opt-jp { font-size: 14px; font-weight: 700; line-height: 1.35; }
-  .option-btn .opt-pron { font-size: 10.5px; color: var(--gold-primary); }
+  .option-btn .opt-kana { font-size: 10.5px; font-weight: 500; color: var(--text-muted); margin-left: 5px; }
+  .option-btn .opt-pron { font-size: 11px; font-weight: 700; color: #7DD3FC; }
+  .opt-speak {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid var(--gold-border);
+    color: var(--gold-bright);
+    font-size: 13px;
+    user-select: none;
+  }
+  .opt-speak:active { transform: scale(0.94); }
   .option-btn.correct {
     border-color: #34D399;
     background: rgba(16, 185, 129, 0.14);
@@ -1268,6 +1296,153 @@
     padding: 14px 6px;
     line-height: 1.5;
   }
+
+  /* ================= PART 0 BEGINNER & PRONUNCIATION TOGGLE ================= */
+  .beginner-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 8px 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 8px;
+  }
+  .beginner-note {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7DD3FC;
+    line-height: 1.35;
+  }
+  .beginner-note small {
+    display: block;
+    font-weight: 600;
+    color: var(--text-sub);
+    font-size: 10px;
+    margin-top: 1px;
+  }
+  .pron-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #BAE6FD;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .pron-toggle-btn .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 6px #34D399;
+  }
+  .pron-toggle-btn.off {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: var(--text-muted);
+  }
+  .pron-toggle-btn.off .dot {
+    background: #64748B;
+    box-shadow: none;
+  }
+  body.pron-off .jp-pron { display: none !important; }
+
+  .chapter-card.beginner {
+    border-left-color: #38BDF8;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 0%, #111620 70%);
+  }
+  .chapter-card.beginner .chapter-tag { color: #7DD3FC; }
+
+  .phrase-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(9, 11, 16, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 8px;
+    padding: 9px 10px;
+  }
+  .phrase-card .pc-main { flex: 1; min-width: 0; }
+  .phrase-card .pc-ko { font-size: 11px; color: var(--text-sub); line-height: 1.35; }
+  .phrase-card .pc-jp { font-size: 14px; font-weight: 700; color: var(--text-main); line-height: 1.35; margin-top: 2px; }
+  .phrase-card .pc-kana { font-size: 10.5px; font-weight: 500; color: var(--text-muted); margin-left: 5px; }
+  .phrase-card .pc-pron { font-size: 11.5px; font-weight: 700; color: #7DD3FC; margin-top: 1px; }
+
+  .speak-btn {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid var(--gold-border);
+    color: var(--gold-bright);
+    font-size: 15px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .speak-btn:active { transform: scale(0.94); }
+
+  .fb-kana { font-size: 11px; font-weight: 500; color: var(--text-muted); margin-left: 5px; }
+  .fb-pron { font-size: 11.5px; font-weight: 700; color: #7DD3FC; margin-left: 6px; }
+
+  .review-box {
+    background: rgba(9, 11, 16, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 9px;
+    padding: 10px;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+  .review-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-primary);
+    margin-bottom: 6px;
+  }
+  .review-box .phrase-card { border-color: rgba(255, 255, 255, 0.07); padding: 7px 8px; margin-top: 6px; }
+  .review-box .phrase-card .pc-jp { font-size: 13px; }
+
+  .dex-chapter {
+    background: rgba(9, 11, 16, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .dex-chapter summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .dex-chapter summary::-webkit-details-marker { display: none; }
+  .dex-chapter summary::after { content: '▾'; color: var(--gold-primary); font-size: 12px; }
+  .dex-chapter[open] summary { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+  .dex-chapter[open] summary::after { content: '▴'; }
+  .dex-ch-name { flex: 1; }
+  .dex-ch-count { font-size: 10.5px; font-weight: 600; color: var(--gold-primary); }
+  .dex-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .dex-stage-title { font-size: 11px; font-weight: 700; color: var(--gold-bright); margin-top: 6px; }
+  .dex-stage-title:first-child { margin-top: 0; }
+
+  .battle-head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -1320,12 +1495,17 @@
           CHRONICLE OF NIPPON
         </div>
         <h1 class="banner-title">동방 여정 : 일본 실전 원정</h1>
-        <p class="banner-desc">구역별 회화 의뢰를 돌파해 코인을 파밍하고, 수호자와 무기를 각성시키십시오.</p>
+        <p class="banner-desc">히라가나도 모르는 왕초보라면 <b>Part 0</b>부터! 글자·인사·필수 한마디를 익히고 실전 회화 원정에 도전하세요.</p>
+
+        <div class="beginner-bar">
+          <span class="beginner-note">🔰 왕초보 도우미<small>일본어 아래에 한글 발음을 함께 보여줍니다</small></span>
+          <button type="button" class="pron-toggle-btn" aria-pressed="true" onclick="togglePron()"><span class="dot"></span><span class="pron-toggle-label">한글 발음 ON</span></button>
+        </div>
         
         <div class="progress-wrap">
           <div class="progress-header">
             <span class="label">원정 총 달성도</span>
-            <span class="value" id="total-stars">★ 0 / 90</span>
+            <span class="value" id="total-stars">★ 0 / 108</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="total-progress-bar" style="width: 2%;"></div>
@@ -1357,7 +1537,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2">
               <path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z"/>
             </svg>
-            원정 구역 (30 스테이지)
+            원정 구역 (36 스테이지)
           </div>
           <span class="section-hint">카드 터치 = 즉시 전투</span>
         </div>
@@ -1448,6 +1628,15 @@
 
       <div class="section-panel">
         <div class="section-head">
+          <div class="section-title">📖 회화 도감 · 문장 카드</div>
+          <span class="section-hint" id="phrase-codex-count">0문장</span>
+        </div>
+        <div id="phrase-codex-toggle" style="margin-bottom:8px;"></div>
+        <div id="phrase-codex" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div class="section-panel">
+        <div class="section-head">
           <div class="section-title">원정 기록 보관소 (세이브 안전장치)</div>
         </div>
         <p style="font-size: 12px; color: var(--text-sub); margin-bottom: 14px; line-height: 1.5;">
@@ -1507,7 +1696,10 @@
   <div class="drawer-sheet" onclick="event.stopPropagation()">
     <div class="drawer-head">
       <div class="drawer-title" id="modal-category-title">상황별 즉시 회화</div>
-      <button class="btn-outline" onclick="closeModal()">닫기</button>
+      <div class="battle-head-right">
+        <span id="phrase-modal-toggle"></span>
+        <button class="btn-outline" onclick="closeModal()">닫기</button>
+      </div>
     </div>
     <div id="modal-phrase-list"></div>
   </div>
@@ -1538,7 +1730,7 @@
    STEP 1: DATA SCHEMA & SAVE MIGRATION ENGINE (JAPANESE RPG EDITION)
    ========================================================================== */
 const SAVE_KEY = 'jp_chronicle_rpg_save';
-const CURRENT_SCHEMA_VERSION = 3;
+const CURRENT_SCHEMA_VERSION = 4;
 
 // 3단계 확장을 위한 전체 데이터 구조
 const DEFAULT_SAVE = {
@@ -1575,8 +1767,13 @@ const DEFAULT_SAVE = {
     expBooster: 0,
     errorShield: 0
   },
+  // 화면 표시 환경설정 (한글 발음 토글 기본 ON)
+  ui: {
+    showPron: true
+  },
   progress: {
     chapters: {
+      part0: { cleared: 0, total: 18 },
       part1: { cleared: 0, total: 18 },
       part2: { cleared: 0, total: 18 },
       part3: { cleared: 0, total: 18 },
@@ -1603,6 +1800,8 @@ function migrateSave(raw) {
   merged.collection = { ...base.collection, ...(parsed.collection || {}) };
   merged.inventory = { ...base.inventory, ...(parsed.inventory || {}) };
   merged.stats = { ...base.stats, ...(parsed.stats || {}) };
+  merged.ui = { ...base.ui, ...(parsed.ui || {}) };
+  if (typeof merged.ui.showPron !== 'boolean') merged.ui.showPron = true;
 
   const chapters = { ...base.progress.chapters, ...((parsed.progress && parsed.progress.chapters) || {}) };
   const stars = { ...((parsed.progress && parsed.progress.stars) || {}) };
@@ -1783,8 +1982,62 @@ const QUICK_ACTIONS = [
   }
 ];
 
-/* 5개 파트 × 6 스테이지 × 4문장 = 120문장 (3별 총 90) */
+/* Part 0: 왕초보 입문 6 스테이지 + 5개 파트 × 6 스테이지 × 4문장 (총 36 스테이지, 108별) */
 const CHAPTERS = [
+  {
+    id: 'part0', code: 'CHAPTER 0 · 왕초보 히라가나 & 기본 한마디', name: 'Part 0. 왕초보 입문 (히라가나·필수 단어)',
+    short: '🔰 왕초보 입문', enemy: '글자 수호신',
+    stages: [
+      { id: '0-1', title: '기본 모음 あいうえお', icon: '🔤', enemy: '모음 수호신', phrases: [
+        { ko: "'아'라고 읽는 글자", jp: 'あ', kana: 'あ', pron: '아' },
+        { ko: "'이'라고 읽는 글자", jp: 'い', kana: 'い', pron: '이' },
+        { ko: "'우'라고 읽는 글자", jp: 'う', kana: 'う', pron: '우' },
+        { ko: "'에'라고 읽는 글자", jp: 'え', kana: 'え', pron: '에' },
+        { ko: "'오'라고 읽는 글자", jp: 'お', kana: 'お', pron: '오' }
+      ]},
+      { id: '0-2', title: '가·사·타 행 기초 글자', icon: '🔰', enemy: '글자 수호신', phrases: [
+        { ko: "'카'라고 읽는 글자", jp: 'か', kana: 'か', pron: '카' },
+        { ko: "'키'라고 읽는 글자", jp: 'き', kana: 'き', pron: '키' },
+        { ko: "'쿠'라고 읽는 글자", jp: 'く', kana: 'く', pron: '쿠' },
+        { ko: "'사'라고 읽는 글자", jp: 'さ', kana: 'さ', pron: '사' },
+        { ko: "'시'라고 읽는 글자", jp: 'し', kana: 'し', pron: '시' },
+        { ko: "'스'라고 읽는 글자", jp: 'す', kana: 'す', pron: '스' },
+        { ko: "'타'라고 읽는 글자", jp: 'た', kana: 'た', pron: '타' },
+        { ko: "'치'라고 읽는 글자", jp: 'ち', kana: 'ち', pron: '치' },
+        { ko: "'츠'라고 읽는 글자", jp: 'つ', kana: 'つ', pron: '츠' }
+      ]},
+      { id: '0-3', title: '필수 인사 표현', icon: '🙇', enemy: '인사 요정', phrases: [
+        { ko: '고마워요 (감사합니다)', jp: 'ありがとう', kana: 'ありがとう', pron: '아리가토-' },
+        { ko: '죄송해요 · 실례합니다', jp: 'すみません', kana: 'すみません', pron: '스미마센' },
+        { ko: '안녕하세요 (낮 인사)', jp: 'こんにちは', kana: 'こんにちは', pron: '콘니치와' },
+        { ko: '좋은 아침이에요', jp: 'おはよう', kana: 'おはよう', pron: '오하요-' },
+        { ko: '안녕히 가세요 (작별 인사)', jp: 'さようなら', kana: 'さようなら', pron: '사요-나라' }
+      ]},
+      { id: '0-4', title: '필수 숫자·시간·가리키기', icon: '🔢', enemy: '숫자 도깨비', phrases: [
+        { ko: '숫자 1 (하나)', jp: 'いち', kana: 'いち', pron: '이치' },
+        { ko: '숫자 2 (둘)', jp: 'に', kana: 'に', pron: '니' },
+        { ko: '숫자 3 (셋)', jp: 'さん', kana: 'さん', pron: '산' },
+        { ko: '얼마예요?', jp: 'いくらですか', kana: 'いくらですか', pron: '이쿠라데스카' },
+        { ko: '여기 (이곳)', jp: 'ここ', kana: 'ここ', pron: '코코' },
+        { ko: '저기 (저곳)', jp: 'あそこ', kana: 'あそこ', pron: '아소코' },
+        { ko: '몇 시예요?', jp: 'なんじですか', kana: 'なんじですか', pron: '난지데스카' }
+      ]},
+      { id: '0-5', title: '왕초보 생존 한마디', icon: '🆘', enemy: '생존 수호신', phrases: [
+        { ko: '이거 주세요', jp: 'これをください', kana: 'これをください', pron: '코레오 쿠다사이' },
+        { ko: '화장실은 어디예요?', jp: 'トイレはどこですか', kana: 'トイレは どこですか', pron: '토이레와 도코데스카' },
+        { ko: '괜찮아요', jp: 'だいじょうぶです', kana: 'だいじょうぶです', pron: '다이죠-부데스' },
+        { ko: '모르겠어요', jp: 'わかりません', kana: 'わかりません', pron: '와카리마센' },
+        { ko: '물 주세요', jp: 'お水をください', kana: 'おみずを ください', pron: '오미즈오 쿠다사이' }
+      ]},
+      { id: '0-6', title: '자주 쓰는 필수 단어', icon: '📝', enemy: '단어 수호신', phrases: [
+        { ko: '물', jp: '水', kana: 'みず', pron: '미즈' },
+        { ko: '밥', jp: 'ご飯', kana: 'ごはん', pron: '고한' },
+        { ko: '친구', jp: '友達', kana: 'ともだち', pron: '토모다치' },
+        { ko: '선생님', jp: '先生', kana: 'せんせい', pron: '센세-' },
+        { ko: '역 (기차역)', jp: '駅', kana: 'えき', pron: '에키' }
+      ]}
+    ]
+  },
   {
     id: 'part1', code: 'CHAPTER I', name: 'Part 1. 공항·교통 돌파',
     short: '✈️ 공항·교통', enemy: '국경의 문지기',
@@ -2154,6 +2407,44 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('on'), 2100);
 }
 
+/* ------------------------------ 한글 발음 토글 (왕초보 도우미) ------------------------------ */
+function pronOn() {
+  return !(gameState && gameState.ui && gameState.ui.showPron === false);
+}
+function pronToggleHtml() {
+  const on = pronOn();
+  return `<button type="button" class="pron-toggle-btn ${on ? '' : 'off'}" aria-pressed="${on}" onclick="togglePron()"><span class="dot"></span><span class="pron-toggle-label">한글 발음 ${on ? 'ON' : 'OFF'}</span></button>`;
+}
+function syncPronUI() {
+  const on = pronOn();
+  document.body.classList.toggle('pron-off', !on);
+  document.querySelectorAll('.pron-toggle-btn').forEach(btn => {
+    btn.classList.toggle('off', !on);
+    btn.setAttribute('aria-pressed', String(on));
+    const lb = btn.querySelector('.pron-toggle-label');
+    if (lb) lb.textContent = `한글 발음 ${on ? 'ON' : 'OFF'}`;
+  });
+}
+function togglePron() {
+  if (!gameState.ui) gameState.ui = { showPron: true };
+  gameState.ui.showPron = !pronOn();
+  saveGameState();
+  syncPronUI();
+  toast(`한글 발음 표시 ${pronOn() ? 'ON' : 'OFF'}`);
+}
+function phraseCardHtml(p, speakAttr) {
+  const kana = p.kana && p.kana !== p.jp ? `<span class="pc-kana">${p.kana}</span>` : '';
+  return `
+    <div class="phrase-card">
+      <div class="pc-main">
+        <div class="pc-ko">${p.ko}</div>
+        <div class="pc-jp">${p.jp}${kana}</div>
+        <div class="pc-pron jp-pron">${p.pron}</div>
+      </div>
+      <span class="speak-btn" role="button" aria-label="발음 듣기" ${speakAttr}>🔊</span>
+    </div>`;
+}
+
 /* ------------------------------ HUD ------------------------------ */
 function renderHUD() {
   const { player } = gameState;
@@ -2201,7 +2492,15 @@ function isStageUnlocked(stageId) {
   const flat = flatStages();
   const idx = flat.findIndex(s => s.stage.id === stageId);
   if (idx <= 0) return true;
-  return stageStars(flat[idx - 1].stage.id) > 0;
+  if (stageStars(stageId) > 0) return true;
+  const prev = flat[idx - 1];
+  if (stageStars(prev.stage.id) > 0) return true;
+  // Part 0 신설 이전 세이브 호환: Part 1~5에 이미 진행 기록이 있으면 Part 0을 건너뛰고 이어서 플레이
+  if (flat[idx].chapterIdx >= 1 && prev.chapterIdx === 0) {
+    const hasLegacyProgress = CHAPTERS.slice(1).some(ch => ch.stages.some(st => stageStars(st.id) > 0));
+    if (hasLegacyProgress) return true;
+  }
+  return false;
 }
 function nextStageOfChapter(chapterIdx) {
   const ch = CHAPTERS[chapterIdx];
@@ -2226,7 +2525,7 @@ function renderChapters() {
     }).join('');
     return `
       <div>
-        <div class="chapter-card" onclick="enterChapter(${ci})">
+        <div class="chapter-card ${ch.id === 'part0' ? 'beginner' : ''}" onclick="enterChapter(${ci})">
           <div class="chapter-info">
             <span class="chapter-tag">${ch.code}</span>
             <span class="chapter-name">${ch.name}</span>
@@ -2256,12 +2555,14 @@ function openQuickAction(idx) {
   if (!action) return;
 
   $id('modal-category-title').textContent = `${action.label} · 즉시 발음`;
+  const toggleSlot = $id('phrase-modal-toggle');
+  if (toggleSlot) toggleSlot.innerHTML = pronToggleHtml();
   const container = $id('modal-phrase-list');
   container.innerHTML = action.phrases.map((p, pi) => `
     <div class="phrase-item" onclick="speakPhrase(${idx}, ${pi})">
       <div>
         <div class="phrase-jp">${p.jp}</div>
-        <div class="phrase-ro">${p.ro}</div>
+        <div class="phrase-ro jp-pron">${p.ro}</div>
         <div class="phrase-ko">${p.ko}</div>
       </div>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5D77F" stroke-width="2" style="flex-shrink:0;">
@@ -2272,6 +2573,7 @@ function openQuickAction(idx) {
   `).join('');
 
   $id('phrase-modal').classList.add('open');
+  syncPronUI();
   if (action.phrases[0]) speakJapanese(action.phrases[0].jp);
 }
 function speakPhrase(actionIdx, phraseIdx) {
@@ -2310,6 +2612,26 @@ function speakJapanese(text, event) {
     if (jaVoice) utter.voice = jaVoice;
     window.speechSynthesis.speak(utter);
   } catch (e) { /* TTS 미지원 환경 무시 */ }
+}
+function speakOption(event, choiceIdx) {
+  if (event && event.stopPropagation) event.stopPropagation();
+  if (!battle) return;
+  const q = battle.questions[battle.qIndex];
+  const c = q && q.choices[choiceIdx];
+  if (c) speakJapanese(c.jp);
+}
+function speakStagePhrase(event, phraseIdx) {
+  if (event && event.stopPropagation) event.stopPropagation();
+  if (!battle || !battle.stage) return;
+  const p = battle.stage.phrases[phraseIdx];
+  if (p) speakJapanese(p.jp);
+}
+function speakDexPhrase(event, chIdx, stIdx, pIdx) {
+  if (event && event.stopPropagation) event.stopPropagation();
+  const ch = CHAPTERS[chIdx];
+  const st = ch && ch.stages[stIdx];
+  const p = st && st.phrases[pIdx];
+  if (p) speakJapanese(p.jp);
 }
 
 /* ------------------------------ SUMMON TAB ------------------------------ */
@@ -2718,6 +3040,35 @@ function renderCodex() {
   $id('codex-log').innerHTML = gameState.stats.log.length
     ? gameState.stats.log.map(l => `· ${l}`).join('<br>')
     : '아직 기록이 없습니다. 첫 전투를 시작해 보세요.';
+
+  renderPhraseCodex();
+}
+
+/* ------------------------------ 회화 도감 (문장 카드) ------------------------------ */
+function renderPhraseCodex() {
+  const dex = $id('phrase-codex');
+  if (!dex) return;
+  const toggleSlot = $id('phrase-codex-toggle');
+  if (toggleSlot) toggleSlot.innerHTML = `<div style="display:flex; justify-content:flex-end;">${pronToggleHtml()}</div>`;
+
+  let totalPhrases = 0;
+  dex.innerHTML = CHAPTERS.map((ch, ci) => {
+    const count = ch.stages.reduce((a, st) => a + st.phrases.length, 0);
+    totalPhrases += count;
+    return `
+      <details class="dex-chapter" ${ci === 0 ? 'open' : ''}>
+        <summary><span class="dex-ch-name">${ch.short} ${ch.name}</span><span class="dex-ch-count">${count}문장</span></summary>
+        <div class="dex-body">
+          ${ch.stages.map((st, si) => `
+            <div class="dex-stage-title">${st.icon} ${st.id} ${st.title}</div>
+            ${st.phrases.map((p, pi) => phraseCardHtml(p, `onclick="speakDexPhrase(event, ${ci}, ${si}, ${pi})"`)).join('')}
+          `).join('')}
+        </div>
+      </details>`;
+  }).join('');
+
+  const cnt = $id('phrase-codex-count');
+  if (cnt) cnt.textContent = `${totalPhrases}문장`;
 }
 
 /* ------------------------------ BATTLE ENGINE ------------------------------ */
@@ -2744,9 +3095,17 @@ function openBattle(chapterIdx, stageId) {
   // 4문장 중 4문제 (셔플) + 오답 선택지 구성용 풀
   const pool = [];
   CHAPTERS.forEach(ch => ch.stages.forEach(st => st.phrases.forEach(p => pool.push(p))));
+  const chapterPool = [];
+  chapter.stages.forEach(st => st.phrases.forEach(p => chapterPool.push(p)));
 
   const questions = shuffle(stage.phrases).map(p => {
-    const distractors = shuffle(pool.filter(x => x.jp !== p.jp)).slice(0, 3);
+    // 같은 챕터 문장을 우선 오답으로 사용하고, 모자라면 전체 풀에서 보충
+    let distractors = shuffle(chapterPool.filter(x => x.jp !== p.jp)).slice(0, 3);
+    if (distractors.length < 3) {
+      const pickedJp = new Set(distractors.map(x => x.jp));
+      const extra = shuffle(pool.filter(x => x.jp !== p.jp && !pickedJp.has(x.jp)));
+      distractors = distractors.concat(extra.slice(0, 3 - distractors.length));
+    }
     return { ...p, choices: shuffle([p, ...distractors]) };
   });
 
@@ -2810,7 +3169,10 @@ function renderBattleSetup() {
         <div class="battle-stage-tag">${ch.code} · STAGE ${b.stage.id}</div>
         <div class="battle-stage-name">${b.stage.title}</div>
       </div>
-      <button class="btn-outline" onclick="closeBattle()">나가기</button>
+      <div class="battle-head-right">
+        ${pronToggleHtml()}
+        <button class="btn-outline" onclick="closeBattle()">나가기</button>
+      </div>
     </div>
 
     <div class="fighter-row">
@@ -2836,6 +3198,13 @@ function renderBattleSetup() {
       </div>
       <div style="display:flex; flex-direction:column; gap:6px;">${boosterToggleHtml()}</div>
     </div>
+
+    <details class="review-box" style="margin-bottom:0;" ${b.chapterIdx === 0 ? 'open' : ''}>
+      <summary class="review-title" style="cursor:pointer; list-style:none;">📖 이번 스테이지 문장 미리보기 (${b.stage.phrases.length}문장) · 눌러서 듣기</summary>
+      <div style="margin-top:6px; display:flex; flex-direction:column; gap:6px;">
+        ${b.stage.phrases.map((p, pi) => phraseCardHtml(p, `onclick="speakStagePhrase(event, ${pi})"`)).join('')}
+      </div>
+    </details>
 
     <div class="question-card">
       <div class="q-index">BATTLE BRIEFING</div>
@@ -2879,6 +3248,7 @@ function renderBattleQuestion() {
 
   const enemyPct = Math.max(0, (b.enemyHp / b.enemyMax) * 100);
   const playerPct = Math.max(0, (b.playerHp / b.playerMax) * 100);
+  const isKanaStage = CHAPTERS[b.chapterIdx].id === 'part0' && stageIndexInChapter(b.chapterIdx, b.stage.id) < 2;
 
   const sheet = $id('battle-sheet');
   sheet.innerHTML = `
@@ -2887,7 +3257,10 @@ function renderBattleQuestion() {
         <div class="battle-stage-tag">${CHAPTERS[b.chapterIdx].code} · ${b.stage.id}</div>
         <div class="battle-stage-name">${b.stage.title}</div>
       </div>
-      <button class="btn-outline" onclick="closeBattle()">나가기</button>
+      <div class="battle-head-right">
+        ${pronToggleHtml()}
+        <button class="btn-outline" onclick="closeBattle()">나가기</button>
+      </div>
     </div>
 
     <div class="fighter-row">
@@ -2913,14 +3286,17 @@ function renderBattleQuestion() {
     <div class="question-card" id="question-card">
       <div class="q-index">QUESTION ${b.qIndex + 1} / ${total}</div>
       <div class="q-prompt">${q.ko}</div>
-      <div class="q-hint">이 뜻에 맞는 일본어를 고르세요</div>
+      <div class="q-hint">${isKanaStage ? '한글 소리에 맞는 히라가나를 고르세요 · 🔊 버튼으로 발음을 들을 수 있어요' : '이 뜻에 맞는 일본어를 고르세요 · 🔊 버튼으로 발음을 들을 수 있어요'}</div>
     </div>
 
     <div class="options" id="options-list">
       ${q.choices.map((c, i) => `
         <button class="option-btn" onclick="chooseOption(${i})">
-          <span class="opt-jp">${c.jp}</span>
-          <span class="opt-pron">${c.pron}</span>
+          <span class="opt-body">
+            <span class="opt-jp">${c.jp}${c.kana && c.kana !== c.jp ? `<span class="opt-kana">${c.kana}</span>` : ''}</span>
+            <span class="opt-pron jp-pron">${c.pron}</span>
+          </span>
+          <span class="opt-speak" role="button" aria-label="발음 듣기" onclick="speakOption(event, ${i})">🔊</span>
         </button>`).join('')}
     </div>
 
@@ -2959,19 +3335,20 @@ function chooseOption(choiceIdx) {
 
   const fb = $id('battle-feedback');
   const shieldUsed = !isCorrect && b.shieldLeft > 0;
+  const ansHtml = `<div class="fb-jp">${q.jp}${q.kana && q.kana !== q.jp ? `<span class="fb-kana">${q.kana}</span>` : ''}<span class="fb-pron jp-pron">${q.pron}</span></div>`;
 
   if (isCorrect) {
     const dmg = Math.round(b.enemyMax * b.damageFrac);
     b.enemyHp = Math.max(0, b.enemyHp - dmg);
     floatDamage(`-${dmg}`);
     fb.className = 'battle-feedback show ok';
-    fb.innerHTML = `정답! <b>${b.stage.enemy}</b>에게 ${dmg} 피해를 입혔습니다.<div class="fb-jp">${q.jp} <span style="font-size:11px; color:var(--gold-primary);">${q.pron}</span></div>`;
+    fb.innerHTML = `정답! <b>${b.stage.enemy}</b>에게 ${dmg} 피해를 입혔습니다.${ansHtml}`;
     speakJapanese(q.jp);
   } else {
     if (shieldUsed) {
       b.shieldLeft = 0;
       fb.className = 'battle-feedback show ok';
-      fb.innerHTML = `오답이지만 🛡 수호의 부적이 피해를 막았습니다.<div class="fb-jp">${q.jp} <span style="font-size:11px; color:var(--gold-primary);">${q.pron}</span></div>`;
+      fb.innerHTML = `오답이지만 🛡 수호의 부적이 피해를 막았습니다.${ansHtml}`;
       floatDamage('SHIELD', true);
     } else {
       const dmg = 24 + b.chapterIdx * 3;
@@ -2982,7 +3359,7 @@ function chooseOption(choiceIdx) {
       card.classList.add('shake');
       setTimeout(() => card.classList.remove('shake'), 400);
       fb.className = 'battle-feedback show no';
-      fb.innerHTML = `오답! 반격으로 ${dmg} 피해를 받았습니다. 정답은 <div class="fb-jp">${q.jp} <span style="font-size:11px; color:var(--gold-primary);">${q.pron}</span></div>`;
+      fb.innerHTML = `오답! 반격으로 ${dmg} 피해를 받았습니다. 정답은${ansHtml}`;
       speakJapanese(q.jp);
     }
   }
@@ -3105,7 +3482,10 @@ function finishBattle() {
         <div class="battle-stage-tag">${CHAPTERS[b.chapterIdx].code} · ${b.stage.id}</div>
         <div class="battle-stage-name">${b.stage.title}</div>
       </div>
-      <button class="btn-outline" onclick="closeBattle()">닫기</button>
+      <div class="battle-head-right">
+        ${pronToggleHtml()}
+        <button class="btn-outline" onclick="closeBattle()">닫기</button>
+      </div>
     </div>
 
     <div class="battle-result">
@@ -3116,6 +3496,13 @@ function finishBattle() {
       </div>
       <div class="reward-list">${rewardRows}</div>
       ${chapterDone ? '<div style="font-size:11.5px; color:var(--gold-bright); margin-bottom:12px;">이 구역 전 스테이지 돌파 완료!</div>' : ''}
+      ${b.stage.phrases.length ? `
+      <div class="review-box">
+        <div class="review-title">📖 이번 스테이지 문장 복습 · 눌러서 듣기</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          ${b.stage.phrases.map((p, pi) => phraseCardHtml(p, `onclick="speakStagePhrase(event, ${pi})"`)).join('')}
+        </div>
+      </div>` : ''}
       <div style="display:flex; flex-direction:column; gap:8px;">
         ${win && nextStage ? `<button class="btn-gold" onclick="openBattle(${b.chapterIdx}, '${nextStage.id}')">다음 스테이지 · ${nextStage.title}</button>` : ''}
         <button class="${win && nextStage ? 'btn-outline' : 'btn-gold'}" onclick="openBattle(${b.chapterIdx}, '${b.stageId}')">다시 전투</button>
@@ -3196,6 +3583,7 @@ function renderAll() {
 // Initialize App
 ensureStatsLog();
 renderAll();
+syncPronUI();
 </script>
 </body>
 </html>
