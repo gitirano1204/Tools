@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>해외주식 양도소득세 250만 원 계산기 | 기준일 2026-12-18</title>
+<meta name="description" content="해외주식 양도소득세 250만 원 기본공제·손익통산 계산기. 22%(지방소득세 포함) 예상 세금, 세후 수익, 연말 12/29 마지노선 5항목 체크리스트." />
+<meta name="theme-color" content="#eef2f7" />
+<meta property="og:title" content="해외주식 양도소득세 250만 원 계산기" />
+<meta property="og:description" content="양도차익·손실통산·수수료를 넣으면 250만 원 공제와 22% 예상 세금을 바로 계산. 기준일 2026-12-18 · 소득세법 제98조" />
+<meta property="og:type" content="website" />
+<style>
+  :root{
+    --bg:#eef2f7;
+    --card:#ffffff;
+    --ink:#0f172a;
+    --ink-2:#334155;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --line-strong:#cbd5e1;
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --blue-soft:#eff6ff;
+    --green:#059669;
+    --green-soft:#ecfdf5;
+    --green-line:#a7f3d0;
+    --amber:#b45309;
+    --amber-soft:#fffbeb;
+    --amber-line:#fde68a;
+    --slate-soft:#f1f5f9;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif;
+    line-height:1.45;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:12px 12px 14px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+  /* header */
+  .head{margin-bottom:10px;}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;max-width:100%;
+    font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+    color:#475569;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:4px 10px;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex:none;}
+  h1{
+    font-size:clamp(21px,5.6vw,27px);line-height:1.25;letter-spacing:-.03em;
+    margin:8px 0 0;font-weight:800;
+  }
+  .sub{margin:4px 0 0;font-size:13px;color:var(--muted);}
+
+  .layout{display:grid;gap:8px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 26px -18px rgba(15,23,42,.25);
+    min-width:0;
+  }
+  h2{font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin:0;}
+
+  /* inputs */
+  .field{margin-top:8px;}
+  .field:first-of-type{margin-top:8px;}
+  .field label{
+    display:flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:4px;
+  }
+  .opt{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--slate-soft);border-radius:999px;padding:1px 6px;}
+  .inp-wrap{position:relative;}
+  .inp-wrap input{
+    width:100%;height:42px;padding:0 54px 0 12px;
+    font:inherit;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+    color:var(--ink);background:#f8fafc;border:1.5px solid var(--line);border-radius:11px;
+    outline:none;transition:border-color .12s,background .12s,box-shadow .12s;
+    -moz-appearance:textfield;appearance:textfield;
+  }
+  .inp-wrap input::-webkit-outer-spin-button,
+  .inp-wrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .inp-wrap input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.14);}
+  .suffix{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    font-size:12.5px;font-weight:700;color:var(--muted);pointer-events:none;
+  }
+  .chips{display:flex;gap:6px;margin-top:5px;}
+  .chip{
+    appearance:none;-webkit-appearance:none;
+    border:1px solid #bfdbfe;background:var(--blue-soft);color:var(--blue-dark);
+    font:inherit;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;cursor:pointer;
+    transition:background .12s,transform .05s;white-space:nowrap;
+  }
+  .chip:hover{background:#dbeafe;}
+  .chip:active{transform:translateY(1px);}
+  .chip.ghost{background:#fff;border-color:var(--line-strong);color:var(--muted);margin-left:auto;}
+  .chip.ghost:hover{background:var(--slate-soft);}
+
+  .toggle-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);
+  }
+  .toggle-label{display:block;cursor:pointer;min-width:0;}
+  .toggle-title{display:block;font-size:13.5px;font-weight:800;color:var(--ink);}
+  .toggle-desc{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.35;}
+  .switch{position:relative;display:inline-block;width:46px;height:27px;flex:none;cursor:pointer;}
+  .switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0;}
+  .slider{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:background .15s;}
+  .slider::before{
+    content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.25);transition:transform .15s;
+  }
+  .switch input:checked + .slider{background:var(--blue);}
+  .switch input:checked + .slider::before{transform:translateX(19px);}
+  .switch input:focus-visible + .slider{box-shadow:0 0 0 3px rgba(37,99,235,.3);}
+
+  /* result */
+  .result{display:flex;flex-direction:column;}
+  .hero{
+    background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);
+    border:1px solid var(--line);border-radius:13px;padding:10px 11px 10px;
+  }
+  .hero-label{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700;color:var(--ink-2);}
+  .pill-rate{
+    font-size:10.5px;font-weight:700;color:var(--blue-dark);background:var(--blue-soft);
+    border:1px solid #dbeafe;padding:1px 7px;border-radius:999px;
+  }
+  .hero-num{
+    font-size:clamp(29px,8.2vw,36px);font-weight:900;letter-spacing:-.035em;line-height:1.15;
+    margin-top:1px;font-variant-numeric:tabular-nums;color:var(--ink);
+  }
+  .hero-num.zero{color:var(--green);}
+  .hero-num.loss{color:#475569;}
+  .verdict{
+    margin-top:6px;padding:6px 10px;border-radius:10px;
+    font-size:12.5px;font-weight:800;line-height:1.35;border:1px solid transparent;
+  }
+  .verdict.ok{background:var(--green-soft);color:#047857;border-color:var(--green-line);}
+  .verdict.warn{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line);}
+  .verdict.info{background:var(--blue-soft);color:var(--blue-dark);border-color:#bfdbfe;}
+  .verdict.muted{background:var(--slate-soft);color:#475569;border-color:var(--line);}
+  .verdict-sub{margin-top:4px;font-size:11.5px;color:var(--muted);line-height:1.4;}
+
+  .rows{margin:8px 0 0;padding:0;}
+  .rows .row{
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    padding:5px 2px;border-bottom:1px solid #f1f5f9;font-size:13px;
+  }
+  .rows .row:last-child{border-bottom:0;}
+  .row dt{color:var(--muted);font-weight:600;display:flex;align-items:center;gap:5px;}
+  .row dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;}
+  .row-hint{font-size:10.5px;font-weight:700;color:var(--blue-dark);background:var(--blue-soft);padding:1px 6px;border-radius:999px;}
+  .row-hint.off{color:var(--muted);background:var(--slate-soft);}
+  .row.total{border-top:1.5px solid var(--line);margin-top:3px;padding-top:7px;}
+  .row.total dt{color:var(--ink);font-weight:800;}
+  .row.total dd{color:var(--blue-dark);font-size:15px;}
+  .result-note{
+    margin:9px 2px 0;padding-top:8px;border-top:1px dashed var(--line);
+    font-size:11.5px;line-height:1.45;color:var(--muted);
+  }
+  .result-note b{color:var(--ink-2);font-weight:800;}
+
+  /* checklist */
+  .checklist{margin-top:8px;}
+  .cl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  .cl-head h2{flex:1;min-width:0;font-size:13.5px;line-height:1.4;}
+  .cl-count{color:var(--blue-dark);font-weight:800;white-space:nowrap;}
+  .cl-reset{
+    appearance:none;-webkit-appearance:none;background:none;border:0;padding:2px 0;margin-top:1px;
+    font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;
+    text-decoration:underline;text-underline-offset:2px;white-space:nowrap;flex:none;
+  }
+  .cl-reset:hover{color:var(--ink-2);}
+  .progress-row{display:flex;align-items:center;gap:8px;margin-top:6px;}
+  .bar{flex:1;height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden;min-width:60px;}
+  .fill{
+    display:block;height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,#3b82f6,#2563eb);transition:width .25s ease;
+  }
+  .checklist.all-done .fill{background:linear-gradient(90deg,#34d399,#059669);}
+  .cl-stat{
+    font-size:11.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;
+    white-space:nowrap;min-width:68px;text-align:right;
+  }
+  .checks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;}
+  .checks li label{
+    display:flex;align-items:flex-start;gap:9px;padding:6px 8px;
+    border:1px solid var(--line);border-radius:11px;background:#fbfcfe;cursor:pointer;
+    font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.4;
+    transition:background .12s,border-color .12s;
+  }
+  .checks li label:hover{background:#f1f5f9;}
+  .checks input{position:absolute;opacity:0;width:1px;height:1px;margin:0;}
+  .checks .box{
+    flex:none;width:19px;height:19px;margin-top:1px;border:2px solid #94a3b8;border-radius:6px;
+    background:#fff;position:relative;transition:background .12s,border-color .12s;
+  }
+  .checks .box::after{
+    content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .12s;
+  }
+  .checks input:checked + .box{background:var(--blue);border-color:var(--blue);}
+  .checks input:checked + .box::after{transform:rotate(45deg) scale(1);}
+  .checks input:checked ~ .txt{color:#94a3b8;text-decoration:line-through;}
+  .checks input:focus-visible + .box{box-shadow:0 0 0 3px rgba(37,99,235,.25);}
+  .cl-done{
+    margin-top:7px;font-size:12.5px;font-weight:800;color:#047857;background:var(--green-soft);
+    border:1px solid var(--green-line);border-radius:10px;padding:6px 10px;text-align:center;
+  }
+  .cl-done[hidden]{display:none;}
+
+  .disclaimer{margin:10px 4px 0;font-size:11px;line-height:1.55;color:#64748b;}
+
+  @media (min-width:700px){
+    .wrap{padding:16px 16px 18px;}
+    .head{margin-bottom:12px;}
+    .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;}
+    .checks{grid-template-columns:1fr 1fr;gap:5px;}
+    .checks li:last-child{grid-column:1 / -1;}
+    .hero-num{font-size:34px;}
+    .result .result-note{margin-top:auto;}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="badge"><span class="dot" aria-hidden="true"></span>기준일 2026-12-18 · 국세청 · 소득세법 제98조</div>
+    <h1>해외주식 양도소득세 250만 원 계산기</h1>
+    <p class="sub">올해 실현 손익을 넣으면 250만 원 기본공제와 22% 세금을 바로 계산해요.</p>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-labelledby="inTitle">
+      <h2 id="inTitle">올해 실현 손익 입력 <span class="opt">단위: 만 원</span></h2>
+
+      <div class="field">
+        <label for="gain">올해 실현 양도차익 합계</label>
+        <div class="inp-wrap">
+          <input id="gain" type="number" inputmode="decimal" min="0" step="any" value="800" autocomplete="off" />
+          <span class="suffix">만 원</span>
+        </div>
+        <div class="chips" role="group" aria-label="양도차익 빠른 입력">
+          <button type="button" class="chip" data-add="100" data-target="gain">+100만</button>
+          <button type="button" class="chip" data-add="500" data-target="gain">+500만</button>
+          <button type="button" class="chip ghost" id="resetBtn" title="입력값을 모두 0으로 초기화">초기화</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="loss">손실 확정(손익통산) 금액</label>
+        <div class="inp-wrap">
+          <input id="loss" type="number" inputmode="decimal" min="0" step="any" value="200" autocomplete="off" />
+          <span class="suffix">만 원</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cost">필요경비·수수료 <span class="opt">선택</span></label>
+        <div class="inp-wrap">
+          <input id="cost" type="number" inputmode="decimal" min="0" step="any" value="0" autocomplete="off" />
+          <span class="suffix">만 원</span>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label class="toggle-label" for="deduct">
+          <span class="toggle-title">기본공제 250만 원 적용</span>
+          <span class="toggle-desc">국내·해외 통합 연간 250만 원 1회 공제 · 타 증권사 합산 포함</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="deduct" checked aria-label="기본공제 250만 원 적용" />
+          <span class="slider" aria-hidden="true"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card result" aria-labelledby="outTitle" aria-live="polite">
+      <h2 id="outTitle" class="sr-only">계산 결과</h2>
+      <div class="hero">
+        <div class="hero-label">예상 세금 <span class="pill-rate">22% · 지방소득세 포함</span></div>
+        <div class="hero-num" id="taxBig">77만 원</div>
+        <div class="verdict warn" id="verdict">손실 350만 원 추가 확정 시 세금 77만 원 절감</div>
+        <div class="verdict-sub" id="verdictSub">손실 10만 원 확정마다 세금 2.2만 원 절감 · 해외주식 손실은 다음 해 이월 불가</div>
+      </div>
+      <dl class="rows">
+        <div class="row"><dt>순 양도차익</dt><dd id="rNet">600만 원</dd></div>
+        <div class="row"><dt>기본공제 <span class="row-hint" id="dedHint">적용</span></dt><dd id="rDed">250만 원</dd></div>
+        <div class="row"><dt>과세표준</dt><dd id="rBase">350만 원</dd></div>
+        <div class="row total"><dt>예상 세후 수익</dt><dd id="rAfter">523만 원</dd></div>
+      </dl>
+      <p class="result-note">연말 귀속은 주문일이 아닌 <b>결제일(대금 청산일)</b> 기준 — <b>12/29(화)</b> 매도분까지(결제 D+2) 올해로 잡혀요.</p>
+    </section>
+  </div>
+
+  <section class="card checklist" aria-labelledby="clTitle">
+    <div class="cl-head">
+      <h2 id="clTitle">연말 12/29 마지노선 체크리스트 <span class="cl-count" id="clCount">· 0/5 달성</span></h2>
+      <button type="button" class="cl-reset" id="clReset" aria-label="체크리스트 초기화">체크 초기화</button>
+    </div>
+    <div class="progress-row">
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="체크리스트 달성도"><span class="fill" id="clFill"></span></div>
+      <span class="cl-stat" id="clStat">0/5 (0%)</span>
+    </div>
+    <ul class="checks" id="checks">
+      <li><label><input type="checkbox" data-i="0" /><span class="box" aria-hidden="true"></span><span class="txt">타 증권사(한투·토스·키움 등) 해외주식 실현손익 합산 확인</span></label></li>
+      <li><label><input type="checkbox" data-i="1" /><span class="box" aria-hidden="true"></span><span class="txt">12월 29일(결제일 D+2 기준) 전 손실 종목 매도·재매수 여부 점검</span></label></li>
+      <li><label><input type="checkbox" data-i="2" /><span class="box" aria-hidden="true"></span><span class="txt">국내주식·해외주식 양도소득 합산 기본공제 250만 원 중복 여부 확인</span></label></li>
+      <li><label><input type="checkbox" data-i="3" /><span class="box" aria-hidden="true"></span><span class="txt">원화 환산 기준(결제일 기준환율) 적용 여부 체크</span></label></li>
+      <li><label><input type="checkbox" data-i="4" /><span class="box" aria-hidden="true"></span><span class="txt">내년 5월 종합소득세·양도세 확정신고(타사 합산) 일정 메모</span></label></li>
+    </ul>
+    <div class="cl-done" id="clDone" hidden>모두 확인 완료 — 5월 확정신고만 남았어요!</div>
+  </section>
+
+  <footer class="disclaimer">
+    ※ 본 계산기는 단순 추정치입니다. 실제 세액은 결제일(대금 청산일) 기준환율, 취득가액 산정방식(선입선출/이동평균), 타사 합산 손익통산 결과에 따라 달라질 수 있습니다. (소득세법 제98조)
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var DEDUCTION = 250;
+  var RATE = 0.22;
+  var $ = function(id){ return document.getElementById(id); };
+
+  var gainEl = $('gain');
+  var lossEl = $('loss');
+  var costEl = $('cost');
+  var dedEl = $('deduct');
+  var taxBig = $('taxBig');
+  var verdictEl = $('verdict');
+  var verdictSubEl = $('verdictSub');
+
+  function clampVal(v){
+    if(!isFinite(v) || v < 0) return 0;
+    return Math.min(v, 1e9);
+  }
+  function readNum(el){
+    var raw = String(el.value).trim();
+    if(raw === '') return 0;
+    return clampVal(Number(raw));
+  }
+  function fmt(n){
+    var r = Math.round(n * 10) / 10;
+    var isInt = Math.abs(r - Math.round(r)) < 0.05;
+    var s = isInt
+      ? Math.round(r).toLocaleString('ko-KR')
+      : r.toLocaleString('ko-KR', {minimumFractionDigits:1, maximumFractionDigits:1});
+    return s + '만 원';
+  }
+
+  function update(){
+    var gains = readNum(gainEl);
+    var losses = readNum(lossEl);
+    var costs = readNum(costEl);
+    var useDed = !!dedEl.checked;
+
+    var net = gains - losses - costs;
+    var taxable = Math.max(0, net - (useDed ? DEDUCTION : 0));
+    var tax = taxable * RATE;
+    var after = net - tax;
+
+    $('rNet').textContent = fmt(net);
+    $('rDed').textContent = useDed ? fmt(DEDUCTION) : '0만 원';
+    $('dedHint').textContent = useDed ? '적용' : '미적용';
+    $('dedHint').className = 'row-hint' + (useDed ? '' : ' off');
+    $('rBase').textContent = fmt(taxable);
+    $('rAfter').textContent = fmt(after);
+    taxBig.textContent = fmt(tax);
+
+    taxBig.className = 'hero-num' + (tax <= 0 && net > 0 ? ' zero' : (net < 0 ? ' loss' : ''));
+
+    var cls = 'muted', text = '', sub = '';
+    var allZero = gains === 0 && losses === 0 && costs === 0;
+
+    if(allZero){
+      cls = 'muted';
+      text = '양도차익을 입력하면 예상 세금이 바로 계산돼요';
+      sub = '기본공제 250만 원 · 세율 22%(지방소득세 포함) · 손익통산 반영';
+    } else if(net <= 0){
+      cls = 'muted';
+      text = (net < 0 ? '손익통산 결과 손실 — ' : '손익통산 결과 0만 원 — ') + '과세표준 0만 원, 낼 세금 없음';
+      sub = '해외주식 손실은 같은 해 양도차익과만 통산돼요 · 다음 해 이월 불가';
+    } else if(!useDed){
+      cls = 'info';
+      var save = Math.min(DEDUCTION, net) * RATE;
+      text = '기본공제 미적용 — 공제 켜면 세금 ' + fmt(save) + ' 절감';
+      sub = '국내·해외 통합 연간 250만 원 1회 공제예요 · 타 증권사 합산 포함';
+    } else if(taxable <= 0){
+      cls = 'ok';
+      text = '250만 원 공제 이내 — 비과세 구간!';
+      if(net < DEDUCTION){
+        sub = '남은 공제 여력 ' + fmt(DEDUCTION - net) + ' — 이 안의 차익은 세금 0원';
+      } else {
+        sub = '공제 한도 250만 원을 딱 다 썼어요 — 추가 차익은 22% 과세';
+      }
+    } else {
+      cls = 'warn';
+      text = '손실 ' + fmt(taxable) + ' 추가 확정 시 세금 ' + fmt(tax) + ' 절감';
+      sub = '손실 10만 원 확정마다 세금 2.2만 원 절감 · 해외주식 손실은 다음 해 이월 불가';
+    }
+    verdictEl.className = 'verdict ' + cls;
+    verdictEl.textContent = text;
+    verdictSubEl.textContent = sub;
+  }
+
+  [gainEl, lossEl, costEl].forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('blur', function(){
+      var raw = String(el.value).trim();
+      if(raw === '' || !isFinite(Number(raw)) || Number(raw) < 0){
+        el.value = '0';
+      }
+      update();
+    });
+  });
+  dedEl.addEventListener('change', update);
+
+  // quick chips: +100만 / +500만 add to 양도차익, 초기화 clears all inputs
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-add]'), function(btn){
+    btn.addEventListener('click', function(){
+      var target = $(btn.getAttribute('data-target'));
+      var base = target ? readNum(target) : 0;
+      var add = Number(btn.getAttribute('data-add')) || 0;
+      if(target) target.value = String(Math.round((base + add) * 100) / 100);
+      update();
+    });
+  });
+  $('resetBtn').addEventListener('click', function(){
+    gainEl.value = '0';
+    lossEl.value = '0';
+    costEl.value = '0';
+    dedEl.checked = true;
+    update();
+  });
+
+  /* checklist (localStorage, safe in cross-origin iframe) */
+  var KEY = 'tax-overseas-checklist-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checks input[type="checkbox"]'));
+  var clState = boxes.map(function(){ return false; });
+  var clCard = document.querySelector('.checklist');
+  var barEl = document.querySelector('.bar');
+
+  function renderCL(){
+    var total = boxes.length;
+    var done = clState.filter(Boolean).length;
+    var pct = Math.round(done / total * 100);
+    $('clCount').textContent = '· ' + done + '/' + total + ' 달성';
+    $('clStat').textContent = done + '/' + total + ' (' + pct + '%)';
+    $('clFill').style.width = pct + '%';
+    if(barEl) barEl.setAttribute('aria-valuenow', String(pct));
+    $('clDone').hidden = done !== total;
+    clCard.classList.toggle('all-done', done === total);
+  }
+  function saveCL(){
+    try{ localStorage.setItem(KEY, JSON.stringify(clState)); }catch(e){}
+  }
+  function loadCL(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(Array.isArray(parsed)){
+          clState = boxes.map(function(_, i){ return !!parsed[i]; });
+        }
+      }
+    }catch(e){}
+    boxes.forEach(function(b, i){ b.checked = !!clState[i]; });
+    renderCL();
+  }
+
+  boxes.forEach(function(b, i){
+    b.addEventListener('change', function(){
+      clState[i] = !!b.checked;
+      saveCL();
+      renderCL();
+    });
+  });
+  $('clReset').addEventListener('click', function(){
+    clState = boxes.map(function(){ return false; });
+    boxes.forEach(function(b){ b.checked = false; });
+    saveCL();
+    renderCL();
+  });
+
+  update();
+  loadCL();
+})();
+</script>
+</body>
+</html>
