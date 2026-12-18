@@ -633,6 +633,42 @@
     text-align: center;
     font-variant-numeric: tabular-nums;
   }
+  /* --- 작품 시리즈 배지 · 대사 (4대 작품 28인 수호자) --- */
+  .series-row {
+    display: flex;
+    justify-content: center;
+    min-height: 15px;
+  }
+  .series-badge {
+    display: inline-block;
+    max-width: 100%;
+    font-size: 8.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    padding: 2px 6px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background: rgba(9, 11, 16, 0.68);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .series-tekken    { color: #F87171; }
+  .series-slamdunk  { color: #FB923C; }
+  .series-onepiece  { color: #38BDF8; }
+  .series-smash     { color: #4ADE80; }
+  .series-etc       { color: #CBD5E1; }
+  .item-quote {
+    font-size: 9.5px;
+    line-height: 1.3;
+    color: var(--text-sub);
+    text-align: center;
+    font-style: italic;
+    word-break: keep-all;
+    padding: 0 2px;
+  }
+  .codex-char .item-name { min-height: 0; }
   .item-actions {
     display: flex;
     gap: 4px;
@@ -1460,7 +1496,7 @@
       </div>
       <div class="profile-meta">
         <div class="title-badge" id="hud-title">초심의 원정자</div>
-        <div class="char-name" id="hud-char">천년 여우 키츠네</div>
+        <div class="char-name" id="hud-char">샤오유</div>
         <div class="level-stat">Lv.<span id="hud-lv">1</span> · 보너스 <span id="hud-bonus">+5%</span></div>
       </div>
     </div>
@@ -1730,7 +1766,7 @@
    STEP 1: DATA SCHEMA & SAVE MIGRATION ENGINE (JAPANESE RPG EDITION)
    ========================================================================== */
 const SAVE_KEY = 'jp_chronicle_rpg_save';
-const CURRENT_SCHEMA_VERSION = 4;
+const CURRENT_SCHEMA_VERSION = 5;
 
 // 3단계 확장을 위한 전체 데이터 구조
 const DEFAULT_SAVE = {
@@ -1740,7 +1776,7 @@ const DEFAULT_SAVE = {
     crystal: 30,
     level: 1,
     exp: 0,
-    equippedCharId: 'char_kitsune_01',
+    equippedCharId: 'char_xiaoyu',
     equippedPetId: null,
     equippedWeaponId: null,
     equippedArtifactId: null,
@@ -1750,7 +1786,7 @@ const DEFAULT_SAVE = {
   // 수집품 및 육성 상태 (3단계에서 소환/레벨업/장착 로직 연결)
   collection: {
     characters: [
-      { id: 'char_kitsune_01', name: '천년 여우 키츠네', rarity: 'SR', level: 1, exp: 0, bonusPct: 5, shards: 0, imageUrl: '' }
+      { id: 'char_xiaoyu', name: '샤오유', rarity: 'N', level: 1, exp: 0, bonusPct: 5, shards: 0, imageUrl: '' }
     ],
     pets: [],
     weapons: [],
@@ -1811,9 +1847,18 @@ function migrateSave(raw) {
   ['characters', 'pets', 'weapons', 'artifacts', 'titles', 'skins'].forEach(key => {
     if (!Array.isArray(merged.collection[key])) merged.collection[key] = [];
   });
-  // 기본 캐릭터/칭호/스킨 보증
-  if (!merged.collection.characters.some(c => c.id === 'char_kitsune_01')) {
+  // 수호자 로스터 교체(4대 작품 28인) 마이그레이션:
+  // 카탈로그에 없는 옛 캐릭터 ID는 정리하고, 기본 수호자(char_xiaoyu)를 보장한다.
+  const validCharIds = new Set(CHARACTER_CATALOG.map(c => c.id));
+  merged.collection.characters = merged.collection.characters.filter(c => c && validCharIds.has(c.id));
+  const starterCharId = CHARACTER_CATALOG[0].id;
+  if (!merged.collection.characters.some(c => c.id === starterCharId)) {
     merged.collection.characters.unshift(structuredClone(base.collection.characters[0]));
+  }
+  // 카탈로그에 없는 equipped ID(예: 옛 char_kitsune_01)는 첫 번째 기본 캐릭터로 자동 폴백
+  if (!validCharIds.has(merged.player.equippedCharId)
+      || !merged.collection.characters.some(c => c.id === merged.player.equippedCharId)) {
+    merged.player.equippedCharId = starterCharId;
   }
   if (!merged.collection.titles.length) merged.collection.titles = structuredClone(base.collection.titles);
   if (!merged.collection.skins.length) merged.collection.skins = structuredClone(base.collection.skins);
@@ -1860,16 +1905,46 @@ function saveGameState() {
 const RARITY_ORDER = { N: 1, R: 2, SR: 3, SSR: 4 };
 
 const CHARACTER_CATALOG = [
-  { id: 'char_kohaku',   name: '견습 무사 코하쿠',   rarity: 'N',  emoji: '🗡️', base: 4,  desc: '골드 +4%' },
-  { id: 'char_ocha',     name: '찻집 소녀 오차',     rarity: 'N',  emoji: '🍵', base: 3,  desc: '골드 +3%' },
-  { id: 'char_kenji',    name: '검객 켄지',          rarity: 'R',  emoji: '⚔️', base: 7,  desc: '골드 +7%' },
-  { id: 'char_nekomaru', name: '시노비 네코마루',    rarity: 'R',  emoji: '🐈‍⬛', base: 8,  desc: '골드 +8%' },
-  { id: 'char_kitsune_01', name: '천년 여우 키츠네', rarity: 'SR', emoji: '🦊', base: 5,  desc: '골드 +5% (초기 수호자)' },
-  { id: 'char_yukionna', name: '설녀 유키온나',      rarity: 'SR', emoji: '❄️', base: 12, desc: '골드 +12%' },
-  { id: 'char_suzu',     name: '여우 신사 무녀 스즈', rarity: 'SR', emoji: '⛩️', base: 13, desc: '골드 +13%' },
-  { id: 'char_amaterasu',name: '천공의 무녀 아마테라스', rarity: 'SSR', emoji: '☀️', base: 20, desc: '골드 +20%' },
-  { id: 'char_tsukuyomi',name: '월하의 검성 츠쿠요미', rarity: 'SSR', emoji: '🌙', base: 22, desc: '골드 +22%' }
+  /* ── 철권 (Tekken) ── */
+  { id: 'char_xiaoyu',    name: '샤오유',        series: '철권', rarity: 'N',  emoji: '🐼', base: 5,  quote: '판다와 함께면 어디든 가요!', desc: '골드 +5%' },
+  { id: 'char_yoshimitsu',name: '요시미츠',      series: '철권', rarity: 'N',  emoji: '👺', base: 3,  quote: '받아라, 정의의 한 칼!', desc: '골드 +3%' },
+  { id: 'char_hwoarang',  name: '화랑',          series: '철권', rarity: 'R',  emoji: '🔥', base: 8,  quote: '발차기 한 번에 끝내준다!', desc: '골드 +8%' },
+  { id: 'char_nina',      name: '니나',          series: '철권', rarity: 'R',  emoji: '🕶️', base: 7,  quote: '표적은 반드시 처리한다.', desc: '골드 +7%' },
+  { id: 'char_jin',       name: '카자마 진',     series: '철권', rarity: 'SR', emoji: '🥋', base: 13, quote: '카라테의 길만 믿는다.', desc: '골드 +13%' },
+  { id: 'char_heihachi',  name: '헤이하치',      series: '철권', rarity: 'SR', emoji: '👊', base: 12, quote: '철권왕은 이 몸이다!', desc: '골드 +12%' },
+  { id: 'char_kazuya',    name: '미시마 카즈야', series: '철권', rarity: 'SSR', emoji: '😈', base: 22, quote: '데빌의 힘을 보여주지.', desc: '골드 +22%' },
+  /* ── 슬램덩크 (Slam Dunk) ── */
+  { id: 'char_kwon',      name: '권준호',        series: '슬램덩크', rarity: 'N',  emoji: '🎽', base: 4,  quote: '볼은 내게 맡겨주세요!', desc: '골드 +4%' },
+  { id: 'char_yoon',      name: '윤대협',        series: '슬램덩크', rarity: 'N',  emoji: '🌪️', base: 3,  quote: '최선을 다해 붙어보자.', desc: '골드 +3%' },
+  { id: 'char_song',      name: '송태섭',        series: '슬램덩크', rarity: 'R',  emoji: '🛡️', base: 7,  quote: '수비는 내게 맡겨라.', desc: '골드 +7%' },
+  { id: 'char_chae',      name: '채치수',        series: '슬램덩크', rarity: 'R',  emoji: '🏔️', base: 8,  quote: '산처럼 버틴다!', desc: '골드 +8%' },
+  { id: 'char_kang',      name: '강백호',        series: '슬램덩크', rarity: 'SR', emoji: '🏀', base: 14, quote: '천재 강백호가 간다!', desc: '골드 +14%' },
+  { id: 'char_jung',      name: '정대만',        series: '슬램덩크', rarity: 'SR', emoji: '🎯', base: 13, quote: '3점, 가자고!', desc: '골드 +13%' },
+  { id: 'char_seo',       name: '서태웅',        series: '슬램덩크', rarity: 'SSR', emoji: '❄️', base: 25, quote: '내가 이긴다.', desc: '골드 +25%' },
+  /* ── 원피스 (One Piece) ── */
+  { id: 'char_chopper',   name: '쵸파',          series: '원피스', rarity: 'N',  emoji: '🦌', base: 4,  quote: '나도 모험에 데려가줘!', desc: '골드 +4%' },
+  { id: 'char_usopp',     name: '우솝',          series: '원피스', rarity: 'N',  emoji: '🏹', base: 3,  quote: '내가 대장 우솝이다!', desc: '골드 +3%' },
+  { id: 'char_nami',      name: '나미',          series: '원피스', rarity: 'R',  emoji: '🍊', base: 7,  quote: '돈은 정확하게 받는다!', desc: '골드 +7%' },
+  { id: 'char_sanji',     name: '상디',          series: '원피스', rarity: 'R',  emoji: '🍳', base: 8,  quote: '배고픈 녀석에게 요리를!', desc: '골드 +8%' },
+  { id: 'char_zoro',      name: '조로',          series: '원피스', rarity: 'SR', emoji: '⚔️', base: 15, quote: '세계 제일의 검사가 된다!', desc: '골드 +15%' },
+  { id: 'char_shanks',    name: '샹크스',        series: '원피스', rarity: 'SR', emoji: '🎩', base: 12, quote: '신뢰를 걸어도 되겠나?', desc: '골드 +12%' },
+  { id: 'char_luffy',     name: '루피',          series: '원피스', rarity: 'SSR', emoji: '👒', base: 24, quote: '해적왕이 될 거다!', desc: '골드 +24%' },
+  /* ── 스매시 브라더스 (Smash Bros.) ── */
+  { id: 'char_kirby',     name: '커비',          series: '스매시 브라더스', rarity: 'N',  emoji: '🌟', base: 3,  quote: '흡입! 하고 삼켜버린다!', desc: '골드 +3%' },
+  { id: 'char_donkeykong',name: '동키콩',        series: '스매시 브라더스', rarity: 'N',  emoji: '🦍', base: 4,  quote: '동키콩! 쾅!', desc: '골드 +4%' },
+  { id: 'char_samus',     name: '사무스',        series: '스매시 브라더스', rarity: 'R',  emoji: '🚀', base: 8,  quote: '임무 수행. 표적 포착.', desc: '골드 +8%' },
+  { id: 'char_fox',       name: '폭스',          series: '스매시 브라더스', rarity: 'R',  emoji: '🦊', base: 9,  quote: '폭스, 출격한다!', desc: '골드 +9%' },
+  { id: 'char_link',      name: '링크',          series: '스매시 브라더스', rarity: 'SR', emoji: '🗡️', base: 14, quote: '하이랄의 검사가 간다!', desc: '골드 +14%' },
+  { id: 'char_pikachu',   name: '피카츄',        series: '스매시 브라더스', rarity: 'SR', emoji: '⚡', base: 16, quote: '피카피카! 백만 볼트!', desc: '골드 +16%' },
+  { id: 'char_mario',     name: '마리오',        series: '스매시 브라더스', rarity: 'SSR', emoji: '🍄', base: 20, quote: '잇츠 어 미, 마리오!', desc: '골드 +20%' }
 ];
+
+const SERIES_CLASS = {
+  '철권': 'tekken',
+  '슬램덩크': 'slamdunk',
+  '원피스': 'onepiece',
+  '스매시 브라더스': 'smash'
+};
 
 const PET_CATALOG = [
   { id: 'pet_fox',    name: '여우요원 키츠',  rarity: 'N',  emoji: '🦊', base: 3, desc: '골드 +3%' },
@@ -2301,6 +2376,16 @@ function catalogOf(kind) { return CATALOG_BY_KIND[kind] || []; }
 function metaOf(kind, id) { return catalogOf(kind).find(x => x.id === id) || null; }
 function ownedOf(kind, id) { return (gameState.collection[kind] || []).find(x => x.id === id) || null; }
 
+function seriesBadgeHtml(meta) {
+  if (!meta || !meta.series) return '';
+  const cls = SERIES_CLASS[meta.series] || 'etc';
+  return `<div class="series-row"><span class="series-badge series-${cls}">${meta.series}</span></div>`;
+}
+function quoteHtml(meta) {
+  if (!meta || !meta.quote) return '';
+  return `<div class="item-quote">“${meta.quote}”</div>`;
+}
+
 function shuffle(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -2357,7 +2442,10 @@ function titleGoldPct(item) {
 
 function equippedChar() {
   const c = ownedOf('characters', gameState.player.equippedCharId);
-  return c || gameState.collection.characters[0] || null;
+  if (c && metaOf('characters', c.id)) return c;
+  // 옛 캐릭터 ID 등 카탈로그에 없는 장착 ID → 첫 번째 기본 수호자로 자동 폴백
+  return (gameState.collection.characters || []).find(x => metaOf('characters', x.id))
+    || gameState.collection.characters[0] || null;
 }
 function equippedPet() { return ownedOf('pets', gameState.player.equippedPetId); }
 function equippedWeapon() { return ownedOf('weapons', gameState.player.equippedWeaponId); }
@@ -2453,7 +2541,7 @@ function renderHUD() {
   const skin = equippedSkin();
 
   $id('hud-title').textContent = title ? title.name : '초심의 원정자';
-  $id('hud-char').textContent = char ? char.name : '천년 여우 키츠네';
+  $id('hud-char').textContent = char ? char.name : '샤오유';
   $id('hud-lv').textContent = char ? char.level : 1;
   $id('hud-bonus').textContent = `+${totalGoldBonus()}%`;
   $id('hud-gold').textContent = fmt(player.gold);
@@ -2644,7 +2732,7 @@ function switchSummonTab(kind, btn) {
 
 function renderEquipSummary() {
   const rows = [
-    { label: '수호자', value: equippedChar(), sub: equippedChar() ? `Lv.${equippedChar().level} · 골드 +${goldPctOf('characters', equippedChar())}%` : '미장착', key: 'characters' },
+    { label: '수호자', value: equippedChar(), sub: equippedChar() ? `${(metaOf('characters', equippedChar().id) || {}).series ? (metaOf('characters', equippedChar().id) || {}).series + ' · ' : ''}Lv.${equippedChar().level} · 골드 +${goldPctOf('characters', equippedChar())}%` : '미장착', key: 'characters' },
     { label: '펫', value: equippedPet(), sub: equippedPet() ? `Lv.${equippedPet().level} · 골드 +${goldPctOf('pets', equippedPet())}%` : '미장착', key: 'pets' },
     { label: '무기', value: equippedWeapon(), sub: equippedWeapon() ? `Lv.${equippedWeapon().level} · 공격 +${weaponAtk(equippedWeapon())} · 골드 +${weaponGoldPct(equippedWeapon())}%` : '미장착', key: 'weapons' },
     { label: '유물', value: equippedArtifact(), sub: equippedArtifact() ? `Lv.${equippedArtifact().level} · 골드 +${artifactGoldPct(equippedArtifact())}% · 영혼석 +${artifactCrystal(equippedArtifact())}` : '미장착', key: 'artifacts' },
@@ -2696,8 +2784,10 @@ function summonCardHtml(kind, item, isEquipped) {
         <span class="rarity-chip">${item.rarity}</span>
         <span class="lv-chip">Lv.${item.level}</span>
       </div>
+      ${seriesBadgeHtml(meta)}
       <div class="item-emoji">${emoji}</div>
       <div class="item-name">${item.name}</div>
+      ${quoteHtml(meta)}
       <div class="item-bonus">${bonusText}</div>
       <div class="exp-track"><div class="exp-fill" style="width:${expPct}%"></div></div>
       <div class="item-bonus">EXP ${fmt(Math.min(expVal, need))}/${fmt(need)} · 조각 ${item.shards || 0}</div>
@@ -2880,8 +2970,10 @@ function showSummonResult(results, pay, count) {
         <span class="rarity-chip">${res.rarity}</span>
         <span class="${res.dupe ? 'dup-tag' : 'new-tag'}">${res.dupe ? '중복' : 'NEW'}</span>
       </div>
+      ${seriesBadgeHtml(res.meta)}
       <div class="item-emoji">${res.meta.emoji}</div>
       <div class="item-name">${res.meta.name}</div>
+      ${quoteHtml(res.meta)}
       <div class="item-bonus">${res.dupe ? `EXP +${res.gained.exp} · 조각 +${res.gained.shards}` : '신규 획득!'}</div>
     </div>
   `).join('');
@@ -3034,7 +3126,32 @@ function renderCodex() {
       <div class="slot-value">Lv.${gameState.player.level} · EXP ${fmt(gameState.player.exp)} / ${fmt(playerNeed)}
         <small>총 골드 보너스 +${totalGoldBonus()}% · 전투 ${gameState.stats.battles || 0}회 (승 ${gameState.stats.wins || 0})</small></div>
     </div>`;
-  $id('codex-body').innerHTML = sumHtml + rowsHtml;
+
+  // 수호자 도감 · 4대 작품 28인 카드 (작품 배지 + 대사)
+  const ownedCharIds = new Set((c.characters || []).map(x => x.id));
+  const rosterHtml = `
+    <div class="section-head" style="margin: 4px 0 0;">
+      <div class="section-title" style="font-size: 12px;">👑 수호자 도감 · 4대 작품 28인</div>
+      <span class="section-hint">보유 ${ownedCharIds.size} / ${CHARACTER_CATALOG.length}</span>
+    </div>
+    <div class="card-grid">
+      ${CHARACTER_CATALOG.map(meta => {
+        const owned = ownedCharIds.has(meta.id);
+        return `
+          <div class="item-card codex-char rarity-${meta.rarity} ${owned ? '' : 'locked'}">
+            <div class="item-top">
+              <span class="rarity-chip">${meta.rarity}</span>
+              <span class="lv-chip">${owned ? '보유' : '미보유'}</span>
+            </div>
+            ${seriesBadgeHtml(meta)}
+            <div class="item-emoji">${meta.emoji}</div>
+            <div class="item-name">${meta.name}</div>
+            ${quoteHtml(meta)}
+            <div class="item-bonus">골드 +${meta.base}%</div>
+          </div>`;
+      }).join('')}
+    </div>`;
+  $id('codex-body').innerHTML = sumHtml + rowsHtml + rosterHtml;
 
   ensureStatsLog();
   $id('codex-log').innerHTML = gameState.stats.log.length
