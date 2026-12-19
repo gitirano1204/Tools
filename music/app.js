@@ -865,6 +865,18 @@
           })
           .filter((t) => t.videoId);
         if (items.length) {
+          // 유튜브 검색 순서를 기본으로 두되, 곡명이 제목에 있고 공식 음원·뮤비인 결과를 조금 위로 (안정 정렬)
+          const qn = normKey(q);
+          const score = (t) => {
+            const nt = normKey(t.title);
+            const low = String(t.title || '').toLowerCase();
+            let s = 0;
+            if (qn && nt.includes(qn)) s += 2;
+            if (/official|mv|m\/v|audio|뮤직비디오|topic/.test(low)) s += 1.5;
+            if (/가사|lyrics|cover|커버|shorts|쇼츠|리액션|reaction|직캠|fancam/.test(low)) s -= 1.5;
+            return s;
+          };
+          items.sort((a, b) => score(b) - score(a));
           preferredPiped = PIPED_INSTANCES.indexOf(base);
           return items;
         }
