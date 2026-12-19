@@ -1,3 +1,5 @@
+# [설명] 이 파일을 GitHub 웹에서 `.github/workflows/update-melon-chart.yml` 경로로 복사해 두면 매일 07:00(KST) 차트가 자동 갱신됩니다.
+# (Pickle GitHub 앱 토큰에는 workflows 권한이 없어 워크플로 파일을 직접 푸시할 수 없습니다.)
 name: Update Melon TOP100 chart
 
 # 매일 오전 7시(KST) 자동 갱신 + 필요할 때 수동 실행(workflow_dispatch)
