@@ -1,0 +1,37 @@
+name: Update Melon TOP100 chart
+
+# 매일 오전 7시(KST) 자동 갱신 + 필요할 때 수동 실행(workflow_dispatch)
+on:
+  schedule:
+    - cron: '0 22 * * *'   # 22:00 UTC = 07:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-chart:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build music/data/melon-top100.json
+        run: python3 scripts/update_melon.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add music/data/melon-top100.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore(music): 멜론 TOP100 차트 자동 갱신 ($(TZ=Asia/Seoul date +%F))"
+            git push
+          fi
