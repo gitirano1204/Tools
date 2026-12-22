@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>연말 포인트·마일리지·통신사 소멸 30초 진단기 | 기준일 2026-12-22</title>
+<meta name="description" content="가진 카드·항공 마일리지·통신사만 고르면 12월 31일에 진짜 마감되는 것과 적립월 기준 5년 월별 소멸을 바로 구분. 카드포인트 통합조회·어카운트인포 공식 링크와 체크리스트 포함." />
+<meta name="theme-color" content="#eef2f7" />
+<meta property="og:title" content="연말 포인트·마일리지·통신사 소멸 30초 진단기" />
+<meta property="og:description" content="가진 카드·마일리지·통신사만 고르면 12/31 진짜 마감 vs 적립월 기준 5년 월별 소멸을 바로 구분 — 기준일 2026-12-22" />
+<meta property="og:type" content="website" />
+<style>
+  :root{
+    --bg:#eef2f7;
+    --card:#ffffff;
+    --ink:#0f172a;
+    --ink-2:#334155;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --line-strong:#cbd5e1;
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --blue-soft:#eff6ff;
+    --green:#059669;
+    --green-soft:#ecfdf5;
+    --green-line:#a7f3d0;
+    --amber:#b45309;
+    --amber-soft:#fffbeb;
+    --amber-line:#fde68a;
+    --red:#b91c1c;
+    --red-soft:#fef2f2;
+    --red-line:#fecaca;
+    --slate-soft:#f1f5f9;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif;
+    line-height:1.45;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:12px 12px 16px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+  /* header */
+  .head{margin-bottom:10px;}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;max-width:100%;
+    font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+    color:#475569;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:4px 10px;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex:none;}
+  h1{
+    font-size:clamp(21px,5.6vw,27px);line-height:1.25;letter-spacing:-.03em;
+    margin:8px 0 0;font-weight:800;
+  }
+  .sub{margin:4px 0 0;font-size:13px;color:var(--muted);}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 26px -18px rgba(15,23,42,.25);
+    min-width:0;
+  }
+  h2{font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin:0;}
+
+  /* step 1 picker */
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .sec-head h2{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .step{
+    display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;
+    border-radius:50%;background:var(--blue);color:#fff;font-size:11.5px;font-weight:800;
+  }
+  .opt{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--slate-soft);border-radius:999px;padding:1px 7px;}
+  .reset-link{
+    appearance:none;-webkit-appearance:none;background:none;border:0;padding:2px 0;margin:0;
+    font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;
+    text-decoration:underline;text-underline-offset:2px;white-space:nowrap;flex:none;
+  }
+  .reset-link:hover{color:var(--ink-2);}
+  .group{margin-top:11px;}
+  .group h3{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--ink-2);display:flex;align-items:center;gap:5px;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{
+    appearance:none;-webkit-appearance:none;
+    border:1.5px solid var(--line-strong);background:#fff;color:var(--ink-2);
+    font:inherit;font-size:13px;font-weight:700;line-height:1.2;
+    padding:8px 13px;border-radius:999px;cursor:pointer;
+    transition:background .12s,border-color .12s,color .12s,transform .05s,box-shadow .12s;
+  }
+  .chip:hover{background:var(--slate-soft);}
+  .chip:active{transform:translateY(1px);}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 5px 12px -6px rgba(37,99,235,.55);}
+  .chip.chip-ghost{border-style:dashed;color:var(--muted);}
+  .chip.chip-ghost[aria-pressed="true"]{background:#475569;border-color:#475569;border-style:solid;color:#fff;box-shadow:none;}
+  .chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .pick-summary{
+    margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);
+    font-size:12px;font-weight:600;color:var(--muted);line-height:1.45;
+  }
+  .pick-summary.on{color:var(--blue-dark);}
+
+  /* diagnosis panels */
+  .diag{display:grid;gap:10px;margin-top:10px;}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 26px -18px rgba(15,23,42,.25);
+  }
+  .panel.red{border-top:4px solid #dc2626;}
+  .panel.amber{border-top:4px solid #d97706;}
+  .panel.green{border-top:4px solid var(--green);}
+  .panel-head{display:flex;align-items:center;gap:6px;}
+  .panel-head h2{flex:1;min-width:0;}
+  .count{
+    font-size:11px;font-weight:800;color:var(--muted);background:var(--slate-soft);
+    border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap;flex:none;
+    font-variant-numeric:tabular-nums;
+  }
+  .panel.red .count{color:var(--red);background:var(--red-soft);border-color:var(--red-line);}
+  .panel.amber .count{color:var(--amber);background:var(--amber-soft);border-color:var(--amber-line);}
+  .panel.green .count{color:#047857;background:var(--green-soft);border-color:var(--green-line);}
+  .panel-lead{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5;}
+  .panel-lead b{color:var(--ink-2);}
+
+  .items{display:grid;gap:7px;margin-top:9px;}
+  .item{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fbfcfe;min-width:0;}
+  .panel.red .item{background:#fffafa;border-color:var(--red-line);}
+  .panel.amber .item{background:#fffdf7;border-color:var(--amber-line);}
+  .item-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;font-size:13.5px;font-weight:800;color:var(--ink);}
+  .item p{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-2);}
+  .item p b{color:var(--ink);font-weight:800;}
+  .item .item-sub{margin-top:4px;font-size:11.5px;color:var(--muted);}
+  .mini-tag{
+    font-size:10.5px;font-weight:800;color:var(--red);background:#fee2e2;
+    border-radius:999px;padding:1px 7px;white-space:nowrap;
+  }
+  .mini-tag.blue{color:var(--blue-dark);background:var(--blue-soft);}
+  .kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px;font-size:12px;}
+  .kv span{color:var(--muted);white-space:nowrap;flex:none;}
+  .kv b{color:var(--ink);text-align:right;font-weight:700;}
+  .item-warn{
+    margin:5px 0 0;padding:5px 8px;background:#fff7ed;border:1px solid #fed7aa;
+    border-radius:8px;font-size:11.5px;color:#9a3412;line-height:1.45;
+  }
+  .item-warn b{color:#7c2d12;}
+  .empty{margin:0;font-size:12px;color:var(--muted);background:var(--slate-soft);border-radius:10px;padding:9px 10px;line-height:1.5;}
+
+  /* green links */
+  .warn-strip{
+    margin-top:8px;font-size:12px;line-height:1.5;color:#7f1d1d;
+    background:var(--red-soft);border:1px solid var(--red-line);border-radius:10px;padding:7px 10px;
+  }
+  .warn-strip b{color:var(--red);}
+  .links{display:grid;gap:6px;margin-top:8px;}
+  .link-btn{
+    display:grid;grid-template-columns:1fr auto;gap:1px 8px;align-items:center;
+    text-decoration:none;color:inherit;background:#f8fafc;border:1.5px solid var(--line);
+    border-radius:12px;padding:9px 11px;
+    transition:border-color .12s,background .12s,transform .05s;
+  }
+  .link-btn:hover{border-color:#93c5fd;background:var(--blue-soft);}
+  .link-btn:active{transform:translateY(1px);}
+  .link-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .link-main{font-size:13px;font-weight:800;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0;}
+  .link-host{font-size:11px;font-weight:700;color:var(--blue-dark);}
+  .link-desc{grid-column:1 / -1;font-size:11.5px;color:var(--muted);line-height:1.45;}
+  .link-arrow{grid-row:1;grid-column:2;font-size:14px;font-weight:800;color:var(--blue);line-height:1;}
+  .notes{margin:9px 0 0;padding:0 0 0 16px;display:grid;gap:4px;font-size:11.5px;line-height:1.5;color:var(--muted);}
+  .notes b{color:var(--ink-2);font-weight:800;}
+
+  /* checklist */
+  .checklist{margin-top:10px;}
+  .cl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  .cl-head h2{flex:1;min-width:0;font-size:13.5px;line-height:1.4;}
+  .cl-count{color:var(--blue-dark);font-weight:800;white-space:nowrap;}
+  .cl-reset{
+    appearance:none;-webkit-appearance:none;background:none;border:0;padding:2px 0;margin-top:1px;
+    font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;
+    text-decoration:underline;text-underline-offset:2px;white-space:nowrap;flex:none;
+  }
+  .cl-reset:hover{color:var(--ink-2);}
+  .progress-row{display:flex;align-items:center;gap:8px;margin-top:6px;}
+  .bar{flex:1;height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden;min-width:60px;}
+  .fill{
+    display:block;height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,#3b82f6,#2563eb);transition:width .25s ease;
+  }
+  .checklist.all-done .fill{background:linear-gradient(90deg,#34d399,#059669);}
+  .cl-stat{
+    font-size:11.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;
+    white-space:nowrap;min-width:68px;text-align:right;
+  }
+  .checks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;}
+  .checks li label{
+    display:flex;align-items:flex-start;gap:9px;padding:6px 8px;
+    border:1px solid var(--line);border-radius:11px;background:#fbfcfe;cursor:pointer;
+    font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.4;
+    transition:background .12s,border-color .12s;
+  }
+  .checks li label:hover{background:#f1f5f9;}
+  .checks input{position:absolute;opacity:0;width:1px;height:1px;margin:0;}
+  .checks .box{
+    flex:none;width:19px;height:19px;margin-top:1px;border:2px solid #94a3b8;border-radius:6px;
+    background:#fff;position:relative;transition:background .12s,border-color .12s;
+  }
+  .checks .box::after{
+    content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .12s;
+  }
+  .checks input:checked + .box{background:var(--blue);border-color:var(--blue);}
+  .checks input:checked + .box::after{transform:rotate(45deg) scale(1);}
+  .checks input:checked ~ .txt{color:#94a3b8;text-decoration:line-through;}
+  .checks input:focus-visible + .box{box-shadow:0 0 0 3px rgba(37,99,235,.25);}
+  .cl-done{
+    margin-top:7px;font-size:12.5px;font-weight:800;color:#047857;background:var(--green-soft);
+    border:1px solid var(--green-line);border-radius:10px;padding:6px 10px;text-align:center;
+  }
+  .cl-done[hidden]{display:none;}
+
+  .disclaimer{margin:10px 4px 0;font-size:11px;line-height:1.55;color:#64748b;}
+
+  @media (min-width:700px){
+    .wrap{padding:16px 16px 20px;}
+    .head{margin-bottom:12px;}
+    .panel.amber .items{grid-template-columns:1fr 1fr;}
+    .panel.amber .items .empty,
+    .panel.amber .items .unknown-item{grid-column:1 / -1;}
+    .links{grid-template-columns:1fr 1fr;}
+    .checks{grid-template-columns:1fr 1fr;gap:5px;}
+    .checks li:last-child{grid-column:1 / -1;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="badge"><span class="dot" aria-hidden="true"></span>기준일 2026-12-22 · 여신금융협회 · 금융결제원 · 각 사 공식 안내</div>
+    <h1>연말 포인트·마일리지 소멸 30초 진단기</h1>
+    <p class="sub">가진 카드·마일리지·통신사만 고르면 12월 31일에 <b>진짜 사라지는 것</b>부터 알려줘요.</p>
+  </header>
+
+  <section class="card picker" aria-labelledby="pickTitle">
+    <div class="sec-head">
+      <h2 id="pickTitle"><span class="step" aria-hidden="true">1</span>가진 것만 골라 <span class="opt">복수 선택</span></h2>
+      <button type="button" class="reset-link" id="pickReset">선택 해제</button>
+    </div>
+
+    <div class="group">
+      <h3><span aria-hidden="true">💳</span> 신용·체크카드</h3>
+      <div class="chips" id="cardChips" role="group" aria-label="보유 신용·체크카드"></div>
+    </div>
+    <div class="group">
+      <h3><span aria-hidden="true">✈️</span> 항공 마일리지</h3>
+      <div class="chips" id="airChips" role="group" aria-label="보유 항공 마일리지"></div>
+    </div>
+    <div class="group">
+      <h3><span aria-hidden="true">📱</span> 통신사 멤버십</h3>
+      <div class="chips" id="telChips" role="group" aria-label="이용 중인 통신사 멤버십"></div>
+    </div>
+
+    <p class="pick-summary" id="pickSummary" aria-live="polite">아직 고른 항목이 없어요 — 위에서 하나만 눌러도 바로 진단이 나와요.</p>
+  </section>
+
+  <div class="diag">
+    <section class="panel red" aria-labelledby="redTitle">
+      <div class="panel-head">
+        <h2 id="redTitle">🔴 12월 31일 진짜 마감</h2>
+        <span class="count" id="redCount">0건</span>
+      </div>
+      <p class="panel-lead">우선 챙길 것 — 올해 안에 안 쓰면 다음 해로 넘어가지 않는 <b>마일리지·횟수형 혜택</b>이에요.</p>
+      <div class="items" id="redItems"></div>
+    </section>
+
+    <section class="panel amber" aria-labelledby="amberTitle">
+      <div class="panel-head">
+        <h2 id="amberTitle">🟡 월별 순차 소멸 (12월 만기분 확인)</h2>
+        <span class="count" id="amberCount">0곳</span>
+      </div>
+      <p class="panel-lead">카드 포인트는 12/31 일괄 소멸이 아니에요. 적립월부터 보통 5년(60개월)이 지나면 그 달에 월별로 사라져요. 이번 달엔 <b>2021년 12월 적립분</b>이 만기예요.</p>
+      <div class="items" id="amberItems"></div>
+    </section>
+
+    <section class="panel green" aria-labelledby="greenTitle">
+      <div class="panel-head">
+        <h2 id="greenTitle">🟢 공식 조회·현금화 직통</h2>
+        <span class="count" id="greenCount">공식</span>
+      </div>
+      <div class="warn-strip"><b>⚠ 사칭 문자 주의</b> — '포인트 소멸·현금화' 안내 문자에 링크가 있으면 누르지 말고, 아래 공식 주소나 각 사 앱으로 직접 들어가세요.</div>
+      <div class="links" id="greenLinks"></div>
+      <ul class="notes">
+        <li><b>카드포인트 통합조회</b>는 2026.12.21 18시부터 회원제가 끝나 <b>비회원 본인인증(휴대폰·카드·아이핀)</b>만 돼요. 회원제 종료는 포인트 소멸이 아니에요.</li>
+        <li>계좌입금 신청은 <b>00:30~23:30</b>(23:30~00:30 점검), 카드사별 <b>1일 1회</b>, 1P=1원·수수료 0원. 신청 후 취소·정정은 안 돼요.</li>
+        <li><b>익영업일 입금</b> 카드사(삼성·롯데·씨티·우체국)는 <b>12/29(화)~30(수)</b>까지 신청해야 연내 입금돼요.</li>
+        <li>통합조회에는 카드사별 <b>대표 포인트</b>만 나와요. 항공 마일리지·OK캐쉬백·H.Point 같은 제휴 포인트는 빠져요.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card checklist" aria-labelledby="clTitle">
+    <div class="cl-head">
+      <h2 id="clTitle">연말 체크리스트 <span class="cl-count" id="clCount">· 0/4 달성</span></h2>
+      <button type="button" class="cl-reset" id="clReset" aria-label="체크리스트 초기화">체크 초기화</button>
+    </div>
+    <div class="progress-row">
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="체크리스트 달성도"><span class="fill" id="clFill"></span></div>
+      <span class="cl-stat" id="clStat">0/4 (0%)</span>
+    </div>
+    <ul class="checks" id="checks">
+      <li><label><input type="checkbox" data-i="0" /><span class="box" aria-hidden="true"></span><span class="txt">카드포인트 통합조회에서 소멸 예정 월 확인·계좌입금</span></label></li>
+      <li><label><input type="checkbox" data-i="1" /><span class="box" aria-hidden="true"></span><span class="txt">대한항공·아시아나 마일리지 유효기간 확인</span></label></li>
+      <li><label><input type="checkbox" data-i="2" /><span class="box" aria-hidden="true"></span><span class="txt">통신사 앱에서 이번 달 횟수형 혜택 사용</span></label></li>
+      <li><label><input type="checkbox" data-i="3" /><span class="box" aria-hidden="true"></span><span class="txt">사칭 문자 링크는 누르지 않고 공식 앱·사이트만 열기</span></label></li>
+    </ul>
+    <div class="cl-done" id="clDone" hidden>연말 점검 완료 — 남은 건 각 사 앱에서 소멸 예정일 확인만!</div>
+  </section>
+
+  <footer class="disclaimer">
+    ※ 2026년 12월 기준 · 여신금융협회·금융결제원·각 사 공식 안내 기준(참고용). 실제 소멸일·입금 시점은 카드사·포인트 종류·이벤트별로 달라질 수 있어요. 신청 전 각 사 앱의 '소멸 예정일'을 꼭 확인하세요. 개인정보를 수집·저장하지 않으며, 체크리스트는 이 브라우저에만 저장돼요.
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- data ---------- */
+  var CARDS = [
+    {id:'shinhan', name:'신한카드',    chip:'신한',    point:'마이신한포인트',       term:'적립일부터 5년(60개월)',                       deposit:'실시간 입금'},
+    {id:'kb',      name:'KB국민카드',  chip:'KB국민',  point:'포인트리',             term:'적립월부터 5년(60개월)',                       deposit:'실시간 입금'},
+    {id:'samsung', name:'삼성카드',    chip:'삼성',    point:'보너스포인트',         term:'적립일부터 5년',                               deposit:'익영업일 입금'},
+    {id:'hyundai', name:'현대카드',    chip:'현대',    point:'M포인트 → H-Coin',     term:'최초 적립월부터 5년(60개월)',                  deposit:'H-Coin 전환 후 입금 · 08:00~23:00 신청 시 실시간'},
+    {id:'hana',    name:'하나카드',    chip:'하나',    point:'하나머니',             term:'적립분 5년 / 충전분 무기한',                   deposit:'06:00~22:00 신청 시 실시간 입금'},
+    {id:'woori',   name:'우리카드',    chip:'우리',    point:'위비WON꿀머니·모아포인트', term:'적립분 5년(60개월) / 직접 충전분 무기한',    deposit:'실시간 입금'},
+    {id:'nh',      name:'NH농협카드',  chip:'NH농협',  point:'NH포인트',             term:'최초 적립일부터 5년(60개월)',                  deposit:'실시간 입금'},
+    {id:'lotte',   name:'롯데카드',    chip:'롯데',    point:'L.POINT',              term:'카드 적립분 무기한 / 제휴 적립분은 적립월부터 5년', deposit:'익영업일 입금'},
+    {id:'bc',      name:'BC카드',      chip:'BC',      point:'TOP포인트',            term:'적립일부터 5년',                               deposit:'실시간 입금'},
+    {id:'citi',    name:'씨티카드',    chip:'씨티',    point:'씨티포인트',           term:'유효기간 없음(회원 탈퇴 시 6개월 유예 후 정산)', deposit:'익영업일 입금'},
+    {id:'post',    name:'우체국',      chip:'우체국',  point:'우체국포인트',         term:'유효기간 없음(일반 적립분 기준)',              deposit:'익영업일 입금'},
+    {id:'unknown', chip:'잘 모름',     ghost:true, unknown:true}
+  ];
+  var AIRLINES = [
+    {id:'ke', chip:'대한항공'},
+    {id:'oz', chip:'아시아나'}
+  ];
+  var TELCOS = [
+    {id:'skt', chip:'SKT'},
+    {id:'kt',  chip:'KT'},
+    {id:'lgu', chip:'LG U+'}
+  ];
+
+  var CARD_BY_ID = {};
+  CARDS.forEach(function(c){ CARD_BY_ID[c.id] = c; });
+
+  /* ---------- red items (12/31 hard deadline) ---------- */
+  var RED_HTML = {
+    ke:
+      '<div class="item">' +
+        '<div class="item-top">대한항공 스카이패스 <span class="mini-tag">2016년 적립분 마감</span></div>' +
+        '<p>2008.7.1 이후 적립분은 <b>적립한 해 + 10년의 12월 31일</b>까지. <b>2016년 적립분은 2026.12.31 마감</b>(2027.1.1 0시 자동 소멸)이고, 2008.6.30까지 적립분은 유효기간이 없어요.</p>' +
+        '<p class="item-sub">확인: 대한항공 홈페이지·앱 → 마이페이지 → 보유 마일리지</p>' +
+      '</div>',
+    oz:
+      '<div class="item">' +
+        '<div class="item-top">아시아나 마일리지 <span class="mini-tag">10년 / 다이아몬드↑ 12년</span></div>' +
+        '<p>2008.10.1 이후 적립분은 적립 당시 등급이 매직마일즈·실버·골드면 10년, 다이아몬드 이상이면 12년 → <b>해당 해 12월 31일 마감</b>. 올해는 10년형 <b>2016년 적립분</b>, 12년형 <b>2014년 적립분</b>이 대상이에요.</p>' +
+        '<p class="item-sub">2026.12.17 통합 대한항공 출범 후에도 대한항공 계정에 10년간 따로 보관되고 기존 유효기간은 그대로예요. 스카이패스 전환은 탑승 1:1 · 제휴 1:0.82.</p>' +
+      '</div>',
+    skt:
+      '<div class="item">' +
+        '<div class="item-top">SKT T멤버십 <span class="mini-tag">횟수 초기화</span></div>' +
+        '<p>T 플러스포인트는 적립일부터 5년이라 12/31 일괄 소멸이 아니에요. 12/31에 사라지는 건 <b>VIP PICK 매달 1개(연 12회)</b>와 연간 영화·예매 횟수. 12월 몫 1회만 남았고 이월되지 않아요.</p>' +
+        '<p class="item-sub">연말 ‘해피아워’ 시간대 할인도 12/31까지 · 확인: T멤버십 앱 → My VIP PICK</p>' +
+      '</div>',
+    kt:
+      '<div class="item">' +
+        '<div class="item-top">KT 멤버십 <span class="mini-tag">횟수 초기화</span></div>' +
+        '<p>포인트 연간 한도는 2025.5.8 폐지돼서 12/31에 다 사라지는 포인트는 없어요. 대신 <b>VVIP 초이스(월 1회·연 최대 12회) / VIP 초이스(월 1회·연 최대 6회)</b>와 전 등급 <b>달.달.혜택 12월분(~12/31)</b>이 12/31에 끝나요.</p>' +
+        '<p class="item-sub">확인: KT 멤버십 앱 → MY → 멤버십 혜택</p>' +
+      '</div>',
+    lgu:
+      '<div class="item">' +
+        '<div class="item-top">LG U+ 멤버십 <span class="mini-tag">횟수 초기화</span></div>' +
+        '<p>포인트 한도는 없어요. 12/31에 사라지는 건 <b>VIP콕(매달 1회)</b>과 <b>유플투쁠·장기고객 데이터 쿠폰의 사용기한</b>이에요. 이번 달 몫을 안 쓰면 다음 달로 넘어가지 않아요.</p>' +
+        '<p class="item-sub">확인: U+one 앱 → 멤버십 → VIP콕 / 쿠폰함</p>' +
+      '</div>'
+  };
+
+  /* ---------- links (green) ---------- */
+  var CORE_LINKS = [
+    {title:'여신금융협회 카드포인트 통합조회', host:'cardpoint.or.kr', url:'https://www.cardpoint.or.kr',
+      desc:'11개 카드사 대표 포인트 잔액·소멸 예정 월 확인 + 1P=1원 계좌입금. 2026.12.21 18시부터 비회원 본인인증만.'},
+    {title:'금융결제원 어카운트인포', host:'payinfo.or.kr', url:'https://www.payinfo.or.kr',
+      desc:"'내카드 한눈에'에서 카드포인트 조회·현금화 (만 19세 이상 내국인)."}
+  ];
+  var LINK_BY_ID = {
+    ke:  {title:'대한항공 스카이패스', host:'koreanair.com', url:'https://www.koreanair.com',
+          desc:'마이페이지 → 보유 마일리지에서 2016년 적립분·소멸 예정 확인.'},
+    oz:  {title:'아시아나 마일리지 통합 안내', host:'oneskypass.koreanair.com', url:'https://oneskypass.koreanair.com/contents/merger',
+          desc:'2026.12.17 통합 대한항공 출범 후 10년 별도 보관·스카이패스 전환 안내.'},
+    skt: {title:'SKT T멤버십', host:'tmembership.com', url:'https://www.tmembership.com/',
+          desc:'My VIP PICK 잔여 횟수·T 플러스포인트 확인.'},
+    kt:  {title:'KT 멤버십', host:'membership.kt.com', url:'https://membership.kt.com/',
+          desc:'MY → 멤버십 혜택에서 초이스 잔여 횟수·달.달.혜택 확인.'},
+    lgu: {title:'LG U+ 멤버십', host:'lguplus.com/benefit-membership', url:'https://www.lguplus.com/benefit-membership',
+          desc:'VIP콕·유플투쁠 혜택 확인 (U+one 앱).'}
+  };
+
+  /* ---------- selection state ---------- */
+  var sel = Object.create(null);
+  var chipBtns = {};
+
+  function makeChips(container, list){
+    list.forEach(function(it){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (it.ghost ? ' chip-ghost' : '');
+      b.textContent = it.chip;
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('data-id', it.id);
+      b.addEventListener('click', function(){
+        if(sel[it.id]) { delete sel[it.id]; } else { sel[it.id] = true; }
+        render();
+      });
+      container.appendChild(b);
+      chipBtns[it.id] = b;
+    });
+  }
+  makeChips($('cardChips'), CARDS);
+  makeChips($('airChips'), AIRLINES);
+  makeChips($('telChips'), TELCOS);
+
+  $('pickReset').addEventListener('click', function(){
+    sel = Object.create(null);
+    render();
+  });
+
+  function cardItemHTML(c){
+    var extra = '';
+    if(c.id === 'hyundai'){
+      extra = '<p class="item-warn">M포인트는 계좌입금 전에 <b>H-Coin으로 전환</b>해야 해요 — 1.5 M포인트 = 1 H-Coin (15,000 M포인트 → 10,000원). 만료는 해당 월 첫째 주 일요일에 일괄 처리돼요.</p>';
+    }
+    if(c.id === 'hana'){
+      extra = '<p class="item-warn">충전한 하나머니는 무기한, <b>적립한 하나머니만 5년</b>이에요.</p>';
+    }
+    if(c.id === 'woori'){
+      extra = '<p class="item-warn">직접 충전한 위비WON꿀머니는 무기한, <b>적립분만 5년(60개월)</b>이에요.</p>';
+    }
+    if(c.id === 'lotte'){
+      extra = '<p class="item-warn">롯데멤버스 <b>제휴 적립분</b>은 적립월부터 5년(60개월)이 지나면 소멸해요.</p>';
+    }
+    if(c.id === 'citi' || c.id === 'post'){
+      extra = '<p class="item-warn">일반 적립분 기준이에요. 이벤트 포인트는 유효기간이 따로 있을 수 있으니 앱의 소멸 예정일을 확인하세요.</p>';
+    }
+    return '<div class="item">' +
+      '<div class="item-top">' + c.name + ' <span class="mini-tag blue">' + c.point + '</span></div>' +
+      '<div class="kv"><span>유효기간</span><b>' + c.term + '</b></div>' +
+      '<div class="kv"><span>계좌입금</span><b>' + c.deposit + '</b></div>' +
+      extra +
+    '</div>';
+  }
+
+  var UNKNOWN_HTML =
+    '<div class="item unknown-item">' +
+      '<div class="item-top">카드사를 몰라도 돼요</div>' +
+      '<p>카드포인트 통합조회(cardpoint.or.kr)에서 본인 인증 한 번으로 <b>11개 카드사</b>(롯데·BC·삼성·신한·우리·하나·현대·KB국민·NH농협·씨티·우체국)의 잔액과 소멸 예정 월을 한 번에 볼 수 있어요.</p>' +
+    '</div>';
+
+  function linkHTML(l){
+    return '<a class="link-btn" href="' + l.url + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="link-main">' + l.title + ' <span class="link-host">' + l.host + '</span></span>' +
+      '<span class="link-arrow" aria-hidden="true">↗</span>' +
+      '<span class="link-desc">' + l.desc + '</span>' +
+    '</a>';
+  }
+
+  function render(){
+    /* chips */
+    Object.keys(chipBtns).forEach(function(id){
+      chipBtns[id].setAttribute('aria-pressed', sel[id] ? 'true' : 'false');
+    });
+
+    /* selected lists */
+    var cards = CARDS.filter(function(c){ return !c.unknown && sel[c.id]; });
+    var unknown = !!sel.unknown;
+    var air = AIRLINES.filter(function(a){ return sel[a.id]; }).map(function(a){ return a.id; });
+    var tel = TELCOS.filter(function(t){ return sel[t.id]; }).map(function(t){ return t.id; });
+    var any = cards.length > 0 || unknown || air.length > 0 || tel.length > 0;
+
+    /* RED */
+    var redIds = air.concat(tel);
+    var redItemsEl = $('redItems');
+    if(!any){
+      redItemsEl.innerHTML = '<p class="empty">항공 마일리지나 통신사 멤버십을 고르면, 12월 31일에 마감되는 항목이 여기에 나와요.</p>';
+    } else if(redIds.length === 0){
+      redItemsEl.innerHTML = '<p class="empty">선택한 항목 중 12/31에 바로 사라지는 마일리지·횟수형 혜택은 없어요. 카드 포인트는 아래처럼 적립월 기준 월별 소멸이에요.</p>';
+    } else {
+      redItemsEl.innerHTML = redIds.map(function(id){ return RED_HTML[id]; }).join('');
+    }
+    $('redCount').textContent = redIds.length + '건';
+
+    /* AMBER */
+    var amberItemsEl = $('amberItems');
+    var html = '';
+    if(cards.length === 0 && !unknown){
+      html = any
+        ? '<p class="empty">선택한 항목 중 카드가 없어요. 카드를 고르면 카드사별 대표 포인트명·유효기간·계좌입금 시점이 여기에 나와요.</p>'
+        : '<p class="empty">카드를 고르면 카드사별 대표 포인트명·유효기간·계좌입금 시점이 여기에 나와요.</p>';
+    } else {
+      if(unknown) html += UNKNOWN_HTML;
+      html += cards.map(cardItemHTML).join('');
+    }
+    amberItemsEl.innerHTML = html;
+    $('amberCount').textContent = (cards.length + (unknown ? 1 : 0)) + '곳';
+
+    /* GREEN */
+    var extraLinks = air.concat(tel).map(function(id){ return LINK_BY_ID[id]; });
+    var links = CORE_LINKS.concat(extraLinks);
+    $('greenLinks').innerHTML = links.map(linkHTML).join('');
+    $('greenCount').textContent = links.length + '개';
+
+    /* summary */
+    var sum = $('pickSummary');
+    if(!any){
+      sum.textContent = '아직 고른 항목이 없어요 — 위에서 하나만 눌러도 바로 진단이 나와요.';
+      sum.className = 'pick-summary';
+    } else {
+      var parts = [];
+      if(cards.length) parts.push('카드 ' + cards.length + '곳');
+      if(unknown) parts.push('카드 잘 모름');
+      if(air.length) parts.push('항공 ' + air.length + '개');
+      if(tel.length) parts.push('통신사 ' + tel.length + '곳');
+      sum.textContent = parts.join(' · ') + ' 선택됨 — 아래 진단을 바로 확인하세요.';
+      sum.className = 'pick-summary on';
+    }
+  }
+
+  /* ---------- checklist (localStorage, safe in cross-origin iframe) ---------- */
+  var KEY = 'year-end-point-check-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checks input[type="checkbox"]'));
+  var clState = boxes.map(function(){ return false; });
+  var clCard = document.querySelector('.checklist');
+  var barEl = document.querySelector('.bar');
+
+  function renderCL(){
+    var total = boxes.length;
+    var done = clState.filter(Boolean).length;
+    var pct = Math.round(done / total * 100);
+    $('clCount').textContent = '· ' + done + '/' + total + ' 달성';
+    $('clStat').textContent = done + '/' + total + ' (' + pct + '%)';
+    $('clFill').style.width = pct + '%';
+    if(barEl) barEl.setAttribute('aria-valuenow', String(pct));
+    $('clDone').hidden = done !== total;
+    clCard.classList.toggle('all-done', done === total);
+  }
+  function saveCL(){
+    try{ localStorage.setItem(KEY, JSON.stringify(clState)); }catch(e){}
+  }
+  function loadCL(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(Array.isArray(parsed)){
+          clState = boxes.map(function(_, i){ return !!parsed[i]; });
+        }
+      }
+    }catch(e){}
+    boxes.forEach(function(b, i){ b.checked = !!clState[i]; });
+    renderCL();
+  }
+
+  boxes.forEach(function(b, i){
+    b.addEventListener('change', function(){
+      clState[i] = !!b.checked;
+      saveCL();
+      renderCL();
+    });
+  });
+  $('clReset').addEventListener('click', function(){
+    clState = boxes.map(function(){ return false; });
+    boxes.forEach(function(b){ b.checked = false; });
+    saveCL();
+    renderCL();
+  });
+
+  render();
+  loadCL();
+})();
+</script>
+</body>
+</html>
