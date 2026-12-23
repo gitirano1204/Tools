@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F7F9">
+<title>풀잎TTS · 한국어 음성 합성</title>
+<meta name="description" content="브라우저에서 바로 실행하는 한국어 음성 합성 — 풀잎·서리·바람 세 목소리, 문장은 기기 밖으로 나가지 않습니다.">
+<!-- 한국어 음성 합성: PulipTTS (https://github.com/heavyrain39/PulipTTS, Apache-2.0) — korean-g2p.js 와 모델 가중치(pulip-tts-v1.0.0-int8.onnx.gz) 포함.
+     추론 런타임: onnxruntime-web 1.20.1 (MIT) — ort.min.js, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm.
+     GitHub Pages에는 COOP/COEP 헤더가 없어 ort.env.wasm.numThreads = 1 로 돌립니다. 문장은 기기 밖으로 나가지 않습니다. -->
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+  --track: #E3E5E9;
+  --amber: #B4690E;
+  --green: #1E7C3A;
+  --red: #C0312B;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114; --card: #1B1D22; --fill: rgb(255 255 255 / .07);
+    --text: #F4F5F7; --quiet: #B6BAC4; --faint: #7E8490;
+    --key: #F4F5F7; --on-key: #111214;
+    --track: rgb(255 255 255 / .16);
+    --amber: #E2A44A; --green: #6FCF8E; --red: #F08A84;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+button, textarea, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 12px; }
+h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--quiet); }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.status[data-state="loading"] i { background: var(--amber); animation: pulse 1.1s ease-in-out infinite; }
+.status[data-state="ready"] i { background: var(--green); }
+.status[data-state="error"] i { background: var(--red); }
+@keyframes pulse { 50% { opacity: .35; } }
+
+.card { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+
+textarea {
+  display: block; width: 100%; min-height: 96px; resize: none;
+  background: var(--fill); border: none; border-radius: 12px;
+  padding: 14px; font-size: 16px; line-height: 1.55;
+  outline: none;
+}
+textarea::placeholder { color: var(--faint); }
+textarea:focus { box-shadow: 0 0 0 2px var(--key); }
+
+.meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; min-height: 20px; }
+.count { font-size: 12px; color: var(--quiet); }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; margin: 10px -16px 0; padding: 0 16px 2px; scrollbar-width: none; min-width: 0; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; min-height: 44px; padding: 0 14px; border: none; border-radius: 999px;
+  background: var(--fill); color: var(--text); font-size: 13px; white-space: nowrap;
+  transition: transform 120ms ease-out;
+}
+.chip:active { transform: scale(.97); }
+
+.label { font-size: 13px; color: var(--quiet); margin: 0 0 8px 2px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--fill); border-radius: 16px; padding: 4px; }
+.seg button {
+  min-height: 44px; border: none; border-radius: 12px; background: transparent;
+  font-size: 15px; font-weight: 600; color: var(--quiet);
+  transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+}
+.seg button:active { transform: scale(.97); }
+.seg button[aria-checked="true"] { background: var(--key); color: var(--on-key); }
+
+.slider { margin-top: 14px; }
+.slider .head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 6px; }
+.slider label { font-size: 14px; }
+.slider output { font-size: 13px; color: var(--quiet); }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none; display: block;
+  width: 100%; height: 44px; margin: 0; background: transparent; outline: none;
+  --p: 50%;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--key) 0 var(--p), var(--track) var(--p) 100%);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 24px; height: 24px; margin-top: -10px; border-radius: 50%;
+  background: var(--key); border: none;
+}
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--key); }
+
+.make {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px;
+  border: none; border-radius: 16px; background: var(--key); color: var(--on-key);
+  font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
+  transition: transform 120ms ease-out, opacity 140ms ease-out;
+  margin-bottom: 12px;
+}
+.make:active { transform: scale(.98); }
+.make:disabled { opacity: .4; }
+.make[aria-busy="true"] { opacity: .82; }
+.note { margin: -4px 2px 14px; font-size: 12px; color: var(--quiet); }
+.note.err { color: var(--red); }
+
+.result-audio { width: 100%; height: 44px; display: block; }
+.result-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.result-info { font-size: 13px; color: var(--quiet); }
+.save {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
+  border-radius: 999px; background: var(--fill); color: var(--text);
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+.save:active { transform: scale(.97); }
+.save .glyph { width: 18px; height: 18px; }
+
+h2 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+.hist { list-style: none; margin: 0; padding: 0; }
+.hist-row {
+  display: block; width: 100%; min-height: 44px; text-align: left;
+  background: transparent; border: none; border-radius: 12px;
+  padding: 10px 4px; transition: background-color 140ms ease-out;
+}
+.hist-row:active { background: var(--fill); }
+.hist-row .t { display: block; font-size: 15px; line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.hist-row .m { display: block; margin-top: 4px; font-size: 12px; color: var(--quiet); }
+
+.credit { margin: 18px 0 0; text-align: center; font-size: 12px; color: var(--quiet); }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>풀잎TTS</h1>
+    <span class="status" id="status" data-state="idle"><i></i><span id="statusText">엔진 준비 중</span></span>
+  </header>
+
+  <section class="card">
+    <textarea id="text" maxlength="1000" rows="3" spellcheck="false" autocomplete="off"
+      aria-label="읽을 문장" placeholder="읽고 싶은 문장을 적어 주세요"></textarea>
+    <div class="meta"><span class="count" id="count">0 / 200</span></div>
+    <div class="chips" id="chips" aria-label="예시 문장">
+      <button type="button" class="chip" data-text="예약 금액은 15,400원입니다.">15,400원 읽기</button>
+      <button type="button" class="chip" data-text="2026년 12월 24일 목요일, 크리스마스 이브입니다.">날짜 읽기</button>
+      <button type="button" class="chip" data-text="오늘도 수고 많았어요. 푹 쉬세요!">응원 한마디</button>
+      <button type="button" class="chip" data-text="티끌 모아 태산! 하나씩 차곡차곡 모아 봅시다.">티끌 문장</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="label">목소리</p>
+    <div class="seg" id="voices" role="radiogroup" aria-label="목소리">
+      <button type="button" role="radio" data-v="0" aria-checked="true">풀잎</button>
+      <button type="button" role="radio" data-v="1" aria-checked="false">서리</button>
+      <button type="button" role="radio" data-v="2" aria-checked="false">바람</button>
+    </div>
+
+    <div class="slider">
+      <div class="head"><label for="speed">속도</label><output id="speedOut" for="speed">1.00x</output></div>
+      <input type="range" id="speed" min="0.7" max="1.4" step="0.05" value="1">
+    </div>
+    <div class="slider">
+      <div class="head"><label for="pitch">음높이</label><output id="pitchOut" for="pitch">0 반음</output></div>
+      <input type="range" id="pitch" min="-6" max="6" step="0.5" value="0">
+    </div>
+    <div class="slider">
+      <div class="head"><label for="range">억양 폭</label><output id="rangeOut" for="range">1.00</output></div>
+      <input type="range" id="range" min="0.6" max="1.5" step="0.05" value="1">
+    </div>
+  </section>
+
+  <button type="button" class="make" id="make">음성 만들기</button>
+  <p class="note" id="note">문장은 기기 밖으로 나가지 않고 이 기기 안에서 음성이 만들어져요.</p>
+
+  <section class="card" id="result" hidden>
+    <audio id="audio" class="result-audio" controls preload="auto"></audio>
+    <div class="result-foot">
+      <span class="result-info" id="resultInfo"></span>
+      <a id="save" class="save" download="pulip-tts.wav"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>WAV 저장</a>
+    </div>
+  </section>
+
+  <section class="card" id="histCard" hidden>
+    <h2>최근 생성</h2>
+    <ul class="hist" id="hist"></ul>
+  </section>
+
+  <p class="credit">PulipTTS · Apache-2.0 · heavyrain39/PulipTTS</p>
+</main>
+
+<script src="korean-g2p.js"></script>
+<script type="module">
+import * as ort from "./ort.min.js";
+
+const RATE = 24000;
+const MAX = 1000;
+const VOICES = ["풀잎", "서리", "바람"];
+const SAMPLE = "안녕하세요! 오늘도 티끌 모아 태산입니다.";
+const PAUSE = 0.22;
+
+const $ = (id) => document.getElementById(id);
+const textEl = $("text"), countEl = $("count"), makeBtn = $("make"), noteEl = $("note");
+const statusEl = $("status"), statusText = $("statusText");
+const voicesEl = $("voices"), chipsEl = $("chips");
+const speedEl = $("speed"), pitchEl = $("pitch"), rangeEl = $("range");
+const speedOut = $("speedOut"), pitchOut = $("pitchOut"), rangeOut = $("rangeOut");
+const resultEl = $("result"), audioEl = $("audio"), resultInfo = $("resultInfo"), saveEl = $("save");
+const histCard = $("histCard"), histEl = $("hist");
+
+/* ── 저장 ── */
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+
+/* ── 상태 표시 ── */
+
+let engine = "idle"; // idle | loading | ready | error
+function setEngine(state) {
+  engine = state;
+  statusEl.dataset.state = state;
+  statusText.textContent = state === "ready" ? "엔진 준비됨" : state === "error" ? "엔진 오류" : state === "loading" ? "엔진 준비 중" : "엔진 대기";
+}
+
+/* ── 엔진 ── */
+
+let session = null, booting = null, bootMs = null;
+
+const MODEL_URL = new URL("./pulip-tts-v1.0.0-int8.onnx.gz", location.href).href;
+const WASM_URL = new URL("./ort-wasm-simd-threaded.wasm", location.href).href;
+const GLUE_URL = new URL("./ort-wasm-simd-threaded.mjs", location.href).href;
+const MODEL_CACHE = "pulip-tts-model-v1";
+
+let loadPercent = 0;
+function progress(from, to, got, total) {
+  if (!total) return;
+  const pct = Math.round((from + (to - from) * Math.min(1, got / total)) * 100);
+  if (pct <= loadPercent) return;
+  loadPercent = pct;
+  if (engine === "loading") statusText.textContent = `엔진 준비 중 ${pct}%`;
+}
+
+async function fetchBytes(url, from, to) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
+  const total = Number(res.headers.get("content-length")) || 0;
+  if (!res.body || !res.body.getReader) return new Uint8Array(await res.arrayBuffer());
+  const reader = res.body.getReader();
+  const parts = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value);
+    got += value.length;
+    progress(from, to, got, total);
+  }
+  return new Uint8Array(await new Blob(parts).arrayBuffer());
+}
+
+async function loadModel() {
+  let cache = null;
+  try { cache = await caches.open(MODEL_CACHE); } catch {}
+  if (cache) {
+    try {
+      const hit = await cache.match(MODEL_URL);
+      if (hit) { progress(0.5, 0.9, 1, 1); return new Uint8Array(await hit.arrayBuffer()); }
+    } catch {}
+  }
+  const bytes = await fetchBytes(MODEL_URL, 0.5, 0.9);
+  if (cache) { try { cache.put(MODEL_URL, new Response(bytes)).catch(() => {}); } catch {} }
+  return bytes;
+}
+
+async function gunzip(bytes) {
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return bytes; // 호스팅이 이미 풀어서 줄 때
+  if (typeof DecompressionStream === "undefined") throw new Error("gzip-decompress-unsupported");
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+function boot() {
+  if (session) return Promise.resolve(session);
+  if (!booting) {
+    setEngine("loading");
+    loadPercent = 0;
+    const t0 = performance.now();
+    booting = (async () => {
+      await new Promise((r) => setTimeout(r, 30));
+      // GitHub Pages에는 COOP/COEP 헤더가 없으므로 단일 스레드로 돌린다
+      ort.env.wasm.numThreads = 1;
+      const [wasm, modelGz] = await Promise.all([fetchBytes(WASM_URL, 0, 0.5), loadModel()]);
+      const onnx = await gunzip(modelGz);
+      progress(1, 1, 1, 1);
+      ort.env.wasm.wasmPaths = { mjs: GLUE_URL };
+      ort.env.wasm.wasmBinary = wasm;
+      session = await ort.InferenceSession.create(onnx, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+      bootMs = Math.round(performance.now() - t0);
+      setEngine("ready");
+      return session;
+    })().catch((e) => {
+      console.error(e);
+      booting = null;
+      setEngine("error");
+      throw e;
+    });
+  }
+  return booting;
+}
+
+/* ── 합성 ── */
+
+function splitLong(s, max = 70) {
+  if (s.length <= max) return [s];
+  const res = [];
+  let rest = s;
+  while (rest.length > max) {
+    let cut = -1;
+    for (let i = max; i > max * 0.4; i--) {
+      const c = rest[i];
+      if (c === "," || c === " " || c === "·" || c === "，") { cut = i; break; }
+    }
+    if (cut < 0) cut = max;
+    res.push(rest.slice(0, cut + 1).trim());
+    rest = rest.slice(cut + 1).trim();
+  }
+  if (rest) res.push(rest);
+  return res.filter(Boolean);
+}
+
+function splitSentences(text) {
+  const out = [];
+  for (const m of text.matchAll(/[^\n]+?(?:[.?!]+(?=\s)|$|(?=\n))/g)) {
+    const s = m[0].trim();
+    if (s) out.push(...splitLong(s));
+  }
+  return out;
+}
+
+function trim(x) {
+  let a = 0, b = x.length - 1;
+  while (a < x.length && Math.abs(x[a]) < 0.008) a++;
+  if (a >= x.length) return new Float32Array(0);
+  while (b > a && Math.abs(x[b]) < 0.008) b--;
+  const out = x.slice(Math.max(0, a - 600), Math.min(x.length, b + 1320));
+  const n = Math.min(192, out.length);
+  for (let i = 0; i < n; i++) out[out.length - 1 - i] *= i / n;
+  return out;
+}
+
+async function synthesize(text, voice, speed, pitch, range) {
+  const s = await boot();
+  const i64 = (a) => BigInt64Array.from(a, BigInt);
+  const f32 = (v) => new ort.Tensor("float32", Float32Array.of(v), [1]);
+  const chunks = [];
+  const pauseLen = Math.round(RATE * PAUSE);
+  for (const sentence of splitSentences(text)) {
+    const ph = PulipG2P.phonemize(sentence);
+    if (!ph.ids || ph.ids.length <= 2) continue;
+    const out = await s.run({
+      tokens: new ort.Tensor("int64", i64(ph.ids), [1, ph.ids.length]),
+      stress: new ort.Tensor("int64", i64(ph.stress), [1, ph.ids.length]),
+      voice: new ort.Tensor("int64", i64([voice]), [1]),
+      speed: f32(speed),
+      pitch_shift: f32(pitch * 0.057762265),
+      pitch_range: f32(range),
+    });
+    const pcm = trim(Float32Array.from(out.audio.data));
+    if (!pcm.length) continue;
+    if (chunks.length) chunks.push(new Float32Array(pauseLen));
+    chunks.push(pcm);
+    await new Promise((r) => setTimeout(r, 0));
+  }
+  if (!chunks.length) throw new Error("no-voice");
+  const all = new Float32Array(chunks.reduce((n, c) => n + c.length, 0));
+  let o = 0;
+  for (const c of chunks) { all.set(c, o); o += c.length; }
+  return all;
+}
+
+function toWav(samples) {
+  const buf = new ArrayBuffer(44 + samples.length * 2);
+  const v = new DataView(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); str(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, RATE, true); v.setUint32(28, RATE * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, "data"); v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+/* ── 컨트롤 ── */
+
+let state = { voice: 0, speed: 1, pitch: 0, range: 1 };
+
+function setVoice(v, save = true) {
+  state.voice = v;
+  for (const b of voicesEl.querySelectorAll("button")) b.setAttribute("aria-checked", String(Number(b.dataset.v) === v));
+  if (save) store.set("p_voice", v);
+}
+
+function paintRange(el, out, fmt) {
+  const min = Number(el.min), max = Number(el.max), v = Number(el.value);
+  el.style.setProperty("--p", `${((v - min) / (max - min)) * 100}%`);
+  out.textContent = fmt(v);
+}
+
+function setSpeed(v, save = true) { speedEl.value = String(v); state.speed = v; paintRange(speedEl, speedOut, (x) => `${x.toFixed(2)}x`); if (save) store.set("p_speed", v); }
+function setPitch(v, save = true) { pitchEl.value = String(v); state.pitch = v; paintRange(pitchEl, pitchOut, (x) => `${x > 0 ? "+" : ""}${x} 반음`); if (save) store.set("p_pitch", v); }
+function setRange(v, save = true) { rangeEl.value = String(v); state.range = v; paintRange(rangeEl, rangeOut, (x) => x.toFixed(2)); if (save) store.set("p_range", v); }
+
+function setText(t) {
+  textEl.value = t;
+  countEl.textContent = `${t.length} / ${MAX}`;
+  makeBtn.disabled = !t.trim() || busy;
+  textEl.style.height = "auto";
+  textEl.style.height = `${Math.min(240, Math.max(96, textEl.scrollHeight))}px`;
+}
+
+/* ── 기록 ── */
+
+const HIST_MAX = 10;
+
+function readHist() {
+  const ids = store.get("hist_ids", []);
+  return (Array.isArray(ids) ? ids : []).map((id) => store.get(`hist:${id}`, null)).filter(Boolean);
+}
+
+function pushHist(rec) {
+  const ids = (store.get("hist_ids", []) || []).filter((x) => x !== rec.id);
+  ids.unshift(rec.id);
+  store.set(`hist:${rec.id}`, rec);
+  while (ids.length > HIST_MAX) store.del(`hist:${ids.pop()}`);
+  store.set("hist_ids", ids);
+  renderHist();
+}
+
+function renderHist() {
+  const items = readHist();
+  histCard.hidden = !items.length;
+  histEl.innerHTML = "";
+  for (const it of items) {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "hist-row";
+    b.dataset.id = it.id;
+    const t = document.createElement("span");
+    t.className = "t"; t.textContent = it.text;
+    const m = document.createElement("span");
+    m.className = "m";
+    m.textContent = `${VOICES[it.voice]} · ${Number(it.speed).toFixed(2)}x · ${it.pitch > 0 ? "+" : ""}${it.pitch} 반음 · 억양 ${Number(it.range).toFixed(2)} · ${Number(it.dur).toFixed(1)}초`;
+    b.append(t, m);
+    b.addEventListener("click", () => {
+      setText(it.text);
+      setVoice(it.voice, true);
+      setSpeed(it.speed, true);
+      setPitch(it.pitch, true);
+      setRange(it.range, true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    li.append(b);
+    histEl.append(li);
+  }
+}
+
+/* ── 생성 ── */
+
+let busy = false, lastUrl = null;
+
+function setBusy(on, label) {
+  busy = on;
+  makeBtn.disabled = on || !textEl.value.trim();
+  makeBtn.setAttribute("aria-busy", String(on));
+  makeBtn.textContent = on ? label : "음성 만들기";
+}
+
+function stamp() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`;
+}
+
+async function make() {
+  const text = textEl.value.trim();
+  if (!text || busy) return;
+  noteEl.classList.remove("err");
+  noteEl.textContent = "문장은 기기 밖으로 나가지 않고 이 기기 안에서 음성이 만들어져요.";
+  setBusy(true, engine === "ready" ? "음성 만드는 중…" : "엔진 준비 중…");
+  await new Promise((r) => setTimeout(r, 30));
+  try {
+    const pcm = await synthesize(text, state.voice, state.speed, state.pitch, state.range);
+    const blob = toWav(pcm);
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(blob);
+    const dur = pcm.length / RATE;
+    audioEl.src = lastUrl;
+    audioEl.play().catch(() => {});
+    resultEl.hidden = false;
+    resultInfo.textContent = `${dur.toFixed(1)}초 · ${(blob.size / 1024).toFixed(0)}KB`;
+    saveEl.href = lastUrl;
+    saveEl.download = `풀잎TTS_${VOICES[state.voice]}_${stamp()}.wav`;
+    const rec = { id: `${Date.now()}`, text, voice: state.voice, speed: state.speed, pitch: state.pitch, range: state.range, dur: Number(dur.toFixed(2)), at: Date.now() };
+    pushHist(rec);
+    resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (e) {
+    console.error(e);
+    noteEl.classList.add("err");
+    noteEl.textContent = engine === "error" || !session
+      ? "음성 엔진을 불러오지 못했어요. 화면을 다시 열어 주세요."
+      : "읽을 수 있는 글자가 없어요. 한글 문장을 입력해 주세요.";
+  } finally {
+    setBusy(false);
+  }
+}
+
+/* ── 연결 ── */
+
+voicesEl.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-v]");
+  if (b) setVoice(Number(b.dataset.v));
+});
+
+speedEl.addEventListener("input", () => setSpeed(Number(speedEl.value)));
+pitchEl.addEventListener("input", () => setPitch(Number(pitchEl.value)));
+rangeEl.addEventListener("input", () => setRange(Number(rangeEl.value)));
+
+chipsEl.addEventListener("click", (e) => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  setText(b.dataset.text);
+  try { sessionStorage.setItem("p_draft", b.dataset.text); } catch {}
+});
+
+textEl.addEventListener("input", () => {
+  setText(textEl.value);
+  try { sessionStorage.setItem("p_draft", textEl.value); } catch {}
+});
+
+saveEl.addEventListener("click", (e) => {
+  if (!lastUrl) { e.preventDefault(); return; }
+  saveEl.href = lastUrl;
+  saveEl.download = `풀잎TTS_${VOICES[state.voice]}_${stamp()}.wav`;
+});
+
+makeBtn.addEventListener("click", make);
+
+/* 시작: 저장해 둔 설정만 읽고, 없으면 기본값 그대로 둔다 */
+setVoice(Math.min(2, Math.max(0, Number(store.get("p_voice", 0))) || 0), false);
+setSpeed(Math.min(1.4, Math.max(0.7, Number(store.get("p_speed", 1)) || 1)), false);
+setPitch(Math.min(6, Math.max(-6, Number(store.get("p_pitch", 0)) || 0)), false);
+setRange(Math.min(1.5, Math.max(0.6, Number(store.get("p_range", 1)) || 1)), false);
+let draft = null;
+try { draft = sessionStorage.getItem("p_draft"); } catch {}
+setText(draft !== null ? draft : SAMPLE);
+renderHist();
+
+/* 엔진은 첫 화면을 그린 뒤 미리 준비한다 */
+setTimeout(() => { boot().catch(() => {}); }, 60);
+
+/* 테스트용 훅 (화면에는 쓰지 않음) */
+window.__pulip = { boot, synthesize, toWav, splitSentences, get bootMs() { return bootMs; } };
+</script>
+</body>
+</html>
