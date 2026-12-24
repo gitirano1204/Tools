@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7e6">
+  <title>우리집 퀴즈쇼 · TV 호스트</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tv.css">
+</head>
+<body class="tv-body">
+<div class="tv-app" id="tvApp">
+
+  <!-- 상단 바 -->
+  <header class="tv-top">
+    <div class="brand">🎉 우리집 <span>퀴즈쇼</span></div>
+    <div class="top-right">
+      <button id="ttsBtn" class="pill-btn" type="button" aria-pressed="true">🔊 음성 ON</button>
+      <button id="exitBtn" class="pill-btn ghost" type="button" title="처음 화면으로">↩ 나가기</button>
+    </div>
+  </header>
+
+  <!-- 불러오는 중 -->
+  <section id="scene-loading" class="scene center">
+    <div class="spinner big"></div>
+    <p class="loading-text">문제 덱을 불러오는 중…</p>
+  </section>
+
+  <!-- 오류 -->
+  <section id="scene-error" class="scene center hidden">
+    <div class="error-card">
+      <div class="error-icon">😵</div>
+      <h2 id="errorTitle">문제 덱을 불러오지 못했어요</h2>
+      <p id="errorText" class="error-text"></p>
+      <button id="errorRetry" class="big-btn primary" type="button">🔄 다시 시도</button>
+    </div>
+  </section>
+
+  <!-- 대기실 -->
+  <section id="scene-lobby" class="scene lobby hidden">
+    <div class="lobby-top">
+      <div class="lobby-info">
+        <p class="kicker">📱 폰 카메라로 QR을 찍거나, 폰 브라우저에서 아래 주소로 접속하세요</p>
+        <div class="code-row" id="roomCodeRow">
+          <span class="code-label">방 코드</span>
+          <span id="roomCode" class="room-code">------</span>
+        </div>
+        <div class="join-url" id="joinUrl"></div>
+        <div id="lobbyStatus" class="lobby-status"><span class="spinner small"></span>연결 서버에 접속하는 중…</div>
+        <button id="retryConnBtn" class="big-btn primary hidden" type="button">🔄 연결 다시 시도</button>
+        <p class="lobby-note" id="lobbyNote">TV(이 화면)가 방장이에요. 폰은 버저 역할! 참가자가 입장하면 ‘게임 시작’을 누르세요.</p>
+      </div>
+      <div class="lobby-qr">
+        <div id="qrBox" class="qr-box"></div>
+        <p class="qr-cap">📷 카메라로 스캔!</p>
+      </div>
+    </div>
+
+    <div class="players-area">
+      <div class="players-head">
+        <h2>👥 참가자</h2>
+        <span id="playerCount" class="count-badge">0명</span>
+      </div>
+      <div id="playerCards" class="player-cards"></div>
+    </div>
+
+    <div class="lobby-actions">
+      <p id="startHint" class="hint">폰으로 접속한 참가자를 기다리는 중…</p>
+      <button id="startBtn" class="big-btn success" type="button" disabled>🚀 게임 시작</button>
+    </div>
+  </section>
+
+  <!-- 문제 -->
+  <section id="scene-question" class="scene question hidden">
+    <div class="q-head">
+      <span id="qProgress" class="q-progress">문제 1 / 10</span>
+      <span id="qCategory" class="q-cat">일반상식</span>
+    </div>
+    <h1 id="qText" class="q-text"></h1>
+    <div id="qOptions" class="q-options"></div>
+    <div class="q-foot">
+      <div class="timer-wrap" id="qTimerWrap">
+        <div class="timer-num"><span id="qSeconds">20</span><small>초</small></div>
+        <div class="timer-track"><div id="qTimerBar" class="timer-bar"></div></div>
+      </div>
+      <div class="answered-box">
+        <span id="answeredDots" class="answered-dots"></span>
+        <span id="answeredCount">응답 0 / 0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 정답 공개 -->
+  <section id="scene-reveal" class="scene reveal hidden">
+    <div class="reveal-main">
+      <div class="q-head">
+        <span id="rProgress" class="q-progress">문제 1 / 10</span>
+        <span id="rCategory" class="q-cat">일반상식</span>
+      </div>
+      <h1 id="rText" class="q-text small"></h1>
+      <div id="rOptions" class="q-options reveal-opts"></div>
+      <div class="explain-box"><span class="explain-icon">💡</span><span id="rExplain"></span></div>
+      <div class="reveal-foot">
+        <div id="rAnswerers" class="answerers"></div>
+        <button id="nextBtn" class="big-btn primary" type="button">다음 문제 ▶</button>
+      </div>
+      <div class="auto-next"><div id="autoNextBar"></div></div>
+      <p id="autoNextHint" class="hint small"></p>
+    </div>
+
+    <aside class="rank-panel">
+      <h2>🏆 실시간 순위</h2>
+      <ol id="rRanking" class="ranking"></ol>
+    </aside>
+  </section>
+
+  <!-- 최종 결과 -->
+  <section id="scene-final" class="scene final hidden">
+    <div id="confetti" aria-hidden="true"></div>
+    <div class="final-head"><h1>🏆 최종 결과</h1></div>
+    <div id="podium" class="podium"></div>
+    <ol id="finalRanking" class="final-ranking"></ol>
+    <button id="restartBtn" class="big-btn success" type="button">🔄 새 게임 시작</button>
+  </section>
+</div>
+
+<div id="tvToast" class="tv-toast" role="status" aria-live="polite"></div>
+
+<!-- 데모 모드: 내 폰 미리보기 -->
+<div id="phoneDock" class="phone-dock hidden">
+  <div class="phone-cap">📱 내 폰 화면 (데모)</div>
+  <div class="phone-shell">
+    <div class="phone-view" id="phoneSlot"></div>
+  </div>
+</div>
+
+<script src="lib/qrcode.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/host.js"></script>
+</body>
+</html>

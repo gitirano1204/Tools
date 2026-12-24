@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>우리집 퀴즈쇼</title>
+  <meta name="description" content="거실 TV와 스마트폰만 있으면 바로 즐기는 가족용 퀴즈쇼. TV는 사회자, 폰은 버저!">
+  <meta name="theme-color" content="#fff7e6">
+  <meta property="og:title" content="우리집 퀴즈쇼">
+  <meta property="og:description" content="TV는 사회자, 폰은 버저! 가족이 함께하는 20초 퀴즈쇼">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <script>
+    // QR(?room=XXXXXX)로 들어오면 바로 폰 버저 참가 화면으로
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var room = (p.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      if (room.length === 6) location.replace('play.html?room=' + room);
+    })();
+  </script>
+</head>
+<body class="landing-body">
+<main class="landing">
+  <div class="landing-hero">
+    <div class="hero-emoji" aria-hidden="true">🎉📺📱</div>
+    <h1 class="landing-title">우리집 <span>퀴즈쇼</span></h1>
+    <p class="landing-sub">거실 TV는 사회자, 가족 폰은 버저!<br>별도 가입·설치 없이 바로 시작해요.</p>
+  </div>
+
+  <div class="landing-actions">
+    <a class="landing-btn host" href="host.html">
+      <span class="lb-ic" aria-hidden="true">📺</span>
+      <span class="lb-txt"><b>TV 화면으로 시작</b><small>호스트 · 방 코드와 QR이 만들어져요</small></span>
+      <span class="lb-arrow" aria-hidden="true">▶</span>
+    </a>
+
+    <button class="landing-btn guest" id="joinToggle" type="button" aria-expanded="false" aria-controls="codePanel">
+      <span class="lb-ic" aria-hidden="true">📱</span>
+      <span class="lb-txt"><b>폰 버저로 참가</b><small>TV에 뜬 6자리 코드를 입력해요</small></span>
+      <span class="lb-arrow" aria-hidden="true">▼</span>
+    </button>
+
+    <div id="codePanel" class="code-panel hidden">
+      <input id="codeInput" class="input code-input" type="text" maxlength="6" inputmode="text"
+             autocomplete="off" autocapitalize="characters" spellcheck="false"
+             placeholder="6자리 방 코드 (예: ABC123)" aria-label="방 코드 6자리" />
+      <button id="codeGo" class="btn btn-primary code-go" type="button">입장 ▶</button>
+      <p id="codeMsg" class="code-msg" role="alert"></p>
+    </div>
+  </div>
+
+  <a class="demo-link" href="host.html?demo=1">🎮 혼자서 연습해 보기 (데모)</a>
+
+  <section class="howto">
+    <h2>이렇게 즐겨요</h2>
+    <ol>
+      <li><b>TV</b>(노트북·태블릿도 OK)에서 ‘TV 화면으로 시작’을 눌러 방을 만들어요.</li>
+      <li>TV에 뜬 <b>QR 코드</b>를 폰 카메라로 찍거나, 6자리 방 코드를 입력해요.</li>
+      <li>닉네임·아바타를 고르고 입장 → TV에서 <b>게임 시작</b>!</li>
+    </ol>
+    <p class="howto-note">⏱ 문제당 20초 · 빨리 맞힐수록 점수 UP(최대 1,000점) · 방해 아이템 <b>얼리기(3초)</b>·<b>안개(4초)</b>는 각 1회!</p>
+  </section>
+
+  <footer class="landing-foot">가족용 · 별도 가입 없음 · TV와 폰이 같은 Wi-Fi에 있으면 가장 안정적이에요</footer>
+</main>
+
+<script src="js/shared.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* 우리집 퀴즈쇼 - 공통 기본 스타일 */
+:root {
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
+  --navy: #14213d;
+  --ink: #1f2937;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --green: #16a34a;
+  --red: #e11d48;
+  --amber: #f59e0b;
+  --line: #e2e8f0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input { font-family: inherit; }
+a { color: inherit; }
+.hidden { display: none !important; }
+
+.spinner {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 5px solid #dbeafe; border-top-color: var(--blue);
+  animation: spin .8s linear infinite; flex: none;
+}
+.spinner.small { width: 18px; height: 18px; border-width: 3px; }
+.spinner.big { width: 64px; height: 64px; border-width: 7px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pop { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes popIn { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* 공용 버튼/입력 */
+.btn {
+  border: none; border-radius: 16px; padding: 14px 18px;
+  font-size: 17px; font-weight: 800; cursor: pointer;
+  transition: transform .08s, opacity .15s; touch-action: manipulation;
+}
+.btn:active { transform: translateY(2px); }
+.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 4px 0 #1e40af; }
+.btn-ghost { background: #fff; color: #334155; box-shadow: 0 3px 0 #cbd5e1; }
+.btn:disabled { opacity: .5; box-shadow: none; cursor: not-allowed; }
+
+.input {
+  width: 100%; border: 2px solid var(--line); border-radius: 14px;
+  padding: 13px 14px; font-size: 17px; font-weight: 700; color: var(--navy);
+  background: #fff; outline: none;
+}
+.input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
+.input::placeholder { color: #94a3b8; font-weight: 600; }

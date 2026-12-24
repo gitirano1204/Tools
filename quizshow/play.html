@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7e6">
+  <title>우리집 퀴즈쇼 · 폰 버저</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/phone.css">
+</head>
+<body class="phone-body">
+<div id="app">
+
+  <!-- 1. 입장 -->
+  <section id="screen-join" class="screen">
+    <div class="join-wrap">
+      <div class="brand-mini">🎉 우리집 퀴즈쇼</div>
+      <h1 class="join-title">폰 버저로 참가</h1>
+      <p id="joinDemoNote" class="demo-note hidden">🎮 데모 연습 모드 · 봇 친구들과 함께해요</p>
+
+      <div id="joinCodeRow" class="field">
+        <label class="field-label" for="joinCode">방 코드 (TV 화면에 있는 6자리)</label>
+        <input id="joinCode" class="input code-input" type="text" inputmode="text" autocomplete="off"
+               autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="예: ABC123" />
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="nickInput">닉네임 (최대 10자)</label>
+        <input id="nickInput" class="input" type="text" maxlength="12" autocomplete="off" placeholder="예: 엄마, 아빠, 상훈" />
+      </div>
+
+      <div class="field">
+        <div class="field-label">아바타 선택</div>
+        <div id="avatarGrid" class="avatar-grid" role="radiogroup" aria-label="아바타 선택"></div>
+      </div>
+
+      <p id="joinMsg" class="join-msg" role="alert"></p>
+      <button id="joinBtn" class="btn btn-primary btn-join" type="button">입장하기 ▶</button>
+    </div>
+  </section>
+
+  <!-- 2. 연결 중 / 연결 실패 -->
+  <section id="screen-connect" class="screen hidden">
+    <div class="center-wrap">
+      <div id="connectSpin" class="spinner big"></div>
+      <h2 id="connectTitle" class="connect-title">TV에 연결하는 중…</h2>
+      <p id="connectText" class="connect-text">잠시만 기다려 주세요</p>
+      <div id="connectErrBox" class="err-box hidden">
+        <div class="err-icon">📡</div>
+        <p id="connectErrText" class="err-text"></p>
+        <button id="reconnectBtn" class="btn btn-primary" type="button">🔄 다시 연결</button>
+        <button id="backBtn" class="btn btn-ghost" type="button">← 처음으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 대기실 -->
+  <section id="screen-lobby" class="screen hidden">
+    <div class="center-wrap">
+      <div class="lobby-emoji">📺</div>
+      <h2 class="lobby-title">TV에서 게임 시작 대기 중…</h2>
+      <p class="lobby-sub">준비됐어요! TV 화면을 보면서 기다려 주세요.</p>
+      <div id="lobbyMe" class="me-chip"></div>
+      <div id="lobbyCount" class="lobby-count"></div>
+    </div>
+  </section>
+
+  <!-- 4. 문제 -->
+  <section id="screen-question" class="screen hidden">
+    <div class="q-top">
+      <span id="qChip" class="q-chip">문제 1 / 10</span>
+      <span id="qCat" class="q-cat">일반상식</span>
+    </div>
+    <div id="qText" class="q-mini-text"></div>
+    <div class="ptimer" id="qTimer">
+      <span id="qTimerNum" class="ptimer-num">20</span>
+      <div class="ptimer-track"><div id="qTimerBar" class="ptimer-bar"></div></div>
+    </div>
+
+    <div class="play-area">
+      <div class="choices-wrap">
+        <div id="choices" class="choices"></div>
+        <div id="fogOverlay" class="fog-overlay hidden" aria-hidden="true">
+          <span class="fog-icon">🌫️</span>
+          <span class="fog-title">안개에 가렸어요!</span>
+          <span class="fog-count"><b id="fogCount">4</b>초 뒤에 걷혀요</span>
+        </div>
+        <div id="submittedRibbon" class="submitted-ribbon hidden"></div>
+      </div>
+
+      <div id="items" class="items">
+        <button id="itemFreeze" class="item-btn" type="button"></button>
+        <button id="itemFog" class="item-btn" type="button"></button>
+      </div>
+
+      <div id="freezeOverlay" class="freeze-overlay hidden" aria-hidden="true">
+        <span class="ice-icon">🧊</span>
+        <span id="freezeFrom" class="freeze-from">얼었어요!</span>
+        <span id="freezeCount" class="freeze-count">3</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 정답 공개 -->
+  <section id="screen-reveal" class="screen hidden">
+    <div class="q-top">
+      <span id="rChip" class="q-chip">문제 1 / 10</span>
+      <span id="rCat" class="q-cat">일반상식</span>
+    </div>
+
+    <div class="r-hero-wrap">
+      <div id="rHero" class="r-hero good">🎉 정답!</div>
+      <div id="rHeroPoints" class="r-hero-points">+850점</div>
+      <div id="rHeroSub" class="r-hero-sub"></div>
+    </div>
+
+    <div class="r-answer">
+      <div class="r-answer-label">정답</div>
+      <div id="rAnswer" class="r-answer-main"></div>
+      <div id="rExplain" class="r-explain"></div>
+    </div>
+
+    <div class="r-me">
+      <div class="r-me-box"><span class="r-me-label">내 순위</span><b id="rMeRank">-위</b></div>
+      <div class="r-me-box"><span class="r-me-label">내 점수</span><b id="rMeScore">0점</b></div>
+    </div>
+
+    <ol id="rRanking" class="mini-ranking"></ol>
+    <p class="r-hint">다음 문제는 TV 화면에서 곧 시작돼요!</p>
+  </section>
+
+  <!-- 6. 최종 결과 -->
+  <section id="screen-final" class="screen hidden">
+    <div class="final-head">🏆 최종 결과</div>
+    <div id="fMe" class="final-me"></div>
+    <ol id="fRanking" class="mini-ranking final"></ol>
+    <p class="r-hint">TV에서 ‘새 게임 시작’을 누르면 대기실로 돌아가요.</p>
+  </section>
+
+  <!-- 방해 아이템 대상 선택 시트 -->
+  <div id="sheetBackdrop" class="sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <h3 id="sheetTitle" class="sheet-title"></h3>
+      <div id="sheetList" class="sheet-list"></div>
+      <button id="sheetCancel" class="btn btn-ghost sheet-cancel" type="button">취소</button>
+    </div>
+  </div>
+
+  <!-- 연결 끊김 배너 -->
+  <div id="discBanner" class="disc-banner hidden">
+    <span>⚠ TV와 연결이 끊겼어요</span>
+    <button id="discRetry" type="button">다시 연결</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>
