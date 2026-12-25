@@ -304,3 +304,55 @@ html, body { height: 100%; }
   .item-btn { height: 46px; font-size: 13px; }
   .q-mini-text { -webkit-line-clamp: 1; }
 }
+
+/* ================= v2: 포켓몬 아바타 그리드 ================= */
+.avatar-grid { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.avatar-btn { padding: 3px; border-radius: 14px; }
+.avatar-btn .pk { width: 100%; height: 100%; }
+.me-chip .mc-av { display: inline-flex; align-items: center; justify-content: center; }
+.me-chip .mc-av .pk { width: 1.4em; height: 1.4em; }
+.si-av { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; }
+.si-av .pk { width: 100%; height: 100%; }
+.mini-ranking .rav, .final-me .fm-sub .pk { display: inline-flex; align-items: center; }
+.mini-ranking .rav .pk { width: 1.35em; height: 1.35em; }
+
+/* ================= v2: 문제 화면 배지 ================= */
+#screen-question { gap: 6px; }
+.q-top { gap: 6px; }
+.q-mult { flex: none; font-size: 12.5px; font-weight: 900; background: linear-gradient(90deg, #fde68a, #fbbf24); color: #7a4b00; padding: 4px 8px; border-radius: 999px; }
+.q-fig-note { flex: none; font-size: 12.5px; font-weight: 800; color: #7c2d12; background: #ffedd5; border-radius: 10px; padding: 5px 8px; text-align: center; word-break: keep-all; }
+.double-badge { flex: none; text-align: center; font-size: 12.5px; font-weight: 900; color: #7c2d12; background: linear-gradient(90deg, #fde68a, #fbbf24); border-radius: 999px; padding: 5px 10px; }
+
+/* ================= v2: 아이템 4종 ================= */
+.items.items4 { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.items.items4 .item-btn { flex-direction: column; height: 60px; font-size: 11.5px; gap: 1px; padding: 3px 2px; border-radius: 14px; line-height: 1; }
+.items.items4 .item-btn .it-ic { font-size: 16px; line-height: 1; }
+.items.items4 .item-btn .it-label { font-size: 11.5px; font-weight: 900; white-space: nowrap; }
+.items.items4 .item-btn .it-cnt { font-size: 10px; padding: 1px 6px; }
+.item-btn.locked { opacity: .58; border-style: dashed; background: #f8fafc; box-shadow: none; }
+.item-btn.locked .it-cnt { background: #94a3b8; }
+.item-notice { flex: none; font-size: 12px; font-weight: 800; color: #475569; background: #e2e8f0; border-radius: 10px; padding: 4px 8px; text-align: center; }
+.item-notice.on { color: #7a4b00; background: #fef3c7; }
+.choice.removed { opacity: .12; filter: grayscale(1); pointer-events: none; box-shadow: none; }
+.choice.removed .letter, .choice.removed .ctext { visibility: hidden; }
+.choice.removed::after { content: '✂ 50:50'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 15px; font-weight: 900; color: #fff; white-space: nowrap; opacity: .95; }
+
+/* ================= v2: 꼴찌 분야 선택 · 라운드 이동 화면 ================= */
+.pick-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 6px 2px; }
+.b-emoji { font-size: 64px; line-height: 1; }
+.b-title { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -.02em; word-break: keep-all; }
+.b-sub { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.pick-timer { display: flex; align-items: center; gap: 10px; width: 100%; }
+.pick-track { flex: 1; height: 16px; border-radius: 999px; background: #e2e8f0; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .08); }
+.pick-bar { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f97316, #ef4444); transform-origin: left center; }
+.pick-sec { font-size: 24px; font-weight: 900; width: 32px; text-align: right; color: #dc2626; font-variant-numeric: tabular-nums; }
+.pick-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.pick-opt {
+  border: 2px solid #bfdbfe; background: #fff; border-radius: 18px; padding: 16px 8px;
+  font-family: inherit; font-size: 20px; font-weight: 900; color: var(--navy); box-shadow: 0 4px 0 #dbeafe;
+  cursor: pointer; word-break: keep-all;
+}
+.pick-opt:active { transform: translateY(2px); box-shadow: 0 2px 0 #dbeafe; }
+.pick-opt.sent { border-color: #16a34a; background: #dcfce7; box-shadow: none; }
+.pick-opt:disabled { opacity: .55; cursor: default; }
+.b-picker-note { font-size: 13px; font-weight: 800; color: #7a4b00; min-height: 18px; }

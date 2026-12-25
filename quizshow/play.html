@@ -31,7 +31,7 @@
       </div>
 
       <div class="field">
-        <div class="field-label">아바타 선택</div>
+        <div class="field-label">포켓몬 아바타 선택 (24종)</div>
         <div id="avatarGrid" class="avatar-grid" role="radiogroup" aria-label="아바타 선택"></div>
       </div>
 
@@ -66,17 +66,36 @@
     </div>
   </section>
 
+  <!-- 3.5 스테이지 보드: 꼴찌 분야 선택 / 라운드 이동 -->
+  <section id="screen-board" class="screen hidden">
+    <div class="pick-wrap">
+      <span id="bRoundChip" class="q-chip">R2 입장</span>
+      <div id="bEmoji" class="b-emoji">🗺️</div>
+      <h2 id="bTitle" class="b-title">다음 분야를 골라요!</h2>
+      <p id="bSub" class="b-sub"></p>
+      <div id="bPickTimer" class="pick-timer hidden">
+        <div class="pick-track"><div id="pickBar" class="pick-bar"></div></div>
+        <span id="pickSec" class="pick-sec">5</span>
+      </div>
+      <div id="pickOptions" class="pick-options"></div>
+      <div id="bPickerNote" class="b-picker-note"></div>
+    </div>
+  </section>
+
   <!-- 4. 문제 -->
   <section id="screen-question" class="screen hidden">
     <div class="q-top">
       <span id="qChip" class="q-chip">문제 1 / 10</span>
+      <span id="qMultBadge" class="q-mult hidden">×2배</span>
       <span id="qCat" class="q-cat">일반상식</span>
     </div>
     <div id="qText" class="q-mini-text"></div>
+    <div id="qFigureNote" class="q-fig-note hidden">🖼 그림 문제예요 — TV 화면을 보고 답을 고르세요!</div>
     <div class="ptimer" id="qTimer">
       <span id="qTimerNum" class="ptimer-num">20</span>
       <div class="ptimer-track"><div id="qTimerBar" class="ptimer-bar"></div></div>
     </div>
+    <div id="doubleBadge" class="double-badge hidden"></div>
 
     <div class="play-area">
       <div class="choices-wrap">
@@ -89,9 +108,12 @@
         <div id="submittedRibbon" class="submitted-ribbon hidden"></div>
       </div>
 
-      <div id="items" class="items">
+      <div id="itemNotice" class="item-notice hidden"></div>
+      <div id="items" class="items items4">
         <button id="itemFreeze" class="item-btn" type="button"></button>
         <button id="itemFog" class="item-btn" type="button"></button>
+        <button id="itemDouble" class="item-btn" type="button"></button>
+        <button id="itemFifty" class="item-btn" type="button"></button>
       </div>
 
       <div id="freezeOverlay" class="freeze-overlay hidden" aria-hidden="true">
@@ -158,6 +180,7 @@
 
 <script src="js/shared.js"></script>
 <script src="js/relay.js"></script>
+<script src="js/audio.js"></script>
 <script src="js/player.js"></script>
 </body>
 </html>

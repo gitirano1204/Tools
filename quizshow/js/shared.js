@@ -1,4 +1,4 @@
-/* 우리집 퀴즈쇼 - 공용 유틸 (host / player / landing 공통) */
+/* 우리집 퀴즈쇼 v2 - 공용 유틸 (host / player / landing 공통, ES5) */
 (function () {
   'use strict';
   var QS = {};
@@ -6,15 +6,46 @@
   QS.LETTERS = ['A', 'B', 'C', 'D'];
   QS.ID_PREFIX = 'pikl-quiz-';
   QS.CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 0/O/1/I 제외
-  QS.AVATARS = ['🦊', '🐼', '🐯', '🐸', '🐵', '🐰', '🦁', '🐨', '🐧', '🐙', '🦄', '🐶'];
+
+  // 포켓몬 아바타 24종 (assets/avatars/{id}.png, 128×128 투명 PNG)
+  QS.AVATARS = [
+    'pikachu', 'charizard', 'bulbasaur', 'squirtle', 'eevee', 'snorlax',
+    'gengar', 'jigglypuff', 'psyduck', 'mew', 'mewtwo', 'lucario',
+    'greninja', 'gardevoir', 'dragonite', 'gyarados', 'lapras', 'togepi',
+    'mimikyu', 'umbreon', 'sylveon', 'meowth', 'rayquaza', 'tyranitar'
+  ];
+  // 이미지 로드 실패 시 대체 표시(이모지)
+  QS.AVATAR_EMOJI = {
+    pikachu: '⚡', charizard: '🔥', bulbasaur: '🌱', squirtle: '💧', eevee: '🦊', snorlax: '😴',
+    gengar: '👻', jigglypuff: '🎤', psyduck: '🦆', mew: '🌸', mewtwo: '🔮', lucario: '🥋',
+    greninja: '🥷', gardevoir: '💗', dragonite: '🐲', gyarados: '🌊', lapras: '🐢', togepi: '🥚',
+    mimikyu: '🎭', umbreon: '🌙', sylveon: '🎀', meowth: '🪙', rayquaza: '🐉', tyranitar: '🦖'
+  };
+  QS.AVATAR_BASE = 'assets/avatars/';
+
+  // 5라운드 보드 구성 (기본 모드)
+  QS.ROUNDS = [
+    { r: 1, mult: 1, item: false, name: '기본', icon: '🎲' },
+    { r: 2, mult: 1, item: true,  name: '아이템전', icon: '⚡' },
+    { r: 3, mult: 2, item: false, name: '찬스', icon: '💰' },
+    { r: 4, mult: 1, item: true,  name: '아이템전', icon: '⚡' },
+    { r: 5, mult: 3, item: false, name: '파이널', icon: '🔥' }
+  ];
+  QS.BOARD_ROUNDS = 5;
+  QS.BOARD_Q_PER_ROUND = 3;     // 라운드당 3문제 = 총 15문제
+  QS.CLASSIC_COUNTS = [5, 10, 15, 20];
 
   QS.BASE_SCORE = 500;    // 정답 기본점
   QS.SPEED_BONUS = 500;   // 속도 가산점 최대
   QS.FREEZE_MS = 3000;    // 얼리기 3초
   QS.FOG_MS = 4000;       // 안개 가리기 4초
   QS.AUTO_NEXT_MS = 5000; // 정답 공개 후 자동 전환
+  QS.PICK_MS = 5000;      // 꼴찌 분야 선택 제한 5초
+  QS.BOARD_MS = 2300;     // 스테이지 보드 전환 화면 길이
   QS.DEFAULT_LIMIT_MS = 20000;
   QS.MAX_PLAYERS = 12;
+  QS.ITEM_KINDS = ['freeze', 'fog', 'double', 'fifty'];
+  QS.ITEM_NAMES = { freeze: '얼리기', fog: '안개', double: '×2 점수권', fifty: '50:50' };
 
   // 정답이면 기본 500 + 남은 시간 비율 × 500 (최대 1,000). 오답은 0.
   QS.calcScore = function (correct, elapsedMs, limitMs) {
@@ -23,6 +54,29 @@
     if (ratio < 0) ratio = 0;
     if (ratio > 1) ratio = 1;
     return QS.BASE_SCORE + Math.round(QS.SPEED_BONUS * ratio);
+  };
+
+  QS.roundDef = function (r) {
+    return QS.ROUNDS[r - 1] || null;
+  };
+
+  // R3 "💰 찬스 ×2배" / R5 "🔥 파이널 ×3배" 같은 짧은 라운드 표기
+  QS.roundTag = function (r) {
+    var d = QS.roundDef(r);
+    if (!d) return '';
+    var s = 'R' + d.r + ' ' + d.icon + ' ' + d.name;
+    if (d.mult > 1) s += ' ×' + d.mult + '배';
+    if (d.item && d.icon !== '⚡') s += ' ⚡';
+    return s;
+  };
+
+  QS.shuffle = function (arr) {
+    var a = (arr || []).slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
   };
 
   QS.genCode = function (len) {
@@ -57,6 +111,27 @@
     return QS.AVATARS.indexOf(a) >= 0 ? a : QS.AVATARS[0];
   };
 
+  QS.avatarSrc = function (id) {
+    return QS.AVATAR_BASE + QS.cleanAvatar(id) + '.png';
+  };
+
+  // <img> 아바타. 로드 실패 시 QS.avatarFail(this)가 이모지로 바꿔 준다.
+  QS.avatarHtml = function (id, cls) {
+    id = QS.cleanAvatar(id);
+    var em = QS.AVATAR_EMOJI[id] || '❓';
+    return '<img class="pk ' + (cls || '') + '" src="' + QS.avatarSrc(id) + '" alt="' + QS.esc(id) + '"' +
+      ' data-em="' + QS.esc(em) + '" onerror="window.QS&&window.QS.avatarFail(this)">';
+  };
+
+  QS.avatarFail = function (img) {
+    if (!img || !img.parentNode) return;
+    var span = document.createElement('span');
+    var cls = String(img.className || '').replace(/\bpk\b/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    span.className = (cls ? cls + ' ' : '') + 'pk-fallback';
+    span.textContent = img.getAttribute('data-em') || '❓';
+    img.parentNode.replaceChild(span, img);
+  };
+
   QS.esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -88,10 +163,101 @@
     var medal = p.rank === 1 ? '🥇' : p.rank === 2 ? '🥈' : p.rank === 3 ? '🥉' : (p.rank + '위');
     return '<li class="rank-row r' + p.rank + (isMe ? ' me' : '') + '">' +
       '<span class="rk">' + medal + '</span>' +
-      '<span class="rav">' + QS.esc(p.avatar) + '</span>' +
+      '<span class="rav">' + QS.avatarHtml(p.avatar) + '</span>' +
       '<span class="rnick">' + QS.esc(p.nick) + (isMe ? ' <em>나</em>' : '') + '</span>' +
       '<span class="rscore">' + QS.fmt(p.score) + '</span>' +
       '</li>';
+  };
+
+  // ---------------- 명예의 전당 (TV localStorage) ----------------
+  QS.HALL_KEY = 'qs-hall-v1';
+  QS.Hall = {
+    blank: function () { return { top: [], wins: [] }; },
+    load: function () {
+      try {
+        var raw = localStorage.getItem(QS.HALL_KEY);
+        if (!raw) return QS.Hall.blank();
+        var d = JSON.parse(raw);
+        if (!d || typeof d !== 'object') return QS.Hall.blank();
+        var out = QS.Hall.blank();
+        if (Array.isArray(d.top)) {
+          d.top.forEach(function (e) {
+            if (!e || typeof e !== 'object') return;
+            var sc = Number(e.score);
+            if (!isFinite(sc) || sc <= 0) return;
+            out.top.push({
+              nick: QS.cleanNick(e.nick), avatar: QS.cleanAvatar(e.avatar),
+              score: Math.round(sc), mode: String(e.mode || ''), date: String(e.date || '')
+            });
+          });
+        }
+        if (Array.isArray(d.wins)) {
+          d.wins.forEach(function (e) {
+            if (!e || typeof e !== 'object') return;
+            var w = Number(e.wins);
+            if (!isFinite(w) || w <= 0) return;
+            out.wins.push({
+              nick: QS.cleanNick(e.nick), avatar: QS.cleanAvatar(e.avatar),
+              wins: Math.round(w), best: Math.max(0, Math.round(Number(e.best) || 0))
+            });
+          });
+        }
+        return out;
+      } catch (e) { return QS.Hall.blank(); }
+    },
+    save: function (data) {
+      try { localStorage.setItem(QS.HALL_KEY, JSON.stringify(data)); return true; } catch (e) { return false; }
+    },
+    today: function () {
+      var d = new Date();
+      var mm = d.getMonth() + 1, dd = d.getDate();
+      return d.getFullYear() + '-' + (mm < 10 ? '0' + mm : mm) + '-' + (dd < 10 ? '0' + dd : dd);
+    },
+    // 한 판이 끝나면 호출: 닉네임별 개인 최고 점수 TOP 10 + 우승 횟수 갱신
+    addGame: function (ranking, modeLabel) {
+      var data = QS.Hall.load();
+      var date = QS.Hall.today();
+      var list = ranking || [];
+      list.forEach(function (p) {
+        var nick = QS.cleanNick(p.nick);
+        var score = Math.round(Number(p.score) || 0);
+        if (score <= 0) return;
+        var found = null;
+        for (var i = 0; i < data.top.length; i++) if (data.top[i].nick === nick) { found = data.top[i]; break; }
+        if (found) {
+          if (score > found.score) {
+            found.score = score; found.avatar = QS.cleanAvatar(p.avatar);
+            found.mode = modeLabel || ''; found.date = date;
+          }
+        } else {
+          data.top.push({
+            nick: nick, avatar: QS.cleanAvatar(p.avatar),
+            score: score, mode: modeLabel || '', date: date
+          });
+        }
+        if (p.rank === 1) {
+          var w = null;
+          for (var j = 0; j < data.wins.length; j++) if (data.wins[j].nick === nick) { w = data.wins[j]; break; }
+          if (w) {
+            w.wins += 1; w.avatar = QS.cleanAvatar(p.avatar);
+            if (score > w.best) w.best = score;
+          } else {
+            data.wins.push({ nick: nick, avatar: QS.cleanAvatar(p.avatar), wins: 1, best: score });
+          }
+        }
+      });
+      data.top.sort(function (a, b) { return b.score - a.score; });
+      data.top = data.top.slice(0, 10);
+      data.wins.sort(function (a, b) {
+        if (b.wins !== a.wins) return b.wins - a.wins;
+        return b.best - a.best;
+      });
+      QS.Hall.save(data);
+      return data;
+    },
+    clear: function () {
+      try { localStorage.removeItem(QS.HALL_KEY); } catch (e) {}
+    }
   };
 
   window.QS = QS;

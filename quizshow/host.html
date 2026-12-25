@@ -14,9 +14,12 @@
 
   <!-- 상단 바 -->
   <header class="tv-top">
-    <div class="brand">🎉 우리집 <span>퀴즈쇼</span></div>
+    <div class="brand">🎉 우리집 <span>퀴즈쇼</span><em class="brand-v2">v2</em></div>
     <div class="top-right">
-      <button id="ttsBtn" class="pill-btn" type="button" aria-pressed="true">🔊 음성 ON</button>
+      <button id="bgmBtn" class="pill-btn" type="button" aria-pressed="true">🎵 BGM ON</button>
+      <button id="sfxBtn" class="pill-btn" type="button" aria-pressed="true">🔔 효과음 ON</button>
+      <button id="ttsBtn" class="pill-btn off" type="button" aria-pressed="false">🔇 음성 OFF</button>
+      <button id="rankBtn" class="pill-btn" type="button">🏆 랭킹</button>
       <button id="exitBtn" class="pill-btn ghost" type="button" title="처음 화면으로">↩ 나가기</button>
     </div>
   </header>
@@ -66,8 +69,43 @@
     </div>
 
     <div class="lobby-actions">
-      <p id="startHint" class="hint">폰으로 접속한 참가자를 기다리는 중…</p>
-      <button id="startBtn" class="big-btn success" type="button" disabled>🚀 게임 시작</button>
+      <div class="mode-box">
+        <div class="mode-row" role="radiogroup" aria-label="게임 모드">
+          <button id="modeBoard" class="mode-btn sel" type="button" data-mode="board" role="radio" aria-checked="true">🗺️ 5라운드 보드 <small>기본 · 15문제</small></button>
+          <button id="modeClassic" class="mode-btn" type="button" data-mode="classic" role="radio" aria-checked="false">🎯 클래식 <small>문제 수 선택</small></button>
+          <span id="classicCountRow" class="count-row hidden">
+            <button class="count-btn" type="button" data-count="5">5</button>
+            <button class="count-btn sel" type="button" data-count="10">10</button>
+            <button class="count-btn" type="button" data-count="15">15</button>
+            <button class="count-btn" type="button" data-count="20">20</button>
+          </span>
+        </div>
+        <p id="modeDesc" class="mode-desc">R1 기본 → R2 ⚡아이템전 → R3 💰찬스 ×2 → R4 ⚡아이템전 → R5 🔥파이널 ×3 · 라운드마다 꼴찌가 다음 분야 선택</p>
+      </div>
+      <div class="start-box">
+        <p id="startHint" class="hint">폰으로 접속한 참가자를 기다리는 중…</p>
+        <div class="start-row">
+          <button id="lobbyRankBtn" class="pill-btn" type="button">🏆 랭킹</button>
+          <button id="startBtn" class="big-btn success" type="button" disabled>🚀 게임 시작</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 스테이지 보드 (라운드 전환 + 꼴찌 분야 선택) -->
+  <section id="scene-board" class="scene board hidden">
+    <div class="board-head">
+      <span class="board-title">🗺️ 스테이지 보드</span>
+      <span id="boardChip" class="q-progress">R2 입장!</span>
+      <span id="boardMsg" class="board-msg"></span>
+      <span id="boardCount" class="board-count"></span>
+    </div>
+    <div class="stage-board" id="stageBoard">
+      <div class="stage-pins" id="stagePins"></div>
+      <div class="stage-nodes" id="stageNodes"></div>
+    </div>
+    <div class="board-foot">
+      <span id="boardNextInfo" class="board-next-info"></span>
     </div>
   </section>
 
@@ -75,9 +113,12 @@
   <section id="scene-question" class="scene question hidden">
     <div class="q-head">
       <span id="qProgress" class="q-progress">문제 1 / 10</span>
+      <span id="qRoundChip" class="q-round hidden">R1 🎲 기본</span>
       <span id="qCategory" class="q-cat">일반상식</span>
+      <span id="qItemBadge" class="q-item-badge hidden">⚡ 아이템전!</span>
     </div>
     <h1 id="qText" class="q-text"></h1>
+    <div id="qFigure" class="q-figure hidden"></div>
     <div id="qOptions" class="q-options"></div>
     <div class="q-foot">
       <div class="timer-wrap" id="qTimerWrap">
@@ -89,6 +130,13 @@
         <span id="answeredCount">응답 0 / 0</span>
       </div>
     </div>
+    <div id="multFlash" class="mult-flash hidden" aria-hidden="true">
+      <div class="mf-inner">
+        <span id="mfIcon" class="mf-icon">💰</span>
+        <b id="mfText" class="mf-text">찬스 라운드 ×2배</b>
+        <small id="mfSub" class="mf-sub">정답이면 최대 2,000점!</small>
+      </div>
+    </div>
   </section>
 
   <!-- 정답 공개 -->
@@ -96,7 +144,9 @@
     <div class="reveal-main">
       <div class="q-head">
         <span id="rProgress" class="q-progress">문제 1 / 10</span>
+        <span id="rRoundChip" class="q-round hidden">R1</span>
         <span id="rCategory" class="q-cat">일반상식</span>
+        <span id="rMultBadge" class="r-mult-badge hidden">💰 ×2배 적용!</span>
       </div>
       <h1 id="rText" class="q-text small"></h1>
       <div id="rOptions" class="q-options reveal-opts"></div>
@@ -113,16 +163,56 @@
       <h2>🏆 실시간 순위</h2>
       <ol id="rRanking" class="ranking"></ol>
     </aside>
+
+    <!-- 정답 공개 "짠!" 오버레이: 실루엣 포켓몬 → 풀컬러 / 수학 그림 다시 보기 -->
+    <div id="revealPop" class="reveal-pop hidden" aria-hidden="true">
+      <div class="pop-card">
+        <div id="popImg" class="pop-img"></div>
+        <div id="popCap" class="pop-cap"></div>
+      </div>
+    </div>
   </section>
 
-  <!-- 최종 결과 -->
+  <!-- 최종 결과 (우승 세레머니) -->
   <section id="scene-final" class="scene final hidden">
     <div id="confetti" aria-hidden="true"></div>
-    <div class="final-head"><h1>🏆 최종 결과</h1></div>
-    <div id="podium" class="podium"></div>
+    <div class="final-stage">
+      <div id="pod2" class="podium-side second"></div>
+      <div id="champion" class="champion">
+        <div class="champ-crown" aria-hidden="true">👑</div>
+        <div id="champAv" class="champ-av"></div>
+        <div id="champNick" class="champ-nick"></div>
+        <div id="champScore" class="champ-score"></div>
+        <div class="champ-tag">🏆 우승!</div>
+      </div>
+      <div id="pod3" class="podium-side third"></div>
+    </div>
     <ol id="finalRanking" class="final-ranking"></ol>
-    <button id="restartBtn" class="big-btn success" type="button">🔄 새 게임 시작</button>
+    <div class="final-actions">
+      <span id="finalMode" class="final-mode"></span>
+      <button id="finalRankBtn" class="pill-btn" type="button">🏆 랭킹</button>
+      <button id="restartBtn" class="big-btn success" type="button">🔄 새 게임 시작</button>
+    </div>
   </section>
+</div>
+
+<!-- 🏆 명예의 전당 -->
+<div id="rankModal" class="rank-modal hidden" role="dialog" aria-modal="true" aria-label="명예의 전당">
+  <div class="rank-card">
+    <div class="rank-head">
+      <h2>🏆 명예의 전당</h2>
+      <div class="rank-tabs">
+        <button id="rankTabTop" class="rank-tab sel" type="button">최고 점수 TOP 10</button>
+        <button id="rankTabWins" class="rank-tab" type="button">우승 횟수</button>
+      </div>
+      <button id="rankClose" class="pill-btn ghost" type="button">✕ 닫기</button>
+    </div>
+    <div id="rankBody" class="rank-body"></div>
+    <div class="rank-foot">
+      <span class="hint small">이 TV에 자동 저장돼요 · 새 게임 후에도 유지</span>
+      <button id="rankReset" class="pill-btn danger" type="button">🗑 기록 초기화</button>
+    </div>
+  </div>
 </div>
 
 <div id="tvToast" class="tv-toast" role="status" aria-live="polite"></div>
@@ -138,6 +228,7 @@
 <script src="lib/qrcode.js"></script>
 <script src="js/shared.js"></script>
 <script src="js/relay.js"></script>
+<script src="js/audio.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/host.js"></script>
 </body>

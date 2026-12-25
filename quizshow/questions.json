@@ -1,86 +1,1474 @@
 {
   "title": "우리집 퀴즈쇼",
   "timeLimitSec": 20,
+  "categories": [
+    "상식",
+    "역사",
+    "수학",
+    "영어",
+    "포켓몬",
+    "스포츠",
+    "TV 프로그램",
+    "과학",
+    "지리",
+    "음식",
+    "넌센스"
+  ],
   "questions": [
     {
-      "id": "q01",
-      "category": "일반상식",
+      "id": "q001",
+      "category": "상식",
       "question": "우리나라(남한)에서 가장 높은 산은 어디일까요?",
-      "options": ["한라산", "지리산", "설악산", "태백산"],
-      "answer": 0,
+      "options": [
+        "지리산",
+        "한라산",
+        "설악산",
+        "태백산"
+      ],
+      "answer": 1,
       "explanation": "제주도 한라산이 해발 1,947m로 남한에서 가장 높아요."
     },
     {
-      "id": "q02",
-      "category": "일반상식",
+      "id": "q002",
+      "category": "상식",
       "question": "세계에서 면적이 가장 넓은 나라는 어디일까요?",
-      "options": ["캐나다", "중국", "미국", "러시아"],
-      "answer": 3,
+      "options": [
+        "러시아",
+        "중국",
+        "캐나다",
+        "미국"
+      ],
+      "answer": 0,
       "explanation": "러시아는 약 1,710만 km²로 세계에서 가장 넓은 나라예요."
     },
     {
-      "id": "q03",
-      "category": "생활 트렌드",
-      "question": "스마트폰을 케이블 없이 '놓기만' 해도 충전되는 기술은 무엇일까요?",
-      "options": ["무선 충전", "태양광 충전", "수소 충전", "보조 배터리"],
+      "id": "q003",
+      "category": "상식",
+      "question": "세계에서 인구가 가장 많은 나라는 어디일까요?",
+      "options": [
+        "인도네시아",
+        "중국",
+        "미국",
+        "인도"
+      ],
+      "answer": 3,
+      "explanation": "2023년 유엔 기준으로 인도가 중국을 넘어 세계 인구 1위가 됐어요."
+    },
+    {
+      "id": "q004",
+      "category": "상식",
+      "question": "지구에서 가장 넓은 바다는 어디일까요?",
+      "options": [
+        "대서양",
+        "인도양",
+        "태평양",
+        "북극해"
+      ],
+      "answer": 2,
+      "explanation": "태평양은 지구 바다 면적의 절반 가까이를 차지하는 가장 넓은 바다예요."
+    },
+    {
+      "id": "q005",
+      "category": "상식",
+      "question": "국제연합(UN) 본부가 있는 도시는 어디일까요?",
+      "options": [
+        "빈",
+        "뉴욕",
+        "파리",
+        "제네바"
+      ],
+      "answer": 1,
+      "explanation": "유엔 본부는 미국 뉴욕에 있고, 제네바에는 유엔 유럽사무소가 있어요."
+    },
+    {
+      "id": "q006",
+      "category": "상식",
+      "question": "시계 바늘이 3시 정각일 때 시침과 분침이 이루는 각도는 몇 도일까요?",
+      "options": [
+        "30도",
+        "60도",
+        "90도",
+        "180도"
+      ],
+      "answer": 2,
+      "explanation": "3시 정각이면 시침은 3, 분침은 12를 가리켜 직각(90도)을 이뤄요."
+    },
+    {
+      "id": "q007",
+      "category": "상식",
+      "question": "1년 365일은 약 몇 주일까요?",
+      "options": [
+        "48주",
+        "50주",
+        "52주",
+        "54주"
+      ],
+      "answer": 2,
+      "explanation": "365를 7로 나누면 52주하고 하루가 조금 더 남아요."
+    },
+    {
+      "id": "q008",
+      "category": "상식",
+      "question": "지구에 사계절이 생기는 까닭은 무엇일까요?",
+      "options": [
+        "지구 자전축이 기울어진 채 공전해서",
+        "태양과 지구의 거리가 항상 같아서",
+        "지구 공전 궤도가 타원형이라서",
+        "달이 지구 주위를 돌아서"
+      ],
       "answer": 0,
-      "explanation": "무선 충전은 자기장을 이용해 케이블 없이 전기를 옮기는 기술이에요."
+      "explanation": "지구는 자전축이 약 23.5도 기울어진 채 태양 주위를 돌기 때문에 계절이 바뀌어요."
     },
     {
-      "id": "q04",
-      "category": "생활 트렌드",
-      "question": "유튜브 쇼츠·틱톡처럼 1분 안팎의 짧은 세로 영상을 부르는 말은?",
-      "options": ["롱폼", "숏폼", "팟캐스트", "웹툰"],
-      "answer": 1,
-      "explanation": "짧고 빠르게 보는 세로형 영상을 '숏폼'이라고 해요."
-    },
-    {
-      "id": "q05",
-      "category": "넌센스",
-      "question": "세상에서 가장 뜨거운 과일은 무엇일까요?",
-      "options": ["수박", "딸기", "천도복숭아", "포도"],
+      "id": "q009",
+      "category": "상식",
+      "question": "지구에서 가장 가까운 별(항성)은 무엇일까요?",
+      "options": [
+        "북극성",
+        "프록시마 센타우리",
+        "태양",
+        "시리우스"
+      ],
       "answer": 2,
-      "explanation": "'천 도(1000도) 복숭아'라서 가장 뜨겁대요! 😆"
+      "explanation": "태양도 별(항성)이라서 지구에서 가장 가까운 별은 바로 태양이에요."
     },
     {
-      "id": "q06",
-      "category": "넌센스",
-      "question": "세상에서 가장 무서운 새는 무엇일까요?",
-      "options": ["참새", "독수리", "비둘기", "앵무새"],
+      "id": "q010",
+      "category": "상식",
+      "question": "국제연합(UN) 안전보장이사회의 상임이사국은 모두 몇 나라일까요?",
+      "options": [
+        "3개국",
+        "5개국",
+        "7개국",
+        "10개국"
+      ],
       "answer": 1,
-      "explanation": "'독'이 있는 수리(새)라서 무서워요! 🦅"
+      "explanation": "미국·영국·프랑스·러시아·중국 5개국이 상임이사국이에요."
     },
     {
-      "id": "q07",
-      "category": "청주·충북",
-      "question": "충청북도의 도청이 있는 도시는 어디일까요?",
-      "options": ["충주", "제천", "청주", "음성"],
+      "id": "q011",
+      "category": "역사",
+      "question": "우리 역사에서 최초의 국가로 전해지는 나라는 어디일까요?",
+      "options": [
+        "부여",
+        "백제",
+        "고조선",
+        "고구려"
+      ],
       "answer": 2,
-      "explanation": "충청북도청은 청주시에 있어요."
+      "explanation": "단군왕검이 세웠다고 전해지는 우리 역사 최초의 국가예요."
     },
     {
-      "id": "q08",
-      "category": "청주·충북",
-      "question": "청주를 가로질러 금강으로 흘러드는 강은 무엇일까요?",
-      "options": ["한강", "미호강", "낙동강", "영산강"],
+      "id": "q012",
+      "category": "역사",
+      "question": "훈민정음을 만든 조선의 왕은 누구일까요?",
+      "options": [
+        "세종대왕",
+        "성종",
+        "영조",
+        "태조"
+      ],
+      "answer": 0,
+      "explanation": "세종대왕이 1443년 훈민정음을 창제하고 1446년 반포했어요."
+    },
+    {
+      "id": "q013",
+      "category": "역사",
+      "question": "임진왜란 때 수군을 이끌고 왜군을 무찌른 장군은 누구일까요?",
+      "options": [
+        "이순신",
+        "강감찬",
+        "권율",
+        "을지문덕"
+      ],
+      "answer": 0,
+      "explanation": "이순신 장군은 거북선을 이끌고 한산도 대첩 등에서 크게 승리했어요."
+    },
+    {
+      "id": "q014",
+      "category": "역사",
+      "question": "대한민국 정부가 수립된 날은 몇 월 며칠일까요?",
+      "options": [
+        "3월 1일",
+        "6월 25일",
+        "8월 15일",
+        "10월 3일"
+      ],
+      "answer": 2,
+      "explanation": "1948년 8월 15일에 대한민국 정부가 수립됐어요."
+    },
+    {
+      "id": "q015",
+      "category": "역사",
+      "question": "1392년 조선을 건국한 사람은 누구일까요?",
+      "options": [
+        "정도전",
+        "이방원",
+        "이성계",
+        "왕건"
+      ],
+      "answer": 2,
+      "explanation": "이성계가 1392년 조선을 세우고 태조가 되었어요."
+    },
+    {
+      "id": "q016",
+      "category": "역사",
+      "question": "고구려를 세운 사람은 누구일까요?",
+      "options": [
+        "온조",
+        "주몽",
+        "왕건",
+        "박혁거세"
+      ],
       "answer": 1,
-      "explanation": "미호강(미호천)은 청주를 지나 금강으로 흘러들어요."
+      "explanation": "고구려를 세운 시조는 주몽(동명성왕)이에요."
     },
     {
-      "id": "q09",
+      "id": "q017",
+      "category": "역사",
+      "question": "미국의 초대 대통령은 누구일까요?",
+      "options": [
+        "조지 워싱턴",
+        "토머스 제퍼슨",
+        "에이브러햄 링컨",
+        "프랭클린 루스벨트"
+      ],
+      "answer": 0,
+      "explanation": "조지 워싱턴이 미국의 첫 번째 대통령이에요."
+    },
+    {
+      "id": "q018",
+      "category": "역사",
+      "question": "고대 이집트의 왕 무덤으로 유명한 건축물은 무엇일까요?",
+      "options": [
+        "콜로세움",
+        "만리장성",
+        "피라미드",
+        "파르테논 신전"
+      ],
+      "answer": 2,
+      "explanation": "피라미드는 고대 이집트 왕들의 거대한 무덤이에요."
+    },
+    {
+      "id": "q019",
+      "category": "역사",
+      "question": "콜럼버스가 1492년에 도착한 대륙은 어디일까요?",
+      "options": [
+        "아프리카",
+        "아메리카",
+        "아시아",
+        "오세아니아"
+      ],
+      "answer": 1,
+      "explanation": "콜럼버스는 1492년 아메리카 대륙에 도착했어요."
+    },
+    {
+      "id": "q020",
+      "category": "역사",
+      "question": "고대 로마 제국의 중심 도시 로마는 오늘날 어느 나라의 수도일까요?",
+      "options": [
+        "터키",
+        "이집트",
+        "그리스",
+        "이탈리아"
+      ],
+      "answer": 3,
+      "explanation": "로마는 오늘날 이탈리아의 수도예요."
+    },
+    {
+      "id": "q021",
+      "category": "수학",
+      "question": "그림처럼 큰 삼각형의 꼭짓점에서 밑변으로 선을 2개 그었어요. 이 그림에서 찾을 수 있는 삼각형은 모두 몇 개일까요?",
+      "options": [
+        "3개",
+        "5개",
+        "6개",
+        "8개"
+      ],
+      "answer": 2,
+      "explanation": "작은 삼각형 3개 + 두 칸짜리 2개 + 가장 큰 삼각형 1개 = 모두 6개예요.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\" role=\"img\"><g fill=\"none\" stroke=\"#14213d\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"200.0\" y1=\"26.0\" x2=\"36.0\" y2=\"236.0\"/><line x1=\"200.0\" y1=\"26.0\" x2=\"364.0\" y2=\"236.0\"/><line x1=\"36.0\" y1=\"236.0\" x2=\"364.0\" y2=\"236.0\"/><line x1=\"200.0\" y1=\"26.0\" x2=\"145.3\" y2=\"236.0\"/><line x1=\"200.0\" y1=\"26.0\" x2=\"254.7\" y2=\"236.0\"/></g></svg>"
+    },
+    {
+      "id": "q022",
+      "category": "수학",
+      "question": "그림은 작은 정사각형 4개로 만든 큰 정사각형이에요. 이 그림에서 찾을 수 있는 정사각형은 모두 몇 개일까요?",
+      "options": [
+        "4개",
+        "5개",
+        "6개",
+        "8개"
+      ],
+      "answer": 1,
+      "explanation": "작은 정사각형 4개에, 네 개를 합친 가장 큰 정사각형 1개를 더하면 모두 5개예요.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\" role=\"img\"><g fill=\"none\" stroke=\"#14213d\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"80.0\" y1=\"30.0\" x2=\"200.0\" y2=\"30.0\"/><line x1=\"80.0\" y1=\"30.0\" x2=\"80.0\" y2=\"150.0\"/><line x1=\"200.0\" y1=\"30.0\" x2=\"320.0\" y2=\"30.0\"/><line x1=\"200.0\" y1=\"30.0\" x2=\"200.0\" y2=\"150.0\"/><line x1=\"320.0\" y1=\"30.0\" x2=\"320.0\" y2=\"150.0\"/><line x1=\"80.0\" y1=\"150.0\" x2=\"200.0\" y2=\"150.0\"/><line x1=\"80.0\" y1=\"150.0\" x2=\"80.0\" y2=\"270.0\"/><line x1=\"200.0\" y1=\"150.0\" x2=\"320.0\" y2=\"150.0\"/><line x1=\"200.0\" y1=\"150.0\" x2=\"200.0\" y2=\"270.0\"/><line x1=\"320.0\" y1=\"150.0\" x2=\"320.0\" y2=\"270.0\"/><line x1=\"80.0\" y1=\"270.0\" x2=\"200.0\" y2=\"270.0\"/><line x1=\"200.0\" y1=\"270.0\" x2=\"320.0\" y2=\"270.0\"/></g></svg>"
+    },
+    {
+      "id": "q023",
+      "category": "수학",
+      "question": "그림처럼 정사각형의 두 대각선을 그었어요. 이 그림에서 찾을 수 있는 삼각형은 모두 몇 개일까요?",
+      "options": [
+        "4개",
+        "6개",
+        "8개",
+        "10개"
+      ],
+      "answer": 2,
+      "explanation": "작은 삼각형 4개 + 정사각형의 절반인 큰 삼각형 4개 = 모두 8개예요.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\" role=\"img\"><g fill=\"none\" stroke=\"#14213d\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"70.0\" y1=\"20.0\" x2=\"330.0\" y2=\"20.0\"/><line x1=\"330.0\" y1=\"20.0\" x2=\"330.0\" y2=\"280.0\"/><line x1=\"330.0\" y1=\"280.0\" x2=\"70.0\" y2=\"280.0\"/><line x1=\"70.0\" y1=\"280.0\" x2=\"70.0\" y2=\"20.0\"/><line x1=\"70.0\" y1=\"20.0\" x2=\"330.0\" y2=\"280.0\"/><line x1=\"330.0\" y1=\"20.0\" x2=\"70.0\" y2=\"280.0\"/></g></svg>"
+    },
+    {
+      "id": "q024",
+      "category": "수학",
+      "question": "쌓기나무를 그림처럼 쌓았어요. 보이지 않는 아래쪽 나무까지 포함하면 모두 몇 개일까요?",
+      "options": [
+        "4개",
+        "5개",
+        "6개",
+        "7개"
+      ],
+      "answer": 1,
+      "explanation": "각 칸에 쌓인 높이는 2, 1, 1, 1개예요. 2+1+1+1 = 모두 5개예요.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-92 -73 184 188\" role=\"img\"><polygon points=\"0.0,-21.0 42.0,0.0 0.0,21.0 -42.0,0.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,0.0 0.0,21.0 0.0,65.0 -42.0,44.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,0.0 0.0,21.0 0.0,65.0 42.0,44.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-65.0 42.0,-44.0 0.0,-23.0 -42.0,-44.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,-44.0 0.0,-23.0 0.0,21.0 -42.0,0.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,-44.0 0.0,-23.0 0.0,21.0 42.0,0.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,0.0 0.0,21.0 -42.0,42.0 -84.0,21.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,0.0 84.0,21.0 42.0,42.0 0.0,21.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-84.0,21.0 -42.0,42.0 -42.0,86.0 -84.0,65.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 42.0,42.0 42.0,86.0 0.0,65.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 -42.0,42.0 -42.0,86.0 0.0,65.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"84.0,21.0 42.0,42.0 42.0,86.0 84.0,65.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 42.0,42.0 0.0,63.0 -42.0,42.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,42.0 0.0,63.0 0.0,107.0 -42.0,86.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,42.0 0.0,63.0 0.0,107.0 42.0,86.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/></svg>"
+    },
+    {
+      "id": "q025",
+      "category": "수학",
+      "question": "이번에는 조금 더 높게 쌓기나무를 쌓았어요. 보이지 않는 아래쪽 나무까지 모두 몇 개일까요?",
+      "options": [
+        "5개",
+        "6개",
+        "7개",
+        "8개"
+      ],
+      "answer": 1,
+      "explanation": "각 칸에 쌓인 높이는 3, 1, 1, 1개예요. 3+1+1+1 = 모두 6개예요.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-92 -117 184 232\" role=\"img\"><polygon points=\"0.0,-21.0 42.0,0.0 0.0,21.0 -42.0,0.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,0.0 0.0,21.0 0.0,65.0 -42.0,44.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,0.0 0.0,21.0 0.0,65.0 42.0,44.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-65.0 42.0,-44.0 0.0,-23.0 -42.0,-44.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,-44.0 0.0,-23.0 0.0,21.0 -42.0,0.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,-44.0 0.0,-23.0 0.0,21.0 42.0,0.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-109.0 42.0,-88.0 0.0,-67.0 -42.0,-88.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,-88.0 0.0,-67.0 0.0,-23.0 -42.0,-44.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,-88.0 0.0,-67.0 0.0,-23.0 42.0,-44.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,0.0 0.0,21.0 -42.0,42.0 -84.0,21.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,0.0 84.0,21.0 42.0,42.0 0.0,21.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-84.0,21.0 -42.0,42.0 -42.0,86.0 -84.0,65.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 42.0,42.0 42.0,86.0 0.0,65.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 -42.0,42.0 -42.0,86.0 0.0,65.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"84.0,21.0 42.0,42.0 42.0,86.0 84.0,65.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 42.0,42.0 0.0,63.0 -42.0,42.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,42.0 0.0,63.0 0.0,107.0 -42.0,86.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,42.0 0.0,63.0 0.0,107.0 42.0,86.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/></svg>"
+    },
+    {
+      "id": "q026",
+      "category": "수학",
+      "question": "2 + 3 × 4 = ?",
+      "options": [
+        "9",
+        "14",
+        "20",
+        "24"
+      ],
+      "answer": 1,
+      "explanation": "곱셈을 먼저 계산해요. 3 × 4 = 12, 2 + 12 = 14예요."
+    },
+    {
+      "id": "q027",
+      "category": "수학",
+      "question": "정삼각형의 한 각의 크기는 몇 도일까요?",
+      "options": [
+        "45도",
+        "60도",
+        "90도",
+        "120도"
+      ],
+      "answer": 1,
+      "explanation": "정삼각형은 세 각의 크기가 모두 같아서 한 각이 60도예요."
+    },
+    {
+      "id": "q028",
+      "category": "수학",
+      "question": "직사각형의 네 각의 크기를 모두 더하면 몇 도일까요?",
+      "options": [
+        "180도",
+        "270도",
+        "360도",
+        "540도"
+      ],
+      "answer": 2,
+      "explanation": "사각형의 네 각의 합은 항상 360도예요."
+    },
+    {
+      "id": "q029",
+      "category": "수학",
+      "question": "동전을 한 번 던질 때 앞면이 나올 확률은 얼마일까요?",
+      "options": [
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "answer": 2,
+      "explanation": "앞면과 뒷면 두 가지 중 하나라서 확률은 1/2이에요."
+    },
+    {
+      "id": "q030",
+      "category": "수학",
+      "question": "1부터 10까지의 숫자를 모두 더하면 얼마일까요?",
+      "options": [
+        "45",
+        "50",
+        "55",
+        "100"
+      ],
+      "answer": 2,
+      "explanation": "(1+10), (2+9) … 11이 되는 짝이 5쌍이라서 11 × 5 = 55예요."
+    },
+    {
+      "id": "q031",
+      "category": "영어",
+      "question": "'고맙습니다'를 뜻하는 영어 표현은 무엇일까요?",
+      "options": [
+        "See you",
+        "Excuse me",
+        "Thank you",
+        "Good night"
+      ],
+      "answer": 2,
+      "explanation": "Thank you는 '고맙습니다'라는 뜻이에요."
+    },
+    {
+      "id": "q032",
+      "category": "영어",
+      "question": "'사과'를 뜻하는 영어 단어는 무엇일까요?",
+      "options": [
+        "grape",
+        "apple",
+        "orange",
+        "banana"
+      ],
+      "answer": 1,
+      "explanation": "사과는 영어로 apple이에요."
+    },
+    {
+      "id": "q033",
+      "category": "영어",
+      "question": "우리가 '핸드폰'이라고 부르는 휴대전화를 영어로 바르게 말하면 무엇일까요?",
+      "options": [
+        "cell phone",
+        "phone hand",
+        "hand phone",
+        "pocket phone"
+      ],
+      "answer": 0,
+      "explanation": "'핸드폰'은 콩글리시예요. 영어로는 cell phone(영국에서는 mobile phone)이라고 해요."
+    },
+    {
+      "id": "q034",
+      "category": "영어",
+      "question": "'오늘'을 뜻하는 영어 단어는 무엇일까요?",
+      "options": [
+        "tomorrow",
+        "today",
+        "yesterday",
+        "tonight"
+      ],
+      "answer": 1,
+      "explanation": "today는 '오늘', tomorrow는 '내일', yesterday는 '어제'예요."
+    },
+    {
+      "id": "q035",
+      "category": "영어",
+      "question": "영어로 '월요일'은 무엇일까요?",
+      "options": [
+        "Monday",
+        "Friday",
+        "Sunday",
+        "Tuesday"
+      ],
+      "answer": 0,
+      "explanation": "월요일은 Monday예요. 일요일은 Sunday예요."
+    },
+    {
+      "id": "q036",
+      "category": "영어",
+      "question": "'I am hungry.'의 뜻은 무엇일까요?",
+      "options": [
+        "나는 졸려",
+        "나는 피곤해",
+        "나는 배고파",
+        "나는 목말라"
+      ],
+      "answer": 2,
+      "explanation": "hungry는 '배고픈'이라는 뜻이에요."
+    },
+    {
+      "id": "q037",
+      "category": "영어",
+      "question": "다음 중 색깔이 아닌 영어 단어는 무엇일까요?",
+      "options": [
+        "red",
+        "blue",
+        "green",
+        "banana"
+      ],
+      "answer": 3,
+      "explanation": "red(빨강), blue(파랑), green(초록)은 색깔이고 banana는 '바나나'예요."
+    },
+    {
+      "id": "q038",
+      "category": "영어",
+      "question": "'See you later!'는 언제 하는 인사말일까요?",
+      "options": [
+        "고마울 때",
+        "헤어질 때",
+        "사과할 때",
+        "처음 만났을 때"
+      ],
+      "answer": 1,
+      "explanation": "'나중에 또 봐요!'라는 뜻으로 헤어질 때 하는 인사말이에요."
+    },
+    {
+      "id": "q039",
+      "category": "영어",
+      "question": "다음 중 '가족'을 뜻하는 영어 단어는 무엇일까요?",
+      "options": [
+        "family",
+        "animal",
+        "teacher",
+        "friend"
+      ],
+      "answer": 0,
+      "explanation": "family는 '가족', friend는 '친구'라는 뜻이에요."
+    },
+    {
+      "id": "q040",
+      "category": "영어",
+      "question": "'How old are you?'는 무엇을 묻는 말일까요?",
+      "options": [
+        "사는 곳",
+        "이름",
+        "좋아하는 음식",
+        "나이"
+      ],
+      "answer": 3,
+      "explanation": "'How old are you?'는 '몇 살이에요?'라고 나이를 묻는 말이에요."
+    },
+    {
+      "id": "q041",
+      "category": "포켓몬",
+      "question": "검은 실루엣을 보고, 이 포켓몬의 이름은 무엇일까요?",
+      "options": [
+        "푸린",
+        "피츄",
+        "이브이",
+        "피카츄"
+      ],
+      "answer": 3,
+      "explanation": "피카츄는 볼에 전기를 모으는 전기 타입 포켓몬이에요.",
+      "image": "assets/quiz/pikachu.png",
+      "silhouette": true
+    },
+    {
+      "id": "q042",
+      "category": "포켓몬",
+      "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬의 이름은?",
+      "options": [
+        "이상해씨",
+        "파이리",
+        "치코리타",
+        "꼬부기"
+      ],
+      "answer": 0,
+      "explanation": "이상해씨는 등에 큰 씨앗을 지고 있는 풀 타입 포켓몬이에요.",
+      "image": "assets/quiz/bulbasaur.png",
+      "silhouette": true
+    },
+    {
+      "id": "q043",
+      "category": "포켓몬",
+      "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요?",
+      "options": [
+        "리자몽",
+        "망나뇽",
+        "보만다",
+        "갸라도스"
+      ],
+      "answer": 0,
+      "explanation": "리자몽은 파이리의 최종 진화형으로, 날개를 펴고 하늘을 날아요.",
+      "image": "assets/quiz/charizard.png",
+      "silhouette": true
+    },
+    {
+      "id": "q044",
+      "category": "포켓몬",
+      "question": "이 실루엣의 주인공은 어떤 포켓몬일까요?",
+      "options": [
+        "파이리",
+        "팽도리",
+        "꼬부기",
+        "이상해씨"
+      ],
+      "answer": 2,
+      "explanation": "꼬부기는 물을 쏘아 싸우는 물 타입 포켓몬이에요.",
+      "image": "assets/quiz/squirtle.png",
+      "silhouette": true
+    },
+    {
+      "id": "q045",
+      "category": "포켓몬",
+      "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은?",
+      "options": [
+        "야돈",
+        "고라파덕",
+        "잉어킹",
+        "잠만보"
+      ],
+      "answer": 3,
+      "explanation": "잠만보는 하루의 대부분을 자는 크고 무거운 포켓몬이에요.",
+      "image": "assets/quiz/snorlax.png",
+      "silhouette": true
+    },
+    {
+      "id": "q046",
+      "category": "포켓몬",
+      "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요.",
+      "options": [
+        "고우스트",
+        "고오스",
+        "따라큐",
+        "팬텀"
+      ],
+      "answer": 3,
+      "explanation": "팬텀은 고오스 → 고우스트 → 팬텀 순으로 진화한 유령 포켓몬이에요.",
+      "image": "assets/quiz/gengar.png",
+      "silhouette": true
+    },
+    {
+      "id": "q047",
+      "category": "포켓몬",
+      "question": "다음 실루엣을 보고, 어떤 포켓몬인지 맞혀 보세요!",
+      "options": [
+        "샤미드",
+        "이브이",
+        "부스터",
+        "쥬피썬더"
+      ],
+      "answer": 1,
+      "explanation": "이브이는 조건에 따라 여러 모습으로 진화할 수 있는 포켓몬이에요.",
+      "image": "assets/quiz/eevee.png",
+      "silhouette": true
+    },
+    {
+      "id": "q048",
+      "category": "포켓몬",
+      "question": "이 포켓몬의 이름은 무엇일까요? 정답 공개 때 색깔이 짠! 하고 나타나요.",
+      "options": [
+        "뮤",
+        "뮤츠",
+        "루기아",
+        "칠색조"
+      ],
+      "answer": 1,
+      "explanation": "뮤츠는 뮤의 유전자를 바탕으로 태어난 전설의 포켓몬이에요.",
+      "image": "assets/quiz/mewtwo.png",
+      "silhouette": true
+    },
+    {
+      "id": "q049",
+      "category": "포켓몬",
+      "question": "실루엣 퀴즈! 이 포켓몬은 누구일까요?",
+      "options": [
+        "루카리오",
+        "개굴닌자",
+        "울머기",
+        "조로아크"
+      ],
+      "answer": 1,
+      "explanation": "개굴닌자는 물과 악 타입의 닌자 포켓몬이에요.",
+      "image": "assets/quiz/greninja.png",
+      "silhouette": true
+    },
+    {
+      "id": "q050",
+      "category": "포켓몬",
+      "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요?",
+      "options": [
+        "이브이",
+        "푸린",
+        "따라큐",
+        "피카츄"
+      ],
+      "answer": 2,
+      "explanation": "따라큐는 피카츄를 닮은 탈을 쓴 유령 포켓몬이에요.",
+      "image": "assets/quiz/mimikyu.png",
+      "silhouette": true
+    },
+    {
+      "id": "q051",
       "category": "스포츠",
       "question": "농구 경기에서 한 팀이 코트에 동시에 내보내는 선수는 몇 명일까요?",
-      "options": ["4명", "5명", "6명", "7명"],
+      "options": [
+        "4명",
+        "5명",
+        "6명",
+        "7명"
+      ],
       "answer": 1,
       "explanation": "농구는 5대 5로 진행해요."
     },
     {
-      "id": "q10",
+      "id": "q052",
       "category": "스포츠",
       "question": "청주를 연고지로 하는 'KB스타즈'는 어떤 종목의 프로팀일까요?",
-      "options": ["남자 축구", "남자 농구", "여자 배구", "여자 농구"],
-      "answer": 3,
+      "options": [
+        "여자 농구",
+        "남자 농구",
+        "여자 배구",
+        "남자 축구"
+      ],
+      "answer": 0,
       "explanation": "청주 KB스타즈는 한국여자프로농구(WKBL) 소속 팀이에요."
+    },
+    {
+      "id": "q053",
+      "category": "스포츠",
+      "question": "축구 경기에서 한 팀이 그라운드에 세우는 선수는 골키퍼를 포함해 몇 명일까요?",
+      "options": [
+        "9명",
+        "10명",
+        "11명",
+        "12명"
+      ],
+      "answer": 2,
+      "explanation": "축구는 골키퍼를 포함해 11명이 뛰는 11대 11 경기예요."
+    },
+    {
+      "id": "q054",
+      "category": "스포츠",
+      "question": "올림픽 경기 대회는 몇 년마다 열릴까요?",
+      "options": [
+        "2년",
+        "3년",
+        "4년",
+        "5년"
+      ],
+      "answer": 2,
+      "explanation": "하계·동계 올림픽은 각각 4년마다 열려요."
+    },
+    {
+      "id": "q055",
+      "category": "스포츠",
+      "question": "야구에서 공격 팀이 아웃을 몇 개 당하면 공수 교대를 할까요?",
+      "options": [
+        "2개",
+        "3개",
+        "4개",
+        "5개"
+      ],
+      "answer": 1,
+      "explanation": "3아웃이 되면 이닝이 끝나고 공격과 수비를 바꿔요."
+    },
+    {
+      "id": "q056",
+      "category": "스포츠",
+      "question": "마라톤 경기의 공식 거리는 몇 km일까요?",
+      "options": [
+        "40km",
+        "42.195km",
+        "45km",
+        "50km"
+      ],
+      "answer": 1,
+      "explanation": "마라톤은 42.195km를 달리는 경기예요."
+    },
+    {
+      "id": "q057",
+      "category": "스포츠",
+      "question": "테니스에서 점수 0점을 부르는 말은 무엇일까요?",
+      "options": [
+        "덕",
+        "버디",
+        "파",
+        "러브"
+      ],
+      "answer": 3,
+      "explanation": "테니스에서는 0점을 '러브(love)'라고 불러요."
+    },
+    {
+      "id": "q058",
+      "category": "스포츠",
+      "question": "골프에서 기준 타수(파)보다 1타 적게 치는 것은 무엇일까요?",
+      "options": [
+        "알바트로스",
+        "버디",
+        "보기",
+        "이글"
+      ],
+      "answer": 1,
+      "explanation": "파보다 1타 적으면 버디, 2타 적으면 이글이라고 해요."
+    },
+    {
+      "id": "q059",
+      "category": "스포츠",
+      "question": "KBO 리그에서 한 팀이 정규시즌에 치르는 경기 수는 몇 경기일까요?",
+      "options": [
+        "126경기",
+        "133경기",
+        "144경기",
+        "162경기"
+      ],
+      "answer": 2,
+      "explanation": "KBO 리그는 팀당 144경기를 치러요."
+    },
+    {
+      "id": "q060",
+      "category": "스포츠",
+      "question": "올림픽 오륜기의 고리는 몇 개일까요?",
+      "options": [
+        "4개",
+        "5개",
+        "6개",
+        "7개"
+      ],
+      "answer": 1,
+      "explanation": "오륜기는 5개 대륙을 상징하는 5개의 고리로 되어 있어요."
+    },
+    {
+      "id": "q061",
+      "category": "TV 프로그램",
+      "question": "드라마 '오징어 게임'에서 참가자들이 가장 먼저 하는 놀이는 무엇일까요?",
+      "options": [
+        "무궁화 꽃이 피었습니다",
+        "줄다리기",
+        "딱지치기",
+        "구슬치기"
+      ],
+      "answer": 0,
+      "explanation": "첫 번째 게임은 '무궁화 꽃이 피었습니다'예요."
+    },
+    {
+      "id": "q062",
+      "category": "TV 프로그램",
+      "question": "애니메이션 '뽀로로'의 주인공 뽀로로는 무슨 동물일까요?",
+      "options": [
+        "곰",
+        "여우",
+        "펭귄",
+        "토끼"
+      ],
+      "answer": 2,
+      "explanation": "뽀로로는 파란색 옷을 입은 꼬마 펭귄이에요."
+    },
+    {
+      "id": "q063",
+      "category": "TV 프로그램",
+      "question": "애니메이션 '포켓몬스터'에서 지우의 첫 번째 파트너 포켓몬은 무엇일까요?",
+      "options": [
+        "꼬부기",
+        "이상해씨",
+        "파이리",
+        "피카츄"
+      ],
+      "answer": 3,
+      "explanation": "한지우의 첫 파트너 포켓몬은 피카츄예요."
+    },
+    {
+      "id": "q064",
+      "category": "TV 프로그램",
+      "question": "애니메이션 '짱구는 못말려'에서 짱구가 다니는 유치원 이름은 무엇일까요?",
+      "options": [
+        "해바라기 유치원",
+        "무지개 유치원",
+        "별님 유치원",
+        "사과 유치원"
+      ],
+      "answer": 0,
+      "explanation": "짱구는 해바라기 유치원을 다녀요."
+    },
+    {
+      "id": "q065",
+      "category": "TV 프로그램",
+      "question": "디즈니 애니메이션 '겨울왕국'에서 엘사의 여동생 이름은 무엇일까요?",
+      "options": [
+        "벨",
+        "안나",
+        "라푼젤",
+        "모아나"
+      ],
+      "answer": 1,
+      "explanation": "엘사의 여동생 이름은 안나예요."
+    },
+    {
+      "id": "q066",
+      "category": "TV 프로그램",
+      "question": "넷플릭스 드라마 '지금 우리 학교는'의 원작은 무엇일까요?",
+      "options": [
+        "게임",
+        "영화",
+        "소설",
+        "웹툰"
+      ],
+      "answer": 3,
+      "explanation": "같은 이름의 인기 웹툰을 드라마로 만든 작품이에요."
+    },
+    {
+      "id": "q067",
+      "category": "TV 프로그램",
+      "question": "예능 프로그램 '무한도전'의 멤버가 아닌 사람은 누구일까요?",
+      "options": [
+        "정준하",
+        "강호동",
+        "박명수",
+        "유재석"
+      ],
+      "answer": 1,
+      "explanation": "강호동은 '1박 2일' 등의 예능에 나왔고, 무한도전 멤버가 아니에요."
+    },
+    {
+      "id": "q068",
+      "category": "TV 프로그램",
+      "question": "예능 프로그램 '런닝맨'의 멤버가 아닌 사람은 누구일까요?",
+      "options": [
+        "송지효",
+        "유재석",
+        "전지현",
+        "김종국"
+      ],
+      "answer": 2,
+      "explanation": "전지현은 배우로, 런닝맨 멤버가 아니에요."
+    },
+    {
+      "id": "q069",
+      "category": "TV 프로그램",
+      "question": "드라마 '태양의 후예'에서 배우 송중기가 맡은 역할은 무엇일까요?",
+      "options": [
+        "기자",
+        "군인",
+        "의사",
+        "경찰"
+      ],
+      "answer": 1,
+      "explanation": "송중기는 특전사 장교 유시진 대위 역으로 출연했어요."
+    },
+    {
+      "id": "q070",
+      "category": "TV 프로그램",
+      "question": "한국 방송사 'KBS'의 영어 약자를 풀면 무엇일까요?",
+      "options": [
+        "Kind Book Store",
+        "Korea Bus Station",
+        "King Best School",
+        "Korean Broadcasting System"
+      ],
+      "answer": 3,
+      "explanation": "KBS는 Korean Broadcasting System의 약자예요."
+    },
+    {
+      "id": "q071",
+      "category": "과학",
+      "question": "물의 화학식은 무엇일까요?",
+      "options": [
+        "CO2",
+        "H2O",
+        "O2",
+        "NaCl"
+      ],
+      "answer": 1,
+      "explanation": "물 분자는 수소 원자 2개와 산소 원자 1개가 결합한 H2O예요."
+    },
+    {
+      "id": "q072",
+      "category": "과학",
+      "question": "태양계에서 가장 큰 행성은 무엇일까요?",
+      "options": [
+        "수성",
+        "금성",
+        "목성",
+        "지구"
+      ],
+      "answer": 2,
+      "explanation": "목성은 태양계에서 가장 큰 행성으로, 지구보다 지름이 약 11배 커요."
+    },
+    {
+      "id": "q073",
+      "category": "과학",
+      "question": "식물이 광합성으로 만들어 내는 기체는 무엇일까요?",
+      "options": [
+        "산소",
+        "수소",
+        "헬륨",
+        "질소"
+      ],
+      "answer": 0,
+      "explanation": "식물은 이산화탄소와 물을 이용해 양분과 산소를 만들어요."
+    },
+    {
+      "id": "q074",
+      "category": "과학",
+      "question": "사람 몸에서 가장 큰 기관은 무엇일까요?",
+      "options": [
+        "심장",
+        "피부",
+        "간",
+        "폐"
+      ],
+      "answer": 1,
+      "explanation": "피부는 몸 전체를 덮고 있는 인체에서 가장 큰 기관이에요."
+    },
+    {
+      "id": "q075",
+      "category": "과학",
+      "question": "사과가 떨어지는 모습에서 만유인력을 떠올렸다고 전해지는 과학자는 누구일까요?",
+      "options": [
+        "아인슈타인",
+        "에디슨",
+        "갈릴레이",
+        "뉴턴"
+      ],
+      "answer": 3,
+      "explanation": "아이작 뉴턴이 사과가 떨어지는 것을 보고 만유인력의 법칙을 떠올렸다는 이야기가 전해져요."
+    },
+    {
+      "id": "q076",
+      "category": "과학",
+      "question": "진공에서 빛의 속도는 1초에 약 몇 km일까요?",
+      "options": [
+        "3천 km",
+        "3만 km",
+        "30만 km",
+        "300만 km"
+      ],
+      "answer": 2,
+      "explanation": "빛은 진공에서 약 299,792km/s로, 1초에 지구를 7바퀴 반 정도 돕니다."
+    },
+    {
+      "id": "q077",
+      "category": "과학",
+      "question": "식물 세포에만 있고 동물 세포에는 없는 것은 무엇일까요?",
+      "options": [
+        "미토콘드리아",
+        "세포막",
+        "핵",
+        "세포벽"
+      ],
+      "answer": 3,
+      "explanation": "식물 세포에는 단단한 세포벽이 있지만 동물 세포에는 없어요."
+    },
+    {
+      "id": "q078",
+      "category": "과학",
+      "question": "지구 대기에서 가장 많은 비율을 차지하는 기체는 무엇일까요?",
+      "options": [
+        "아르곤",
+        "질소",
+        "산소",
+        "이산화탄소"
+      ],
+      "answer": 1,
+      "explanation": "지구 대기의 약 78%는 질소이고, 산소는 약 21%예요."
+    },
+    {
+      "id": "q079",
+      "category": "과학",
+      "question": "소리가 가장 빠르게 전달되는 매질은 무엇일까요?",
+      "options": [
+        "물",
+        "공기",
+        "진공",
+        "철"
+      ],
+      "answer": 3,
+      "explanation": "소리는 기체보다 액체, 고체에서 더 빠르게 전달되고 진공에서는 전달되지 않아요."
+    },
+    {
+      "id": "q080",
+      "category": "과학",
+      "question": "산성 용액의 성질로 옳은 것은 무엇일까요?",
+      "options": [
+        "쓴맛이 난다",
+        "푸른 리트머스 종이를 붉게 만든다",
+        "손에 미끈거린다",
+        "붉은 리트머스 종이를 푸르게 만든다"
+      ],
+      "answer": 1,
+      "explanation": "산성 용액은 푸른 리트머스 종이를 붉게 바꾸고 신맛이 나요."
+    },
+    {
+      "id": "q081",
+      "category": "지리",
+      "question": "세계에서 가장 높은 산은 무엇일까요?",
+      "options": [
+        "에베레스트산",
+        "K2",
+        "킬리만자로산",
+        "몽블랑"
+      ],
+      "answer": 0,
+      "explanation": "히말라야산맥에 있는 에베레스트산은 높이가 약 8,849m로 세계 최고봉이에요."
+    },
+    {
+      "id": "q082",
+      "category": "지리",
+      "question": "세계에서 가장 긴 강은 무엇일까요?",
+      "options": [
+        "양쯔강",
+        "아마존강",
+        "나일강",
+        "미시시피강"
+      ],
+      "answer": 2,
+      "explanation": "나일강은 아프리카를 남북으로 가로질러 약 6,650km를 흐르는 세계에서 가장 긴 강이에요."
+    },
+    {
+      "id": "q083",
+      "category": "지리",
+      "question": "우리나라에서 가장 큰 섬은 어디일까요?",
+      "options": [
+        "거제도",
+        "강화도",
+        "제주도",
+        "진도"
+      ],
+      "answer": 2,
+      "explanation": "제주도는 우리나라에서 가장 큰 섬이에요."
+    },
+    {
+      "id": "q084",
+      "category": "지리",
+      "question": "우리나라 영토에서 가장 남쪽에 있는 섬은 어디일까요?",
+      "options": [
+        "마라도",
+        "제주도",
+        "독도",
+        "울릉도"
+      ],
+      "answer": 0,
+      "explanation": "마라도는 제주도 아래에 있는 우리나라 최남단의 섬이에요."
+    },
+    {
+      "id": "q085",
+      "category": "지리",
+      "question": "남한에서 가장 긴 강은 무엇일까요?",
+      "options": [
+        "금강",
+        "섬진강",
+        "낙동강",
+        "한강"
+      ],
+      "answer": 2,
+      "explanation": "낙동강은 약 510km로 남한에서 가장 긴 강이에요."
+    },
+    {
+      "id": "q086",
+      "category": "지리",
+      "question": "충청북도의 도청이 있는 도시는 어디일까요?",
+      "options": [
+        "음성",
+        "제천",
+        "청주",
+        "충주"
+      ],
+      "answer": 2,
+      "explanation": "충청북도청은 청주시에 있어요."
+    },
+    {
+      "id": "q087",
+      "category": "지리",
+      "question": "청주를 가로질러 금강으로 흘러드는 강은 무엇일까요?",
+      "options": [
+        "섬진강",
+        "미호강",
+        "한강",
+        "낙동강"
+      ],
+      "answer": 1,
+      "explanation": "미호강(미호천)은 청주를 지나 금강으로 흘러들어요."
+    },
+    {
+      "id": "q088",
+      "category": "지리",
+      "question": "브라질은 어느 대륙에 있을까요?",
+      "options": [
+        "남아메리카",
+        "오세아니아",
+        "유럽",
+        "아프리카"
+      ],
+      "answer": 0,
+      "explanation": "브라질은 남아메리카에서 가장 넓은 나라예요."
+    },
+    {
+      "id": "q089",
+      "category": "지리",
+      "question": "세계에서 가장 작은 나라는 어디일까요?",
+      "options": [
+        "모나코",
+        "나우루",
+        "산마리노",
+        "바티칸 시국"
+      ],
+      "answer": 3,
+      "explanation": "바티칸 시국은 면적이 약 0.44km²로 세계에서 가장 작은 나라예요."
+    },
+    {
+      "id": "q090",
+      "category": "지리",
+      "question": "세계에서 가장 큰 호수는 무엇일까요?",
+      "options": [
+        "카스피해",
+        "빅토리아호",
+        "바이칼호",
+        "슈피리어호"
+      ],
+      "answer": 0,
+      "explanation": "카스피해는 바다처럼 보이지만 세계에서 가장 넓은 호수예요."
+    },
+    {
+      "id": "q091",
+      "category": "음식",
+      "question": "김치를 담글 때 주로 쓰는 채소는 무엇일까요?",
+      "options": [
+        "양배추",
+        "배추",
+        "상추",
+        "시금치"
+      ],
+      "answer": 1,
+      "explanation": "소금에 절인 배추에 고춧가루 양념을 버무려 김치를 담가요."
+    },
+    {
+      "id": "q092",
+      "category": "음식",
+      "question": "된장과 간장을 만드는 주재료는 무엇일까요?",
+      "options": [
+        "보리",
+        "쌀",
+        "고추",
+        "콩"
+      ],
+      "answer": 3,
+      "explanation": "삶은 콩으로 메주를 만들어 된장과 간장을 담가요."
+    },
+    {
+      "id": "q093",
+      "category": "음식",
+      "question": "이탈리아 나폴리에서 유래한, 도우 위에 토마토소스와 치즈를 올려 구운 음식은 무엇일까요?",
+      "options": [
+        "피자",
+        "리조또",
+        "파스타",
+        "라자냐"
+      ],
+      "answer": 0,
+      "explanation": "나폴리는 피자의 고향으로 유명해요."
+    },
+    {
+      "id": "q094",
+      "category": "음식",
+      "question": "초밥이 유래한 나라는 어디일까요?",
+      "options": [
+        "태국",
+        "중국",
+        "일본",
+        "베트남"
+      ],
+      "answer": 2,
+      "explanation": "초밥은 일본에서 시작된 음식이에요."
+    },
+    {
+      "id": "q095",
+      "category": "음식",
+      "question": "'탕수육'의 원형이 된 요리는 어느 나라에서 유래했을까요?",
+      "options": [
+        "한국",
+        "일본",
+        "중국",
+        "태국"
+      ],
+      "answer": 2,
+      "explanation": "중국의 탕추러우(糖醋肉)가 한국식 중식으로 자리 잡은 요리예요."
+    },
+    {
+      "id": "q096",
+      "category": "음식",
+      "question": "커피나무가 처음 자란 곳으로 알려진 나라는 어디일까요?",
+      "options": [
+        "브라질",
+        "에티오피아",
+        "베트남",
+        "콜롬비아"
+      ],
+      "answer": 1,
+      "explanation": "커피의 원산지는 아프리카 에티오피아로 알려져 있어요. 브라질은 오늘날 최대 생산국이에요."
+    },
+    {
+      "id": "q097",
+      "category": "음식",
+      "question": "초콜릿의 원료가 되는 열매는 무엇일까요?",
+      "options": [
+        "커피",
+        "카카오",
+        "바닐라",
+        "코코넛"
+      ],
+      "answer": 1,
+      "explanation": "카카오 열매에서 얻은 코코아로 초콜릿을 만들어요."
+    },
+    {
+      "id": "q098",
+      "category": "음식",
+      "question": "고추의 매운맛을 내는 성분은 무엇일까요?",
+      "options": [
+        "글루탐산",
+        "캡사이신",
+        "멘톨",
+        "시나몬"
+      ],
+      "answer": 1,
+      "explanation": "고추의 매운맛은 캡사이신이라는 성분 때문이에요."
+    },
+    {
+      "id": "q099",
+      "category": "음식",
+      "question": "식혜를 만들 때 단맛을 내는 데 쓰는 재료는 무엇일까요?",
+      "options": [
+        "녹차",
+        "계피",
+        "생강",
+        "엿기름"
+      ],
+      "answer": 3,
+      "explanation": "엿기름에 밥을 삭혀 단맛을 내는 전통 음료가 식혜예요."
+    },
+    {
+      "id": "q100",
+      "category": "음식",
+      "question": "파스타의 주재료는 무엇일까요?",
+      "options": [
+        "듀럼밀",
+        "보리",
+        "쌀",
+        "옥수수"
+      ],
+      "answer": 0,
+      "explanation": "듀럼밀가루를 반죽해 만든 것이 파스타예요."
+    },
+    {
+      "id": "q101",
+      "category": "넌센스",
+      "question": "세상에서 가장 뜨거운 과일은 무엇일까요?",
+      "options": [
+        "천도복숭아",
+        "딸기",
+        "수박",
+        "포도"
+      ],
+      "answer": 0,
+      "explanation": "'천 도(1,000도) 복숭아'라서 가장 뜨겁대요! 😆"
+    },
+    {
+      "id": "q102",
+      "category": "넌센스",
+      "question": "세상에서 가장 무서운 새는 무엇일까요?",
+      "options": [
+        "비둘기",
+        "참새",
+        "독수리",
+        "앵무새"
+      ],
+      "answer": 2,
+      "explanation": "'독'이 들어 있는 수리(새)라서 무서워요! 🦅"
+    },
+    {
+      "id": "q103",
+      "category": "넌센스",
+      "question": "세상에서 가장 빠른 개는 무엇일까요?",
+      "options": [
+        "진돗개",
+        "무지개",
+        "안개",
+        "번개"
+      ],
+      "answer": 3,
+      "explanation": "하늘을 번쩍 가르는 '번개'에 개가 들어 있죠! ⚡"
+    },
+    {
+      "id": "q104",
+      "category": "넌센스",
+      "question": "왕이 넘어지면 무엇이 될까요?",
+      "options": [
+        "고릴라",
+        "오랑우탄",
+        "킹콩",
+        "침팬지"
+      ],
+      "answer": 2,
+      "explanation": "King(왕) + 쾅! 넘어지는 소리를 합치면 킹콩이 돼요."
+    },
+    {
+      "id": "q105",
+      "category": "넌센스",
+      "question": "세상에서 가장 빠른 닭은 무엇일까요?",
+      "options": [
+        "황부리",
+        "후다닭",
+        "장닭",
+        "씨암탉"
+      ],
+      "answer": 1,
+      "explanation": "'후다닥' 빠르게 달리는 모습에 닭을 붙였어요."
+    },
+    {
+      "id": "q106",
+      "category": "넌센스",
+      "question": "세상에서 가장 빠른 새는 무엇일까요?",
+      "options": [
+        "두루미",
+        "갈매기",
+        "타조",
+        "눈 깜짝할 새"
+      ],
+      "answer": 3,
+      "explanation": "'눈 깜짝할 사이'의 '새'를 새(조류)로 읽은 말장난이에요."
+    },
+    {
+      "id": "q107",
+      "category": "넌센스",
+      "question": "진짜 새의 이름은 무엇일까요?",
+      "options": [
+        "제비",
+        "비둘기",
+        "까치",
+        "참새"
+      ],
+      "answer": 3,
+      "explanation": "'참-'에는 진짜라는 뜻이 들어 있어요."
+    },
+    {
+      "id": "q108",
+      "category": "넌센스",
+      "question": "물은 물인데 사람들이 가장 무서워하는 물은 무엇일까요?",
+      "options": [
+        "생수",
+        "지하수",
+        "괴물",
+        "빗물"
+      ],
+      "answer": 2,
+      "explanation": "마시는 물이 아니라 괴상하게 생긴 '괴물'이에요."
+    },
+    {
+      "id": "q109",
+      "category": "넌센스",
+      "question": "세상에서 가장 무서운 전화는 무엇일까요?",
+      "options": [
+        "공중전화",
+        "무선전화",
+        "유선전화",
+        "인터폰"
+      ],
+      "answer": 1,
+      "explanation": "'무서운 전화'를 줄이면 무선전화가 돼요."
+    },
+    {
+      "id": "q110",
+      "category": "넌센스",
+      "question": "병아리가 가장 잘 먹는 약은 무엇일까요?",
+      "options": [
+        "소화제",
+        "삐약",
+        "감기약",
+        "영양제"
+      ],
+      "answer": 1,
+      "explanation": "병아리 울음소리 '삐약'이 약 이름처럼 들려요!"
     }
   ]
 }

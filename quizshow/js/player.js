@@ -1,4 +1,4 @@
-/* 우리집 퀴즈쇼 - 폰 버저 (게스트) */
+/* 우리집 퀴즈쇼 v2 - 폰 버저 (게스트: 포켓몬 아바타 · 아이템 4종 · 꼴찌 분야 선택 · 스테이지 보드) */
 (function () {
   'use strict';
   var QS = window.QS;
@@ -9,7 +9,7 @@
   var el = {
     screens: {
       join: $('#screen-join'), connect: $('#screen-connect'), lobby: $('#screen-lobby'),
-      question: $('#screen-question'), reveal: $('#screen-reveal'), final: $('#screen-final')
+      board: $('#screen-board'), question: $('#screen-question'), reveal: $('#screen-reveal'), final: $('#screen-final')
     },
     joinDemoNote: $('#joinDemoNote'), joinCodeRow: $('#joinCodeRow'), joinCode: $('#joinCode'),
     nick: $('#nickInput'), avatarGrid: $('#avatarGrid'), joinBtn: $('#joinBtn'), joinMsg: $('#joinMsg'),
@@ -17,10 +17,14 @@
     connectErrBox: $('#connectErrBox'), connectErrText: $('#connectErrText'),
     reconnectBtn: $('#reconnectBtn'), backBtn: $('#backBtn'),
     lobbyMe: $('#lobbyMe'), lobbyCount: $('#lobbyCount'),
-    qChip: $('#qChip'), qCat: $('#qCat'), qText: $('#qText'),
+    bRoundChip: $('#bRoundChip'), bEmoji: $('#bEmoji'), bTitle: $('#bTitle'), bSub: $('#bSub'),
+    bPickTimer: $('#bPickTimer'), pickBar: $('#pickBar'), pickSec: $('#pickSec'),
+    pickOptions: $('#pickOptions'), bPickerNote: $('#bPickerNote'),
+    qChip: $('#qChip'), qMultBadge: $('#qMultBadge'), qCat: $('#qCat'), qText: $('#qText'),
+    qFigureNote: $('#qFigureNote'), doubleBadge: $('#doubleBadge'),
     qTimer: $('#qTimer'), qTimerNum: $('#qTimerNum'), qTimerBar: $('#qTimerBar'),
-    choices: $('#choices'), items: $('#items'),
-    itemFreeze: $('#itemFreeze'), itemFog: $('#itemFog'),
+    choices: $('#choices'), items: $('#items'), itemNotice: $('#itemNotice'),
+    itemFreeze: $('#itemFreeze'), itemFog: $('#itemFog'), itemDouble: $('#itemDouble'), itemFifty: $('#itemFifty'),
     fogOverlay: $('#fogOverlay'), fogCount: $('#fogCount'),
     freezeOverlay: $('#freezeOverlay'), freezeFrom: $('#freezeFrom'), freezeCount: $('#freezeCount'),
     submittedRibbon: $('#submittedRibbon'),
@@ -38,19 +42,25 @@
   var me = { pid: '', nick: '', avatar: QS.AVATARS[0] };
   var selectedAvatar = QS.AVATARS[0];
   var phase = 'join';
-  var curQ = null;            // { index,total,category,question,options,limitMs,deadline }
+  var curQ = null;            // { index,total,category,question,options,limitMs,deadline, mode, round, roundMult, itemRound, ... }
   var answered = false;
   var myChoice = null;
-  var used = { freeze: false, fog: false };
+  var used = { freeze: false, fog: false, double: false, fifty: false };
+  var doubleActive = false;
+  var fiftyRemoved = null;    // [i, j]
   var players = [];
   var timeUp = false;
   var pendingItemKind = null;
   var sheetKind = null;
+  var pickSent = false;
 
   // 연결 상태(link)·토픽·send 등은 아래 '연결' 섹션에서 선언한다.
 
-  var timerRaf = 0, effectRaf = 0, toastTimer = 0, ackTimer = 0;
+  var timerRaf = 0, effectRaf = 0, toastTimer = 0, ackTimer = 0, pickRaf = 0;
   var freezeEndAt = 0, fogEndAt = 0;
+  var pickDeadline = 0;
+
+  function sfx(name) { try { if (QS.Audio) QS.Audio.sfx(name); } catch (e) {} }
 
   // ---------------- 화면 전환 ----------------
   function showScreen(name) {
@@ -62,6 +72,7 @@
 
   function clearTimers() {
     if (timerRaf) { cancelAnimationFrame(timerRaf); timerRaf = 0; }
+    if (pickRaf) { cancelAnimationFrame(pickRaf); pickRaf = 0; }
   }
 
   function toast(text, ms) {
@@ -78,9 +89,10 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'avatar-btn';
-      b.textContent = a;
+      b.setAttribute('data-avatar', a);
       b.setAttribute('role', 'radio');
-      b.setAttribute('aria-label', '아바타 ' + a);
+      b.setAttribute('aria-label', '포켓몬 아바타 ' + a);
+      b.innerHTML = QS.avatarHtml(a);
       b.addEventListener('click', function () { selectAvatar(a); });
       el.avatarGrid.appendChild(b);
     });
@@ -90,7 +102,7 @@
   function selectAvatar(a) {
     selectedAvatar = QS.cleanAvatar(a);
     Array.prototype.forEach.call(el.avatarGrid.children, function (b) {
-      var on = b.textContent === selectedAvatar;
+      var on = b.getAttribute('data-avatar') === selectedAvatar;
       b.classList.toggle('sel', on);
       b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
@@ -125,13 +137,14 @@
     el.discRetry.addEventListener('click', function () { hideDisconnect(); connect(); });
     el.itemFreeze.addEventListener('click', function () { openSheet('freeze'); });
     el.itemFog.addEventListener('click', function () { openSheet('fog'); });
+    el.itemDouble.addEventListener('click', function () { fireItem('double', null); });
+    el.itemFifty.addEventListener('click', function () { fireItem('fifty', null); });
     el.sheetCancel.addEventListener('click', hideSheet);
     el.sheetBackdrop.addEventListener('click', function (e) { if (e.target === el.sheetBackdrop) hideSheet(); });
 
-    // 폰이 잠겨 탭이 백그라운드로 가면 타이머·하트비트가 느려진다 → 다시 보이면 즉시 연결·하트비트 복구
     document.addEventListener('visibilitychange', function () {
       if (document.hidden || DEMO) return;
-      if (!me.pid || !link.watch) return; // 입장 전이거나 연결 시도 중이 아님
+      if (!me.pid || !link.watch) return;
       if (!link.open) {
         if (phase === 'connect') openBroker(link.idx);
         else connect();
@@ -165,7 +178,7 @@
     if (!pid) { pid = QS.uid('p'); try { sessionStorage.setItem(key, pid); } catch (e) {} }
     me.pid = pid;
     topics = QS.topics(roomCode);
-    if (params.has('debug')) window.__qsLink = link; // 연결 점검용(?debug=1일 때만)
+    if (params.has('debug')) window.__qsLink = link;
 
     showScreen('connect');
     setBusy();
@@ -183,8 +196,6 @@
   }
 
   // link: 중계 브로커 연결 상태
-  //  searching = true  : TV의 응답(lobby/question/reveal/final)을 기다리는 중 → 1.4초 간격 hello 재시도
-  //  searching = false : TV 하트비트(hb)를 받고 있는 '연결됨' 상태
   var link = {
     client: null, gen: 0, idx: 0, open: false, openAt: 0, startAt: 0,
     searching: false, hostAt: 0, deadline: 0, hello: 0, watch: 0, ping: 0,
@@ -219,7 +230,6 @@
     return link.client.publish(topics.toHost, QS.pack(msg));
   }
 
-  // 폰 → TV 메시지에는 항상 pid를 싣는다. (데모 모드에서는 iframe postMessage)
   function guestSend(msg) {
     msg.pid = me.pid;
     if (DEMO) {
@@ -234,7 +244,6 @@
     relaySend({ t: 'hello', pid: me.pid, nick: me.nick, avatar: me.avatar });
   }
 
-  // TV의 상태 응답이 올 때까지 1.4초 간격으로 hello를 다시 보낸다(최대 12초는 connect의 deadline이 관리).
   function helloLoop() {
     clearTimeout(link.hello); link.hello = 0;
     if (DEMO || !link.searching) return;
@@ -242,7 +251,6 @@
     link.hello = setTimeout(helloLoop, 1400);
   }
 
-  // 폰 하트비트: TV가 '연결 중'인 폰을 살아 있는지 판단하는 신호(2.5초 간격)
   function sendPing() {
     if (DEMO || !link.open) return;
     relaySend({ t: 'ping', pid: me.pid, nick: me.nick, avatar: me.avatar });
@@ -267,7 +275,6 @@
     helloLoop();
   }
 
-  // 브로커 하나에 접속해 to-players · to-player/{pid} 를 구독한다.
   function openBroker(idx) {
     link.gen++;
     var g = link.gen;
@@ -287,7 +294,7 @@
         link.openAt = Date.now();
         client.subscribe(topics.toPlayers);
         client.subscribe(topics.toPlayer(me.pid));
-        sendHelloNow(); // 연결되면 바로 hello — 응답이 없으면 helloLoop가 재시도
+        sendHelloNow();
       },
       onMessage: function (topic, text) {
         if (g !== link.gen) return;
@@ -296,8 +303,7 @@
       onClose: function () {
         if (g !== link.gen) return;
         link.open = false;
-        if (link.searching) return; // 아직 찾는 중이면 netWatch가 다음 브로커로 넘긴다
-        // TV와 연결돼 있던 중 끊김 → 배너를 띄우고 같은 브로커로 자동 재연결
+        if (link.searching) return;
         showDisconnect();
         link.searching = true;
         link.hostAt = 0;
@@ -311,15 +317,14 @@
 
   function nextBroker() { openBroker(link.idx + 1); }
 
-  // 400ms 마다: 브로커 연결 실패·TV 무응답이면 다음 브로커로, TV 하트비트가 끊기면 다시 찾기
   function netWatch() {
     if (DEMO) return;
     var now = Date.now();
     if (link.searching) {
       if (link.open) {
-        if (now - link.openAt > 4000) nextBroker();     // 브로커는 붙었는데 TV 응답이 없음 → 다른 브로커
+        if (now - link.openAt > 4000) nextBroker();
       } else if (now - link.startAt > 5500) {
-        nextBroker();                                    // 연결 자체가 안 됨 → 다른 브로커
+        nextBroker();
       }
       return;
     }
@@ -331,7 +336,6 @@
       return;
     }
     if (link.hostAt && now - link.hostAt > 7000) {
-      // TV 하트비트가 7초 넘게 끊김 → TV가 다른 브로커로 옮겼거나 꺼짐
       showDisconnect();
       link.searching = true;
       link.hostAt = 0;
@@ -340,15 +344,14 @@
     }
   }
 
-  // TV(호스트)가 보낸 메시지: 하트비트·순서 보호 후 공통 처리로 넘긴다.
   function onRelayMessage(topic, text) {
     var msg = QS.unpack(text);
     if (!msg || !msg.t) return;
     link.hostAt = Date.now();
     if (msg.t === 'hb') { hideDisconnect(); return; }
-    var isState = (msg.t === 'lobby' || msg.t === 'question' || msg.t === 'reveal' || msg.t === 'final');
+    var isState = (msg.t === 'lobby' || msg.t === 'question' || msg.t === 'reveal' || msg.t === 'final' ||
+                   msg.t === 'pick' || msg.t === 'board');
     if (isState) {
-      // 브로커가 토픽 간 순서를 바꿔 보내도(예: TBMQ) 오래된 상태로 되돌아가지 않게 일련번호(_s)로 막는다
       if (typeof msg._s === 'number') {
         if (msg._s < link.lastStateSeq) return;
         link.lastStateSeq = msg._s;
@@ -391,6 +394,17 @@
       case 'lobby':
         players = msg.players || [];
         showLobby();
+        break;
+      case 'pick':
+        showBoardPick(msg);
+        break;
+      case 'board':
+        showBoardReady(msg);
+        break;
+      case 'pickReject':
+        pickSent = false;
+        setPickButtonsEnabled(true);
+        toast(msg.reason || '지금은 고를 수 없어요. 다시 골라 주세요.');
         break;
       case 'question':
         players = msg.players || players;
@@ -437,37 +451,151 @@
 
   // ---------------- 대기실 ----------------
   function showLobby() {
-    clearTimers(); clearEffects(); hideSheet();
+    clearTimers(); clearEffects(); hideSheet(); clearPick();
     answered = false; myChoice = null; curQ = null; timeUp = false;
     pendingItemKind = null; itemReq = null;
     answerAckPending = false; clearTimeout(answerRetryTimer);
-    used = { freeze: false, fog: false };
+    used = { freeze: false, fog: false, double: false, fifty: false };
+    doubleActive = false; fiftyRemoved = null;
     showScreen('lobby');
-    el.lobbyMe.innerHTML = '<span class="mc-av">' + QS.esc(me.avatar) + '</span><span>' + QS.esc(me.nick) + '</span>';
+    el.lobbyMe.innerHTML = '<span class="mc-av">' + QS.avatarHtml(me.avatar) + '</span><span>' + QS.esc(me.nick) + '</span>';
     var active = (players || []).filter(function (p) { return p.connected; }).length;
     el.lobbyCount.textContent = active ? '현재 ' + active + '명이 대기 중이에요' : '';
   }
 
+  // ---------------- 스테이지 보드: 꼴찌 분야 선택 / 라운드 이동 ----------------
+  function clearPick() {
+    if (pickRaf) { cancelAnimationFrame(pickRaf); pickRaf = 0; }
+    pickSent = false;
+    pickDeadline = 0;
+  }
+
+  function setPickButtonsEnabled(on) {
+    Array.prototype.forEach.call(el.pickOptions.children, function (b) {
+      b.disabled = !on;
+      if (!on) b.classList.add('sent');
+    });
+  }
+
+  function showBoardPick(p) {
+    clearTimers(); clearEffects(); hideSheet(); clearPick();
+    showScreen('board');
+    el.bRoundChip.textContent = 'R' + p.round + ' 입장 · ' + (p.roundInfo ? String(p.roundInfo.tag).replace(/^R\d+\s*/, '') : '');
+    var isPicker = !!(p.picker && p.picker.pid === me.pid);
+    el.bPickTimer.classList.add('hidden');
+    el.bPickerNote.textContent = '';
+    if (isPicker) {
+      el.bEmoji.textContent = '🎯';
+      el.bTitle.textContent = '다음 분야를 골라요!';
+      el.bSub.textContent = '5초 안에 고르세요! 안 고르면 TV가 자동으로 정해요.';
+      el.pickOptions.classList.remove('hidden');
+      el.pickOptions.innerHTML = '';
+      (p.candidates || []).forEach(function (cat) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pick-opt';
+        b.textContent = cat;
+        b.addEventListener('click', function () { sendPick(cat); });
+        el.pickOptions.appendChild(b);
+      });
+      el.bPickTimer.classList.remove('hidden');
+      var ms = p.ms || QS.PICK_MS;
+      var rem = (typeof p.deadline === 'number') ? (p.deadline - Date.now()) : ms;
+      if (!(rem > 0) || rem > ms) rem = ms;
+      pickDeadline = performance.now() + rem;
+      sfx('pick');
+      startPickCountdown();
+    } else {
+      el.bEmoji.textContent = '👀';
+      el.bTitle.textContent = (p.picker ? p.picker.nick : '꼴찌') + '님이 분야를 고르는 중…';
+      el.bSub.textContent = 'TV 화면을 보면서 기다려 주세요 (최대 5초)';
+      el.pickOptions.classList.add('hidden');
+      el.pickOptions.innerHTML = '';
+      el.bPickTimer.classList.add('hidden');
+    }
+  }
+
+  function startPickCountdown() {
+    if (pickRaf) cancelAnimationFrame(pickRaf);
+    var total = 5000;
+    var tick = function () {
+      if (phase !== 'board') { pickRaf = 0; return; }
+      var rem = Math.max(0, pickDeadline - performance.now());
+      var ratio = Math.max(0, Math.min(1, rem / total));
+      el.pickBar.style.transform = 'scaleX(' + ratio + ')';
+      el.pickSec.textContent = Math.ceil(rem / 1000);
+      if (rem > 20 && !pickSent) {
+        pickRaf = requestAnimationFrame(tick);
+      } else {
+        pickRaf = 0;
+        if (rem <= 20 && !pickSent) el.bPickerNote.textContent = '⏰ 시간 종료! 자동으로 정해져요…';
+      }
+    };
+    tick();
+  }
+
+  function sendPick(cat) {
+    if (phase !== 'board' || pickSent) return;
+    pickSent = true;
+    setPickButtonsEnabled(false);
+    el.bPickerNote.textContent = '✅ ' + cat + ' 선택! 곧 시작해요';
+    sfx('select');
+    try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) {}
+    send({ t: 'pick', cat: cat });
+  }
+
+  function showBoardReady(b) {
+    clearTimers(); clearEffects(); hideSheet(); clearPick();
+    showScreen('board');
+    el.bRoundChip.textContent = 'R' + b.round + ' 시작 준비!';
+    el.bEmoji.textContent = '🚀';
+    el.bTitle.textContent = '분야: ' + b.category + (b.auto ? ' (자동 선택)' : '');
+    el.bSub.textContent = '곧 문제가 시작돼요! TV 화면을 봐 주세요.';
+    el.pickOptions.classList.add('hidden');
+    el.pickOptions.innerHTML = '';
+    el.bPickTimer.classList.add('hidden');
+    el.bPickerNote.textContent = '';
+  }
+
   // ---------------- 문제 화면 ----------------
   function showQuestion(q) {
-    clearTimers(); clearEffects(); hideSheet();
+    clearTimers(); clearEffects(); hideSheet(); clearPick();
     answerAckPending = false; clearTimeout(answerRetryTimer); itemReq = null;
     showScreen('question');
 
     curQ = {
       index: q.index, total: q.total, category: q.category,
-      question: q.question, options: q.options, limitMs: q.limitMs
+      question: q.question, options: q.options, limitMs: q.limitMs,
+      mode: q.mode || 'classic', round: q.round || 0, roundMult: q.roundMult || q.mult || 1,
+      itemRound: q.itemRound !== false, inRoundNo: q.inRoundNo || (q.index + 1),
+      inRoundOf: q.inRoundOf || q.total, hasFigure: !!q.hasFigure
     };
     var rem = (typeof q.remainingMs === 'number') ? q.remainingMs : q.limitMs;
     curQ.deadline = performance.now() + rem;
     timeUp = false;
     answered = !!(q.you && q.you.answered);
     myChoice = (q.you && typeof q.you.choice === 'number') ? q.you.choice : null;
-    if (q.you && q.you.used) used = { freeze: !!q.you.used.freeze, fog: !!q.you.used.fog };
+    doubleActive = !!(q.you && q.you.doubleActive);
+    fiftyRemoved = (q.you && q.you.fiftyRemoved) ? q.you.fiftyRemoved.slice() : null;
+    if (q.you && q.you.used) {
+      used = {
+        freeze: !!q.you.used.freeze, fog: !!q.you.used.fog,
+        double: !!q.you.used.double, fifty: !!q.you.used.fifty
+      };
+    }
 
-    el.qChip.textContent = '문제 ' + (q.index + 1) + ' / ' + q.total;
+    el.qChip.textContent = (curQ.mode === 'board')
+      ? ('R' + curQ.round + ' · ' + curQ.inRoundNo + '/' + curQ.inRoundOf)
+      : ('문제 ' + (q.index + 1) + ' / ' + q.total);
+    if (curQ.roundMult > 1) {
+      el.qMultBadge.textContent = '×' + curQ.roundMult + '배';
+      el.qMultBadge.classList.remove('hidden');
+    } else {
+      el.qMultBadge.classList.add('hidden');
+    }
     el.qCat.textContent = q.category;
     el.qText.textContent = q.question;
+    el.qFigureNote.classList.toggle('hidden', !curQ.hasFigure);
 
     el.choices.className = 'choices';
     el.choices.innerHTML = '';
@@ -480,9 +608,11 @@
       el.choices.appendChild(b);
     });
 
+    applyFifty();
     if (answered) markAnswered(myChoice);
     else el.submittedRibbon.classList.add('hidden');
 
+    updateDoubleBadge();
     updateItems();
     startPhoneTimer();
   }
@@ -514,6 +644,7 @@
   function onChoose(i) {
     if (phase !== 'question' || !curQ || answered || timeUp) return;
     if (performance.now() < freezeEndAt) return; // 얼었어요
+    if (fiftyRemoved && fiftyRemoved.indexOf(i) >= 0) return; // 50:50으로 지운 오답
     answered = true;
     myChoice = i;
     markAnswered(i);
@@ -523,8 +654,6 @@
     sendAnswerReq();
   }
 
-  // 답안 전송: TV의 answerAck(또는 answerResult)가 올 때까지 1.1초 간격으로 최대 3번 보낸다.
-  // (공개 MQTT 브로커 QoS 0에서 드물게 유실되는 경우를 앱 층에서 메운다. TV는 중복 답안을 정상 접수로 회신)
   var answerAckPending = false, answerRetry = 0, answerRetryTimer = 0, answerQIndex = -1;
 
   function sendAnswerReq() {
@@ -551,22 +680,60 @@
     el.submittedRibbon.classList.remove('hidden');
   }
 
-  // ---------------- 방해 아이템 ----------------
+  // ---------------- 아이템 4종 (R2·R4 아이템전 라운드에서만) ----------------
+  function itemRoundActive() { return !!(curQ && curQ.itemRound); }
+
+  function applyFifty() {
+    if (!fiftyRemoved || !fiftyRemoved.length) return;
+    Array.prototype.forEach.call(el.choices.children, function (b, k) {
+      if (fiftyRemoved.indexOf(k) >= 0) {
+        b.classList.add('removed');
+        b.disabled = true;
+      }
+    });
+  }
+
+  function updateDoubleBadge() {
+    if (!curQ || !doubleActive) { el.doubleBadge.classList.add('hidden'); return; }
+    var total = (curQ.roundMult || 1) * 2;
+    el.doubleBadge.textContent = '×2 점수권 ON! 맞히면 ×' + total + ' 점수';
+    el.doubleBadge.classList.remove('hidden');
+  }
+
   function renderItemBtn(btn, kind, icon, label) {
     var isUsed = !!used[kind];
-    btn.disabled = isUsed || phase !== 'question' || pendingItemKind !== null;
+    var locked = !itemRoundActive();
+    var selfBlocked = answered && (kind === 'double' || kind === 'fifty');
+    btn.disabled = isUsed || locked || selfBlocked || phase !== 'question' || pendingItemKind !== null;
     btn.classList.toggle('used', isUsed);
+    btn.classList.toggle('locked', locked && !isUsed);
+    var cnt = isUsed ? '사용함' : (locked ? '잠금' : '1회');
     btn.innerHTML = '<span class="it-ic">' + icon + '</span><span class="it-label">' + label + '</span>' +
-      '<span class="it-cnt">' + (isUsed ? '사용함' : '1회') + '</span>';
+      '<span class="it-cnt">' + cnt + '</span>';
   }
 
   function updateItems() {
-    renderItemBtn(el.itemFreeze, 'freeze', '❄️', '얼리기 3초');
-    renderItemBtn(el.itemFog, 'fog', '🌫️', '안개 4초');
+    renderItemBtn(el.itemFreeze, 'freeze', '❄️', '얼리기');
+    renderItemBtn(el.itemFog, 'fog', '🌫️', '안개');
+    renderItemBtn(el.itemDouble, 'double', '✖️2', '×2 점수');
+    renderItemBtn(el.itemFifty, 'fifty', '➗', '50:50');
+    var locked = !itemRoundActive();
+    if (!curQ) { el.itemNotice.classList.add('hidden'); return; }
+    el.itemNotice.classList.remove('hidden');
+    el.itemNotice.classList.toggle('on', !locked);
+    if (locked) {
+      el.itemNotice.textContent = '🔒 아이템전: R2·R4에서만 사용 가능';
+    } else if (curQ.mode === 'classic') {
+      el.itemNotice.textContent = '⚡ 아이템전! 이번 문제에서 4종 아이템 사용 가능';
+    } else {
+      el.itemNotice.textContent = '⚡ 아이템전! 4종 아이템을 각 1회씩 쓸 수 있어요';
+    }
   }
 
   function openSheet(kind) {
     if (phase !== 'question' || used[kind] || pendingItemKind) return;
+    if (kind !== 'freeze' && kind !== 'fog') return;
+    if (!itemRoundActive()) { toast('아이템전 라운드(R2·R4)에서만 쓸 수 있어요'); return; }
     if (performance.now() < freezeEndAt) return;
     var others = (players || []).filter(function (p) { return p.pid !== me.pid && p.connected !== false; });
     if (!others.length) { toast('함께하는 친구가 없어 쏠 수 없어요 😅'); return; }
@@ -577,7 +744,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'sheet-item';
-      b.innerHTML = '<span class="si-av">' + QS.esc(p.avatar) + '</span><span class="si-nick">' + QS.esc(p.nick) + '</span><span class="si-go">발사!</span>';
+      b.innerHTML = '<span class="si-av">' + QS.avatarHtml(p.avatar) + '</span><span class="si-nick">' + QS.esc(p.nick) + '</span><span class="si-go">발사!</span>';
       b.addEventListener('click', function () { fireItem(kind, p.pid); });
       el.sheetList.appendChild(b);
     });
@@ -591,15 +758,19 @@
     sheetKind = null;
   }
 
-  // 아이템 요청: 고유 reqId를 붙여 보내고, 응답(itemUsedAck/itemReject)이 없으면 1.2초 간격으로 최대 3번 재전송.
-  // TV는 같은 reqId가 다시 오면 이미 처리한 결과를 그대로 다시 보낸다.
   var itemReq = null;
 
   function fireItem(kind, targetPid) {
     hideSheet();
+    if (phase !== 'question' || !curQ) return;
     if (used[kind] || pendingItemKind) return;
+    if (!itemRoundActive()) { toast('아이템전 라운드(R2·R4)에서만 쓸 수 있어요'); return; }
+    if (answered && (kind === 'double' || kind === 'fifty')) { toast('이미 답을 제출했어요'); return; }
+    if (kind === 'freeze' || kind === 'fog') {
+      if (!targetPid) return;
+    }
     pendingItemKind = kind;
-    itemReq = { id: 'r' + Date.now().toString(36) + QS.randId(3), kind: kind, targetPid: targetPid, tries: 0 };
+    itemReq = { id: 'r' + Date.now().toString(36) + QS.randId(3), kind: kind, targetPid: targetPid || null, tries: 0 };
     updateItems();
     toast('🎯 발사 중…');
     sendItemReq();
@@ -622,8 +793,21 @@
     itemReq = null;
     pendingItemKind = null;
     used[m.kind] = true;
+    if (m.kind === 'double') {
+      doubleActive = true;
+      updateDoubleBadge();
+      sfx('itemDouble');
+      toast('✖️2 점수권 사용! 이번 문제를 맞히면 점수가 2배!');
+    } else if (m.kind === 'fifty') {
+      fiftyRemoved = (m.remove || []).slice();
+      applyFifty();
+      sfx('itemFifty');
+      toast('50:50 적용! 오답 2개를 지웠어요');
+    } else {
+      sfx(m.kind === 'freeze' ? 'itemFreeze' : 'itemFog');
+      toast((m.kind === 'freeze' ? '🧊 ' : '🌫️ ') + (m.toNick || '상대') + '에게 명중!');
+    }
     updateItems();
-    toast((m.kind === 'freeze' ? '🧊 ' : '🌫️ ') + (m.toNick || '상대') + '에게 명중!');
     try { if (navigator.vibrate) navigator.vibrate([30, 30]); } catch (e) {}
   }
 
@@ -637,7 +821,12 @@
 
   function onItemBroadcast(m) {
     if (m.fromPid === me.pid || m.toPid === me.pid) return;
-    toast((m.kind === 'freeze' ? '❄️ ' : '🌫️ ') + m.fromNick + ' → ' + m.toNick, 1800);
+    var msg;
+    if (m.kind === 'freeze') msg = '❄️ ' + m.fromNick + ' → ' + m.toNick;
+    else if (m.kind === 'fog') msg = '🌫️ ' + m.fromNick + ' → ' + m.toNick;
+    else if (m.kind === 'double') msg = '✖️2 점수권 ' + m.fromNick + ' 사용!';
+    else msg = '➗ 50:50 ' + m.fromNick + ' 사용!';
+    toast(msg, 1800);
   }
 
   // ---------------- 효과(얼리기 / 안개) ----------------
@@ -649,10 +838,12 @@
       freezeEndAt = Math.max(freezeEndAt, endAt);
       el.freezeFrom.textContent = (m.fromNick || '누군가') + '의 얼리기!';
       el.freezeOverlay.classList.remove('hidden');
+      sfx('itemFreeze');
       toast('🧊 ' + (m.fromNick || '누군가') + '가 나를 얼렸어요!');
     } else if (m.kind === 'fog') {
       fogEndAt = Math.max(fogEndAt, endAt);
       el.fogOverlay.classList.remove('hidden');
+      sfx('itemFog');
       toast('🌫️ ' + (m.fromNick || '누군가') + '가 안개를 뿌렸어요!');
     } else return;
     try { if (navigator.vibrate) navigator.vibrate([30, 40, 30]); } catch (e) {}
@@ -699,7 +890,7 @@
 
   // ---------------- 정답 공개 ----------------
   function showReveal(r) {
-    clearTimers(); clearEffects(); hideSheet();
+    clearTimers(); clearEffects(); hideSheet(); clearPick();
     answerAckPending = false; clearTimeout(answerRetryTimer); itemReq = null; pendingItemKind = null;
     showScreen('reveal');
 
@@ -708,7 +899,9 @@
     var myRank = null;
     (r.ranking || []).forEach(function (x) { if (x.pid === me.pid) myRank = x; });
 
-    el.rChip.textContent = '문제 ' + (r.index + 1) + ' / ' + r.total;
+    el.rChip.textContent = (r.mode === 'board')
+      ? ('R' + r.round + ' · ' + (r.inRoundNo || 1) + '/' + (r.inRoundOf || 3))
+      : ('문제 ' + (r.index + 1) + ' / ' + r.total);
     el.rCat.textContent = r.category || (curQ ? curQ.category : '');
 
     if (myRes && myRes.correct) {
@@ -716,7 +909,15 @@
       el.rHero.className = 'r-hero good';
       el.rHeroPoints.textContent = '+' + QS.fmt(myRes.gained) + '점';
       el.rHeroPoints.classList.remove('zero');
-      el.rHeroSub.textContent = '빠르게 맞힐수록 점수가 커져요!';
+      var mlt = (myRes.mult || 1) * (myRes.double || 1);
+      if (mlt > 1) {
+        var parts = [];
+        if ((myRes.mult || 1) > 1) parts.push((r.roundName ? r.roundName + ' ×' + myRes.mult : '×' + myRes.mult + '배'));
+        if ((myRes.double || 1) > 1) parts.push('×2 점수권');
+        el.rHeroSub.textContent = '💰 ' + parts.join(' + ') + (parts.length > 1 ? ' → 총 ×' + mlt + '!' : ' 적용!');
+      } else {
+        el.rHeroSub.textContent = '빠르게 맞힐수록 점수가 커져요!';
+      }
     } else {
       var missed = !myRes || myRes.choice == null;
       el.rHero.textContent = missed ? '⏰ 시간 초과!' : '😢 아쉬워요';
@@ -736,12 +937,15 @@
       return QS.rankRowHtml(p, p.pid === me.pid);
     }).join('');
 
+    sfx(myRes && myRes.correct ? 'correct' : 'wrong');
+
     answered = false; myChoice = null; timeUp = false; curQ = null;
+    doubleActive = false; fiftyRemoved = null;
   }
 
   // ---------------- 최종 결과 ----------------
   function showFinal(f) {
-    clearTimers(); clearEffects(); hideSheet();
+    clearTimers(); clearEffects(); hideSheet(); clearPick();
     answerAckPending = false; clearTimeout(answerRetryTimer); itemReq = null; pendingItemKind = null;
     showScreen('final');
     var rk = f.ranking || [];
@@ -750,7 +954,7 @@
     var rank = myRank ? myRank.rank : '-';
     var head = rank === 1 ? '🏆 우승!' : (rank <= 3 ? '🎉 ' + rank + '위!' : rank + '위');
     el.fMe.innerHTML = '<div class="fm-rank">' + head + '</div>' +
-      '<div class="fm-sub">' + QS.esc(me.avatar) + ' ' + QS.esc(me.nick) + ' · ' + QS.fmt(myRank ? myRank.score : 0) + '점</div>';
+      '<div class="fm-sub">' + QS.avatarHtml(me.avatar) + ' ' + QS.esc(me.nick) + ' · ' + QS.fmt(myRank ? myRank.score : 0) + '점</div>';
     el.fRanking.innerHTML = rk.map(function (p) { return QS.rankRowHtml(p, p.pid === me.pid); }).join('');
   }
 
