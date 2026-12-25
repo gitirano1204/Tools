@@ -10,7 +10,8 @@
     screens: {
       join: $('#screen-join'), connect: $('#screen-connect'), lobby: $('#screen-lobby'),
       board: $('#screen-board'), question: $('#screen-question'), reveal: $('#screen-reveal'),
-      stop: $('#screen-stop'), roulette: $('#screen-roulette'), final: $('#screen-final')
+      stop: $('#screen-stop'), roulette: $('#screen-roulette'), final: $('#screen-final'),
+      addq: $('#screen-addq')
     },
     joinDemoNote: $('#joinDemoNote'), joinCodeRow: $('#joinCodeRow'), joinCode: $('#joinCode'),
     nick: $('#nickInput'), avatarGrid: $('#avatarGrid'), joinBtn: $('#joinBtn'), joinMsg: $('#joinMsg'),
@@ -21,6 +22,13 @@
     lobbyMe: $('#lobbyMe'), lobbyCount: $('#lobbyCount'),
     lobbyAvatarBtn: $('#lobbyAvatarBtn'), lobbyAvatarPick: $('#lobbyAvatarPick'), lobbyAvatarGrid: $('#lobbyAvatarGrid'),
     hostPanel: $('#hostPanel'), guestPanel: $('#guestPanel'), hostStartBtn: $('#hostStartBtn'),
+    hpBgmBtn: $('#hpBgmBtn'), hpSfxBtn: $('#hpSfxBtn'), hpRankBtn: $('#hpRankBtn'), hpCustomQBtn: $('#hpCustomQBtn'),
+    hpTvState: $('#hpTvState'),
+    aqBack: $('#aqBack'), aqTitle: $('#aqTitle'), aqState: $('#aqState'), aqNote: $('#aqNote'),
+    aqQuestion: $('#aqQuestion'), aqOpt0: $('#aqOpt0'), aqOpt1: $('#aqOpt1'), aqOpt2: $('#aqOpt2'), aqOpt3: $('#aqOpt3'),
+    aqAnswer: $('#aqAnswer'), aqExplain: $('#aqExplain'), aqImage: $('#aqImage'), aqPreview: $('#aqPreview'),
+    aqSave: $('#aqSave'), aqMsg: $('#aqMsg'), aqList: $('#aqList'), aqCount: $('#aqCount'),
+    aqPrivacy: $('#aqPrivacy'), aqPicClear: $('#aqPicClear'),
     hpClassicRow: $('#hpClassicRow'), hpCustomBox: $('#hpCustomBox'), hpPresets: $('#hpPresets'), hpCats: $('#hpCats'),
     hpStyleBoard: $('#hpStyleBoard'), hpStyleClassic: $('#hpStyleClassic'), hpCustomCountRow: $('#hpCustomCountRow'), hpDesc: $('#hpDesc'),
     bRoundChip: $('#bRoundChip'), bEmoji: $('#bEmoji'), bTitle: $('#bTitle'), bSub: $('#bSub'),
@@ -90,7 +98,17 @@
   var rouletteIsSpinner = false;
 
   var timerRaf = 0, effectRaf = 0, toastTimer = 0, ackTimer = 0, pickRaf = 0, stopRaf = 0;
+  var timerInt = 0;   // v4: 폰 문제 타이머 setInterval(100ms)
   var freezeEndAt = 0, fogEndAt = 0;
+
+  // v4: TV 상태 동기화 (stateSeq·phase·qKey)
+  var curState = { seq: 0, phase: '', qKey: '' };
+  var lastSyncReq = 0;
+  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1 };
+
+  // v4: 내 문제 추가 화면 (QR addq=1 모드 또는 방장 폰 패널)
+  var ADDQ_MODE = params.get('addq') === '1';
+  var addq = { qr: false, pid: '', open: false, item: null, imageData: '', lists: [] };
 
   function sfx(name) { try { if (QS.Audio) QS.Audio.sfx(name); } catch (e) {} }
 
@@ -104,6 +122,7 @@
 
   function clearTimers() {
     if (timerRaf) { cancelAnimationFrame(timerRaf); timerRaf = 0; }
+    if (timerInt) { clearInterval(timerInt); timerInt = 0; }
     if (pickRaf) { cancelAnimationFrame(pickRaf); pickRaf = 0; }
     if (stopRaf) { cancelAnimationFrame(stopRaf); stopRaf = 0; }
     if (shuffleTimer) { clearInterval(shuffleTimer); shuffleTimer = 0; }
@@ -175,9 +194,13 @@
       window.__qsPlayer = {
         getCfg: function () { return { mode: cfg.mode, count: cfg.count, customStyle: cfg.customStyle, customCount: cfg.customCount, cats: cfg.cats ? cfg.cats.slice() : null }; },
         getHostPid: function () { return hostPid; },
-        getPid: function () { return me.pid; }
+        getPid: function () { return me.pid; },
+        getState: function () { return { seq: curState.seq, phase: curState.phase, qKey: curState.qKey, screen: phase }; },
+        _stale: function () { curState.seq = -1; }   // E2E 전용: 폰 상태를 인위적으로 어긋나게 해 sync 회복을 점검
       };
     }
+    // v4: TV 「✏️ 내 문제」 모달의 QR → play.html?room=XXXX&addq=1 (입장 없이 바로 내 문제 추가 화면)
+    if (ADDQ_MODE) { startAddqQrMode(); return; }
     fillAvatarGrid(el.avatarGrid, selectedAvatar);
     fillAvatarGrid(el.lobbyAvatarGrid, selectedAvatar);
     if (DEMO) {
@@ -263,6 +286,13 @@
     });
     el.hostNextBtn.addEventListener('click', function () { sendHostCtl({ action: 'next' }); });
     el.hostRestartBtn.addEventListener('click', function () { sendHostCtl({ action: 'restart' }); });
+
+    // v4: 방장 폰 TV 리모컨 (BGM/효과음 토글·랭킹 모달·내 문제 추가)
+    if (el.hpBgmBtn) el.hpBgmBtn.addEventListener('click', function () { sendHostCtl({ action: 'tvctl', what: 'bgm' }); });
+    if (el.hpSfxBtn) el.hpSfxBtn.addEventListener('click', function () { sendHostCtl({ action: 'tvctl', what: 'sfx' }); });
+    if (el.hpRankBtn) el.hpRankBtn.addEventListener('click', function () { sendHostCtl({ action: 'tvctl', what: 'rank' }); });
+    if (el.hpCustomQBtn) el.hpCustomQBtn.addEventListener('click', function () { openHostAddq(); });
+    bindAddqForm();
 
     // v3: 꼴찌 분야 선택 확정
     el.pickConfirm.addEventListener('click', confirmPick);
@@ -481,7 +511,7 @@
     var msg = QS.unpack(text);
     if (!msg || !msg.t) return;
     link.hostAt = Date.now();
-    if (msg.t === 'hb') { hideDisconnect(); return; }
+    if (msg.t === 'hb') { hideDisconnect(); onHb(msg); return; }
     var isState = (msg.t === 'lobby' || msg.t === 'lobbyCfg' || msg.t === 'question' || msg.t === 'reveal' || msg.t === 'final' ||
                    msg.t === 'pick' || msg.t === 'pickHi' || msg.t === 'board' ||
                    msg.t === 'stopStart' || msg.t === 'stopResult' || msg.t === 'roulette' || msg.t === 'rouletteResult');
@@ -520,16 +550,52 @@
   function showDisconnect() { if (!DEMO) el.discBanner.classList.remove('hidden'); }
   function hideDisconnect() { el.discBanner.classList.add('hidden'); }
 
+  // ---------------- v4: TV 상태 동기화 (stateSeq·phase·qKey) ----------------
+  function noteState(msg) {
+    if (typeof msg.stateSeq === 'number') {
+      curState.seq = msg.stateSeq;
+      curState.phase = msg.phase || '';
+      curState.qKey = msg.qKey || '';
+    }
+  }
+  function onHb(msg) {
+    if (msg.t !== 'hb') return;
+    if (typeof msg.stateSeq !== 'number') return;
+    // hb 의 stateSeq 가 내가 마지막으로 그린 상태와 다르면 TV 현재 상태로 즉시 재동기화
+    if (msg.stateSeq !== curState.seq || (msg.qKey && curState.qKey && msg.qKey !== curState.qKey) || (msg.phase && curState.phase && msg.phase !== curState.phase)) {
+      requestSync();
+    }
+  }
+  function requestSync() {
+    var now = Date.now();
+    if (now - lastSyncReq < 700) return;
+    lastSyncReq = now;
+    send({ t: 'sync', stateSeq: curState.seq, qKey: curState.qKey });
+  }
+
   // ---------------- TV(호스트) 메시지 처리 ----------------
   function handleHostMessage(msg) {
     if (!msg || typeof msg !== 'object') return;
     hideDisconnect();
+    if (msg.t === 'hb') { onHb(msg); return; }
+    if (STATE_TYPES[msg.t]) noteState(msg);
     if (typeof msg.hostPid === 'string' || msg.hostPid === null) hostPid = msg.hostPid;
     switch (msg.t) {
       case 'lobby':
         players = msg.players || [];
         if (msg.cfg) cfg = msg.cfg;
+        // v4: 방장 폰이 내 문제 화면(addq)에 있는 동안 다른 사람의 입장/퇴장 lobby 가 와도 화면을 닫지 않는다
+        if (phase === 'addq') break;
         showLobby();
+        break;
+      case 'tvState':
+        onTvState(msg);
+        break;
+      case 'addqAck':
+        onAddqAck(msg);
+        break;
+      case 'addqList':
+        onAddqList(msg);
         break;
       case 'lobbyCfg':
         applyLobbyCfg(msg);
@@ -701,6 +767,8 @@
     else el.hpDesc.textContent = '커스텀 보드 15문제 · 고른 ' + n + '분야에서 R1~R5 출제';
     var active = activePlayers().length;
     el.hostStartBtn.disabled = active < 1;
+    // v4: TV 현재 상태(BGM/효과음/랭킹/내 문제 수) 회신 요청
+    sendHostCtl({ action: 'tvctl', what: 'status' });
   }
 
   // ---------------- 스테이지 보드: 꼴찌 분야 선택(20초 + 확정) / 라운드 이동 ----------------
@@ -812,7 +880,7 @@
       if (phase !== 'board') { pickRaf = 0; return; }
       var rem = Math.max(0, pickDeadline - performance.now());
       var ratio = Math.max(0, Math.min(1, rem / pickTotal));
-      el.pickBar.style.transform = 'scaleX(' + ratio + ')';
+      el.pickBar.style.width = (ratio * 100).toFixed(2) + '%';
       el.pickSec.textContent = Math.ceil(rem / 1000);
       if (rem > 20 && !pickSent) {
         pickRaf = requestAnimationFrame(tick);
@@ -939,18 +1007,25 @@
   }
 
   function startPhoneTimer() {
-    cancelAnimationFrame(timerRaf);
+    if (timerRaf) { cancelAnimationFrame(timerRaf); timerRaf = 0; }
+    if (timerInt) { clearInterval(timerInt); timerInt = 0; }
+    // v4: transform:scaleX 대신 width% 직접 대입 + setInterval(100ms) (TV와 같은 방식)
+    var limit = Math.max(1, curQ ? curQ.limitMs : 1);
     var tick = function () {
       if (!curQ) return;
       var remaining = Math.max(0, curQ.deadline - performance.now());
-      var ratio = Math.max(0, Math.min(1, remaining / curQ.limitMs));
-      el.qTimerBar.style.transform = 'scaleX(' + ratio + ')';
-      el.qTimerNum.textContent = Math.ceil(remaining / 1000);
+      var ratio = Math.max(0, Math.min(1, remaining / limit));
+      el.qTimerBar.style.width = (ratio * 100).toFixed(2) + '%';
+      el.qTimerNum.textContent = Math.max(0, Math.ceil(remaining / 1000));
       el.qTimer.classList.toggle('warn', ratio <= 0.25);
-      if (remaining > 16) { timerRaf = requestAnimationFrame(tick); }
-      else if (!timeUp) { timeUp = true; onTimeUp(); }
+      el.qTimer.classList.toggle('tense', remaining <= QS.TENSION_MS && remaining > 0);
+      if (remaining <= 0) {
+        if (timerInt) { clearInterval(timerInt); timerInt = 0; }
+        if (!timeUp) { timeUp = true; onTimeUp(); }
+      }
     };
     tick();
+    timerInt = setInterval(tick, 100);
   }
 
   function onTimeUp() {
@@ -1495,6 +1570,234 @@
       '<div class="fm-sub">' + QS.avatarHtml(me.avatar) + ' ' + QS.esc(me.nick) + ' · ' + QS.fmt(myRank ? myRank.score : 0) + '점</div>';
     el.fRanking.innerHTML = rk.map(function (p) { return QS.rankRowHtml(p, p.pid === me.pid); }).join('');
     renderFinalHostUI();
+  }
+
+  // ================= v4: 방장 폰 TV 리모컨 상태 =================
+  function onTvState(m) {
+    if (el.hpBgmBtn) {
+      el.hpBgmBtn.textContent = m.bgmOn ? '🎵 BGM ON' : '🔇 BGM OFF';
+      el.hpBgmBtn.classList.toggle('off', !m.bgmOn);
+    }
+    if (el.hpSfxBtn) {
+      el.hpSfxBtn.textContent = m.sfxOn ? '🔔 효과음 ON' : '🔇 효과음 OFF';
+      el.hpSfxBtn.classList.toggle('off', !m.sfxOn);
+    }
+    if (el.hpRankBtn) el.hpRankBtn.textContent = m.rankOpen ? '🏆 랭킹 닫기' : '🏆 랭킹 열기';
+    if (el.hpTvState) {
+      el.hpTvState.textContent = '내 문제 ' + (m.customQCount || 0) + '개 · 출제 이력 ' + (m.seenCount || 0) + '개' +
+        (m.rankOpen ? ' · 랭킹창 열림' : '');
+    }
+  }
+
+  // ================= v4: ✏️ 내 문제 추가 (QR addq=1 · 방장 폰 패널) =================
+  function setAqMsg(text, kind) {
+    if (!el.aqMsg) return;
+    el.aqMsg.textContent = text || '';
+    el.aqMsg.className = 'aq-msg' + (kind ? ' ' + kind : '');
+  }
+  function aqClearForm() {
+    ['aqQuestion', 'aqOpt0', 'aqOpt1', 'aqOpt2', 'aqOpt3', 'aqExplain'].forEach(function (k) { if (el[k]) el[k].value = ''; });
+    if (el.aqAnswer) el.aqAnswer.value = '0';
+    if (el.aqImage) el.aqImage.value = '';
+    if (el.aqPreview) { el.aqPreview.classList.add('hidden'); el.aqPreview.removeAttribute('src'); }
+    addq.imageData = '';
+  }
+  function renderAqList(list) {
+    addq.lists = Array.isArray(list) ? list : [];
+    if (el.aqCount) el.aqCount.textContent = addq.lists.length + '개';
+    if (!el.aqList) return;
+    if (!addq.lists.length) {
+      el.aqList.innerHTML = '<div class="aq-empty">아직 저장된 내 문제가 없어요.</div>';
+      return;
+    }
+    el.aqList.innerHTML = addq.lists.map(function (q) {
+      return '<div class="aq-item"><div class="aq-item-q">' + QS.esc(q.question) + '</div>' +
+        '<div class="aq-item-a">정답: ' + QS.LETTERS[q.answer] + ' · ' + QS.esc(q.options[q.answer]) + '</div>' +
+        '<button class="aq-del" type="button" data-id="' + QS.esc(q.id) + '">🗑 삭제</button></div>';
+    }).join('');
+  }
+  function addqSend(msg) {
+    if (addq.qr) {
+      msg.pid = addq.pid;
+      if (!addq.open || !addqNet.client) {
+        setAqMsg('TV와 연결 중이에요… 잠시 후 다시 눌러 주세요.', 'warn');
+        return false;
+      }
+      return addqNet.client.publish(topics.toHost, QS.pack(msg));
+    }
+    msg.pid = me.pid;
+    return send(msg);
+  }
+  function handleAqImage(file) {
+    if (!file) return;
+    if (file.size > 6 * 1024 * 1024) { setAqMsg('사진은 6MB 이하만 넣을 수 있어요.', 'warn'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var max = 420;
+          var w = img.width, h = img.height;
+          var s = Math.min(1, max / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          cv.getContext('2d').drawImage(img, 0, 0, cw, ch);
+          addq.imageData = cv.toDataURL('image/jpeg', 0.72);
+          el.aqPreview.src = addq.imageData;
+          el.aqPreview.classList.remove('hidden');
+          setAqMsg('사진 첨부됨 (약 ' + Math.round(addq.imageData.length / 1024) + 'KB) · TV에만 저장돼요.', 'ok');
+        } catch (e) { setAqMsg('사진을 처리하지 못했어요.', 'warn'); }
+      };
+      img.onerror = function () { setAqMsg('사진을 읽지 못했어요.', 'warn'); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { setAqMsg('파일을 읽지 못했어요.', 'warn'); };
+    reader.readAsDataURL(file);
+  }
+  function submitAq() {
+    var q = el.aqQuestion.value.replace(/\s+/g, ' ').trim();
+    var opts = [el.aqOpt0.value, el.aqOpt1.value, el.aqOpt2.value, el.aqOpt3.value].map(function (x) { return x.trim(); });
+    var ans = Number(el.aqAnswer.value) || 0;
+    if (!q) { setAqMsg('질문을 입력해 주세요.', 'warn'); el.aqQuestion.focus(); return; }
+    if (opts.some(function (o) { return !o; })) { setAqMsg('보기 A·B·C·D를 모두 입력해 주세요.', 'warn'); return; }
+    if (opts[0] === opts[1] || opts[0] === opts[2] || opts[0] === opts[3] || opts[1] === opts[2] || opts[1] === opts[3] || opts[2] === opts[3]) {
+      setAqMsg('보기 4개는 서로 다른 내용이어야 해요.', 'warn'); return;
+    }
+    var item = {
+      question: q.slice(0, 200), options: opts, answer: ans,
+      explanation: (el.aqExplain.value || '').trim().slice(0, 200)
+    };
+    if (addq.imageData) item.image = addq.imageData;
+    if (el.aqSave) el.aqSave.disabled = true;
+    setAqMsg('📨 TV로 보내는 중…', '');
+    addq.pending = true;
+    var okSend = addqSend({ t: 'addq', item: item });
+    if (!okSend) { addq.pending = false; if (el.aqSave) el.aqSave.disabled = false; return; }
+    clearTimeout(addq.item);
+    addq.item = setTimeout(function () {
+      if (el.aqSave) el.aqSave.disabled = false;
+      if (addq.pending) { addq.pending = false; setAqMsg('응답이 없어요. 다시 「TV로 저장」을 눌러 주세요.', 'warn'); }
+    }, 1800);
+  }
+  function onAddqAck(m) {
+    addq.pending = false;
+    clearTimeout(addq.item);
+    if (el.aqSave) el.aqSave.disabled = false;
+    if (m && m.ok) {
+      if (m.deleted) {
+        setAqMsg('🗑 TV에서 삭제했어요!', 'ok');
+        toast('🗑 TV에서 삭제됐어요!');
+      } else {
+        setAqMsg('✅ TV에 저장 완료!', 'ok');
+        aqClearForm();
+        toast('✅ TV에 저장 완료!', 2000);
+      }
+      if (m.list) renderAqList(m.list);
+      else {
+        // 목록이 안 왔으면 한 번 더 요청
+        addqSend({ t: 'addqListReq' });
+      }
+    } else {
+      setAqMsg('⚠ ' + ((m && m.reason) || '저장하지 못했어요.'), 'warn');
+    }
+  }
+  function onAddqList(m) {
+    if (m && m.list) renderAqList(m.list);
+  }
+  function bindAddqForm() {
+    if (!el.aqQuestion || !el.aqSave || el.aqSave.__aqBound) return;
+    el.aqSave.__aqBound = true;
+    el.aqSave.addEventListener('click', submitAq);
+    el.aqImage.addEventListener('change', function () { handleAqImage(el.aqImage.files && el.aqImage.files[0]); });
+    if (el.aqPicClear) el.aqPicClear.addEventListener('click', function () {
+      addq.imageData = ''; el.aqImage.value = ''; el.aqPreview.classList.add('hidden'); el.aqPreview.removeAttribute('src');
+    });
+    el.aqList.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('aq-del')) {
+        var id = t.getAttribute('data-id');
+        if (id) addqSend({ t: 'addqDel', id: id });
+      }
+    });
+    if (el.aqBack) el.aqBack.addEventListener('click', function () {
+      if (addq.qr) return;
+      showScreen('lobby');
+      renderLobbyPanels();
+    });
+  }
+  function openHostAddq() {
+    if (!isHost()) return;
+    addq.qr = false;
+    bindAddqForm();
+    showScreen('addq');
+    if (el.aqTitle) el.aqTitle.textContent = '✏️ 우리집 내 문제 추가';
+    if (el.aqBack) el.aqBack.classList.remove('hidden');
+    if (el.aqState) el.aqState.textContent = '👑 방장 폰 · 여기서 「TV로 저장」을 누르면 거실 TV에 바로 저장돼요.';
+    setAqMsg('', '');
+    addqSend({ t: 'addqListReq' });
+  }
+  var addqNet = { client: null, gen: 0, idx: 0, open: false, timer: 0, failTimer: 0 };
+  function startAddqQrMode() {
+    addq.qr = true;
+    addq.pid = QS.uid('aq');
+    roomCode = QS.normalizeCode(params.get('room') || '');
+    bindAddqForm();
+    showScreen('addq');
+    if (el.aqTitle) el.aqTitle.textContent = '✏️ 우리집 내 문제 추가';
+    if (el.aqBack) el.aqBack.classList.add('hidden');
+    if (params.has('debug')) window.__qsAddq = addq;
+    if (roomCode.length !== 6) {
+      if (el.aqState) el.aqState.textContent = '⚠ 방 코드가 없어요. TV 화면의 QR을 다시 찍어 주세요.';
+      if (el.aqSave) el.aqSave.disabled = true;
+      return;
+    }
+    topics = QS.topics(roomCode);
+    if (el.aqState) el.aqState.textContent = '📡 TV에 연결하는 중…';
+    addqConnect();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      if (!addqNet.open) addqConnect();
+    });
+  }
+  function addqConnect() {
+    addqNet.gen++;
+    var g = addqNet.gen;
+    clearTimeout(addqNet.timer); addqNet.timer = 0;
+    clearTimeout(addqNet.failTimer); addqNet.failTimer = 0;
+    if (addqNet.client) { try { addqNet.client.end(); } catch (e) {} addqNet.client = null; }
+    addqNet.open = false; addq.open = false;
+    var b = QS.BROKERS[addqNet.idx % QS.BROKERS.length];
+    var client = new QS.Mqtt({
+      url: b.url, user: b.user, pass: b.pass,
+      clientId: 'qs-aq-' + QS.randId(8), keepalive: 30, connectTimeout: 5000,
+      onConnect: function () {
+        if (g !== addqNet.gen) return;
+        addqNet.open = true; addq.open = true;
+        client.subscribe(topics.toPlayer(addq.pid));
+        if (el.aqState) el.aqState.textContent = '✅ TV에 연결됐어요. 문제를 적고 「TV로 저장」을 누르세요!';
+        addqSend({ t: 'addqListReq' });
+      },
+      onMessage: function (topic, text) {
+        if (g !== addqNet.gen) return;
+        var m = QS.unpack(text);
+        if (!m || !m.t) return;
+        if (m.t === 'addqAck') onAddqAck(m);
+        else if (m.t === 'addqList') onAddqList(m);
+      },
+      onClose: function () {
+        if (g !== addqNet.gen) return;
+        addqNet.open = false; addq.open = false;
+        addqNet.idx++;
+        if (phase === 'addq' && el.aqState) el.aqState.textContent = '⚠ 연결이 끊겨 다시 연결하는 중…';
+        addqNet.timer = setTimeout(function () { if (g === addqNet.gen) addqConnect(); }, 400);
+      }
+    });
+    addqNet.client = client;
+    client.connect();
+    addqNet.failTimer = setTimeout(function () {
+      if (g === addqNet.gen && !addqNet.open) { addqNet.idx++; addqConnect(); }
+    }, 6000);
   }
 
   init();

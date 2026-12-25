@@ -55,10 +55,35 @@
     this.endSoonTimer = null;
     this.nextTimer = null;
     this.boardTimer = null;
+
+    // v4: 중복 출제 방지 이력(TV localStorage, 분야별 seen id)
+    this.seenMap = {};
   }
 
   QuizEngine.prototype.emit = function (type, data) {
     this.onEvent(type, data || {});
+  };
+
+  // v4: 화면·방송 예외가 나도 엔진 진행(다음 타이머 등)이 끊기지 않도록 emit 을 보호
+  QuizEngine.prototype.safeEmit = function (type, data) {
+    try { this.emit(type, data); }
+    catch (e) { try { console.error('[quizshow] emit 오류: ' + type, e); } catch (e2) {} }
+  };
+
+  // ---------- v4: 출제 이력 ----------
+  QuizEngine.prototype.seenLoad = function () {
+    this.seenMap = (QS.SeenQ ? QS.SeenQ.load() : {});
+  };
+  QuizEngine.prototype.seenHas = function (cat, id) {
+    var a = this.seenMap[cat];
+    return !!(a && a.indexOf(id) >= 0);
+  };
+  QuizEngine.prototype.seenMark = function (cat, id) {
+    if (!this.seenMap[cat]) this.seenMap[cat] = [];
+    if (this.seenMap[cat].indexOf(id) < 0) this.seenMap[cat].push(id);
+  };
+  QuizEngine.prototype.seenSave = function () {
+    if (QS.SeenQ) QS.SeenQ.save(this.seenMap);
   };
 
   QuizEngine.prototype.refreshCategories = function () {
@@ -250,6 +275,7 @@
 
     this.clearAllTimers();
     this.resetPerGamePlayerState();
+    this.seenLoad();
     this.usedQ = {};
     this.answers = new Map();
     this.qIndex = -1;
@@ -269,25 +295,54 @@
       this.roundIndex = 1;
       this.nextQuestion();
     } else {
-      var pool = QS.shuffle(this.poolQuestions());
-      var n = Math.min(pool.length, Math.max(1, this.classicCount));
-      this.seq = pool.slice(0, n);
+      // v4: 아직 안 본 문제를 최우선으로. 분야를 다 소진했으면 그 분야 이력만 초기화하고 다시 섞는다
+      var poolAll = this.poolQuestions();
+      var n = Math.min(poolAll.length, Math.max(1, this.classicCount));
+      var unseen = QS.shuffle(poolAll.filter(function (q) { return !this.seenHas(q.category, q.id); }, this));
+      if (unseen.length < n) {
+        var seenCats = {};
+        poolAll.forEach(function (q) { seenCats[q.category] = true; });
+        for (var sc in seenCats) if (Object.prototype.hasOwnProperty.call(seenCats, sc)) delete this.seenMap[sc];
+        unseen = QS.shuffle(poolAll);
+      }
+      this.seq = unseen.slice(0, n);
+      for (var si = 0; si < this.seq.length; si++) this.seenMark(this.seq[si].category, this.seq[si].id);
+      this.seenSave();
       this.nextQuestion();
     }
     return true;
   };
 
-  // board: 라운드 r에 분야 cat의 문제 3개(안 쓴 문제 우선) 배정
+  // board: 라운드 r에 분야 cat의 문제 3개(안 쓴 문제 + v4: 안 본 문제 우선) 배정
   QuizEngine.prototype.assignRound = function (r, cat) {
     var rd = this.rounds[r - 1];
     rd.category = cat;
-    var pool = [];
+    var all = [], rest = [];
     for (var i = 0; i < this.all.length; i++) {
       var q = this.all[i];
-      if (q.category === cat && !this.usedQ[q.id]) pool.push(q);
+      if (q.category !== cat) continue;
+      all.push(q);
+      if (!this.usedQ[q.id]) rest.push(q);
     }
-    pool = QS.shuffle(pool).slice(0, QS.BOARD_Q_PER_ROUND);
-    for (var j = 0; j < pool.length; j++) this.usedQ[pool[j].id] = true;
+    var unseen = rest.filter(function (q) { return !this.seenHas(cat, q.id); }, this);
+    if (unseen.length < QS.BOARD_Q_PER_ROUND) {
+      // 해당 분야 문제를 모두 본 상태 → 그 분야 출제 이력만 초기화하고 다시 섞는다
+      delete this.seenMap[cat];
+      unseen = rest.slice();
+    }
+    var pool = QS.shuffle(unseen).slice(0, QS.BOARD_Q_PER_ROUND);
+    if (pool.length < QS.BOARD_Q_PER_ROUND) {
+      // 이번 판에서 아직 안 쓴 문제로 빈자리를 채움(분야 문제 수가 3개 미만인 경우)
+      var chosen = {};
+      pool.forEach(function (q) { chosen[q.id] = true; });
+      var fill = QS.shuffle(rest.filter(function (q) { return !chosen[q.id]; }));
+      pool = pool.concat(fill.slice(0, QS.BOARD_Q_PER_ROUND - pool.length));
+    }
+    for (var j = 0; j < pool.length; j++) {
+      this.usedQ[pool[j].id] = true;
+      this.seenMark(cat, pool[j].id);
+    }
+    this.seenSave();
     rd.qs = pool;
     rd.qPtr = 0;
     rd.done = false;
@@ -342,7 +397,7 @@
     this.qDeadline = this.qStartAt + this.limitMs;
 
     var self = this;
-    this.emit('question', {
+    this.safeEmit('question', {
       index: this.qIndex, total: this.total(), category: q.category, question: q.question,
       options: q.options.slice(), limitMs: this.limitMs, startAt: this.qStartAt, deadline: this.qDeadline,
       mode: meta.mode, round: meta.round, roundMult: meta.roundMult, mult: meta.mult,
@@ -350,6 +405,7 @@
       inRoundNo: meta.inRoundNo, inRoundOf: meta.inRoundOf,
       figureSvg: q.svg || '', image: q.image || '', silhouette: !!q.silhouette,
       hasFigure: !!(q.svg || q.image), hintRemove: hintRemove,
+      qId: q.id || '', qKey: this.currentQKey(),
       players: this.playerList()
     });
 
@@ -863,6 +919,15 @@
     if (this.roulette && this.roulette.nextTimer) clearTimeout(this.roulette.nextTimer);
     this.roulette = null;
     this.startPick(5);
+  };
+
+  // v4: 현재 문제의 qKey (라운드·문제번호·문제id) — TV·폰 동기화 기준
+  QuizEngine.prototype.currentQKey = function () {
+    var q = this.curQ, m = this.curMeta;
+    if (!q || !m) return '';
+    var id = q.id || '';
+    if (m.mode === 'board') return 'R' + m.round + '-Q' + m.inRoundNo + '-' + id;
+    return 'C' + (this.qIndex + 1) + '-' + id;
   };
 
   QuizEngine.prototype.finish = function () {

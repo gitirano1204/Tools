@@ -15,7 +15,7 @@
   <!-- 1. 입장 -->
   <section id="screen-join" class="screen">
     <div class="join-wrap">
-      <div class="brand-mini">🎉 우리집 퀴즈쇼 <em class="brand-v3m">v3</em></div>
+      <div class="brand-mini">🎉 우리집 퀴즈쇼 <em class="brand-v3m">v4</em></div>
       <h1 class="join-title">폰 버저로 참가</h1>
       <p id="joinDemoNote" class="demo-note hidden">🎮 데모 연습 모드 · 봇 친구들과 함께해요</p>
 
@@ -74,6 +74,17 @@
       <!-- 방장 폰 제어 패널 -->
       <div id="hostPanel" class="host-panel hidden">
         <div class="host-banner">👑 방장 폰 · 규칙을 정하고 게임을 시작하세요</div>
+        <!-- v4: TV 리모컨 (BGM/효과음 토글·랭킹·내 문제 추가) -->
+        <div class="hp-remote">
+          <div class="hp-label">🎛 TV 리모컨 — 거실 TV 리모컨 없이 폰에서 바로</div>
+          <div class="hp-remote-row">
+            <button id="hpBgmBtn" class="hp-tool-btn" type="button">🎵 BGM ON</button>
+            <button id="hpSfxBtn" class="hp-tool-btn" type="button">🔔 효과음 ON</button>
+            <button id="hpRankBtn" class="hp-tool-btn" type="button">🏆 랭킹 열기</button>
+            <button id="hpCustomQBtn" class="hp-tool-btn accent" type="button">✏️ 내 문제 추가</button>
+          </div>
+          <div id="hpTvState" class="hp-tv-state">TV 상태 확인 중…</div>
+        </div>
         <div class="hp-section">
           <div class="hp-label">게임 모드</div>
           <div class="hp-mode-row" role="radiogroup" aria-label="게임 모드">
@@ -202,7 +213,7 @@
     <p class="r-hint">다음 문제는 TV 화면에서 곧 시작돼요!</p>
   </section>
 
-  <!-- 5.5 v3: 눈치 7.00초 스톱 -->
+  <!-- 5.5 v4: 눈치 7.00초 스톱 -->
   <section id="screen-stop" class="screen hidden">
     <div class="mini-wrap">
       <div class="mini-chip">⚡ R2 보너스 미니게임</div>
@@ -215,7 +226,7 @@
     </div>
   </section>
 
-  <!-- 5.6 v3: 하극상 룰렛 -->
+  <!-- 5.6 v4: 하극상 룰렛 -->
   <section id="screen-roulette" class="screen hidden">
     <div class="mini-wrap">
       <div class="mini-chip">🔥 R5 파이널 직전 · 🎰 하극상 룰렛</div>
@@ -236,6 +247,51 @@
     <button id="hostRestartBtn" class="btn btn-primary host-restart hidden" type="button">🔄 새 게임 시작</button>
     <p id="finalGuestNote" class="r-hint hidden">방장이 새 게임을 준비하는 중...</p>
     <p id="finalHint" class="r-hint">방장이 ‘새 게임 시작’을 누르면 대기실로 돌아가요.</p>
+  </section>
+
+  <!-- 6.5 v4: ✏️ 내 문제 추가 (TV 모달 QR addq=1 · 방장 폰 패널) -->
+  <section id="screen-addq" class="screen hidden">
+    <div class="aq-wrap">
+      <div class="aq-head">
+        <button id="aqBack" class="btn btn-ghost btn-small hidden" type="button">← 대기실로</button>
+        <h2 id="aqTitle" class="aq-title">✏️ 우리집 내 문제 추가</h2>
+      </div>
+      <p id="aqState" class="aq-state">📡 TV에 연결하는 중…</p>
+      <div class="aq-form">
+        <label class="field-label" for="aqQuestion">질문</label>
+        <input id="aqQuestion" class="input aq-input" type="text" maxlength="120" placeholder="예: 우리 엄마의 생일은 몇 월 며칠일까요?">
+        <div class="aq-opts">
+          <input id="aqOpt0" class="input aq-input" type="text" maxlength="40" placeholder="보기 A">
+          <input id="aqOpt1" class="input aq-input" type="text" maxlength="40" placeholder="보기 B">
+          <input id="aqOpt2" class="input aq-input" type="text" maxlength="40" placeholder="보기 C">
+          <input id="aqOpt3" class="input aq-input" type="text" maxlength="40" placeholder="보기 D">
+        </div>
+        <div class="aq-row">
+          <label class="field-label" for="aqAnswer">정답</label>
+          <select id="aqAnswer" class="input aq-input aq-select">
+            <option value="0">A</option>
+            <option value="1">B</option>
+            <option value="2">C</option>
+            <option value="3">D</option>
+          </select>
+        </div>
+        <label class="field-label" for="aqExplain">해설 (선택)</label>
+        <input id="aqExplain" class="input aq-input" type="text" maxlength="120" placeholder="정답 공개 때 보여 줄 한 줄">
+        <div class="aq-row">
+          <label class="field-label" for="aqImage">사진 (선택 · 420px JPEG로 자동 압축)</label>
+          <input id="aqImage" class="aq-file" type="file" accept="image/*">
+          <button id="aqPicClear" class="btn btn-ghost btn-small" type="button">사진 지우기</button>
+          <img id="aqPreview" class="aq-preview hidden" alt="내 문제 사진 미리보기">
+        </div>
+        <p id="aqMsg" class="aq-msg" role="status"></p>
+        <button id="aqSave" class="btn btn-primary aq-save" type="button">📺 TV로 저장</button>
+        <p id="aqPrivacy" class="aq-privacy">🔒 저장 위치: 거실 TV 브라우저(localStorage)에만 저장돼요 · 공개 중계(WSS)를 거치므로 주민번호·계좌번호 같은 민감 정보는 넣지 마세요.</p>
+      </div>
+      <div class="aq-list-wrap">
+        <h3 class="aq-list-title">저장된 내 문제 <span id="aqCount">0개</span></h3>
+        <div id="aqList" class="aq-list"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 방해 아이템 대상 선택 시트 -->

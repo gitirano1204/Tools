@@ -1,7 +1,7 @@
 /* 우리집 퀴즈쇼 v3 - 오디오 엔진 (ES5)
  *  - BGM: 실제 게임쇼 루프 MP3(assets/audio/bgm_lobby.mp3 · bgm_question.mp3) 우선 재생,
  *         로드 실패 시 풍성한 Web Audio 신스 BGM(화음·베이스·드럼·벨 아르페지오)으로 자동 폴백.
- *  - 막판 7초: BGM 덕킹(볼륨↓·템포↑) + 우드블록 '똑! 딱!' + 심장박동 + 상승 긴장 비프 (볼륨 2~3배 강화)
+ *  - 막판 5초: BGM 덕킹(볼륨↓·템포↑) + 우드블록 '똑! 딱!' + 심장박동 + 상승 긴장 비프 (볼륨 2~3배 강화)
  *  - QS.Audio.unlock() : 첫 사용자 클릭·터치 때 호출(브라우저 autoplay 정책 대응)
  *  - QS.Audio.sfx(name, opt) / QS.Audio.bgm(name) / QS.Audio.setSfx(on) / QS.Audio.setBgm(on)
  */
@@ -508,7 +508,7 @@
     stopMp3();
   }
 
-  // ---------- 틱톡·심장박동 텐션 (7초 이하 점점 빨라짐 + BGM 덕킹) ----------
+  // ---------- 틱톡·심장박동 텐션 (5초 이하 점점 빨라짐 + BGM 덕킹) ----------
   function tensionTick() {
     if (!A.tension.active || !A.ctx) return;
     var t = A.ctx.currentTime;

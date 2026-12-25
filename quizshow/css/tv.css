@@ -212,8 +212,9 @@ html, body { height: 100%; }
   overflow: hidden; box-shadow: inset 0 .18vw .4vw rgba(0, 0, 0, .08);
 }
 .timer-bar {
-  width: 100%; height: 100%; border-radius: 999px; transform-origin: left center;
+  width: 100%; height: 100%; border-radius: 999px;
   background: linear-gradient(90deg, #22c55e, #a3e635);
+  transition: none !important;   /* v4: transform:scaleX 폐지 → width% 직접 대입(Tizen 리페인트 누락 대응) */
 }
 .timer-wrap.warn .timer-bar { background: linear-gradient(90deg, #f97316, #ef4444); }
 .timer-wrap.warn .timer-num { color: #dc2626; }
@@ -257,7 +258,7 @@ html, body { height: 100%; }
 .ans-empty { font-size: clamp(12px, 1.2vw, 26px); font-weight: 800; color: #64748b; }
 
 .auto-next { flex: none; height: clamp(5px, .5vw, 12px); border-radius: 999px; background: #e2e8f0; overflow: hidden; }
-.auto-next > div { width: 100%; height: 100%; background: var(--blue); transform-origin: left center; }
+.auto-next > div { width: 100%; height: 100%; background: var(--blue); transition: none !important; }
 
 .rank-panel {
   min-height: 0; background: rgba(255, 255, 255, .88); border-radius: 1.6vw; padding: 1vw 1vw;
@@ -725,3 +726,30 @@ body.demo .tv-app { padding-right: 270px; }
 .cq-del { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: clamp(10px, .9vw, 18px); padding: .3vw .7vw; }
 .stage-node-col { height: 100%; }
 .stage-node .node-body { height: auto; }
+
+/* =====================================================================
+   v4: 보드 양옆 잘림 0 — .scene.board 좌우 여유 + 5칸 각 셀에 box-shadow 여백 확보
+   ===================================================================== */
+.scene.board { box-sizing: border-box; padding-left: 10px; padding-right: 10px; }
+.stage-board { width: 100%; box-sizing: border-box; }
+.stage-nodes { left: 0; right: 0; box-sizing: border-box; }
+.stage-node-col { padding: 0 5px; box-sizing: border-box; }
+.stage-node-col:first-child { padding-left: 4px; }
+.stage-node-col:last-child { padding-right: 4px; }
+.stage-node { box-sizing: border-box; }
+
+/* =====================================================================
+   v4: ✏️ 내 문제 모달 — 📱 폰 QR 추가 블록
+   ===================================================================== */
+.cq-qr-wrap {
+  flex: none; display: flex; align-items: center; gap: 12px; margin-top: 8px;
+  background: #eef6ff; border: 2px solid #bfdbfe; border-radius: 14px; padding: 8px 12px;
+}
+.cq-qr-wrap.hidden { display: none; }
+.cq-qr-box { width: 92px; height: 92px; flex: none; background: #fff; border-radius: 10px; padding: 4px; box-sizing: border-box; }
+.cq-qr-box svg { width: 100%; height: 100%; display: block; }
+.cq-qr-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: clamp(11px, .9vw, 18px); font-weight: 700; color: #334155; line-height: 1.3; }
+.cq-qr-txt b { font-size: clamp(13px, 1.15vw, 23px); color: #1d4ed8; font-weight: 900; }
+.cq-qr-url { color: #64748b; font-weight: 700; word-break: break-all; }
+.cq-privacy { color: #b45309; font-weight: 800; }
+.rank-foot-btns { display: inline-flex; gap: .5vw; align-items: center; }

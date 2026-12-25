@@ -1,9 +1,10 @@
-/* 우리집 퀴즈쇼 v3 - 공용 유틸 (host / player / landing 공통, ES5) */
+/* 우리집 퀴즈쇼 v4 - 공용 유틸 (host / player / landing 공통, ES5) */
 (function () {
   'use strict';
   var QS = {};
 
-  QS.VERSION = 'v3';
+  QS.VERSION = 'v4';
+  QS.TENSION_MS = 5000;   // v4: 남은 5초부터 막판 텐션(BGM 덕킹 + 똑! 딱!)
   QS.LETTERS = ['A', 'B', 'C', 'D'];
   QS.ID_PREFIX = 'pikl-quiz-';
   QS.CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 0/O/1/I 제외
@@ -46,7 +47,7 @@
   QS.AUTO_NEXT_MS = 5000; // 정답 공개 후 자동 전환
   QS.PICK_MS = 20000;     // v3: 꼴찌 분야 선택 20초
   QS.BOARD_MS = 2600;     // 스테이지 보드 전환 화면 길이
-  QS.DEFAULT_LIMIT_MS = 20000;
+  QS.DEFAULT_LIMIT_MS = 10000;   // v4: 문제 제한시간 10초
   QS.MAX_PLAYERS = 12;
   QS.ITEM_KINDS = ['freeze', 'fog', 'double', 'fifty', 'shuffle'];
   QS.ITEM_NAMES = { freeze: '얼리기', fog: '안개', double: '×2 점수권', fifty: '50:50', shuffle: '셔플 폭탄' };
@@ -200,6 +201,36 @@
       '<span class="rnick">' + QS.esc(p.nick) + (isMe ? ' <em>나</em>' : '') + '</span>' +
       '<span class="rscore">' + QS.fmt(p.score) + '</span>' +
       '</li>';
+  };
+
+  // ---------------- v4: 중복 출제 방지 이력 (TV localStorage, 분야별 문제 id) ----------------
+  QS.SEEN_KEY = 'qs-seen-q-v1';
+  QS.SeenQ = {
+    load: function () {
+      try {
+        var raw = localStorage.getItem(QS.SEEN_KEY);
+        if (!raw) return {};
+        var d = JSON.parse(raw);
+        if (!d || typeof d !== 'object' || Array.isArray(d)) return {};
+        var out = {};
+        Object.keys(d).forEach(function (cat) {
+          if (Array.isArray(d[cat])) out[cat] = d[cat].map(function (x) { return String(x); });
+        });
+        return out;
+      } catch (e) { return {}; }
+    },
+    save: function (map) {
+      try { localStorage.setItem(QS.SEEN_KEY, JSON.stringify(map || {})); return true; } catch (e) { return false; }
+    },
+    clear: function () {
+      try { localStorage.removeItem(QS.SEEN_KEY); } catch (e) {}
+    },
+    count: function (map) {
+      var n = 0;
+      var m = map || QS.SeenQ.load();
+      Object.keys(m).forEach(function (k) { n += (m[k] || []).length; });
+      return n;
+    }
   };
 
   // ---------------- 명예의 전당 (TV localStorage) ----------------

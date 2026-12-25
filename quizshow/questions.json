@@ -1,6 +1,6 @@
 {
  "title": "우리집 퀴즈쇼",
- "timeLimitSec": 20,
+ "timeLimitSec": 10,
  "categories": [
   "상식",
   "역사",
@@ -153,6 +153,149 @@
   },
   {
    "id": "q011",
+   "category": "상식",
+   "question": "우리나라 국보 제1호로 지정된 문화재는 무엇일까요?",
+   "options": [
+    "경복궁 근정전",
+    "서울 숭례문",
+    "불국사 다보탑",
+    "흥인지문"
+   ],
+   "answer": 1,
+   "explanation": "국보 제1호는 서울 숭례문(남대문)이에요."
+  },
+  {
+   "id": "q012",
+   "category": "상식",
+   "question": "1킬로미터(km)는 몇 미터(m)일까요?",
+   "options": [
+    "100m",
+    "500m",
+    "1,000m",
+    "10,000m"
+   ],
+   "answer": 2,
+   "explanation": "1km는 1,000m예요."
+  },
+  {
+   "id": "q013",
+   "category": "상식",
+   "question": "현재 우리나라에서 발행하는 지폐 가운데 액면가가 가장 큰 것은?",
+   "options": [
+    "1,000원",
+    "5,000원",
+    "10,000원",
+    "50,000원"
+   ],
+   "answer": 3,
+   "explanation": "지금 쓰는 지폐 중에서는 5만 원권이 가장 액면가가 커요."
+  },
+  {
+   "id": "q014",
+   "category": "상식",
+   "question": "우리나라의 국화(國花)로 불리는 꽃은 무엇일까요?",
+   "options": [
+    "벚꽃",
+    "진달래",
+    "무궁화",
+    "개나리"
+   ],
+   "answer": 2,
+   "explanation": "무궁화는 우리나라의 국화예요."
+  },
+  {
+   "id": "q015",
+   "category": "상식",
+   "question": "지구가 한 바퀴 자전하는 데 걸리는 시간은 약 얼마일까요?",
+   "options": [
+    "12시간",
+    "24시간",
+    "30일",
+    "365일"
+   ],
+   "answer": 1,
+   "explanation": "지구는 약 24시간에 한 바퀴 자전해요."
+  },
+  {
+   "id": "q016",
+   "category": "상식",
+   "question": "세계 4대 문명 가운데 황허(황하)강 유역에서 생겨난 문명은?",
+   "options": [
+    "중국 문명",
+    "이집트 문명",
+    "인더스 문명",
+    "메소포타미아 문명"
+   ],
+   "answer": 0,
+   "explanation": "황허강 유역에서는 중국 문명이 생겨났어요."
+  },
+  {
+   "id": "q017",
+   "category": "상식",
+   "question": "마라톤 경기의 이름은 어느 전투에서 유래했을까요?",
+   "options": [
+    "마라톤 전투",
+    "트로이 전투",
+    "테르모필레 전투",
+    "살라미스 해전"
+   ],
+   "answer": 0,
+   "explanation": "그리스-페르시아 전쟁의 마라톤 전투에서 전령이 달린 일화가 마라톤의 유래예요."
+  },
+  {
+   "id": "q018",
+   "category": "상식",
+   "question": "우리나라 국회의원의 임기는 몇 년일까요?",
+   "options": [
+    "2년",
+    "3년",
+    "4년",
+    "6년"
+   ],
+   "answer": 2,
+   "explanation": "국회의원 임기는 4년이에요."
+  },
+  {
+   "id": "q019",
+   "category": "상식",
+   "question": "태양에서 가장 가까운 행성은 무엇일까요?",
+   "options": [
+    "화성",
+    "지구",
+    "금성",
+    "수성"
+   ],
+   "answer": 3,
+   "explanation": "태양에서 가장 가까운 행성은 수성이에요."
+  },
+  {
+   "id": "q020",
+   "category": "상식",
+   "question": "민법상 성년이 되는 나이는 만 몇 세일까요?",
+   "options": [
+    "만 18세",
+    "만 19세",
+    "만 20세",
+    "만 21세"
+   ],
+   "answer": 1,
+   "explanation": "민법상 성년은 만 19세예요. (선거권은 만 18세부터)"
+  },
+  {
+   "id": "q021",
+   "category": "상식",
+   "question": "모국어로 말하는 사람이 세계에서 가장 많은 언어는?",
+   "options": [
+    "중국어",
+    "스페인어",
+    "영어",
+    "힌디어"
+   ],
+   "answer": 0,
+   "explanation": "모국어 사용자 수 기준으로는 중국어가 가장 많아요."
+  },
+  {
+   "id": "q022",
    "category": "역사",
    "question": "우리 역사에서 최초의 국가로 전해지는 나라는 어디일까요?",
    "options": [
@@ -165,7 +308,7 @@
    "explanation": "단군왕검이 세웠다고 전해지는 우리 역사 최초의 국가예요."
   },
   {
-   "id": "q012",
+   "id": "q023",
    "category": "역사",
    "question": "훈민정음을 만든 조선의 왕은 누구일까요?",
    "options": [
@@ -178,7 +321,7 @@
    "explanation": "세종대왕이 1443년 훈민정음을 창제하고 1446년 반포했어요."
   },
   {
-   "id": "q013",
+   "id": "q024",
    "category": "역사",
    "question": "임진왜란 때 수군을 이끌고 왜군을 무찌른 장군은 누구일까요?",
    "options": [
@@ -191,7 +334,7 @@
    "explanation": "이순신 장군은 거북선을 이끌고 한산도 대첩 등에서 크게 승리했어요."
   },
   {
-   "id": "q014",
+   "id": "q025",
    "category": "역사",
    "question": "대한민국 정부가 수립된 날은 몇 월 며칠일까요?",
    "options": [
@@ -204,7 +347,7 @@
    "explanation": "1948년 8월 15일에 대한민국 정부가 수립됐어요."
   },
   {
-   "id": "q015",
+   "id": "q026",
    "category": "역사",
    "question": "1392년 조선을 건국한 사람은 누구일까요?",
    "options": [
@@ -217,7 +360,7 @@
    "explanation": "이성계가 1392년 조선을 세우고 태조가 되었어요."
   },
   {
-   "id": "q016",
+   "id": "q027",
    "category": "역사",
    "question": "고구려를 세운 사람은 누구일까요?",
    "options": [
@@ -230,7 +373,7 @@
    "explanation": "고구려를 세운 시조는 주몽(동명성왕)이에요."
   },
   {
-   "id": "q017",
+   "id": "q028",
    "category": "역사",
    "question": "미국의 초대 대통령은 누구일까요?",
    "options": [
@@ -243,7 +386,7 @@
    "explanation": "조지 워싱턴이 미국의 첫 번째 대통령이에요."
   },
   {
-   "id": "q018",
+   "id": "q029",
    "category": "역사",
    "question": "고대 이집트의 왕 무덤으로 유명한 건축물은 무엇일까요?",
    "options": [
@@ -256,7 +399,7 @@
    "explanation": "피라미드는 고대 이집트 왕들의 거대한 무덤이에요."
   },
   {
-   "id": "q019",
+   "id": "q030",
    "category": "역사",
    "question": "콜럼버스가 1492년에 도착한 대륙은 어디일까요?",
    "options": [
@@ -269,7 +412,7 @@
    "explanation": "콜럼버스는 1492년 아메리카 대륙에 도착했어요."
   },
   {
-   "id": "q020",
+   "id": "q031",
    "category": "역사",
    "question": "고대 로마 제국의 중심 도시 로마는 오늘날 어느 나라의 수도일까요?",
    "options": [
@@ -282,7 +425,124 @@
    "explanation": "로마는 오늘날 이탈리아의 수도예요."
   },
   {
-   "id": "q021",
+   "id": "q032",
+   "category": "역사",
+   "question": "조선 세종 때 만들어 해와 별의 위치로 시간을 재던 해시계는?",
+   "options": [
+    "혼천의",
+    "앙부일구",
+    "측우기",
+    "자격루"
+   ],
+   "answer": 1,
+   "explanation": "앙부일구는 세종 때 만든 해시계예요."
+  },
+  {
+   "id": "q033",
+   "category": "역사",
+   "question": "백제가 마지막으로 정한 수도는 어디일까요?",
+   "options": [
+    "위례성",
+    "한양",
+    "웅진",
+    "사비"
+   ],
+   "answer": 3,
+   "explanation": "538년 성왕이 웅진(공주)에서 사비(부여)로 도읍을 옮겼어요."
+  },
+  {
+   "id": "q034",
+   "category": "역사",
+   "question": "신라가 삼국 통일을 이뤄 낸 왕은 누구일까요?",
+   "options": [
+    "문무왕",
+    "태종 무열왕",
+    "진흥왕",
+    "법흥왕"
+   ],
+   "answer": 0,
+   "explanation": "문무왕 때인 676년에 신라가 삼국 통일을 이뤄 냈어요."
+  },
+  {
+   "id": "q035",
+   "category": "역사",
+   "question": "918년 고려를 세운 사람은 누구일까요?",
+   "options": [
+    "궁예",
+    "이성계",
+    "견훤",
+    "왕건"
+   ],
+   "answer": 3,
+   "explanation": "왕건이 918년에 고려를 세웠어요."
+  },
+  {
+   "id": "q036",
+   "category": "역사",
+   "question": "임진왜란이 일어난 해는 언제일까요?",
+   "options": [
+    "1392년",
+    "1592년",
+    "1636년",
+    "1910년"
+   ],
+   "answer": 1,
+   "explanation": "임진왜란은 1592년에 일어나 7년 동안 이어졌어요."
+  },
+  {
+   "id": "q037",
+   "category": "역사",
+   "question": "병자호란 때 청에 맞서 싸우다 삼전도에서 항복한 조선의 왕은?",
+   "options": [
+    "인조",
+    "광해군",
+    "선조",
+    "영조"
+   ],
+   "answer": 0,
+   "explanation": "인조는 1637년 삼전도에서 청 태종에게 항복했어요."
+  },
+  {
+   "id": "q038",
+   "category": "역사",
+   "question": "우리나라 최초의 한글 소설로 알려진 《홍길동전》을 지은 사람은?",
+   "options": [
+    "김시습",
+    "허균",
+    "김만중",
+    "박지원"
+   ],
+   "answer": 1,
+   "explanation": "허균이 《홍길동전》을 지었어요."
+  },
+  {
+   "id": "q039",
+   "category": "역사",
+   "question": "동학 농민 운동이 일어난 해는 언제일까요?",
+   "options": [
+    "1811년",
+    "1894년",
+    "1919년",
+    "1945년"
+   ],
+   "answer": 1,
+   "explanation": "동학 농민 운동은 1894년에 일어났어요."
+  },
+  {
+   "id": "q040",
+   "category": "역사",
+   "question": "3·1 운동이 일어난 해는 언제일까요?",
+   "options": [
+    "1910년",
+    "1919년",
+    "1945년",
+    "1948년"
+   ],
+   "answer": 1,
+   "explanation": "3·1 운동은 1919년 3월 1일에 일어났어요."
+  },
+  {
+   "id": "q041",
    "category": "수학",
    "question": "그림처럼 큰 삼각형의 꼭짓점에서 밑변으로 선을 2개 그었어요. 이 그림에서 찾을 수 있는 삼각형은 모두 몇 개일까요?",
    "options": [
@@ -296,7 +556,7 @@
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\" role=\"img\"><g fill=\"none\" stroke=\"#14213d\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"200.0\" y1=\"26.0\" x2=\"36.0\" y2=\"236.0\"/><line x1=\"200.0\" y1=\"26.0\" x2=\"364.0\" y2=\"236.0\"/><line x1=\"36.0\" y1=\"236.0\" x2=\"364.0\" y2=\"236.0\"/><line x1=\"200.0\" y1=\"26.0\" x2=\"145.3\" y2=\"236.0\"/><line x1=\"200.0\" y1=\"26.0\" x2=\"254.7\" y2=\"236.0\"/></g></svg>"
   },
   {
-   "id": "q022",
+   "id": "q042",
    "category": "수학",
    "question": "그림은 작은 정사각형 4개로 만든 큰 정사각형이에요. 이 그림에서 찾을 수 있는 정사각형은 모두 몇 개일까요?",
    "options": [
@@ -310,7 +570,7 @@
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\" role=\"img\"><g fill=\"none\" stroke=\"#14213d\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"80.0\" y1=\"30.0\" x2=\"200.0\" y2=\"30.0\"/><line x1=\"80.0\" y1=\"30.0\" x2=\"80.0\" y2=\"150.0\"/><line x1=\"200.0\" y1=\"30.0\" x2=\"320.0\" y2=\"30.0\"/><line x1=\"200.0\" y1=\"30.0\" x2=\"200.0\" y2=\"150.0\"/><line x1=\"320.0\" y1=\"30.0\" x2=\"320.0\" y2=\"150.0\"/><line x1=\"80.0\" y1=\"150.0\" x2=\"200.0\" y2=\"150.0\"/><line x1=\"80.0\" y1=\"150.0\" x2=\"80.0\" y2=\"270.0\"/><line x1=\"200.0\" y1=\"150.0\" x2=\"320.0\" y2=\"150.0\"/><line x1=\"200.0\" y1=\"150.0\" x2=\"200.0\" y2=\"270.0\"/><line x1=\"320.0\" y1=\"150.0\" x2=\"320.0\" y2=\"270.0\"/><line x1=\"80.0\" y1=\"270.0\" x2=\"200.0\" y2=\"270.0\"/><line x1=\"200.0\" y1=\"270.0\" x2=\"320.0\" y2=\"270.0\"/></g></svg>"
   },
   {
-   "id": "q023",
+   "id": "q043",
    "category": "수학",
    "question": "그림처럼 정사각형의 두 대각선을 그었어요. 이 그림에서 찾을 수 있는 삼각형은 모두 몇 개일까요?",
    "options": [
@@ -324,7 +584,7 @@
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\" role=\"img\"><g fill=\"none\" stroke=\"#14213d\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"70.0\" y1=\"20.0\" x2=\"330.0\" y2=\"20.0\"/><line x1=\"330.0\" y1=\"20.0\" x2=\"330.0\" y2=\"280.0\"/><line x1=\"330.0\" y1=\"280.0\" x2=\"70.0\" y2=\"280.0\"/><line x1=\"70.0\" y1=\"280.0\" x2=\"70.0\" y2=\"20.0\"/><line x1=\"70.0\" y1=\"20.0\" x2=\"330.0\" y2=\"280.0\"/><line x1=\"330.0\" y1=\"20.0\" x2=\"70.0\" y2=\"280.0\"/></g></svg>"
   },
   {
-   "id": "q024",
+   "id": "q044",
    "category": "수학",
    "question": "쌓기나무를 그림처럼 쌓았어요. 보이지 않는 아래쪽 나무까지 포함하면 모두 몇 개일까요?",
    "options": [
@@ -338,7 +598,7 @@
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-92 -73 184 188\" role=\"img\"><polygon points=\"0.0,-21.0 42.0,0.0 0.0,21.0 -42.0,0.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,0.0 0.0,21.0 0.0,65.0 -42.0,44.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,0.0 0.0,21.0 0.0,65.0 42.0,44.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-65.0 42.0,-44.0 0.0,-23.0 -42.0,-44.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,-44.0 0.0,-23.0 0.0,21.0 -42.0,0.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,-44.0 0.0,-23.0 0.0,21.0 42.0,0.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,0.0 0.0,21.0 -42.0,42.0 -84.0,21.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,0.0 84.0,21.0 42.0,42.0 0.0,21.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-84.0,21.0 -42.0,42.0 -42.0,86.0 -84.0,65.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 42.0,42.0 42.0,86.0 0.0,65.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 -42.0,42.0 -42.0,86.0 0.0,65.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"84.0,21.0 42.0,42.0 42.0,86.0 84.0,65.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 42.0,42.0 0.0,63.0 -42.0,42.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,42.0 0.0,63.0 0.0,107.0 -42.0,86.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,42.0 0.0,63.0 0.0,107.0 42.0,86.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/></svg>"
   },
   {
-   "id": "q025",
+   "id": "q045",
    "category": "수학",
    "question": "이번에는 조금 더 높게 쌓기나무를 쌓았어요. 보이지 않는 아래쪽 나무까지 모두 몇 개일까요?",
    "options": [
@@ -352,7 +612,7 @@
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-92 -117 184 232\" role=\"img\"><polygon points=\"0.0,-21.0 42.0,0.0 0.0,21.0 -42.0,0.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,0.0 0.0,21.0 0.0,65.0 -42.0,44.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,0.0 0.0,21.0 0.0,65.0 42.0,44.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-65.0 42.0,-44.0 0.0,-23.0 -42.0,-44.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,-44.0 0.0,-23.0 0.0,21.0 -42.0,0.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,-44.0 0.0,-23.0 0.0,21.0 42.0,0.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-109.0 42.0,-88.0 0.0,-67.0 -42.0,-88.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,-88.0 0.0,-67.0 0.0,-23.0 -42.0,-44.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,-88.0 0.0,-67.0 0.0,-23.0 42.0,-44.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,0.0 0.0,21.0 -42.0,42.0 -84.0,21.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,0.0 84.0,21.0 42.0,42.0 0.0,21.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-84.0,21.0 -42.0,42.0 -42.0,86.0 -84.0,65.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 42.0,42.0 42.0,86.0 0.0,65.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 -42.0,42.0 -42.0,86.0 0.0,65.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"84.0,21.0 42.0,42.0 42.0,86.0 84.0,65.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"0.0,21.0 42.0,42.0 0.0,63.0 -42.0,42.0\" fill=\"#ffe082\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"-42.0,42.0 0.0,63.0 0.0,107.0 -42.0,86.0\" fill=\"#f6a623\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><polygon points=\"42.0,42.0 0.0,63.0 0.0,107.0 42.0,86.0\" fill=\"#c96f00\" stroke=\"#1f2937\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/></svg>"
   },
   {
-   "id": "q026",
+   "id": "q046",
    "category": "수학",
    "question": "2 + 3 × 4 = ?",
    "options": [
@@ -365,7 +625,7 @@
    "explanation": "곱셈을 먼저 계산해요. 3 × 4 = 12, 2 + 12 = 14예요."
   },
   {
-   "id": "q027",
+   "id": "q047",
    "category": "수학",
    "question": "정삼각형의 한 각의 크기는 몇 도일까요?",
    "options": [
@@ -378,7 +638,7 @@
    "explanation": "정삼각형은 세 각의 크기가 모두 같아서 한 각이 60도예요."
   },
   {
-   "id": "q028",
+   "id": "q048",
    "category": "수학",
    "question": "직사각형의 네 각의 크기를 모두 더하면 몇 도일까요?",
    "options": [
@@ -391,7 +651,7 @@
    "explanation": "사각형의 네 각의 합은 항상 360도예요."
   },
   {
-   "id": "q029",
+   "id": "q049",
    "category": "수학",
    "question": "동전을 한 번 던질 때 앞면이 나올 확률은 얼마일까요?",
    "options": [
@@ -404,7 +664,7 @@
    "explanation": "앞면과 뒷면 두 가지 중 하나라서 확률은 1/2이에요."
   },
   {
-   "id": "q030",
+   "id": "q050",
    "category": "수학",
    "question": "1부터 10까지의 숫자를 모두 더하면 얼마일까요?",
    "options": [
@@ -417,7 +677,453 @@
    "explanation": "(1+10), (2+9) … 11이 되는 짝이 5쌍이라서 11 × 5 = 55예요."
   },
   {
-   "id": "q031",
+   "id": "q051",
+   "category": "수학",
+   "question": "14 + 27 = ?",
+   "options": [
+    "31",
+    "39",
+    "41",
+    "42"
+   ],
+   "answer": 2,
+   "explanation": "14 + 27 = 41이에요.",
+   "calc": "14 + 27"
+  },
+  {
+   "id": "q052",
+   "category": "수학",
+   "question": "83 − 46 = ?",
+   "options": [
+    "27",
+    "37",
+    "47",
+    "39"
+   ],
+   "answer": 1,
+   "explanation": "83 − 46 = 37이에요.",
+   "calc": "83 - 46"
+  },
+  {
+   "id": "q053",
+   "category": "수학",
+   "question": "7 × 8 = ?",
+   "options": [
+    "48",
+    "54",
+    "56",
+    "64"
+   ],
+   "answer": 2,
+   "explanation": "7 × 8 = 56이에요.",
+   "calc": "7 * 8"
+  },
+  {
+   "id": "q054",
+   "category": "수학",
+   "question": "96 ÷ 8 = ?",
+   "options": [
+    "8",
+    "11",
+    "12",
+    "14"
+   ],
+   "answer": 2,
+   "explanation": "96 ÷ 8 = 12예요.",
+   "calc": "96 / 8"
+  },
+  {
+   "id": "q055",
+   "category": "수학",
+   "question": "125 + 275 = ?",
+   "options": [
+    "300",
+    "390",
+    "400",
+    "450"
+   ],
+   "answer": 2,
+   "explanation": "125 + 275 = 400이에요.",
+   "calc": "125 + 275"
+  },
+  {
+   "id": "q056",
+   "category": "수학",
+   "question": "600 − 248 = ?",
+   "options": [
+    "342",
+    "352",
+    "358",
+    "452"
+   ],
+   "answer": 1,
+   "explanation": "600 − 248 = 352예요.",
+   "calc": "600 - 248"
+  },
+  {
+   "id": "q057",
+   "category": "수학",
+   "question": "15 × 12 = ?",
+   "options": [
+    "150",
+    "170",
+    "180",
+    "200"
+   ],
+   "answer": 2,
+   "explanation": "15 × 12 = 180이에요.",
+   "calc": "15 * 12"
+  },
+  {
+   "id": "q058",
+   "category": "수학",
+   "question": "156 ÷ 12 = ?",
+   "options": [
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "answer": 2,
+   "explanation": "156 ÷ 12 = 13이에요.",
+   "calc": "156 / 12"
+  },
+  {
+   "id": "q059",
+   "category": "수학",
+   "question": "3 + 5 × 6 = ?",
+   "options": [
+    "33",
+    "48",
+    "30",
+    "45"
+   ],
+   "answer": 0,
+   "explanation": "곱셈을 먼저 해요. 3 + 30 = 33이에요.",
+   "calc": "3 + 5 * 6"
+  },
+  {
+   "id": "q060",
+   "category": "수학",
+   "question": "(12 + 8) × 3 = ?",
+   "options": [
+    "36",
+    "60",
+    "50",
+    "45"
+   ],
+   "answer": 1,
+   "explanation": "괄호 안이 먼저! 20 × 3 = 60이에요.",
+   "calc": "(12 + 8) * 3"
+  },
+  {
+   "id": "q061",
+   "category": "수학",
+   "question": "100 − 7 × 8 = ?",
+   "options": [
+    "44",
+    "56",
+    "36",
+    "47"
+   ],
+   "answer": 0,
+   "explanation": "7 × 8 = 56을 먼저! 100 − 56 = 44예요.",
+   "calc": "100 - 7 * 8"
+  },
+  {
+   "id": "q062",
+   "category": "수학",
+   "question": "48 ÷ (2 + 4) = ?",
+   "options": [
+    "6",
+    "8",
+    "10",
+    "12"
+   ],
+   "answer": 1,
+   "explanation": "괄호 안 2 + 4 = 6을 먼저! 48 ÷ 6 = 8이에요.",
+   "calc": "48 / (2 + 4)"
+  },
+  {
+   "id": "q063",
+   "category": "수학",
+   "question": "2 × (30 + 15) − 10 = ?",
+   "options": [
+    "70",
+    "80",
+    "90",
+    "100"
+   ],
+   "answer": 1,
+   "explanation": "30 + 15 = 45, 2 × 45 = 90, 90 − 10 = 80이에요.",
+   "calc": "2 * (30 + 15) - 10"
+  },
+  {
+   "id": "q064",
+   "category": "수학",
+   "question": "250 + 150 ÷ 5 = ?",
+   "options": [
+    "80",
+    "280",
+    "300",
+    "200"
+   ],
+   "answer": 1,
+   "explanation": "150 ÷ 5 = 30을 먼저! 250 + 30 = 280이에요.",
+   "calc": "250 + 150 / 5"
+  },
+  {
+   "id": "q065",
+   "category": "수학",
+   "question": "9 × 9 − 19 = ?",
+   "options": [
+    "52",
+    "62",
+    "72",
+    "81"
+   ],
+   "answer": 1,
+   "explanation": "9 × 9 = 81, 81 − 19 = 62예요.",
+   "calc": "9 * 9 - 19"
+  },
+  {
+   "id": "q066",
+   "category": "수학",
+   "question": "1000 − 365 = ?",
+   "options": [
+    "625",
+    "635",
+    "645",
+    "735"
+   ],
+   "answer": 1,
+   "explanation": "1000 − 365 = 635예요.",
+   "calc": "1000 - 365"
+  },
+  {
+   "id": "q067",
+   "category": "수학",
+   "question": "25 × 4 ÷ 10 = ?",
+   "options": [
+    "10",
+    "20",
+    "40",
+    "100"
+   ],
+   "answer": 0,
+   "explanation": "25 × 4 = 100, 100 ÷ 10 = 10이에요.",
+   "calc": "25 * 4 / 10"
+  },
+  {
+   "id": "q068",
+   "category": "수학",
+   "question": "(81 ÷ 9) + (64 ÷ 8) = ?",
+   "options": [
+    "15",
+    "16",
+    "17",
+    "18"
+   ],
+   "answer": 2,
+   "explanation": "81 ÷ 9 = 9, 64 ÷ 8 = 8, 9 + 8 = 17이에요.",
+   "calc": "(81 / 9) + (64 / 8)"
+  },
+  {
+   "id": "q069",
+   "category": "수학",
+   "question": "1/2 + 1/4 = ?",
+   "options": [
+    "1/4",
+    "1/6",
+    "2/6",
+    "3/4"
+   ],
+   "answer": 3,
+   "explanation": "1/2 = 2/4이므로 2/4 + 1/4 = 3/4이에요.",
+   "calc": "1/2 + 1/4"
+  },
+  {
+   "id": "q070",
+   "category": "수학",
+   "question": "3/4 − 1/2 = ?",
+   "options": [
+    "1/4",
+    "1/2",
+    "2/4",
+    "1/8"
+   ],
+   "answer": 0,
+   "explanation": "1/2 = 2/4이므로 3/4 − 2/4 = 1/4이에요.",
+   "calc": "3/4 - 1/2"
+  },
+  {
+   "id": "q071",
+   "category": "수학",
+   "question": "0.5 + 0.25 = ?",
+   "options": [
+    "0.25",
+    "0.55",
+    "0.75",
+    "1.25"
+   ],
+   "answer": 2,
+   "explanation": "0.5 + 0.25 = 0.75예요.",
+   "calc": "0.5 + 0.25"
+  },
+  {
+   "id": "q072",
+   "category": "수학",
+   "question": "200의 10%는 얼마일까요?",
+   "options": [
+    "10",
+    "20",
+    "25",
+    "40"
+   ],
+   "answer": 1,
+   "explanation": "200 × 0.1 = 20이에요.",
+   "calc": "200 * 10 / 100"
+  },
+  {
+   "id": "q073",
+   "category": "수학",
+   "question": "60의 25%는 얼마일까요?",
+   "options": [
+    "15",
+    "20",
+    "25",
+    "30"
+   ],
+   "answer": 0,
+   "explanation": "25%는 1/4이므로 60 ÷ 4 = 15예요.",
+   "calc": "60 * 25 / 100"
+  },
+  {
+   "id": "q074",
+   "category": "수학",
+   "question": "1/5 + 2/5 = ?",
+   "options": [
+    "2/5",
+    "3/5",
+    "3/10",
+    "1/5"
+   ],
+   "answer": 1,
+   "explanation": "분모가 같으니 1 + 2 = 3, 답은 3/5이에요.",
+   "calc": "1/5 + 2/5"
+  },
+  {
+   "id": "q075",
+   "category": "수학",
+   "question": "시계가 2시 정각일 때 시침과 분침이 이루는 작은 각도는?",
+   "options": [
+    "30도",
+    "60도",
+    "90도",
+    "120도"
+   ],
+   "answer": 1,
+   "explanation": "시계 1칸이 30도, 2시는 2칸이므로 60도예요.",
+   "calc": "30 * 2"
+  },
+  {
+   "id": "q076",
+   "category": "수학",
+   "question": "시계가 6시 정각일 때 시침과 분침이 이루는 각도는?",
+   "options": [
+    "90도",
+    "120도",
+    "150도",
+    "180도"
+   ],
+   "answer": 3,
+   "explanation": "6시 정각이면 시침과 분침이 일직선이므로 180도예요.",
+   "calc": "30 * 6"
+  },
+  {
+   "id": "q077",
+   "category": "수학",
+   "question": "시계가 4시 정각일 때 시침과 분침이 이루는 작은 각도는?",
+   "options": [
+    "60도",
+    "90도",
+    "120도",
+    "150도"
+   ],
+   "answer": 2,
+   "explanation": "시계 1칸이 30도, 4시는 4칸이므로 120도예요.",
+   "calc": "30 * 4"
+  },
+  {
+   "id": "q078",
+   "category": "수학",
+   "question": "정오각형의 내각의 크기를 모두 더하면 몇 도일까요?",
+   "options": [
+    "360도",
+    "450도",
+    "540도",
+    "720도"
+   ],
+   "answer": 2,
+   "explanation": "다각형 내각의 합은 (변−2)×180도. (5−2)×180 = 540도예요.",
+   "calc": "(5 - 2) * 180"
+  },
+  {
+   "id": "q079",
+   "category": "수학",
+   "question": "한 변이 5cm인 정사각형의 둘레는 몇 cm일까요?",
+   "options": [
+    "10cm",
+    "15cm",
+    "20cm",
+    "25cm"
+   ],
+   "answer": 2,
+   "explanation": "5 × 4 = 20cm예요.",
+   "calc": "5 * 4"
+  },
+  {
+   "id": "q080",
+   "category": "수학",
+   "question": "가로 6cm, 세로 4cm인 직사각형의 넓이는 몇 cm²일까요?",
+   "options": [
+    "10cm²",
+    "20cm²",
+    "24cm²",
+    "48cm²"
+   ],
+   "answer": 2,
+   "explanation": "직사각형 넓이 = 가로 × 세로 = 6 × 4 = 24cm²예요.",
+   "calc": "6 * 4"
+  },
+  {
+   "id": "q081",
+   "category": "수학",
+   "question": "다음 수의 규칙에서 빈칸에 들어갈 수는? 2, 4, 8, 16, □",
+   "options": [
+    "20",
+    "24",
+    "32",
+    "64"
+   ],
+   "answer": 2,
+   "explanation": "앞의 수를 2배씩 곱해 가요. 16 × 2 = 32예요."
+  },
+  {
+   "id": "q082",
+   "category": "수학",
+   "question": "다음 수의 규칙에서 빈칸에 들어갈 수는? 1, 4, 9, 16, □",
+   "options": [
+    "20",
+    "24",
+    "25",
+    "36"
+   ],
+   "answer": 2,
+   "explanation": "1×1, 2×2, 3×3, 4×4, 5×5 = 25예요."
+  },
+  {
+   "id": "q083",
    "category": "영어",
    "question": "'고맙습니다'를 뜻하는 영어 표현은 무엇일까요?",
    "options": [
@@ -430,7 +1136,7 @@
    "explanation": "Thank you는 '고맙습니다'라는 뜻이에요."
   },
   {
-   "id": "q032",
+   "id": "q084",
    "category": "영어",
    "question": "'사과'를 뜻하는 영어 단어는 무엇일까요?",
    "options": [
@@ -443,7 +1149,7 @@
    "explanation": "사과는 영어로 apple이에요."
   },
   {
-   "id": "q033",
+   "id": "q085",
    "category": "영어",
    "question": "우리가 '핸드폰'이라고 부르는 휴대전화를 영어로 바르게 말하면 무엇일까요?",
    "options": [
@@ -456,7 +1162,7 @@
    "explanation": "'핸드폰'은 콩글리시예요. 영어로는 cell phone(영국에서는 mobile phone)이라고 해요."
   },
   {
-   "id": "q034",
+   "id": "q086",
    "category": "영어",
    "question": "'오늘'을 뜻하는 영어 단어는 무엇일까요?",
    "options": [
@@ -469,7 +1175,7 @@
    "explanation": "today는 '오늘', tomorrow는 '내일', yesterday는 '어제'예요."
   },
   {
-   "id": "q035",
+   "id": "q087",
    "category": "영어",
    "question": "영어로 '월요일'은 무엇일까요?",
    "options": [
@@ -482,7 +1188,7 @@
    "explanation": "월요일은 Monday예요. 일요일은 Sunday예요."
   },
   {
-   "id": "q036",
+   "id": "q088",
    "category": "영어",
    "question": "'I am hungry.'의 뜻은 무엇일까요?",
    "options": [
@@ -495,7 +1201,7 @@
    "explanation": "hungry는 '배고픈'이라는 뜻이에요."
   },
   {
-   "id": "q037",
+   "id": "q089",
    "category": "영어",
    "question": "다음 중 색깔이 아닌 영어 단어는 무엇일까요?",
    "options": [
@@ -508,7 +1214,7 @@
    "explanation": "red(빨강), blue(파랑), green(초록)은 색깔이고 banana는 '바나나'예요."
   },
   {
-   "id": "q038",
+   "id": "q090",
    "category": "영어",
    "question": "'See you later!'는 언제 하는 인사말일까요?",
    "options": [
@@ -521,7 +1227,7 @@
    "explanation": "'나중에 또 봐요!'라는 뜻으로 헤어질 때 하는 인사말이에요."
   },
   {
-   "id": "q039",
+   "id": "q091",
    "category": "영어",
    "question": "다음 중 '가족'을 뜻하는 영어 단어는 무엇일까요?",
    "options": [
@@ -534,7 +1240,7 @@
    "explanation": "family는 '가족', friend는 '친구'라는 뜻이에요."
   },
   {
-   "id": "q040",
+   "id": "q092",
    "category": "영어",
    "question": "'How old are you?'는 무엇을 묻는 말일까요?",
    "options": [
@@ -547,307 +1253,2175 @@
    "explanation": "'How old are you?'는 '몇 살이에요?'라고 나이를 묻는 말이에요."
   },
   {
-   "id": "q041",
-   "category": "포켓몬",
-   "question": "검은 실루엣을 보고, 이 포켓몬의 이름은 무엇일까요?",
+   "id": "q093",
+   "category": "영어",
+   "question": "'토요일'을 뜻하는 영어 단어는 무엇일까요?",
    "options": [
-    "푸린",
-    "피츄",
-    "이브이",
-    "피카츄"
+    "Thursday",
+    "Saturday",
+    "Sunday",
+    "Monday"
    ],
-   "answer": 3,
-   "explanation": "피카츄는 볼에 전기를 모으는 전기 타입 포켓몬이에요.",
-   "image": "assets/quiz/pikachu.png",
-   "silhouette": true
+   "answer": 1,
+   "explanation": "'토요일'은 Saturday예요."
   },
   {
-   "id": "q042",
-   "category": "포켓몬",
-   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬의 이름은?",
+   "id": "q094",
+   "category": "영어",
+   "question": "'3월'을 뜻하는 영어 단어는 무엇일까요?",
    "options": [
-    "이상해씨",
-    "파이리",
-    "치코리타",
-    "꼬부기"
+    "March",
+    "May",
+    "June",
+    "April"
    ],
    "answer": 0,
-   "explanation": "이상해씨는 등에 큰 씨앗을 지고 있는 풀 타입 포켓몬이에요.",
-   "image": "assets/quiz/bulbasaur.png",
-   "silhouette": true
+   "explanation": "'3월'은 March예요."
   },
   {
-   "id": "q043",
-   "category": "포켓몬",
-   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요?",
+   "id": "q095",
+   "category": "영어",
+   "question": "'형제'를 뜻하는 영어 단어는 무엇일까요?",
    "options": [
-    "리자몽",
-    "망나뇽",
-    "보만다",
-    "갸라도스"
-   ],
-   "answer": 0,
-   "explanation": "리자몽은 파이리의 최종 진화형으로, 날개를 펴고 하늘을 날아요.",
-   "image": "assets/quiz/charizard.png",
-   "silhouette": true
-  },
-  {
-   "id": "q044",
-   "category": "포켓몬",
-   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요?",
-   "options": [
-    "파이리",
-    "팽도리",
-    "꼬부기",
-    "이상해씨"
+    "father",
+    "sister",
+    "brother",
+    "mother"
    ],
    "answer": 2,
-   "explanation": "꼬부기는 물을 쏘아 싸우는 물 타입 포켓몬이에요.",
-   "image": "assets/quiz/squirtle.png",
+   "explanation": "'형제'는 brother예요."
+  },
+  {
+   "id": "q096",
+   "category": "영어",
+   "question": "'I am ten years old.'의 뜻은 무엇일까요?",
+   "options": [
+    "나는 열 살이에요",
+    "나는 열 시에 일어나요",
+    "나는 열 개를 샀어요",
+    "나는 열 명이에요"
+   ],
+   "answer": 0,
+   "explanation": "years old는 나이를 나타내요."
+  },
+  {
+   "id": "q097",
+   "category": "영어",
+   "question": "'물'을 뜻하는 영어 단어는 무엇일까요?",
+   "options": [
+    "fire",
+    "wind",
+    "milk",
+    "water"
+   ],
+   "answer": 3,
+   "explanation": "'물'은 water예요."
+  },
+  {
+   "id": "q098",
+   "category": "영어",
+   "question": "'고양이'를 뜻하는 영어 단어는 무엇일까요?",
+   "options": [
+    "fish",
+    "dog",
+    "bird",
+    "cat"
+   ],
+   "answer": 3,
+   "explanation": "'고양이'는 cat예요."
+  },
+  {
+   "id": "q099",
+   "category": "영어",
+   "question": "'What time is it?'은 무엇을 묻는 말일까요?",
+   "options": [
+    "나이",
+    "가격",
+    "시간",
+    "날씨"
+   ],
+   "answer": 2,
+   "explanation": "time은 시간이라서 '몇 시예요?'를 묻는 말이에요."
+  },
+  {
+   "id": "q100",
+   "category": "영어",
+   "question": "'delicious'의 뜻은 무엇일까요?",
+   "options": [
+    "달콤한",
+    "매운",
+    "배고픈",
+    "맛있는"
+   ],
+   "answer": 3,
+   "explanation": "delicious는 '맛있는'이에요."
+  },
+  {
+   "id": "q101",
+   "category": "영어",
+   "question": "'학교'를 뜻하는 영어 단어는 무엇일까요?",
+   "options": [
+    "market",
+    "school",
+    "hospital",
+    "library"
+   ],
+   "answer": 1,
+   "explanation": "'학교'는 school예요."
+  },
+  {
+   "id": "q102",
+   "category": "영어",
+   "question": "'안녕히 주무세요'에 해당하는 영어 표현은 무엇일까요?",
+   "options": [
+    "Good night",
+    "Good morning",
+    "Good afternoon",
+    "Good luck"
+   ],
+   "answer": 0,
+   "explanation": "자기 전 인사는 Good night!이에요."
+  },
+  {
+   "id": "q103",
+   "category": "영어",
+   "question": "'12월'을 뜻하는 영어 단어는 무엇일까요?",
+   "options": [
+    "December",
+    "November",
+    "September",
+    "October"
+   ],
+   "answer": 0,
+   "explanation": "'12월'은 December예요."
+  },
+  {
+   "id": "q104",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.359)",
+   "options": [
+    "맘모꾸리",
+    "앱솔",
+    "레쿠쟈",
+    "망나뇽"
+   ],
+   "answer": 1,
+   "explanation": "앱솔(은)는 전국도감 No.359 포켓몬이에요.",
+   "image": "assets/pokemon/absol.png",
    "silhouette": true
   },
   {
-   "id": "q045",
+   "id": "q105",
    "category": "포켓몬",
-   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은?",
+   "question": "[색이 다른 모습] 검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.681)",
    "options": [
-    "야돈",
+    "그란돈",
+    "아르세우스",
+    "네크로즈마",
+    "킬가르도"
+   ],
+   "answer": 3,
+   "explanation": "킬가르도(은)는 색이 다른(이로치) 모습이에요. (전국도감 No.681)",
+   "image": "assets/pokemon/aegislash-shiny.png",
+   "silhouette": true
+  },
+  {
+   "id": "q106",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.181)",
+   "options": [
+    "뜨아거",
+    "해골몽",
+    "전룡",
+    "칠색조"
+   ],
+   "answer": 2,
+   "explanation": "전룡(은)는 전국도감 No.181 포켓몬이에요.",
+   "image": "assets/pokemon/ampharos.png",
+   "silhouette": true
+  },
+  {
+   "id": "q107",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.493)",
+   "options": [
+    "맘모꾸리",
+    "아르세우스",
+    "개굴닌자",
+    "샹델라"
+   ],
+   "answer": 1,
+   "explanation": "아르세우스(은)는 전국도감 No.493 포켓몬이에요.",
+   "image": "assets/pokemon/arceus.png",
+   "silhouette": true
+  },
+  {
+   "id": "q108",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.998)",
+   "options": [
+    "무한다이노",
+    "그란돈",
+    "나무킹",
+    "드닐레이브"
+   ],
+   "answer": 3,
+   "explanation": "드닐레이브(은)는 전국도감 No.998 포켓몬이에요.",
+   "image": "assets/pokemon/baxcalibur.png",
+   "silhouette": true
+  },
+  {
+   "id": "q109",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.257)",
+   "options": [
+    "번치코",
+    "마기라스",
+    "제르네아스",
+    "레쿠쟈"
+   ],
+   "answer": 0,
+   "explanation": "번치코(은)는 전국도감 No.257 포켓몬이에요.",
+   "image": "assets/pokemon/blaziken.png",
+   "silhouette": true
+  },
+  {
+   "id": "q110",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.001)",
+   "options": [
+    "샹델라",
+    "이상해씨",
+    "메가개굴닌자",
+    "브케인"
+   ],
+   "answer": 1,
+   "explanation": "이상해씨(은)는 전국도감 No.001 포켓몬이에요.",
+   "image": "assets/pokemon/bulbasaur.png",
+   "silhouette": true
+  },
+  {
+   "id": "q111",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.251)",
+   "options": [
+    "님피아",
+    "세레비",
+    "잠만보",
+    "코라이돈"
+   ],
+   "answer": 1,
+   "explanation": "세레비(은)는 전국도감 No.251 포켓몬이에요.",
+   "image": "assets/pokemon/celebi.png",
+   "silhouette": true
+  },
+  {
+   "id": "q112",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.609)",
+   "options": [
+    "불꽃숭이",
+    "샹델라",
+    "메가한카리아스",
+    "뜨아거"
+   ],
+   "answer": 1,
+   "explanation": "샹델라(은)는 전국도감 No.609 포켓몬이에요.",
+   "image": "assets/pokemon/chandelure.png",
+   "silhouette": true
+  },
+  {
+   "id": "q113",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.006)",
+   "options": [
+    "리자몽",
+    "조로아크",
+    "한카리아스",
+    "흔들풍손"
+   ],
+   "answer": 0,
+   "explanation": "리자몽(은)는 전국도감 No.006 포켓몬이에요.",
+   "image": "assets/pokemon/charizard.png",
+   "silhouette": true
+  },
+  {
+   "id": "q114",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.004)",
+   "options": [
+    "파이리",
+    "망나뇽",
+    "모부기",
+    "나몰빼미"
+   ],
+   "answer": 0,
+   "explanation": "파이리(은)는 전국도감 No.004 포켓몬이에요.",
+   "image": "assets/pokemon/charmander.png",
+   "silhouette": true
+  },
+  {
+   "id": "q115",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.152)",
+   "options": [
+    "메가한카리아스",
+    "팬텀",
+    "그란돈",
+    "치코리타"
+   ],
+   "answer": 3,
+   "explanation": "치코리타(은)는 전국도감 No.152 포켓몬이에요.",
+   "image": "assets/pokemon/chikorita.png",
+   "silhouette": true
+  },
+  {
+   "id": "q116",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.390)",
+   "options": [
+    "메가가디안",
+    "불꽃숭이",
+    "레쿠쟈",
+    "마릴"
+   ],
+   "answer": 1,
+   "explanation": "불꽃숭이(은)는 전국도감 No.390 포켓몬이에요.",
+   "image": "assets/pokemon/chimchar.png",
+   "silhouette": true
+  },
+  {
+   "id": "q117",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.815)",
+   "options": [
+    "에이스번",
+    "라티오스",
+    "샤미드",
+    "네크로즈마"
+   ],
+   "answer": 0,
+   "explanation": "에이스번(은)는 전국도감 No.815 포켓몬이에요.",
+   "image": "assets/pokemon/cinderace.png",
+   "silhouette": true
+  },
+  {
+   "id": "q118",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.155)",
+   "options": [
+    "나옹",
+    "제크로무",
+    "고오스",
+    "브케인"
+   ],
+   "answer": 3,
+   "explanation": "브케인(은)는 전국도감 No.155 포켓몬이에요.",
+   "image": "assets/pokemon/cyndaquil.png",
+   "silhouette": true
+  },
+  {
+   "id": "q119",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.491)",
+   "options": [
+    "브케인",
+    "다크라이",
+    "메가개굴닌자",
+    "미라이돈"
+   ],
+   "answer": 1,
+   "explanation": "다크라이(은)는 전국도감 No.491 포켓몬이에요.",
+   "image": "assets/pokemon/darkrai.png",
+   "silhouette": true
+  },
+  {
+   "id": "q120",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.724)",
+   "options": [
+    "모크나이퍼",
+    "드닐레이브",
+    "메타그로스",
+    "지라치"
+   ],
+   "answer": 0,
+   "explanation": "모크나이퍼(은)는 전국도감 No.724 포켓몬이에요.",
+   "image": "assets/pokemon/decidueye.png",
+   "silhouette": true
+  },
+  {
+   "id": "q121",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.483)",
+   "options": [
+    "솔가레오",
+    "디아루가",
+    "메가망나뇽",
+    "메타몽"
+   ],
+   "answer": 1,
+   "explanation": "디아루가(은)는 전국도감 No.483 포켓몬이에요.",
+   "image": "assets/pokemon/dialga.png",
+   "silhouette": true
+  },
+  {
+   "id": "q122",
+   "category": "포켓몬",
+   "question": "[색이 다른 모습] 실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.132)",
+   "options": [
+    "메타몽",
+    "기라티나",
+    "스이쿤",
+    "잉어킹"
+   ],
+   "answer": 0,
+   "explanation": "메타몽(은)는 색이 다른(이로치) 모습이에요. (전국도감 No.132)",
+   "image": "assets/pokemon/ditto-shiny.png",
+   "silhouette": true
+  },
+  {
+   "id": "q123",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.887)",
+   "options": [
+    "제르네아스",
+    "잠만보",
+    "드래펄트",
+    "주뱃"
+   ],
+   "answer": 2,
+   "explanation": "드래펄트(은)는 전국도감 No.887 포켓몬이에요.",
+   "image": "assets/pokemon/dragapult.png",
+   "silhouette": true
+  },
+  {
+   "id": "q124",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.149)",
+   "options": [
+    "망나뇽",
+    "네크로즈마",
+    "메가루카리오",
+    "어흥염"
+   ],
+   "answer": 0,
+   "explanation": "망나뇽(은)는 전국도감 No.149 포켓몬이에요.",
+   "image": "assets/pokemon/dragonite.png",
+   "silhouette": true
+  },
+  {
+   "id": "q125",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.425)",
+   "options": [
+    "흔들풍손",
+    "레쿠쟈",
+    "나옹",
+    "눈여아"
+   ],
+   "answer": 0,
+   "explanation": "흔들풍손(은)는 전국도감 No.425 포켓몬이에요.",
+   "image": "assets/pokemon/drifloon.png",
+   "silhouette": true
+  },
+  {
+   "id": "q126",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.355)",
+   "options": [
+    "헬가",
+    "해골몽",
+    "엠페르트",
+    "피츄"
+   ],
+   "answer": 1,
+   "explanation": "해골몽(은)는 전국도감 No.355 포켓몬이에요.",
+   "image": "assets/pokemon/duskull.png",
+   "silhouette": true
+  },
+  {
+   "id": "q127",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.133)",
+   "options": [
+    "이브이",
+    "뜨아거",
+    "고오스",
+    "브케인"
+   ],
+   "answer": 0,
+   "explanation": "이브이(은)는 전국도감 No.133 포켓몬이에요.",
+   "image": "assets/pokemon/eevee.png",
+   "silhouette": true
+  },
+  {
+   "id": "q128",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.395)",
+   "options": [
+    "메가뮤츠Y",
+    "스이쿤",
+    "엠페르트",
+    "가디안"
+   ],
+   "answer": 2,
+   "explanation": "엠페르트(은)는 전국도감 No.395 포켓몬이에요.",
+   "image": "assets/pokemon/empoleon.png",
+   "silhouette": true
+  },
+  {
+   "id": "q129",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.196)",
+   "options": [
+    "네크로즈마",
+    "메가대짱이",
+    "팽도리",
+    "에브이"
+   ],
+   "answer": 3,
+   "explanation": "에브이(은)는 전국도감 No.196 포켓몬이에요.",
+   "image": "assets/pokemon/espeon.png",
+   "silhouette": true
+  },
+  {
+   "id": "q130",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.890)",
+   "options": [
+    "파이리",
+    "메가팬텀",
+    "무한다이노",
+    "이벨타르"
+   ],
+   "answer": 2,
+   "explanation": "무한다이노(은)는 전국도감 No.890 포켓몬이에요.",
+   "image": "assets/pokemon/eternatus.png",
+   "silhouette": true
+  },
+  {
+   "id": "q131",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.136)",
+   "options": [
+    "메가샹델라",
+    "부스터",
+    "어둠대신",
+    "나무킹"
+   ],
+   "answer": 1,
+   "explanation": "부스터(은)는 전국도감 No.136 포켓몬이에요.",
+   "image": "assets/pokemon/flareon.png",
+   "silhouette": true
+  },
+  {
+   "id": "q132",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.478)",
+   "options": [
+    "라티오스",
+    "가이오가",
+    "눈여아",
+    "주뱃"
+   ],
+   "answer": 2,
+   "explanation": "눈여아(은)는 전국도감 No.478 포켓몬이에요.",
+   "image": "assets/pokemon/froslass.png",
+   "silhouette": true
+  },
+  {
+   "id": "q133",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.909)",
+   "options": [
+    "뜨아거",
+    "부스터",
+    "메가팬텀",
+    "마기라스"
+   ],
+   "answer": 0,
+   "explanation": "뜨아거(은)는 전국도감 No.909 포켓몬이에요.",
+   "image": "assets/pokemon/fuecoco.png",
+   "silhouette": true
+  },
+  {
+   "id": "q134",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.475)",
+   "options": [
+    "세레비",
+    "고우스트",
+    "번치코",
+    "엘레이드"
+   ],
+   "answer": 3,
+   "explanation": "엘레이드(은)는 전국도감 No.475 포켓몬이에요.",
+   "image": "assets/pokemon/gallade.png",
+   "silhouette": true
+  },
+  {
+   "id": "q135",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.445)",
+   "options": [
+    "한카리아스",
+    "번치코",
+    "샹델라",
+    "팽도리"
+   ],
+   "answer": 0,
+   "explanation": "한카리아스(은)는 전국도감 No.445 포켓몬이에요.",
+   "image": "assets/pokemon/garchomp.png",
+   "silhouette": true
+  },
+  {
+   "id": "q136",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.282)",
+   "options": [
+    "찌르호크",
+    "토게피",
+    "가디안",
+    "자마젠타"
+   ],
+   "answer": 2,
+   "explanation": "가디안(은)는 전국도감 No.282 포켓몬이에요.",
+   "image": "assets/pokemon/gardevoir.png",
+   "silhouette": true
+  },
+  {
+   "id": "q137",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.092)",
+   "options": [
+    "불꽃숭이",
+    "메가망나뇽",
+    "펄기아",
+    "고오스"
+   ],
+   "answer": 3,
+   "explanation": "고오스(은)는 전국도감 No.092 포켓몬이에요.",
+   "image": "assets/pokemon/gastly.png",
+   "silhouette": true
+  },
+  {
+   "id": "q138",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.094)",
+   "options": [
+    "뮤",
+    "나무킹",
+    "팬텀",
+    "아르세우스"
+   ],
+   "answer": 2,
+   "explanation": "팬텀(은)는 전국도감 No.094 포켓몬이에요.",
+   "image": "assets/pokemon/gengar.png",
+   "silhouette": true
+  },
+  {
+   "id": "q139",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.487)",
+   "options": [
+    "가디안",
+    "기라티나",
+    "인텔리레온",
+    "메가샹델라"
+   ],
+   "answer": 1,
+   "explanation": "기라티나(은)는 전국도감 No.487 포켓몬이에요.",
+   "image": "assets/pokemon/giratina.png",
+   "silhouette": true
+  },
+  {
+   "id": "q140",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.471)",
+   "options": [
+    "다크라이",
+    "보만다",
+    "펄기아",
+    "글레이시아"
+   ],
+   "answer": 3,
+   "explanation": "글레이시아(은)는 전국도감 No.471 포켓몬이에요.",
+   "image": "assets/pokemon/glaceon.png",
+   "silhouette": true
+  },
+  {
+   "id": "q141",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.658)",
+   "options": [
+    "메가레쿠쟈",
+    "개굴닌자",
+    "마기라스",
+    "고오스"
+   ],
+   "answer": 1,
+   "explanation": "개굴닌자(은)는 전국도감 No.658 포켓몬이에요.",
+   "image": "assets/pokemon/greninja.png",
+   "silhouette": true
+  },
+  {
+   "id": "q142",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.810)",
+   "options": [
+    "불꽃숭이",
+    "초염몽",
+    "흥나숭",
+    "레시라무"
+   ],
+   "answer": 2,
+   "explanation": "흥나숭(은)는 전국도감 No.810 포켓몬이에요.",
+   "image": "assets/pokemon/grookey.png",
+   "silhouette": true
+  },
+  {
+   "id": "q143",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.383)",
+   "options": [
+    "부스터",
+    "네크로즈마",
+    "모부기",
+    "그란돈"
+   ],
+   "answer": 3,
+   "explanation": "그란돈(은)는 전국도감 No.383 포켓몬이에요.",
+   "image": "assets/pokemon/groudon.png",
+   "silhouette": true
+  },
+  {
+   "id": "q144",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.058)",
+   "options": [
+    "포푸니라",
+    "이브이",
+    "나무킹",
+    "가디"
+   ],
+   "answer": 3,
+   "explanation": "가디(은)는 전국도감 No.058 포켓몬이에요.",
+   "image": "assets/pokemon/growlithe.png",
+   "silhouette": true
+  },
+  {
+   "id": "q145",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.130)",
+   "options": [
     "고라파덕",
-    "잉어킹",
+    "인텔리레온",
+    "갸라도스",
+    "어흥염"
+   ],
+   "answer": 2,
+   "explanation": "갸라도스(은)는 전국도감 No.130 포켓몬이에요.",
+   "image": "assets/pokemon/gyarados.png",
+   "silhouette": true
+  },
+  {
+   "id": "q146",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.093)",
+   "options": [
+    "메타그로스",
+    "고우스트",
+    "무한다이노",
+    "라티오스"
+   ],
+   "answer": 1,
+   "explanation": "고우스트(은)는 전국도감 No.093 포켓몬이에요.",
+   "image": "assets/pokemon/haunter.png",
+   "silhouette": true
+  },
+  {
+   "id": "q147",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.250)",
+   "options": [
+    "칠색조",
+    "따라큐",
+    "드래펄트",
+    "리피아"
+   ],
+   "answer": 0,
+   "explanation": "칠색조(은)는 전국도감 No.250 포켓몬이에요.",
+   "image": "assets/pokemon/ho-oh.png",
+   "silhouette": true
+  },
+  {
+   "id": "q148",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.229)",
+   "options": [
+    "푸린",
+    "헬가",
+    "다크라이",
+    "냐오불"
+   ],
+   "answer": 1,
+   "explanation": "헬가(은)는 전국도감 No.229 포켓몬이에요.",
+   "image": "assets/pokemon/houndoom.png",
+   "silhouette": true
+  },
+  {
+   "id": "q149",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.727)",
+   "options": [
+    "고오스",
+    "라티오스",
+    "어흥염",
+    "칠색조"
+   ],
+   "answer": 2,
+   "explanation": "어흥염(은)는 전국도감 No.727 포켓몬이에요.",
+   "image": "assets/pokemon/incineroar.png",
+   "silhouette": true
+  },
+  {
+   "id": "q150",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.392)",
+   "options": [
+    "이브이",
+    "메가폭타",
+    "초염몽",
     "잠만보"
    ],
-   "answer": 3,
-   "explanation": "잠만보는 하루의 대부분을 자는 크고 무거운 포켓몬이에요.",
-   "image": "assets/quiz/snorlax.png",
+   "answer": 2,
+   "explanation": "초염몽(은)는 전국도감 No.392 포켓몬이에요.",
+   "image": "assets/pokemon/infernape.png",
    "silhouette": true
   },
   {
-   "id": "q046",
+   "id": "q151",
    "category": "포켓몬",
-   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요.",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.818)",
    "options": [
-    "고우스트",
-    "고오스",
-    "따라큐",
-    "팬텀"
+    "초염몽",
+    "갸라도스",
+    "뮤츠",
+    "인텔리레온"
    ],
    "answer": 3,
-   "explanation": "팬텀은 고오스 → 고우스트 → 팬텀 순으로 진화한 유령 포켓몬이에요.",
-   "image": "assets/quiz/gengar.png",
+   "explanation": "인텔리레온(은)는 전국도감 No.818 포켓몬이에요.",
+   "image": "assets/pokemon/inteleon.png",
    "silhouette": true
   },
   {
-   "id": "q047",
+   "id": "q152",
    "category": "포켓몬",
-   "question": "다음 실루엣을 보고, 어떤 포켓몬인지 맞혀 보세요!",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.039)",
    "options": [
-    "샤미드",
-    "이브이",
-    "부스터",
+    "불켜미",
+    "푸린",
+    "메가개굴닌자",
+    "토대부기"
+   ],
+   "answer": 1,
+   "explanation": "푸린(은)는 전국도감 No.039 포켓몬이에요.",
+   "image": "assets/pokemon/jigglypuff.png",
+   "silhouette": true
+  },
+  {
+   "id": "q153",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.385)",
+   "options": [
+    "지라치",
+    "렌트라",
+    "글레이시아",
+    "냐오불"
+   ],
+   "answer": 0,
+   "explanation": "지라치(은)는 전국도감 No.385 포켓몬이에요.",
+   "image": "assets/pokemon/jirachi.png",
+   "silhouette": true
+  },
+  {
+   "id": "q154",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.135)",
+   "options": [
+    "쥬피썬더",
+    "잉어킹",
+    "피카츄",
+    "나무킹"
+   ],
+   "answer": 0,
+   "explanation": "쥬피썬더(은)는 전국도감 No.135 포켓몬이에요.",
+   "image": "assets/pokemon/jolteon.png",
+   "silhouette": true
+  },
+  {
+   "id": "q155",
+   "category": "포켓몬",
+   "question": "[색이 다른 모습] 어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.1007)",
+   "options": [
+    "누리공",
+    "아르세우스",
+    "코라이돈",
+    "샤미드"
+   ],
+   "answer": 2,
+   "explanation": "코라이돈(은)는 색이 다른(이로치) 모습이에요. (전국도감 No.1007)",
+   "image": "assets/pokemon/koraidon-shiny.png",
+   "silhouette": true
+  },
+  {
+   "id": "q156",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.382)",
+   "options": [
+    "피츄",
+    "보만다",
+    "조로아크",
+    "가이오가"
+   ],
+   "answer": 3,
+   "explanation": "가이오가(은)는 전국도감 No.382 포켓몬이에요.",
+   "image": "assets/pokemon/kyogre.png",
+   "silhouette": true
+  },
+  {
+   "id": "q157",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.646)",
+   "options": [
+    "큐레무",
+    "마기라스",
+    "네크로즈마",
+    "아르세우스"
+   ],
+   "answer": 0,
+   "explanation": "큐레무(은)는 전국도감 No.646 포켓몬이에요.",
+   "image": "assets/pokemon/kyurem.png",
+   "silhouette": true
+  },
+  {
+   "id": "q158",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.131)",
+   "options": [
+    "쥬피썬더",
+    "에브이",
+    "팽도리",
+    "라프라스"
+   ],
+   "answer": 3,
+   "explanation": "라프라스(은)는 전국도감 No.131 포켓몬이에요.",
+   "image": "assets/pokemon/lapras.png",
+   "silhouette": true
+  },
+  {
+   "id": "q159",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.381)",
+   "options": [
+    "메가개굴닌자",
+    "네크로즈마",
+    "흥나숭",
+    "라티오스"
+   ],
+   "answer": 3,
+   "explanation": "라티오스(은)는 전국도감 No.381 포켓몬이에요.",
+   "image": "assets/pokemon/latios.png",
+   "silhouette": true
+  },
+  {
+   "id": "q160",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.470)",
+   "options": [
+    "리피아",
+    "전룡",
+    "불켜미",
+    "야돈"
+   ],
+   "answer": 0,
+   "explanation": "리피아(은)는 전국도감 No.470 포켓몬이에요.",
+   "image": "assets/pokemon/leafeon.png",
+   "silhouette": true
+  },
+  {
+   "id": "q161",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.725)",
+   "options": [
+    "루기아",
+    "냐오불",
+    "메가한카리아스",
+    "두드리짱"
+   ],
+   "answer": 1,
+   "explanation": "냐오불(은)는 전국도감 No.725 포켓몬이에요.",
+   "image": "assets/pokemon/litten.png",
+   "silhouette": true
+  },
+  {
+   "id": "q162",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.607)",
+   "options": [
+    "갸라도스",
+    "피카츄",
+    "뮤",
+    "불켜미"
+   ],
+   "answer": 3,
+   "explanation": "불켜미(은)는 전국도감 No.607 포켓몬이에요.",
+   "image": "assets/pokemon/litwick.png",
+   "silhouette": true
+  },
+  {
+   "id": "q163",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.448)",
+   "options": [
+    "보만다",
+    "루카리오",
+    "제르네아스",
+    "큐레무"
+   ],
+   "answer": 1,
+   "explanation": "루카리오(은)는 전국도감 No.448 포켓몬이에요.",
+   "image": "assets/pokemon/lucario.png",
+   "silhouette": true
+  },
+  {
+   "id": "q164",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.249)",
+   "options": [
+    "디아루가",
+    "메타그로스",
+    "루기아",
+    "루나아라"
+   ],
+   "answer": 2,
+   "explanation": "루기아(은)는 전국도감 No.249 포켓몬이에요.",
+   "image": "assets/pokemon/lugia.png",
+   "silhouette": true
+  },
+  {
+   "id": "q165",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.792)",
+   "options": [
+    "피츄",
+    "루나아라",
+    "푸린",
+    "제크로무"
+   ],
+   "answer": 1,
+   "explanation": "루나아라(은)는 전국도감 No.792 포켓몬이에요.",
+   "image": "assets/pokemon/lunala.png",
+   "silhouette": true
+  },
+  {
+   "id": "q166",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.405)",
+   "options": [
+    "디아루가",
+    "렌트라",
+    "피카츄",
+    "메가폭타"
+   ],
+   "answer": 1,
+   "explanation": "렌트라(은)는 전국도감 No.405 포켓몬이에요.",
+   "image": "assets/pokemon/luxray.png",
+   "silhouette": true
+  },
+  {
+   "id": "q167",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.129)",
+   "options": [
+    "그란돈",
+    "잉어킹",
+    "파이리",
+    "나몰빼미"
+   ],
+   "answer": 1,
+   "explanation": "잉어킹(은)는 전국도감 No.129 포켓몬이에요.",
+   "image": "assets/pokemon/magikarp.png",
+   "silhouette": true
+  },
+  {
+   "id": "q168",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.473)",
+   "options": [
+    "맘모꾸리",
+    "가디안",
+    "메가대짱이",
+    "그란돈"
+   ],
+   "answer": 0,
+   "explanation": "맘모꾸리(은)는 전국도감 No.473 포켓몬이에요.",
+   "image": "assets/pokemon/mamoswine.png",
+   "silhouette": true
+  },
+  {
+   "id": "q169",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.183)",
+   "options": [
+    "팽도리",
+    "마릴",
+    "나무킹",
+    "메타몽"
+   ],
+   "answer": 1,
+   "explanation": "마릴(은)는 전국도감 No.183 포켓몬이에요.",
+   "image": "assets/pokemon/marill.png",
+   "silhouette": true
+  },
+  {
+   "id": "q170",
+   "category": "포켓몬",
+   "question": "[메가진화] 실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.323)",
+   "options": [
+    "메가샹델라",
+    "메가나무킹",
+    "메가리자몽X",
+    "메가폭타"
+   ],
+   "answer": 3,
+   "explanation": "메가폭타(은)는 폭타의 메가진화 모습이에요. (전국도감 No.323)",
+   "image": "assets/pokemon/mega-camerupt.png",
+   "silhouette": true
+  },
+  {
+   "id": "q171",
+   "category": "포켓몬",
+   "question": "[메가진화] 어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.609)",
+   "options": [
+    "메가가디안",
+    "메가나무킹",
+    "메가샹델라",
+    "메가대짱이"
+   ],
+   "answer": 2,
+   "explanation": "메가샹델라(은)는 샹델라의 메가진화 모습이에요. (전국도감 No.609)",
+   "image": "assets/pokemon/mega-chandelure.png",
+   "silhouette": true
+  },
+  {
+   "id": "q172",
+   "category": "포켓몬",
+   "question": "[메가진화 · X 모습] 이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.006)",
+   "options": [
+    "메가대짱이",
+    "메가리자몽Y",
+    "메가리자몽X",
+    "메가메타그로스"
+   ],
+   "answer": 2,
+   "explanation": "메가리자몽X(은)는 리자몽의 메가진화 모습이에요. (전국도감 No.006)",
+   "image": "assets/pokemon/mega-charizard-x.png",
+   "silhouette": true
+  },
+  {
+   "id": "q173",
+   "category": "포켓몬",
+   "question": "[메가진화 · Y 모습] 포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.006)",
+   "options": [
+    "메가뮤츠X",
+    "메가폭타",
+    "메가리자몽Y",
+    "메가핫삼"
+   ],
+   "answer": 2,
+   "explanation": "메가리자몽Y(은)는 리자몽의 메가진화 모습이에요. (전국도감 No.006)",
+   "image": "assets/pokemon/mega-charizard-y.png",
+   "silhouette": true
+  },
+  {
+   "id": "q174",
+   "category": "포켓몬",
+   "question": "[메가진화] 검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.149)",
+   "options": [
+    "메가망나뇽",
+    "메가핫삼",
+    "메가리자몽X",
+    "메가뮤츠Y"
+   ],
+   "answer": 0,
+   "explanation": "메가망나뇽(은)는 망나뇽의 메가진화 모습이에요. (전국도감 No.149)",
+   "image": "assets/pokemon/mega-dragonite.png",
+   "silhouette": true
+  },
+  {
+   "id": "q175",
+   "category": "포켓몬",
+   "question": "[메가진화] TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.445)",
+   "options": [
+    "메가나무킹",
+    "메가메타그로스",
+    "메가샹델라",
+    "메가한카리아스"
+   ],
+   "answer": 3,
+   "explanation": "메가한카리아스(은)는 한카리아스의 메가진화 모습이에요. (전국도감 No.445)",
+   "image": "assets/pokemon/mega-garchomp.png",
+   "silhouette": true
+  },
+  {
+   "id": "q176",
+   "category": "포켓몬",
+   "question": "[메가진화] TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.282)",
+   "options": [
+    "메가한카리아스",
+    "메가샹델라",
+    "메가망나뇽",
+    "메가가디안"
+   ],
+   "answer": 3,
+   "explanation": "메가가디안(은)는 가디안의 메가진화 모습이에요. (전국도감 No.282)",
+   "image": "assets/pokemon/mega-gardevoir.png",
+   "silhouette": true
+  },
+  {
+   "id": "q177",
+   "category": "포켓몬",
+   "question": "[메가진화] 검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.094)",
+   "options": [
+    "메가팬텀",
+    "메가레쿠쟈",
+    "메가망나뇽",
+    "메가대짱이"
+   ],
+   "answer": 0,
+   "explanation": "메가팬텀(은)는 팬텀의 메가진화 모습이에요. (전국도감 No.094)",
+   "image": "assets/pokemon/mega-gengar.png",
+   "silhouette": true
+  },
+  {
+   "id": "q178",
+   "category": "포켓몬",
+   "question": "[메가진화] 실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.658)",
+   "options": [
+    "메가레쿠쟈",
+    "메가개굴닌자",
+    "메가가디안",
+    "메가한카리아스"
+   ],
+   "answer": 1,
+   "explanation": "메가개굴닌자(은)는 개굴닌자의 메가진화 모습이에요. (전국도감 No.658)",
+   "image": "assets/pokemon/mega-greninja.png",
+   "silhouette": true
+  },
+  {
+   "id": "q179",
+   "category": "포켓몬",
+   "question": "[메가진화] 어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.448)",
+   "options": [
+    "메가루카리오",
+    "메가개굴닌자",
+    "메가리자몽X",
+    "메가팬텀"
+   ],
+   "answer": 0,
+   "explanation": "메가루카리오(은)는 루카리오의 메가진화 모습이에요. (전국도감 No.448)",
+   "image": "assets/pokemon/mega-lucario.png",
+   "silhouette": true
+  },
+  {
+   "id": "q180",
+   "category": "포켓몬",
+   "question": "[메가진화 · 색이 다른 모습] 이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.376)",
+   "options": [
+    "메가뮤츠X",
+    "메가메타그로스",
+    "메가리자몽Y",
+    "메가대짱이"
+   ],
+   "answer": 1,
+   "explanation": "메가메타그로스(은)는 메타그로스의 메가진화 모습이에요. (전국도감 No.376)",
+   "image": "assets/pokemon/mega-metagross-shiny.png",
+   "silhouette": true
+  },
+  {
+   "id": "q181",
+   "category": "포켓몬",
+   "question": "[메가진화 · X 모습] 포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.150)",
+   "options": [
+    "메가대짱이",
+    "메가뮤츠Y",
+    "메가샹델라",
+    "메가뮤츠X"
+   ],
+   "answer": 3,
+   "explanation": "메가뮤츠X(은)는 뮤츠의 메가진화 모습이에요. (전국도감 No.150)",
+   "image": "assets/pokemon/mega-mewtwo-x.png",
+   "silhouette": true
+  },
+  {
+   "id": "q182",
+   "category": "포켓몬",
+   "question": "[메가진화 · Y 모습] 검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.150)",
+   "options": [
+    "메가팬텀",
+    "메가뮤츠Y",
+    "메가한카리아스",
+    "메가가디안"
+   ],
+   "answer": 1,
+   "explanation": "메가뮤츠Y(은)는 뮤츠의 메가진화 모습이에요. (전국도감 No.150)",
+   "image": "assets/pokemon/mega-mewtwo-y.png",
+   "silhouette": true
+  },
+  {
+   "id": "q183",
+   "category": "포켓몬",
+   "question": "[메가진화] TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.384)",
+   "options": [
+    "메가폭타",
+    "메가레쿠쟈",
+    "메가망나뇽",
+    "메가나무킹"
+   ],
+   "answer": 1,
+   "explanation": "메가레쿠쟈(은)는 레쿠쟈의 메가진화 모습이에요. (전국도감 No.384)",
+   "image": "assets/pokemon/mega-rayquaza.png",
+   "silhouette": true
+  },
+  {
+   "id": "q184",
+   "category": "포켓몬",
+   "question": "[메가진화 · 색이 다른 모습] TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.254)",
+   "options": [
+    "메가메타그로스",
+    "메가개굴닌자",
+    "메가리자몽X",
+    "메가나무킹"
+   ],
+   "answer": 3,
+   "explanation": "메가나무킹(은)는 나무킹의 메가진화 모습이에요. (전국도감 No.254)",
+   "image": "assets/pokemon/mega-sceptile-shiny.png",
+   "silhouette": true
+  },
+  {
+   "id": "q185",
+   "category": "포켓몬",
+   "question": "[메가진화] 검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.212)",
+   "options": [
+    "메가개굴닌자",
+    "메가나무킹",
+    "메가핫삼",
+    "메가레쿠쟈"
+   ],
+   "answer": 2,
+   "explanation": "메가핫삼(은)는 핫삼의 메가진화 모습이에요. (전국도감 No.212)",
+   "image": "assets/pokemon/mega-scizor.png",
+   "silhouette": true
+  },
+  {
+   "id": "q186",
+   "category": "포켓몬",
+   "question": "[메가진화] 실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.260)",
+   "options": [
+    "메가대짱이",
+    "메가루카리오",
+    "메가뮤츠X",
+    "메가리자몽X"
+   ],
+   "answer": 0,
+   "explanation": "메가대짱이(은)는 대짱이의 메가진화 모습이에요. (전국도감 No.260)",
+   "image": "assets/pokemon/mega-swampert.png",
+   "silhouette": true
+  },
+  {
+   "id": "q187",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.052)",
+   "options": [
+    "나옹",
+    "꼬부기",
+    "나무킹",
+    "울머기"
+   ],
+   "answer": 0,
+   "explanation": "나옹(은)는 전국도감 No.052 포켓몬이에요.",
+   "image": "assets/pokemon/meowth.png",
+   "silhouette": true
+  },
+  {
+   "id": "q188",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.376)",
+   "options": [
+    "칠색조",
+    "레지드래고",
+    "메타그로스",
+    "샹델라"
+   ],
+   "answer": 2,
+   "explanation": "메타그로스(은)는 전국도감 No.376 포켓몬이에요.",
+   "image": "assets/pokemon/metagross.png",
+   "silhouette": true
+  },
+  {
+   "id": "q189",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.151)",
+   "options": [
+    "가이오가",
+    "가디안",
+    "뮤",
+    "갸라도스"
+   ],
+   "answer": 2,
+   "explanation": "뮤(은)는 전국도감 No.151 포켓몬이에요.",
+   "image": "assets/pokemon/mew.png",
+   "silhouette": true
+  },
+  {
+   "id": "q190",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.150)",
+   "options": [
+    "메가루카리오",
+    "뮤츠",
+    "메가팬텀",
     "쥬피썬더"
    ],
    "answer": 1,
-   "explanation": "이브이는 조건에 따라 여러 모습으로 진화할 수 있는 포켓몬이에요.",
-   "image": "assets/quiz/eevee.png",
+   "explanation": "뮤츠(은)는 전국도감 No.150 포켓몬이에요.",
+   "image": "assets/pokemon/mewtwo.png",
    "silhouette": true
   },
   {
-   "id": "q048",
+   "id": "q191",
    "category": "포켓몬",
-   "question": "이 포켓몬의 이름은 무엇일까요? 정답 공개 때 색깔이 짠! 하고 나타나요.",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.778)",
    "options": [
-    "뮤",
-    "뮤츠",
+    "킬가르도",
     "루기아",
-    "칠색조"
+    "이상해씨",
+    "따라큐"
    ],
-   "answer": 1,
-   "explanation": "뮤츠는 뮤의 유전자를 바탕으로 태어난 전설의 포켓몬이에요.",
-   "image": "assets/quiz/mewtwo.png",
+   "answer": 3,
+   "explanation": "따라큐(은)는 전국도감 No.778 포켓몬이에요.",
+   "image": "assets/pokemon/mimikyu.png",
    "silhouette": true
   },
   {
-   "id": "q049",
+   "id": "q192",
    "category": "포켓몬",
-   "question": "실루엣 퀴즈! 이 포켓몬은 누구일까요?",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.1008)",
    "options": [
-    "루카리오",
-    "개굴닌자",
-    "울머기",
-    "조로아크"
-   ],
-   "answer": 1,
-   "explanation": "개굴닌자는 물과 악 타입의 닌자 포켓몬이에요.",
-   "image": "assets/quiz/greninja.png",
-   "silhouette": true
-  },
-  {
-   "id": "q050",
-   "category": "포켓몬",
-   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요?",
-   "options": [
-    "이브이",
-    "푸린",
-    "따라큐",
-    "피카츄"
+    "메가뮤츠Y",
+    "핫삼",
+    "미라이돈",
+    "피츄"
    ],
    "answer": 2,
-   "explanation": "따라큐는 피카츄를 닮은 탈을 쓴 유령 포켓몬이에요.",
-   "image": "assets/quiz/mimikyu.png",
+   "explanation": "미라이돈(은)는 전국도감 No.1008 포켓몬이에요.",
+   "image": "assets/pokemon/miraidon.png",
    "silhouette": true
   },
   {
-   "id": "q051",
+   "id": "q193",
    "category": "포켓몬",
-   "question": "검은 실루엣! 노래 부르는 분홍빛 포켓몬은 누구일까요?",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.800)",
    "options": [
+    "네크로즈마",
+    "메가팬텀",
+    "이상해씨",
+    "토게피"
+   ],
+   "answer": 0,
+   "explanation": "네크로즈마(은)는 전국도감 No.800 포켓몬이에요.",
+   "image": "assets/pokemon/necrozma.png",
+   "silhouette": true
+  },
+  {
+   "id": "q194",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.484)",
+   "options": [
+    "번치코",
+    "리자몽",
+    "꼬부기",
+    "펄기아"
+   ],
+   "answer": 3,
+   "explanation": "펄기아(은)는 전국도감 No.484 포켓몬이에요.",
+   "image": "assets/pokemon/palkia.png",
+   "silhouette": true
+  },
+  {
+   "id": "q195",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.172)",
+   "options": [
+    "파이어로",
+    "망나뇽",
+    "흥나숭",
+    "피츄"
+   ],
+   "answer": 3,
+   "explanation": "피츄(은)는 전국도감 No.172 포켓몬이에요.",
+   "image": "assets/pokemon/pichu.png",
+   "silhouette": true
+  },
+  {
+   "id": "q196",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.025)",
+   "options": [
+    "메타그로스",
     "피카츄",
-    "푸린",
-    "이브이",
-    "마릴"
+    "기라티나",
+    "메가한카리아스"
    ],
    "answer": 1,
-   "explanation": "푸린은 분홍색 몸에 큰 눈이 특징인 노말·페어리 타입 포켓몬이에요.",
-   "image": "assets/quiz/jigglypuff.png",
+   "explanation": "피카츄(은)는 전국도감 No.025 포켓몬이에요.",
+   "image": "assets/pokemon/pikachu.png",
    "silhouette": true
   },
   {
-   "id": "q052",
+   "id": "q197",
    "category": "포켓몬",
-   "question": "실루엣만 보고 맞혀 보세요! 머리가 아프면 염력이 나온다는 포켓몬은?",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.393)",
+   "options": [
+    "팽도리",
+    "핫삼",
+    "네크로즈마",
+    "세레비"
+   ],
+   "answer": 0,
+   "explanation": "팽도리(은)는 전국도감 No.393 포켓몬이에요.",
+   "image": "assets/pokemon/piplup.png",
+   "silhouette": true
+  },
+  {
+   "id": "q198",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.728)",
+   "options": [
+    "앱솔",
+    "누리공",
+    "이브이",
+    "큐레무"
+   ],
+   "answer": 1,
+   "explanation": "누리공(은)는 전국도감 No.728 포켓몬이에요.",
+   "image": "assets/pokemon/popplio.png",
+   "silhouette": true
+  },
+  {
+   "id": "q199",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.730)",
+   "options": [
+    "포푸니라",
+    "메가핫삼",
+    "누리레느",
+    "메가루카리오"
+   ],
+   "answer": 2,
+   "explanation": "누리레느(은)는 전국도감 No.730 포켓몬이에요.",
+   "image": "assets/pokemon/primarina.png",
+   "silhouette": true
+  },
+  {
+   "id": "q200",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.054)",
+   "options": [
+    "고라파덕",
+    "이벨타르",
+    "마기라스",
+    "누리공"
+   ],
+   "answer": 0,
+   "explanation": "고라파덕(은)는 전국도감 No.054 포켓몬이에요.",
+   "image": "assets/pokemon/psyduck.png",
+   "silhouette": true
+  },
+  {
+   "id": "q201",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.384)",
+   "options": [
+    "해골몽",
+    "제크로무",
+    "레쿠쟈",
+    "메가메타그로스"
+   ],
+   "answer": 2,
+   "explanation": "레쿠쟈(은)는 전국도감 No.384 포켓몬이에요.",
+   "image": "assets/pokemon/rayquaza.png",
+   "silhouette": true
+  },
+  {
+   "id": "q202",
+   "category": "포켓몬",
+   "question": "[색이 다른 모습] 실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.895)",
+   "options": [
+    "레지드래고",
+    "큐레무",
+    "라티오스",
+    "킬가르도"
+   ],
+   "answer": 0,
+   "explanation": "레지드래고(은)는 색이 다른(이로치) 모습이에요. (전국도감 No.895)",
+   "image": "assets/pokemon/regidrago-shiny.png",
+   "silhouette": true
+  },
+  {
+   "id": "q203",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.643)",
+   "options": [
+    "푸린",
+    "레시라무",
+    "라티오스",
+    "번치코"
+   ],
+   "answer": 1,
+   "explanation": "레시라무(은)는 전국도감 No.643 포켓몬이에요.",
+   "image": "assets/pokemon/reshiram.png",
+   "silhouette": true
+  },
+  {
+   "id": "q204",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.479)",
+   "options": [
+    "샤미드",
+    "마릴",
+    "로토무",
+    "꼬부기"
+   ],
+   "answer": 2,
+   "explanation": "로토무(은)는 전국도감 No.479 포켓몬이에요.",
+   "image": "assets/pokemon/rotom.png",
+   "silhouette": true
+  },
+  {
+   "id": "q205",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.722)",
+   "options": [
+    "메가레쿠쟈",
+    "잠만보",
+    "파이리",
+    "나몰빼미"
+   ],
+   "answer": 3,
+   "explanation": "나몰빼미(은)는 전국도감 No.722 포켓몬이에요.",
+   "image": "assets/pokemon/rowlet.png",
+   "silhouette": true
+  },
+  {
+   "id": "q206",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.302)",
+   "options": [
+    "라프라스",
+    "파이어로",
+    "깜까미",
+    "흥나숭"
+   ],
+   "answer": 2,
+   "explanation": "깜까미(은)는 전국도감 No.302 포켓몬이에요.",
+   "image": "assets/pokemon/sableye.png",
+   "silhouette": true
+  },
+  {
+   "id": "q207",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.373)",
+   "options": [
+    "눈여아",
+    "누리레느",
+    "마릴",
+    "보만다"
+   ],
+   "answer": 3,
+   "explanation": "보만다(은)는 전국도감 No.373 포켓몬이에요.",
+   "image": "assets/pokemon/salamence.png",
+   "silhouette": true
+  },
+  {
+   "id": "q208",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.254)",
+   "options": [
+    "맘모꾸리",
+    "전룡",
+    "샤미드",
+    "나무킹"
+   ],
+   "answer": 3,
+   "explanation": "나무킹(은)는 전국도감 No.254 포켓몬이에요.",
+   "image": "assets/pokemon/sceptile.png",
+   "silhouette": true
+  },
+  {
+   "id": "q209",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.212)",
+   "options": [
+    "잠만보",
+    "모부기",
+    "해골몽",
+    "핫삼"
+   ],
+   "answer": 3,
+   "explanation": "핫삼(은)는 전국도감 No.212 포켓몬이에요.",
+   "image": "assets/pokemon/scizor.png",
+   "silhouette": true
+  },
+  {
+   "id": "q210",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.813)",
+   "options": [
+    "개굴닌자",
+    "염버니",
+    "주뱃",
+    "레쿠쟈"
+   ],
+   "answer": 1,
+   "explanation": "염버니(은)는 전국도감 No.813 포켓몬이에요.",
+   "image": "assets/pokemon/scorbunny.png",
+   "silhouette": true
+  },
+  {
+   "id": "q211",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.353)",
+   "options": [
+    "엠페르트",
+    "핫삼",
+    "어둠대신",
+    "헬가"
+   ],
+   "answer": 2,
+   "explanation": "어둠대신(은)는 전국도감 No.353 포켓몬이에요.",
+   "image": "assets/pokemon/shuppet.png",
+   "silhouette": true
+  },
+  {
+   "id": "q212",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.079)",
+   "options": [
+    "드닐레이브",
+    "메타그로스",
+    "야돈",
+    "메가폭타"
+   ],
+   "answer": 2,
+   "explanation": "야돈(은)는 전국도감 No.079 포켓몬이에요.",
+   "image": "assets/pokemon/slowpoke.png",
+   "silhouette": true
+  },
+  {
+   "id": "q213",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.143)",
+   "options": [
+    "핫삼",
+    "잠만보",
+    "리자몽",
+    "꼬부기"
+   ],
+   "answer": 1,
+   "explanation": "잠만보(은)는 전국도감 No.143 포켓몬이에요.",
+   "image": "assets/pokemon/snorlax.png",
+   "silhouette": true
+  },
+  {
+   "id": "q214",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.816)",
+   "options": [
+    "나무킹",
+    "나몰빼미",
+    "메가나무킹",
+    "울머기"
+   ],
+   "answer": 3,
+   "explanation": "울머기(은)는 전국도감 No.816 포켓몬이에요.",
+   "image": "assets/pokemon/sobble.png",
+   "silhouette": true
+  },
+  {
+   "id": "q215",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.791)",
+   "options": [
+    "테라파고스",
+    "푸린",
+    "마릴",
+    "솔가레오"
+   ],
+   "answer": 3,
+   "explanation": "솔가레오(은)는 전국도감 No.791 포켓몬이에요.",
+   "image": "assets/pokemon/solgaleo.png",
+   "silhouette": true
+  },
+  {
+   "id": "q216",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.007)",
    "options": [
     "꼬부기",
+    "드래펄트",
+    "따라큐",
+    "잠만보"
+   ],
+   "answer": 0,
+   "explanation": "꼬부기(은)는 전국도감 No.007 포켓몬이에요.",
+   "image": "assets/pokemon/squirtle.png",
+   "silhouette": true
+  },
+  {
+   "id": "q217",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.398)",
+   "options": [
+    "눈여아",
+    "레시라무",
+    "찌르호크",
+    "무한다이노"
+   ],
+   "answer": 2,
+   "explanation": "찌르호크(은)는 전국도감 No.398 포켓몬이에요.",
+   "image": "assets/pokemon/staraptor.png",
+   "silhouette": true
+  },
+  {
+   "id": "q218",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.245)",
+   "options": [
+    "스이쿤",
+    "어흥염",
+    "코라이돈",
+    "마기라스"
+   ],
+   "answer": 0,
+   "explanation": "스이쿤(은)는 전국도감 No.245 포켓몬이에요.",
+   "image": "assets/pokemon/suicune.png",
+   "silhouette": true
+  },
+  {
+   "id": "q219",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.260)",
+   "options": [
+    "메타그로스",
     "야돈",
-    "고라파덕",
-    "잉어킹"
+    "대짱이",
+    "킬가르도"
    ],
    "answer": 2,
-   "explanation": "고라파덕은 물 타입 오리 포켓몬으로, 머리가 아플 때 강한 염력을 써요.",
-   "image": "assets/quiz/psyduck.png",
+   "explanation": "대짱이(은)는 전국도감 No.260 포켓몬이에요.",
+   "image": "assets/pokemon/swampert.png",
    "silhouette": true
   },
   {
-   "id": "q053",
+   "id": "q220",
    "category": "포켓몬",
-   "question": "어둠 속 실루엣! 모든 포켓몬의 유전자를 가진 환상의 포켓몬은?",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.700)",
    "options": [
-    "세레비",
-    "뮤",
-    "루기아",
-    "뮤츠"
-   ],
-   "answer": 1,
-   "explanation": "뮤는 분홍색 몸과 긴 꼬리를 가진 환상의 포켓몬이에요.",
-   "image": "assets/quiz/mew.png",
-   "silhouette": true
-  },
-  {
-   "id": "q054",
-   "category": "포켓몬",
-   "question": "검은 그림자! 파동을 다루는 격투·강철 타입 포켓몬은 누구일까요?",
-   "options": [
-    "루카리오",
-    "개굴닌자",
-    "엘레이드",
-    "조로아크"
-   ],
-   "answer": 0,
-   "explanation": "루카리오는 파동을 감지해 싸우는 격투·강철 타입 포켓몬이에요.",
-   "image": "assets/quiz/lucario.png",
-   "silhouette": true
-  },
-  {
-   "id": "q055",
-   "category": "포켓몬",
-   "question": "우아한 실루엣! 킬리아가 진화한 에스퍼 타입 포켓몬은?",
-   "options": [
-    "님피아",
-    "샤미드",
-    "가디",
-    "가디안"
-   ],
-   "answer": 3,
-   "explanation": "가디안은 킬리아가 진화한 에스퍼·페어리 타입 포켓몬이에요.",
-   "image": "assets/quiz/gardevoir.png",
-   "silhouette": true
-  },
-  {
-   "id": "q056",
-   "category": "포켓몬",
-   "question": "하늘을 나는 실루엣! 미뇽의 최종 진화형은?",
-   "options": [
-    "리자몽",
-    "보만다",
-    "망나뇽",
-    "갸라도스"
-   ],
-   "answer": 2,
-   "explanation": "망나뇽은 미뇽 → 신뇽 → 망나뇽 순으로 진화하는 드래곤·비행 타입 포켓몬이에요.",
-   "image": "assets/quiz/dragonite.png",
-   "silhouette": true
-  },
-  {
-   "id": "q057",
-   "category": "포켓몬",
-   "question": "검은 그림자! 잉어킹이 진화한 포악한 포켓몬은?",
-   "options": [
-    "라프라스",
-    "갸라도스",
-    "보만다",
-    "잉어킹"
-   ],
-   "answer": 1,
-   "explanation": "갸라도스는 잉어킹이 진화한 물·비행 타입 포켓몬이에요.",
-   "image": "assets/quiz/gyarados.png",
-   "silhouette": true
-  },
-  {
-   "id": "q058",
-   "category": "포켓몬",
-   "question": "실루엣 퀴즈! 등껍질 위에 사람을 태우고 바다를 건너는 포켓몬은?",
-   "options": [
-    "라프라스",
-    "갸라도스",
-    "고라파덕",
-    "망나뇽"
-   ],
-   "answer": 0,
-   "explanation": "라프라스는 물·얼음 타입 포켓몬으로, 온순한 성격이라 바다 위의 탈것으로도 활약해요.",
-   "image": "assets/quiz/lapras.png",
-   "silhouette": true
-  },
-  {
-   "id": "q059",
-   "category": "포켓몬",
-   "question": "알 껍질 속 실루엣! 행복을 나눠 주는 포켓몬은?",
-   "options": [
+    "메가리자몽Y",
+    "헬가",
     "피츄",
-    "푸린",
-    "토게피",
-    "마릴"
-   ],
-   "answer": 2,
-   "explanation": "토게피는 알 껍질 속에 갓 태어난 포켓몬으로, 토게틱을 거쳐 토게키스로 진화해요.",
-   "image": "assets/quiz/togepi.png",
-   "silhouette": true
-  },
-  {
-   "id": "q060",
-   "category": "포켓몬",
-   "question": "달빛 아래 실루엣! 밤에 이브이가 진화한 포켓몬은?",
-   "options": [
-    "이브이",
-    "님피아",
-    "에브이",
-    "블래키"
+    "님피아"
    ],
    "answer": 3,
-   "explanation": "블래키는 밤에 친밀도가 높아진 이브이가 진화한 악 타입 포켓몬이에요.",
-   "image": "assets/quiz/umbreon.png",
+   "explanation": "님피아(은)는 전국도감 No.700 포켓몬이에요.",
+   "image": "assets/pokemon/sylveon.png",
    "silhouette": true
   },
   {
-   "id": "q061",
+   "id": "q221",
+   "category": "포켓몬",
+   "question": "[색이 다른 모습] 포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.663)",
+   "options": [
+    "메가뮤츠X",
+    "리아코",
+    "파이어로",
+    "리자몽"
+   ],
+   "answer": 2,
+   "explanation": "파이어로(은)는 색이 다른(이로치) 모습이에요. (전국도감 No.663)",
+   "image": "assets/pokemon/talonflame-shiny.png",
+   "silhouette": true
+  },
+  {
+   "id": "q222",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.1024)",
+   "options": [
+    "뜨아거",
+    "테라파고스",
+    "메타몽",
+    "쥬피썬더"
+   ],
+   "answer": 1,
+   "explanation": "테라파고스(은)는 전국도감 No.1024 포켓몬이에요.",
+   "image": "assets/pokemon/terapagos.png",
+   "silhouette": true
+  },
+  {
+   "id": "q223",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.959)",
+   "options": [
+    "개굴닌자",
+    "칠색조",
+    "두드리짱",
+    "냐오불"
+   ],
+   "answer": 2,
+   "explanation": "두드리짱(은)는 전국도감 No.959 포켓몬이에요.",
+   "image": "assets/pokemon/tinkaton.png",
+   "silhouette": true
+  },
+  {
+   "id": "q224",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.175)",
+   "options": [
+    "칠색조",
+    "토게피",
+    "모크나이퍼",
+    "잠만보"
+   ],
+   "answer": 1,
+   "explanation": "토게피(은)는 전국도감 No.175 포켓몬이에요.",
+   "image": "assets/pokemon/togepi.png",
+   "silhouette": true
+  },
+  {
+   "id": "q225",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.389)",
+   "options": [
+    "토대부기",
+    "염버니",
+    "보만다",
+    "앱솔"
+   ],
+   "answer": 0,
+   "explanation": "토대부기(은)는 전국도감 No.389 포켓몬이에요.",
+   "image": "assets/pokemon/torterra.png",
+   "silhouette": true
+  },
+  {
+   "id": "q226",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.158)",
+   "options": [
+    "보만다",
+    "리아코",
+    "팬텀",
+    "눈여아"
+   ],
+   "answer": 1,
+   "explanation": "리아코(은)는 전국도감 No.158 포켓몬이에요.",
+   "image": "assets/pokemon/totodile.png",
+   "silhouette": true
+  },
+  {
+   "id": "q227",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.387)",
+   "options": [
+    "깜까미",
+    "로토무",
+    "모부기",
+    "메가대짱이"
+   ],
+   "answer": 2,
+   "explanation": "모부기(은)는 전국도감 No.387 포켓몬이에요.",
+   "image": "assets/pokemon/turtwig.png",
+   "silhouette": true
+  },
+  {
+   "id": "q228",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.248)",
+   "options": [
+    "팽도리",
+    "흥나숭",
+    "마기라스",
+    "불켜미"
+   ],
+   "answer": 2,
+   "explanation": "마기라스(은)는 전국도감 No.248 포켓몬이에요.",
+   "image": "assets/pokemon/tyranitar.png",
+   "silhouette": true
+  },
+  {
+   "id": "q229",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.197)",
+   "options": [
+    "킬가르도",
+    "블래키",
+    "치코리타",
+    "나옹"
+   ],
+   "answer": 1,
+   "explanation": "블래키(은)는 전국도감 No.197 포켓몬이에요.",
+   "image": "assets/pokemon/umbreon.png",
+   "silhouette": true
+  },
+  {
+   "id": "q230",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.134)",
+   "options": [
+    "샤미드",
+    "주뱃",
+    "푸린",
+    "테라파고스"
+   ],
+   "answer": 0,
+   "explanation": "샤미드(은)는 전국도감 No.134 포켓몬이에요.",
+   "image": "assets/pokemon/vaporeon.png",
+   "silhouette": true
+  },
+  {
+   "id": "q231",
+   "category": "포켓몬",
+   "question": "TV에 비친 그림자 속 포켓몬의 이름은 무엇일까요? (전국도감 No.461)",
+   "options": [
+    "따라큐",
+    "개굴닌자",
+    "포푸니라",
+    "솔가레오"
+   ],
+   "answer": 2,
+   "explanation": "포푸니라(은)는 전국도감 No.461 포켓몬이에요.",
+   "image": "assets/pokemon/weavile.png",
+   "silhouette": true
+  },
+  {
+   "id": "q232",
+   "category": "포켓몬",
+   "question": "TV에 비친 검은 그림자! 이 포켓몬은 누구일까요? (전국도감 No.716)",
+   "options": [
+    "어흥염",
+    "제르네아스",
+    "잉어킹",
+    "메타그로스"
+   ],
+   "answer": 1,
+   "explanation": "제르네아스(은)는 전국도감 No.716 포켓몬이에요.",
+   "image": "assets/pokemon/xerneas.png",
+   "silhouette": true
+  },
+  {
+   "id": "q233",
+   "category": "포켓몬",
+   "question": "검은 실루엣을 보고 이 포켓몬의 이름을 맞혀 보세요! (전국도감 No.717)",
+   "options": [
+    "메가개굴닌자",
+    "이벨타르",
+    "기라티나",
+    "토게피"
+   ],
+   "answer": 1,
+   "explanation": "이벨타르(은)는 전국도감 No.717 포켓몬이에요.",
+   "image": "assets/pokemon/yveltal.png",
+   "silhouette": true
+  },
+  {
+   "id": "q234",
+   "category": "포켓몬",
+   "question": "실루엣만 보고 맞혀 보세요! 이 포켓몬은 누구일까요? (전국도감 No.888)",
+   "options": [
+    "자시안",
+    "보만다",
+    "테라파고스",
+    "님피아"
+   ],
+   "answer": 0,
+   "explanation": "자시안(은)는 전국도감 No.888 포켓몬이에요.",
+   "image": "assets/pokemon/zacian.png",
+   "silhouette": true
+  },
+  {
+   "id": "q235",
+   "category": "포켓몬",
+   "question": "어둠 속에서 나타난 포켓몬! 이름을 맞혀 주세요! (전국도감 No.889)",
+   "options": [
+    "리아코",
+    "무한다이노",
+    "자마젠타",
+    "꼬부기"
+   ],
+   "answer": 2,
+   "explanation": "자마젠타(은)는 전국도감 No.889 포켓몬이에요.",
+   "image": "assets/pokemon/zamazenta.png",
+   "silhouette": true
+  },
+  {
+   "id": "q236",
+   "category": "포켓몬",
+   "question": "이 실루엣의 주인공은 어떤 포켓몬일까요? (전국도감 No.644)",
+   "options": [
+    "제크로무",
+    "메가레쿠쟈",
+    "불켜미",
+    "야돈"
+   ],
+   "answer": 0,
+   "explanation": "제크로무(은)는 전국도감 No.644 포켓몬이에요.",
+   "image": "assets/pokemon/zekrom.png",
+   "silhouette": true
+  },
+  {
+   "id": "q237",
+   "category": "포켓몬",
+   "question": "포켓몬 퀴즈! 실루엣이 가리키는 포켓몬의 이름은? (전국도감 No.571)",
+   "options": [
+    "글레이시아",
+    "조로아크",
+    "가디안",
+    "메가샹델라"
+   ],
+   "answer": 1,
+   "explanation": "조로아크(은)는 전국도감 No.571 포켓몬이에요.",
+   "image": "assets/pokemon/zoroark.png",
+   "silhouette": true
+  },
+  {
+   "id": "q238",
+   "category": "포켓몬",
+   "question": "검은 그림자가 가리키는 포켓몬은 과연 누구일까요? (전국도감 No.041)",
+   "options": [
+    "해골몽",
+    "주뱃",
+    "다크라이",
+    "불꽃숭이"
+   ],
+   "answer": 1,
+   "explanation": "주뱃(은)는 전국도감 No.041 포켓몬이에요.",
+   "image": "assets/pokemon/zubat.png",
+   "silhouette": true
+  },
+  {
+   "id": "q239",
    "category": "스포츠",
    "question": "농구 경기에서 한 팀이 코트에 동시에 내보내는 선수는 몇 명일까요?",
    "options": [
@@ -860,7 +3434,7 @@
    "explanation": "농구는 5대 5로 진행해요."
   },
   {
-   "id": "q062",
+   "id": "q240",
    "category": "스포츠",
    "question": "청주를 연고지로 하는 'KB스타즈'는 어떤 종목의 프로팀일까요?",
    "options": [
@@ -873,7 +3447,7 @@
    "explanation": "청주 KB스타즈는 한국여자프로농구(WKBL) 소속 팀이에요."
   },
   {
-   "id": "q063",
+   "id": "q241",
    "category": "스포츠",
    "question": "축구 경기에서 한 팀이 그라운드에 세우는 선수는 골키퍼를 포함해 몇 명일까요?",
    "options": [
@@ -886,7 +3460,7 @@
    "explanation": "축구는 골키퍼를 포함해 11명이 뛰는 11대 11 경기예요."
   },
   {
-   "id": "q064",
+   "id": "q242",
    "category": "스포츠",
    "question": "올림픽 경기 대회는 몇 년마다 열릴까요?",
    "options": [
@@ -899,7 +3473,7 @@
    "explanation": "하계·동계 올림픽은 각각 4년마다 열려요."
   },
   {
-   "id": "q065",
+   "id": "q243",
    "category": "스포츠",
    "question": "야구에서 공격 팀이 아웃을 몇 개 당하면 공수 교대를 할까요?",
    "options": [
@@ -912,7 +3486,7 @@
    "explanation": "3아웃이 되면 이닝이 끝나고 공격과 수비를 바꿔요."
   },
   {
-   "id": "q066",
+   "id": "q244",
    "category": "스포츠",
    "question": "마라톤 경기의 공식 거리는 몇 km일까요?",
    "options": [
@@ -925,7 +3499,7 @@
    "explanation": "마라톤은 42.195km를 달리는 경기예요."
   },
   {
-   "id": "q067",
+   "id": "q245",
    "category": "스포츠",
    "question": "테니스에서 점수 0점을 부르는 말은 무엇일까요?",
    "options": [
@@ -938,7 +3512,7 @@
    "explanation": "테니스에서는 0점을 '러브(love)'라고 불러요."
   },
   {
-   "id": "q068",
+   "id": "q246",
    "category": "스포츠",
    "question": "골프에서 기준 타수(파)보다 1타 적게 치는 것은 무엇일까요?",
    "options": [
@@ -951,7 +3525,7 @@
    "explanation": "파보다 1타 적으면 버디, 2타 적으면 이글이라고 해요."
   },
   {
-   "id": "q069",
+   "id": "q247",
    "category": "스포츠",
    "question": "KBO 리그에서 한 팀이 정규시즌에 치르는 경기 수는 몇 경기일까요?",
    "options": [
@@ -964,7 +3538,7 @@
    "explanation": "KBO 리그는 팀당 144경기를 치러요."
   },
   {
-   "id": "q070",
+   "id": "q248",
    "category": "스포츠",
    "question": "올림픽 오륜기의 고리는 몇 개일까요?",
    "options": [
@@ -977,7 +3551,332 @@
    "explanation": "오륜기는 5개 대륙을 상징하는 5개의 고리로 되어 있어요."
   },
   {
-   "id": "q071",
+   "id": "q249",
+   "category": "스포츠",
+   "question": "배구 경기에서 한 팀이 코트에 세우는 선수는 몇 명일까요?",
+   "options": [
+    "5명",
+    "6명",
+    "7명",
+    "9명"
+   ],
+   "answer": 1,
+   "explanation": "배구는 한 팀 6명이 코트에 나와요."
+  },
+  {
+   "id": "q250",
+   "category": "스포츠",
+   "question": "핸드볼 경기에서 한 팀이 코트에 세우는 선수는 몇 명일까요?",
+   "options": [
+    "5명",
+    "6명",
+    "7명",
+    "8명"
+   ],
+   "answer": 2,
+   "explanation": "핸드볼은 골키퍼를 포함해 한 팀 7명이 뛰어요."
+  },
+  {
+   "id": "q251",
+   "category": "스포츠",
+   "question": "풋살 경기에서 한 팀이 뛰는 선수는 골키퍼를 포함해 몇 명일까요?",
+   "options": [
+    "4명",
+    "5명",
+    "6명",
+    "11명"
+   ],
+   "answer": 1,
+   "explanation": "풋살은 한 팀 5명이 뛰어요."
+  },
+  {
+   "id": "q252",
+   "category": "스포츠",
+   "question": "럭비 경기(15인제)에서 한 팀이 그라운드에 세우는 선수는 몇 명일까요?",
+   "options": [
+    "11명",
+    "13명",
+    "15명",
+    "18명"
+   ],
+   "answer": 2,
+   "explanation": "15인제 럭비는 한 팀 15명이 뛰어요."
+  },
+  {
+   "id": "q253",
+   "category": "스포츠",
+   "question": "축구 경기의 전반과 후반은 각각 몇 분씩일까요?",
+   "options": [
+    "30분",
+    "40분",
+    "45분",
+    "50분"
+   ],
+   "answer": 2,
+   "explanation": "축구는 전반 45분, 후반 45분으로 진행돼요."
+  },
+  {
+   "id": "q254",
+   "category": "스포츠",
+   "question": "국제 농구 규칙(FIBA)에서 경기는 10분짜리 쿼터로 몇 쿼터를 치를까요?",
+   "options": [
+    "2쿼터",
+    "3쿼터",
+    "4쿼터",
+    "5쿼터"
+   ],
+   "answer": 2,
+   "explanation": "국제 규칙(FIBA) 농구는 10분씩 4쿼터예요."
+  },
+  {
+   "id": "q255",
+   "category": "스포츠",
+   "question": "배구 경기에서 한 세트는 보통 몇 점을 먼저 얻으면 이길까요?",
+   "options": [
+    "15점",
+    "21점",
+    "25점",
+    "30점"
+   ],
+   "answer": 2,
+   "explanation": "배구는 보통 25점을 먼저 얻은 팀이 세트를 가져가요. (마지막 세트는 15점)"
+  },
+  {
+   "id": "q256",
+   "category": "스포츠",
+   "question": "야구 경기에서 공격과 수비를 번갈아 몇 회까지 치를까요?",
+   "options": [
+    "7회",
+    "9회",
+    "10회",
+    "12회"
+   ],
+   "answer": 1,
+   "explanation": "야구는 9회까지 공격과 수비를 번갈아 해요."
+  },
+  {
+   "id": "q257",
+   "category": "스포츠",
+   "question": "탁구에서 한 게임은 몇 점을 먼저 얻으면 이길까요?",
+   "options": [
+    "11점",
+    "15점",
+    "21점",
+    "25점"
+   ],
+   "answer": 0,
+   "explanation": "탁구는 11점을 먼저 얻으면 한 게임을 이겨요. (2점 차)"
+  },
+  {
+   "id": "q258",
+   "category": "스포츠",
+   "question": "배드민턴에서 한 게임은 몇 점을 먼저 얻으면 이길까요?",
+   "options": [
+    "11점",
+    "15점",
+    "21점",
+    "25점"
+   ],
+   "answer": 2,
+   "explanation": "배드민턴은 21점을 먼저 얻으면 한 게임을 이겨요."
+  },
+  {
+   "id": "q259",
+   "category": "스포츠",
+   "question": "2018년 동계올림픽이 열린 대한민국 도시는 어디일까요?",
+   "options": [
+    "부산",
+    "평창",
+    "서울",
+    "인천"
+   ],
+   "answer": 1,
+   "explanation": "2018년 동계올림픽은 강원도 평창에서 열렸어요."
+  },
+  {
+   "id": "q260",
+   "category": "스포츠",
+   "question": "2002년 FIFA 월드컵을 함께 개최한 두 나라는?",
+   "options": [
+    "한국과 일본",
+    "일본과 중국",
+    "한국과 미국",
+    "한국과 중국"
+   ],
+   "answer": 0,
+   "explanation": "2002년 월드컵은 대한민국과 일본이 공동 개최했어요."
+  },
+  {
+   "id": "q261",
+   "category": "스포츠",
+   "question": "FIFA 월드컵은 몇 년마다 열릴까요?",
+   "options": [
+    "2년",
+    "3년",
+    "4년",
+    "5년"
+   ],
+   "answer": 2,
+   "explanation": "월드컵은 4년마다 열려요."
+  },
+  {
+   "id": "q262",
+   "category": "스포츠",
+   "question": "KBO 리그에서 정규시즌 뒤 최종 우승 팀을 가리는 시리즈의 이름은?",
+   "options": [
+    "한국시리즈",
+    "올스타전",
+    "슈퍼시리즈",
+    "챔피언십"
+   ],
+   "answer": 0,
+   "explanation": "KBO 리그 최종 우승은 한국시리즈에서 가려요."
+  },
+  {
+   "id": "q263",
+   "category": "스포츠",
+   "question": "축구에서 반칙한 선수에게 주로 꺼내는 카드의 색은?",
+   "options": [
+    "흰색과 검은색",
+    "주황색과 보라색",
+    "파란색과 초록색",
+    "노란색과 빨간색"
+   ],
+   "answer": 3,
+   "explanation": "축구에서는 경고에 노란색, 퇴장에 빨간색 카드를 써요."
+  },
+  {
+   "id": "q264",
+   "category": "스포츠",
+   "question": "축구에서 골키퍼가 손으로 공을 잡을 수 있는 골대 앞 직사각형 구역은?",
+   "options": [
+    "코너 아크",
+    "하프 라인",
+    "페널티 박스",
+    "센터 서클"
+   ],
+   "answer": 2,
+   "explanation": "골대 앞 페널티 박스 안에서만 골키퍼가 손으로 공을 다룰 수 있어요."
+  },
+  {
+   "id": "q265",
+   "category": "스포츠",
+   "question": "수영에서 가장 빠른 영법으로 여겨지는 것은?",
+   "options": [
+    "평영",
+    "자유형",
+    "접영",
+    "배영"
+   ],
+   "answer": 1,
+   "explanation": "자유형이 가장 빠른 영법이에요."
+  },
+  {
+   "id": "q266",
+   "category": "스포츠",
+   "question": "100m 달리기 세계 기록으로 유명한 자메이카의 육상 선수는?",
+   "options": [
+    "우사인 볼트",
+    "저스틴 게이틀린",
+    "아사파 파월",
+    "칼 루이스"
+   ],
+   "answer": 0,
+   "explanation": "우사인 볼트는 100m·200m 세계 기록 보유자예요."
+  },
+  {
+   "id": "q267",
+   "category": "스포츠",
+   "question": "농구에서 3점 라인 안쪽에서 골을 넣으면 몇 점일까요?",
+   "options": [
+    "1점",
+    "2점",
+    "3점",
+    "4점"
+   ],
+   "answer": 1,
+   "explanation": "3점 라인 안쪽 득점은 2점이에요."
+  },
+  {
+   "id": "q268",
+   "category": "스포츠",
+   "question": "배구에서 서브를 넣을 때 공은 어느 선 뒤에서 넣어야 할까요?",
+   "options": [
+    "센터 라인",
+    "사이드 라인",
+    "어택 라인",
+    "엔드 라인"
+   ],
+   "answer": 3,
+   "explanation": "배구 서브는 코트 뒤쪽 엔드 라인 뒤에서 넣어요."
+  },
+  {
+   "id": "q269",
+   "category": "스포츠",
+   "question": "씨름 경기가 열리는 전통적인 경기장 바닥은 무엇일까요?",
+   "options": [
+    "모래판",
+    "빙판",
+    "잔디 구장",
+    "수영장"
+   ],
+   "answer": 0,
+   "explanation": "씨름은 모래판에서 샅바를 잡고 겨뤄요."
+  },
+  {
+   "id": "q270",
+   "category": "스포츠",
+   "question": "태권도에서 가장 높은 단계의 띠 색은 무엇일까요?",
+   "options": [
+    "검은띠",
+    "흰띠",
+    "파란띠",
+    "빨간띠"
+   ],
+   "answer": 0,
+   "explanation": "태권도 유단자는 검은띠를 매요."
+  },
+  {
+   "id": "q271",
+   "category": "스포츠",
+   "question": "2026년 FIFA 월드컵을 미국·캐나다와 함께 개최하는 나라는?",
+   "options": [
+    "스페인",
+    "브라질",
+    "일본",
+    "멕시코"
+   ],
+   "answer": 3,
+   "explanation": "2026년 월드컵은 미국·캐나다·멕시코 3개국이 함께 열어요."
+  },
+  {
+   "id": "q272",
+   "category": "스포츠",
+   "question": "만루(1·2·3루에 주자가 모두 있을 때)에서 타자가 홈런을 치면 몇 점일까요?",
+   "options": [
+    "1점",
+    "2점",
+    "3점",
+    "4점"
+   ],
+   "answer": 3,
+   "explanation": "타자까지 홈을 밟으니 4점이에요."
+  },
+  {
+   "id": "q273",
+   "category": "스포츠",
+   "question": "골프에서 기준 타수(파)보다 2타 적게 치는 것을 부르는 말은?",
+   "options": [
+    "버디",
+    "보기",
+    "이글",
+    "알바트로스"
+   ],
+   "answer": 2,
+   "explanation": "파보다 2타 적으면 이글, 1타 적으면 버디예요."
+  },
+  {
+   "id": "q274",
    "category": "TV 프로그램",
    "question": "드라마 '오징어 게임'에서 참가자들이 가장 먼저 하는 놀이는 무엇일까요?",
    "options": [
@@ -990,7 +3889,7 @@
    "explanation": "첫 번째 게임은 '무궁화 꽃이 피었습니다'예요."
   },
   {
-   "id": "q072",
+   "id": "q275",
    "category": "TV 프로그램",
    "question": "애니메이션 '뽀로로'의 주인공 뽀로로는 무슨 동물일까요?",
    "options": [
@@ -1003,7 +3902,7 @@
    "explanation": "뽀로로는 파란색 옷을 입은 꼬마 펭귄이에요."
   },
   {
-   "id": "q073",
+   "id": "q276",
    "category": "TV 프로그램",
    "question": "애니메이션 '포켓몬스터'에서 지우의 첫 번째 파트너 포켓몬은 무엇일까요?",
    "options": [
@@ -1016,7 +3915,7 @@
    "explanation": "한지우의 첫 파트너 포켓몬은 피카츄예요."
   },
   {
-   "id": "q074",
+   "id": "q277",
    "category": "TV 프로그램",
    "question": "애니메이션 '짱구는 못말려'에서 짱구가 다니는 유치원 이름은 무엇일까요?",
    "options": [
@@ -1029,7 +3928,7 @@
    "explanation": "짱구는 해바라기 유치원을 다녀요."
   },
   {
-   "id": "q075",
+   "id": "q278",
    "category": "TV 프로그램",
    "question": "디즈니 애니메이션 '겨울왕국'에서 엘사의 여동생 이름은 무엇일까요?",
    "options": [
@@ -1042,7 +3941,7 @@
    "explanation": "엘사의 여동생 이름은 안나예요."
   },
   {
-   "id": "q076",
+   "id": "q279",
    "category": "TV 프로그램",
    "question": "넷플릭스 드라마 '지금 우리 학교는'의 원작은 무엇일까요?",
    "options": [
@@ -1055,7 +3954,7 @@
    "explanation": "같은 이름의 인기 웹툰을 드라마로 만든 작품이에요."
   },
   {
-   "id": "q077",
+   "id": "q280",
    "category": "TV 프로그램",
    "question": "예능 프로그램 '무한도전'의 멤버가 아닌 사람은 누구일까요?",
    "options": [
@@ -1068,7 +3967,7 @@
    "explanation": "강호동은 '1박 2일' 등의 예능에 나왔고, 무한도전 멤버가 아니에요."
   },
   {
-   "id": "q078",
+   "id": "q281",
    "category": "TV 프로그램",
    "question": "예능 프로그램 '런닝맨'의 멤버가 아닌 사람은 누구일까요?",
    "options": [
@@ -1081,7 +3980,7 @@
    "explanation": "전지현은 배우로, 런닝맨 멤버가 아니에요."
   },
   {
-   "id": "q079",
+   "id": "q282",
    "category": "TV 프로그램",
    "question": "드라마 '태양의 후예'에서 배우 송중기가 맡은 역할은 무엇일까요?",
    "options": [
@@ -1094,7 +3993,7 @@
    "explanation": "송중기는 특전사 장교 유시진 대위 역으로 출연했어요."
   },
   {
-   "id": "q080",
+   "id": "q283",
    "category": "TV 프로그램",
    "question": "한국 방송사 'KBS'의 영어 약자를 풀면 무엇일까요?",
    "options": [
@@ -1107,7 +4006,124 @@
    "explanation": "KBS는 Korean Broadcasting System의 약자예요."
   },
   {
-   "id": "q081",
+   "id": "q284",
+   "category": "TV 프로그램",
+   "question": "드라마 《오징어 게임》에서 주인공 '성기훈'을 연기한 배우는?",
+   "options": [
+    "공유",
+    "이병헌",
+    "이정재",
+    "박해수"
+   ],
+   "answer": 2,
+   "explanation": "성기훈 역은 배우 이정재가 맡았어요."
+  },
+  {
+   "id": "q285",
+   "category": "TV 프로그램",
+   "question": "애니메이션 《뽀롱뽀롱 뽀로로》에서 뽀로로의 친구 '크롱'은 무슨 동물일까요?",
+   "options": [
+    "펭귄",
+    "악어",
+    "공룡",
+    "여우"
+   ],
+   "answer": 2,
+   "explanation": "크롱은 작은 공룡이에요."
+  },
+  {
+   "id": "q286",
+   "category": "TV 프로그램",
+   "question": "드라마 《대장금》에서 장금 역을 맡은 배우는?",
+   "options": [
+    "고현정",
+    "이영애",
+    "전인화",
+    "김희선"
+   ],
+   "answer": 1,
+   "explanation": "《대장금》의 장금 역은 이영애가 맡았어요."
+  },
+  {
+   "id": "q287",
+   "category": "TV 프로그램",
+   "question": "《해리 포터》에서 해리가 다니는 마법 학교의 이름은?",
+   "options": [
+    "덤블도어",
+    "호그와트",
+    "머글 학교",
+    "아즈카반"
+   ],
+   "answer": 1,
+   "explanation": "해리는 호그와트 마법학교에 다녀요."
+  },
+  {
+   "id": "q288",
+   "category": "TV 프로그램",
+   "question": "드라마 《별에서 온 그대》에서 도민준 역을 맡은 배우는?",
+   "options": [
+    "현빈",
+    "김수현",
+    "이민호",
+    "송중기"
+   ],
+   "answer": 1,
+   "explanation": "도민준 역은 김수현이 맡았어요."
+  },
+  {
+   "id": "q289",
+   "category": "TV 프로그램",
+   "question": "영화 《명량》에서 이순신 장군 역을 맡은 배우는?",
+   "options": [
+    "송강호",
+    "이병헌",
+    "하정우",
+    "최민식"
+   ],
+   "answer": 3,
+   "explanation": "영화 《명량》의 이순신 역은 최민식이 맡았어요."
+  },
+  {
+   "id": "q290",
+   "category": "TV 프로그램",
+   "question": "애니메이션 《도라에몽》에서 도라에몽이 가장 좋아하는 음식은?",
+   "options": [
+    "도라야키",
+    "라면",
+    "떡볶이",
+    "초콜릿"
+   ],
+   "answer": 0,
+   "explanation": "도라에몽은 도라야키를 좋아해요."
+  },
+  {
+   "id": "q291",
+   "category": "TV 프로그램",
+   "question": "드라마 《응답하라 1988》의 배경이 된 서울의 동네 이름은?",
+   "options": [
+    "노량진",
+    "봉천동",
+    "신림동",
+    "쌍문동"
+   ],
+   "answer": 3,
+   "explanation": "《응답하라 1988》은 쌍문동을 배경으로 해요."
+  },
+  {
+   "id": "q292",
+   "category": "TV 프로그램",
+   "question": "드라마 《오징어 게임》에서 참가자들이 입는 운동복의 색은?",
+   "options": [
+    "빨간색",
+    "파란색",
+    "검은색",
+    "연두색"
+   ],
+   "answer": 3,
+   "explanation": "참가자들은 연두색 운동복을 입어요."
+  },
+  {
+   "id": "q293",
    "category": "과학",
    "question": "물의 화학식은 무엇일까요?",
    "options": [
@@ -1120,7 +4136,7 @@
    "explanation": "물 분자는 수소 원자 2개와 산소 원자 1개가 결합한 H2O예요."
   },
   {
-   "id": "q082",
+   "id": "q294",
    "category": "과학",
    "question": "태양계에서 가장 큰 행성은 무엇일까요?",
    "options": [
@@ -1133,7 +4149,7 @@
    "explanation": "목성은 태양계에서 가장 큰 행성으로, 지구보다 지름이 약 11배 커요."
   },
   {
-   "id": "q083",
+   "id": "q295",
    "category": "과학",
    "question": "식물이 광합성으로 만들어 내는 기체는 무엇일까요?",
    "options": [
@@ -1146,7 +4162,7 @@
    "explanation": "식물은 이산화탄소와 물을 이용해 양분과 산소를 만들어요."
   },
   {
-   "id": "q084",
+   "id": "q296",
    "category": "과학",
    "question": "사람 몸에서 가장 큰 기관은 무엇일까요?",
    "options": [
@@ -1159,7 +4175,7 @@
    "explanation": "피부는 몸 전체를 덮고 있는 인체에서 가장 큰 기관이에요."
   },
   {
-   "id": "q085",
+   "id": "q297",
    "category": "과학",
    "question": "사과가 떨어지는 모습에서 만유인력을 떠올렸다고 전해지는 과학자는 누구일까요?",
    "options": [
@@ -1172,7 +4188,7 @@
    "explanation": "아이작 뉴턴이 사과가 떨어지는 것을 보고 만유인력의 법칙을 떠올렸다는 이야기가 전해져요."
   },
   {
-   "id": "q086",
+   "id": "q298",
    "category": "과학",
    "question": "진공에서 빛의 속도는 1초에 약 몇 km일까요?",
    "options": [
@@ -1185,7 +4201,7 @@
    "explanation": "빛은 진공에서 약 299,792km/s로, 1초에 지구를 7바퀴 반 정도 돕니다."
   },
   {
-   "id": "q087",
+   "id": "q299",
    "category": "과학",
    "question": "식물 세포에만 있고 동물 세포에는 없는 것은 무엇일까요?",
    "options": [
@@ -1198,7 +4214,7 @@
    "explanation": "식물 세포에는 단단한 세포벽이 있지만 동물 세포에는 없어요."
   },
   {
-   "id": "q088",
+   "id": "q300",
    "category": "과학",
    "question": "지구 대기에서 가장 많은 비율을 차지하는 기체는 무엇일까요?",
    "options": [
@@ -1211,7 +4227,7 @@
    "explanation": "지구 대기의 약 78%는 질소이고, 산소는 약 21%예요."
   },
   {
-   "id": "q089",
+   "id": "q301",
    "category": "과학",
    "question": "소리가 가장 빠르게 전달되는 매질은 무엇일까요?",
    "options": [
@@ -1224,7 +4240,7 @@
    "explanation": "소리는 기체보다 액체, 고체에서 더 빠르게 전달되고 진공에서는 전달되지 않아요."
   },
   {
-   "id": "q090",
+   "id": "q302",
    "category": "과학",
    "question": "산성 용액의 성질로 옳은 것은 무엇일까요?",
    "options": [
@@ -1237,7 +4253,150 @@
    "explanation": "산성 용액은 푸른 리트머스 종이를 붉게 바꾸고 신맛이 나요."
   },
   {
-   "id": "q091",
+   "id": "q303",
+   "category": "과학",
+   "question": "태양계에서 가장 작은 행성은 무엇일까요?",
+   "options": [
+    "명왕성",
+    "수성",
+    "화성",
+    "금성"
+   ],
+   "answer": 1,
+   "explanation": "명왕성이 왜행성으로 분류된 뒤 수성이 가장 작은 행성이 됐어요."
+  },
+  {
+   "id": "q304",
+   "category": "과학",
+   "question": "1기압에서 물이 끓는 온도는 섭씨 몇 도일까요?",
+   "options": [
+    "50℃",
+    "100℃",
+    "150℃",
+    "200℃"
+   ],
+   "answer": 1,
+   "explanation": "1기압에서 물은 100℃에서 끓어요."
+  },
+  {
+   "id": "q305",
+   "category": "과학",
+   "question": "사람의 정상 체온은 약 섭씨 몇 도일까요?",
+   "options": [
+    "32℃",
+    "36.5℃",
+    "40℃",
+    "42℃"
+   ],
+   "answer": 1,
+   "explanation": "사람의 정상 체온은 약 36.5℃예요."
+  },
+  {
+   "id": "q306",
+   "category": "과학",
+   "question": "지구의 위성(달)은 모두 몇 개일까요?",
+   "options": [
+    "0개",
+    "1개",
+    "2개",
+    "5개"
+   ],
+   "answer": 1,
+   "explanation": "지구에는 달이 1개 있어요."
+  },
+  {
+   "id": "q307",
+   "category": "과학",
+   "question": "낮에 하늘이 파랗게 보이는 까닭은 무엇일까요?",
+   "options": [
+    "공기가 파란색이라서",
+    "바다가 반사돼서",
+    "구름이 파래서",
+    "빛의 산란 때문"
+   ],
+   "answer": 3,
+   "explanation": "햇빛이 공기 입자에 산란되면서 파란빛이 더 퍼져 보여요."
+  },
+  {
+   "id": "q308",
+   "category": "과학",
+   "question": "소리가 전달되지 않는 곳은 어디일까요?",
+   "options": [
+    "철",
+    "물",
+    "공기",
+    "진공"
+   ],
+   "answer": 3,
+   "explanation": "진공에는 소리를 전달할 매질이 없어요."
+  },
+  {
+   "id": "q309",
+   "category": "과학",
+   "question": "피를 온몸으로 보내는 펌프 역할을 하는 인체 기관은?",
+   "options": [
+    "심장",
+    "폐",
+    "간",
+    "위"
+   ],
+   "answer": 0,
+   "explanation": "심장이 피를 온몸으로 보내요."
+  },
+  {
+   "id": "q310",
+   "category": "과학",
+   "question": "식물이 뿌리에서 물을 빨아들여 잎으로 올려 보내는 관은?",
+   "options": [
+    "체관",
+    "기관",
+    "혈관",
+    "물관"
+   ],
+   "answer": 3,
+   "explanation": "뿌리에서 올라가는 물은 물관, 잎에서 만든 양분은 체관으로 이동해요."
+  },
+  {
+   "id": "q311",
+   "category": "과학",
+   "question": "지구의 나이는 약 몇 살일까요?",
+   "options": [
+    "46억 년",
+    "4,600만 년",
+    "460만 년",
+    "46만 년"
+   ],
+   "answer": 0,
+   "explanation": "지구의 나이는 약 46억 년이에요."
+  },
+  {
+   "id": "q312",
+   "category": "과학",
+   "question": "다음 중 화석 연료가 아닌 것은?",
+   "options": [
+    "석탄",
+    "석유",
+    "천연가스",
+    "태양광"
+   ],
+   "answer": 3,
+   "explanation": "태양광은 재생 에너지예요."
+  },
+  {
+   "id": "q313",
+   "category": "과학",
+   "question": "자석의 같은 극끼리 가까이 하면 어떻게 될까요?",
+   "options": [
+    "아무 일도 없다",
+    "붙어서 떨어진다",
+    "서로 끌어당긴다",
+    "서로 밀어낸다"
+   ],
+   "answer": 3,
+   "explanation": "자석은 같은 극끼리 밀어내고 다른 극끼리 끌어당겨요."
+  },
+  {
+   "id": "q314",
    "category": "지리",
    "question": "세계에서 가장 높은 산은 무엇일까요?",
    "options": [
@@ -1250,7 +4409,7 @@
    "explanation": "히말라야산맥에 있는 에베레스트산은 높이가 약 8,849m로 세계 최고봉이에요."
   },
   {
-   "id": "q092",
+   "id": "q315",
    "category": "지리",
    "question": "세계에서 가장 긴 강은 무엇일까요?",
    "options": [
@@ -1263,7 +4422,7 @@
    "explanation": "나일강은 아프리카를 남북으로 가로질러 약 6,650km를 흐르는 세계에서 가장 긴 강이에요."
   },
   {
-   "id": "q093",
+   "id": "q316",
    "category": "지리",
    "question": "우리나라에서 가장 큰 섬은 어디일까요?",
    "options": [
@@ -1276,7 +4435,7 @@
    "explanation": "제주도는 우리나라에서 가장 큰 섬이에요."
   },
   {
-   "id": "q094",
+   "id": "q317",
    "category": "지리",
    "question": "우리나라 영토에서 가장 남쪽에 있는 섬은 어디일까요?",
    "options": [
@@ -1289,7 +4448,7 @@
    "explanation": "마라도는 제주도 아래에 있는 우리나라 최남단의 섬이에요."
   },
   {
-   "id": "q095",
+   "id": "q318",
    "category": "지리",
    "question": "남한에서 가장 긴 강은 무엇일까요?",
    "options": [
@@ -1302,7 +4461,7 @@
    "explanation": "낙동강은 약 510km로 남한에서 가장 긴 강이에요."
   },
   {
-   "id": "q096",
+   "id": "q319",
    "category": "지리",
    "question": "충청북도의 도청이 있는 도시는 어디일까요?",
    "options": [
@@ -1315,7 +4474,7 @@
    "explanation": "충청북도청은 청주시에 있어요."
   },
   {
-   "id": "q097",
+   "id": "q320",
    "category": "지리",
    "question": "청주를 가로질러 금강으로 흘러드는 강은 무엇일까요?",
    "options": [
@@ -1328,7 +4487,7 @@
    "explanation": "미호강(미호천)은 청주를 지나 금강으로 흘러들어요."
   },
   {
-   "id": "q098",
+   "id": "q321",
    "category": "지리",
    "question": "브라질은 어느 대륙에 있을까요?",
    "options": [
@@ -1341,7 +4500,7 @@
    "explanation": "브라질은 남아메리카에서 가장 넓은 나라예요."
   },
   {
-   "id": "q099",
+   "id": "q322",
    "category": "지리",
    "question": "세계에서 가장 작은 나라는 어디일까요?",
    "options": [
@@ -1354,7 +4513,7 @@
    "explanation": "바티칸 시국은 면적이 약 0.44km²로 세계에서 가장 작은 나라예요."
   },
   {
-   "id": "q100",
+   "id": "q323",
    "category": "지리",
    "question": "세계에서 가장 큰 호수는 무엇일까요?",
    "options": [
@@ -1367,7 +4526,124 @@
    "explanation": "카스피해는 바다처럼 보이지만 세계에서 가장 넓은 호수예요."
   },
   {
-   "id": "q101",
+   "id": "q324",
+   "category": "지리",
+   "question": "우리나라에서 두 번째로 큰 섬은 어디일까요?",
+   "options": [
+    "울릉도",
+    "거제도",
+    "강화도",
+    "제주도"
+   ],
+   "answer": 1,
+   "explanation": "가장 큰 섬은 제주도, 두 번째는 거제도예요."
+  },
+  {
+   "id": "q325",
+   "category": "지리",
+   "question": "세계에서 가장 넓은 대륙은 어디일까요?",
+   "options": [
+    "남아메리카",
+    "유럽",
+    "아프리카",
+    "아시아"
+   ],
+   "answer": 3,
+   "explanation": "아시아가 면적이 가장 넓은 대륙이에요."
+  },
+  {
+   "id": "q326",
+   "category": "지리",
+   "question": "나라 이름이 '적도'에서 유래한 남아메리카의 나라는?",
+   "options": [
+    "페루",
+    "브라질",
+    "에콰도르",
+    "콜롬비아"
+   ],
+   "answer": 2,
+   "explanation": "에콰도르는 적도를 뜻하는 이름이에요."
+  },
+  {
+   "id": "q327",
+   "category": "지리",
+   "question": "세계에서 가장 넓은 사하라 사막이 있는 대륙은?",
+   "options": [
+    "오세아니아",
+    "아프리카",
+    "남아메리카",
+    "유럽"
+   ],
+   "answer": 1,
+   "explanation": "사하라 사막은 아프리카에 있어요."
+  },
+  {
+   "id": "q328",
+   "category": "지리",
+   "question": "미국의 수도는 어디일까요?",
+   "options": [
+    "시카고",
+    "워싱턴 D.C.",
+    "로스앤젤레스",
+    "뉴욕"
+   ],
+   "answer": 1,
+   "explanation": "미국의 수도는 워싱턴 D.C.예요."
+  },
+  {
+   "id": "q329",
+   "category": "지리",
+   "question": "일본의 수도는 어디일까요?",
+   "options": [
+    "오사카",
+    "도쿄",
+    "교토",
+    "삿포로"
+   ],
+   "answer": 1,
+   "explanation": "일본의 수도는 도쿄예요."
+  },
+  {
+   "id": "q330",
+   "category": "지리",
+   "question": "중국의 수도는 어디일까요?",
+   "options": [
+    "베이징",
+    "상하이",
+    "광저우",
+    "선전"
+   ],
+   "answer": 0,
+   "explanation": "중국의 수도는 베이징이에요."
+  },
+  {
+   "id": "q331",
+   "category": "지리",
+   "question": "세계에서 가장 긴 산맥은 무엇일까요?",
+   "options": [
+    "히말라야산맥",
+    "알프스산맥",
+    "안데스산맥",
+    "로키산맥"
+   ],
+   "answer": 2,
+   "explanation": "남아메리카의 안데스산맥이 세계에서 가장 길어요."
+  },
+  {
+   "id": "q332",
+   "category": "지리",
+   "question": "다음 중 바다(대양)가 아닌 것은?",
+   "options": [
+    "북극해",
+    "남극해",
+    "인도양",
+    "지중해"
+   ],
+   "answer": 3,
+   "explanation": "지중해는 대양이 아니라 바다(지중해)예요."
+  },
+  {
+   "id": "q333",
    "category": "음식",
    "question": "김치를 담글 때 주로 쓰는 채소는 무엇일까요?",
    "options": [
@@ -1380,7 +4656,7 @@
    "explanation": "소금에 절인 배추에 고춧가루 양념을 버무려 김치를 담가요."
   },
   {
-   "id": "q102",
+   "id": "q334",
    "category": "음식",
    "question": "된장과 간장을 만드는 주재료는 무엇일까요?",
    "options": [
@@ -1393,7 +4669,7 @@
    "explanation": "삶은 콩으로 메주를 만들어 된장과 간장을 담가요."
   },
   {
-   "id": "q103",
+   "id": "q335",
    "category": "음식",
    "question": "이탈리아 나폴리에서 유래한, 도우 위에 토마토소스와 치즈를 올려 구운 음식은 무엇일까요?",
    "options": [
@@ -1406,7 +4682,7 @@
    "explanation": "나폴리는 피자의 고향으로 유명해요."
   },
   {
-   "id": "q104",
+   "id": "q336",
    "category": "음식",
    "question": "초밥이 유래한 나라는 어디일까요?",
    "options": [
@@ -1419,7 +4695,7 @@
    "explanation": "초밥은 일본에서 시작된 음식이에요."
   },
   {
-   "id": "q105",
+   "id": "q337",
    "category": "음식",
    "question": "'탕수육'의 원형이 된 요리는 어느 나라에서 유래했을까요?",
    "options": [
@@ -1432,7 +4708,7 @@
    "explanation": "중국의 탕추러우(糖醋肉)가 한국식 중식으로 자리 잡은 요리예요."
   },
   {
-   "id": "q106",
+   "id": "q338",
    "category": "음식",
    "question": "커피나무가 처음 자란 곳으로 알려진 나라는 어디일까요?",
    "options": [
@@ -1445,7 +4721,7 @@
    "explanation": "커피의 원산지는 아프리카 에티오피아로 알려져 있어요. 브라질은 오늘날 최대 생산국이에요."
   },
   {
-   "id": "q107",
+   "id": "q339",
    "category": "음식",
    "question": "초콜릿의 원료가 되는 열매는 무엇일까요?",
    "options": [
@@ -1458,7 +4734,7 @@
    "explanation": "카카오 열매에서 얻은 코코아로 초콜릿을 만들어요."
   },
   {
-   "id": "q108",
+   "id": "q340",
    "category": "음식",
    "question": "고추의 매운맛을 내는 성분은 무엇일까요?",
    "options": [
@@ -1471,7 +4747,7 @@
    "explanation": "고추의 매운맛은 캡사이신이라는 성분 때문이에요."
   },
   {
-   "id": "q109",
+   "id": "q341",
    "category": "음식",
    "question": "식혜를 만들 때 단맛을 내는 데 쓰는 재료는 무엇일까요?",
    "options": [
@@ -1484,7 +4760,7 @@
    "explanation": "엿기름에 밥을 삭혀 단맛을 내는 전통 음료가 식혜예요."
   },
   {
-   "id": "q110",
+   "id": "q342",
    "category": "음식",
    "question": "파스타의 주재료는 무엇일까요?",
    "options": [
@@ -1497,7 +4773,111 @@
    "explanation": "듀럼밀가루를 반죽해 만든 것이 파스타예요."
   },
   {
-   "id": "q111",
+   "id": "q343",
+   "category": "음식",
+   "question": "인도에서 유래한, 향신료와 쌀로 만든 밥 요리는?",
+   "options": [
+    "리조또",
+    "파에야",
+    "비리야니",
+    "리소토"
+   ],
+   "answer": 2,
+   "explanation": "비리야니는 인도식 향신료 밥이에요."
+  },
+  {
+   "id": "q344",
+   "category": "음식",
+   "question": "중국 베이징의 대표 요리로, 오리고기를 구워 얇은 피에 싸 먹는 음식은?",
+   "options": [
+    "딤섬",
+    "베이징덕",
+    "마파두부",
+    "훠궈"
+   ],
+   "answer": 1,
+   "explanation": "오리고기를 구워 얇은 피에 싸 먹는 베이징 대표 요리예요."
+  },
+  {
+   "id": "q345",
+   "category": "음식",
+   "question": "동지에 주로 먹는, 팥과 떡을 넣고 쑨 죽은 무엇일까요?",
+   "options": [
+    "전복죽",
+    "팥죽",
+    "호박죽",
+    "잣죽"
+   ],
+   "answer": 1,
+   "explanation": "동지에는 팥과 떡을 넣은 팥죽을 먹곤 해요."
+  },
+  {
+   "id": "q346",
+   "category": "음식",
+   "question": "멕시코 요리로, 옥수수 토르티야에 고기와 채소를 넣고 접어 먹는 음식은?",
+   "options": [
+    "훠궈",
+    "피자",
+    "타코",
+    "카레"
+   ],
+   "answer": 2,
+   "explanation": "타코는 멕시코의 대표 길거리 음식이에요."
+  },
+  {
+   "id": "q347",
+   "category": "음식",
+   "question": "에스프레소에 우유를 넣어 만든 커피는 무엇일까요?",
+   "options": [
+    "콜드브루",
+    "아메리카노",
+    "카페라떼",
+    "에스프레소 솔로"
+   ],
+   "answer": 2,
+   "explanation": "에스프레소에 우유를 넣으면 카페라떼예요."
+  },
+  {
+   "id": "q348",
+   "category": "음식",
+   "question": "함흥식 냉면으로 알려진, 고추장 양념이 어우러진 냉면은?",
+   "options": [
+    "진주냉면",
+    "함흥냉면",
+    "평양냉면",
+    "칼국수"
+   ],
+   "answer": 1,
+   "explanation": "함흥냉면은 매콤한 양념이 특징이에요."
+  },
+  {
+   "id": "q349",
+   "category": "음식",
+   "question": "프랑스의 대표 해산물 요리로, 생선과 조개를 넣고 끓인 수프는?",
+   "options": [
+    "부야베스",
+    "라면",
+    "양송이수프",
+    "크림수프"
+   ],
+   "answer": 0,
+   "explanation": "부야베스는 프랑스 마르세유의 생선 수프예요."
+  },
+  {
+   "id": "q350",
+   "category": "음식",
+   "question": "영국에서 유래한, 생선튀김과 감자튀김을 함께 먹는 음식은?",
+   "options": [
+    "피시 앤 치즈",
+    "피시 버거",
+    "피시 앤 칩스",
+    "치킨 앤 칩스"
+   ],
+   "answer": 2,
+   "explanation": "피시 앤 칩스는 영국의 대표 음식이에요."
+  },
+  {
+   "id": "q351",
    "category": "넌센스",
    "question": "세상에서 가장 뜨거운 과일은 무엇일까요?",
    "options": [
@@ -1510,7 +4890,7 @@
    "explanation": "'천 도(1,000도) 복숭아'라서 가장 뜨겁대요! 😆"
   },
   {
-   "id": "q112",
+   "id": "q352",
    "category": "넌센스",
    "question": "세상에서 가장 무서운 새는 무엇일까요?",
    "options": [
@@ -1523,7 +4903,7 @@
    "explanation": "'독'이 들어 있는 수리(새)라서 무서워요! 🦅"
   },
   {
-   "id": "q113",
+   "id": "q353",
    "category": "넌센스",
    "question": "세상에서 가장 빠른 개는 무엇일까요?",
    "options": [
@@ -1536,7 +4916,7 @@
    "explanation": "하늘을 번쩍 가르는 '번개'에 개가 들어 있죠! ⚡"
   },
   {
-   "id": "q114",
+   "id": "q354",
    "category": "넌센스",
    "question": "왕이 넘어지면 무엇이 될까요?",
    "options": [
@@ -1549,7 +4929,7 @@
    "explanation": "King(왕) + 쾅! 넘어지는 소리를 합치면 킹콩이 돼요."
   },
   {
-   "id": "q115",
+   "id": "q355",
    "category": "넌센스",
    "question": "세상에서 가장 빠른 닭은 무엇일까요?",
    "options": [
@@ -1562,7 +4942,7 @@
    "explanation": "'후다닥' 빠르게 달리는 모습에 닭을 붙였어요."
   },
   {
-   "id": "q116",
+   "id": "q356",
    "category": "넌센스",
    "question": "세상에서 가장 빠른 새는 무엇일까요?",
    "options": [
@@ -1575,7 +4955,7 @@
    "explanation": "'눈 깜짝할 사이'의 '새'를 새(조류)로 읽은 말장난이에요."
   },
   {
-   "id": "q117",
+   "id": "q357",
    "category": "넌센스",
    "question": "진짜 새의 이름은 무엇일까요?",
    "options": [
@@ -1588,7 +4968,7 @@
    "explanation": "'참-'에는 진짜라는 뜻이 들어 있어요."
   },
   {
-   "id": "q118",
+   "id": "q358",
    "category": "넌센스",
    "question": "물은 물인데 사람들이 가장 무서워하는 물은 무엇일까요?",
    "options": [
@@ -1601,7 +4981,7 @@
    "explanation": "마시는 물이 아니라 괴상하게 생긴 '괴물'이에요."
   },
   {
-   "id": "q119",
+   "id": "q359",
    "category": "넌센스",
    "question": "세상에서 가장 무서운 전화는 무엇일까요?",
    "options": [
@@ -1614,7 +4994,7 @@
    "explanation": "'무서운 전화'를 줄이면 무선전화가 돼요."
   },
   {
-   "id": "q120",
+   "id": "q360",
    "category": "넌센스",
    "question": "병아리가 가장 잘 먹는 약은 무엇일까요?",
    "options": [
@@ -1627,7 +5007,111 @@
    "explanation": "병아리 울음소리 '삐약'이 약 이름처럼 들려요!"
   },
   {
-   "id": "q121",
+   "id": "q361",
+   "category": "넌센스",
+   "question": "바나나가 웃으면 뭐라고 할까요?",
+   "options": [
+    "바나나맛",
+    "바나나킥",
+    "바나나우유",
+    "바나나잼"
+   ],
+   "answer": 1,
+   "explanation": "바나나 + 하하 → 바나나킥!"
+  },
+  {
+   "id": "q362",
+   "category": "넌센스",
+   "question": "잉어가 죽으면 무엇이 될까요?",
+   "options": [
+    "회",
+    "잉어빵",
+    "붕어빵",
+    "어묵"
+   ],
+   "answer": 2,
+   "explanation": "잉어가 죽으면 붕어빵(빵)이 된다는 아재개그예요."
+  },
+  {
+   "id": "q363",
+   "category": "넌센스",
+   "question": "코끼리를 냉장고에 넣으려면 어떻게 해야 할까요?",
+   "options": [
+    "코끼리가 스스로 들어간다",
+    "냉장고를 키운다",
+    "코끼리를 자른다",
+    "냉장고 문을 열고 넣는다"
+   ],
+   "answer": 3,
+   "explanation": "일단 냉장고 문을 열면 돼요!"
+  },
+  {
+   "id": "q364",
+   "category": "넌센스",
+   "question": "세상에서 가장 부유한 산은 어디일까요?",
+   "options": [
+    "금산",
+    "보석산",
+    "은산",
+    "백두산"
+   ],
+   "answer": 0,
+   "explanation": "금(金)이 있는 산이라니, 부자 산이네요!"
+  },
+  {
+   "id": "q365",
+   "category": "넌센스",
+   "question": "세상에서 가장 뜨거운 바다는 어디일까요?",
+   "options": [
+    "황해",
+    "동해",
+    "불바다",
+    "남해"
+   ],
+   "answer": 2,
+   "explanation": "불바다! 말 그대로 뜨거운 바다예요."
+  },
+  {
+   "id": "q366",
+   "category": "넌센스",
+   "question": "1년 중 가장 짧은 달은 몇 월일까요?",
+   "options": [
+    "1월",
+    "2월",
+    "3월",
+    "12월"
+   ],
+   "answer": 1,
+   "explanation": "2월은 28일(윤년 29일)로 가장 짧아요."
+  },
+  {
+   "id": "q367",
+   "category": "넌센스",
+   "question": "'사흘'은 며칠일까요?",
+   "options": [
+    "2일",
+    "3일",
+    "4일",
+    "5일"
+   ],
+   "answer": 1,
+   "explanation": "사흘은 3일, 나흘은 4일이에요."
+  },
+  {
+   "id": "q368",
+   "category": "넌센스",
+   "question": "세상에서 가장 큰 '김'은 무엇일까요?",
+   "options": [
+    "미역",
+    "왕김",
+    "파래",
+    "다시마"
+   ],
+   "answer": 1,
+   "explanation": "'김'이 크면 왕김! 하고 읽어 보세요."
+  },
+  {
+   "id": "q369",
    "category": "세대 차이 번역소",
    "question": "1990년대에 삐삐(무선호출기)로 '486'을 보내면 무슨 뜻이었을까요?",
    "options": [
@@ -1640,7 +5124,7 @@
    "explanation": "삐삐 숫자 486은 '사랑해'라는 뜻으로 자주 쓰였어요."
   },
   {
-   "id": "q122",
+   "id": "q370",
    "category": "세대 차이 번역소",
    "question": "요즘 10대가 '부지런하고 알찬 삶'을 이르는 말로 쓰는 신조어는?",
    "options": [
@@ -1653,7 +5137,7 @@
    "explanation": "'갓생'은 '갓(God)+인생'이라는 뜻으로, 부지런하고 모범적인 삶을 가리켜요."
   },
   {
-   "id": "q123",
+   "id": "q371",
    "category": "세대 차이 번역소",
    "question": "'중꺾마'의 뜻은 무엇일까요?",
    "options": [
@@ -1666,7 +5150,7 @@
    "explanation": "'중요한 건 꺾이지 않는 마음'의 줄임말이에요."
   },
   {
-   "id": "q124",
+   "id": "q372",
    "category": "세대 차이 번역소",
    "question": "'얼죽아'는 무슨 뜻일까요?",
    "options": [
@@ -1679,7 +5163,7 @@
    "explanation": "추워도 따뜻한 음료 대신 아이스 아메리카노를 고집하는 사람을 가리켜요."
   },
   {
-   "id": "q125",
+   "id": "q373",
    "category": "세대 차이 번역소",
    "question": "요즘 자주 쓰는 '소확행'의 뜻은?",
    "options": [
@@ -1692,7 +5176,7 @@
    "explanation": "'소확행'은 '소소하지만 확실한 행복'의 줄임말이에요."
   },
   {
-   "id": "q126",
+   "id": "q374",
    "category": "세대 차이 번역소",
    "question": "10대들이 '인싸'라고 하면 어떤 사람일까요?",
    "options": [
@@ -1705,7 +5189,7 @@
    "explanation": "'인싸'는 인사이더(insider)의 줄임말이에요."
   },
   {
-   "id": "q127",
+   "id": "q375",
    "category": "세대 차이 번역소",
    "question": "'할많하않'은 어떤 뜻일까요?",
    "options": [
@@ -1718,7 +5202,7 @@
    "explanation": "'할 말은 많지만 하지 않는다'의 줄임말이에요."
   },
   {
-   "id": "q128",
+   "id": "q376",
    "category": "세대 차이 번역소",
    "question": "친구가 'TMI'라고 할 때 보통 무슨 뜻일까요?",
    "options": [
@@ -1731,7 +5215,7 @@
    "explanation": "Too Much Information의 줄임말로, 굳이 필요 없는 쓸데없는 정보를 뜻해요."
   },
   {
-   "id": "q129",
+   "id": "q377",
    "category": "세대 차이 번역소",
    "question": "'플렉스'는 어떤 행동을 가리킬까요?",
    "options": [
@@ -1744,7 +5228,7 @@
    "explanation": "'플렉스(flex)'는 남에게 자랑하려고 돈을 크게 쓰는 과시 소비를 뜻해요."
   },
   {
-   "id": "q130",
+   "id": "q378",
    "category": "세대 차이 번역소",
    "question": "1990년대에 컴퓨터로 대화하고 정보를 나누던 서비스는?",
    "options": [
@@ -1757,7 +5241,85 @@
    "explanation": "1990년대에는 전화선에 모뎀을 연결한 'PC통신'으로 대화방과 자료실을 이용했어요."
   },
   {
-   "id": "q131",
+   "id": "q379",
+   "category": "세대 차이 번역소",
+   "question": "'레게 노'는 무슨 뜻의 신조어일까요?",
+   "options": [
+    "레게 음악",
+    "노래방",
+    "레전드(전설급)",
+    "빨간 노트"
+   ],
+   "answer": 2,
+   "explanation": "초성 'ㄹㅈㄷ'를 읽은 말로 '레전드'라는 뜻이에요."
+  },
+  {
+   "id": "q380",
+   "category": "세대 차이 번역소",
+   "question": "'킹받다'는 무슨 뜻일까요?",
+   "options": [
+    "화가 나다",
+    "감기에 걸리다",
+    "기분이 좋다",
+    "왕이 되다"
+   ],
+   "answer": 0,
+   "explanation": "'열받다'를 더 세게 이르는 말이에요."
+  },
+  {
+   "id": "q381",
+   "category": "세대 차이 번역소",
+   "question": "'현타'는 어떤 순간을 가리킬까요?",
+   "options": [
+    "현금 결제 타임",
+    "현실 자각 타임",
+    "현장 타격",
+    "현재 시간"
+   ],
+   "answer": 1,
+   "explanation": "'현실 자각 타임'의 줄임말이에요."
+  },
+  {
+   "id": "q382",
+   "category": "세대 차이 번역소",
+   "question": "1990년대에 '은따'는 어떤 뜻이었을까요?",
+   "options": [
+    "은근히 따돌림",
+    "은색 줄",
+    "은행을 따기",
+    "은퇴를 따기"
+   ],
+   "answer": 0,
+   "explanation": "드러나지 않게 '은근히 따돌림'한다는 뜻이었어요."
+  },
+  {
+   "id": "q383",
+   "category": "세대 차이 번역소",
+   "question": "'어쩔티비'는 무슨 뜻의 신조어일까요?",
+   "options": [
+    "TV를 어디서 사는지 묻는 말",
+    "'어쩌라고'를 재미있게 비튼 말",
+    "TV를 사겠다는 말",
+    "어쩔 수 없다는 말"
+   ],
+   "answer": 1,
+   "explanation": "'어쩌라고' 대신 장난스럽게 쓰는 말이에요."
+  },
+  {
+   "id": "q384",
+   "category": "세대 차이 번역소",
+   "question": "'너 T야?'라는 요즘 유행어의 뜻은?",
+   "options": [
+    "시간이 없다는 뜻",
+    "차를 타자는 뜻",
+    "티셔츠를 사자는 뜻",
+    "공감·감정을 잘 이해하지 못한다는 뜻"
+   ],
+   "answer": 3,
+   "explanation": "MBTI의 T(사고형)처럼 공감을 잘 못 한다는 뜻으로 쓰여요."
+  },
+  {
+   "id": "q385",
    "category": "청주 로컬",
    "question": "청주 상당산성은 조선시대 어느 왕 때 성을 돌로 다시 쌓았을까요?",
    "options": [
@@ -1770,7 +5332,7 @@
    "explanation": "상당산성은 1716년(숙종 42년)에 돌성으로 다시 쌓았어요."
   },
   {
-   "id": "q132",
+   "id": "q386",
    "category": "청주 로컬",
    "question": "오늘날 상당산성 성벽의 전체 둘레는 약 어느 정도일까요?",
    "options": [
@@ -1783,7 +5345,7 @@
    "explanation": "상당산성의 전체 둘레는 약 4.2km예요."
   },
   {
-   "id": "q133",
+   "id": "q387",
    "category": "청주 로컬",
    "question": "'육거리시장'이라는 이름은 어디서 유래했을까요?",
    "options": [
@@ -1796,7 +5358,7 @@
    "explanation": "조선 후기에 6개 거리가 교차하는 곳에 시장이 자연스럽게 형성되면서 '육거리시장'이 되었어요."
   },
   {
-   "id": "q134",
+   "id": "q388",
    "category": "청주 로컬",
    "question": "청남대는 충청북도 청주시 어느 지역에 있을까요?",
    "options": [
@@ -1809,7 +5371,7 @@
    "explanation": "청남대는 대청호반이 내려다보이는 청주시 상당구 문의면에 있어요."
   },
   {
-   "id": "q135",
+   "id": "q389",
    "category": "청주 로컬",
    "question": "청남대가 일반 국민에게 활짝 개방된 해는 언제일까요?",
    "options": [
@@ -1822,7 +5384,7 @@
    "explanation": "1983년 대통령 별장으로 지은 청남대는 2003년 4월 18일 국민에게 개방되었어요."
   },
   {
-   "id": "q136",
+   "id": "q390",
    "category": "청주 로컬",
    "question": "청주를 남북으로 가로지르는 무심천이 마지막에 합류하는 강은?",
    "options": [
@@ -1835,7 +5397,7 @@
    "explanation": "무심천은 금강의 제1지류인 미호강으로 흘러 들어가요."
   },
   {
-   "id": "q137",
+   "id": "q391",
    "category": "청주 로컬",
    "question": "'성안길'이라는 이름의 뜻은?",
    "options": [
@@ -1848,7 +5410,7 @@
    "explanation": "청주읍성의 남문과 북문을 잇던 안쪽 큰길에서 유래했어요."
   },
   {
-   "id": "q138",
+   "id": "q392",
    "category": "청주 로컬",
    "question": "충북대학교가 처음 문을 연 해는?",
    "options": [
@@ -1861,7 +5423,7 @@
    "explanation": "충북대학교의 출발은 1951년 도립청주초급농과대학이에요."
   },
   {
-   "id": "q139",
+   "id": "q393",
    "category": "청주 로컬",
    "question": "분평동이 속해 있는 청주시의 행정구는?",
    "options": [
@@ -1874,7 +5436,7 @@
    "explanation": "통합 청주시의 4개 구 가운데 분평동은 서원구에 속해요."
   },
   {
-   "id": "q140",
+   "id": "q394",
    "category": "청주 로컬",
    "question": "통합 청주시가 출범한 뒤 운영 중인 일반구는 모두 몇 개일까요?",
    "options": [
@@ -1887,7 +5449,72 @@
    "explanation": "2014년 7월 1일 통합 청주시 출범과 함께 상당·서원·흥덕·청원 4개 구가 운영되고 있어요."
   },
   {
-   "id": "q141",
+   "id": "q395",
+   "category": "청주 로컬",
+   "question": "청주에서 열리는 세계적인 공예 축제의 이름은?",
+   "options": [
+    "청주한지축제",
+    "청주공예비엔날레",
+    "충북박람회",
+    "청주예술제"
+   ],
+   "answer": 1,
+   "explanation": "청주공예비엔날레는 청주를 대표하는 국제 공예 행사예요."
+  },
+  {
+   "id": "q396",
+   "category": "청주 로컬",
+   "question": "유네스코 세계기록유산 '직지심체요절'을 금속활자로 인쇄한 절은?",
+   "options": [
+    "부석사",
+    "해인사",
+    "법주사",
+    "흥덕사"
+   ],
+   "answer": 3,
+   "explanation": "직지는 청주 흥덕사에서 금속활자로 인쇄했어요."
+  },
+  {
+   "id": "q397",
+   "category": "청주 로컬",
+   "question": "'직지심체요절'이 인쇄된 해는 언제일까요?",
+   "options": [
+    "1177년",
+    "1377년",
+    "1577년",
+    "1777년"
+   ],
+   "answer": 1,
+   "explanation": "직지는 1377년에 인쇄된 것으로 알려져 있어요."
+  },
+  {
+   "id": "q398",
+   "category": "청주 로컬",
+   "question": "청주시 명암동에 동물원·식물원이 있는 시민 휴식 공간은?",
+   "options": [
+    "청주타워",
+    "충주랜드",
+    "청주랜드",
+    "청남랜드"
+   ],
+   "answer": 2,
+   "explanation": "청주랜드에는 동물원과 식물원이 함께 있어요."
+  },
+  {
+   "id": "q399",
+   "category": "청주 로컬",
+   "question": "상당산성과 함께 이름이 비슷한, 상당구에 있는 산은?",
+   "options": [
+    "속리산",
+    "상당산",
+    "계룡산",
+    "월악산"
+   ],
+   "answer": 1,
+   "explanation": "상당산성은 상당산 자락에 쌓은 성이에요."
+  },
+  {
+   "id": "q400",
    "category": "동짓날",
    "question": "동짓날 가게가 있는 1층 건물 이름은?",
    "options": [
@@ -1900,7 +5527,7 @@
    "explanation": "주소는 1순환로 1109, 호인리더스빌딩 1층이에요."
   },
   {
-   "id": "q142",
+   "id": "q401",
    "category": "동짓날",
    "question": "동짓날은 어디 '맞은편'에 있을까요?",
    "options": [
@@ -1913,7 +5540,7 @@
    "explanation": "전자랜드 맞은편, 다이소 옆에 있어요."
   },
   {
-   "id": "q143",
+   "id": "q402",
    "category": "동짓날",
    "question": "동짓날의 평일 영업시간은?",
    "options": [
@@ -1926,7 +5553,7 @@
    "explanation": "평일은 10:00~21:00에 문을 열어요."
   },
   {
-   "id": "q144",
+   "id": "q403",
    "category": "동짓날",
    "question": "동짓날의 주말 영업시간은?",
    "options": [
@@ -1939,7 +5566,7 @@
    "explanation": "주말은 10:00~22:00까지 운영하는 연중무휴 가게예요."
   },
   {
-   "id": "q145",
+   "id": "q404",
    "category": "동짓날",
    "question": "동짓날의 전화번호는?",
    "options": [
@@ -1952,7 +5579,7 @@
    "explanation": "동짓날 전화번호는 043-297-9011이에요."
   },
   {
-   "id": "q146",
+   "id": "q405",
    "category": "동짓날",
    "question": "동짓날에 차를 가져가면 주차는 어떻게 할까요?",
    "options": [
@@ -1965,7 +5592,7 @@
    "explanation": "건물 뒤편 지하 주차장을 무료로 이용할 수 있어요."
   },
   {
-   "id": "q147",
+   "id": "q406",
    "category": "동짓날",
    "question": "동짓날에서 만나 볼 수 있는 팥빵은 모두 몇 종류일까요?",
    "options": [
@@ -1978,7 +5605,7 @@
    "explanation": "팥빵만 8종으로, 개별 케이스에 포장해 드려요."
   },
   {
-   "id": "q148",
+   "id": "q407",
    "category": "동짓날",
    "question": "동짓날 팥빵의 포장 방식은?",
    "options": [
@@ -1991,7 +5618,7 @@
    "explanation": "팥빵은 하나하나 개별 케이스에 포장해 드려요."
   },
   {
-   "id": "q149",
+   "id": "q408",
    "category": "동짓날",
    "question": "동짓날에서 양갱은 어떻게 담아 주나요?",
    "options": [
@@ -2004,7 +5631,7 @@
    "explanation": "양갱은 케이스에 담아 드려요."
   },
   {
-   "id": "q150",
+   "id": "q409",
    "category": "동짓날",
    "question": "동짓날 팥소의 특징은?",
    "options": [
@@ -2017,7 +5644,46 @@
    "explanation": "동짓날은 직접 끓여내는 수제 팥소로 팥빵을 만들어요."
   },
   {
-   "id": "q151",
+   "id": "q410",
+   "category": "동짓날",
+   "question": "동짓날 팥소를 끓이는 데 들이는 시간은?",
+   "options": [
+    "30분",
+    "2시간",
+    "6시간",
+    "24시간"
+   ],
+   "answer": 2,
+   "explanation": "6시간 정성껏 쑤어낸 수제 팥소를 써요."
+  },
+  {
+   "id": "q411",
+   "category": "동짓날",
+   "question": "동짓날에서 팥빵과 함께 사계절 내내 판매하는 시원한 디저트는?",
+   "options": [
+    "아이스크림",
+    "수정과",
+    "수제 팥빙수",
+    "슬러시"
+   ],
+   "answer": 2,
+   "explanation": "사계절 수제 팥빙수도 판매해요."
+  },
+  {
+   "id": "q412",
+   "category": "동짓날",
+   "question": "동짓날의 휴무일 방식은 어떻게 될까요?",
+   "options": [
+    "연중무휴",
+    "매주 월요일 휴무",
+    "명절에만 영업",
+    "주말만 영업"
+   ],
+   "answer": 0,
+   "explanation": "동짓날은 연중무휴로 문을 열어요."
+  },
+  {
+   "id": "q413",
    "category": "가짜 찾기",
    "question": "다음 중 실제로 없는 김치 종류는?",
    "options": [
@@ -2030,7 +5696,7 @@
    "explanation": "배추김치·총각김치·백김치는 모두 실제 김치예요. 아이스크림김치는 없어요!"
   },
   {
-   "id": "q152",
+   "id": "q414",
    "category": "가짜 찾기",
    "question": "다음 중 실제로 없는 라면은?",
    "options": [
@@ -2043,7 +5709,7 @@
    "explanation": "신라면·진라면·너구리는 모두 실제 라면이에요."
   },
   {
-   "id": "q153",
+   "id": "q415",
    "category": "가짜 찾기",
    "question": "다음 중 충청북도에 없는 시·군은?",
    "options": [
@@ -2056,7 +5722,7 @@
    "explanation": "충북에는 3개 시(청주·충주·제천)와 8개 군이 있어요. 속리군은 없고, 속리산면은 보은군에 있어요."
   },
   {
-   "id": "q154",
+   "id": "q416",
    "category": "가짜 찾기",
    "question": "다음 중 태권도 공인 품새가 아닌 것은?",
    "options": [
@@ -2069,7 +5735,7 @@
    "explanation": "태권도 품새는 태극 1~8장과 고려·금강·태백·평원·십진·지태·천권·한수·일여예요."
   },
   {
-   "id": "q155",
+   "id": "q417",
    "category": "가짜 찾기",
    "question": "다음 중 실제로 있는 속담이 아닌 것은?",
    "options": [
@@ -2082,7 +5748,7 @@
    "explanation": "속담은 '소 잃고 외양간 고친다'예요."
   },
   {
-   "id": "q156",
+   "id": "q418",
    "category": "가짜 찾기",
    "question": "다음 중 황도 12궁(별자리)이 아닌 것은?",
    "options": [
@@ -2095,7 +5761,7 @@
    "explanation": "백조자리는 실제 별자리이지만 황도 12궁에는 들지 않아요."
   },
   {
-   "id": "q157",
+   "id": "q419",
    "category": "가짜 찾기",
    "question": "다음 중 정다면체가 아닌 것은?",
    "options": [
@@ -2108,7 +5774,7 @@
    "explanation": "정다면체는 정사면체·정육면체·정팔면체·정십이면체·정이십면체로 5종뿐이에요."
   },
   {
-   "id": "q158",
+   "id": "q420",
    "category": "가짜 찾기",
    "question": "다음 중 원소 기호가 아닌 것은?",
    "options": [
@@ -2121,7 +5787,7 @@
    "explanation": "Au는 금, Ag는 은, Fe는 철이에요. Ki는 원소 기호가 아니에요."
   },
   {
-   "id": "q159",
+   "id": "q421",
    "category": "가짜 찾기",
    "question": "다음 중 대한민국의 정식 광역자치단체가 아닌 것은?",
    "options": [
@@ -2134,7 +5800,7 @@
    "explanation": "충청북도와 충청남도는 있지만 충청특별자치도는 없어요."
   },
   {
-   "id": "q160",
+   "id": "q422",
    "category": "가짜 찾기",
    "question": "다음 중 포켓몬 타입이 아닌 것은?",
    "options": [
@@ -2147,137 +5813,85 @@
    "explanation": "포켓몬에는 에스퍼·강철·페어리 타입이 있지만 마법 타입은 없어요."
   },
   {
-   "id": "q161",
-   "category": "연예·인물 힌트",
-   "question": "① 대한민국 축구 공격수 ② 잉글랜드 토트넘에서 활약 ③ 2021-22시즌 EPL 득점왕",
+   "id": "q423",
+   "category": "가짜 찾기",
+   "question": "다음 중 대한민국의 현행 행정구역에 없는 도(道)는?",
    "options": [
-    "손흥민",
-    "황희찬",
-    "김민재",
-    "이강인"
-   ],
-   "answer": 0,
-   "explanation": "손흥민은 2021-22시즌 잉글랜드 프리미어리그 득점왕에 올랐어요."
-  },
-  {
-   "id": "q162",
-   "category": "연예·인물 힌트",
-   "question": "① 피겨 스케이팅 선수 ② 2010 밴쿠버 올림픽 금메달 ③ '피겨 여왕'이라 불려요",
-   "options": [
-    "박승희",
-    "이상화",
-    "최민정",
-    "김연아"
-   ],
-   "answer": 3,
-   "explanation": "김연아는 2010년 밴쿠버 동계올림픽 피겨 여자 싱글 금메달리스트예요."
-  },
-  {
-   "id": "q163",
-   "category": "연예·인물 힌트",
-   "question": "① 대한민국 영화감독 ② 《기생충》 연출 ③ 2020 아카데미 작품상 수상",
-   "options": [
-    "박찬욱",
-    "류승완",
-    "장준환",
-    "봉준호"
-   ],
-   "answer": 3,
-   "explanation": "봉준호 감독은 《기생충》으로 아카데미 작품상을 받았어요."
-  },
-  {
-   "id": "q164",
-   "category": "연예·인물 힌트",
-   "question": "① 7명으로 이뤄진 대한민국 그룹 ② '다이너마이트'로 빌보드 핫100 1위 ③ 팬덤 이름 '아미'",
-   "options": [
-    "스트레이 키즈",
-    "방탄소년단",
-    "세븐틴",
-    "엑소"
-   ],
-   "answer": 1,
-   "explanation": "방탄소년단은 '다이너마이트'로 빌보드 핫100 1위에 올랐어요."
-  },
-  {
-   "id": "q165",
-   "category": "연예·인물 힌트",
-   "question": "① 4명으로 이뤄진 대한민국 그룹 ② '뚜두뚜두'·'How You Like That' 히트 ③ 멤버 지수·제니·로제·리사",
-   "options": [
-    "마마무",
-    "트와이스",
-    "레드벨벳",
-    "블랙핑크"
-   ],
-   "answer": 3,
-   "explanation": "블랙핑크는 지수·제니·로제·리사 4명으로 이뤄진 그룹이에요."
-  },
-  {
-   "id": "q166",
-   "category": "연예·인물 힌트",
-   "question": "① 대한민국 대표 방송인 ② 《무한도전》《런닝맨》 진행 ③ '국민 MC'라고 불려요",
-   "options": [
-    "신동엽",
-    "강호동",
-    "유재석",
-    "김구라"
+    "전북특별자치도",
+    "충청북도",
+    "평안도",
+    "경상남도"
    ],
    "answer": 2,
-   "explanation": "유재석은 '국민 MC'라고 불리는 방송인으로 《무한도전》《런닝맨》에 출연했어요."
+   "explanation": "평안도는 북한 지역의 옛 행정구역이에요."
   },
   {
-   "id": "q167",
-   "category": "연예·인물 힌트",
-   "question": "① 트로트 가수 ② 2020년 《미스터트롯》 진(1위) ③ 팬덤 이름 '영웅시대'",
+   "id": "q424",
+   "category": "가짜 찾기",
+   "question": "다음 중 실제로 없는 측정 단위는?",
    "options": [
-    "임영웅",
-    "이찬원",
-    "영탁",
-    "장민호"
+    "미터",
+    "킬로그램",
+    "팔레트",
+    "초"
+   ],
+   "answer": 2,
+   "explanation": "팔레트는 색을 섞는 판이지 단위가 아니에요."
+  },
+  {
+   "id": "q425",
+   "category": "가짜 찾기",
+   "question": "다음 중 올림픽 정식 종목이 아닌 것은?",
+   "options": [
+    "수중 오리싸움",
+    "수영",
+    "육상",
+    "양궁"
    ],
    "answer": 0,
-   "explanation": "임영웅은 《미스터트롯》 진(眞)으로 뽑혔고, 팬덤 이름은 영웅시대예요."
+   "explanation": "수중 오리싸움은 실제 종목이 아니에요."
   },
   {
-   "id": "q168",
-   "category": "연예·인물 힌트",
-   "question": "① 가수 겸 배우 ② '좋은 날'·'밤편지' 같은 히트곡 ③ 드라마 《호텔 델루나》 출연",
+   "id": "q426",
+   "category": "가짜 찾기",
+   "question": "다음 중 실제로 존재하지 않는 나라 이름은?",
    "options": [
-    "태연",
-    "수지",
-    "윤아",
-    "아이유"
+    "폴란드",
+    "헝가리",
+    "오스트리아",
+    "아틀란티스"
    ],
    "answer": 3,
-   "explanation": "아이유는 가수와 배우로 모두 활동하며 《호텔 델루나》에 출연했어요."
+   "explanation": "아틀란티스는 전설 속 가상의 섬이에요."
   },
   {
-   "id": "q169",
-   "category": "연예·인물 힌트",
-   "question": "① 대한민국 여자 배구 선수 ② '배구 여제'라 불려요 ③ 2012 런던 올림픽 4강 이끌었죠",
+   "id": "q427",
+   "category": "가짜 찾기",
+   "question": "다음 중 실제로 없는 꽃 이름은?",
    "options": [
-    "김연경",
-    "양효진",
-    "이재영",
-    "박정아"
+    "진달래",
+    "무궁화",
+    "무지개꽃",
+    "장미"
    ],
-   "answer": 0,
-   "explanation": "김연경은 '배구 여제'로 불리는 대한민국 여자 배구 대표 선수예요."
+   "answer": 2,
+   "explanation": "무지개꽃은 실제로 없는 꽃 이름이에요."
   },
   {
-   "id": "q170",
-   "category": "연예·인물 힌트",
-   "question": "① 대한민국 야구 선수 ② 1994년 LA 다저스 입단 ③ 한국인 최초 메이저리그 투수",
+   "id": "q428",
+   "category": "가짜 찾기",
+   "question": "다음 중 테니스에서 쓰는 점수 명칭이 아닌 것은?",
    "options": [
-    "추신수",
-    "김병현",
-    "류현진",
-    "박찬호"
+    "러브",
+    "피프틴",
+    "식스티",
+    "서티"
    ],
-   "answer": 3,
-   "explanation": "박찬호는 한국인 최초로 메이저리그에서 뛴 투수예요."
+   "answer": 2,
+   "explanation": "테니스 점수는 0·15·30·40(포티)로 불러요."
   },
   {
-   "id": "q171",
+   "id": "q429",
    "category": "역사·세계 위인",
    "question": "사진 속 인물은 누구일까요? 조선 시대 수군을 이끈 무신이에요.",
    "options": [
@@ -2291,7 +5905,7 @@
    "image": "assets/people/yisunsin.jpg"
   },
   {
-   "id": "q172",
+   "id": "q430",
    "category": "역사·세계 위인",
    "question": "사진 속 인물은 누구일까요? 조선 후기 실학자예요.",
    "options": [
@@ -2305,7 +5919,7 @@
    "image": "assets/people/jeongyakyong.jpg"
   },
   {
-   "id": "q173",
+   "id": "q431",
    "category": "역사·세계 위인",
    "question": "사진 속 인물은 누구일까요? 프랑스를 다스린 황제예요.",
    "options": [
@@ -2319,7 +5933,7 @@
    "image": "assets/people/napoleon.jpg"
   },
   {
-   "id": "q174",
+   "id": "q432",
    "category": "역사·세계 위인",
    "question": "사진 속 인물은 누구일까요? 미국의 초대 대통령이에요.",
    "options": [
@@ -2333,7 +5947,7 @@
    "image": "assets/people/washington.jpg"
   },
   {
-   "id": "q175",
+   "id": "q433",
    "category": "역사·세계 위인",
    "question": "사진 속 인물은 누구일까요? 미국의 16대 대통령이에요.",
    "options": [
@@ -2347,7 +5961,7 @@
    "image": "assets/people/lincoln.jpg"
   },
   {
-   "id": "q176",
+   "id": "q434",
    "category": "역사·세계 위인",
    "question": "사진 속 인물은 누구일까요? 르네상스 시대의 예술가예요.",
    "options": [
@@ -2361,7 +5975,7 @@
    "image": "assets/people/davinci.jpg"
   },
   {
-   "id": "q177",
+   "id": "q435",
    "category": "역사·세계 위인",
    "question": "사진 속 인물은 누구일까요? 노벨상을 두 번 받은 과학자예요.",
    "options": [
@@ -2375,7 +5989,7 @@
    "image": "assets/people/curie.jpg"
   },
   {
-   "id": "q178",
+   "id": "q436",
    "category": "역사·세계 위인",
    "question": "사진 속 인물은 누구일까요? 상대성 이론으로 유명해요.",
    "options": [
@@ -2389,7 +6003,7 @@
    "image": "assets/people/einstein.jpg"
   },
   {
-   "id": "q179",
+   "id": "q437",
    "category": "역사·세계 위인",
    "question": "사진 속 인물은 누구일까요? 교향곡 9번을 작곡했어요.",
    "options": [
@@ -2403,7 +6017,7 @@
    "image": "assets/people/beethoven.jpg"
   },
   {
-   "id": "q180",
+   "id": "q438",
    "category": "역사·세계 위인",
    "question": "사진 속 인물은 누구일까요? 《햄릿》을 쓴 극작가예요.",
    "options": [
@@ -2415,6 +6029,266 @@
    "answer": 2,
    "explanation": "《햄릿》《로미오와 줄리엣》을 쓴 영국 극작가예요.",
    "image": "assets/people/shakespeare.jpg"
+  },
+  {
+   "id": "q439",
+   "category": "역사·세계 위인",
+   "question": "① 고대 그리스의 철학자 ② 소크라테스의 제자 ③ 《국가》를 쓴 인물",
+   "options": [
+    "피타고라스",
+    "소크라테스",
+    "아리스토텔레스",
+    "플라톤"
+   ],
+   "answer": 3,
+   "explanation": "플라톤은 《국가》를 쓴 고대 그리스 철학자예요."
+  },
+  {
+   "id": "q440",
+   "category": "역사·세계 위인",
+   "question": "① 중국 한나라의 역사가 ② 《사기》를 쓴 인물",
+   "options": [
+    "반고",
+    "사마천",
+    "진수",
+    "공자"
+   ],
+   "answer": 1,
+   "explanation": "사마천은 《사기》를 쓴 중국 한나라의 역사가예요."
+  },
+  {
+   "id": "q441",
+   "category": "역사·세계 위인",
+   "question": "① 고대 그리스의 천문학자 ② 지구 중심의 천동설을 정리한 인물",
+   "options": [
+    "프톨레마이오스",
+    "케플러",
+    "갈릴레이",
+    "코페르니쿠스"
+   ],
+   "answer": 0,
+   "explanation": "프톨레마이오스는 천동설을 정리한 고대 그리스 천문학자예요."
+  },
+  {
+   "id": "q442",
+   "category": "역사·세계 위인",
+   "question": "① 인도의 독립 운동 지도자 ② 비폭력 저항으로 영국 식민 통치에 맞선 인물",
+   "options": [
+    "네루",
+    "처칠",
+    "마하트마 간디",
+    "링컨"
+   ],
+   "answer": 2,
+   "explanation": "간디는 비폭력 저항으로 인도 독립 운동을 이끌었어요."
+  },
+  {
+   "id": "q443",
+   "category": "역사·세계 위인",
+   "question": "① 미국의 흑인 민권 운동 지도자 ② '나에게는 꿈이 있습니다' 연설로 유명한 인물",
+   "options": [
+    "링컨",
+    "말콤 X",
+    "루스벨트",
+    "마틴 루터 킹"
+   ],
+   "answer": 3,
+   "explanation": "마틴 루터 킹은 1963년 워싱턴에서 그 유명한 연설을 했어요."
+  },
+  {
+   "id": "q444",
+   "category": "연예·인물 힌트",
+   "question": "① 대한민국 축구 공격수 ② 잉글랜드 토트넘에서 활약 ③ 2021-22시즌 EPL 득점왕",
+   "options": [
+    "손흥민",
+    "황희찬",
+    "김민재",
+    "이강인"
+   ],
+   "answer": 0,
+   "explanation": "손흥민은 2021-22시즌 잉글랜드 프리미어리그 득점왕에 올랐어요."
+  },
+  {
+   "id": "q445",
+   "category": "연예·인물 힌트",
+   "question": "① 피겨 스케이팅 선수 ② 2010 밴쿠버 올림픽 금메달 ③ '피겨 여왕'이라 불려요",
+   "options": [
+    "박승희",
+    "이상화",
+    "최민정",
+    "김연아"
+   ],
+   "answer": 3,
+   "explanation": "김연아는 2010년 밴쿠버 동계올림픽 피겨 여자 싱글 금메달리스트예요."
+  },
+  {
+   "id": "q446",
+   "category": "연예·인물 힌트",
+   "question": "① 대한민국 영화감독 ② 《기생충》 연출 ③ 2020 아카데미 작품상 수상",
+   "options": [
+    "박찬욱",
+    "류승완",
+    "장준환",
+    "봉준호"
+   ],
+   "answer": 3,
+   "explanation": "봉준호 감독은 《기생충》으로 아카데미 작품상을 받았어요."
+  },
+  {
+   "id": "q447",
+   "category": "연예·인물 힌트",
+   "question": "① 7명으로 이뤄진 대한민국 그룹 ② '다이너마이트'로 빌보드 핫100 1위 ③ 팬덤 이름 '아미'",
+   "options": [
+    "스트레이 키즈",
+    "방탄소년단",
+    "세븐틴",
+    "엑소"
+   ],
+   "answer": 1,
+   "explanation": "방탄소년단은 '다이너마이트'로 빌보드 핫100 1위에 올랐어요."
+  },
+  {
+   "id": "q448",
+   "category": "연예·인물 힌트",
+   "question": "① 4명으로 이뤄진 대한민국 그룹 ② '뚜두뚜두'·'How You Like That' 히트 ③ 멤버 지수·제니·로제·리사",
+   "options": [
+    "마마무",
+    "트와이스",
+    "레드벨벳",
+    "블랙핑크"
+   ],
+   "answer": 3,
+   "explanation": "블랙핑크는 지수·제니·로제·리사 4명으로 이뤄진 그룹이에요."
+  },
+  {
+   "id": "q449",
+   "category": "연예·인물 힌트",
+   "question": "① 대한민국 대표 방송인 ② 《무한도전》《런닝맨》 진행 ③ '국민 MC'라고 불려요",
+   "options": [
+    "신동엽",
+    "강호동",
+    "유재석",
+    "김구라"
+   ],
+   "answer": 2,
+   "explanation": "유재석은 '국민 MC'라고 불리는 방송인으로 《무한도전》《런닝맨》에 출연했어요."
+  },
+  {
+   "id": "q450",
+   "category": "연예·인물 힌트",
+   "question": "① 트로트 가수 ② 2020년 《미스터트롯》 진(1위) ③ 팬덤 이름 '영웅시대'",
+   "options": [
+    "임영웅",
+    "이찬원",
+    "영탁",
+    "장민호"
+   ],
+   "answer": 0,
+   "explanation": "임영웅은 《미스터트롯》 진(眞)으로 뽑혔고, 팬덤 이름은 영웅시대예요."
+  },
+  {
+   "id": "q451",
+   "category": "연예·인물 힌트",
+   "question": "① 가수 겸 배우 ② '좋은 날'·'밤편지' 같은 히트곡 ③ 드라마 《호텔 델루나》 출연",
+   "options": [
+    "태연",
+    "수지",
+    "윤아",
+    "아이유"
+   ],
+   "answer": 3,
+   "explanation": "아이유는 가수와 배우로 모두 활동하며 《호텔 델루나》에 출연했어요."
+  },
+  {
+   "id": "q452",
+   "category": "연예·인물 힌트",
+   "question": "① 대한민국 여자 배구 선수 ② '배구 여제'라 불려요 ③ 2012 런던 올림픽 4강 이끌었죠",
+   "options": [
+    "김연경",
+    "양효진",
+    "이재영",
+    "박정아"
+   ],
+   "answer": 0,
+   "explanation": "김연경은 '배구 여제'로 불리는 대한민국 여자 배구 대표 선수예요."
+  },
+  {
+   "id": "q453",
+   "category": "연예·인물 힌트",
+   "question": "① 대한민국 야구 선수 ② 1994년 LA 다저스 입단 ③ 한국인 최초 메이저리그 투수",
+   "options": [
+    "추신수",
+    "김병현",
+    "류현진",
+    "박찬호"
+   ],
+   "answer": 3,
+   "explanation": "박찬호는 한국인 최초로 메이저리그에서 뛴 투수예요."
+  },
+  {
+   "id": "q454",
+   "category": "연예·인물 힌트",
+   "question": "① 대한민국 배우 ② 《기생충》에서 아버지 역할 ③ 《광해, 왕이 된 남자》 출연",
+   "options": [
+    "이병헌",
+    "최민식",
+    "박해수",
+    "송강호"
+   ],
+   "answer": 3,
+   "explanation": "송강호는 《기생충》에서 아버지 기택 역을 맡았어요."
+  },
+  {
+   "id": "q455",
+   "category": "연예·인물 힌트",
+   "question": "① 대한민국 배우 ② 드라마 《도깨비》에서 저승사자 역할 ③ 영화 《신과함께》 출연",
+   "options": [
+    "정우성",
+    "이병헌",
+    "공유",
+    "이동욱"
+   ],
+   "answer": 3,
+   "explanation": "이동욱은 《도깨비》의 저승사자 역할로 사랑받았어요."
+  },
+  {
+   "id": "q456",
+   "category": "연예·인물 힌트",
+   "question": "① 대한민국 축구 선수 ② 맨체스터 유나이티드에서 활약 ③ '산소 같은 남자'라 불려요",
+   "options": [
+    "손흥민",
+    "차범근",
+    "이청용",
+    "박지성"
+   ],
+   "answer": 3,
+   "explanation": "박지성은 맨체스터 유나이티드에서 뛴 '산소 같은 남자'예요."
+  },
+  {
+   "id": "q457",
+   "category": "연예·인물 힌트",
+   "question": "① 대한민국 트로트 가수 ② 《미스터트롯》 선(2위) ③ '찐이야' 같은 곡을 불러요",
+   "options": [
+    "이찬원",
+    "임영웅",
+    "영탁",
+    "장민호"
+   ],
+   "answer": 0,
+   "explanation": "이찬원은 《미스터트롯》에서 선(2위)에 올랐어요."
+  },
+  {
+   "id": "q458",
+   "category": "연예·인물 힌트",
+   "question": "① 대한민국 배우 ② 드라마 《태양의 후예》에서 유시진 역할 ③ 《빈센조》 출연",
+   "options": [
+    "현빈",
+    "김수현",
+    "송중기",
+    "이정재"
+   ],
+   "answer": 2,
+   "explanation": "송중기는 《태양의 후예》의 유시진 역으로 출연했어요."
   }
  ]
 }
