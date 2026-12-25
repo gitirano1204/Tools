@@ -1,0 +1,106 @@
+{
+ "updatedAt": "2026-12-25T10:50:43+09:00",
+ "source": "멜론 멜론차트(전체) + 장르별 일간 차트 TOP100",
+ "note": "전체는 멜론차트, 장르별은 멜론 일간 장르차트(classCd) 100곡입니다.",
+ "genres": [
+  {
+   "id": "ALL",
+   "name": "전체",
+   "code": null,
+   "file": "melon-top100.json",
+   "count": 100,
+   "date": "2026-12-25",
+   "matched": 100
+  },
+  {
+   "id": "GN0100",
+   "name": "발라드",
+   "code": "GN0100",
+   "file": "melon-GN0100.json",
+   "count": 100,
+   "date": "2026-12-23",
+   "matched": 100
+  },
+  {
+   "id": "GN0200",
+   "name": "댄스",
+   "code": "GN0200",
+   "file": "melon-GN0200.json",
+   "count": 100,
+   "date": "2026-12-23",
+   "matched": 100
+  },
+  {
+   "id": "GN0300",
+   "name": "랩/힙합",
+   "code": "GN0300",
+   "file": "melon-GN0300.json",
+   "count": 100,
+   "date": "2026-12-23",
+   "matched": 100
+  },
+  {
+   "id": "GN0400",
+   "name": "R&B/Soul",
+   "code": "GN0400",
+   "file": "melon-GN0400.json",
+   "count": 100,
+   "date": "2026-12-23",
+   "matched": 100
+  },
+  {
+   "id": "GN0500",
+   "name": "인디음악",
+   "code": "GN0500",
+   "file": "melon-GN0500.json",
+   "count": 100,
+   "date": "2026-12-23",
+   "matched": 100
+  },
+  {
+   "id": "GN0600",
+   "name": "록/메탈",
+   "code": "GN0600",
+   "file": "melon-GN0600.json",
+   "count": 100,
+   "date": "2026-12-23",
+   "matched": 100
+  },
+  {
+   "id": "GN0700",
+   "name": "트로트",
+   "code": "GN0700",
+   "file": "melon-GN0700.json",
+   "count": 100,
+   "date": "2026-12-23",
+   "matched": 100
+  },
+  {
+   "id": "GN0800",
+   "name": "포크/블루스",
+   "code": "GN0800",
+   "file": "melon-GN0800.json",
+   "count": 100,
+   "date": "2026-12-23",
+   "matched": 100
+  },
+  {
+   "id": "GN0900",
+   "name": "POP",
+   "code": "GN0900",
+   "file": "melon-GN0900.json",
+   "count": 100,
+   "date": "2026-12-23",
+   "matched": 100
+  },
+  {
+   "id": "GN1500",
+   "name": "OST",
+   "code": "GN1500",
+   "file": "melon-GN1500.json",
+   "count": 100,
+   "date": "2026-12-23",
+   "matched": 100
+  }
+ ]
+}

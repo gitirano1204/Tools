@@ -25,6 +25,10 @@
     arrow_upward: 'M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z',
     arrow_downward: 'M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z',
     music_note: 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
+    more_vert: 'M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
+    expand_more: 'M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z',
+    expand_less: 'M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z',
+    arrow_back: 'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',
   };
   const icon = (name) => `<svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[name] || ''}"/></svg>`;
 
@@ -56,10 +60,13 @@
   // ------------------------------------------------------------------ 상태
   const state = {
     data: null,
+    charts: [],
+    chartCache: new Map(),
     songs: [],
-    genres: [],
-    genre: '전체',
+    genre: 'ALL',
     filterList: [],
+    chartsExpanded: false,
+    chartLoading: false,
     playlist: [],
     queue: [],
     index: -1,
@@ -77,6 +84,13 @@
     errorStreak: 0,
     tab: 'chart',
     recent: [],
+    recommend: null,
+    recLoading: false,
+    recError: false,
+    recView: null,
+    weatherPick: null,
+    weather: null,
+    actionTarget: null,
   };
 
   const searchState = {
@@ -106,14 +120,14 @@
     return !!videoId && state.playlist.some((p) => p.videoId === videoId);
   }
 
-  function trackFromSong(s) {
+  function trackFromSong(s, source) {
     return {
       videoId: s.videoId || '',
       title: s.title,
       artist: s.artist || '',
       art: s.albumArt || ytThumb(s.videoId),
       album: s.album || '',
-      source: '멜론 TOP100',
+      source: source || '멜론 TOP100',
     };
   }
 
@@ -170,98 +184,238 @@
     return out;
   }
 
-  function updateChartMeta() {
-    const d = new Date(state.data.updatedAt);
-    if (isNaN(d.getTime())) return;
-    const p = kstParts(d);
-    const ymd = `${p.year || d.getFullYear()}.${String(p.month || d.getMonth() + 1).replace(/\D/g, '').padStart(2, '0')}.${String(p.day || d.getDate()).replace(/\D/g, '').padStart(2, '0')}`;
-    $('#chartSub').textContent = `멜론 TOP100 · 장르별 인기순 (${ymd})`;
-    $('#chartUpdated').textContent = `${p.month}월 ${p.day}일 ${p.dayPeriod || ''} ${p.hour}:${p.minute} 업데이트`.replace(/\s+/g, ' ').trim();
+  function ymdOf(dateStr) {
+    const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(dateStr || ''));
+    if (!m) return '';
+    return `${m[1]}.${String(m[2]).padStart(2, '0')}.${String(m[3]).padStart(2, '0')}`;
   }
 
-  async function loadData(bust) {
-    const res = await fetch('data/melon-top100.json' + (bust ? '?t=' + Date.now() : ''), { cache: bust ? 'no-store' : 'no-cache' });
+  function currentChart() { return state.chartCache.get(state.genre) || null; }
+  function currentChartMeta() { return state.charts.find((c) => c.id === state.genre) || null; }
+
+  function allChartSongs() {
+    const seen = new Set();
+    const out = [];
+    state.chartCache.forEach((chart) => {
+      (chart.songs || []).forEach((s) => {
+        if (seen.has(s.songId)) return;
+        seen.add(s.songId);
+        out.push(s);
+      });
+    });
+    return out;
+  }
+
+  function updateChartMeta() {
+    const chart = currentChart();
+    const meta = currentChartMeta();
+    const name = meta ? meta.name : '전체';
+    const isAll = !meta || meta.id === 'ALL';
+    if (!chart) {
+      $('#chartSub').textContent = isAll ? '멜론 전체 TOP100' : `멜론 ${name} TOP100`;
+      $('#chartDate').textContent = '';
+      return;
+    }
+    const ymd = ymdOf(chart.date) || ymdOf(chart.updatedAt);
+    $('#chartSub').textContent = isAll
+      ? `멜론 전체 TOP100 · ${ymd} 기준`
+      : `멜론 ${name} TOP100 · ${ymd} 기준`;
+    const d = new Date(chart.updatedAt || chart.date);
+    if (!isNaN(d.getTime())) {
+      const p = kstParts(d);
+      $('#chartUpdated').textContent = `${p.month}월 ${p.day}일 ${p.dayPeriod || ''} ${p.hour}:${p.minute} 업데이트`.replace(/\s+/g, ' ').trim();
+    } else {
+      $('#chartUpdated').textContent = '멜론 차트';
+    }
+    $('#chartDate').textContent = ymd ? `${ymd} 기준` : '';
+  }
+
+  function fallbackManifest() {
+    return [{ id: 'ALL', name: '전체', file: 'melon-top100.json', count: 100, date: '' }];
+  }
+
+  async function loadManifest(bust) {
+    try {
+      const res = await fetch('data/genres.json' + (bust ? '?t=' + Date.now() : ''), { cache: bust ? 'no-store' : 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.genres) || !data.genres.length) throw new Error('bad manifest');
+      state.charts = data.genres;
+    } catch (err) {
+      if (!state.charts.length) state.charts = fallbackManifest();
+    }
+    if (!state.charts.some((c) => c.id === state.genre)) state.genre = state.charts[0].id;
+    renderChips();
+  }
+
+  async function fetchChart(id, bust) {
+    const meta = state.charts.find((c) => c.id === id) || state.charts[0];
+    if (!meta) throw new Error('no chart meta');
+    const res = await fetch('data/' + meta.file + (bust ? '?t=' + Date.now() : ''), { cache: bust ? 'no-store' : 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     if (!data || !Array.isArray(data.songs) || !data.songs.length) throw new Error('empty chart');
-    state.data = data;
-    state.songs = data.songs;
-    buildGenres();
-    applyFilter();
-    renderChart();
+    const chart = {
+      id: meta.id,
+      name: meta.name,
+      date: data.date || meta.date || '',
+      updatedAt: data.updatedAt || '',
+      songs: data.songs.map((s, i) => ({ ...s, rank: s.rank || i + 1 })),
+      matched: data.matched != null ? data.matched : data.songs.filter((s) => s.videoId).length,
+    };
+    state.chartCache.set(meta.id, chart);
+    return chart;
+  }
+
+  function applyChart() {
+    const chart = currentChart();
+    state.songs = chart ? chart.songs : [];
+    state.filterList = state.songs.slice();
     updateChartMeta();
+    renderChart();
     refreshHeartsEverywhere();
+  }
+
+  function renderChartLoading() {
+    $('#chartCount').textContent = '';
+    $('#chartDate').textContent = '';
+    $('#chartList').innerHTML = '<div class="chart-loading"><span class="spinner"></span>차트를 불러오는 중…</div>';
+  }
+
+  let chartReqSeq = 0;
+  async function selectGenre(id) {
+    if (id === state.genre && currentChart()) { renderChips(); return; }
+    state.genre = id;
+    renderChips();
+    scrollActiveChipIntoView();
+    $('#chartError').classList.add('hidden');
+    if (state.chartCache.has(id)) {
+      applyChart();
+      return;
+    }
+    const seq = ++chartReqSeq;
+    state.chartLoading = true;
+    renderChartLoading();
+    updateChartMeta();
+    try {
+      await fetchChart(id, false);
+      if (seq !== chartReqSeq) return;
+      applyChart();
+    } catch (err) {
+      if (seq !== chartReqSeq) return;
+      state.songs = [];
+      state.filterList = [];
+      $('#chartList').innerHTML = '';
+      $('#chartCount').textContent = '0곡';
+      const nm = (currentChartMeta() || {}).name || '';
+      const p = $('#chartError').querySelector('p');
+      if (p) p.textContent = '‘' + nm + '’ 차트를 불러오지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.';
+      $('#chartError').classList.remove('hidden');
+      toast('장르 차트를 불러오지 못했어요');
+    } finally {
+      if (seq === chartReqSeq) state.chartLoading = false;
+    }
   }
 
   async function refreshData() {
     const btn = $('#refreshBtn');
+    if (btn.disabled) return;
     btn.classList.add('loading');
     btn.disabled = true;
     try {
-      await loadData(true);
+      await loadManifest(true);
+      state.chartCache.clear();
+      await fetchChart(state.genre, true);
       $('#chartError').classList.add('hidden');
+      applyChart();
+      state.recView = null;
       toast('최신 차트로 새로고침했어요');
     } catch (err) {
       toast('차트를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
-      if (!state.songs.length) $('#chartError').classList.remove('hidden');
+      if (!state.filterList.length) {
+        $('#chartList').innerHTML = '';
+        $('#chartError').classList.remove('hidden');
+      } else {
+        applyChart();
+      }
     } finally {
       btn.classList.remove('loading');
       btn.disabled = false;
     }
   }
 
-  // ------------------------------------------------------------------ 차트
-  function genreParts(str) {
-    return (str || '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => (x === '인디음악' ? '인디' : x));
-  }
-
-  function buildGenres() {
-    const counts = new Map();
-    state.songs.forEach((s) => {
-      new Set(genreParts(s.genre)).forEach((g) => counts.set(g, (counts.get(g) || 0) + 1));
-    });
-    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
-    state.genres = [{ name: '전체', count: state.songs.length }, ...sorted.map(([name, count]) => ({ name, count }))];
-    if (!state.genres.some((g) => g.name === state.genre)) state.genre = '전체';
-    renderChips();
-  }
-
+  // ------------------------------------------------------------------ 차트 (공식 장르별 TOP100)
   function renderChips() {
-    $('#genreChips').innerHTML = state.genres.map((g) =>
-      `<button class="chip ${g.name === state.genre ? 'active' : ''}" type="button" role="tab" aria-selected="${g.name === state.genre}" data-genre="${esc(g.name)}">${esc(g.name)} <b>${g.count}</b></button>`
-    ).join('');
+    $('#genreChips').innerHTML = state.charts.map((c) => {
+      const chart = state.chartCache.get(c.id);
+      const count = chart ? chart.songs.length : (c.count || 100);
+      const on = c.id === state.genre;
+      return `<button class="chip ${on ? 'active' : ''}" type="button" role="tab" aria-selected="${on}" data-id="${esc(c.id)}">${esc(c.name)} <b>${count}</b></button>`;
+    }).join('');
+    const row = $('#chipsRow');
+    if (row) row.classList.toggle('expanded', !!state.chartsExpanded);
+    const label = $('#genreToggleLabel');
+    if (label) label.textContent = state.chartsExpanded ? '접기' : '전체보기';
+    const ico = $('#genreToggleIco');
+    if (ico) ico.innerHTML = icon(state.chartsExpanded ? 'expand_less' : 'expand_more');
+    const tg = $('#genreToggle');
+    if (tg) {
+      tg.setAttribute('aria-expanded', state.chartsExpanded ? 'true' : 'false');
+      tg.setAttribute('aria-label', state.chartsExpanded ? '장르 접기' : '장르 전체보기');
+      tg.classList.toggle('active', !!state.chartsExpanded);
+    }
   }
 
-  function applyFilter() {
-    state.filterList = state.genre === '전체'
-      ? state.songs.slice()
-      : state.songs.filter((s) => genreParts(s.genre).includes(state.genre));
+  function scrollActiveChipIntoView() {
+    const box = $('#genreChips');
+    const chip = box && box.querySelector('.chip.active');
+    if (!box || !chip) return;
+    if (state.chartsExpanded) {
+      try { chip.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* noop */ }
+      return;
+    }
+    const target = Math.max(0, chip.offsetLeft - Math.max(0, (box.clientWidth - chip.offsetWidth) / 2));
+    box.scrollLeft = target;
+  }
+
+  function toggleChipsExpanded() {
+    state.chartsExpanded = !state.chartsExpanded;
+    renderChips();
+    requestAnimationFrame(scrollActiveChipIntoView);
+  }
+
+  function chartRowHTML(s, idx) {
+    return `
+      <div class="song-row" data-idx="${idx}" data-vid="${esc(s.videoId || '')}" role="button" tabindex="0" aria-label="${esc(s.title)} ${esc(s.artist)}">
+        <span class="rank ${s.rank <= 3 ? 'top' : ''}" data-rank="${s.rank}">${s.rank}</span>
+        <img class="art" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer" data-vid="${esc(s.videoId || '')}" src="${esc(s.albumArt || ytThumb(s.videoId))}">
+        <div class="meta">
+          <div class="title">${esc(s.title)}</div>
+          <div class="artist">${esc(s.artist)}</div>
+        </div>
+        <button class="row-btn play" type="button" data-act="play" aria-label="재생">${icon('play')}</button>
+        <button class="row-btn more" type="button" data-act="more" aria-label="더보기">${icon('more_vert')}</button>
+      </div>`;
   }
 
   function renderChart() {
     const wrap = $('#chartList');
     const list = state.filterList;
-    $('#chartCount').textContent = `${list.length}곡`;
+    const chart = currentChart();
+    $('#chartCount').textContent = list.length + '곡';
+    $('#chartDate').textContent = chart && chart.date ? ymdOf(chart.date) + ' 기준' : '';
     if (!list.length) {
-      wrap.innerHTML = '<div class="empty">이 장르의 곡이 없어요.</div>';
+      wrap.innerHTML = '<div class="empty">이 차트의 곡이 없어요.</div>';
       return;
     }
-    wrap.innerHTML = list.map((s, idx) => `
-      <div class="song-row" data-idx="${idx}" data-vid="${esc(s.videoId)}" role="button" tabindex="0">
-        <span class="rank ${s.rank <= 3 ? 'top' : ''}" data-rank="${s.rank}">${s.rank}</span>
-        <img class="art" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer" data-vid="${esc(s.videoId)}" src="${esc(s.albumArt || ytThumb(s.videoId))}">
-        <div class="meta">
-          <div class="title">${esc(s.title)}</div>
-          <div class="artist">${esc(s.artist)}</div>
-          <div class="album">${esc(s.album || '')}</div>
-        </div>
-        <button class="heart-btn ${inPlaylist(s.videoId) ? 'on' : ''}" type="button" data-act="heart" data-vid="${esc(s.videoId)}" aria-label="보관함에 추가">${icon(inPlaylist(s.videoId) ? 'favorite' : 'favorite_border')}</button>
-      </div>`).join('');
+    wrap.innerHTML = list.map(chartRowHTML).join('');
     updatePlayingHighlights();
   }
 
   function chartTracks() {
-    return state.filterList.map(trackFromSong);
+    const meta = currentChartMeta();
+    const label = meta && meta.id !== 'ALL' ? `멜론 ${meta.name} TOP100` : '멜론 전체 TOP100';
+    return state.filterList.map((s) => trackFromSong(s, label));
   }
 
   // ------------------------------------------------------------------ 보관함
@@ -639,7 +793,7 @@
 
   function updatePlayingHighlights() {
     const cur = state.current;
-    $$('#chartList .song-row').forEach((row) => {
+    $$('#chartList .song-row, #recList .song-row').forEach((row) => {
       const on = !!(cur && row.dataset.vid === cur.videoId);
       row.classList.toggle('playing', on);
       const rc = row.querySelector('.rank');
@@ -804,6 +958,7 @@
     });
     $$('.panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + name));
     if (name === 'library') renderLibrary();
+    if (name === 'recommend') ensureRecommend();
     if (name === 'search' && !$('#searchInput').value.trim()) renderSearchIdle();
     window.scrollTo(0, 0);
   }
@@ -909,7 +1064,7 @@
       if (t) return t;
     }
     if (searchState.idCard && searchState.idCard.videoId === vid) return searchState.idCard;
-    const s = state.songs.find((x) => x.videoId === vid);
+    const s = allChartSongs().find((x) => x.videoId === vid);
     if (s) return trackFromSong(s);
     const p = state.playlist.find((x) => x.videoId === vid);
     if (p) return trackFromPlaylistItem(p);
@@ -1016,7 +1171,7 @@
     searchState.query = q;
     $('#recentBox').classList.add('hidden');
     const idInfo = parseYouTubeInput(q);
-    const chartTracksFound = state.songs.filter((s) => matchSong(s, q)).slice(0, 20).map(trackFromSong);
+    const chartTracksFound = allChartSongs().filter((s) => matchSong(s, q)).slice(0, 20).map((s) => trackFromSong(s));
     const libTracksFound = state.playlist.filter((p) => matchSong(p, q)).map(trackFromPlaylistItem);
     searchState.localChart = chartTracksFound;
     searchState.localLib = libTracksFound;
@@ -1076,6 +1231,261 @@
     rp.setAttribute('aria-label', state.repeat === 'one' ? '한 곡 반복' : state.repeat === 'all' ? '전체 반복' : '반복 꺼짐');
   }
 
+  // ------------------------------------------------------------------ 추천 (날씨·상황·나이대)
+  const WEATHER_KEYS = ['w_clear', 'w_rain', 'w_snow', 'w_cloud'];
+  const WEATHER_LABELS = { w_clear: '맑음', w_rain: '비', w_snow: '눈·추위', w_cloud: '흐림' };
+  const WEATHER_EMOJI = { w_clear: '☀️', w_rain: '🌧️', w_snow: '❄️', w_cloud: '☁️' };
+
+  function recommendList(id) {
+    const rec = state.recommend;
+    if (!rec || !id) return null;
+    for (const sec of rec.sections || []) {
+      for (const lst of sec.lists || []) {
+        if (lst.id === id) return { ...lst, sectionTitle: sec.title };
+      }
+    }
+    return null;
+  }
+
+  function recTracks(list) {
+    if (!list) return [];
+    return (list.songs || []).map((s) => trackFromSong(s, '추천 · ' + list.title));
+  }
+
+  function albumArtOf(s) { return s.albumArt || ytThumb(s.videoId); }
+
+  async function ensureRecommend(bust) {
+    if (state.recommend && !bust) { renderRecommend(); return; }
+    if (state.recLoading) return;
+    state.recLoading = true;
+    state.recError = false;
+    renderRecommend();
+    try {
+      const res = await fetch('data/recommend.json' + (bust ? '?t=' + Date.now() : ''), { cache: bust ? 'no-store' : 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.sections)) throw new Error('bad recommend');
+      state.recommend = data;
+    } catch (err) {
+      state.recError = true;
+    } finally {
+      state.recLoading = false;
+    }
+    if (!state.weatherPick && state.recommend) {
+      const first = state.recommend.sections[0] && state.recommend.sections[0].lists[0];
+      state.weatherPick = first ? first.id : null;
+    }
+    renderRecommend();
+    if (!state.weather) loadWeather();
+  }
+
+  function weatherKeyFromCode(code, temp) {
+    const c = Number(code);
+    if (c === 71 || c === 73 || c === 75 || c === 77 || c === 85 || c === 86) return 'w_snow';
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return Number(temp) <= 2 ? 'w_snow' : 'w_rain';
+    if (c === 0 || c === 1) return 'w_clear';
+    if (Number(temp) <= 1) return 'w_snow';
+    return 'w_cloud';
+  }
+
+  async function loadWeather() {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 4500);
+    try {
+      // 청주 기준 Open-Meteo(무료·키 불필요). 실패해도 정적 선택 칩으로 그대로 동작한다.
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=36.6424&longitude=127.489&current=temperature_2m,weather_code&timezone=Asia%2FSeoul';
+      const res = await fetch(url, { signal: ctl.signal });
+      clearTimeout(to);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      const cur = j && j.current;
+      if (!cur || cur.temperature_2m == null) throw new Error('no current');
+      const temp = Math.round(Number(cur.temperature_2m));
+      const key = weatherKeyFromCode(cur.weather_code, temp);
+      state.weather = { temp, key, label: WEATHER_LABELS[key] || '', emoji: WEATHER_EMOJI[key] || '' };
+      if (WEATHER_KEYS.includes(key)) state.weatherPick = key;
+    } catch (err) {
+      clearTimeout(to);
+      state.weather = null;
+    }
+    if (state.tab === 'recommend') renderRecommend();
+  }
+
+  function recCollage(list) {
+    return (list.songs || []).slice(0, 4).map((s) =>
+      `<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(albumArtOf(s))}">`).join('');
+  }
+
+  function recCardHTML(list) {
+    return `<button class="rec-card" type="button" data-rec-open="${esc(list.id)}" aria-label="${esc(list.title)} ${list.count}곡">
+      <span class="rec-cover" style="--accent:${esc(list.accent || '#00CD3C')}">
+        <span class="rec-collage">${recCollage(list)}</span>
+        <span class="rec-shade"></span>
+        <span class="rec-emoji" aria-hidden="true">${esc(list.emoji || '🎵')}</span>
+      </span>
+      <span class="rec-info">
+        <span class="rec-title">${esc(list.title)}</span>
+        <span class="rec-sub">${esc(list.subtitle || '')}</span>
+        <span class="rec-count">${list.count}곡 · 큐레이션</span>
+      </span>
+    </button>`;
+  }
+
+  function recRowHTML(s, idx) {
+    return `
+      <div class="song-row rec-row" data-idx="${idx}" data-vid="${esc(s.videoId || '')}" role="button" tabindex="0" aria-label="${esc(s.title)} ${esc(s.artist)}">
+        <span class="rank" data-rank="${idx + 1}">${idx + 1}</span>
+        <img class="art" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer" data-vid="${esc(s.videoId || '')}" src="${esc(albumArtOf(s))}">
+        <div class="meta">
+          <div class="title">${esc(s.title)}</div>
+          <div class="artist">${esc(s.artist)}</div>
+        </div>
+        <button class="row-btn play" type="button" data-act="play" aria-label="재생">${icon('play')}</button>
+        <button class="row-btn more" type="button" data-act="more" aria-label="더보기">${icon('more_vert')}</button>
+      </div>`;
+  }
+
+  function renderRecDetail(list) {
+    if (!list) return '';
+    return `
+      <div class="rec-detail">
+        <div class="rec-detail-top">
+          <button class="icon-btn back" type="button" data-rec-back aria-label="추천 목록으로">${icon('arrow_back')}</button>
+          <span class="rec-detail-kicker">${esc(list.sectionTitle || '추천')}</span>
+        </div>
+        <div class="rec-detail-hero" style="--accent:${esc(list.accent || '#00CD3C')}">
+          <span class="rec-cover big">
+            <span class="rec-collage">${recCollage(list)}</span>
+            <span class="rec-shade"></span>
+            <span class="rec-emoji" aria-hidden="true">${esc(list.emoji || '🎵')}</span>
+          </span>
+          <div class="rec-detail-meta">
+            <div class="rec-detail-title">${esc(list.title)}</div>
+            <div class="rec-detail-sub">${esc(list.subtitle || '')}</div>
+            <div class="rec-detail-note">${list.count}곡 · 장르 차트 기반 큐레이션</div>
+          </div>
+        </div>
+        <div class="chart-actions rec-actions">
+          <div class="chart-meta"><b>${list.count}곡</b><span>${esc(list.sectionTitle || '')}</span></div>
+          <button class="btn primary" type="button" data-rec-playall="${esc(list.id)}"><span class="ico">${icon('play')}</span>전체듣기</button>
+          <button class="btn ghost" type="button" data-rec-shuffle="${esc(list.id)}"><span class="ico">${icon('shuffle')}</span>셔플듣기</button>
+        </div>
+        <div class="song-list" id="recList">${(list.songs || []).map(recRowHTML).join('')}</div>
+        <p class="rec-footnote">${esc((state.recommend && state.recommend.note) || '실제 멜론 차트 곡으로 만든 큐레이션입니다.')}</p>
+      </div>`;
+  }
+
+  function renderRecommend() {
+    const box = $('#recBody');
+    if (!box) return;
+    if (state.recView) {
+      const list = recommendList(state.recView);
+      if (list) { box.innerHTML = renderRecDetail(list); updatePlayingHighlights(); return; }
+      state.recView = null;
+    }
+    if (state.recLoading || !state.recommend) {
+      if (state.recError && !state.recLoading) {
+        box.innerHTML = '<div class="empty"><p>추천 목록을 불러오지 못했어요.</p><button class="btn primary" type="button" data-rec-retry>다시 시도</button></div>';
+      } else {
+        box.innerHTML = '<div class="chart-loading"><span class="spinner"></span>추천 목록을 불러오는 중…</div>';
+      }
+      return;
+    }
+    const weatherSec = (state.recommend.sections || []).find((s) => s.id === 'weather') || { lists: [] };
+    const firstList = weatherSec.lists[0] || (state.recommend.sections[0] || { lists: [] }).lists[0] || {};
+    const pick = state.weatherPick && recommendList(state.weatherPick) ? state.weatherPick : firstList.id;
+    state.weatherPick = pick;
+    const pickList = recommendList(pick) || {};
+    const wchips = (weatherSec.lists || []).map((l) =>
+      `<button class="wchip ${l.id === pick ? 'active' : ''}" type="button" data-weather-pick="${esc(l.id)}">${esc(l.emoji || '')} ${esc(l.title)}</button>`).join('');
+    const w = state.weather;
+    const nowLine = w ? ('청주 · ' + w.emoji + ' ' + w.label + ' ' + w.temp + '°') : '날씨를 불러오지 못했어요 — 아래에서 골라 보세요';
+    const hero = `
+      <div class="weather-hero">
+        <div class="wh-top">
+          <span class="wh-kicker">오늘 날씨 추천</span>
+          <span class="wh-now" id="weatherNow">${esc(nowLine)}</span>
+        </div>
+        <div class="wh-title">${esc(pickList.emoji || '')} ${esc(pickList.title || '')}<span>${esc(pickList.subtitle || '')}</span></div>
+        <div class="wh-chips" id="weatherChips">${wchips}</div>
+        <div class="wh-actions">
+          <button class="btn primary" type="button" data-rec-playall="${esc(pick || '')}"><span class="ico">${icon('play')}</span>전체듣기</button>
+          <button class="btn ghost" type="button" data-rec-open="${esc(pick || '')}">목록 보기</button>
+        </div>
+      </div>`;
+    const sections = (state.recommend.sections || []).map((sec) => `
+      <section class="rec-section">
+        <div class="rec-sec-head">
+          <h2>${esc(sec.title)}</h2>
+          <p>${esc(sec.subtitle || '')}</p>
+        </div>
+        <div class="rec-grid">${(sec.lists || []).map(recCardHTML).join('')}</div>
+      </section>`).join('');
+    box.innerHTML = `
+      <div class="rec-head">
+        <h1>추천</h1>
+        <p class="chart-sub">날씨·상황·나이대별로 골라 듣는 플레이리스트</p>
+        <p class="chart-updated">멜론 장르 차트 기반 큐레이션 · 공식 추천 차트 아님</p>
+      </div>
+      ${hero}
+      ${sections}`;
+    updatePlayingHighlights();
+  }
+
+  // ------------------------------------------------------------------ 곡 더보기 시트
+  function openActionSheet(track) {
+    if (!track) return;
+    state.actionTarget = track;
+    setImg($('#asArt'), track.art || ytThumb(track.videoId), track.videoId);
+    $('#asTitle').textContent = track.title;
+    $('#asArtist').textContent = track.artist || '';
+    const on = inPlaylist(track.videoId);
+    $('#asAddLabel').textContent = on ? '보관함에서 빼기' : '보관함에 담기';
+    const ic = $('#asAdd .ico');
+    if (ic) ic.innerHTML = icon(on ? 'favorite' : 'favorite_border');
+    const sheet = $('#actionSheet');
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeActionSheet() {
+    const sheet = $('#actionSheet');
+    if (!sheet || !sheet.classList.contains('open')) { state.actionTarget = null; return; }
+    state.actionTarget = null;
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+  }
+
+  function actionPlayNow() {
+    const t = state.actionTarget;
+    closeActionSheet();
+    if (!t) return;
+    playQueue([t], 0);
+    openFull();
+  }
+
+  function actionAddQueue() {
+    const t = state.actionTarget;
+    closeActionSheet();
+    if (!t) return;
+    if (!state.queue.length) { playQueue([t], 0); toast('대기열에 추가했어요'); return; }
+    state.queue.push({ ...t });
+    renderQueue();
+    $('#fsQueueCount').textContent = state.queue.length;
+    $('#queueCount2').textContent = state.queue.length;
+    toast('대기열에 추가했어요');
+  }
+
+  function actionTogglePlaylist() {
+    const t = state.actionTarget;
+    if (!t) return;
+    togglePlaylist(t);
+    const on = inPlaylist(t.videoId);
+    $('#asAddLabel').textContent = on ? '보관함에서 빼기' : '보관함에 담기';
+    const ic = $('#asAdd .ico');
+    if (ic) ic.innerHTML = icon(on ? 'favorite' : 'favorite_border');
+  }
+
   // ------------------------------------------------------------------ 이벤트
   function bindEvents() {
     // 탭
@@ -1083,49 +1493,41 @@
 
     // 차트
     $('#refreshBtn').addEventListener('click', refreshData);
-    $('#retryBtn').addEventListener('click', refreshData);
+    $('#retryBtn').addEventListener('click', () => selectGenre(state.genre));
     $('#genreChips').addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
-      state.genre = chip.dataset.genre;
-      renderChips();
-      applyFilter();
-      renderChart();
+      selectGenre(chip.dataset.id);
     });
+    $('#genreToggle').addEventListener('click', toggleChipsExpanded);
     $('#playAllBtn').addEventListener('click', () => {
-      const tracks = chartTracks().filter((t) => t.videoId);
-      if (!tracks.length) { toast('재생할 곡이 없어요'); return; }
-      const firstIdx = chartTracks().findIndex((t) => t.videoId);
-      playQueue(chartTracks(), Math.max(0, firstIdx));
+      const all = chartTracks();
+      const firstIdx = all.findIndex((t) => t.videoId);
+      if (firstIdx < 0) { toast('재생할 곡이 없어요'); return; }
+      playQueue(all, firstIdx);
+      toast('전체 재생을 시작했어요');
     });
     $('#shuffleAllBtn').addEventListener('click', () => {
-      const tracks = chartTracks().filter((t) => t.videoId);
-      if (!tracks.length) { toast('재생할 곡이 없어요'); return; }
+      const all = chartTracks();
+      const valid = all.map((t, i) => (t.videoId ? i : -1)).filter((i) => i >= 0);
+      if (!valid.length) { toast('재생할 곡이 없어요'); return; }
       state.shuffle = true;
       writeLS(LS.shuffle, state.shuffle);
       updateModeButtons();
-      const all = chartTracks();
-      const valid = all.map((t, i) => (t.videoId ? i : -1)).filter((i) => i >= 0);
-      const start = valid[Math.floor(Math.random() * valid.length)];
-      playQueue(all, start);
+      playQueue(all, valid[Math.floor(Math.random() * valid.length)]);
       toast('셔플 재생을 시작했어요');
     });
     $('#chartList').addEventListener('click', (e) => {
       const row = e.target.closest('.song-row');
       if (!row) return;
       const idx = Number(row.dataset.idx);
-      const heart = e.target.closest('[data-act="heart"]');
-      if (heart) {
-        const song = state.filterList[idx];
-        if (song) togglePlaylist(trackFromSong(song));
-        return;
-      }
       const tracks = chartTracks();
       const t = tracks[idx];
       if (!t) return;
+      if (e.target.closest('[data-act="more"]')) { e.stopPropagation(); openActionSheet(t); return; }
       if (!t.videoId) { toast('이 곡은 YouTube 영상이 연결되어 있지 않아요'); return; }
       playQueue(tracks, idx);
-      openFull();
+      if (!e.target.closest('[data-act="play"]')) openFull();
     });
     $('#chartList').addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -1134,6 +1536,68 @@
       e.preventDefault();
       row.click();
     });
+
+    // 추천
+    $('#recBody').addEventListener('click', (e) => {
+      if (e.target.closest('[data-rec-back]')) {
+        state.recView = null;
+        renderRecommend();
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (e.target.closest('[data-rec-retry]')) { ensureRecommend(true); return; }
+      const wp = e.target.closest('[data-weather-pick]');
+      if (wp) { state.weatherPick = wp.dataset.weatherPick; renderRecommend(); return; }
+      const open = e.target.closest('[data-rec-open]');
+      if (open) { state.recView = open.dataset.recOpen; renderRecommend(); window.scrollTo(0, 0); return; }
+      const pa = e.target.closest('[data-rec-playall]');
+      if (pa) {
+        const list = recommendList(pa.dataset.recPlayall);
+        if (!list) return;
+        const tracks = recTracks(list);
+        const firstIdx = tracks.findIndex((t) => t.videoId);
+        if (firstIdx < 0) { toast('재생할 곡이 없어요'); return; }
+        if (state.recView !== list.id) { state.recView = list.id; renderRecommend(); window.scrollTo(0, 0); }
+        playQueue(tracks, firstIdx);
+        toast('‘' + list.title + '’ ' + tracks.length + '곡 전체 재생');
+        return;
+      }
+      const sh = e.target.closest('[data-rec-shuffle]');
+      if (sh) {
+        const list = recommendList(sh.dataset.recShuffle);
+        if (!list) return;
+        const tracks = recTracks(list);
+        const valid = tracks.map((t, i) => (t.videoId ? i : -1)).filter((i) => i >= 0);
+        if (!valid.length) { toast('재생할 곡이 없어요'); return; }
+        state.shuffle = true;
+        writeLS(LS.shuffle, state.shuffle);
+        updateModeButtons();
+        if (state.recView !== list.id) { state.recView = list.id; renderRecommend(); window.scrollTo(0, 0); }
+        playQueue(tracks, valid[Math.floor(Math.random() * valid.length)]);
+        toast('셔플 재생을 시작했어요');
+        return;
+      }
+      const row = e.target.closest('.rec-row');
+      if (row) {
+        const list = recommendList(state.recView);
+        if (!list) return;
+        const tracks = recTracks(list);
+        const idx = Number(row.dataset.idx);
+        const t = tracks[idx];
+        if (!t) return;
+        if (e.target.closest('[data-act="more"]')) { e.stopPropagation(); openActionSheet(t); return; }
+        if (!t.videoId) { toast('이 곡은 YouTube 영상이 연결되어 있지 않아요'); return; }
+        playQueue(tracks, idx);
+        if (!e.target.closest('[data-act="play"]')) openFull();
+      }
+    });
+
+    // 곡 더보기 시트
+    $('#actionSheet').addEventListener('click', (e) => { if (e.target.closest('.as-backdrop')) closeActionSheet(); });
+    $('#asClose').addEventListener('click', closeActionSheet);
+    $('#asPlay').addEventListener('click', actionPlayNow);
+    $('#asQueue').addEventListener('click', actionAddQueue);
+    $('#asAdd').addEventListener('click', actionTogglePlaylist);
 
     // 미니 플레이어
     $('#miniPlayer').addEventListener('click', openFull);
@@ -1305,6 +1769,7 @@
 
     // 브라우저/안드로이드 뒤로가기
     window.addEventListener('popstate', () => {
+      if (state.actionTarget) { closeActionSheet(); return; }
       if (state.queueOpen) { closeQueue(); return; }
       if (state.fsOpen) closeFull(true);
     });
@@ -1339,10 +1804,21 @@
     updatePlayButtons();
     bindEvents();
 
-    loadData(false).catch(() => {
-      $('#chartUpdated').textContent = '차트를 불러오지 못했어요';
-      $('#chartError').classList.remove('hidden');
-    });
+    (async () => {
+      await loadManifest(false);
+      try {
+        await fetchChart(state.genre, false);
+        $('#chartError').classList.add('hidden');
+        applyChart();
+      } catch (err) {
+        $('#chartUpdated').textContent = '차트를 불러오지 못했어요';
+        if (!state.filterList.length) {
+          $('#chartList').innerHTML = '';
+          $('#chartCount').textContent = '0곡';
+          $('#chartError').classList.remove('hidden');
+        }
+      }
+    })();
     loadYouTubeApi();
     setInterval(tick, 250);
     window.__melonDebug = { state, searchState };
