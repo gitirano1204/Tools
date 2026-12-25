@@ -356,3 +356,106 @@ html, body { height: 100%; }
 .pick-opt.sent { border-color: #16a34a; background: #dcfce7; box-shadow: none; }
 .pick-opt:disabled { opacity: .55; cursor: default; }
 .b-picker-note { font-size: 13px; font-weight: 800; color: #7a4b00; min-height: 18px; }
+
+/* =====================================================================
+   v3: 폰 (대기실 아바타 변경 · 방장 폰 제어 · 20초+확정 · 셔플 · 스톱 · 룰렛)
+   ===================================================================== */
+.brand-v3m { font-style: normal; font-size: 12px; font-weight: 900; color: #fff; background: var(--red); border-radius: 999px; padding: 1px 7px; margin-left: 4px; vertical-align: middle; }
+
+/* 대기실 */
+.lobby-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 8px 2px 12px; width: 100%; }
+.lobby-wrap .lobby-emoji { font-size: 44px; }
+.lobby-wrap .lobby-title { font-size: 21px; }
+.lobby-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-small { font-size: 13px; padding: 8px 12px; border-radius: 12px; }
+.avatar-pick { width: 100%; background: #fff; border-radius: 16px; padding: 10px; box-shadow: 0 4px 14px rgba(20,33,61,.08); text-align: left; }
+.avatar-pick .field-label { margin-bottom: 6px; }
+.host-panel { width: 100%; background: #fff; border-radius: 18px; padding: 10px 10px 12px; box-shadow: 0 6px 18px rgba(20,33,61,.12); text-align: left; }
+.host-banner { font-size: 13px; font-weight: 900; color: #7a4b00; background: #fef3c7; border-radius: 10px; padding: 7px 10px; margin-bottom: 8px; text-align: center; }
+.hp-section { display: flex; flex-direction: column; gap: 6px; }
+.hp-label { font-size: 12px; font-weight: 800; color: #64748b; }
+.hp-mode-row { display: flex; gap: 6px; }
+.hp-mode-btn { flex: 1; border: 2px solid #cbd5e1; background: #fff; color: #334155; border-radius: 12px; padding: 9px 2px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.hp-mode-btn.sel { border-color: var(--blue); background: #e0edff; color: #1d4ed8; }
+.hp-count-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.hp-count { border: 2px solid #cbd5e1; background: #fff; color: #334155; border-radius: 999px; padding: 5px 10px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; }
+.hp-count.sel { background: var(--navy); color: #fff; border-color: var(--navy); }
+.hp-unit { font-size: 12px; font-weight: 800; color: #64748b; }
+.hp-custom { display: flex; flex-direction: column; gap: 6px; border-top: 1px dashed #e2e8f0; padding-top: 6px; }
+.hp-presets { display: flex; flex-wrap: wrap; gap: 5px; }
+.hp-preset { border: 2px solid #cbd5e1; background: #fff; color: #334155; border-radius: 999px; padding: 5px 9px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+.hp-preset.sel { border-color: var(--blue); background: #e0edff; color: #1d4ed8; }
+.hp-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-height: 150px; overflow-y: auto; }
+.hp-cat { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #334155; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 9px; padding: 4px 6px; }
+.hp-cat.on { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+.hp-cat small { color: #64748b; font-weight: 700; }
+.hp-style-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.hp-desc { margin: 2px 0 0; font-size: 11.5px; font-weight: 700; color: #64748b; line-height: 1.35; word-break: keep-all; }
+.hp-start { width: 100%; font-size: 18px; padding: 13px; border-radius: 14px; margin-top: 8px; }
+.guest-panel { width: 100%; font-size: 13px; font-weight: 700; color: #64748b; background: #fff; border-radius: 12px; padding: 10px; }
+
+/* 꼴찌 분야 선택: 하이라이트 + 확정 */
+.pick-opt.sel { border-color: #2563eb; background: #dbeafe; box-shadow: 0 0 0 3px rgba(37,99,235,.25); transform: scale(1.02); }
+.pick-opt.sel::before { content: '✔ '; }
+.pick-confirm { width: 100%; font-size: 20px; padding: 15px; border-radius: 16px; margin-top: 2px; }
+.pick-confirm:disabled { background: #cbd5e1; color: #64748b; box-shadow: none; }
+
+/* 문제: 5종 아이템 */
+.items.items5 { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.items.items5 .item-btn { flex-direction: column; height: 58px; font-size: 10.5px; gap: 1px; padding: 3px 1px; border-radius: 12px; line-height: 1; }
+.items.items5 .item-btn .it-ic { font-size: 15px; line-height: 1; }
+.items.items5 .item-btn .it-label { font-size: 10.5px; font-weight: 900; white-space: nowrap; }
+.items.items5 .item-btn .it-cnt { font-size: 9.5px; padding: 1px 5px; }
+.hint-badge { flex: none; text-align: center; font-size: 12px; font-weight: 900; color: #14532d; background: #dcfce7; border-radius: 999px; padding: 4px 10px; }
+.shuffle-badge { flex: none; text-align: center; font-size: 12px; font-weight: 900; color: #4c1d95; background: #ede9fe; border-radius: 999px; padding: 4px 10px; animation: shufBlink .5s ease-in-out infinite alternate; }
+@keyframes shufBlink { from { opacity: .72; } to { opacity: 1; } }
+
+/* 정답 공개: 방장 다음 버튼 */
+.host-next { width: 100%; font-size: 19px; padding: 14px; border-radius: 16px; margin-top: 2px; }
+
+/* 최소게임 공용 */
+.mini-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 8px 2px; }
+.mini-chip { font-size: 12px; font-weight: 900; color: #fff; background: var(--navy); border-radius: 999px; padding: 5px 12px; }
+.mini-title { margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -.02em; }
+.mini-sub { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.mini-sub b { color: #dc2626; }
+.mini-note { margin: 0; font-size: 12.5px; font-weight: 800; color: #7a4b00; min-height: 16px; word-break: keep-all; }
+
+/* 눈치 7.00초 스톱 */
+.stop-big-clock { font-size: 64px; font-weight: 900; color: #1d4ed8; line-height: 1; font-variant-numeric: tabular-nums; }
+.stop-big-clock.over { color: #dc2626; }
+.stop-big-clock.pressed { color: #15803d; }
+.stop-btn { width: 100%; border: none; border-radius: 28px; background: linear-gradient(180deg, #ef4444, #b91c1c); color: #fff; font-family: inherit; font-size: 44px; font-weight: 900; padding: 26px 10px; box-shadow: 0 8px 0 #7f1d1d; cursor: pointer; letter-spacing: .02em; touch-action: manipulation; }
+.stop-btn:active { transform: translateY(4px); box-shadow: 0 4px 0 #7f1d1d; }
+.stop-btn:disabled { opacity: .75; cursor: default; }
+.stop-btn.pressed { background: linear-gradient(180deg, #22c55e, #15803d); box-shadow: 0 6px 0 #14532d; font-size: 34px; opacity: 1; }
+.stop-btn.roulette-spin { background: linear-gradient(180deg, #8b5cf6, #6d28d9); box-shadow: 0 8px 0 #4c1d95; font-size: 34px; }
+.stop-result-list { width: 100%; background: #fff; border-radius: 18px; padding: 10px; box-shadow: 0 6px 18px rgba(20,33,61,.1); text-align: left; }
+.sr-title { font-size: 14px; font-weight: 900; margin-bottom: 6px; }
+.sr-list { display: flex; flex-direction: column; gap: 5px; }
+.sr-row { display: flex; align-items: center; gap: 6px; background: #f8fafc; border-radius: 12px; padding: 6px 8px; font-size: 14px; font-weight: 800; }
+.sr-row.me { background: #e0edff; box-shadow: 0 0 0 2px #93c5fd; }
+.sr-rank { min-width: 26px; text-align: center; }
+.sr-av { width: 26px; height: 26px; display: inline-flex; }
+.sr-av .pk { width: 100%; height: 100%; }
+.sr-nick { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-time { font-variant-numeric: tabular-nums; color: #1d4ed8; }
+.sr-bonus { color: #15803d; min-width: 34px; text-align: right; }
+.sr-me { margin-top: 8px; text-align: center; font-size: 13.5px; font-weight: 900; color: #1d4ed8; }
+
+/* 하극상 룰렛 */
+.rl-phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+.rlp-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.rlp-card.on { border-color: #f59e0b; background: #fff7cc; box-shadow: 0 0 0 3px rgba(245,158,11,.3); }
+.rlp-icon { font-size: 24px; line-height: 1; }
+.rlp-label { font-size: 12px; font-weight: 900; color: var(--navy); word-break: keep-all; line-height: 1.25; }
+.rl-phone-result { width: 100%; background: #fff7cc; border: 2px solid #fbbf24; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rrp-icon { font-size: 32px; line-height: 1; }
+.rrp-label { font-size: 18px; font-weight: 900; color: #7a2e00; word-break: keep-all; }
+.rrp-detail { font-size: 13px; font-weight: 800; color: #475569; word-break: keep-all; }
+.rrp-delta { font-size: 14px; font-weight: 900; border-radius: 999px; padding: 3px 10px; }
+.rrp-delta.plus { color: #15803d; background: #dcfce7; }
+.rrp-delta.minus { color: #b91c1c; background: #fee2e2; }
+
+/* 최종 결과: 방장 새 게임 버튼 */
+.host-restart { width: 100%; font-size: 19px; padding: 15px; border-radius: 16px; margin-top: 4px; }

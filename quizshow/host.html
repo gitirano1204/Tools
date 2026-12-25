@@ -14,8 +14,9 @@
 
   <!-- 상단 바 -->
   <header class="tv-top">
-    <div class="brand">🎉 우리집 <span>퀴즈쇼</span><em class="brand-v2">v2</em></div>
+    <div class="brand">🎉 우리집 <span>퀴즈쇼</span><em class="brand-v3">v3</em></div>
     <div class="top-right">
+      <button id="customQBtn" class="pill-btn" type="button" title="TV에만 저장되는 내 문제 추가">✏️ 내 문제</button>
       <button id="bgmBtn" class="pill-btn" type="button" aria-pressed="true">🎵 BGM ON</button>
       <button id="sfxBtn" class="pill-btn" type="button" aria-pressed="true">🔔 효과음 ON</button>
       <button id="ttsBtn" class="pill-btn off" type="button" aria-pressed="false">🔇 음성 OFF</button>
@@ -23,6 +24,12 @@
       <button id="exitBtn" class="pill-btn ghost" type="button" title="처음 화면으로">↩ 나가기</button>
     </div>
   </header>
+
+  <!-- v3: 실시간 현재 게임 점수판 (마리오파티 상단 HUD 스타일 · 헤더 바로 아래 고정) -->
+  <div id="scorebar" class="scorebar hidden" aria-label="현재 게임 점수판">
+    <span class="scorebar-label">🎯 현재 점수판</span>
+    <div id="scorebarList" class="scorebar-list"></div>
+  </div>
 
   <!-- 불러오는 중 -->
   <section id="scene-loading" class="scene center">
@@ -52,7 +59,7 @@
         <div class="join-url" id="joinUrl"></div>
         <div id="lobbyStatus" class="lobby-status"><span class="spinner small"></span>중계 서버에 연결하는 중…</div>
         <button id="retryConnBtn" class="big-btn primary hidden" type="button">🔄 연결 다시 시도</button>
-        <p class="lobby-note" id="lobbyNote">TV(이 화면)가 방장이에요. 폰은 버저 역할! 참가자가 입장하면 ‘게임 시작’을 누르세요.</p>
+        <p class="lobby-note" id="lobbyNote">TV(또는 첫 입장한 방장 폰)가 방 규칙을 정하고 게임을 시작해요. 각자 폰에서 닉네임·포켓몬 아바타를 고르세요!</p>
       </div>
       <div class="lobby-qr">
         <div id="qrBox" class="qr-box"></div>
@@ -64,6 +71,7 @@
       <div class="players-head">
         <h2>👥 참가자</h2>
         <span id="playerCount" class="count-badge">0명</span>
+        <span id="hostBadge" class="host-badge"></span>
       </div>
       <div id="playerCards" class="player-cards"></div>
     </div>
@@ -73,12 +81,28 @@
         <div class="mode-row" role="radiogroup" aria-label="게임 모드">
           <button id="modeBoard" class="mode-btn sel" type="button" data-mode="board" role="radio" aria-checked="true">🗺️ 5라운드 보드 <small>기본 · 15문제</small></button>
           <button id="modeClassic" class="mode-btn" type="button" data-mode="classic" role="radio" aria-checked="false">🎯 클래식 <small>문제 수 선택</small></button>
+          <button id="modeCustom" class="mode-btn" type="button" data-mode="custom" role="radio" aria-checked="false">🧩 커스텀 <small>분야 체크</small></button>
           <span id="classicCountRow" class="count-row hidden">
             <button class="count-btn" type="button" data-count="5">5</button>
             <button class="count-btn sel" type="button" data-count="10">10</button>
             <button class="count-btn" type="button" data-count="15">15</button>
             <button class="count-btn" type="button" data-count="20">20</button>
           </span>
+        </div>
+        <div id="customBox" class="custom-box hidden">
+          <div class="preset-row" id="presetRow"></div>
+          <div class="cat-grid" id="catGrid"></div>
+          <div class="style-row">
+            <span class="style-label">진행 방식</span>
+            <button id="styleBoard" class="count-btn sel" type="button" data-style="board">🗺️ 5라운드 보드</button>
+            <button id="styleClassic" class="count-btn" type="button" data-style="classic">🎯 클래식</button>
+            <span id="customCountRow" class="count-row">
+              <button class="count-btn" type="button" data-count="5">5</button>
+              <button class="count-btn sel" type="button" data-count="10">10</button>
+              <button class="count-btn" type="button" data-count="15">15</button>
+              <button class="count-btn" type="button" data-count="20">20</button>
+            </span>
+          </div>
         </div>
         <p id="modeDesc" class="mode-desc">R1 기본 → R2 ⚡아이템전 → R3 💰찬스 ×2 → R4 ⚡아이템전 → R5 🔥파이널 ×3 · 라운드마다 꼴찌가 다음 분야 선택</p>
       </div>
@@ -134,7 +158,7 @@
       <div class="mf-inner">
         <span id="mfIcon" class="mf-icon">💰</span>
         <b id="mfText" class="mf-text">찬스 라운드 ×2배</b>
-        <small id="mfSub" class="mf-sub">정답이면 최대 2,000점!</small>
+        <small id="mfSub" class="mf-sub">정답이면 200점!</small>
       </div>
     </div>
   </section>
@@ -164,13 +188,41 @@
       <ol id="rRanking" class="ranking"></ol>
     </aside>
 
-    <!-- 정답 공개 "짠!" 오버레이: 실루엣 포켓몬 → 풀컬러 / 수학 그림 다시 보기 -->
+    <!-- 정답 공개 "짠!" 오버레이: 실루엣 포켓몬 → 풀컬러 / 수학 그림 다시 보기 / 위인 사진 -->
     <div id="revealPop" class="reveal-pop hidden" aria-hidden="true">
       <div class="pop-card">
         <div id="popImg" class="pop-img"></div>
         <div id="popCap" class="pop-cap"></div>
       </div>
     </div>
+  </section>
+
+  <!-- v3: 눈치 7.00초 스톱 미니게임 -->
+  <section id="scene-stop" class="scene stop hidden">
+    <div class="mini-head">
+      <span class="q-progress">⚡ R2 보너스 미니게임</span>
+      <span class="q-cat">⏱ 눈치 7.00초 스톱</span>
+    </div>
+    <h1 class="mini-title">정확히 <b>7.00초</b>에 STOP!</h1>
+    <p class="mini-sub">폰에 뜬 큰 STOP 버튼을 <b>7.00초</b>에 맞춰 누르세요! 가까운 순서대로 <b>1등 +150 · 2등 +100 · 3등 +50</b></p>
+    <div class="stop-clock"><span id="stopClock">0.00</span><small>초</small></div>
+    <div class="stop-target">목표 7.00초</div>
+    <div id="stopDots" class="stop-dots"></div>
+    <div id="stopResultBox" class="stop-result hidden"></div>
+    <p id="stopHint" class="mini-hint">폰에서 STOP! 버튼을 눌러 주세요…</p>
+  </section>
+
+  <!-- v3: 하극상 룰렛 (R5 파이널 직전) -->
+  <section id="scene-roulette" class="scene roulette hidden">
+    <div class="mini-head">
+      <span class="q-progress">🔥 R5 파이널 직전</span>
+      <span class="q-cat">🎰 하극상 룰렛</span>
+    </div>
+    <h1 class="mini-title" id="rouletteTitle">꼴찌의 반란! 하극상 룰렛</h1>
+    <p class="mini-sub" id="rouletteSub"></p>
+    <div class="roulette-grid" id="rouletteGrid"></div>
+    <div class="roulette-result hidden" id="rouletteResult"></div>
+    <p class="mini-hint" id="rouletteHint"></p>
   </section>
 
   <!-- 최종 결과 (우승 세레머니) -->
@@ -211,6 +263,52 @@
     <div class="rank-foot">
       <span class="hint small">이 TV에 자동 저장돼요 · 새 게임 후에도 유지</span>
       <button id="rankReset" class="pill-btn danger" type="button">🗑 기록 초기화</button>
+    </div>
+  </div>
+</div>
+
+<!-- v3: ✏️ 내 문제 (TV 전용 · localStorage 저장 · 깃허브 미업로드) -->
+<div id="customQModal" class="rank-modal hidden" role="dialog" aria-modal="true" aria-label="우리집 문제 직접 추가">
+  <div class="rank-card cq-card">
+    <div class="rank-head">
+      <h2>✏️ 우리집 문제 직접 추가</h2>
+      <span class="cq-note">🔒 이 문제는 <b>이 TV 브라우저에만</b> 저장돼요 (깃허브 업로드 안 됨). 생일·기념일·가족 TMI·가족 사진을 안전하게 넣어 보세요!</span>
+      <button id="cqClose" class="pill-btn ghost" type="button">✕ 닫기</button>
+    </div>
+    <div class="cq-body">
+      <div class="cq-form">
+        <label class="cq-label" for="cqQuestion">질문</label>
+        <input id="cqQuestion" class="input cq-input" type="text" maxlength="120" placeholder="예: 우리 엄마의 생일은 몇 월 며칠일까요?">
+        <div class="cq-opts">
+          <input id="cqOpt0" class="input cq-input" type="text" maxlength="40" placeholder="보기 A">
+          <input id="cqOpt1" class="input cq-input" type="text" maxlength="40" placeholder="보기 B">
+          <input id="cqOpt2" class="input cq-input" type="text" maxlength="40" placeholder="보기 C">
+          <input id="cqOpt3" class="input cq-input" type="text" maxlength="40" placeholder="보기 D">
+        </div>
+        <div class="cq-row">
+          <label class="cq-label" for="cqAnswer">정답</label>
+          <select id="cqAnswer" class="input cq-input cq-select">
+            <option value="0">A</option>
+            <option value="1">B</option>
+            <option value="2">C</option>
+            <option value="3">D</option>
+          </select>
+          <label class="cq-label" for="cqExplain">해설(선택)</label>
+          <input id="cqExplain" class="input cq-input" type="text" maxlength="120" placeholder="정답 공개 때 보여 줄 한 줄">
+        </div>
+        <div class="cq-row">
+          <label class="cq-label" for="cqImage">사진(선택)</label>
+          <input id="cqImage" class="cq-file" type="file" accept="image/*">
+          <button id="cqImgClear" class="pill-btn ghost" type="button">사진 지우기</button>
+          <img id="cqPreview" class="cq-preview hidden" alt="내 문제 사진 미리보기">
+          <button id="cqSave" class="big-btn primary cq-save" type="button">➕ 문제 저장</button>
+        </div>
+        <p id="cqMsg" class="cq-msg"></p>
+      </div>
+      <div class="cq-list-wrap">
+        <h3 class="cq-list-title">저장된 내 문제 <span id="cqCount">0개</span></h3>
+        <div id="cqList" class="cq-list"></div>
+      </div>
     </div>
   </div>
 </div>

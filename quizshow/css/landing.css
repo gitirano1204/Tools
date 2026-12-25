@@ -67,3 +67,5 @@ html, body { min-height: 100%; }
 .howto-note b { color: #b45309; }
 
 .landing-foot { text-align: center; font-size: 12px; font-weight: 700; color: #94a3b8; padding-bottom: 8px; }
+
+.v3-tag { font-style: normal; font-size: .42em; font-weight: 900; color: #fff; background: #e11d48; border-radius: 999px; padding: .12em .55em; vertical-align: middle; margin-left: .25em; }

@@ -15,7 +15,7 @@
   <!-- 1. 입장 -->
   <section id="screen-join" class="screen">
     <div class="join-wrap">
-      <div class="brand-mini">🎉 우리집 퀴즈쇼</div>
+      <div class="brand-mini">🎉 우리집 퀴즈쇼 <em class="brand-v3m">v3</em></div>
       <h1 class="join-title">폰 버저로 참가</h1>
       <p id="joinDemoNote" class="demo-note hidden">🎮 데모 연습 모드 · 봇 친구들과 함께해요</p>
 
@@ -31,7 +31,7 @@
       </div>
 
       <div class="field">
-        <div class="field-label">포켓몬 아바타 선택 (24종)</div>
+        <div class="field-label">포켓몬 아바타 선택 (24종 · 대기실에서도 바꿀 수 있어요)</div>
         <div id="avatarGrid" class="avatar-grid" role="radiogroup" aria-label="아바타 선택"></div>
       </div>
 
@@ -55,18 +55,63 @@
     </div>
   </section>
 
-  <!-- 3. 대기실 -->
+  <!-- 3. 대기실 (개인: 아바타 자유 변경 / 방장 폰: 규칙·시작 제어) -->
   <section id="screen-lobby" class="screen hidden">
-    <div class="center-wrap">
-      <div class="lobby-emoji">📺</div>
-      <h2 class="lobby-title">TV에서 게임 시작 대기 중…</h2>
-      <p class="lobby-sub">준비됐어요! TV 화면을 보면서 기다려 주세요.</p>
+    <div class="lobby-wrap">
+      <div class="lobby-emoji" id="lobbyEmoji">📺</div>
+      <h2 class="lobby-title" id="lobbyTitle">대기 중…</h2>
+      <p class="lobby-sub" id="lobbySub">TV 화면을 보면서 기다려 주세요.</p>
       <div id="lobbyMe" class="me-chip"></div>
-      <div id="lobbyCount" class="lobby-count"></div>
+      <div class="lobby-row">
+        <button id="lobbyAvatarBtn" class="btn btn-ghost btn-small" type="button">🎨 아바타 바꾸기</button>
+        <span id="lobbyCount" class="lobby-count"></span>
+      </div>
+      <div id="lobbyAvatarPick" class="avatar-pick hidden">
+        <div class="field-label">포켓몬 아바타 변경 — 누르면 바로 TV에 반영!</div>
+        <div id="lobbyAvatarGrid" class="avatar-grid"></div>
+      </div>
+
+      <!-- 방장 폰 제어 패널 -->
+      <div id="hostPanel" class="host-panel hidden">
+        <div class="host-banner">👑 방장 폰 · 규칙을 정하고 게임을 시작하세요</div>
+        <div class="hp-section">
+          <div class="hp-label">게임 모드</div>
+          <div class="hp-mode-row" role="radiogroup" aria-label="게임 모드">
+            <button class="hp-mode-btn" type="button" data-mode="board">🗺️ 5라운드 보드</button>
+            <button class="hp-mode-btn" type="button" data-mode="classic">🎯 클래식</button>
+            <button class="hp-mode-btn" type="button" data-mode="custom">🧩 커스텀</button>
+          </div>
+          <div id="hpClassicRow" class="hp-count-row hidden">
+            <button class="hp-count" type="button" data-count="5">5</button>
+            <button class="hp-count" type="button" data-count="10">10</button>
+            <button class="hp-count" type="button" data-count="15">15</button>
+            <button class="hp-count" type="button" data-count="20">20</button>
+            <span class="hp-unit">문제</span>
+          </div>
+          <div id="hpCustomBox" class="hp-custom hidden">
+            <div class="hp-presets" id="hpPresets"></div>
+            <div class="hp-cats" id="hpCats"></div>
+            <div class="hp-style-row">
+              <span class="hp-label">진행 방식</span>
+              <button class="hp-count" type="button" id="hpStyleBoard">🗺️ 보드</button>
+              <button class="hp-count" type="button" id="hpStyleClassic">🎯 클래식</button>
+              <span id="hpCustomCountRow" class="hp-count-row hidden">
+                <button class="hp-count" type="button" data-ccount="5">5</button>
+                <button class="hp-count" type="button" data-ccount="10">10</button>
+                <button class="hp-count" type="button" data-ccount="15">15</button>
+                <button class="hp-count" type="button" data-ccount="20">20</button>
+              </span>
+            </div>
+          </div>
+          <p id="hpDesc" class="hp-desc"></p>
+        </div>
+        <button id="hostStartBtn" class="btn btn-primary hp-start" type="button" disabled>🚀 게임 시작</button>
+      </div>
+      <div id="guestPanel" class="guest-panel hidden">방장(TV 또는 첫 입장한 폰)이 게임을 시작하면 자동으로 넘어가요.</div>
     </div>
   </section>
 
-  <!-- 3.5 스테이지 보드: 꼴찌 분야 선택 / 라운드 이동 -->
+  <!-- 3.5 스테이지 보드: 꼴찌 분야 선택(20초 + 확정) / 라운드 이동 -->
   <section id="screen-board" class="screen hidden">
     <div class="pick-wrap">
       <span id="bRoundChip" class="q-chip">R2 입장</span>
@@ -75,9 +120,10 @@
       <p id="bSub" class="b-sub"></p>
       <div id="bPickTimer" class="pick-timer hidden">
         <div class="pick-track"><div id="pickBar" class="pick-bar"></div></div>
-        <span id="pickSec" class="pick-sec">5</span>
+        <span id="pickSec" class="pick-sec">20</span>
       </div>
       <div id="pickOptions" class="pick-options"></div>
+      <button id="pickConfirm" class="btn btn-primary pick-confirm hidden" type="button" disabled>✅ 확정!</button>
       <div id="bPickerNote" class="b-picker-note"></div>
     </div>
   </section>
@@ -96,6 +142,8 @@
       <div class="ptimer-track"><div id="qTimerBar" class="ptimer-bar"></div></div>
     </div>
     <div id="doubleBadge" class="double-badge hidden"></div>
+    <div id="hintBadge" class="hint-badge hidden">💡 룰렛 힌트! 오답 1개가 사라졌어요</div>
+    <div id="shuffleBadge" class="shuffle-badge hidden">🔀 셔플 폭탄! 2초마다 보기 위치가 바뀌어요</div>
 
     <div class="play-area">
       <div class="choices-wrap">
@@ -109,11 +157,12 @@
       </div>
 
       <div id="itemNotice" class="item-notice hidden"></div>
-      <div id="items" class="items items4">
+      <div id="items" class="items items5">
         <button id="itemFreeze" class="item-btn" type="button"></button>
         <button id="itemFog" class="item-btn" type="button"></button>
         <button id="itemDouble" class="item-btn" type="button"></button>
         <button id="itemFifty" class="item-btn" type="button"></button>
+        <button id="itemShuffle" class="item-btn" type="button"></button>
       </div>
 
       <div id="freezeOverlay" class="freeze-overlay hidden" aria-hidden="true">
@@ -133,7 +182,7 @@
 
     <div class="r-hero-wrap">
       <div id="rHero" class="r-hero good">🎉 정답!</div>
-      <div id="rHeroPoints" class="r-hero-points">+850점</div>
+      <div id="rHeroPoints" class="r-hero-points">+100점</div>
       <div id="rHeroSub" class="r-hero-sub"></div>
     </div>
 
@@ -149,7 +198,34 @@
     </div>
 
     <ol id="rRanking" class="mini-ranking"></ol>
+    <button id="hostNextBtn" class="btn btn-primary host-next hidden" type="button">다음 ▶</button>
     <p class="r-hint">다음 문제는 TV 화면에서 곧 시작돼요!</p>
+  </section>
+
+  <!-- 5.5 v3: 눈치 7.00초 스톱 -->
+  <section id="screen-stop" class="screen hidden">
+    <div class="mini-wrap">
+      <div class="mini-chip">⚡ R2 보너스 미니게임</div>
+      <h2 class="mini-title">눈치 7.00초 스톱!</h2>
+      <p class="mini-sub">정확히 <b>7.00초</b>에 STOP! 버튼을 누르세요!</p>
+      <div id="stopBigClock" class="stop-big-clock">0.00</div>
+      <button id="stopBtn" class="stop-btn" type="button">STOP!</button>
+      <p id="stopNote" class="mini-note">버튼이 나타나면 바로 시간이 가요. 7.00초에 맞춰 누르세요!</p>
+      <div id="stopResultList" class="stop-result-list hidden"></div>
+    </div>
+  </section>
+
+  <!-- 5.6 v3: 하극상 룰렛 -->
+  <section id="screen-roulette" class="screen hidden">
+    <div class="mini-wrap">
+      <div class="mini-chip">🔥 R5 파이널 직전 · 🎰 하극상 룰렛</div>
+      <h2 class="mini-title" id="roulettePhoneTitle">꼴찌의 반란!</h2>
+      <p class="mini-sub" id="roulettePhoneSub"></p>
+      <div id="roulettePhoneGrid" class="rl-phone-grid"></div>
+      <button id="rouletteSpinBtn" class="stop-btn roulette-spin hidden" type="button">🎰 룰렛 돌리기!</button>
+      <div id="roulettePhoneResult" class="rl-phone-result hidden"></div>
+      <p id="roulettePhoneNote" class="mini-note"></p>
+    </div>
   </section>
 
   <!-- 6. 최종 결과 -->
@@ -157,7 +233,9 @@
     <div class="final-head">🏆 최종 결과</div>
     <div id="fMe" class="final-me"></div>
     <ol id="fRanking" class="mini-ranking final"></ol>
-    <p class="r-hint">TV에서 ‘새 게임 시작’을 누르면 대기실로 돌아가요.</p>
+    <button id="hostRestartBtn" class="btn btn-primary host-restart hidden" type="button">🔄 새 게임 시작</button>
+    <p id="finalGuestNote" class="r-hint hidden">방장이 새 게임을 준비하는 중...</p>
+    <p id="finalHint" class="r-hint">방장이 ‘새 게임 시작’을 누르면 대기실로 돌아가요.</p>
   </section>
 
   <!-- 방해 아이템 대상 선택 시트 -->

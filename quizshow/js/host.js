@@ -1,4 +1,4 @@
-/* 우리집 퀴즈쇼 v2 - TV 호스트 (WSS 중계 호스트 + 데모 모드 + 스테이지 보드 + Web Audio + 명예의 전당) */
+/* 우리집 퀴즈쇼 v3 - TV 호스트 (WSS 중계 + 데모 + 스테이지 보드 + 상단 점수판 + 미니게임 + 내 문제) */
 (function () {
   'use strict';
   var QS = window.QS;
@@ -8,18 +8,23 @@
   function $(sel) { return document.querySelector(sel); }
 
   var el = {
-    bgmBtn: $('#bgmBtn'), sfxBtn: $('#sfxBtn'), ttsBtn: $('#ttsBtn'), rankBtn: $('#rankBtn'), exitBtn: $('#exitBtn'),
+    customQBtn: $('#customQBtn'), bgmBtn: $('#bgmBtn'), sfxBtn: $('#sfxBtn'), ttsBtn: $('#ttsBtn'), rankBtn: $('#rankBtn'), exitBtn: $('#exitBtn'),
+    scorebar: $('#scorebar'), scorebarList: $('#scorebarList'),
     scenes: {
       loading: $('#scene-loading'), error: $('#scene-error'), lobby: $('#scene-lobby'),
-      board: $('#scene-board'), question: $('#scene-question'), reveal: $('#scene-reveal'), final: $('#scene-final')
+      board: $('#scene-board'), question: $('#scene-question'), reveal: $('#scene-reveal'),
+      stop: $('#scene-stop'), roulette: $('#scene-roulette'), final: $('#scene-final')
     },
     errorTitle: $('#errorTitle'), errorText: $('#errorText'), errorRetry: $('#errorRetry'),
     roomCode: $('#roomCode'), roomCodeRow: $('#roomCodeRow'), joinUrl: $('#joinUrl'),
     lobbyStatus: $('#lobbyStatus'), retryConnBtn: $('#retryConnBtn'), lobbyNote: $('#lobbyNote'),
     qrBox: $('#qrBox'), qrWrap: $('.lobby-qr'),
-    playerCount: $('#playerCount'), playerCards: $('#playerCards'),
+    playerCount: $('#playerCount'), playerCards: $('#playerCards'), hostBadge: $('#hostBadge'),
     startBtn: $('#startBtn'), startHint: $('#startHint'), lobbyRankBtn: $('#lobbyRankBtn'),
-    modeBoard: $('#modeBoard'), modeClassic: $('#modeClassic'), classicCountRow: $('#classicCountRow'), modeDesc: $('#modeDesc'),
+    modeBoard: $('#modeBoard'), modeClassic: $('#modeClassic'), modeCustom: $('#modeCustom'),
+    classicCountRow: $('#classicCountRow'), customBox: $('#customBox'), presetRow: $('#presetRow'), catGrid: $('#catGrid'),
+    styleBoard: $('#styleBoard'), styleClassic: $('#styleClassic'), customCountRow: $('#customCountRow'),
+    modeDesc: $('#modeDesc'),
     boardChip: $('#boardChip'), boardMsg: $('#boardMsg'), boardCount: $('#boardCount'),
     stageBoard: $('#stageBoard'), stageNodes: $('#stageNodes'), stagePins: $('#stagePins'), boardNextInfo: $('#boardNextInfo'),
     qProgress: $('#qProgress'), qRoundChip: $('#qRoundChip'), qCategory: $('#qCategory'), qItemBadge: $('#qItemBadge'),
@@ -31,12 +36,19 @@
     rText: $('#rText'), rOptions: $('#rOptions'),
     rExplain: $('#rExplain'), rAnswerers: $('#rAnswerers'), nextBtn: $('#nextBtn'),
     autoNextBar: $('#autoNextBar'), autoNextHint: $('#autoNextHint'), rRanking: $('#rRanking'),
+    stopClock: $('#stopClock'), stopDots: $('#stopDots'), stopResultBox: $('#stopResultBox'), stopHint: $('#stopHint'),
+    rouletteTitle: $('#rouletteTitle'), rouletteSub: $('#rouletteSub'), rouletteGrid: $('#rouletteGrid'),
+    rouletteResult: $('#rouletteResult'), rouletteHint: $('#rouletteHint'),
     pod2: $('#pod2'), pod3: $('#pod3'), champion: $('#champion'), champAv: $('#champAv'), champNick: $('#champNick'),
     champScore: $('#champScore'), finalRanking: $('#finalRanking'), finalMode: $('#finalMode'),
     finalRankBtn: $('#finalRankBtn'), restartBtn: $('#restartBtn'),
     rankModal: $('#rankModal'), rankTabTop: $('#rankTabTop'), rankTabWins: $('#rankTabWins'), rankClose: $('#rankClose'),
     rankBody: $('#rankBody'), rankReset: $('#rankReset'),
     revealPop: $('#revealPop'), popImg: $('#popImg'), popCap: $('#popCap'),
+    customQModal: $('#customQModal'), cqClose: $('#cqClose'), cqQuestion: $('#cqQuestion'),
+    cqOpt0: $('#cqOpt0'), cqOpt1: $('#cqOpt1'), cqOpt2: $('#cqOpt2'), cqOpt3: $('#cqOpt3'),
+    cqAnswer: $('#cqAnswer'), cqExplain: $('#cqExplain'), cqImage: $('#cqImage'), cqImgClear: $('#cqImgClear'),
+    cqPreview: $('#cqPreview'), cqSave: $('#cqSave'), cqMsg: $('#cqMsg'), cqList: $('#cqList'), cqCount: $('#cqCount'),
     tvToast: $('#tvToast'), phoneDock: $('#phoneDock'), phoneSlot: $('#phoneSlot')
   };
 
@@ -45,20 +57,27 @@
   var engine = null;
   var code = '';
   var currentScene = 'loading';
-  var currentQuestion = null; // question 이벤트 데이터
+  var currentQuestion = null; // question 이벤트 데이터(원본 컬러 image 포함)
   var revealData = null;
   var lastPickData = null;    // 폰에 보낸 pick 메시지(재접속용)
   var lastBoardData = null;   // 폰에 보낸 board 메시지(재접속용)
+  var lastStopData = null;
+  var lastRouletteData = null;
   var boardMsgDeadline = 0;
+  var pickHighlightCat = null;
 
-  var modeState = { mode: 'board', count: 10 };
+  // v3 모드 상태 (TV 또는 방장 폰에서 변경 → lobbyCfg 로 동기화)
+  var modeState = { mode: 'board', count: 10, customStyle: 'board', customCount: 10, cats: null };
 
   var timerRaf = 0;
   var autoRaf = 0;
   var boardRaf = 0;
+  var stopRaf = 0;
+  var rouletteTimer = 0;
   var toastTimer = 0;
   var multFlashTimer = 0;
   var popTimer = 0;
+  var cqImageData = '';
 
   // ---------------- TTS 사회자 (기본 OFF: BGM·효과음과 충돌 방지) ----------------
   var TTS = {
@@ -146,8 +165,50 @@
     if (timerRaf) { cancelAnimationFrame(timerRaf); timerRaf = 0; }
     if (autoRaf) { cancelAnimationFrame(autoRaf); autoRaf = 0; }
     if (boardRaf) { cancelAnimationFrame(boardRaf); boardRaf = 0; }
+    if (stopRaf) { cancelAnimationFrame(stopRaf); stopRaf = 0; }
+    if (rouletteTimer) { clearInterval(rouletteTimer); rouletteTimer = 0; }
     clearTimeout(multFlashTimer); multFlashTimer = 0;
     clearTimeout(popTimer); popTimer = 0;
+  }
+
+  // v3: 삼성 Tizen 은 100dvh·flex gap 계산이 불안정 → JS 로 실제 픽셀 높이를 박아 준다
+  function fitViewport() {
+    var h = window.innerHeight || document.documentElement.clientHeight || 720;
+    var w = window.innerWidth || document.documentElement.clientWidth || 1280;
+    var app = $('#tvApp');
+    if (app) app.style.height = Math.max(420, Math.floor(h)) + 'px';
+    document.body.style.height = Math.max(420, Math.floor(h)) + 'px';
+    var topEl = document.querySelector('.tv-top');
+    var topH = (topEl && topEl.offsetHeight) ? topEl.offsetHeight : 54;
+    var sbH = (el.scorebar && !el.scorebar.classList.contains('hidden')) ? Math.max(46, Math.min(70, Math.round(h * 0.082))) : 0;
+    if (el.scorebar) {
+      el.scorebar.style.height = sbH ? (sbH + 'px') : '';
+      el.scorebar.style.lineHeight = sbH ? (sbH + 'px') : '';
+    }
+    // 활성 Scene 높이를 픽셀로 고정 (Tizen flex 높이 계산 버그 회피)
+    var padV = 30;
+    var remain = Math.max(280, Math.floor(h - topH - sbH - padV - 14));
+    Object.keys(el.scenes).forEach(function (k) {
+      var sc = el.scenes[k];
+      if (!sc) return;
+      if (k === currentScene) { sc.style.flex = '0 0 auto'; sc.style.height = remain + 'px'; }
+      else { sc.style.flex = ''; sc.style.height = ''; }
+    });
+    if (currentScene === 'board' && el.stageBoard) {
+      el.stageBoard.style.height = Math.max(280, Math.floor(remain * 0.72)) + 'px';
+      applyBoardHeights();
+    }
+    if (typeof window.__qsFit === 'function') window.__qsFit(w, h);
+  }
+
+  // v3: Tizen 의 table-cell height 계산 방어 — 카드에 명시적 픽셀 높이를 직접 박는다
+  function applyBoardHeights() {
+    if (!el.stageBoard || !el.stageNodes) return;
+    var H = el.stageBoard.clientHeight || 0;
+    if (!H) return;
+    var nh = Math.max(200, H - 86);
+    var nodes = el.stageNodes.querySelectorAll('.stage-node');
+    for (var i = 0; i < nodes.length; i++) nodes[i].style.height = nh + 'px';
   }
 
   function showScene(name) {
@@ -159,12 +220,33 @@
       el.scenes[k].classList.toggle('hidden', k !== name);
     });
     currentScene = name;
+    // 점수판은 게임 중 화면(보드·문제·정답·미니게임) 상단에 항상 고정
+    var inGame = (name === 'board' || name === 'question' || name === 'reveal' || name === 'stop' || name === 'roulette');
+    el.scorebar.classList.toggle('hidden', !inGame);
+    fitViewport();
+    if (inGame && engine) renderScorebar(engine.playerList());
   }
 
   function showError(title, text) {
     el.errorTitle.textContent = title || '문제가 생겼어요';
     el.errorText.textContent = text || '';
     showScene('error');
+  }
+
+  // ---------------- v3: 상단 실시간 점수판 (마리오파티 HUD 스타일) ----------------
+  function renderScorebar(players) {
+    if (!el.scorebarList) return;
+    var rk = QS.rankPlayers(players || (engine ? engine.playerList() : []));
+    if (!rk.length) { el.scorebarList.innerHTML = ''; return; }
+    el.scorebarList.innerHTML = rk.map(function (p) {
+      var medal = p.rank === 1 ? '🥇' : p.rank === 2 ? '🥈' : p.rank === 3 ? '🥉' : p.rank;
+      return '<div class="sb-card r' + p.rank + (p.connected ? '' : ' off') + '" data-pid="' + QS.esc(p.pid) + '">' +
+        '<span class="sb-rank">' + medal + '</span>' +
+        '<span class="sb-av">' + QS.avatarHtml(p.avatar) + '</span>' +
+        '<span class="sb-nick">' + QS.esc(p.nick) + '</span>' +
+        '<b class="sb-score">' + QS.fmt(p.score) + '</b>' +
+        '</div>';
+    }).join('');
   }
 
   // ---------------- QR ----------------
@@ -223,8 +305,6 @@
   }
 
   // ================= 네트워크 (WSS 중계 · MQTT over WebSocket) =================
-  //  TV(호스트)는 공개 MQTT 브로커(wss://)에 붙어 pickle-qs-v1/{방코드}/to-host 를 구독하고
-  //  폰들에는 to-players(전체 브로드캐스트) · to-player/{pid}(특정 폰) 토픽으로 보낸다.
   var conns = new Map();       // pid -> 가상 연결 객체 { pid, open, send }
   var seen = {};               // pid -> 마지막 수신 시각 (하트비트 감지)
   var hostNet = {
@@ -256,7 +336,7 @@
     renderQR(el.qrBox, url);
   }
 
-  // 메시지 순서 보호용 일련번호: 폰은 상태 메시지(lobby/question/reveal/final/pick/board)의 _s가 더 오래되면 무시한다.
+  // 메시지 순서 보호용 일련번호: 폰은 상태 메시지의 _s가 더 오래되면 무시한다.
   function stamp(msg) {
     hostNet.seq++;
     msg._s = hostNet.seq;
@@ -278,7 +358,6 @@
     showRetry();
   }
 
-  // ---- 중계 브로커 연결 (실패하면 다음 브로커로 폴백, 3개 모두 실패하면 재시도 버튼) ----
   function connectHostNet() {
     if (DEMO) return;
     hostNet.gen++;
@@ -333,7 +412,6 @@
     client.connect();
   }
 
-  // TV가 살아 있음을 알리는 하트비트(2초 간격). 폰은 이 신호가 끊기면 연결 끊김 배너를 띄운다.
   function startHostHeartbeat() {
     stopHostHeartbeat();
     var beat = function () {
@@ -347,13 +425,14 @@
     if (hostNet.hbTimer) { clearInterval(hostNet.hbTimer); hostNet.hbTimer = 0; }
   }
 
-  // 폰이 9초 넘게 아무 신호(ping·hello·answer·item)도 없으면 오프라인으로 정리
+  // 폰이 9초 넘게 아무 신호도 없으면 오프라인으로 정리
   function startPresenceWatch() {
     if (hostNet.watchTimer) return;
     hostNet.watchTimer = setInterval(function () {
       if (DEMO || !engine || engine.phase === 'final') return;
       var now = Date.now();
       var changed = false;
+      var hostBefore = engine.hostPid;
       conns.forEach(function (c, pid) {
         if (now - (seen[pid] || 0) > 9000) {
           conns.delete(pid);
@@ -364,6 +443,8 @@
       });
       if (changed && engine.phase === 'question') refreshAnswered();
       else if (changed && engine.phase === 'lobby') renderLobby(engine.playerList());
+      if (changed && hostBefore !== engine.hostPid) broadcastLobbyCfg();
+      if (changed) renderScorebar(engine.playerList());
     }, 1500);
   }
 
@@ -398,21 +479,26 @@
     seen[pid] = Date.now();
 
     engine.addOrRestore(pid, nick, avatar);
+    if (DEMO) {
+      var dp = engine.getPlayer(pid);
+      if (dp && !dp.isBot && engine.phase === 'lobby') engine.hostPid = pid; // 데모: 폰이 방장
+    }
     if (!wasHere) { tvToast('🟢 ' + nick + ' 입장!', 1600); sfx('join'); }
 
     sendState(pid);
+    sendLobbyCfgTo(pid);
 
     if (engine.phase === 'question' && currentQuestion) {
       refreshAnswered();
       sendTo(pid, { t: 'answered', count: countAnswered(), total: engine.activePlayers().length });
     } else if (engine.phase === 'lobby') renderLobby(engine.playerList());
+    renderScorebar(engine.playerList());
   }
 
   function makeConnSend(pid) {
     return function (m) { sendTo(pid, m); };
   }
 
-  // 폰 하트비트(2.5초 간격). 호스트가 오프라인으로 정리한 폰이 돌아오면 다시 입장 처리한다.
   function onPing(pid, msg) {
     var p = engine.getPlayer(pid);
     if (p && conns.has(pid)) {
@@ -447,7 +533,7 @@
     updateAnswered(countAnswered(), engine.activePlayers().length);
   }
 
-  var itemAckMemo = {}; // pid|kind -> { reqId, ack } : 같은 요청이 재전송되면 같은 성공 응답을 다시 보낸다
+  var itemAckMemo = {}; // pid|kind -> { reqId, ack }
 
   function handleGuestMessage(pid, msg) {
     switch (msg.t) {
@@ -455,6 +541,7 @@
         var r = engine.submitAnswer(pid, msg.qIndex, msg.choice);
         if (r.ok || r.reason === 'dup') {
           sendTo(pid, { t: 'answerAck', qIndex: msg.qIndex, choice: msg.choice, dup: r.reason === 'dup' });
+          renderScorebar(engine.playerList());
         } else {
           sendTo(pid, { t: 'answerResult', ok: false, qIndex: msg.qIndex, reason: r.reason || 'fail' });
         }
@@ -479,23 +566,179 @@
         }
         break;
       }
+      case 'pickHi': {
+        var hr = engine.pickHighlight(pid, String(msg.cat == null ? '' : msg.cat));
+        if (!hr.ok) sendTo(pid, { t: 'pickReject', reason: hr.reason || '지금은 선택할 수 없어요.' });
+        break;
+      }
       case 'pick': {
         var pr = engine.pickCategory(pid, String(msg.cat == null ? '' : msg.cat));
         if (!pr.ok) sendTo(pid, { t: 'pickReject', reason: pr.reason || '지금은 선택할 수 없어요.' });
+        break;
+      }
+      case 'avatar': {
+        if (engine.phase !== 'lobby') { sendTo(pid, { t: 'avatarAck', ok: false, reason: '대기실에서만 아바타를 바꿀 수 있어요.' }); break; }
+        var ar = engine.setAvatar(pid, msg.avatar);
+        sendTo(pid, { t: 'avatarAck', ok: ar.ok, avatar: ar.avatar || null, reason: ar.reason || '' });
+        break;
+      }
+      case 'stop': {
+        engine.submitStop(pid, msg.elapsedMs);
+        break;
+      }
+      case 'rouletteSpin': {
+        var rr = engine.spinRoulette(pid, false);
+        if (!rr.ok) sendTo(pid, { t: 'rouletteReject', reason: rr.reason || '지금은 돌릴 수 없어요.' });
+        break;
+      }
+      case 'hostCtl': {
+        handleHostCtl(pid, msg);
         break;
       }
       case 'bye': {
         if (conns.has(pid)) {
           conns.delete(pid);
           delete seen[pid];
+          var hb = engine.hostPid;
           engine.setConnected(pid, false);
           if (engine.phase === 'lobby') renderLobby(engine.playerList());
           else if (engine.phase === 'question') refreshAnswered();
+          if (hb !== engine.hostPid) broadcastLobbyCfg();
+          renderScorebar(engine.playerList());
         }
         break;
       }
       default: break;
     }
+  }
+
+  // v3: 방장 폰 제어 (게임 모드/카테고리/프리셋/시작/다음/새 게임)
+  function handleHostCtl(pid, msg) {
+    if (engine.hostPid !== pid) {
+      sendTo(pid, { t: 'hostReject', reason: '방장만 바꿀 수 있어요.' });
+      return;
+    }
+    var act = String(msg.action || '');
+    if (act === 'cfg') {
+      applyCfgPatch(msg.cfg || {});
+      broadcastLobbyCfg();
+      sendLobbyCfgTo(pid);
+      sfx('select');
+    } else if (act === 'start') {
+      if (engine.phase !== 'lobby') return;
+      if (!canStartNow()) { sendTo(pid, { t: 'hostReject', reason: '참가자를 기다리는 중이에요.' }); return; }
+      TTS.init();
+      if (QS.Audio) QS.Audio.unlock();
+      sfx('start');
+      startGameFromState();
+    } else if (act === 'next') {
+      engine.goNext();
+    } else if (act === 'restart') {
+      if (engine.phase !== 'final') return;
+      if (DEMO) { clearBotTimers(); botEffects.clear(); }
+      engine.restart();
+    }
+  }
+
+  function applyCfgPatch(c) {
+    if (!c || typeof c !== 'object') return;
+    if (c.mode === 'board' || c.mode === 'classic' || c.mode === 'custom') modeState.mode = c.mode;
+    if (c.count != null) {
+      var n = Number(c.count);
+      if (QS.CLASSIC_COUNTS.indexOf(n) >= 0) modeState.count = n;
+    }
+    if (c.customStyle === 'board' || c.customStyle === 'classic') modeState.customStyle = c.customStyle;
+    if (c.customCount != null) {
+      var n2 = Number(c.customCount);
+      if (QS.CLASSIC_COUNTS.indexOf(n2) >= 0) modeState.customCount = n2;
+    }
+    if (c.preset) {
+      for (var i = 0; i < QS.PRESETS.length; i++) {
+        if (QS.PRESETS[i].id === c.preset) {
+          var pc = QS.PRESETS[i].cats;
+          modeState.cats = pc ? pc.filter(function (x) { return engine.categories.indexOf(x) >= 0; }) : null;
+          break;
+        }
+      }
+    }
+    if (c.cats === null) modeState.cats = null;
+    else if (Array.isArray(c.cats)) {
+      var valid = c.cats.filter(function (x) { return engine.categories.indexOf(x) >= 0; });
+      modeState.cats = valid.length === engine.categories.length ? null : valid;
+    }
+    updateModeUi();
+  }
+
+  function cfgWire() {
+    return {
+      mode: modeState.mode, count: modeState.count,
+      customStyle: modeState.customStyle, customCount: modeState.customCount,
+      cats: modeState.cats ? modeState.cats.slice() : null
+    };
+  }
+
+  function lobbyCfgPayload() {
+    var counts = {};
+    engine.categories.forEach(function (c) {
+      counts[c] = 0;
+      for (var i = 0; i < engine.all.length; i++) if (engine.all[i].category === c) counts[c]++;
+    });
+    return {
+      t: 'lobbyCfg', cfg: cfgWire(), hostPid: engine.hostPid,
+      categories: engine.categories.slice(), counts: counts,
+      presets: QS.PRESETS,
+      customQCount: (QS.CustomQ.load() || []).length,
+      customCat: QS.CUSTOMQ_CAT,
+      players: engine.playerList()
+    };
+  }
+
+  function broadcastLobbyCfg() {
+    if (!engine) return;
+    broadcast(lobbyCfgPayload());
+    updateModeUi();
+  }
+
+  function sendLobbyCfgTo(pid) {
+    if (!engine) return;
+    var p = lobbyCfgPayload();
+    sendTo(pid, p);
+  }
+
+  function canStartNow() {
+    var active = engine.activePlayers();
+    if (DEMO) return !!demoConn && active.length >= 1;
+    return active.length >= 1 && hostNet.ready;
+  }
+
+  function startGameFromState() {
+    var opts = { cats: null, count: modeState.count, mode: modeState.mode };
+    if (modeState.mode === 'custom') {
+      opts.mode = modeState.customStyle === 'classic' ? 'classic' : 'board';
+      opts.count = modeState.customCount;
+      opts.cats = modeState.cats ? modeState.cats.slice() : null;
+    } else if (modeState.mode === 'classic') {
+      opts.mode = 'classic';
+      opts.count = modeState.count;
+    } else {
+      opts.mode = 'board';
+    }
+    var extra = QS.CustomQ.toEngine(QS.CustomQ.load());
+    engine.setExtraQuestions(extra);
+    if (opts.cats) {
+      opts.cats = opts.cats.filter(function (c) { return engine.categories.indexOf(c) >= 0; });
+      if (!opts.cats.length) opts.cats = null;
+    }
+    engine.startGame(opts);
+  }
+
+  // 질문 메시지에서 dataURL 사진은 네트워크(PACK_LIMIT) 때문에 빼고 hasFigure 로만 알린다
+  function wireQuestionFields(d) {
+    var img = d.image || '';
+    if (img.indexOf('data:') === 0) img = '';
+    return {
+      image: img, silhouette: !!d.silhouette, hasFigure: !!d.hasFigure
+    };
   }
 
   function sendTo(pid, msg) {
@@ -519,7 +762,7 @@
     var players = engine.playerList();
 
     if (engine.phase === 'lobby') {
-      sendTo(pid, { t: 'lobby', players: players });
+      sendTo(pid, { t: 'lobby', players: players, hostPid: engine.hostPid, cfg: cfgWire() });
       return;
     }
     if (engine.phase === 'pick' && engine.pick) {
@@ -531,11 +774,26 @@
       for (var bk in lastBoardData) if (Object.prototype.hasOwnProperty.call(lastBoardData, bk)) bd[bk] = lastBoardData[bk];
       bd.ms = Math.max(0, (lastBoardData._at ? (lastBoardData._at + lastBoardData.ms) : Date.now()) - Date.now());
       delete bd._at;
+      bd.hostPid = engine.hostPid;
       sendTo(pid, bd);
+      return;
+    }
+    if (engine.phase === 'stop' && lastStopData) {
+      var sd = {};
+      for (var sk in lastStopData) if (Object.prototype.hasOwnProperty.call(lastStopData, sk)) sd[sk] = lastStopData[sk];
+      sd.endAt = Date.now() + Math.max(0, lastStopData._endAt - Date.now());
+      sd.startAt = Date.now() - Math.max(0, Date.now() - lastStopData._startAt);
+      sd.hostPid = engine.hostPid;
+      sendTo(pid, sd);
+      return;
+    }
+    if ((engine.phase === 'stopResult' || engine.phase === 'roulette' || engine.phase === 'rouletteResult') && lastRouletteData && engine.phase !== 'stopResult') {
+      sendTo(pid, lastRouletteData);
       return;
     }
     if (engine.phase === 'question' && currentQuestion) {
       var a = engine.answers.get(pid);
+      var wf = wireQuestionFields(currentQuestion);
       sendTo(pid, {
         t: 'question', index: currentQuestion.index, total: currentQuestion.total,
         category: currentQuestion.category, question: currentQuestion.question,
@@ -544,7 +802,9 @@
         mode: currentQuestion.mode, round: currentQuestion.round, roundMult: currentQuestion.roundMult,
         mult: currentQuestion.mult, roundName: currentQuestion.roundName, roundIcon: currentQuestion.roundIcon,
         itemRound: currentQuestion.itemRound, inRoundNo: currentQuestion.inRoundNo, inRoundOf: currentQuestion.inRoundOf,
-        hasFigure: !!currentQuestion.hasFigure, image: currentQuestion.image || '', silhouette: !!currentQuestion.silhouette,
+        hasFigure: wf.hasFigure, image: wf.image, silhouette: wf.silhouette,
+        hintRemove: (typeof currentQuestion.hintRemove === 'number') ? currentQuestion.hintRemove : -1,
+        hostPid: engine.hostPid,
         players: players,
         you: {
           used: used, answered: !!a, choice: a ? a.choice : null,
@@ -564,13 +824,14 @@
         roundMult: revealData.roundMult, roundName: revealData.roundName, roundIcon: revealData.roundIcon,
         itemRound: revealData.itemRound, inRoundNo: revealData.inRoundNo, inRoundOf: revealData.inRoundOf,
         autoNextMs: Math.max(0, engine.autoNextMs - (Date.now() - engine.revealAt)),
-        players: players, you: { used: used }
+        hostPid: engine.hostPid, players: players, you: { used: used }
       });
       return;
     }
     if (engine.phase === 'final') {
       sendTo(pid, { t: 'final', ranking: QS.rankPlayers(players), mode: engine.mode,
-        modeLabel: engine.mode === 'board' ? '5라운드 보드' : ('클래식 ' + engine.seq.length + '문제') });
+        modeLabel: engine.mode === 'board' ? '5라운드 보드' : ('클래식 ' + engine.seq.length + '문제'),
+        hostPid: engine.hostPid });
     }
   }
 
@@ -581,6 +842,7 @@
   var botTimers = [];
   var botEffects = new Map();
   var demoPickTimer = 0;
+  var demoAutoTimer = 0;
 
   function postToPhone(msg) {
     if (!demoFrame || !demoFrame.contentWindow) return;
@@ -596,6 +858,7 @@
     botTimers.forEach(function (t) { clearTimeout(t); });
     botTimers = [];
     if (demoPickTimer) { clearTimeout(demoPickTimer); demoPickTimer = 0; }
+    if (demoAutoTimer) { clearTimeout(demoAutoTimer); demoAutoTimer = 0; }
   }
 
   function setupDemo() {
@@ -628,19 +891,20 @@
     el.joinUrl.classList.add('hidden');
     var kicker = document.querySelector('.kicker');
     if (kicker) kicker.textContent = '🎮 데모 연습 모드 — TV 화면과 폰 화면을 한 화면에서 같이 체험해요';
-    el.lobbyNote.textContent = '데모 모드예요. 오른쪽 폰 화면에서 닉네임을 정해 입장하면 봇 3명과 함께 연습 게임을 할 수 있어요.';
+    el.lobbyNote.textContent = '데모 모드예요. 오른쪽 폰 화면에서 닉네임을 정해 입장하면 봇 3명과 함께 연습 게임을 할 수 있어요. 방장 폰 제어도 그대로 체험돼요!';
     setLobbyStatus('✅ 데모 모드 · 봇 3명 대기 중', 'ok');
     hideRetry();
 
     demoBots = [
-      { pid: 'bot_minsu', nick: '봇 민수', avatar: 'pikachu', acc: 0.6 },
-      { pid: 'bot_jisu', nick: '봇 지수', avatar: 'eevee', acc: 0.7 },
-      { pid: 'bot_hyunwoo', nick: '봇 현우', avatar: 'charizard', acc: 0.45 }
+      { pid: 'bot_minsu', nick: '봇 민수', avatar: 'pikachu', acc: 0.6, skill: 0.45 },
+      { pid: 'bot_jisu', nick: '봇 지수', avatar: 'eevee', acc: 0.7, skill: 0.8 },
+      { pid: 'bot_hyunwoo', nick: '봇 현우', avatar: 'charizard', acc: 0.45, skill: 0.25 }
     ];
     demoBots.forEach(function (b) {
       var p = engine.addOrRestore(b.pid, b.nick, b.avatar);
       p.isBot = true;
     });
+    engine.hostPid = null;
     renderLobby(engine.playerList());
   }
 
@@ -677,9 +941,9 @@
     // 봇 아이템 사용 (아이템전 라운드에서만, 각 1회)
     if (!engine.isItemRoundNow()) return;
     demoBots.forEach(function (b) {
-      ['freeze', 'fog'].forEach(function (kind) {
+      ['freeze', 'fog', 'shuffle'].forEach(function (kind) {
         if (engine.hasUsed(b.pid, kind)) return;
-        if (Math.random() > 0.45) return;
+        if (Math.random() > 0.4) return;
         var delay = 3500 + Math.random() * Math.max(1000, engine.limitMs - 9000);
         var t = setTimeout(function () {
           if (engine.phase !== 'question' || engine.qIndex !== qd.index) return;
@@ -714,18 +978,45 @@
         clearBotTimers();
         botEffects.clear();
         itemAckMemo = {};
+        currentQuestion = null; revealData = null; lastBoardData = null; lastStopData = null; lastRouletteData = null;
         showScene('lobby');
         renderLobby(data.players || engine.playerList());
-        broadcast({ t: 'lobby', players: data.players || engine.playerList() });
         bgm('lobby');
+        broadcast({ t: 'lobby', players: data.players || engine.playerList(), hostPid: engine.hostPid, cfg: cfgWire() });
+        broadcastLobbyCfg();
         break;
 
       case 'pick':
         handlePickEvent(data);
         break;
 
+      case 'pickHi':
+        handlePickHi(data);
+        break;
+
       case 'board':
         handleBoardEvent(data);
+        break;
+
+      case 'stopStart':
+        handleStopStart(data);
+        break;
+
+      case 'stopAnswered':
+        broadcast({ t: 'stopAnswered', count: data.count, total: data.total });
+        updateStopDots(data.count, data.total);
+        break;
+
+      case 'stopResult':
+        handleStopResult(data);
+        break;
+
+      case 'roulette':
+        handleRoulette(data);
+        break;
+
+      case 'rouletteResult':
+        handleRouletteResult(data);
         break;
 
       case 'question': {
@@ -733,25 +1024,30 @@
         if (DEMO) botEffects.clear();
         showScene('question');
         renderQuestion(data);
+        var wf = wireQuestionFields(data);
         broadcast({
           t: 'question', index: data.index, total: data.total, category: data.category,
           question: data.question, options: data.options, limitMs: data.limitMs,
           mode: data.mode, round: data.round, roundMult: data.roundMult, mult: data.mult,
           roundName: data.roundName, roundIcon: data.roundIcon, itemRound: data.itemRound,
           inRoundNo: data.inRoundNo, inRoundOf: data.inRoundOf,
-          hasFigure: !!data.hasFigure, image: data.image || '', silhouette: !!data.silhouette,
+          hasFigure: wf.hasFigure, image: wf.image, silhouette: wf.silhouette,
+          hintRemove: (typeof data.hintRemove === 'number') ? data.hintRemove : -1,
+          hostPid: engine.hostPid,
           players: engine.playerList()
         });
         bgm('question');
         if (data.roundMult > 1) sfx('gold');
         if (DEMO) scheduleBots(data);
         if (TTS.enabled) TTS.speak('문제 ' + (data.index + 1) + '번. ' + data.question);
+        renderScorebar(engine.playerList());
         break;
       }
 
       case 'answered':
         updateAnswered(data.count, data.total);
         broadcast({ t: 'answered', count: data.count, total: data.total });
+        renderScorebar(engine.playerList());
         break;
 
       case 'reveal': {
@@ -768,7 +1064,7 @@
           roundEnd: data.roundEnd, mode: data.mode, round: data.round, roundMult: data.roundMult,
           roundName: data.roundName, roundIcon: data.roundIcon, itemRound: data.itemRound,
           inRoundNo: data.inRoundNo, inRoundOf: data.inRoundOf,
-          autoNextMs: data.autoNextMs, players: engine.playerList()
+          autoNextMs: data.autoNextMs, hostPid: engine.hostPid, players: engine.playerList()
         });
         (function () {
           var anyCorrect = false;
@@ -777,6 +1073,7 @@
         })();
         bgm(null);
         if (TTS.enabled) TTS.speak('정답은 ' + QS.LETTERS[data.answer] + ', ' + data.optionText + '! ' + data.explanation);
+        renderScorebar(engine.playerList());
         break;
       }
 
@@ -785,7 +1082,7 @@
         showScene('final');
         renderFinal(data);
         broadcast({
-          t: 'final', ranking: data.ranking, mode: data.mode, modeLabel: data.modeLabel
+          t: 'final', ranking: data.ranking, mode: data.mode, modeLabel: data.modeLabel, hostPid: engine.hostPid
         });
         sfx('win');
         bgm('result');
@@ -802,10 +1099,12 @@
 
   function handlePickEvent(p) {
     if (DEMO) clearBotTimers();
+    pickHighlightCat = p.highlight || null;
     showScene('board');
     lastPickData = {
       t: 'pick', round: p.round, picker: p.picker, candidates: p.candidates,
-      ms: p.ms, deadline: p.deadline, roundInfo: p.roundInfo
+      ms: p.ms, deadline: p.deadline, roundInfo: p.roundInfo, highlight: p.highlight || null,
+      board: p.board, hostPid: engine.hostPid, players: engine.playerList()
     };
     var pickerPid = p.picker ? p.picker.pid : null;
     renderBoard(p.board, { nextRound: p.round, animate: true, pickerPid: pickerPid });
@@ -815,30 +1114,49 @@
     sfx('round');
     broadcast(lastPickData);
 
-    // 꼴찌 선택 카운트다운 (TV에도 "OO님이 다음 분야를 고르는 중… (5초)")
     var nick = p.picker ? p.picker.nick : '';
     startBoardCountdown(p.deadline, function (sec) {
-      el.boardMsg.textContent = nick + '님이 다음 분야를 고르는 중… (' + sec + '초)';
+      if (pickHighlightCat) {
+        el.boardMsg.textContent = nick + '님이 \'' + pickHighlightCat + '\' 선택 중… 확정 버튼을 기다리는 중 (' + sec + '초)';
+      } else {
+        el.boardMsg.textContent = nick + '님이 다음 분야를 고르는 중… (' + sec + '초)';
+      }
       el.boardCount.textContent = sec > 0 ? '⏱ ' + sec : '⏱ 0';
     });
 
     if (DEMO && p.picker && isBotPid(p.picker.pid)) {
-      // 데모: 봇이 꼴찌면 2초쯤 뒤 스스로 고른다
+      // 데모: 봇이 꼴찌면 2.5초쯤 뒤 스스로 고른다
       demoPickTimer = setTimeout(function () {
         demoPickTimer = 0;
         if (engine.phase !== 'pick' || !engine.pick) return;
         var cands = engine.pick.candidates || [];
         if (!cands.length) return;
-        engine.pickCategory(engine.pick.pickerPid, cands[Math.floor(Math.random() * cands.length)]);
-      }, 2000);
+        var c = cands[Math.floor(Math.random() * cands.length)];
+        engine.pickHighlight(engine.pick.pickerPid, c);
+        var t2 = setTimeout(function () {
+          if (engine.phase === 'pick' && engine.pick) engine.pickCategory(engine.pick.pickerPid, c);
+        }, 900);
+        botTimers.push(t2);
+      }, 2500);
     }
   }
 
+  function handlePickHi(d) {
+    pickHighlightCat = d.cat;
+    lastPickData && (lastPickData.highlight = d.cat);
+    var nick = '';
+    if (engine.pick) { var pk = engine.getPlayer(engine.pick.pickerPid); if (pk) nick = pk.nick; }
+    el.boardMsg.textContent = (nick || '꼴찌') + '님이 \'' + d.cat + '\' 선택 중… 확정 버튼을 기다리는 중';
+    sfx('select');
+    broadcast({ t: 'pickHi', cat: d.cat, pickerPid: d.pickerPid, round: d.round, deadline: d.deadline });
+  }
+
   function handleBoardEvent(d) {
-    if (boardRaf) { cancelAnimationFrame(boardRaf); boardRaf = 0; } // 꼴찌 카운트다운 문구 덮어쓰기 중지
+    if (boardRaf) { cancelAnimationFrame(boardRaf); boardRaf = 0; }
+    pickHighlightCat = null;
     lastBoardData = {
       t: 'board', round: d.round, category: d.category, auto: d.auto, picker: d.picker,
-      roundInfo: d.roundInfo, ms: d.ms, _at: Date.now()
+      roundInfo: d.roundInfo, ms: d.ms, board: d.board, _at: Date.now(), hostPid: engine.hostPid
     };
     if (currentScene !== 'board') showScene('board');
     renderBoard(d.board, { nextRound: d.round, animate: false, pickerPid: null });
@@ -864,11 +1182,177 @@
     tick();
   }
 
+  // ---------- v3: 눈치 7.00초 스톱 ----------
+  function handleStopStart(p) {
+    lastStopData = { t: 'stopStart', targetMs: p.targetMs, startAt: p.startAt, endAt: p.endAt, collectMs: p.collectMs, round: p.round, players: p.players };
+    lastStopData._startAt = Date.now();
+    lastStopData._endAt = p.endAt;
+    showScene('stop');
+    el.stopResultBox.classList.add('hidden');
+    el.stopResultBox.innerHTML = '';
+    el.stopHint.textContent = '폰에서 STOP! 버튼을 눌러 주세요… (정확히 7.00초!)';
+    updateStopDots(0, engine.activePlayers().length);
+    el.stopClock.textContent = '0.00';
+    broadcast(lastStopData);
+    sfx('stopGo');
+    bgm('tense');
+    startStopClock(p);
+    if (DEMO) {
+      demoBots.forEach(function (b) {
+        var err = (Math.random() - 0.5) * (b.skill > 0.5 ? 120 : 700);
+        var ms = Math.max(300, Math.round(p.targetMs + err));
+        var t = setTimeout(function () {
+          if (engine.phase === 'stop') engine.submitStop(b.pid, ms);
+        }, ms);
+        botTimers.push(t);
+      });
+    }
+  }
+
+  function startStopClock(p) {
+    if (stopRaf) { cancelAnimationFrame(stopRaf); stopRaf = 0; }
+    var startLocal = performance.now();
+    var tick = function () {
+      if (!engine || (engine.phase !== 'stop' && engine.phase !== 'stopResult')) { stopRaf = 0; return; }
+      var el2 = (performance.now() - startLocal) / 1000;
+      var show = Math.min(el2, p.targetMs / 1000 + 1.5);
+      el.stopClock.textContent = show.toFixed(2);
+      var over = el2 * 1000 > p.targetMs;
+      el.stopClock.className = over ? 'hit' : '';
+      if (engine.phase === 'stop' && el2 * 1000 > p.targetMs) el.stopHint.textContent = '시간 초과! 늦게 누른 기록도 점수에 들어가요…';
+      if (engine.phase === 'stop') stopRaf = requestAnimationFrame(tick); else stopRaf = 0;
+    };
+    tick();
+  }
+
+  function updateStopDots(count, total) {
+    var html = '';
+    for (var i = 0; i < total; i++) html += '<span class="stop-dot' + (i < count ? ' on' : '') + '">' + (i < count ? '✅' : '⏳') + '</span>';
+    if (total > 0) {
+      var nm = '';
+      if (engine) {
+        var active = engine.activePlayers();
+        nm = active.map(function (p) { return p.nick; }).join(' · ');
+      }
+      html += '<span class="stop-who">' + QS.esc(nm) + '</span>';
+    }
+    el.stopDots.innerHTML = html;
+  }
+
+  function handleStopResult(d) {
+    stopTension();
+    bgm(null);
+    el.stopHint.textContent = '다음은 R3 분야 선택으로 이어져요!';
+    var html = '<div class="stop-res-title">🎯 결과 <small>목표 7.00초 · 가까운 순</small></div><div class="stop-res-list">';
+    (d.results || []).forEach(function (r) {
+      var cls = r.rank ? ('rank top' + Math.min(3, r.rank)) : 'rank none';
+      var medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : (r.rank ? r.rank + '위' : '미응답');
+      var tTxt = (r.elapsedMs == null) ? '—' : (r.elapsedMs / 1000).toFixed(2) + '초';
+      var diff = (r.diffMs == null) ? '' : ('<span class="sr-diff">±' + (r.diffMs / 1000).toFixed(2) + '초</span>');
+      var bonus = r.bonus ? ('<b class="sr-bonus">+' + r.bonus + '</b>') : '<b class="sr-bonus zero">+0</b>';
+      html += '<div class="sr-row ' + cls + '"><span class="sr-rank">' + medal + '</span>' +
+        '<span class="sr-av">' + QS.avatarHtml(r.avatar) + '</span>' +
+        '<span class="sr-nick">' + QS.esc(r.nick) + '</span>' +
+        '<span class="sr-time">' + tTxt + '</span>' + diff + bonus + '</div>';
+    });
+    html += '</div>';
+    el.stopResultBox.innerHTML = html;
+    el.stopResultBox.classList.remove('hidden');
+    el.stopClock.textContent = '7.00';
+    sfx('bonus');
+    broadcast({
+      t: 'stopResult', targetMs: d.targetMs, results: d.results, bonusTable: d.bonusTable,
+      autoNextMs: d.autoNextMs, players: d.players, hostPid: engine.hostPid
+    });
+    renderScorebar(d.players || engine.playerList());
+  }
+
+  // ---------- v3: 하극상 룰렛 ----------
+  function rouletteGridHtml(outcomes, highlight) {
+    return outcomes.map(function (o, i) {
+      return '<div class="rl-card' + (highlight === i ? ' on' : '') + '" data-idx="' + i + '">' +
+        '<div class="rl-icon">' + o.icon + '</div>' +
+        '<div class="rl-label">' + QS.esc(o.label) + '</div>' +
+        '<div class="rl-desc">' + QS.esc(o.desc) + '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function handleRoulette(p) {
+    lastRouletteData = p;
+    showScene('roulette');
+    el.rouletteTitle.textContent = '꼴찌의 반란! 하극상 룰렛';
+    el.rouletteSub.innerHTML = '꼴찌 <b>' + QS.esc(p.spinner ? p.spinner.nick : '') + '</b>님이 룰렛을 돌려요! 폰에서 <b>룰렛 돌리기</b> 버튼을 누르면 결과가 나와요.';
+    el.rouletteGrid.innerHTML = rouletteGridHtml(p.outcomes, -1);
+    el.rouletteResult.classList.add('hidden');
+    el.rouletteResult.innerHTML = '';
+    el.rouletteHint.textContent = '최대 변동폭 ±100점! 다음은 R5 파이널입니다.';
+    broadcast(p);
+    sfx('pick');
+    bgm('board');
+    if (DEMO && p.spinner && isBotPid(p.spinner.pid)) {
+      demoAutoTimer = setTimeout(function () {
+        demoAutoTimer = 0;
+        if (engine.phase === 'roulette') engine.spinRoulette(p.spinner.pid, true);
+      }, 2600);
+    }
+  }
+
+  function handleRouletteResult(d) {
+    var outcomes = d.outcomes || QS.ROULETTE;
+    // 룰렛 회전 연출: 빠르게 하이라이트가 돌다가 결과 칸에서 멈춤
+    var spinMs = d.spinMs || QS.ROULETTE_SPIN_MS;
+    var t0 = Date.now();
+    sfx('roulette');
+    if (rouletteTimer) clearInterval(rouletteTimer);
+    rouletteTimer = setInterval(function () {
+      var passed = Date.now() - t0;
+      if (passed >= spinMs) {
+        clearInterval(rouletteTimer); rouletteTimer = 0;
+        el.rouletteGrid.innerHTML = rouletteGridHtml(outcomes, d.index);
+        showRouletteResultText(d);
+        return;
+      }
+      var speed = 90 + Math.floor(passed / spinMs * 240);
+      var fake = Math.floor(Date.now() / Math.max(70, 300 - Math.floor(passed / spinMs * 220))) % outcomes.length;
+      el.rouletteGrid.innerHTML = rouletteGridHtml(outcomes, fake);
+    }, 90);
+    broadcast({
+      t: 'rouletteResult', spinner: d.spinner, index: d.index, outcome: d.outcome,
+      deltas: d.deltas, extra: d.extra, auto: d.auto, r5Hint: d.r5Hint,
+      spinMs: d.spinMs, autoNextMs: d.autoNextMs, outcomes: outcomes,
+      hostPid: engine.hostPid, players: d.players
+    });
+    renderScorebar(d.players || engine.playerList());
+  }
+
+  function showRouletteResultText(d) {
+    var o = d.outcome || {};
+    var detail = '';
+    var sp = d.spinner || {};
+    if (o.id === 'give' && d.extra && d.extra.leader) {
+      detail = '꼴찌 ' + sp.nick + ' −100점 → 1등 ' + d.extra.leader.nick + ' +100점';
+    } else if (o.id === 'bonus') {
+      detail = '꼴찌 ' + sp.nick + ' +100점!';
+    } else if (o.id === 'hint') {
+      detail = 'R5 파이널 전 문제에서 모두 오답 1개가 사라져요!';
+    } else if (o.id === 'blank') {
+      detail = '점수 변동 없음 — 다음엔 이기자!';
+    }
+    el.rouletteResult.innerHTML = '<span class="rr-icon">' + (o.icon || '🎲') + '</span>' +
+      '<b class="rr-label">' + QS.esc(o.label || '') + '</b>' +
+      '<span class="rr-detail">' + QS.esc(detail) + '</span>';
+    el.rouletteResult.classList.remove('hidden');
+    el.rouletteHint.textContent = '잠시 후 R5 파이널 분야 선택으로 이어집니다!';
+    sfx(o.id === 'blank' ? 'wrong' : 'bonus');
+  }
+
   function handleItemUsed(d) {
-    var label = d.kind === 'freeze' ? '❄️ 얼리기' : d.kind === 'fog' ? '🌫️ 안개' : d.kind === 'double' ? '✖️2 점수권' : '➗ 50:50 반반';
-    if (d.kind === 'freeze' || d.kind === 'fog') tvToast(label + '  ' + d.fromNick + ' → ' + d.toNick, 2200);
+    var labels = { freeze: '❄️ 얼리기', fog: '🌫️ 안개', double: '✖️2 점수권', fifty: '➗ 50:50 반반', shuffle: '🔀 셔플 폭탄' };
+    var label = labels[d.kind] || '🎁 아이템';
+    if (d.kind === 'freeze' || d.kind === 'fog' || d.kind === 'shuffle') tvToast(label + '  ' + d.fromNick + ' → ' + d.toNick, 2200);
     else tvToast(label + '  ' + d.fromNick + ' 사용!', 2200);
-    sfx('item' + d.kind.charAt(0).toUpperCase() + d.kind.slice(1)); // itemFreeze / itemFog / itemDouble / itemFifty
+    sfx('item' + d.kind.charAt(0).toUpperCase() + d.kind.slice(1));
 
     broadcast({ t: 'item', kind: d.kind, fromPid: d.fromPid, fromNick: d.fromNick, toPid: d.toPid, toNick: d.toNick });
 
@@ -877,7 +1361,7 @@
     if (d.kind === 'double') ack.mult = d.mult;
     sendTo(d.fromPid, ack);
 
-    if (d.kind !== 'freeze' && d.kind !== 'fog') return;
+    if (d.kind !== 'freeze' && d.kind !== 'fog' && d.kind !== 'shuffle') return;
     if (DEMO && isBotPid(d.toPid)) {
       botEffects.set(d.toPid, { kind: d.kind, until: Date.now() + d.durationMs });
     } else {
@@ -890,20 +1374,26 @@
     var active = players.filter(function (p) { return p.connected; });
     el.playerCount.textContent = active.length + '명';
 
+    var hostP = null;
+    players.forEach(function (p) { if (p.pid === engine.hostPid || p.isHost) hostP = p; });
+    el.hostBadge.textContent = hostP ? ('👑 방장: ' + hostP.nick + ' (폰에서도 규칙·시작 제어 가능)') : '';
+
     if (players.length === 0) {
       el.playerCards.innerHTML = '<div class="empty-players">' +
         (DEMO ? '오른쪽 폰 화면에서 입장해 보세요!' : '아직 참가자가 없어요. 폰으로 QR을 찍어 입장해 주세요!') + '</div>';
     } else {
       el.playerCards.innerHTML = players.map(function (p) {
-        return '<div class="player-card' + (p.connected ? '' : ' off') + '">' +
+        var isHost = (p.pid === engine.hostPid);
+        return '<div class="player-card' + (p.connected ? '' : ' off') + (isHost ? ' host' : '') + '">' +
           '<div class="pc-av">' + QS.avatarHtml(p.avatar) + '</div>' +
           '<div class="pc-nick">' + QS.esc(p.nick) + '</div>' +
+          (isHost ? '<span class="pc-host">👑 방장</span>' : '') +
           (p.isBot ? '<span class="pc-bot">봇</span>' : '') +
           '</div>';
       }).join('');
     }
 
-    var canStart = DEMO ? !!demoConn : (active.length >= 1 && hostNet.ready);
+    var canStart = canStartNow();
     el.startBtn.disabled = !canStart;
 
     if (DEMO) {
@@ -911,25 +1401,70 @@
     } else if (!hostNet.ready) {
       el.startHint.textContent = '중계 서버에 연결되면 게임을 시작할 수 있어요.';
     } else if (active.length >= 1) {
-      el.startHint.textContent = active.length + '명 참가 중! 준비됐으면 게임을 시작하세요.';
+      el.startHint.textContent = active.length + '명 참가 중! TV 또는 방장 폰에서 시작할 수 있어요.';
     } else {
       el.startHint.textContent = '최소 1명이 접속하면 시작할 수 있어요.';
     }
   }
 
+  function renderCustomBox() {
+    if (!engine) return;
+    var cats = engine.categories;
+    var customN = (QS.CustomQ.load() || []).length;
+    // 프리셋
+    var curAll = modeState.cats === null;
+    el.presetRow.innerHTML = QS.PRESETS.map(function (ps) {
+      var cats2 = ps.cats ? ps.cats.filter(function (x) { return cats.indexOf(x) >= 0; }) : null;
+      var on = false;
+      if (curAll) on = !ps.cats;
+      else if (cats2 && modeState.cats && cats2.length === modeState.cats.length) {
+        on = cats2.every(function (x) { return modeState.cats.indexOf(x) >= 0; });
+      }
+      return '<button class="preset-btn' + (on ? ' sel' : '') + '" type="button" data-preset="' + ps.id + '">' +
+        ps.icon + ' ' + QS.esc(ps.name) + '</button>';
+    }).join('');
+    // 카테고리 체크박스
+    el.catGrid.innerHTML = cats.map(function (c) {
+      var checked = curAll || (modeState.cats && modeState.cats.indexOf(c) >= 0);
+      var cnt = 0;
+      for (var i = 0; i < engine.all.length; i++) if (engine.all[i].category === c) cnt++;
+      return '<label class="cat-check' + (checked ? ' on' : '') + '">' +
+        '<input type="checkbox" data-cat="' + QS.esc(c) + '"' + (checked ? ' checked' : '') + '>' +
+        '<span>' + QS.esc(c) + ' <small>' + cnt + '</small></span></label>';
+    }).join('');
+    el.styleBoard.classList.toggle('sel', modeState.customStyle === 'board');
+    el.styleClassic.classList.toggle('sel', modeState.customStyle === 'classic');
+    el.customCountRow.classList.toggle('hidden', modeState.customStyle !== 'classic');
+    Array.prototype.forEach.call(el.customCountRow.children, function (b) {
+      b.classList.toggle('sel', Number(b.getAttribute('data-count')) === modeState.customCount);
+    });
+  }
+
   function updateModeUi() {
-    var isBoard = modeState.mode === 'board';
-    el.modeBoard.classList.toggle('sel', isBoard);
-    el.modeClassic.classList.toggle('sel', !isBoard);
-    el.modeBoard.setAttribute('aria-checked', isBoard ? 'true' : 'false');
-    el.modeClassic.setAttribute('aria-checked', isBoard ? 'false' : 'true');
-    el.classicCountRow.classList.toggle('hidden', isBoard);
+    if (!engine) return;
+    var m = modeState.mode;
+    el.modeBoard.classList.toggle('sel', m === 'board');
+    el.modeClassic.classList.toggle('sel', m === 'classic');
+    el.modeCustom.classList.toggle('sel', m === 'custom');
+    el.modeBoard.setAttribute('aria-checked', m === 'board' ? 'true' : 'false');
+    el.modeClassic.setAttribute('aria-checked', m === 'classic' ? 'true' : 'false');
+    el.modeCustom.setAttribute('aria-checked', m === 'custom' ? 'true' : 'false');
+    el.classicCountRow.classList.toggle('hidden', m !== 'classic');
+    el.customBox.classList.toggle('hidden', m !== 'custom');
     Array.prototype.forEach.call(el.classicCountRow.children, function (b) {
       b.classList.toggle('sel', Number(b.getAttribute('data-count')) === modeState.count);
     });
-    el.modeDesc.textContent = isBoard
-      ? 'R1 기본 → R2 ⚡아이템전 → R3 💰찬스 ×2 → R4 ⚡아이템전 → R5 🔥파이널 ×3 · 라운드마다 꼴찌가 다음 분야 선택'
-      : '클래식 ' + modeState.count + '문제 · 중간 1문제 ×2배, 마지막 1문제 ×3배 · 전 문제 아이템 4종 사용 가능';
+    if (m === 'custom') renderCustomBox();
+
+    if (m === 'board') {
+      el.modeDesc.textContent = 'R1 기본 → R2 ⚡아이템전 → R3 💰찬스 ×2 → R4 ⚡아이템전 → R5 🔥파이널 ×3 · 정답 100/200/300점 · R2 뒤 스톱 미니게임 · R4 뒤 하극상 룰렛';
+    } else if (m === 'classic') {
+      el.modeDesc.textContent = '클래식 ' + modeState.count + '문제 · 정답 100점, 중간 1문제 ×2(200점), 마지막 1문제 ×3(300점) · 전 문제 아이템 5종 사용 가능';
+    } else {
+      var n = modeState.cats ? modeState.cats.length : engine.categories.length;
+      if (modeState.customStyle === 'board') el.modeDesc.textContent = '커스텀 보드 · 고른 ' + n + '분야에서 R1~R5 (15문제) · 정답 100/200/300점';
+      else el.modeDesc.textContent = '커스텀 클래식 ' + modeState.customCount + '문제 · 고른 ' + n + '분야에서 출제 · 정답 100/200/300점';
+    }
   }
 
   function updateAnswered(count, total) {
@@ -947,14 +1482,14 @@
       '<span class="opt-text">' + QS.esc(opt) + '</span></div>';
   }
 
-  // ================= TV 렌더링: 스테이지 보드 =================
+  // ================= TV 렌더링: 스테이지 보드 (v3: CSS table + 고정 높이, Tizen 안전) =================
   function boardRoundFootText(r) {
     var d = QS.roundDef(r);
     if (!d) return '';
     if (d.item && d.mult > 1) return d.icon + ' ' + d.name + ' 라운드 ×' + d.mult + '배 · ⚡ 아이템전';
-    if (d.mult > 1) return d.icon + ' ' + d.name + ' 라운드! 정답 점수 ×' + d.mult + '배 (최대 ' + QS.fmt(1000 * d.mult) + '점)';
-    if (d.item) return '⚡ 아이템전 라운드! 아이템 4종(얼리기·안개·×2 점수권·50:50) 사용 가능';
-    return '🎲 기본 라운드 (×1배) · 아이템 잠금';
+    if (d.mult > 1) return d.icon + ' ' + d.name + ' 라운드! 정답 점수 ×' + d.mult + '배 (' + QS.fmt(100 * d.mult) + '점)';
+    if (d.item) return '⚡ 아이템전 라운드! 아이템 5종(얼리기·안개·×2 점수권·50:50·셔플 폭탄) 사용 가능';
+    return '🎲 기본 라운드 (×1배 · 정답 100점) · 아이템 잠금';
   }
 
   function nodeBodyHtml(rd, isNext) {
@@ -984,23 +1519,23 @@
       var isNext = rd.r === nextRound;
       var cls = 'stage-node r' + rd.r + (rd.done ? ' done' : '') + (isNext ? ' next' : '') + (!rd.done && !isNext ? ' locked' : '');
       var tag = rd.icon + ' ' + rd.name + (rd.mult > 1 ? ' ×' + rd.mult : '') + (rd.item && rd.icon !== '⚡' ? ' ⚡' : '');
-      html += '<div class="' + cls + '" data-r="' + rd.r + '">' +
+      html += '<div class="stage-node-col">' +
+        '<div class="' + cls + '" data-r="' + rd.r + '">' +
         '<div class="node-top"><span class="node-r">R' + rd.r + '</span><span class="node-tag">' + QS.esc(tag) + '</span></div>' +
         '<div class="node-body">' + nodeBodyHtml(rd, isNext) + '</div>' +
-        '</div>';
+        '</div></div>';
     });
     el.stageNodes.innerHTML = html;
+    applyBoardHeights();
 
-    // 보드에 핀(캐릭터) 배치: 방금 끝난 라운드 → 다음 라운드로 부드럽게 이동
+    // 보드에 핀(캐릭터) 배치: 방금 끝난 라운드 → 다음 라운드로 부드럽게 이동 (표 셀 중심 = (r-0.5)/5)
     var players = (board.players || []).filter(function (p) { return p.connected; });
     el.stagePins.innerHTML = '';
     if (!players.length) return;
-    var sRect = el.stageBoard.getBoundingClientRect();
+    var bw = el.stageBoard.clientWidth || (window.innerWidth * 0.94);
     function centerOf(r) {
-      var n = el.stageNodes.querySelector('.stage-node.r' + r);
-      if (!n) return sRect.width / 2;
-      var b = n.getBoundingClientRect();
-      return (b.left + b.width / 2) - sRect.left;
+      if (r < 1) r = 1; if (r > 5) r = 5;
+      return Math.round(bw * (r - 0.5) / 5);
     }
     var fromRound = opts.animate ? (nextRound - 1) : (nextRound || board.currentRound);
     var toRound = nextRound || board.currentRound;
@@ -1008,16 +1543,18 @@
     if (toRound < 1) toRound = 1;
     var fromX = centerOf(fromRound);
     var toX = centerOf(toRound);
-    var pinSize = Math.max(44, Math.min(92, sRect.width * 0.047));
+    var pinSize = Math.max(42, Math.min(84, Math.round(bw * 0.044)));
     var slot = pinSize + 6;
 
     players.forEach(function (p, i) {
       var offset = (i - (players.length - 1) / 2) * slot;
       var pin = document.createElement('div');
       pin.className = 'stage-pin' + (opts.pickerPid && p.pid === opts.pickerPid ? ' picker' : '');
-      pin.innerHTML = '<div class="pin-bubble" style="width:' + Math.round(pinSize) + 'px;height:' + Math.round(pinSize) + 'px">' +
+      pin.innerHTML = '<div class="pin-bubble" style="width:' + pinSize + 'px;height:' + pinSize + 'px">' +
         QS.avatarHtml(p.avatar, 'pin-img') + '</div>' +
         '<span class="pin-nick">' + QS.esc(p.nick) + '</span>';
+      pin.style.width = slot + 'px';
+      pin.style.marginLeft = (-slot / 2) + 'px';
       pin.style.left = (fromX + offset) + 'px';
       el.stagePins.appendChild(pin);
       if (opts.animate && fromX !== toX) {
@@ -1037,15 +1574,15 @@
       icon = d.roundMult === 3 ? '🔥' : '💰';
       if (d.mode === 'board') {
         text = d.roundName + ' 라운드 ×' + d.roundMult + '배!';
-        sub = d.roundMult === 3 ? '파이널! 정답이면 최대 3,000점 · ×2 점수권과 겹치면 ×6!' : '찬스! 정답이면 최대 2,000점 · ×2 점수권과 겹치면 ×4!';
+        sub = d.roundMult === 3 ? '파이널! 정답이면 300점 · ×2 점수권과 겹치면 600점!' : '찬스! 정답이면 200점 · ×2 점수권과 겹치면 400점!';
       } else {
         text = (d.roundMult === 3 ? '파이널 문제 ×3배!' : '찬스 문제 ×2배!');
-        sub = '정답이면 최대 ' + QS.fmt(1000 * d.roundMult) + '점!';
+        sub = '정답이면 ' + QS.fmt(100 * d.roundMult) + '점!';
       }
     } else if (d.itemRound && d.mode === 'board') {
       icon = '⚡';
       text = '아이템전 라운드!';
-      sub = '아이템 4종(얼리기·안개·×2 점수권·50:50) 사용 가능!';
+      sub = '아이템 5종(얼리기·안개·×2 점수권·50:50·셔플 폭탄) 사용 가능!';
     } else {
       return;
     }
@@ -1054,7 +1591,7 @@
     el.mfSub.textContent = sub;
     el.multFlash.classList.remove('hidden');
     el.multFlash.classList.remove('play');
-    void el.multFlash.offsetWidth; // 애니메이션 재시작
+    void el.multFlash.offsetWidth;
     el.multFlash.classList.add('play');
     clearTimeout(multFlashTimer);
     multFlashTimer = setTimeout(function () {
@@ -1077,11 +1614,12 @@
     el.qItemBadge.classList.toggle('hidden', !d.itemRound);
     el.qText.textContent = d.question;
 
-    // 그림 문제: 인라인 SVG(수학) 또는 포켓몬 실루엣 이미지(filter: brightness(0))
+    // 그림 문제: 인라인 SVG(수학) / 포켓몬 실루엣은 미리 구운 *-sil.png / 위인 사진·내 문제 사진은 원본
     var fig = '';
     if (d.figureSvg) fig = d.figureSvg;
     else if (d.image) {
-      fig = '<img class="q-fig-img' + (d.silhouette ? ' silhouette' : '') + '" src="' + QS.esc(d.image) + '" alt="문제 그림">';
+      var src = d.silhouette ? QS.silSrc(d.image) : d.image;
+      if (src) fig = '<img class="q-fig-img' + (d.silhouette ? ' silhouette-img' : '') + '" src="' + QS.esc(src) + '" alt="문제 그림">';
     }
     el.qFigure.innerHTML = fig;
     el.qFigure.classList.toggle('hidden', !fig);
@@ -1102,7 +1640,9 @@
       el.qTimerBar.style.transform = 'scaleX(' + ratio + ')';
       el.qSeconds.textContent = Math.ceil(remaining / 1000);
       el.qTimerWrap.classList.toggle('warn', ratio <= 0.25);
-      if (!tenseTriggered && remaining <= 5000 && remaining > 0) {
+      el.qTimerWrap.classList.toggle('tense', remaining <= 7000 && remaining > 0);
+      // v3: 남은 7초부터 BGM 덕킹 + 똑! 딱! 우드블록·심장박동 (볼륨 2~3배)
+      if (!tenseTriggered && remaining <= 7000 && remaining > 0) {
         tenseTriggered = true;
         bgm('tense');
         if (QS.Audio) QS.Audio.startTension();
@@ -1119,7 +1659,7 @@
     }).join('');
   }
 
-  // 정답 공개 "짠!" 오버레이: 실루엣 → 풀컬러 / 수학 도형·쌓기나무 다시 보기
+  // 정답 공개 "짠!" 오버레이: 실루엣 → 풀컬러 / 수학 도형·쌓기나무 / 위인 사진
   function renderRevealPop(d) {
     var q = currentQuestion || {};
     var html = '';
@@ -1155,7 +1695,7 @@
 
     if (d.roundMult > 1) {
       el.rMultBadge.classList.remove('hidden');
-      el.rMultBadge.textContent = (d.roundMult === 3 ? '🔥 ×3배 파이널!' : '💰 ×2배 찬스!') + ' 정답 점수에 적용됨';
+      el.rMultBadge.textContent = (d.roundMult === 3 ? '🔥 ×3배 파이널!' : '💰 ×2배 찬스!') + ' 정답 ' + QS.fmt(100 * d.roundMult) + '점';
     } else {
       el.rMultBadge.classList.add('hidden');
     }
@@ -1185,11 +1725,18 @@
 
     renderRanking(el.rRanking, d.ranking, 12);
 
-    el.nextBtn.textContent = d.isLast ? '🏆 최종 결과 보기' : (d.roundEnd ? '🗺️ 다음 라운드 ▶' : '다음 문제 ▶');
+    var nextLabel;
+    if (d.isLast) nextLabel = '🏆 최종 결과 보기';
+    else if (d.roundEnd) {
+      if (isBoard && d.round === 2) nextLabel = '⏱ 다음: 눈치 7.00초 스톱 ▶';
+      else if (isBoard && d.round === 4) nextLabel = '🎰 다음: 하극상 룰렛 ▶';
+      else nextLabel = '🗺️ 다음 라운드 ▶';
+    } else nextLabel = '다음 문제 ▶';
+    el.nextBtn.textContent = nextLabel;
 
     var secs = Math.round(d.autoNextMs / 1000);
     el.autoNextHint.textContent = secs > 0
-      ? secs + '초 후 자동으로 ' + (d.isLast ? '최종 결과' : (d.roundEnd ? '스테이지 보드' : '다음 문제')) + '로 넘어가요'
+      ? secs + '초 후 자동으로 ' + (d.isLast ? '최종 결과' : (d.roundEnd ? (isBoard && d.round === 2 ? '스톱 미니게임' : (isBoard && d.round === 4 ? '하극상 룰렛' : '스테이지 보드')) : '다음 문제')) + '로 넘어가요'
       : '';
 
     if (autoRaf) { cancelAnimationFrame(autoRaf); autoRaf = 0; }
@@ -1224,7 +1771,8 @@
 
     if (champ) {
       el.champAv.innerHTML = QS.avatarHtml(champ.avatar);
-      el.champNick.innerHTML = QS.esc(champ.nick) + ' <em>빡!</em>';
+      // v3: 닉네임만 깔끔하게 (빡! 제거)
+      el.champNick.textContent = champ.nick;
       el.champScore.textContent = QS.fmt(champ.score) + '점';
     } else {
       el.champAv.innerHTML = '👤';
@@ -1244,7 +1792,6 @@
 
     el.finalMode.textContent = '🎮 ' + (d.modeLabel || (d.mode === 'board' ? '5라운드 보드' : '클래식'));
 
-    // 명예의 전당 저장 (데모 연습은 기록하지 않음) — 새 게임 후에도 유지
     if (!DEMO) {
       try { QS.Hall.addGame(rk, d.modeLabel || ''); } catch (e) {}
     }
@@ -1318,6 +1865,101 @@
     el.rankBody.innerHTML = html;
   }
 
+  // ================= v3: ✏️ 내 문제 모달 (localStorage 전용) =================
+  function renderCustomQList() {
+    var raw = QS.CustomQ.load();
+    el.cqCount.textContent = raw.length + '개';
+    if (!raw.length) {
+      el.cqList.innerHTML = '<div class="cq-empty">아직 저장된 내 문제가 없어요.<br>위에서 우리 가족만의 문제를 추가해 보세요!</div>';
+      return;
+    }
+    el.cqList.innerHTML = raw.map(function (q, i) {
+      return '<div class="cq-item" data-idx="' + i + '">' +
+        '<div class="cq-item-q">' + QS.esc(q.question) + '</div>' +
+        '<div class="cq-item-a">정답: ' + QS.LETTERS[q.answer] + ' · ' + QS.esc(q.options[q.answer]) + '</div>' +
+        '<button class="pill-btn danger cq-del" type="button" data-idx="' + i + '">🗑 삭제</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function openCustomQModal() {
+    el.customQModal.classList.remove('hidden');
+    el.cqMsg.textContent = '';
+    renderCustomQList();
+  }
+  function closeCustomQModal() { el.customQModal.classList.add('hidden'); }
+
+  function updateEngineExtra() {
+    var raw = QS.CustomQ.load();
+    engine.setExtraQuestions(QS.CustomQ.toEngine(raw));
+    if (engine.phase === 'lobby') renderLobby(engine.playerList());
+    updateModeUi();
+    broadcastLobbyCfg();
+  }
+
+  function handleCqImageFile(file) {
+    if (!file) return;
+    if (file.size > 6 * 1024 * 1024) { el.cqMsg.textContent = '사진은 6MB 이하만 넣을 수 있어요.'; return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var max = 420;
+          var w = img.width, h = img.height;
+          var s = Math.min(1, max / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          cv.getContext('2d').drawImage(img, 0, 0, cw, ch);
+          cqImageData = cv.toDataURL('image/jpeg', 0.72);
+          el.cqPreview.src = cqImageData;
+          el.cqPreview.classList.remove('hidden');
+          el.cqMsg.textContent = '사진 첨부됨 (약 ' + Math.round(cqImageData.length / 1024) + 'KB) · 이 TV에만 저장돼요.';
+        } catch (e) { el.cqMsg.textContent = '사진을 처리하지 못했어요.'; }
+      };
+      img.onerror = function () { el.cqMsg.textContent = '사진을 읽지 못했어요.'; };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { el.cqMsg.textContent = '파일을 읽지 못했어요.'; };
+    reader.readAsDataURL(file);
+  }
+
+  function saveCustomQ() {
+    var q = el.cqQuestion.value.trim();
+    var opts = [el.cqOpt0.value, el.cqOpt1.value, el.cqOpt2.value, el.cqOpt3.value].map(function (x) { return x.trim(); });
+    var ans = Number(el.cqAnswer.value) || 0;
+    if (!q) { el.cqMsg.textContent = '질문을 입력해 주세요.'; return; }
+    if (opts.some(function (o) { return !o; })) { el.cqMsg.textContent = '보기 A·B·C·D를 모두 입력해 주세요.'; return; }
+    var raw = QS.CustomQ.load();
+    var item = { id: 'my-' + Date.now().toString(36) + QS.randId(3), question: q.slice(0, 200), options: opts, answer: ans, explanation: el.cqExplain.value.trim().slice(0, 200) };
+    if (cqImageData) item.image = cqImageData;
+    raw.push(item);
+    if (!QS.CustomQ.saveRaw(raw)) {
+      el.cqMsg.textContent = '저장 공간이 부족해요. 사진을 빼거나 기존 문제를 지워 주세요.';
+      return;
+    }
+    el.cqQuestion.value = ''; el.cqOpt0.value = ''; el.cqOpt1.value = ''; el.cqOpt2.value = ''; el.cqOpt3.value = '';
+    el.cqExplain.value = ''; el.cqAnswer.value = '0'; el.cqImage.value = '';
+    cqImageData = '';
+    el.cqPreview.classList.add('hidden'); el.cqPreview.removeAttribute('src');
+    el.cqMsg.textContent = '✅ 저장! \'커스텀\' 분야에서 「' + QS.CUSTOMQ_CAT + '」를 체크하면 게임에 섞여 나와요.';
+    renderCustomQList();
+    updateEngineExtra();
+    tvToast('✏️ 내 문제 1개 추가됨 (이 TV에만 저장)', 2000);
+  }
+
+  function deleteCustomQ(idx) {
+    var raw = QS.CustomQ.load();
+    if (!raw[idx]) return;
+    if (!window.confirm('이 내 문제를 삭제할까요?')) return;
+    raw.splice(idx, 1);
+    QS.CustomQ.saveRaw(raw);
+    renderCustomQList();
+    updateEngineExtra();
+    tvToast('🗑 내 문제를 삭제했어요', 1500);
+  }
+
   // ================= 이벤트 바인딩 & 부팅 =================
   function bindEvents() {
     el.bgmBtn.addEventListener('click', function () {
@@ -1357,13 +1999,58 @@
       tvToast('🗑 명예의 전당 기록을 지웠어요', 1600);
     });
 
-    el.modeBoard.addEventListener('click', function () { modeState.mode = 'board'; updateModeUi(); });
-    el.modeClassic.addEventListener('click', function () { modeState.mode = 'classic'; updateModeUi(); });
+    // 내 문제 모달
+    el.customQBtn.addEventListener('click', openCustomQModal);
+    el.cqClose.addEventListener('click', closeCustomQModal);
+    el.customQModal.addEventListener('click', function (e) { if (e.target === el.customQModal) closeCustomQModal(); });
+    el.cqSave.addEventListener('click', saveCustomQ);
+    el.cqImage.addEventListener('change', function () { handleCqImageFile(el.cqImage.files && el.cqImage.files[0]); });
+    el.cqImgClear.addEventListener('click', function () {
+      cqImageData = ''; el.cqImage.value = ''; el.cqPreview.classList.add('hidden'); el.cqPreview.removeAttribute('src');
+    });
+    el.cqList.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('cq-del')) deleteCustomQ(Number(t.getAttribute('data-idx')));
+    });
+
+    el.modeBoard.addEventListener('click', function () { applyCfgPatch({ mode: 'board' }); broadcastLobbyCfg(); });
+    el.modeClassic.addEventListener('click', function () { applyCfgPatch({ mode: 'classic' }); broadcastLobbyCfg(); });
+    el.modeCustom.addEventListener('click', function () { applyCfgPatch({ mode: 'custom' }); broadcastLobbyCfg(); });
     Array.prototype.forEach.call(el.classicCountRow.children, function (b) {
       b.addEventListener('click', function () {
-        modeState.mode = 'classic';
-        modeState.count = Number(b.getAttribute('data-count')) || 10;
-        updateModeUi();
+        applyCfgPatch({ mode: 'classic', count: Number(b.getAttribute('data-count')) || 10 });
+        broadcastLobbyCfg();
+      });
+    });
+    el.presetRow.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== el.presetRow && !(t.getAttribute && t.getAttribute('data-preset'))) t = t.parentNode;
+      if (!t || !t.getAttribute) return;
+      applyCfgPatch({ preset: t.getAttribute('data-preset') });
+      broadcastLobbyCfg();
+      sfx('select');
+    });
+    el.catGrid.addEventListener('change', function (e) {
+      var cb = e.target;
+      if (!cb || !cb.getAttribute) return;
+      var cat = cb.getAttribute('data-cat');
+      if (!cat) return;
+      var all = engine.categories;
+      var boxes = el.catGrid.querySelectorAll('input[data-cat]');
+      var cur = [];
+      for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) cur.push(boxes[i].getAttribute('data-cat'));
+      if (!cur.length) { cur = all.slice(); cb.checked = true; tvToast('최소 1개 분야는 골라야 해요!', 1500); }
+      // 카테고리 순서 유지
+      cur = all.filter(function (c) { return cur.indexOf(c) >= 0; });
+      applyCfgPatch({ cats: cur });
+      broadcastLobbyCfg();
+    });
+    el.styleBoard.addEventListener('click', function () { applyCfgPatch({ customStyle: 'board' }); broadcastLobbyCfg(); });
+    el.styleClassic.addEventListener('click', function () { applyCfgPatch({ customStyle: 'classic' }); broadcastLobbyCfg(); });
+    Array.prototype.forEach.call(el.customCountRow.children, function (b) {
+      b.addEventListener('click', function () {
+        applyCfgPatch({ customStyle: 'classic', customCount: Number(b.getAttribute('data-count')) || 10 });
+        broadcastLobbyCfg();
       });
     });
 
@@ -1388,15 +2075,20 @@
       TTS.init();
       if (QS.Audio) QS.Audio.unlock();
       sfx('start');
-      engine.startGame({ mode: modeState.mode, count: modeState.count });
+      startGameFromState();
     });
 
-    el.nextBtn.addEventListener('click', function () { engine.goNext(); });
+    el.nextBtn.addEventListener('click', function () {
+      if (engine.phase === 'reveal' || engine.phase === 'stopResult' || engine.phase === 'rouletteResult') engine.goNext();
+    });
 
     el.restartBtn.addEventListener('click', function () {
       if (DEMO) { clearBotTimers(); botEffects.clear(); }
       engine.restart();
     });
+
+    window.addEventListener('resize', function () { fitViewport(); if (currentScene === 'board') fitViewport(); });
+    window.addEventListener('orientationchange', function () { setTimeout(fitViewport, 200); });
 
     window.addEventListener('beforeunload', function () {
       try { if (hostNet.client) hostNet.client.end(); } catch (e) {}
@@ -1417,7 +2109,8 @@
         timeLimitMs: deck.timeLimitMs,
         onEvent: handleEngineEvent
       });
-      if (DEMO) window.__qsDemoEngine = engine; // 데모 모드 점검용
+      engine.setExtraQuestions(QS.CustomQ.toEngine(QS.CustomQ.load()));
+      if (DEMO) window.__qsDemoEngine = engine;
       if (params.has('debug')) {
         window.__qsEngine = engine;   // 점검용(?debug=1일 때만)
         window.__qsNet = hostNet;

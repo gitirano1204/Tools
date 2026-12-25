@@ -1,8 +1,9 @@
-/* 우리집 퀴즈쇼 v2 - 공용 유틸 (host / player / landing 공통, ES5) */
+/* 우리집 퀴즈쇼 v3 - 공용 유틸 (host / player / landing 공통, ES5) */
 (function () {
   'use strict';
   var QS = {};
 
+  QS.VERSION = 'v3';
   QS.LETTERS = ['A', 'B', 'C', 'D'];
   QS.ID_PREFIX = 'pikl-quiz-';
   QS.CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 0/O/1/I 제외
@@ -35,25 +36,49 @@
   QS.BOARD_Q_PER_ROUND = 3;     // 라운드당 3문제 = 총 15문제
   QS.CLASSIC_COUNTS = [5, 10, 15, 20];
 
-  QS.BASE_SCORE = 500;    // 정답 기본점
-  QS.SPEED_BONUS = 500;   // 속도 가산점 최대
+  // v3 점수: 시간제 폐지 → 고정 점수 (×1=100 / R3 ×2=200 / R5 ×3=300 / ×2 점수권 정확히 ×2)
+  QS.BASE_SCORE = 100;    // 기본 정답 점수
+  QS.SPEED_BONUS = 0;     // (v3) 시간 가산점 없음
   QS.FREEZE_MS = 3000;    // 얼리기 3초
   QS.FOG_MS = 4000;       // 안개 가리기 4초
+  QS.SHUFFLE_MS = 8000;   // 셔플 폭탄 8초
+  QS.SHUFFLE_EVERY = 2000; // 2초마다 보기 위치 뒤섞기
   QS.AUTO_NEXT_MS = 5000; // 정답 공개 후 자동 전환
-  QS.PICK_MS = 5000;      // 꼴찌 분야 선택 제한 5초
-  QS.BOARD_MS = 2300;     // 스테이지 보드 전환 화면 길이
+  QS.PICK_MS = 20000;     // v3: 꼴찌 분야 선택 20초
+  QS.BOARD_MS = 2600;     // 스테이지 보드 전환 화면 길이
   QS.DEFAULT_LIMIT_MS = 20000;
   QS.MAX_PLAYERS = 12;
-  QS.ITEM_KINDS = ['freeze', 'fog', 'double', 'fifty'];
-  QS.ITEM_NAMES = { freeze: '얼리기', fog: '안개', double: '×2 점수권', fifty: '50:50' };
+  QS.ITEM_KINDS = ['freeze', 'fog', 'double', 'fifty', 'shuffle'];
+  QS.ITEM_NAMES = { freeze: '얼리기', fog: '안개', double: '×2 점수권', fifty: '50:50', shuffle: '셔플 폭탄' };
+  QS.ITEM_ICONS = { freeze: '❄️', fog: '🌫️', double: '✖️2', fifty: '➗', shuffle: '🔀' };
 
-  // 정답이면 기본 500 + 남은 시간 비율 × 500 (최대 1,000). 오답은 0.
-  QS.calcScore = function (correct, elapsedMs, limitMs) {
-    if (!correct) return 0;
-    var ratio = 1 - elapsedMs / limitMs;
-    if (ratio < 0) ratio = 0;
-    if (ratio > 1) ratio = 1;
-    return QS.BASE_SCORE + Math.round(QS.SPEED_BONUS * ratio);
+  // v3 미니게임: 눈치 7.00초 스톱 (+150/+100/+50/0)
+  QS.STOP_TARGET_MS = 7000;
+  QS.STOP_COLLECT_MS = 4000;     // 7초 목표 후 추가 수집 시간
+  QS.STOP_RESULT_MS = 5000;      // 결과 화면 후 자동 진행
+  QS.STOP_BONUS = [150, 100, 50, 0];
+
+  // v3 하극상 룰렛 (R5 직전 · 최대 변동폭 ±100~150점)
+  QS.ROULETTE = [
+    { id: 'give',  icon: '🎁', label: '1등에게 100점 기부!', desc: '꼴찌 −100점 · 1등 +100점' },
+    { id: 'hint',  icon: '💡', label: 'R5 전원 오답 1개 제거 힌트!', desc: '파이널 라운드 모든 문제에서 오답 1개 제거' },
+    { id: 'bonus', icon: '💰', label: '꼴찌 +100점!', desc: '꼴찌에게 100점' },
+    { id: 'blank', icon: '💨', label: '꽝! 다음엔 이기자!', desc: '점수 변동 없음' }
+  ];
+  QS.ROULETTE_WAIT_MS = 20000;
+  QS.ROULETTE_SPIN_MS = 3200;
+  QS.ROULETTE_RESULT_MS = 5500;
+
+  // v3 커스텀 모드 프리셋
+  QS.PRESETS = [
+    { id: 'all', name: '온가족 전체', icon: '👨‍👩‍👧‍👦', cats: null },
+    { id: 'kids', name: '어린이·학생 픽', icon: '🧒', cats: ['포켓몬', '넌센스', 'TV 프로그램', '스포츠', '수학', '영어'] },
+    { id: 'adult', name: '어른 픽', icon: '🧑', cats: ['역사', '상식', '청주 로컬', '동짓날', '가짜 찾기', '세대 차이 번역소', '연예·인물 힌트', '역사·세계 위인'] }
+  ];
+
+  // v3 점수 계산: 정답이면 무조건 기본 100점(라운드 배수는 호출부에서 곱함). 오답은 0.
+  QS.calcScore = function (correct) {
+    return correct ? QS.BASE_SCORE : 0;
   };
 
   QS.roundDef = function (r) {
@@ -130,6 +155,14 @@
     span.className = (cls ? cls + ' ' : '') + 'pk-fallback';
     span.textContent = img.getAttribute('data-em') || '❓';
     img.parentNode.replaceChild(span, img);
+  };
+
+  // v3: 실루엣은 CSS filter 대신 미리 구워 둔 *-sil.png 로 교체한다(삼성 Tizen filter 무시 대응)
+  QS.silSrc = function (image) {
+    var s = String(image == null ? '' : image);
+    if (!s || s.indexOf('data:') === 0) return '';
+    if (/\.png$/i.test(s)) return s.replace(/\.png$/i, '-sil.png');
+    return s;
   };
 
   QS.esc = function (s) {
@@ -257,6 +290,51 @@
     },
     clear: function () {
       try { localStorage.removeItem(QS.HALL_KEY); } catch (e) {}
+    }
+  };
+
+  // ---------------- v3: TV 전용 내 문제(localStorage 전용 · 깃허브 미업로드) ----------------
+  QS.CUSTOMQ_KEY = 'qs-custom-q-v1';
+  QS.CUSTOMQ_CAT = '우리집';
+  QS.CustomQ = {
+    load: function () {
+      try {
+        var raw = localStorage.getItem(QS.CUSTOMQ_KEY);
+        if (!raw) return [];
+        var arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return [];
+        var out = [];
+        arr.forEach(function (q) {
+          if (!q || typeof q !== 'object') return;
+          var qt = String(q.question == null ? '' : q.question).trim().slice(0, 200);
+          var opts = Array.isArray(q.options) ? q.options.slice(0, 4).map(function (o) { return String(o == null ? '' : o).trim().slice(0, 60); }) : [];
+          var ans = Number(q.answer);
+          if (!qt || opts.length !== 4 || opts.some(function (o) { return !o; })) return;
+          if (!(ans >= 0 && ans <= 3) || Math.floor(ans) !== ans) return;
+          var item = {
+            id: String(q.id || ('my-' + Date.now().toString(36))),
+            question: qt, options: opts, answer: ans,
+            explanation: String(q.explanation == null ? '' : q.explanation).trim().slice(0, 200)
+          };
+          if (typeof q.image === 'string' && q.image.indexOf('data:image/') === 0) item.image = q.image;
+          out.push(item);
+        });
+        return out;
+      } catch (e) { return []; }
+    },
+    saveRaw: function (arr) {
+      try { localStorage.setItem(QS.CUSTOMQ_KEY, JSON.stringify(arr || [])); return true; } catch (e) { return false; }
+    },
+    // 엔진용 문항 형태로 변환(카테고리 '우리집')
+    toEngine: function (list) {
+      return (list || []).map(function (q) {
+        var o = {
+          id: q.id, category: QS.CUSTOMQ_CAT, question: q.question, options: q.options.slice(),
+          answer: q.answer, explanation: q.explanation || '', custom: true
+        };
+        if (q.image) o.image = q.image;
+        return o;
+      });
     }
   };
 
