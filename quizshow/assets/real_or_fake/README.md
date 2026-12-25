@@ -33,3 +33,5 @@
 | fake_winged_penguin.jpg | an emperor penguin with monarch butterfly wings on Antarctic snow (photorealistic wildlife photo) |
 
 모든 사진은 480px 최대변 길이로 리사이즈해 저장했습니다(장당 약 15~58KB). 상세 메타데이터는 `sources.json` 참고.
+
+> **v5(2026-12-25) 안내**: `fake_*.jpg`(AI 합성 가짜 사진 8장)와 4칸 그리드(`quad_img`) 문항은 v5에서 **사용하지 않습니다**(현실적인 텍스트 OX/4지 + 실제 사진 12장 OX로 재구성). 파일은 기록 보존용으로만 남아 있습니다.

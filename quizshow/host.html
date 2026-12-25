@@ -14,7 +14,7 @@
 
   <!-- 상단 바 -->
   <header class="tv-top">
-    <div class="brand">🎉 우리집 <span>퀴즈쇼</span><em class="brand-v3">v4.1</em></div>
+    <div class="brand">🎉 우리집 <span>퀴즈쇼</span><em class="brand-v3">v5</em></div>
     <div class="top-right">
       <button id="customQBtn" class="pill-btn" type="button" title="TV에만 저장되는 내 문제 추가">✏️ 내 문제</button>
       <button id="bgmBtn" class="pill-btn" type="button" aria-pressed="true">🎵 BGM ON</button>
@@ -105,7 +105,7 @@
             </span>
           </div>
         </div>
-        <p id="modeDesc" class="mode-desc">R1 기본 → R2 ⚡아이템전 → R3 💰찬스 ×2 → R4 ⚡아이템전 → R5 🔥파이널 ×3 · 라운드마다 꼴찌가 다음 분야 선택</p>
+        <p id="modeDesc" class="mode-desc">R1 기본 → R2 ⚡아이템전 → R3 💰찬스 ×2 → R4 ⚡아이템전 → R5 🔥파이널 ×3 · R1 뒤 야바위 컵 · R2 뒤 스톱 · R3 뒤 두더지 · R4 뒤 룰렛</p>
       </div>
       <div class="start-box">
         <p id="startHint" class="hint">폰으로 접속한 참가자를 기다리는 중…</p>
@@ -144,7 +144,7 @@
       <span id="qTypeBadge" class="q-type-badge hidden">🖼 사진 퀴즈</span>
     </div>
     <h1 id="qText" class="q-text"></h1>
-    <div id="qShortHint" class="q-short-hint hidden">✍️ 단답형 · 폰에 입력!</div>
+    <div id="qShortHint" class="q-short-hint hidden">✍️ 단답형 · 20초 · 폰에 입력!</div>
     <div id="qFigure" class="q-figure hidden"></div>
     <div id="qOptions" class="q-options"></div>
     <div class="q-foot">
@@ -213,6 +213,36 @@
     <div id="stopDots" class="stop-dots"></div>
     <div id="stopResultBox" class="stop-result hidden"></div>
     <p id="stopHint" class="mini-hint">폰에서 STOP! 버튼을 눌러 주세요…</p>
+  </section>
+
+  <!-- v5: 야바위 컵 섞기 (R1 끝 보너스 미니게임) -->
+  <section id="scene-cup" class="scene cup hidden">
+    <div class="mini-head">
+      <span class="q-progress">🥤 R1 보너스 미니게임</span>
+      <span class="q-cat">🥤 야바위 컵 섞기</span>
+    </div>
+    <h1 class="mini-title" id="cupTitle">공은 어느 컵에 있을까요?</h1>
+    <p class="mini-sub" id="cupSub">공 위치를 잘 보고, 섞인 뒤 폰에서 <b>1 · 2 · 3</b>을 고르세요! 정답 <b>+100점</b></p>
+    <div class="cup-stage" id="cupStage">
+      <div class="cup-track" id="cupTrack"></div>
+    </div>
+    <div class="cup-slots"><span>1</span><span>2</span><span>3</span></div>
+    <div id="cupResultBox" class="cup-result-box hidden"></div>
+    <p id="cupHint" class="mini-hint">잘 보고 있으세요…</p>
+  </section>
+
+  <!-- v5: 폰 10초 두더지 잡기 (R3 끝 보너스 미니게임) -->
+  <section id="scene-mole" class="scene mole hidden">
+    <div class="mini-head">
+      <span class="q-progress">🐹 R3 보너스 미니게임</span>
+      <span class="q-cat">🐹 폰 10초 두더지 잡기</span>
+    </div>
+    <h1 class="mini-title">폰 화면에서 두더지를 잡아라! <b>10초</b></h1>
+    <p class="mini-sub">각자 폰에 뜨는 3×3 두더지판을 터치! 10초 동안 최대한 많이 잡고 점수를 제출하세요. <b>1등 +150 · 2등 +100 · 3등 +50</b></p>
+    <div class="mole-tv-clock"><span id="moleCount">10</span><small>초</small></div>
+    <div id="moleDots" class="mole-dots"></div>
+    <div id="moleResultBox" class="mole-result-box hidden"></div>
+    <p id="moleHint" class="mini-hint">각자 폰 화면에서 두더지를 잡는 중…</p>
   </section>
 
   <!-- v3: 하극상 룰렛 (R5 파이널 직전) -->

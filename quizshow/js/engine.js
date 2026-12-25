@@ -41,6 +41,13 @@
     this.roundIndex = 0;  // 진행 중(또는 방금 끝난) 라운드 번호 1..5
     this.curQ = null;
     this.curMeta = null;
+    this.curOpts = [];        // v5: 이번 문제에 실제로 내보낸 보기(셔플 후)
+    this.curAns = -1;         // v5: 셔플 후 정답 인덱스
+    this.optOrder = null;     // v5: 셔플 순서(원본 인덱스 배열)
+    this.pendingNextDoublePid = null; // v5: 룰렛 '다음 문제 ×2' 대상
+    this.next2ActivePid = null;       // v5: 이번 문제에 ×2 적용할 pid
+    this.cup = null;          // v5: 야바위 컵 섞기 상태
+    this.mole = null;         // v5: 폰 두더지 잡기 상태
 
     this.answers = new Map(); // pid -> { choice, elapsedMs, correct, base, mult, double, gained }
     this.used = { freeze: new Set(), fog: new Set(), double: new Set(), fifty: new Set(), shuffle: new Set() };
@@ -181,21 +188,69 @@
       if (this.roulette.nextTimer) clearTimeout(this.roulette.nextTimer);
       this.roulette = null;
     }
+    if (this.cup) {
+      if (this.cup.timer) clearTimeout(this.cup.timer);
+      if (this.cup.pickTimer) clearTimeout(this.cup.pickTimer);
+      if (this.cup.nextTimer) clearTimeout(this.cup.nextTimer);
+      this.cup = null;
+    }
+    if (this.mole) {
+      if (this.mole.timer) clearTimeout(this.mole.timer);
+      if (this.mole.endTimer) clearTimeout(this.mole.endTimer);
+      if (this.mole.nextTimer) clearTimeout(this.mole.nextTimer);
+      this.mole = null;
+    }
   };
 
   // 입장 / 재접속(같은 pid면 점수·아이템 사용 기록 유지)
+  // v5: 새 pid로 같은 닉네임이 다시 들어오면(재접속·아바타 변경) 기존 '유령' 엔트리를 병합해 1명당 1카드만 남긴다
   QuizEngine.prototype.addOrRestore = function (pid, nick, avatar) {
     var p = this.players.get(pid);
+    this._lastMergedPid = null;
     if (p) {
       p.connected = true;
       if (nick) p.nick = nick;
       if (avatar) p.avatar = avatar;
     } else {
-      p = {
-        pid: pid, nick: nick || '플레이어', avatar: avatar || QS.AVATARS[0],
-        score: 0, roundGained: 0, connected: true, isBot: false, order: ++this._orderSeq
-      };
-      this.players.set(pid, p);
+      var nim = String(nick || '').trim();
+      var ghost = null;
+      if (nim) {
+        this.players.forEach(function (q) {
+          if (q.pid === pid || q.isBot) return;
+          if (String(q.nick || '').trim() !== nim) return;
+          if (!ghost || !q.connected) ghost = q;
+        });
+      }
+      if (ghost) {
+        // 점수·아이템 사용 기록·방장 자리를 새 pid로 옮기고 기존 엔트리 삭제
+        ghost.pid = pid;
+        ghost.connected = true;
+        if (avatar) ghost.avatar = avatar;
+        this.players.delete(ghost.pid === pid ? '' : pid); // (no-op) 안전
+        // Map 재구성: 기존 키 삭제 후 새 키로
+        var oldPid = null;
+        this.players.forEach(function (q, key) { if (q === ghost && key !== pid) oldPid = key; });
+        if (oldPid) {
+          this.players.delete(oldPid);
+          this.players.set(pid, ghost);
+          if (this.hostPid === oldPid) this.hostPid = pid;
+          for (var k in this.used) if (this.used[k]) {
+            if (this.used[k].has(oldPid)) { this.used[k].delete(oldPid); this.used[k].add(pid); }
+          }
+          if (this.doubleActive[oldPid]) { delete this.doubleActive[oldPid]; this.doubleActive[pid] = true; }
+          if (this.fiftyRemoved[oldPid]) { this.fiftyRemoved[pid] = this.fiftyRemoved[oldPid]; delete this.fiftyRemoved[oldPid]; }
+          if (this.pendingNextDoublePid === oldPid) this.pendingNextDoublePid = pid;
+          if (this.hostPid === oldPid) this.hostPid = pid;
+          this._lastMergedPid = oldPid;
+        }
+        p = ghost;
+      } else {
+        p = {
+          pid: pid, nick: nick || '플레이어', avatar: avatar || QS.AVATARS[0],
+          score: 0, roundGained: 0, connected: true, isBot: false, order: ++this._orderSeq
+        };
+        this.players.set(pid, p);
+      }
     }
     if (!this.hostPid) this.hostPid = pid;
     if (this.phase === 'lobby') this.emit('lobby', { players: this.playerList() });
@@ -242,6 +297,8 @@
       // 게임 중 이탈: 기록은 남기고, 남은 인원이 모두 답했는지 확인
       this.checkAllAnswered();
       if (this.phase === 'stop' && this.stop && !this.stop.done) this.checkAllStopped();
+      if (this.phase === 'cupPick' && this.cup && !this.cup.done) this.checkAllCup();
+      if (this.phase === 'mole' && this.mole && !this.mole.done) this.checkAllMole();
     }
   };
 
@@ -250,6 +307,8 @@
     for (var k in this.used) if (this.used[k]) this.used[k].clear();
     this.doubleActive = {};
     this.fiftyRemoved = {};
+    this.pendingNextDoublePid = null;
+    this.next2ActivePid = null;
   };
 
   // 허용 카테고리 계산 (커스텀 체크박스)
@@ -426,15 +485,39 @@
         itemRound: true, inRoundNo: this.qIndex + 1, inRoundOf: n, roundCategory: ''
       };
     }
+    var qtype0 = q.type || 'choice';
+    // v5: 단답형 제한시간 20초 (객관식 10초 유지). 스피드 OX는 5초 그대로
+    if (qtype0 === 'short' && meta.mode !== 'speedox') this.qLimitMs = QS.SHORT_LIMIT_MS;
+    // v5: 보기 순서 매번 셔플 (위치 의존 보기·OX·단답형·그림4칸은 제외)
+    var fixedOrder = !!q.noShuffle || qtype0 === 'short' || qtype0 === 'ox' || qtype0 === 'quad_img';
+    var opts0 = (q.options || []).slice();
+    if (!fixedOrder && opts0.length === 4) {
+      fixedOrder = /모두\s*정답|위\s*보기|위의\s*보기|보기\s*중|해당\s*없|이상\s*없|모두\s*고르/.test(opts0.join(' '));
+    }
+    if (!fixedOrder && opts0.length === 4) {
+      var ord = QS.shuffle([0, 1, 2, 3]);
+      this.optOrder = ord;
+      this.curOpts = ord.map(function (i) { return opts0[i]; });
+      this.curAns = ord.indexOf(q.answer);
+    } else {
+      this.optOrder = null;
+      this.curOpts = opts0;
+      this.curAns = q.answer;
+    }
+    // v5: 룰렛 '다음 문제 ×2' — 이번 문제에만 적용
+    this.next2ActivePid = this.pendingNextDoublePid || null;
+    this.pendingNextDoublePid = null;
+
     // v3: 하극상 룰렛 힌트 → R5(파이널 라운드) 전 문제에서 오답 1개 제거
     var hintRemove = -1;
-    if (this.r5Hint && meta.mode === 'board' && meta.round === 5 && q.type !== 'short' && q.type !== 'ox' && q.type !== 'quad_img') {
-      hintRemove = (q.answer + 1 + (this.qIndex % 3)) % 4;
+    if (this.r5Hint && meta.mode === 'board' && meta.round === 5 && qtype0 !== 'short' && qtype0 !== 'ox' && qtype0 !== 'quad_img') {
+      hintRemove = (this.curAns + 1 + (this.qIndex % 3)) % 4;
     }
     // v4.1: 단답형(내 문제)은 보기·힌트·아이템이 없으므로 아이템전 잠금
-    if (q.type === 'short') meta.itemRound = false;
+    if (qtype0 === 'short') meta.itemRound = false;
     meta.hintRemove = hintRemove;
     meta.tensionMs = (meta.mode === 'speedox') ? QS.SPEED_TENSION_MS : QS.TENSION_MS;
+    meta.limitMs = this.qLimitMs;
     this.curQ = q;
     this.curMeta = meta;
     this.answers = new Map();
@@ -447,13 +530,14 @@
     var self = this;
     this.safeEmit('question', {
       index: this.qIndex, total: this.total(), category: q.category, question: q.question,
-      options: (q.options || []).slice(), limitMs: this.qLimitMs, startAt: this.qStartAt, deadline: this.qDeadline,
+      options: this.curOpts.slice(), limitMs: this.qLimitMs, startAt: this.qStartAt, deadline: this.qDeadline,
       mode: meta.mode, round: meta.round, roundMult: meta.roundMult, mult: meta.mult,
       roundName: meta.roundName, roundIcon: meta.roundIcon, itemRound: meta.itemRound,
       inRoundNo: meta.inRoundNo, inRoundOf: meta.inRoundOf,
       type: q.type || '', images: q.images || null, tensionMs: meta.mode === 'speedox' ? QS.SPEED_TENSION_MS : QS.TENSION_MS,
       figureSvg: q.svg || '', image: q.image || '', silhouette: !!q.silhouette,
       hasFigure: !!(q.svg || q.image || (q.images && q.images.length)), hintRemove: hintRemove,
+      optionShuffled: !!this.optOrder, optionOrder: this.optOrder,
       qId: q.id || '', qKey: this.currentQKey(),
       players: this.playerList()
     });
@@ -496,7 +580,7 @@
       choice = Number(choice);
       var maxIdx = (qtype === 'ox') ? 1 : 3;
       if (!(choice >= 0 && choice <= maxIdx) || Math.floor(choice) !== choice) return { ok: false, reason: 'bad' };
-      correct = choice === q.answer;
+      correct = choice === this.curAns;
     }
 
     // v4.1: 맞춘 순서(등수)별 고정 차등 점수 — 먼저 맞힌 사람부터 100/80/60/50 × 라운드 배수 × ×2 점수권
@@ -508,7 +592,7 @@
       base = QS.rankPoints(order);
     }
     var mult = this.curMeta ? (this.curMeta.roundMult || 1) : 1;
-    var dbl = (correct && this.doubleActive[pid]) ? 2 : 1;
+    var dbl = (correct && (this.doubleActive[pid] || this.next2ActivePid === pid)) ? 2 : 1;
     var gained = base * mult * dbl;
     p.score += gained;
     p.roundGained += gained;
@@ -589,10 +673,11 @@
     var autoNext = (meta.mode === 'speedox') ? QS.SPEED_REVEAL_MS : this.autoNextMs;
     this.revealAutoNextMs = autoNext;
     var isShort = q.type === 'short';
-    var optionText = isShort ? (q.answerRaw || (q.answerText || []).join(' / ')) : (q.options ? q.options[q.answer] : '');
+    var ansIdx = isShort ? -1 : this.curAns;
+    var optionText = isShort ? (q.answerRaw || (q.answerText || []).join(' / ')) : (this.curOpts && this.curOpts[ansIdx] != null ? this.curOpts[ansIdx] : (q.options ? q.options[q.answer] : ''));
 
     this.emit('reveal', {
-      index: this.qIndex, total: this.total(), answer: isShort ? -1 : q.answer, optionText: optionText,
+      index: this.qIndex, total: this.total(), answer: ansIdx, optionText: optionText, options: (this.curOpts || []).slice(),
       answerText: isShort ? optionText : '', type: q.type || '', images: q.images || null,
       explanation: q.explanation, results: results, ranking: ranking,
       autoNextMs: autoNext, isLast: isLast, roundEnd: roundEnd,
@@ -620,6 +705,8 @@
     }
     if (this.phase === 'stopResult') { this.afterStopResult(); return; }
     if (this.phase === 'rouletteResult') { this.afterRouletteResult(); return; }
+    if (this.phase === 'cupResult') { this.afterCupResult(); return; }
+    if (this.phase === 'moleResult') { this.afterMoleResult(); return; }
   };
 
   QuizEngine.prototype.afterReveal = function () {
@@ -652,8 +739,12 @@
       rd.winner = null;
     }
     if (this.roundIndex >= QS.BOARD_ROUNDS) { this.finish(); return; }
+    // v5: R1이 끝나면 '야바위 컵 섞기' 보너스 미니게임
+    if (this.roundIndex === 1) { this.startCupGame(); return; }
     // v3: R2가 끝나면 '눈치 7.00초 스톱' 미니게임 1회
     if (this.roundIndex === 2) { this.startStopGame(); return; }
+    // v5: R3이 끝나면 '폰 10초 두더지 잡기' 보너스 미니게임
+    if (this.roundIndex === 3) { this.startMoleGame(); return; }
     // v3: R4가 끝나면 '하극상 룰렛' 1회 → 그다음 R5 분야 선택
     if (this.roundIndex === 4) { this.startRoulette(); return; }
     this.startPick(this.roundIndex + 1);
@@ -806,6 +897,264 @@
     this.roundIndex = r;
     this.players.forEach(function (p) { p.roundGained = 0; });
     this.nextQuestion();
+  };
+
+
+  // ---------------- v5 보너스 미니게임 ①: 야바위 컵 섞기 (R1 끝) ----------------
+  QuizEngine.prototype.cupPayload = function () {
+    return {
+      t: 'cupStart', cups: this.cup.n, ballStart: this.cup.ballStart, swaps: this.cup.swaps,
+      revealMs: QS.CUP_REVEAL_MS, swapMs: QS.CUP_SWAP_MS, pickMs: QS.CUP_PICK_MS,
+      round: 1, players: this.playerList()
+    };
+  };
+
+  QuizEngine.prototype.startCupGame = function () {
+    this.clearTimers();
+    var n = QS.CUP_COUNT || 3;
+    var ball = Math.floor(Math.random() * n);
+    var swaps = [];
+    var prevKey = '';
+    for (var i = 0; i < QS.CUP_SWAPS; i++) {
+      var a = Math.floor(Math.random() * n), b = Math.floor(Math.random() * n);
+      var guard = 0;
+      while (b === a) { b = (b + 1) % n; guard++; if (guard > 6) break; }
+      var key = Math.min(a, b) + '-' + Math.max(a, b);
+      if (key === prevKey) { b = (a + 1) % n; if (b === a) b = (a + 2) % n; key = Math.min(a, b) + '-' + Math.max(a, b); }
+      prevKey = key;
+      swaps.push([a, b]);
+    }
+    var pos = ball;
+    for (var j = 0; j < swaps.length; j++) {
+      if (pos === swaps[j][0]) pos = swaps[j][1];
+      else if (pos === swaps[j][1]) pos = swaps[j][0];
+    }
+    this.phase = 'cup';
+    this.cup = {
+      n: n, ballStart: ball, ball: pos, swaps: swaps, picks: {}, done: false, deadline: 0,
+      timer: 0, pickTimer: 0, nextTimer: 0
+    };
+    var self = this;
+    this.emit('cupStart', this.cupPayload());
+    this.cup.timer = setTimeout(function () {
+      self.cup && (self.cup.timer = 0);
+      if (self.phase === 'cup' && self.cup && !self.cup.done) self.beginCupPick();
+    }, QS.CUP_REVEAL_MS + swaps.length * QS.CUP_SWAP_MS + 350);
+  };
+
+  QuizEngine.prototype.beginCupPick = function () {
+    if (!this.cup || this.cup.done) return;
+    this.phase = 'cupPick';
+    this.cup.deadline = Date.now() + QS.CUP_PICK_MS;
+    var self = this;
+    this.emit('cupPick', {
+      t: 'cupPick', cups: this.cup.n, deadline: this.cup.deadline, pickMs: QS.CUP_PICK_MS,
+      round: 1, players: this.playerList()
+    });
+    this.cup.pickTimer = setTimeout(function () {
+      self.cup && (self.cup.pickTimer = 0);
+      if (self.phase === 'cupPick' && self.cup && !self.cup.done) self.finishCupGame();
+    }, QS.CUP_PICK_MS);
+  };
+
+  QuizEngine.prototype.submitCup = function (pid, choice) {
+    if (this.phase !== 'cupPick' || !this.cup || this.cup.done) return { ok: false, reason: 'late' };
+    var p = this.players.get(pid);
+    if (!p || !p.connected) return { ok: false, reason: 'noplayer' };
+    if (this.cup.picks[pid] != null) return { ok: false, reason: 'dup' };
+    choice = Number(choice);
+    if (!(choice >= 0 && choice < this.cup.n) || Math.floor(choice) !== choice) return { ok: false, reason: 'bad' };
+    this.cup.picks[pid] = choice;
+    var active = this.activePlayers(), done = 0;
+    for (var i = 0; i < active.length; i++) if (this.cup.picks[active[i].pid] != null) done++;
+    this.emit('cupAnswered', { count: done, total: active.length, pid: pid });
+    if (active.length > 0 && done >= active.length) {
+      var self = this;
+      if (this.cup.pickTimer) { clearTimeout(this.cup.pickTimer); this.cup.pickTimer = 0; }
+      if (!this.cup.nextTimer) {
+        this.cup.nextTimer = setTimeout(function () {
+          self.cup && (self.cup.nextTimer = 0);
+          if (self.phase === 'cupPick' && self.cup && !self.cup.done) self.finishCupGame();
+        }, 450);
+      }
+    }
+    return { ok: true, choice: choice };
+  };
+
+  QuizEngine.prototype.checkAllCup = function () {
+    if (this.phase !== 'cupPick' || !this.cup || this.cup.done) return;
+    var active = this.activePlayers();
+    if (!active.length) return;
+    var done = 0;
+    for (var i = 0; i < active.length; i++) if (this.cup.picks[active[i].pid] != null) done++;
+    if (done >= active.length) {
+      var self = this;
+      if (this.cup.pickTimer) { clearTimeout(this.cup.pickTimer); this.cup.pickTimer = 0; }
+      if (!this.cup.nextTimer) {
+        this.cup.nextTimer = setTimeout(function () {
+          self.cup && (self.cup.nextTimer = 0);
+          if (self.phase === 'cupPick' && self.cup && !self.cup.done) self.finishCupGame();
+        }, 450);
+      }
+    }
+  };
+
+  QuizEngine.prototype.cupResultsArray = function () {
+    var self = this, ball = this.cup.ball, out = [];
+    this.players.forEach(function (p) {
+      var pick = self.cup.picks[p.pid];
+      var has = pick != null;
+      out.push({
+        pid: p.pid, nick: p.nick, avatar: p.avatar, connected: !!p.connected, isBot: !!p.isBot,
+        pick: has ? pick : null, correct: has && pick === ball,
+        bonus: (has && pick === ball) ? QS.CUP_BONUS : 0, score: p.score
+      });
+    });
+    out.sort(function (a, b) {
+      if (a.correct !== b.correct) return a.correct ? -1 : 1;
+      if (a.correct && b.correct) return String(a.pid) < String(b.pid) ? -1 : 1;
+      if (a.pick != null && b.pick == null) return -1;
+      if (a.pick == null && b.pick != null) return 1;
+      return String(a.pid) < String(b.pid) ? -1 : 1;
+    });
+    return out;
+  };
+
+  QuizEngine.prototype.finishCupGame = function () {
+    if (!this.cup || this.cup.done) return;
+    this.cup.done = true;
+    if (this.cup.timer) { clearTimeout(this.cup.timer); this.cup.timer = 0; }
+    if (this.cup.pickTimer) { clearTimeout(this.cup.pickTimer); this.cup.pickTimer = 0; }
+    if (this.cup.nextTimer) { clearTimeout(this.cup.nextTimer); this.cup.nextTimer = 0; }
+    var self = this;
+    // 보너스 지급
+    this.players.forEach(function (p) {
+      if (self.cup.picks[p.pid] === self.cup.ball) p.score += QS.CUP_BONUS;
+    });
+    var results = this.cupResultsArray();
+    this.phase = 'cupResult';
+    this.emit('cupResult', {
+      t: 'cupResult', answer: this.cup.ball, cups: this.cup.n, results: results, bonus: QS.CUP_BONUS,
+      autoNextMs: QS.CUP_RESULT_MS, round: 1, players: this.playerList()
+    });
+    this.cup.nextTimer = setTimeout(function () {
+      self.cup && (self.cup.nextTimer = 0);
+      if (self.phase === 'cupResult') self.afterCupResult();
+    }, QS.CUP_RESULT_MS);
+  };
+
+  QuizEngine.prototype.afterCupResult = function () {
+    if (this.phase !== 'cupResult') return;
+    if (this.cup && this.cup.nextTimer) clearTimeout(this.cup.nextTimer);
+    this.cup = null;
+    this.startPick(2);
+  };
+
+  // ---------------- v5 보너스 미니게임 ②: 폰 10초 두더지 잡기 (R3 끝) ----------------
+  QuizEngine.prototype.molePayload = function () {
+    return {
+      t: 'moleStart', ms: this.mole.ms, startAt: this.mole.startAt, endAt: this.mole.endAt,
+      graceMs: QS.MOLE_GRACE_MS, bonusTable: QS.MOLE_BONUS.slice(), round: 3, players: this.playerList()
+    };
+  };
+
+  QuizEngine.prototype.startMoleGame = function () {
+    this.clearTimers();
+    this.phase = 'mole';
+    var now = Date.now();
+    this.mole = {
+      ms: QS.MOLE_MS, startAt: now, endAt: now + QS.MOLE_MS, scores: {}, done: false,
+      timer: 0, endTimer: 0, nextTimer: 0
+    };
+    var self = this;
+    this.emit('moleStart', this.molePayload());
+    this.mole.timer = setTimeout(function () {
+      self.mole && (self.mole.timer = 0);
+      if (self.phase === 'mole' && self.mole && !self.mole.done) self.finishMoleGame();
+    }, QS.MOLE_MS + QS.MOLE_GRACE_MS);
+  };
+
+  QuizEngine.prototype.submitMole = function (pid, score) {
+    if (this.phase !== 'mole' || !this.mole || this.mole.done) return { ok: false, reason: 'late' };
+    var p = this.players.get(pid);
+    if (!p || !p.connected) return { ok: false, reason: 'noplayer' };
+    if (this.mole.scores[pid] != null) return { ok: false, reason: 'dup' };
+    score = Math.max(0, Math.min(300, Math.round(Number(score) || 0)));
+    this.mole.scores[pid] = score;
+    var active = this.activePlayers(), done = 0;
+    for (var i = 0; i < active.length; i++) if (this.mole.scores[active[i].pid] != null) done++;
+    this.emit('moleScore', { t: 'moleScore', count: done, total: active.length, pid: pid, score: score });
+    if (active.length > 0 && done >= active.length) this.endMoleSoon(500);
+    return { ok: true, score: score };
+  };
+
+  QuizEngine.prototype.checkAllMole = function () {
+    if (this.phase !== 'mole' || !this.mole || this.mole.done) return;
+    var active = this.activePlayers();
+    if (!active.length) return;
+    var done = 0;
+    for (var i = 0; i < active.length; i++) if (this.mole.scores[active[i].pid] != null) done++;
+    if (done >= active.length) this.endMoleSoon(500);
+  };
+
+  QuizEngine.prototype.endMoleSoon = function (delay) {
+    if (!this.mole || this.mole.endTimer || this.mole.done) return;
+    var self = this;
+    if (this.mole.timer) { clearTimeout(this.mole.timer); this.mole.timer = 0; }
+    this.mole.endTimer = setTimeout(function () {
+      self.mole && (self.mole.endTimer = 0);
+      if (self.phase === 'mole' && self.mole && !self.mole.done) self.finishMoleGame();
+    }, delay);
+  };
+
+  QuizEngine.prototype.finishMoleGame = function () {
+    if (!this.mole || this.mole.done) return;
+    this.mole.done = true;
+    if (this.mole.timer) { clearTimeout(this.mole.timer); this.mole.timer = 0; }
+    if (this.mole.endTimer) { clearTimeout(this.mole.endTimer); this.mole.endTimer = 0; }
+    var self = this;
+    var list = [];
+    this.players.forEach(function (p) {
+      var sc = self.mole.scores[p.pid];
+      list.push({
+        pid: p.pid, nick: p.nick, avatar: p.avatar, connected: !!p.connected, isBot: !!p.isBot,
+        score: sc == null ? 0 : sc, submitted: sc != null, bonus: 0, rank: null, total: p.score
+      });
+    });
+    list.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return String(a.pid) < String(b.pid) ? -1 : 1;
+    });
+    var prevScore = null, prevRank = 0;
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (prevScore === null || r.score !== prevScore) { prevRank = i + 1; prevScore = r.score; }
+      r.rank = prevRank;
+    }
+    for (var j = 0; j < list.length; j++) {
+      var rr = list[j];
+      var b = rr.score > 0 ? (QS.MOLE_BONUS[Math.min(rr.rank - 1, QS.MOLE_BONUS.length - 1)] || 0) : 0;
+      // 동점자는 같은 보너스 (등수 기준)
+      rr.bonus = b;
+      var pl = self.players.get(rr.pid);
+      if (pl) { if (b) pl.score += b; rr.total = pl.score; }
+    }
+    this.phase = 'moleResult';
+    this.emit('moleResult', {
+      t: 'moleResult', results: list, bonusTable: QS.MOLE_BONUS.slice(),
+      autoNextMs: QS.MOLE_RESULT_MS, round: 3, players: this.playerList()
+    });
+    this.mole.nextTimer = setTimeout(function () {
+      self.mole && (self.mole.nextTimer = 0);
+      if (self.phase === 'moleResult') self.afterMoleResult();
+    }, QS.MOLE_RESULT_MS);
+  };
+
+  QuizEngine.prototype.afterMoleResult = function () {
+    if (this.phase !== 'moleResult') return;
+    if (this.mole && this.mole.nextTimer) clearTimeout(this.mole.nextTimer);
+    this.mole = null;
+    this.startPick(4);
   };
 
   // ---------------- v3 미니게임: 눈치 7.00초 스톱 ----------------
@@ -966,18 +1315,37 @@
     var spinnerPid = this.roulette.spinner.pid;
     var sp = this.players.get(spinnerPid);
 
-    if (outcome.id === 'give') {
+    var oid = outcome.id;
+    if (oid === 'bonus150' || oid === 'bonus100' || oid === 'bonus50') {
+      var amt = oid === 'bonus150' ? 150 : (oid === 'bonus100' ? 100 : 50);
+      if (sp) { sp.score += amt; deltas[sp.pid] = amt; }
+    } else if (oid === 'next2') {
+      this.pendingNextDoublePid = spinnerPid;
+      extra.next2 = true;
+    } else if (oid === 'leaderMinus') {
       var leader = this.findLeader();
-      if (sp && leader && leader.pid !== sp.pid) {
-        sp.score -= 100; leader.score += 100;
-        deltas[sp.pid] = -100; deltas[leader.pid] = 100;
+      if (leader) {
+        leader.score = Math.max(0, leader.score - 100);
+        deltas[leader.pid] = -100;
         extra.leader = { pid: leader.pid, nick: leader.nick, avatar: leader.avatar };
       }
-    } else if (outcome.id === 'bonus') {
-      if (sp) { sp.score += 100; deltas[sp.pid] = 100; }
-    } else if (outcome.id === 'hint') {
-      this.r5Hint = true;
+    } else if (oid === 'all50') {
+      this.players.forEach(function (p) {
+        if (p.connected) { p.score += 50; deltas[p.pid] = 50; }
+      });
+    } else if (oid === 'refill') {
+      var kinds = QS.shuffle(QS.ITEM_KINDS.slice());
+      var refilled = null;
+      for (var ki = 0; ki < kinds.length; ki++) {
+        if (this.used[kinds[ki]] && this.used[kinds[ki]].has(spinnerPid)) {
+          this.used[kinds[ki]].delete(spinnerPid);
+          refilled = kinds[ki];
+          break;
+        }
+      }
+      extra.refill = refilled;
     }
+    /* blank: 점수 변동 없음 */
 
     this.roulette.result = { index: idx, outcome: outcome, deltas: deltas, extra: extra };
     this.phase = 'rouletteResult';
@@ -1037,6 +1405,10 @@
     this.seq = [];
     this.usedQ = {};
     this.r5Hint = false;
+    this.pendingNextDoublePid = null;
+    this.next2ActivePid = null;
+    this.curOpts = []; this.curAns = -1; this.optOrder = null;
+    this.cup = null; this.mole = null;
     for (var k in this.used) if (this.used[k]) this.used[k].clear();
     this.doubleActive = {};
     this.fiftyRemoved = {};
@@ -1095,8 +1467,9 @@
         };
       } else {
         var q = this.curQ;
+        var optsNow = (this.curOpts && this.curOpts.length) ? this.curOpts : (q.options || []);
         var wrongs = [];
-        for (var i = 0; i < q.options.length; i++) if (i !== q.answer) wrongs.push(i);
+        for (var i = 0; i < optsNow.length; i++) if (i !== this.curAns) wrongs.push(i);
         wrongs = QS.shuffle(wrongs).slice(0, 2);
         wrongs.sort(function (a, b) { return a - b; });
         this.fiftyRemoved[fromPid] = wrongs;

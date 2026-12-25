@@ -15,7 +15,7 @@
   <!-- 1. 입장 -->
   <section id="screen-join" class="screen">
     <div class="join-wrap">
-      <div class="brand-mini">🎉 우리집 퀴즈쇼 <em class="brand-v3m">v4.1</em></div>
+      <div class="brand-mini">🎉 우리집 퀴즈쇼 <em class="brand-v3m">v5</em></div>
       <h1 class="join-title">폰 버저로 참가</h1>
       <p id="joinDemoNote" class="demo-note hidden">🎮 데모 연습 모드 · 봇 친구들과 함께해요</p>
 
@@ -147,7 +147,7 @@
       <span id="qMultBadge" class="q-mult hidden">×2배</span>
       <span id="qCat" class="q-cat">일반상식</span>
     </div>
-    <div id="qText" class="q-mini-text"></div>
+    <div id="qText" class="q-mini-text">📺 TV 화면을 보고 고르세요!</div>
     <div id="qPhotoWrap" class="q-photo-wrap hidden"><img id="qPhoto" class="q-photo" alt="문제 사진"></div>
     <div id="qFigureNote" class="q-fig-note hidden">🖼 그림 문제예요 — TV 화면을 보고 답을 고르세요!</div>
     <div class="ptimer" id="qTimer">
@@ -213,6 +213,8 @@
       <div id="rExplain" class="r-explain"></div>
     </div>
 
+    <div id="rChoices" class="r-choices"></div>
+
     <div class="r-me">
       <div class="r-me-box"><span class="r-me-label">내 순위</span><b id="rMeRank">-위</b></div>
       <div class="r-me-box"><span class="r-me-label">내 점수</span><b id="rMeScore">0점</b></div>
@@ -221,6 +223,36 @@
     <ol id="rRanking" class="mini-ranking"></ol>
     <button id="hostNextBtn" class="btn btn-primary host-next hidden" type="button">다음 ▶</button>
     <p class="r-hint">다음 문제는 TV 화면에서 곧 시작돼요!</p>
+  </section>
+
+  <!-- 5.4 v5: 야바위 컵 섞기 -->
+  <section id="screen-cup" class="screen hidden">
+    <div class="mini-wrap">
+      <div class="mini-emoji">🥤</div>
+      <h2 class="mini-title" id="cupPhoneTitle">야바위 컵 섞기!</h2>
+      <p class="mini-sub" id="cupPhoneSub">TV를 보고 공이 어느 컵으로 갔는지 맞혀 보세요!</p>
+      <div id="cupPhoneGrid" class="cup-pick-grid hidden">
+        <button class="cup-pick-btn" type="button" data-pick="0">1</button>
+        <button class="cup-pick-btn" type="button" data-pick="1">2</button>
+        <button class="cup-pick-btn" type="button" data-pick="2">3</button>
+      </div>
+      <div id="cupPhoneResult" class="cup-phone-result hidden"></div>
+      <p class="mini-note" id="cupPhoneNote">TV에서 컵이 섞인 뒤에 고를 수 있어요!</p>
+    </div>
+  </section>
+
+  <!-- 5.45 v5: 폰 10초 두더지 잡기 -->
+  <section id="screen-mole" class="screen hidden">
+    <div class="mole-wrap">
+      <div class="mole-head">
+        <span class="mole-title">🐹 두더지 잡기!</span>
+        <span class="mole-time"><b id="moleTime">10</b>초</span>
+        <span class="mole-score">점수 <b id="moleScore">0</b></span>
+      </div>
+      <div id="moleGrid" class="mole-grid"></div>
+      <div id="molePhoneResult" class="mole-phone-result hidden"></div>
+      <p class="mini-note" id="molePhoneNote">10초 동안 두더지를 터치해 점수를 쌓으세요!</p>
+    </div>
   </section>
 
   <!-- 5.5 v4: 눈치 7.00초 스톱 -->

@@ -579,3 +579,62 @@ html, body { height: 100%; }
 .short-hint { font-size: 15px; padding: 10px 12px; }
 .short-input { font-size: 22px; padding: 16px 14px; }
 .short-submit { padding: 14px 20px; font-size: 19px; }
+
+/* =====================================================================
+   v5: 문제 본문 제거(TV 안내) · OX 단일 글리프 · 참가자 선택 공개 · 야바위·두더지
+   ===================================================================== */
+#qText.q-mini-text { font-size: 14px; font-weight: 900; color: #1d4ed8; background: #e0edff; border-radius: 12px; padding: 7px 10px; text-align: center; -webkit-line-clamp: 1; }
+.ox-glyph { font-size: clamp(64px, 22vw, 132px); font-weight: 900; line-height: .95; letter-spacing: 0; text-shadow: 0 4px 0 rgba(0, 0, 0, .18); }
+.ox-btn .ox-sub { font-size: 14px; }
+.ox-symbol, .ox-char { display: none !important; }
+
+.r-choices { display: flex; flex-direction: column; gap: 5px; background: #fff; border-radius: 16px; padding: 8px 10px; box-shadow: 0 4px 14px rgba(20, 33, 61, .08); }
+.rc-title { font-size: 12px; font-weight: 900; color: #64748b; }
+.rc-row { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; background: #f8fafc; border-radius: 10px; padding: 5px 8px; }
+.rc-row.me { box-shadow: 0 0 0 2px #93c5fd; background: #e0edff; }
+.rc-row.correct { background: #ecfdf5; }
+.rc-row.correct.me { background: #dcfce7; }
+.rc-row.none { color: #94a3b8; }
+.rc-badge { font-size: 11.5px; font-weight: 900; background: #fde68a; color: #7a2e00; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+.rc-row.wrong .rc-badge, .rc-row.none .rc-badge { background: #e2e8f0; color: #475569; }
+.rc-av { display: inline-flex; width: 20px; height: 20px; }
+.rc-av .pk { width: 100%; height: 100%; }
+.rc-nick { font-weight: 900; max-width: 34%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-pick { font-weight: 900; color: #1d4ed8; word-break: break-all; }
+.rc-status { margin-left: auto; color: #15803d; white-space: nowrap; }
+.rc-row.wrong .rc-status { color: #dc2626; }
+.rc-row.none .rc-status { color: #94a3b8; }
+
+.cup-pick-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; width: 100%; }
+.cup-pick-btn { border: none; border-radius: 22px; background: linear-gradient(180deg, #f97316, #c2410c); color: #fff; font-family: inherit; font-size: 46px; font-weight: 900; padding: 26px 0; box-shadow: 0 7px 0 #7c2d12; touch-action: manipulation; }
+.cup-pick-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #7c2d12; }
+.cup-pick-btn:disabled { opacity: .4; box-shadow: none; }
+.cup-pick-btn.sel { outline: 4px solid #fff; outline-offset: -4px; background: linear-gradient(180deg, #22c55e, #15803d); box-shadow: 0 7px 0 #14532d; }
+.cup-phone-result { width: 100%; background: #fff7cc; border: 2px solid #fbbf24; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cpr-icon { font-size: 34px; line-height: 1; }
+.cpr-label { font-size: 20px; font-weight: 900; color: #7a2e00; }
+.cpr-detail { font-size: 14px; font-weight: 800; color: #475569; }
+
+.mole-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 2px; }
+.mole-head { width: 100%; display: flex; align-items: center; gap: 8px; font-weight: 900; }
+.mole-title { font-size: 18px; }
+.mole-time { margin-left: auto; font-size: 16px; color: #dc2626; }
+.mole-time b { font-size: 24px; }
+.mole-score { font-size: 15px; color: #1d4ed8; }
+.mole-score b { font-size: 22px; }
+.mole-grid { flex: 1; width: 100%; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 8px; }
+.mole-cell { position: relative; border: none; border-radius: 18px; background: #d6b98c; box-shadow: inset 0 -6px 0 #a9834f; padding: 0; overflow: hidden; touch-action: manipulation; cursor: pointer; }
+.mole-hole { position: absolute; left: 16%; right: 16%; bottom: 10%; height: 26%; border-radius: 50%; background: #5b3a1a; box-shadow: inset 0 4px 6px rgba(0, 0, 0, .4); }
+.mole-mole { position: absolute; left: 50%; bottom: 12%; transform: translate(-50%, 80%); font-size: 40px; line-height: 1; opacity: 0; transition: transform .09s ease-out, opacity .09s; pointer-events: none; }
+.mole-cell.up .mole-mole { transform: translate(-50%, 0); opacity: 1; }
+.mole-cell.up { background: #fde68a; }
+.mole-cell.hit { background: #86efac; }
+.mole-phone-result { width: 100%; background: #fff; border-radius: 16px; padding: 8px 10px; box-shadow: 0 4px 14px rgba(20, 33, 61, .08); text-align: left; }
+.mpr-head { font-size: 15px; font-weight: 900; color: #1d4ed8; text-align: center; margin-bottom: 6px; }
+.mpr-row { display: flex; align-items: center; gap: 6px; background: #f8fafc; border-radius: 10px; padding: 5px 8px; font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+.mpr-row.me { background: #e0edff; }
+.mpr-row.on { background: #fff7cc; }
+.mpr-av { display: inline-flex; width: 20px; height: 20px; }
+.mpr-av .pk { width: 100%; height: 100%; }
+.mpr-nick { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mpr-bonus { color: #15803d; }

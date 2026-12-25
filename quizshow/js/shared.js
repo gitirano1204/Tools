@@ -3,7 +3,7 @@
   'use strict';
   var QS = {};
 
-  QS.VERSION = 'v4.1';
+  QS.VERSION = 'v5';
   QS.TENSION_MS = 5000;   // v4: 남은 5초부터 막판 텐션(BGM 덕킹 + 똑! 딱!)
   QS.SPEED_TENSION_MS = 3000; // v4.1: 스피드 OX 막판 3초 가벼운 똑·딱
   QS.SPEED_OX_COUNT = 20;     // v4.1: 번외 모드 ⚡ 스피드 OX 20문제
@@ -65,12 +65,32 @@
   QS.STOP_RESULT_MS = 5000;      // 결과 화면 후 자동 진행
   QS.STOP_BONUS = [150, 100, 50, 0];
 
-  // v3 하극상 룰렛 (R5 직전 · 최대 변동폭 ±100~150점)
+  // v5: 단답형 제한시간 20초 (일반 객관식 10초 유지)
+  QS.SHORT_LIMIT_MS = 20000;
+
+  // v5: 보너스 미니게임 2종 (R1 끝 야바위 컵 섞기 / R3 끝 폰 두더지 잡기)
+  QS.CUP_COUNT = 3;
+  QS.CUP_REVEAL_MS = 2000;     // 공 위치 보여 주는 시간
+  QS.CUP_SWAP_MS = 620;        // 컵 섞기 1회 간격
+  QS.CUP_SWAPS = 7;            // 섞기 횟수
+  QS.CUP_PICK_MS = 8000;       // 폰에서 컵 선택 시간
+  QS.CUP_RESULT_MS = 4200;     // 결과 표시 후 자동 진행
+  QS.CUP_BONUS = 100;          // 정답 보너스
+  QS.MOLE_MS = 10000;          // 폰 두더지 10초
+  QS.MOLE_GRACE_MS = 1800;     // 점수 제출 대기
+  QS.MOLE_RESULT_MS = 5500;    // 결과 표시 후 자동 진행
+  QS.MOLE_BONUS = [150, 100, 50, 0];  // 등수별 보너스
+
+  // v5 하극상 룰렛 8칸 (R5 직전)
   QS.ROULETTE = [
-    { id: 'give',  icon: '🎁', label: '1등에게 100점 기부!', desc: '꼴찌 −100점 · 1등 +100점' },
-    { id: 'hint',  icon: '💡', label: 'R5 전원 오답 1개 제거 힌트!', desc: '파이널 라운드 모든 문제에서 오답 1개 제거' },
-    { id: 'bonus', icon: '💰', label: '꼴찌 +100점!', desc: '꼴찌에게 100점' },
-    { id: 'blank', icon: '💨', label: '꽝! 다음엔 이기자!', desc: '점수 변동 없음' }
+    { id: 'bonus150', icon: '💰', label: '+150점!', desc: '꼴찌에게 150점' },
+    { id: 'bonus100', icon: '💵', label: '+100점!', desc: '꼴찌에게 100점' },
+    { id: 'bonus50',  icon: '🪙', label: '+50점!', desc: '꼴찌에게 50점' },
+    { id: 'next2',    icon: '✖️', label: '다음 문제 ×2', desc: '꼴찌가 다음 문제를 맞히면 점수 2배' },
+    { id: 'leaderMinus', icon: '📉', label: '선두 −100점', desc: '1등의 점수를 100점 깎아요' },
+    { id: 'all50',    icon: '🎉', label: '전체 +50점!', desc: '모든 참가자에게 50점' },
+    { id: 'blank',    icon: '💨', label: '꽝(0점)', desc: '점수 변동 없음' },
+    { id: 'refill',   icon: '🎁', label: '아이템 1개 충전', desc: '꼴찌가 쓴 아이템 1개를 다시 채워요' }
   ];
   QS.ROULETTE_WAIT_MS = 20000;
   QS.ROULETTE_SPIN_MS = 3200;
@@ -79,8 +99,8 @@
   // v3 커스텀 모드 프리셋
   QS.PRESETS = [
     { id: 'all', name: '온가족 전체', icon: '👨‍👩‍👧‍👦', cats: null },
-    { id: 'kids', name: '어린이·학생 픽', icon: '🧒', cats: ['포켓몬', '넌센스', 'TV 프로그램', '스포츠', '수학', '영어'] },
-    { id: 'adult', name: '어른 픽', icon: '🧑', cats: ['역사', '상식', '청주 로컬', '동짓날', '가짜 찾기', '세대 차이 번역소', '연예·인물 힌트', '역사·세계 위인'] }
+    { id: 'kids', name: '어린이·학생 픽', icon: '🧒', cats: ['포켓몬', '넌센스', 'TV 프로그램', '스포츠', '수학', '영어', '크레스티드 게코'] },
+    { id: 'adult', name: '어른 픽', icon: '🧑', cats: ['역사', '상식', '청주 로컬', '동짓날', '가짜 찾기', '세대 차이 번역소', '연예·영화·캐릭터', '역사·세계 위인', '크레스티드 게코'] }
   ];
 
   // v4.1: 맞춘 순서 order(1=가장 먼저 맞힘)별 기본 점수. 4등 이상은 50점.

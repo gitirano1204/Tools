@@ -815,3 +815,93 @@ body.demo .tv-app { padding-right: 270px; }
 /* v4.1: 단답형 문제 화면 — 힌트를 화면 중앙에 크게 (빈 공간 채움) */
 .scene.question.is-short .q-short-hint { margin: auto 0; padding: 1.1vw 2.6vw; font-size: clamp(24px, 3vw, 72px); box-shadow: 0 .5vw 1.4vw rgba(37, 99, 235, .18); }
 .scene.question.is-short .q-foot { margin-top: 0; }
+
+/* =====================================================================
+   v5: 대기실 잘림·넘침 수정 / 수학 도형 / 참가자 선택 공개 / 룰렛 8칸 / 야바위·두더지
+   ===================================================================== */
+/* 1) TV 대기실 가로 넘침 + 방장 배지 잘림 */
+.scene.lobby { max-width: 100%; overflow-x: hidden; }
+.lobby-top, .players-area, .lobby-actions, .mode-box, .mode-row, .custom-box, .start-box { max-width: 100%; box-sizing: border-box; }
+.lobby-info, .lobby-qr { min-width: 0; max-width: 100%; }
+.lobby-top { flex-wrap: wrap; }
+.lobby-info .kicker, .lobby-note, .join-url { overflow-wrap: anywhere; word-break: break-word; }
+.lobby-actions { flex-wrap: wrap; }
+.mode-row { flex-wrap: wrap; row-gap: .4vw; gap: .45vw; }
+.mode-btn { max-width: 100%; white-space: normal; line-height: 1.25; text-align: left; }
+.mode-btn small { display: inline-block; }
+.mode-desc { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.custom-box { flex-wrap: wrap; }
+.preset-row, .cat-grid { display: flex; flex-wrap: wrap; max-width: 100%; gap: 4px 6px; }
+.cat-check { max-width: 100%; margin: 0; }
+.start-box { flex-wrap: wrap; }
+.start-row { flex-wrap: wrap; max-width: 100%; }
+.player-cards { padding-top: 1.25vw; padding-right: 2px; gap: .9vw; }
+.player-card { margin: 0; max-width: 100%; }
+.pc-host { top: -.5vw; left: 50%; transform: translateX(-50%); z-index: 2; }
+.player-card.host { margin-top: .15vw; }
+
+/* 2) 수학 도형 SVG 잘림 방지 */
+.q-figure { flex: 0 1 auto; height: clamp(110px, 25vh, 300px); max-height: 32vh; min-height: 0; width: 100%; overflow: visible; }
+.q-figure svg { height: 100%; width: auto; max-width: 92%; max-height: 100%; display: block; }
+.scene.question.has-fig .q-options { flex: 1 1 auto; min-height: 0; }
+
+/* 3) 정답 공개: 참가자별 선택 + 맞힌 순서 */
+.ans-chips.ans-all { gap: .4vw; }
+.ans-chip.all { font-size: clamp(11px, .98vw, 20px); padding: .2vw .6vw; gap: .26vw; background: #fff; color: var(--navy); border: 2px solid #e2e8f0; white-space: nowrap; }
+.ans-chip.all.correct { background: #ecfdf5; border-color: #86efac; }
+.ans-chip.all.correct.first { background: #fff7cc; border-color: #fbbf24; }
+.ans-chip.all.wrong { background: #f8fafc; border-color: #e2e8f0; color: #64748b; }
+.ans-chip.all.none { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+.ans-chip.all .ac-rank-badge { font-style: normal; font-weight: 900; font-size: .9em; background: #fde68a; color: #7a2e00; border-radius: 999px; padding: 0 .45vw; white-space: nowrap; }
+.ans-chip.all .ac-rank-badge.r1 { background: #fbbf24; }
+.ans-chip.all .ac-nick { font-weight: 900; }
+.ans-chip.all .ac-pick { font-weight: 900; color: #1d4ed8; }
+.ans-chip.all .ac-status { font-weight: 900; color: #15803d; }
+.ans-chip.all.wrong .ac-status { color: #dc2626; }
+.ans-chip.all.none .ac-status { color: #94a3b8; }
+.ans-chip.all .ac-av .pk { width: 1.25em; height: 1.25em; }
+.ans-chip.all .ac-status .ac-mult { margin-left: .2vw; }
+
+/* 4) 하극상 룰렛 8칸 (4×2 그리드) */
+.scene.roulette { overflow: visible; }
+.roulette-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5vw; width: 92%; margin: .5vw auto 0; border-collapse: collapse; }
+.rl-card { display: flex; flex-direction: column; align-items: center; justify-content: center; width: auto; height: clamp(82px, 15.5vh, 158px); padding: .4vw .4vw; border-width: 3px; border-radius: 1.2vw; }
+.rl-icon { font-size: clamp(20px, 2.4vw, 50px); line-height: 1; }
+.rl-label { font-size: clamp(11px, 1.1vw, 23px); margin-top: .2vw; }
+.rl-desc { font-size: clamp(8px, .78vw, 15px); margin-top: .15vw; }
+
+/* 5) 야바위 컵 섞기 */
+.scene.cup, .scene.mole { display: block; text-align: center; overflow: hidden; }
+.cup-stage { position: relative; width: 74%; height: clamp(160px, 30vh, 340px); margin: 0 auto; }
+.cup-track { position: absolute; inset: 0; }
+.cup-item { position: absolute; bottom: 0; width: 30%; height: 100%; left: 0; transition: left .5s cubic-bezier(.34, 1.36, .64, 1); }
+.cup-ball { position: absolute; left: 50%; bottom: 3%; width: 25%; aspect-ratio: 1 / 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff7ae, #facc15 45%, #ca8a04 100%); border: .22vw solid #78350f; opacity: 0; z-index: 3; transition: opacity .12s; box-shadow: 0 .3vw .8vw rgba(0,0,0,.25); }
+.cup-item.show-ball .cup-ball { opacity: 1; }
+.cup-shape { position: absolute; left: 8%; right: 8%; top: 4%; bottom: 0; background: linear-gradient(100deg, #ea580c 0%, #f97316 45%, #c2410c 100%); clip-path: polygon(8% 0, 92% 0, 78% 100%, 22% 100%); border-radius: .6vw; z-index: 2; box-shadow: inset 0 -1vw 2vw rgba(0, 0, 0, .18); }
+.cup-shape::after { content: ''; position: absolute; top: 4%; left: 8%; right: 8%; height: 7%; background: rgba(255, 255, 255, .35); border-radius: 999px; }
+.cup-slots { display: flex; width: 74%; margin: 0 auto; }
+.cup-slots span { flex: 1; font-size: clamp(20px, 2.2vw, 46px); font-weight: 900; color: #475569; }
+.cup-result-box { width: 88%; margin: .7vw auto 0; background: #fff7cc; border: 3px solid #fbbf24; border-radius: 1.4vw; padding: .5vw 1vw; }
+.mini-res-title { font-size: clamp(15px, 1.45vw, 32px); font-weight: 900; color: #7a2e00; text-align: center; }
+.cup-res-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .4vw; margin-top: .35vw; }
+.cup-res-chip { display: inline-flex; align-items: center; gap: .25vw; font-size: clamp(11px, .98vw, 20px); font-weight: 800; background: #fff; border: 2px solid #e2e8f0; border-radius: 999px; padding: .14vw .6vw; }
+.cup-res-chip.correct { border-color: #86efac; background: #ecfdf5; }
+.cup-res-chip.none { color: #94a3b8; }
+.cup-res-chip .crc-av .pk { width: 1.3em; height: 1.3em; }
+.cup-res-chip .crc-status { color: #15803d; }
+.cup-res-chip.wrong .crc-status { color: #dc2626; }
+
+/* 6) 폰 두더지 잡기 (TV 중계 화면) */
+.mole-tv-clock { font-size: clamp(64px, 8.5vw, 170px); font-weight: 900; line-height: 1; color: #1d4ed8; font-variant-numeric: tabular-nums; }
+.mole-tv-clock small { font-size: .32em; margin-left: .1em; color: #64748b; }
+.mole-dots { margin: .3vw auto .5vw; }
+.mole-dots i { display: inline-block; width: 1vw; height: 1vw; border-radius: 50%; background: #e2e8f0; margin: 0 .25vw; }
+.mole-dots i.on { background: #16a34a; }
+.mole-result-box { width: 84%; margin: .3vw auto 0; background: rgba(255, 255, 255, .94); border-radius: 1.4vw; padding: .6vw 1.2vw; border: 3px solid #fbbf24; }
+.mole-res-list { margin-top: .35vw; display: flex; flex-direction: column; gap: .25vw; }
+.mole-res-row { display: flex; align-items: center; gap: .6vw; background: #f8fafc; border-radius: 999px; padding: .24vw .9vw; font-size: clamp(12px, 1.12vw, 24px); font-weight: 800; }
+.mole-res-row.on { background: #fff7cc; box-shadow: 0 0 0 2px #fbbf24; }
+.mole-res-row .mrr-rank { width: 4.5em; text-align: left; }
+.mole-res-row .mrr-av .pk { width: 1.4em; height: 1.4em; }
+.mole-res-row .mrr-nick { flex: 1; text-align: left; }
+.mole-res-row .mrr-bonus { color: #15803d; width: 4em; text-align: right; }
