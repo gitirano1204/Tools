@@ -47,12 +47,7 @@
   var pendingItemKind = null;
   var sheetKind = null;
 
-  var peer = null;
-  var conn = null;
-  var connTimer = 0;
-  var attemptOpen = false;
-  var send = function () {};
-  var demoListenersReady = false;
+  // 연결 상태(link)·토픽·send 등은 아래 '연결' 섹션에서 선언한다.
 
   var timerRaf = 0, effectRaf = 0, toastTimer = 0, ackTimer = 0;
   var freezeEndAt = 0, fogEndAt = 0;
@@ -102,6 +97,7 @@
   }
 
   function init() {
+    send = guestSend;
     buildAvatarGrid();
     if (DEMO) {
       roomCode = 'DEMO';
@@ -125,12 +121,29 @@
     el.nick.addEventListener('keydown', function (e) { if (e.key === 'Enter') onJoin(); });
     el.joinBtn.addEventListener('click', onJoin);
     el.reconnectBtn.addEventListener('click', function () { showScreen('connect'); setBusy(); connect(); });
-    el.backBtn.addEventListener('click', function () { cleanupPeer(); showScreen('join'); });
+    el.backBtn.addEventListener('click', function () { cleanupNet(); showScreen('join'); });
     el.discRetry.addEventListener('click', function () { hideDisconnect(); connect(); });
     el.itemFreeze.addEventListener('click', function () { openSheet('freeze'); });
     el.itemFog.addEventListener('click', function () { openSheet('fog'); });
     el.sheetCancel.addEventListener('click', hideSheet);
     el.sheetBackdrop.addEventListener('click', function (e) { if (e.target === el.sheetBackdrop) hideSheet(); });
+
+    // 폰이 잠겨 탭이 백그라운드로 가면 타이머·하트비트가 느려진다 → 다시 보이면 즉시 연결·하트비트 복구
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden || DEMO) return;
+      if (!me.pid || !link.watch) return; // 입장 전이거나 연결 시도 중이 아님
+      if (!link.open) {
+        if (phase === 'connect') openBroker(link.idx);
+        else connect();
+      } else {
+        sendPing();
+      }
+    });
+    window.addEventListener('pagehide', function () {
+      if (DEMO) return;
+      try { if (link.open) relaySend({ t: 'bye', pid: me.pid }); } catch (e) {}
+      try { if (link.client) link.client.end(); } catch (e2) {}
+    });
   }
 
   function onJoin() {
@@ -151,13 +164,15 @@
     try { pid = sessionStorage.getItem(key) || ''; } catch (e) {}
     if (!pid) { pid = QS.uid('p'); try { sessionStorage.setItem(key, pid); } catch (e) {} }
     me.pid = pid;
+    topics = QS.topics(roomCode);
+    if (params.has('debug')) window.__qsLink = link; // 연결 점검용(?debug=1일 때만)
 
     showScreen('connect');
     setBusy();
     connect();
   }
 
-  // ---------------- 연결 ----------------
+  // ---------------- 연결 (WSS 중계 · MQTT over WebSocket) ----------------
   function setBusy() {
     el.connectSpin.classList.remove('hidden');
     el.connectErrBox.classList.add('hidden');
@@ -167,9 +182,20 @@
     el.connectText.textContent = '잠시만 기다려 주세요';
   }
 
+  // link: 중계 브로커 연결 상태
+  //  searching = true  : TV의 응답(lobby/question/reveal/final)을 기다리는 중 → 1.4초 간격 hello 재시도
+  //  searching = false : TV 하트비트(hb)를 받고 있는 '연결됨' 상태
+  var link = {
+    client: null, gen: 0, idx: 0, open: false, openAt: 0, startAt: 0,
+    searching: false, hostAt: 0, deadline: 0, hello: 0, watch: 0, ping: 0,
+    lastStateSeq: 0
+  };
+  var topics = null;
+  var send = function () {};
+  var demoListenersReady = false;
+
   function connectFailed(msg) {
-    clearTimeout(connTimer);
-    cleanupPeer();
+    cleanupNet();
     el.connectSpin.classList.add('hidden');
     el.connectTitle.textContent = '연결하지 못했어요';
     el.connectText.textContent = '';
@@ -177,80 +203,161 @@
     el.connectErrBox.classList.remove('hidden');
   }
 
-  function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = src; s.async = true;
-      s.onload = function () { resolve(); };
-      s.onerror = function () { s.remove(); reject(new Error('script load failed')); };
-      document.head.appendChild(s);
-    });
+  function cleanupNet() {
+    link.gen++;
+    clearTimeout(link.deadline); link.deadline = 0;
+    clearTimeout(link.hello); link.hello = 0;
+    clearInterval(link.watch); link.watch = 0;
+    clearInterval(link.ping); link.ping = 0;
+    if (link.client) { try { link.client.end(); } catch (e) {} link.client = null; }
+    link.open = false;
+    link.searching = false;
   }
 
-  function ensurePeerLib() {
-    if (window.Peer) return Promise.resolve(true);
-    return loadScript('lib/peerjs.min.js').catch(function () {}).then(function () {
-      if (window.Peer) return true;
-      return loadScript('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js').catch(function () {}).then(function () {
-        return !!window.Peer;
-      });
-    });
+  function relaySend(msg) {
+    if (!link.client || !link.open) return false;
+    return link.client.publish(topics.toHost, QS.pack(msg));
   }
 
-  function cleanupPeer() {
-    try { if (conn) conn.close(); } catch (e) {}
-    try { if (peer) peer.destroy(); } catch (e) {}
-    conn = null; peer = null;
+  // 폰 → TV 메시지에는 항상 pid를 싣는다. (데모 모드에서는 iframe postMessage)
+  function guestSend(msg) {
+    msg.pid = me.pid;
+    if (DEMO) {
+      try { window.parent.postMessage({ source: 'qs-guest', msg: msg }, '*'); } catch (e) {}
+      return true;
+    }
+    return relaySend(msg);
+  }
+
+  function sendHelloNow() {
+    if (!link.open) return;
+    relaySend({ t: 'hello', pid: me.pid, nick: me.nick, avatar: me.avatar });
+  }
+
+  // TV의 상태 응답이 올 때까지 1.4초 간격으로 hello를 다시 보낸다(최대 12초는 connect의 deadline이 관리).
+  function helloLoop() {
+    clearTimeout(link.hello); link.hello = 0;
+    if (DEMO || !link.searching) return;
+    sendHelloNow();
+    link.hello = setTimeout(helloLoop, 1400);
+  }
+
+  // 폰 하트비트: TV가 '연결 중'인 폰을 살아 있는지 판단하는 신호(2.5초 간격)
+  function sendPing() {
+    if (DEMO || !link.open) return;
+    relaySend({ t: 'ping', pid: me.pid, nick: me.nick, avatar: me.avatar });
   }
 
   function connect() {
-    clearTimeout(connTimer);
-    if (DEMO) { connectDemo(); return; }
+    if (DEMO) { cleanupNet(); connectDemo(); return; }
+    cleanupNet();
+    hideDisconnect();
+    link.lastStateSeq = 0;
+    link.hostAt = 0;
+    link.searching = true;
+    link.deadline = setTimeout(function () {
+      link.deadline = 0;
+      if (link.searching && phase === 'connect') {
+        connectFailed('TV 화면에 연결하지 못했어요. 방 코드와 인터넷 연결을 확인해 주세요.');
+      }
+    }, 12000);
+    link.watch = setInterval(netWatch, 400);
+    link.ping = setInterval(sendPing, 2500);
+    openBroker(link.idx);
+    helloLoop();
+  }
 
-    ensurePeerLib().then(function (ok) {
-      if (!ok) { connectFailed('연결 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
-      cleanupPeer();
-      attemptOpen = false;
-      try { peer = new window.Peer({ debug: 0 }); }
-      catch (e) { connectFailed('연결을 시작하지 못했어요.'); return; }
-
-      connTimer = setTimeout(function () {
-        if (!attemptOpen) connectFailed('TV 화면에 연결하지 못했어요. 방 코드와 인터넷 연결을 확인해 주세요.');
-      }, 12000);
-
-      peer.on('open', function () {
-        if (!peer) return;
-        try { conn = peer.connect(QS.ID_PREFIX + roomCode, { reliable: true }); }
-        catch (e) { connectFailed('연결을 시작하지 못했어요.'); return; }
-
-        conn.on('open', function () {
-          attemptOpen = true;
-          clearTimeout(connTimer);
-          send = function (msg) { try { conn.send(msg); } catch (e) {} };
-          send({ t: 'hello', pid: me.pid, nick: me.nick, avatar: me.avatar });
-          hideDisconnect();
-        });
-        conn.on('data', function (m) { handleHostMessage(m); });
-        conn.on('close', function () { if (attemptOpen) showDisconnect(); });
-        conn.on('error', function () {
-          if (!attemptOpen) connectFailed('TV와 연결하지 못했어요. 방 코드를 확인해 주세요.');
-          else showDisconnect();
-        });
-      });
-
-      peer.on('error', function (err) {
-        if (attemptOpen) { showDisconnect(); return; }
-        var type = err && err.type;
-        if (type === 'peer-unavailable') connectFailed('TV를 찾을 수 없어요. TV 화면의 6자리 방 코드를 다시 확인해 주세요.');
-        else if (type === 'network' || type === 'server-error' || type === 'socket-error' || type === 'socket-closed') {
-          connectFailed('연결 서버에 접속하지 못했어요. 인터넷 연결을 확인해 주세요.');
-        } else connectFailed('연결 오류가 발생했어요. (' + (type || '알 수 없음') + ')');
-      });
-
-      peer.on('disconnected', function () {
-        if (phase !== 'join' && phase !== 'connect' && peer) { try { peer.reconnect(); } catch (e) {} }
-      });
+  // 브로커 하나에 접속해 to-players · to-player/{pid} 를 구독한다.
+  function openBroker(idx) {
+    link.gen++;
+    var g = link.gen;
+    if (link.client) { try { link.client.end(); } catch (e) {} link.client = null; }
+    link.open = false;
+    link.openAt = 0;
+    link.startAt = Date.now();
+    link.idx = ((idx % QS.BROKERS.length) + QS.BROKERS.length) % QS.BROKERS.length;
+    var b = QS.BROKERS[link.idx];
+    var client = new QS.Mqtt({
+      url: b.url, user: b.user, pass: b.pass,
+      clientId: 'qs-p-' + String(me.pid || 'p').slice(-10) + '-' + QS.randId(4),
+      keepalive: 30, connectTimeout: 5000,
+      onConnect: function () {
+        if (g !== link.gen) return;
+        link.open = true;
+        link.openAt = Date.now();
+        client.subscribe(topics.toPlayers);
+        client.subscribe(topics.toPlayer(me.pid));
+        sendHelloNow(); // 연결되면 바로 hello — 응답이 없으면 helloLoop가 재시도
+      },
+      onMessage: function (topic, text) {
+        if (g !== link.gen) return;
+        onRelayMessage(topic, text);
+      },
+      onClose: function () {
+        if (g !== link.gen) return;
+        link.open = false;
+        if (link.searching) return; // 아직 찾는 중이면 netWatch가 다음 브로커로 넘긴다
+        // TV와 연결돼 있던 중 끊김 → 배너를 띄우고 같은 브로커로 자동 재연결
+        showDisconnect();
+        link.searching = true;
+        link.hostAt = 0;
+        openBroker(link.idx);
+        helloLoop();
+      }
     });
+    link.client = client;
+    client.connect();
+  }
+
+  function nextBroker() { openBroker(link.idx + 1); }
+
+  // 400ms 마다: 브로커 연결 실패·TV 무응답이면 다음 브로커로, TV 하트비트가 끊기면 다시 찾기
+  function netWatch() {
+    if (DEMO) return;
+    var now = Date.now();
+    if (link.searching) {
+      if (link.open) {
+        if (now - link.openAt > 4000) nextBroker();     // 브로커는 붙었는데 TV 응답이 없음 → 다른 브로커
+      } else if (now - link.startAt > 5500) {
+        nextBroker();                                    // 연결 자체가 안 됨 → 다른 브로커
+      }
+      return;
+    }
+    if (!link.open) {
+      showDisconnect();
+      link.searching = true;
+      openBroker(link.idx);
+      helloLoop();
+      return;
+    }
+    if (link.hostAt && now - link.hostAt > 7000) {
+      // TV 하트비트가 7초 넘게 끊김 → TV가 다른 브로커로 옮겼거나 꺼짐
+      showDisconnect();
+      link.searching = true;
+      link.hostAt = 0;
+      nextBroker();
+      helloLoop();
+    }
+  }
+
+  // TV(호스트)가 보낸 메시지: 하트비트·순서 보호 후 공통 처리로 넘긴다.
+  function onRelayMessage(topic, text) {
+    var msg = QS.unpack(text);
+    if (!msg || !msg.t) return;
+    link.hostAt = Date.now();
+    if (msg.t === 'hb') { hideDisconnect(); return; }
+    var isState = (msg.t === 'lobby' || msg.t === 'question' || msg.t === 'reveal' || msg.t === 'final');
+    if (isState) {
+      // 브로커가 토픽 간 순서를 바꿔 보내도(예: TBMQ) 오래된 상태로 되돌아가지 않게 일련번호(_s)로 막는다
+      if (typeof msg._s === 'number') {
+        if (msg._s < link.lastStateSeq) return;
+        link.lastStateSeq = msg._s;
+      }
+      link.searching = false;
+      clearTimeout(link.hello); link.hello = 0;
+      clearTimeout(link.deadline); link.deadline = 0;
+    }
+    handleHostMessage(msg);
   }
 
   function connectDemo() {
@@ -262,14 +369,13 @@
       });
       demoListenersReady = true;
     }
-    send = function (msg) {
-      try { window.parent.postMessage({ source: 'qs-guest', msg: msg }, '*'); } catch (e) {}
-    };
+    send = guestSend;
     try {
       window.parent.postMessage({ source: 'qs-guest', hello: { pid: me.pid, nick: me.nick, avatar: me.avatar } }, '*');
     } catch (e) {}
-    clearTimeout(connTimer);
-    connTimer = setTimeout(function () {
+    clearTimeout(link.deadline);
+    link.deadline = setTimeout(function () {
+      link.deadline = 0;
       if (phase === 'connect') connectFailed('TV 화면과 연결하지 못했어요. TV 화면의 데모 버튼으로 다시 열어 주세요.');
     }, 6000);
   }
@@ -283,22 +389,18 @@
     hideDisconnect();
     switch (msg.t) {
       case 'lobby':
-        clearTimeout(connTimer);
         players = msg.players || [];
         showLobby();
         break;
       case 'question':
-        clearTimeout(connTimer);
         players = msg.players || players;
         showQuestion(msg);
         break;
       case 'reveal':
-        clearTimeout(connTimer);
         players = msg.players || players;
         showReveal(msg);
         break;
       case 'final':
-        clearTimeout(connTimer);
         showFinal(msg);
         break;
       case 'effect':
@@ -314,9 +416,15 @@
         onItemBroadcast(msg);
         break;
       case 'answerResult':
+        answerAckPending = false;
+        clearTimeout(answerRetryTimer);
         if (msg.ok === false) {
           toast((msg.reason === 'late' || msg.reason === 'timeout') ? '⏰ 시간이 끝나 제출되지 않았어요!' : '제출하지 못했어요 😥');
         }
+        break;
+      case 'answerAck':
+        answerAckPending = false;
+        clearTimeout(answerRetryTimer);
         break;
       case 'full':
         connectFailed(msg.reason || '방이 가득 찼어요.');
@@ -331,7 +439,8 @@
   function showLobby() {
     clearTimers(); clearEffects(); hideSheet();
     answered = false; myChoice = null; curQ = null; timeUp = false;
-    pendingItemKind = null;
+    pendingItemKind = null; itemReq = null;
+    answerAckPending = false; clearTimeout(answerRetryTimer);
     used = { freeze: false, fog: false };
     showScreen('lobby');
     el.lobbyMe.innerHTML = '<span class="mc-av">' + QS.esc(me.avatar) + '</span><span>' + QS.esc(me.nick) + '</span>';
@@ -342,6 +451,7 @@
   // ---------------- 문제 화면 ----------------
   function showQuestion(q) {
     clearTimers(); clearEffects(); hideSheet();
+    answerAckPending = false; clearTimeout(answerRetryTimer); itemReq = null;
     showScreen('question');
 
     curQ = {
@@ -408,7 +518,26 @@
     myChoice = i;
     markAnswered(i);
     try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
-    send({ t: 'answer', qIndex: curQ.index, choice: i });
+    answerAckPending = true;
+    answerRetry = 0;
+    sendAnswerReq();
+  }
+
+  // 답안 전송: TV의 answerAck(또는 answerResult)가 올 때까지 1.1초 간격으로 최대 3번 보낸다.
+  // (공개 MQTT 브로커 QoS 0에서 드물게 유실되는 경우를 앱 층에서 메운다. TV는 중복 답안을 정상 접수로 회신)
+  var answerAckPending = false, answerRetry = 0, answerRetryTimer = 0, answerQIndex = -1;
+
+  function sendAnswerReq() {
+    if (!answerAckPending || !curQ || phase !== 'question') return;
+    answerQIndex = curQ.index;
+    send({ t: 'answer', qIndex: curQ.index, choice: myChoice });
+    clearTimeout(answerRetryTimer);
+    answerRetryTimer = setTimeout(function () {
+      if (!answerAckPending || phase !== 'question' || !curQ || curQ.index !== answerQIndex) return;
+      answerRetry++;
+      if (answerRetry >= 3) { answerAckPending = false; return; }
+      sendAnswerReq();
+    }, 1100);
   }
 
   function markAnswered(i) {
@@ -462,21 +591,35 @@
     sheetKind = null;
   }
 
+  // 아이템 요청: 고유 reqId를 붙여 보내고, 응답(itemUsedAck/itemReject)이 없으면 1.2초 간격으로 최대 3번 재전송.
+  // TV는 같은 reqId가 다시 오면 이미 처리한 결과를 그대로 다시 보낸다.
+  var itemReq = null;
+
   function fireItem(kind, targetPid) {
     hideSheet();
     if (used[kind] || pendingItemKind) return;
     pendingItemKind = kind;
+    itemReq = { id: 'r' + Date.now().toString(36) + QS.randId(3), kind: kind, targetPid: targetPid, tries: 0 };
     updateItems();
-    send({ t: 'item', kind: kind, targetPid: targetPid });
     toast('🎯 발사 중…');
+    sendItemReq();
+  }
+
+  function sendItemReq() {
+    if (!itemReq) return;
+    itemReq.tries++;
+    send({ t: 'item', kind: itemReq.kind, targetPid: itemReq.targetPid, reqId: itemReq.id });
     clearTimeout(ackTimer);
     ackTimer = setTimeout(function () {
-      if (pendingItemKind) { pendingItemKind = null; updateItems(); toast('응답이 없어요. 다시 눌러 주세요.'); }
-    }, 4000);
+      if (!itemReq || pendingItemKind !== itemReq.kind) return;
+      if (itemReq.tries < 3) { sendItemReq(); return; }
+      itemReq = null; pendingItemKind = null; updateItems(); toast('응답이 없어요. 다시 눌러 주세요.');
+    }, 1200);
   }
 
   function onItemAck(m) {
     clearTimeout(ackTimer);
+    itemReq = null;
     pendingItemKind = null;
     used[m.kind] = true;
     updateItems();
@@ -486,6 +629,7 @@
 
   function onItemReject(m) {
     clearTimeout(ackTimer);
+    itemReq = null;
     pendingItemKind = null;
     updateItems();
     toast(m.reason || '지금은 쓸 수 없어요');
@@ -556,6 +700,7 @@
   // ---------------- 정답 공개 ----------------
   function showReveal(r) {
     clearTimers(); clearEffects(); hideSheet();
+    answerAckPending = false; clearTimeout(answerRetryTimer); itemReq = null; pendingItemKind = null;
     showScreen('reveal');
 
     var myRes = null;
@@ -597,6 +742,7 @@
   // ---------------- 최종 결과 ----------------
   function showFinal(f) {
     clearTimers(); clearEffects(); hideSheet();
+    answerAckPending = false; clearTimeout(answerRetryTimer); itemReq = null; pendingItemKind = null;
     showScreen('final');
     var rk = f.ranking || [];
     var myRank = null;

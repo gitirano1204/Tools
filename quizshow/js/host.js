@@ -1,4 +1,4 @@
-/* 우리집 퀴즈쇼 - TV 호스트 (PeerJS 호스트 + 데모 모드) */
+/* 우리집 퀴즈쇼 - TV 호스트 (WSS 중계 호스트 + 데모 모드) */
 (function () {
   'use strict';
   var QS = window.QS;
@@ -176,31 +176,17 @@
     });
   }
 
-  // ================= 네트워크(PeerJS) =================
-  var peer = null;
-  var conns = new Map();       // pid -> DataConnection
-  var peerReady = false;
-  var peerOpenTimer = null;
-  var PEER_LOCAL = 'lib/peerjs.min.js';
-  var PEER_CDN = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
-
-  function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = src; s.async = true;
-      s.onload = function () { resolve(); };
-      s.onerror = function () { s.remove(); reject(new Error('script load failed')); };
-      document.head.appendChild(s);
-    });
-  }
-
-  function ensurePeerLib() {
-    if (window.Peer) return Promise.resolve(true);
-    return loadScript(PEER_LOCAL).catch(function () {}).then(function () {
-      if (window.Peer) return true;
-      return loadScript(PEER_CDN).catch(function () {}).then(function () { return !!window.Peer; });
-    });
-  }
+  // ================= 네트워크 (WSS 중계 · MQTT over WebSocket) =================
+  //  TV(호스트)는 공개 MQTT 브로커(wss://)에 붙어 pickle-qs-v1/{방코드}/to-host 를 구독하고
+  //  폰들에는 to-players(전체 브로드캐스트) · to-player/{pid}(특정 폰) 토픽으로 보낸다.
+  //  WebRTC/PeerJS를 쓰지 않아 NAT·방화벽·스마트 TV 브라우저에서도 같은 경로로 붙는다.
+  var conns = new Map();       // pid -> 가상 연결 객체 { pid, open, send }
+  var seen = {};               // pid -> 마지막 수신 시각 (하트비트 감지)
+  var hostNet = {
+    client: null, gen: 0, ready: false, brokerIdx: 0, tries: 0,
+    timer: 0, hbTimer: 0, watchTimer: 0, seq: 0
+  };
+  var topics = null;
 
   function setLobbyStatus(text, kind) {
     var box = el.lobbyStatus;
@@ -226,118 +212,184 @@
     renderQR(el.qrBox, url);
   }
 
-  function handlePeerFail(msg) {
-    peerReady = false;
-    if (peerOpenTimer) { clearTimeout(peerOpenTimer); peerOpenTimer = null; }
-    if (currentScene === 'lobby') setLobbyStatus('⚠ ' + msg, 'err');
+  // 메시지 순서 보호용 일련번호: 폰은 상태 메시지(lobby/question/reveal/final)의 _s가 더 오래되면 무시한다.
+  function stamp(msg) {
+    hostNet.seq++;
+    msg._s = hostNet.seq;
+    return msg;
+  }
+
+  function publishTopic(topic, msg) {
+    if (!hostNet.client || !hostNet.ready) return false;
+    var text = QS.pack(stamp(msg));
+    if (!text) return false;
+    return hostNet.client.publish(topic, text);
+  }
+
+  function handleHostFail(msg) {
+    hostNet.ready = false;
+    if (hostNet.client) { try { hostNet.client.end(); } catch (e) {} hostNet.client = null; }
+    stopHostHeartbeat();
+    if (currentScene === 'lobby') setLobbyStatus(msg, 'err');
     showRetry();
   }
 
-  function connectPeer() {
+  // ---- 중계 브로커 연결 (실패하면 다음 브로커로 폴백, 3개 모두 실패하면 재시도 버튼) ----
+  function connectHostNet() {
+    if (DEMO) return;
+    hostNet.gen++;
+    var g = hostNet.gen;
+    clearTimeout(hostNet.timer); hostNet.timer = 0;
+    if (hostNet.client) { try { hostNet.client.end(); } catch (e) {} hostNet.client = null; }
+    hostNet.ready = false;
+    stopHostHeartbeat();
     hideRetry();
-    setLobbyStatus('연결 서버에 접속하는 중…', 'busy');
-    ensurePeerLib().then(function (ok) {
-      if (!ok) { handlePeerFail('연결 라이브러리(PeerJS)를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
-      if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
-      conns.forEach(function (c) { try { c.close(); } catch (e) {} });
-      conns.clear();
-      try { peer = new window.Peer(QS.ID_PREFIX + code, { debug: 0 }); }
-      catch (e) { handlePeerFail('연결을 시작하지 못했어요.'); return; }
 
-      if (peerOpenTimer) clearTimeout(peerOpenTimer);
-      peerOpenTimer = setTimeout(function () {
-        if (!peerReady) handlePeerFail('연결 서버 응답이 없어요. 네트워크를 확인한 뒤 다시 시도해 주세요.');
-      }, 12000);
+    var b = QS.BROKERS[hostNet.brokerIdx % QS.BROKERS.length];
+    setLobbyStatus('중계 서버에 연결하는 중… (' + b.label + ')', 'busy');
 
-      peer.on('open', function () {
-        peerReady = true;
-        if (peerOpenTimer) { clearTimeout(peerOpenTimer); peerOpenTimer = null; }
-        setLobbyStatus('✅ 준비 완료! 폰으로 접속해 주세요.', 'ok');
+    var gotOpen = false;
+    var client = new QS.Mqtt({
+      url: b.url, user: b.user, pass: b.pass,
+      clientId: 'qs-host-' + code + '-' + QS.randId(4),
+      keepalive: 30, connectTimeout: 6000,
+      onConnect: function () {
+        if (g !== hostNet.gen) return;
+        gotOpen = true;
+        hostNet.ready = true;
+        hostNet.tries = 0;
+        client.subscribe(topics.toHost);
+        startHostHeartbeat();
+        setLobbyStatus('✅ 중계 서버 연결됨 · 폰으로 접속해 주세요.', 'ok');
         hideRetry();
-        renderLobby(engine.playerList());
-      });
-
-      peer.on('connection', onGuestConnection);
-
-      peer.on('error', function (err) {
-        var type = err && err.type;
-        if (type === 'unavailable-id') {
-          if (engine.phase === 'lobby') { code = QS.genCode(); updateJoinInfo(); connectPeer(); }
-          else handlePeerFail('방 코드가 이미 사용 중이에요.');
+        if (engine) renderLobby(engine.playerList());
+      },
+      onMessage: function (topic, text) {
+        if (g !== hostNet.gen) return;
+        onHostRelayMessage(topic, text);
+      },
+      onClose: function () {
+        if (g !== hostNet.gen) return;
+        hostNet.ready = false;
+        stopHostHeartbeat();
+        hostNet.tries++;
+        if (hostNet.tries >= QS.BROKERS.length) {
+          hostNet.tries = 0;
+          handleHostFail(gotOpen
+            ? '중계 서버와의 연결이 끊어졌어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'
+            : '중계 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
           return;
         }
-        if (type === 'peer-unavailable') return;
-        if (type === 'network' || type === 'server-error' || type === 'socket-error' || type === 'socket-closed' || type === 'webrtc') {
-          handlePeerFail('연결 서버에 접속하지 못했어요. 인터넷 연결을 확인해 주세요.');
-        } else {
-          handlePeerFail('연결 오류가 발생했어요. (' + (type || '알 수 없음') + ')');
+        hostNet.brokerIdx = (hostNet.brokerIdx + 1) % QS.BROKERS.length;
+        if (gotOpen) setLobbyStatus('⚠ 중계 서버 연결이 끊겨 다시 연결하는 중… (' + QS.BROKERS[hostNet.brokerIdx].label + ')', 'warn');
+        hostNet.timer = setTimeout(function () { if (g === hostNet.gen) connectHostNet(); }, gotOpen ? 300 : 80);
+      }
+    });
+    hostNet.client = client;
+    client.connect();
+  }
+
+  // TV가 살아 있음을 알리는 하트비트(2초 간격). 폰은 이 신호가 끊기면 연결 끊김 배너를 띄운다.
+  function startHostHeartbeat() {
+    stopHostHeartbeat();
+    var beat = function () {
+      if (!hostNet.client || !hostNet.ready) return;
+      publishTopic(topics.toPlayers, { t: 'hb', ts: Date.now() });
+    };
+    beat();
+    hostNet.hbTimer = setInterval(beat, 2000);
+  }
+  function stopHostHeartbeat() {
+    if (hostNet.hbTimer) { clearInterval(hostNet.hbTimer); hostNet.hbTimer = 0; }
+  }
+
+  // 폰이 9초 넘게 아무 신호(ping·hello·answer·item)도 없으면 오프라인으로 정리
+  function startPresenceWatch() {
+    if (hostNet.watchTimer) return;
+    hostNet.watchTimer = setInterval(function () {
+      if (DEMO || !engine || engine.phase === 'final') return;
+      var now = Date.now();
+      var changed = false;
+      conns.forEach(function (c, pid) {
+        if (now - (seen[pid] || 0) > 9000) {
+          conns.delete(pid);
+          delete seen[pid];
+          engine.setConnected(pid, false);
+          changed = true;
         }
       });
-
-      peer.on('disconnected', function () {
-        if (!peerReady) return;
-        peerReady = false;
-        setLobbyStatus('⚠ 연결 서버와 끊겼어요. 다시 연결하는 중…', 'warn');
-        try { peer.reconnect(); } catch (e) {}
-        setTimeout(function () {
-          if (!peerReady && currentScene === 'lobby') handlePeerFail('연결 서버와의 연결이 끊어졌어요. 다시 시도해 주세요.');
-        }, 6000);
-      });
-    });
+      if (changed && engine.phase === 'question') refreshAnswered();
+      else if (changed && engine.phase === 'lobby') renderLobby(engine.playerList());
+    }, 1500);
   }
 
-  function onGuestConnection(conn) {
-    var helloTimer = setTimeout(function () {
-      if (!conn.__pid) { try { conn.close(); } catch (e) {} }
-    }, 10000);
-
-    conn.on('data', function (msg) {
-      if (!msg || typeof msg !== 'object') return;
-      handleGuestMessage(conn, msg);
-    });
-    conn.on('close', function () {
-      clearTimeout(helloTimer);
-      var pid = conn.__pid;
-      if (!pid) return;
-      // 같은 pid로 새 연결이 이미 들어왔으면(재접속) 이전 연결의 종료는 무시
-      if (conns.get(pid) !== conn) return;
-      conns.delete(pid);
-      engine.setConnected(pid, false);
-      refreshAnswered();
-    });
-    conn.on('error', function () { /* close 핸들러에서 정리 */ });
+  function onHostRelayMessage(topic, text) {
+    var msg = QS.unpack(text);
+    if (!msg || !msg.t) return;
+    var pid = String(msg.pid == null ? '' : msg.pid).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+    if (!pid) return;
+    if (msg.t === 'hello') { onHello(pid, msg); return; }
+    if (msg.t === 'ping') { onPing(pid, msg); return; }
+    if (!conns.has(pid)) return; // 모르는 피어의 답안·아이템은 무시
+    seen[pid] = Date.now();
+    handleGuestMessage(pid, msg);
   }
 
-  function onHello(conn, msg) {
-    var pid = String(msg.pid || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) || QS.uid('p');
+  // hello / 재접속: 닉네임·아바타로 입장(또는 복구) 후 현재 상태(lobby/question/reveal/final)를 바로 회신
+  function onHello(pid, msg) {
+    if (!pid) return;
     var nick = QS.cleanNick(msg.nick);
     var avatar = QS.cleanAvatar(msg.avatar);
 
     if (!DEMO) {
-      var count = 0;
-      conns.forEach(function () { count++; });
-      if (!conns.has(pid) && count >= QS.MAX_PLAYERS) {
-        try { conn.send({ t: 'full', reason: '방이 가득 찼어요 (최대 ' + QS.MAX_PLAYERS + '명).' }); } catch (e) {}
-        try { conn.close(); } catch (e) {}
+      if (!conns.has(pid) && conns.size >= QS.MAX_PLAYERS) {
+        sendTo(pid, { t: 'full', reason: '방이 가득 찼어요 (최대 ' + QS.MAX_PLAYERS + '명).' });
         return;
       }
     }
 
-    conn.__pid = pid;
-    // 같은 pid의 이전 연결은 새 연결을 먼저 등록한 뒤 닫는다(이전 연결의 close가 새 연결 상태를 건드리지 않게)
-    var prevConn = conns.get(pid);
-    conns.set(pid, conn);
-    if (prevConn && prevConn !== conn) { try { prevConn.close(); } catch (e) {} }
+    var prev = engine.getPlayer(pid);
+    var wasHere = conns.has(pid) && prev && prev.connected;
+    conns.set(pid, { pid: pid, open: true, send: makeConnSend(pid) });
+    seen[pid] = Date.now();
 
     engine.addOrRestore(pid, nick, avatar);
-    tvToast('🟢 ' + nick + ' 입장!', 1600);
+    if (!wasHere) tvToast('🟢 ' + nick + ' 입장!', 1600);
 
-    var doSend = function () { sendState(pid); };
-    if (conn.open) doSend(); else conn.once('open', doSend);
+    sendState(pid);
 
     // 게임 중 입장/재접속 시 TV 화면의 인원 표시 갱신
     if (engine.phase === 'question' && currentQuestion) refreshAnswered();
     else if (engine.phase === 'lobby') renderLobby(engine.playerList());
+  }
+
+  function makeConnSend(pid) {
+    return function (m) { sendTo(pid, m); };
+  }
+
+  // 폰 하트비트(2.5초 간격). 호스트가 오프라인으로 정리한 폰이 돌아오면 다시 입장 처리한다.
+  function onPing(pid, msg) {
+    var p = engine.getPlayer(pid);
+    if (p && conns.has(pid)) {
+      seen[pid] = Date.now();
+      if (p.connected === false) {
+        engine.setConnected(pid, true);
+        if (engine.phase === 'lobby') renderLobby(engine.playerList());
+        else { sendState(pid); if (engine.phase === 'question') refreshAnswered(); }
+      }
+      return;
+    }
+    if (p && !conns.has(pid)) {
+      // 게임 중 오프라인 처리된 플레이어가 살아 돌아옴
+      conns.set(pid, { pid: pid, open: true, send: makeConnSend(pid) });
+      seen[pid] = Date.now();
+      engine.setConnected(pid, true);
+      if (engine.phase === 'lobby') renderLobby(engine.playerList());
+      else { sendState(pid); if (engine.phase === 'question') refreshAnswered(); }
+      return;
+    }
+    // 대기실에서 정리(삭제)된 뒤 돌아온 폰 → ping에 실린 닉네임·아바타로 다시 입장
+    if (msg.nick != null) onHello(pid, msg);
   }
 
   function refreshAnswered() {
@@ -348,21 +400,50 @@
     updateAnswered(done, active.length);
   }
 
-  function handleGuestMessage(conn, msg) {
+  var itemAckMemo = {}; // pid|kind -> { reqId, ack } : 같은 요청이 재전송되면 같은 성공 응답을 다시 보낸다
+
+  function handleGuestMessage(pid, msg) {
     switch (msg.t) {
-      case 'hello':
-        onHello(conn, msg);
-        break;
       case 'answer': {
-        if (!conn.__pid) return;
-        var r = engine.submitAnswer(conn.__pid, msg.qIndex, msg.choice);
-        if (!r.ok) sendTo(conn.__pid, { t: 'answerResult', ok: false, qIndex: msg.qIndex, reason: r.reason || 'fail' });
+        var r = engine.submitAnswer(pid, msg.qIndex, msg.choice);
+        if (r.ok || r.reason === 'dup') {
+          // 접수 확인. 폰은 일정 시간 확인이 없으면 같은 답안을 다시 보낸다.
+          sendTo(pid, { t: 'answerAck', qIndex: msg.qIndex, choice: msg.choice, dup: r.reason === 'dup' });
+        } else {
+          sendTo(pid, { t: 'answerResult', ok: false, qIndex: msg.qIndex, reason: r.reason || 'fail' });
+        }
         break;
       }
       case 'item': {
-        if (!conn.__pid) return;
-        var res = engine.useItem(conn.__pid, msg.kind, msg.targetPid);
-        if (!res.ok) sendTo(conn.__pid, { t: 'itemReject', kind: msg.kind, targetPid: msg.targetPid, reason: res.reason || '사용할 수 없어요.' });
+        var reqId = String(msg.reqId == null ? '' : msg.reqId).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24);
+        var memoKey = pid + '|' + msg.kind;
+        if (reqId && itemAckMemo[memoKey] && itemAckMemo[memoKey].reqId === reqId) {
+          sendTo(pid, itemAckMemo[memoKey].ack); // 이미 처리한 요청의 재전송 → 같은 성공 응답
+          break;
+        }
+        var res = engine.useItem(pid, msg.kind, msg.targetPid);
+        if (res.ok) {
+          var tgt = engine.getPlayer(msg.targetPid);
+          if (reqId) itemAckMemo[memoKey] = {
+            reqId: reqId,
+            ack: {
+              t: 'itemUsedAck', kind: msg.kind, toPid: msg.targetPid, toNick: tgt ? tgt.nick : '',
+              durationMs: msg.kind === 'freeze' ? QS.FREEZE_MS : QS.FOG_MS
+            }
+          };
+        } else {
+          sendTo(pid, { t: 'itemReject', kind: msg.kind, targetPid: msg.targetPid, reqId: reqId, reason: res.reason || '사용할 수 없어요.' });
+        }
+        break;
+      }
+      case 'bye': {
+        if (conns.has(pid)) {
+          conns.delete(pid);
+          delete seen[pid];
+          engine.setConnected(pid, false);
+          if (engine.phase === 'lobby') renderLobby(engine.playerList());
+          else if (engine.phase === 'question') refreshAnswered();
+        }
         break;
       }
       default: break;
@@ -375,15 +456,12 @@
       if (demoConn && pid === demoConn.__pid) postToPhone(msg);
       return;
     }
-    var c = conns.get(pid);
-    if (c && c.open) { try { c.send(msg); } catch (e) {} }
+    publishTopic(topics.toPlayer(pid), msg);
   }
 
   function broadcast(msg) {
     if (DEMO) { postToPhone(msg); return; }
-    conns.forEach(function (c) {
-      if (c && c.open) { try { c.send(msg); } catch (e) {} }
-    });
+    publishTopic(topics.toPlayers, msg);
   }
 
   function sendState(pid) {
@@ -465,10 +543,11 @@
       if (!d || d.source !== 'qs-guest') return;
       if (d.hello) {
         if (!demoConn) demoConn = { pid: null, open: true, send: function (m) { postToPhone(m); }, close: function () {} };
-        onHello(demoConn, d.hello);
+        demoConn.__pid = String(d.hello.pid == null ? '' : d.hello.pid).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) || QS.uid('p');
+        onHello(demoConn.__pid, d.hello);
       } else if (d.msg) {
         if (!demoConn) return;
-        handleGuestMessage(demoConn, d.msg);
+        handleGuestMessage(demoConn.__pid, d.msg);
       }
     });
 
@@ -561,6 +640,7 @@
         TTS.stop();
         clearBotTimers();
         botEffects.clear();
+        itemAckMemo = {};
         showScene('lobby');
         renderLobby(data.players || engine.playerList());
         broadcast({ t: 'lobby', players: data.players || engine.playerList() });
@@ -648,13 +728,13 @@
       }).join('');
     }
 
-    var canStart = DEMO ? !!demoConn : (active.length >= 1 && peerReady);
+    var canStart = DEMO ? !!demoConn : (active.length >= 1 && hostNet.ready);
     el.startBtn.disabled = !canStart;
 
     if (DEMO) {
       el.startHint.textContent = demoConn ? active.length + '명 참가 중! 준비됐으면 게임을 시작하세요.' : '오른쪽 폰 화면에서 입장하면 게임을 시작할 수 있어요.';
-    } else if (!peerReady) {
-      el.startHint.textContent = 'TV 연결이 준비되면 게임을 시작할 수 있어요.';
+    } else if (!hostNet.ready) {
+      el.startHint.textContent = '중계 서버에 연결되면 게임을 시작할 수 있어요.';
     } else if (active.length >= 1) {
       el.startHint.textContent = active.length + '명 참가 중! 준비됐으면 게임을 시작하세요.';
     } else {
@@ -822,7 +902,9 @@
 
     el.retryConnBtn.addEventListener('click', function () {
       if (DEMO) return;
-      connectPeer();
+      hostNet.tries = 0;
+      hostNet.brokerIdx = (hostNet.brokerIdx + 1) % QS.BROKERS.length;
+      connectHostNet();
     });
 
     el.errorRetry.addEventListener('click', function () { boot(); });
@@ -841,7 +923,7 @@
     });
 
     window.addEventListener('beforeunload', function () {
-      try { if (peer) peer.destroy(); } catch (e) {}
+      try { if (hostNet.client) hostNet.client.end(); } catch (e) {}
       TTS.stop();
     });
   }
@@ -858,6 +940,7 @@
         onEvent: handleEngineEvent
       });
       if (DEMO) window.__qsDemoEngine = engine; // 데모 모드 점검용
+      if (params.has('debug')) window.__qsNet = hostNet; // 연결 점검용(?debug=1일 때만)
       // 헤더 타이틀 반영
       if (deck.title) document.title = deck.title + ' · TV 호스트';
       if (DEMO) {
@@ -866,9 +949,11 @@
       } else {
         showScene('lobby');
         code = QS.genCode();
+        topics = QS.topics(code);
         updateJoinInfo();
         renderLobby(engine.playerList());
-        connectPeer();
+        startPresenceWatch();
+        connectHostNet();
       }
     }).catch(function (err) {
       showError('문제 덱을 불러오지 못했어요', (err && err.message ? err.message : '알 수 없는 오류') + ' — questions.json 파일을 확인해 주세요.');
