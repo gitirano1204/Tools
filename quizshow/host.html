@@ -14,7 +14,7 @@
 
   <!-- 상단 바 -->
   <header class="tv-top">
-    <div class="brand">🎉 우리집 <span>퀴즈쇼</span><em class="brand-v3">v4</em></div>
+    <div class="brand">🎉 우리집 <span>퀴즈쇼</span><em class="brand-v3">v4.1</em></div>
     <div class="top-right">
       <button id="customQBtn" class="pill-btn" type="button" title="TV에만 저장되는 내 문제 추가">✏️ 내 문제</button>
       <button id="bgmBtn" class="pill-btn" type="button" aria-pressed="true">🎵 BGM ON</button>
@@ -82,6 +82,7 @@
           <button id="modeBoard" class="mode-btn sel" type="button" data-mode="board" role="radio" aria-checked="true">🗺️ 5라운드 보드 <small>기본 · 15문제</small></button>
           <button id="modeClassic" class="mode-btn" type="button" data-mode="classic" role="radio" aria-checked="false">🎯 클래식 <small>문제 수 선택</small></button>
           <button id="modeCustom" class="mode-btn" type="button" data-mode="custom" role="radio" aria-checked="false">🧩 커스텀 <small>분야 체크</small></button>
+          <button id="modeSpeedOx" class="mode-btn" type="button" data-mode="speedox" role="radio" aria-checked="false">⚡ 스피드 OX 20 <small>5초 광속 O/X</small></button>
           <span id="classicCountRow" class="count-row hidden">
             <button class="count-btn" type="button" data-count="5">5</button>
             <button class="count-btn sel" type="button" data-count="10">10</button>
@@ -140,8 +141,10 @@
       <span id="qRoundChip" class="q-round hidden">R1 🎲 기본</span>
       <span id="qCategory" class="q-cat">일반상식</span>
       <span id="qItemBadge" class="q-item-badge hidden">⚡ 아이템전!</span>
+      <span id="qTypeBadge" class="q-type-badge hidden">🖼 사진 퀴즈</span>
     </div>
     <h1 id="qText" class="q-text"></h1>
+    <div id="qShortHint" class="q-short-hint hidden">✍️ 단답형 · 폰에 입력!</div>
     <div id="qFigure" class="q-figure hidden"></div>
     <div id="qOptions" class="q-options"></div>
     <div class="q-foot">
@@ -280,22 +283,34 @@
     </div>
     <div class="cq-body">
       <div class="cq-form">
+        <div class="cq-type-tabs" role="tablist" aria-label="내 문제 형식">
+          <button id="cqTypeShort" class="cq-type-btn sel" type="button" data-qtype="short">단답형 (정답 1개)</button>
+          <button id="cqTypeChoice" class="cq-type-btn" type="button" data-qtype="choice">4지선다</button>
+        </div>
         <label class="cq-label" for="cqQuestion">질문</label>
         <input id="cqQuestion" class="input cq-input" type="text" maxlength="120" placeholder="예: 우리 엄마의 생일은 몇 월 며칠일까요?">
-        <div class="cq-opts">
-          <input id="cqOpt0" class="input cq-input" type="text" maxlength="40" placeholder="보기 A">
-          <input id="cqOpt1" class="input cq-input" type="text" maxlength="40" placeholder="보기 B">
-          <input id="cqOpt2" class="input cq-input" type="text" maxlength="40" placeholder="보기 C">
-          <input id="cqOpt3" class="input cq-input" type="text" maxlength="40" placeholder="보기 D">
+        <div id="cqShortBox" class="cq-short-box">
+          <label class="cq-label" for="cqAnswerText">정답 (1개만 · 쉼표/슬래시로 복수 허용: 12월 4일, 12/4)</label>
+          <input id="cqAnswerText" class="input cq-input" type="text" maxlength="120" placeholder="예: 12월 4일">
+        </div>
+        <div id="cqChoiceBox" class="cq-choice-box hidden">
+          <div class="cq-opts">
+            <input id="cqOpt0" class="input cq-input" type="text" maxlength="40" placeholder="보기 A">
+            <input id="cqOpt1" class="input cq-input" type="text" maxlength="40" placeholder="보기 B">
+            <input id="cqOpt2" class="input cq-input" type="text" maxlength="40" placeholder="보기 C">
+            <input id="cqOpt3" class="input cq-input" type="text" maxlength="40" placeholder="보기 D">
+          </div>
+          <div class="cq-row">
+            <label class="cq-label" for="cqAnswer">정답</label>
+            <select id="cqAnswer" class="input cq-input cq-select">
+              <option value="0">A</option>
+              <option value="1">B</option>
+              <option value="2">C</option>
+              <option value="3">D</option>
+            </select>
+          </div>
         </div>
         <div class="cq-row">
-          <label class="cq-label" for="cqAnswer">정답</label>
-          <select id="cqAnswer" class="input cq-input cq-select">
-            <option value="0">A</option>
-            <option value="1">B</option>
-            <option value="2">C</option>
-            <option value="3">D</option>
-          </select>
           <label class="cq-label" for="cqExplain">해설(선택)</label>
           <input id="cqExplain" class="input cq-input" type="text" maxlength="120" placeholder="정답 공개 때 보여 줄 한 줄">
         </div>

@@ -1,0 +1,230 @@
+{
+ "quizshow": "v4.1 가짜 찾기 사진 자료",
+ "note": "real_* 는 Wikimedia Commons 의 퍼블릭 도메인/CC BY 사진(480px JPEG 리사이즈, 저작자 표시 유지). fake_* 는 images 도구로 만든 AI 합성 사진(실제로 존재하지 않음).",
+ "items": [
+  {
+   "file": "real_ayeaye.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Wild aye aye.jpg",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "author": "nomis-simon",
+   "description": "Wild aye aye.",
+   "page": "https://commons.wikimedia.org/wiki/File%3AWild_aye_aye.jpg",
+   "width": 480,
+   "height": 320,
+   "bytes": 29279,
+   "kind": "real"
+  },
+  {
+   "file": "real_blobfish.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Psychrolutes phrictus.jpg",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "author": "",
+   "description": "Psychrolutes phrictus",
+   "page": "https://commons.wikimedia.org/wiki/File%3APsychrolutes_phrictus.jpg",
+   "width": 480,
+   "height": 287,
+   "bytes": 28365,
+   "kind": "real"
+  },
+  {
+   "file": "real_dragonblood.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Dragonblood tree in Socotra 2.jpg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Alex38",
+   "description": "Dracaena cinnabari or the Dragonblood tree of Socotra in the Dixam plateau, Yemen",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADragonblood_tree_in_Socotra_2.jpg",
+   "width": 360,
+   "height": 480,
+   "bytes": 43610,
+   "kind": "real"
+  },
+  {
+   "file": "real_dumbo.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Dumbo-hires (cropped).jpg",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "author": "NOAA Okeanos Explorer",
+   "description": "One of the highlights of the dive, a dumbo octopus (Grimpoteuthis) uses his ear-like fins to slowly swim away – this coiled leg body posture has never been obse",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADumbo-hires_%28cropped%29.jpg",
+   "width": 480,
+   "height": 406,
+   "bytes": 17550,
+   "kind": "real"
+  },
+  {
+   "file": "real_frilled.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Frill-necked Lizard (Chlamydosaurus kingii) (8692622586).jpg",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Matt from Melbourne, Australia",
+   "description": "Kakadu NT",
+   "page": "https://commons.wikimedia.org/wiki/File%3AFrill-necked_Lizard_%28Chlamydosaurus_kingii%29_%288692622586%29.jpg",
+   "width": 480,
+   "height": 320,
+   "bytes": 53198,
+   "kind": "real"
+  },
+  {
+   "file": "real_goblinshark.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Goblin shark (Mitsukurina owstoni).jpg",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "author": "Michigan State University/USFWS",
+   "description": "Underwater image of a goblin shark.",
+   "page": "https://commons.wikimedia.org/wiki/File%3AGoblin_shark_%28Mitsukurina_owstoni%29.jpg",
+   "width": 480,
+   "height": 258,
+   "bytes": 17711,
+   "kind": "real"
+  },
+  {
+   "file": "real_kiwi.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:TeTuatahianui.jpg",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "author": "Maungatautari Ecological Island Trust",
+   "description": "Te Tuatahi a nui, a male kiwi on Maungatautari mountain. (North Island brown kiwi, Apteryx mantelli). In early 2007 a transmitter attached to Te Tuatahi a nui, ",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATeTuatahianui.jpg",
+   "width": 360,
+   "height": 480,
+   "bytes": 43693,
+   "kind": "real"
+  },
+  {
+   "file": "real_okapi.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Saint-Aignan (Loir-et-Cher). Okapi.jpg",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Daniel Jolivet",
+   "description": "Male Okapi in captivity at ZooParc de Beauval, located in Saint-Aignan-sur-Cher, in the department of Loir-et-Cher, France.",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASaint-Aignan_%28Loir-et-Cher%29._Okapi.jpg",
+   "width": 480,
+   "height": 320,
+   "bytes": 58184,
+   "kind": "real"
+  },
+  {
+   "file": "real_shoebill.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Balaeniceps rex -Ueno Zoo, Tokyo, Japan-8a.jpg",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Bob Owen",
+   "description": "Shoebill at Ueno Zoo, Tokyo, Japan.",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABalaeniceps_rex_-Ueno_Zoo%2C_Tokyo%2C_Japan-8a.jpg",
+   "width": 319,
+   "height": 480,
+   "bytes": 37886,
+   "kind": "real"
+  },
+  {
+   "file": "real_starnose.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Condylura.jpg",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "author": "US National Parks Service",
+   "description": "Star-nosed Mole from US NPS",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACondylura.jpg",
+   "width": 480,
+   "height": 305,
+   "bytes": 26260,
+   "kind": "real"
+  },
+  {
+   "file": "real_sunfish.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Mola mola.jpg",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "author": "U.S. National Oceanic and Atmospheric Administration",
+   "description": "Mola mola (en: Ocean Sunfish; pt: Peixe lua)",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMola_mola.jpg",
+   "width": 480,
+   "height": 375,
+   "bytes": 15981,
+   "kind": "real"
+  },
+  {
+   "file": "real_yeticrab.jpg",
+   "source": "Wikimedia Commons",
+   "commonsTitle": "File:Galathée yéti, un habitant des profondeurs abyssales (Ifremer 00569-68091 - 25272).jpg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Alexis Fifis (Ifremer), null",
+   "description": "The Yeti crab ( Kiwa hirsuta ), discovered at a depth of 2,300 meters on a hydrothermal vent of the Pacific-Antarctic Ridge during the American par5 campaign. T",
+   "page": "https://commons.wikimedia.org/wiki/File%3AGalath%C3%A9e_y%C3%A9ti%2C_un_habitant_des_profondeurs_abyssales_%28Ifremer_00569-68091_-_25272%29.jpg",
+   "width": 480,
+   "height": 315,
+   "bytes": 26285,
+   "kind": "real"
+  },
+  {
+   "file": "fake_blue_pumpkin.jpg",
+   "source": "AI-generated (images tool)",
+   "kind": "fake",
+   "prompt": "a field of bright electric-blue glowing pumpkins growing on vines at twilight (photorealistic farm photo)",
+   "bytes": 28510
+  },
+  {
+   "file": "fake_blue_strawberry.jpg",
+   "source": "AI-generated (images tool)",
+   "kind": "fake",
+   "prompt": "a blue strawberry plant with cobalt blue ripe strawberries in a sunny garden (photorealistic)",
+   "bytes": 45439
+  },
+  {
+   "file": "fake_fluffy_crocodile.jpg",
+   "source": "AI-generated (images tool)",
+   "kind": "fake",
+   "prompt": "a crocodile covered in soft cream-white curly fur resting on a riverbank (photorealistic wildlife photo)",
+   "bytes": 36237
+  },
+  {
+   "file": "fake_fluffy_hippo.jpg",
+   "source": "AI-generated (images tool)",
+   "kind": "fake",
+   "prompt": "a hippopotamus covered in long pastel pink curly fur standing in shallow water (photorealistic wildlife photo)",
+   "bytes": 35420
+  },
+  {
+   "file": "fake_purple_tiger.jpg",
+   "source": "AI-generated (images tool)",
+   "kind": "fake",
+   "prompt": "a violet purple tiger walking through a misty green forest (photorealistic wildlife photo)",
+   "bytes": 41591
+  },
+  {
+   "file": "fake_rainbow_mushroom_house.jpg",
+   "source": "AI-generated (images tool)",
+   "kind": "fake",
+   "prompt": "a rainbow-colored translucent glass mushroom house glowing in a forest clearing at dusk (photorealistic)",
+   "bytes": 33748
+  },
+  {
+   "file": "fake_square_banana.jpg",
+   "source": "AI-generated (images tool)",
+   "kind": "fake",
+   "prompt": "a banana palm with perfectly cube-shaped square yellow bananas (photorealistic)",
+   "bytes": 52432
+  },
+  {
+   "file": "fake_winged_penguin.jpg",
+   "source": "AI-generated (images tool)",
+   "kind": "fake",
+   "prompt": "an emperor penguin with monarch butterfly wings on Antarctic snow (photorealistic wildlife photo)",
+   "bytes": 26579
+  }
+ ]
+}

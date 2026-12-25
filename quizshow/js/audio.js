@@ -1,7 +1,9 @@
-/* 우리집 퀴즈쇼 v3 - 오디오 엔진 (ES5)
+/* 우리집 퀴즈쇼 v4.1 - 오디오 엔진 (ES5)
  *  - BGM: 실제 게임쇼 루프 MP3(assets/audio/bgm_lobby.mp3 · bgm_question.mp3) 우선 재생,
  *         로드 실패 시 풍성한 Web Audio 신스 BGM(화음·베이스·드럼·벨 아르페지오)으로 자동 폴백.
- *  - 막판 5초: BGM 덕킹(볼륨↓·템포↑) + 우드블록 '똑! 딱!' + 심장박동 + 상승 긴장 비프 (볼륨 2~3배 강화)
+ *  - v4.1: MP3 <audio> 엘리먼트의 playbackRate 를 절대 바꾸지 않는다(1.0 고정 — 삼성 Tizen 미디어 파이프라인 멈춤·무음 원인 제거).
+ *  - 막판 5초(스피드 OX는 3초): 볼륨 덕킹(0.35)만 + 500ms 마다 가벼운 우드블록 '똑! 딱!' (틱당 오실레이터 1~2개)
+ *  - 룰렛: SFX.rouletteStep({i}) (띠-리-리-리-) / SFX.rouletteWin() (띠링!)
  *  - QS.Audio.unlock() : 첫 사용자 클릭·터치 때 호출(브라우저 autoplay 정책 대응)
  *  - QS.Audio.sfx(name, opt) / QS.Audio.bgm(name) / QS.Audio.setSfx(on) / QS.Audio.setBgm(on)
  */
@@ -42,7 +44,7 @@
     schedTimer: 0,
     nextStepAt: 0,
     step: 0,
-    tension: { active: false, startAt: 0, nextAt: 0, count: 0, timer: 0 }
+    tension: { active: false, startAt: 0, nextAt: 0, count: 0, timer: 0, intervalMs: 500, ticks: 0, thumps: 0 }
   };
 
   function nowSec() { return A.ctx ? A.ctx.currentTime : 0; }
@@ -259,16 +261,38 @@
         noise({ t: t + i * 0.05, dur: 0.04, freq: 3500, vol: 0.06, filter: 'bandpass', Q: 1.2 });
       }
     },
-    // v3: 똑! 딱! 우드블록 (강화: 기존 대비 3배 이상)
+    // v4.1: 가벼운 똑! 딱! 우드블록 — 틱당 오실레이터 1~2개만 (기존 초당 20+개 폭주 제거)
     tick: function (opt) {
       var t = nowSec();
       var n = (opt && opt.n) || 0;
       var hi = (n % 2 === 0);
-      // 우드블록 클릭음
-      noise({ t: t, dur: 0.028, freq: hi ? 2600 : 1900, vol: 0.34, filter: 'bandpass', Q: 2.2 });
-      tone({ f: hi ? 1450 + Math.min(12, n) * 45 : 1020 + Math.min(12, n) * 30, to: hi ? 900 : 640, t: t, dur: 0.055, type: 'square', vol: 0.2 });
-      // 또렷한 비프
-      tone({ f: 880 + Math.min(12, n) * 70, t: t, dur: 0.07, type: 'sine', vol: 0.16 });
+      tone({ f: hi ? 1480 : 1040, to: hi ? 980 : 660, t: t, dur: 0.055, type: 'square', vol: 0.24 });
+    },
+    // v4.1: 틱에 곁들이는 아주 가벼운 한 박자 심장박동 (오실레이터 1개)
+    thump: function () {
+      var t = nowSec();
+      tone({ f: 98, to: 54, t: t, dur: 0.13, type: 'sine', vol: 0.36 });
+    },
+    // v4.1: 룰렛 칸 이동 틱 — '띠-리-리-리-' 경쾌한 교대 사각파 (한 칸당 오실레이터 1개, 소리 크게)
+    rouletteStep: function (opt) {
+      if (!A.ctx) return;
+      var t = nowSec();
+      var n = (opt && opt.i) || 0;
+      var hi = (n % 2 === 0);
+      tone({ f: hi ? 1175 : 880, to: hi ? 1175 : 880, t: t, dur: 0.05, type: 'square', vol: 0.3 });
+      if (n % 4 === 3) tone({ f: hi ? 1568 : 1175, t: t + 0.032, dur: 0.04, type: 'square', vol: 0.26 });
+    },
+    // v4.1: 룰렛 당첨 — '띠링!' 밝은 2화음 차임 + 짧은 팡파레
+    rouletteWin: function () {
+      if (!A.ctx) return;
+      var t = nowSec();
+      tone({ m: 88, t: t, dur: 0.16, type: 'sine', vol: 0.34 });
+      tone({ m: 95, t: t + 0.09, dur: 0.55, type: 'sine', vol: 0.34 });
+      tone({ m: 100, t: t + 0.09, dur: 0.45, type: 'triangle', vol: 0.2 });
+      tone({ m: 84, t: t + 0.34, dur: 0.12, type: 'triangle', vol: 0.24 });
+      tone({ m: 88, t: t + 0.44, dur: 0.12, type: 'triangle', vol: 0.24 });
+      tone({ m: 91, t: t + 0.54, dur: 0.12, type: 'triangle', vol: 0.24 });
+      tone({ m: 95, t: t + 0.64, dur: 0.5, type: 'triangle', vol: 0.26 });
     },
     heartbeat: function () {
       var t = nowSec();
@@ -459,11 +483,10 @@
   }
 
   function applyBgmLevel() {
-    var duck = A.ducked ? 0.32 : 1;
+    var duck = A.ducked ? 0.35 : 1;   // v4.1: 텐션은 볼륨 덕킹(0.35)만 — playbackRate 변경 없음
     if (A.mode === 'mp3' && A.el) {
-      var baseV = (A.playing === 'tense') ? 0.78 : BASE_VOL;
-      try { A.el.volume = Math.max(0, Math.min(1, baseV * duck)); } catch (e) {}
-      try { A.el.playbackRate = (A.playing === 'tense') ? 1.12 : 1.0; } catch (e2) {}
+      try { A.el.volume = Math.max(0, Math.min(1, BASE_VOL * duck)); } catch (e) {}
+      // v4.1: A.el.playbackRate 는 건드리지 않는다 (1.0 고정 — Tizen 멈춤·무음 방지)
     }
     if (A.bgmBus) A.bgmBus.gain.value = 0.7 * duck;
   }
@@ -498,6 +521,12 @@
     if (!A.bgmOn) return;
     var src = TRACKS[name];
     if (src && !A.mp3Bad[src] && A.el !== undefined) {
+      // v4.1: 같은 MP3 가 이미 재생 중이면 src 재할당·처음으로 되감기·재play 없이 볼륨만 맞춘다
+      if (A.mode === 'mp3' && A.el && A.elSrc === src && !A.el.paused) {
+        A.playing = name;
+        applyBgmLevel();
+        return;
+      }
       if (startMp3(name, src)) return;
     }
     if (A.ctx && A.unlocked) startSynth(name);
@@ -508,19 +537,15 @@
     stopMp3();
   }
 
-  // ---------- 틱톡·심장박동 텐션 (5초 이하 점점 빨라짐 + BGM 덕킹) ----------
+  // ---------- v4.1: 가벼운 텐션 (500ms 마다 똑! 딱! 1~2 오실레이터 + BGM 덕킹) ----------
+  //  초당 2회 이하로 제한 — 삼성 Tizen JS/오디오 스레드 폭주 방지. 5초→4→3→2→1 카운트에 맞춘다.
   function tensionTick() {
-    if (!A.tension.active || !A.ctx) return;
-    var t = A.ctx.currentTime;
-    if (t < A.tension.nextAt) return;
+    if (!A.tension.active) return;
     A.tension.count++;
-    if (A.sfxOn) {
-      SFX.tick({ n: A.tension.count });
-      if (A.tension.count % 2 === 1) SFX.heartbeat();
-      if (A.tension.count % 3 === 0) SFX.tensionBeep({ n: A.tension.count });
+    if (A.ctx && A.sfxOn) {
+      try { SFX.tick({ n: A.tension.count }); A.tension.ticks++; } catch (e) {}
+      if (A.tension.count % 2 === 0) { try { SFX.thump(); A.tension.thumps++; } catch (e2) {} }
     }
-    var gap = Math.max(0.15, 0.6 - A.tension.count * 0.045);
-    A.tension.nextAt = t + gap;
   }
   function startTension() {
     if (A.tension.active) return;
@@ -528,15 +553,15 @@
     A.tension.count = 0;
     A.tension.nextAt = 0;
     A.ducked = true;
-    applyBgmLevel();
+    try { applyBgmLevel(); } catch (e) {}
     if (A.tension.timer) clearInterval(A.tension.timer);
-    A.tension.timer = setInterval(tensionTick, 35);
+    A.tension.timer = setInterval(tensionTick, 500);
+    tensionTick();   // 첫 '똑!' 즉시 (5초 카운트 시작에 맞춤)
   }
   function stopTension() {
-    var was = A.tension.active;
     A.tension.active = false;
     if (A.tension.timer) { clearInterval(A.tension.timer); A.tension.timer = 0; }
-    if (A.ducked) { A.ducked = false; applyBgmLevel(); }
+    if (A.ducked) { A.ducked = false; try { applyBgmLevel(); } catch (e) {} }
   }
 
   // ---------- 공개 API ----------
@@ -580,7 +605,9 @@
     return {
       supported: A.supported, unlocked: A.unlocked, sfxOn: A.sfxOn, bgmOn: A.bgmOn,
       bgmName: A.bgmName, playing: A.playing, mode: A.mode, tension: A.tension.active,
-      ducked: A.ducked, tensionCount: A.tension.count,
+      ducked: A.ducked, tensionCount: A.tension.count, tensionIntervalMs: A.tension.intervalMs,
+      tensionTicks: A.tension.ticks, tensionThumps: A.tension.thumps,
+      playbackRate: A.el ? A.el.playbackRate : null, elVolume: A.el ? A.el.volume : null,
       ctxState: A.ctx ? A.ctx.state : 'none',
       elPaused: A.el ? A.el.paused : null, elTime: A.el ? A.el.currentTime : 0,
       elSrc: A.elSrc

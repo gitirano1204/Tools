@@ -533,3 +533,49 @@ html, body { height: 100%; }
   .item-notice { font-size: 11px; padding: 2px 6px; }
   #screen-question { gap: 5px; }
 }
+
+/* =====================================================================
+   v4.1: 사진 가짜 찾기(OX·4칸) · 스피드 OX 20 빅 O/X · 단답형 입력 · 내 문제 형식 탭
+   ===================================================================== */
+.q-photo-wrap { flex: none; display: flex; justify-content: center; }
+.q-photo { max-width: 100%; max-height: 17vh; border-radius: 12px; box-shadow: 0 4px 12px rgba(20, 33, 61, .2); display: block; }
+.choices.ox-choices { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 10px; }
+.ox-btn { border: none; border-radius: 22px; color: #fff; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; box-shadow: 0 6px 0 rgba(0, 0, 0, .18); transition: transform .07s, opacity .15s; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ox-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0, 0, 0, .18); }
+.ox-btn.ox-o { background: #16a34a; }
+.ox-btn.ox-x { background: #dc2626; }
+.ox-symbol { font-size: clamp(44px, 14vw, 88px); line-height: 1; }
+.ox-char { font-size: clamp(30px, 9vw, 56px); font-weight: 900; line-height: 1; }
+.ox-sub { font-size: 13px; font-weight: 800; opacity: .95; text-align: center; word-break: keep-all; }
+.ox-btn.selected { outline: 4px solid #fff; outline-offset: -4px; box-shadow: 0 0 0 5px rgba(20, 33, 61, .35); }
+.ox-btn.dim { opacity: .32; }
+.choices.answered .ox-btn:not(.selected) { pointer-events: none; }
+.choices.timeup .ox-btn { pointer-events: none; opacity: .4; }
+
+.choices.quad-choices { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; }
+.choice.qc { padding: 0; gap: 0; background: #0f172a; overflow: hidden; }
+.choice.qc .qc-img { width: 100%; height: 100%; object-fit: cover; display: block; flex: 1; min-height: 0; border-radius: 16px; }
+.choice.qc .letter { position: absolute; left: 8px; top: 8px; background: rgba(20, 33, 61, .86); color: #fff; width: 34px; height: 34px; font-size: 20px; z-index: 2; }
+.choice.qc.c0 .letter { background: #e11d48; }
+.choice.qc.c1 .letter { background: #2563eb; }
+.choice.qc.c2 .letter { background: #f59e0b; color: #3b2500; }
+.choice.qc.c3 .letter { background: #15803d; }
+
+.short-box { flex: 1; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.short-hint { font-size: 14px; font-weight: 800; color: #1d4ed8; background: #e0edff; border-radius: 10px; padding: 7px 10px; text-align: center; }
+.short-row { display: flex; gap: 8px; }
+.short-input { flex: 1; font-size: 19px; font-weight: 800; padding: 14px 14px; border-radius: 14px; }
+.short-submit { flex: none; padding: 12px 18px; font-size: 17px; }
+.short-box .submitted-ribbon { position: static; }
+
+.hp-mode-row { flex-wrap: wrap; }
+.hp-mode-row .hp-mode-btn { flex: 1 1 calc(50% - 3px); }
+
+.aq-type-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.aq-type-btn { flex: 1; border: 2px solid #cbd5e1; background: #fff; color: #334155; border-radius: 10px; padding: 8px 4px; font-family: inherit; font-weight: 800; font-size: 13px; }
+.aq-type-btn.sel { border-color: var(--blue); background: #e0edff; color: #1d4ed8; }
+
+/* v4.1: 단답형 폰 화면 — 입력칸 크게 */
+.short-hint { font-size: 15px; padding: 10px 12px; }
+.short-input { font-size: 22px; padding: 16px 14px; }
+.short-submit { padding: 14px 20px; font-size: 19px; }

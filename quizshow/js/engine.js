@@ -12,6 +12,9 @@
 
   function QuizEngine(opts) {
     this.baseQuestions = opts.questions || [];
+    this.oxBank = Array.isArray(opts.oxBank) ? opts.oxBank.slice() : [];   // v4.1: ⚡ 스피드 OX 20 문제 풀
+    this.qLimitMs = 0;          // 문제별 제한시간(스피드 OX 5초)
+    this.revealAutoNextMs = 0;  // 문제별 정답 공개 자동 전환(스피드 OX 2.2초)
     this.extra = [];
     this.all = this.baseQuestions.slice();
     this.limitMs = opts.timeLimitMs || QS.DEFAULT_LIMIT_MS;
@@ -105,6 +108,23 @@
   QuizEngine.prototype.total = function () {
     if (this.mode === 'board') return QS.BOARD_ROUNDS * QS.BOARD_Q_PER_ROUND;
     return this.seq.length;
+  };
+
+  // v4.1: ⚡ 스피드 OX 20 문제 풀 — oxBank(주제별 O/X) + 가짜 찾기 사진 OX 문항
+  QuizEngine.prototype.speedOxPool = function () {
+    var out = [];
+    (this.oxBank || []).forEach(function (q) {
+      if (!q || typeof q.question !== 'string' || !q.question.trim()) return;
+      out.push({
+        id: String(q.id || ('ox-' + q.question)), category: String(q.topic || '상식'),
+        type: 'ox', question: q.question,
+        options: ['맞다', '아니다'],
+        answer: Number(q.answer) === 1 ? 1 : 0, explanation: q.explanation || '',
+        oxBank: true
+      });
+    });
+    this.all.forEach(function (q) { if (q && q.type === 'ox') out.push(q); });
+    return out;
   };
   QuizEngine.prototype.getPlayer = function (pid) { return this.players.get(pid); };
 
@@ -260,7 +280,7 @@
   QuizEngine.prototype.startGame = function (opts) {
     if (this.phase !== 'lobby') return false;
     opts = opts || {};
-    this.mode = (opts.mode === 'classic') ? 'classic' : 'board';
+    this.mode = (opts.mode === 'classic') ? 'classic' : (opts.mode === 'speedox' ? 'speedox' : 'board');
     this.classicCount = Math.round(Number(opts.count) || 10);
     this.cfg = {
       mode: opts.mode || 'board',
@@ -286,6 +306,21 @@
     this.seq = [];
     this.r5Hint = false;
 
+    if (this.mode === 'speedox') {
+      // v4.1: 번외 모드 ⚡ 스피드 OX 20 — 문제당 5초(스피드), 아이템 없음, 맞춘 순서 차등 점수
+      var oxAll = this.speedOxPool();
+      var oxN = Math.min(oxAll.length, QS.SPEED_OX_COUNT);
+      var oxUnseen = QS.shuffle(oxAll.filter(function (q) { return !this.seenHas('OX', q.id); }, this));
+      if (oxUnseen.length < oxN) {
+        delete this.seenMap['OX'];
+        oxUnseen = QS.shuffle(oxAll);
+      }
+      this.seq = oxUnseen.slice(0, oxN);
+      for (var oi = 0; oi < this.seq.length; oi++) this.seenMark('OX', this.seq[oi].id);
+      this.seenSave();
+      this.nextQuestion();
+      return true;
+    }
     if (this.mode === 'board') {
       for (var r = 1; r <= QS.BOARD_ROUNDS; r++) {
         this.rounds.push({ r: r, def: QS.roundDef(r), category: null, qs: [], qPtr: 0, done: false, winner: null });
@@ -359,6 +394,7 @@
   QuizEngine.prototype.nextQuestion = function () {
     this.clearTimers();
     var q, meta;
+    this.qLimitMs = this.limitMs;
     if (this.mode === 'board') {
       var rd = this.rounds[this.roundIndex - 1];
       if (!rd) { this.finish(); return; }
@@ -369,6 +405,15 @@
         mode: 'board', round: rd.r, roundMult: rd.def.mult, roundName: rd.def.name, roundIcon: rd.def.icon,
         itemRound: !!rd.def.item, mult: rd.def.mult,
         inRoundNo: rd.qPtr, inRoundOf: rd.qs.length, roundCategory: rd.category
+      };
+    } else if (this.mode === 'speedox') {
+      this.qIndex++;
+      if (this.qIndex >= this.seq.length) { this.finish(); return; }
+      q = this.seq[this.qIndex];
+      this.qLimitMs = QS.SPEED_OX_MS;
+      meta = {
+        mode: 'speedox', round: 0, roundMult: 1, mult: 1, roundName: '⚡ 스피드 OX', roundIcon: '⚡',
+        itemRound: false, inRoundNo: this.qIndex + 1, inRoundOf: this.seq.length, roundCategory: ''
       };
     } else {
       this.qIndex++;
@@ -383,10 +428,13 @@
     }
     // v3: 하극상 룰렛 힌트 → R5(파이널 라운드) 전 문제에서 오답 1개 제거
     var hintRemove = -1;
-    if (this.r5Hint && meta.mode === 'board' && meta.round === 5) {
+    if (this.r5Hint && meta.mode === 'board' && meta.round === 5 && q.type !== 'short' && q.type !== 'ox' && q.type !== 'quad_img') {
       hintRemove = (q.answer + 1 + (this.qIndex % 3)) % 4;
     }
+    // v4.1: 단답형(내 문제)은 보기·힌트·아이템이 없으므로 아이템전 잠금
+    if (q.type === 'short') meta.itemRound = false;
     meta.hintRemove = hintRemove;
+    meta.tensionMs = (meta.mode === 'speedox') ? QS.SPEED_TENSION_MS : QS.TENSION_MS;
     this.curQ = q;
     this.curMeta = meta;
     this.answers = new Map();
@@ -394,17 +442,18 @@
     this.fiftyRemoved = {};
     this.phase = 'question';
     this.qStartAt = Date.now();
-    this.qDeadline = this.qStartAt + this.limitMs;
+    this.qDeadline = this.qStartAt + this.qLimitMs;
 
     var self = this;
     this.safeEmit('question', {
       index: this.qIndex, total: this.total(), category: q.category, question: q.question,
-      options: q.options.slice(), limitMs: this.limitMs, startAt: this.qStartAt, deadline: this.qDeadline,
+      options: (q.options || []).slice(), limitMs: this.qLimitMs, startAt: this.qStartAt, deadline: this.qDeadline,
       mode: meta.mode, round: meta.round, roundMult: meta.roundMult, mult: meta.mult,
       roundName: meta.roundName, roundIcon: meta.roundIcon, itemRound: meta.itemRound,
       inRoundNo: meta.inRoundNo, inRoundOf: meta.inRoundOf,
+      type: q.type || '', images: q.images || null, tensionMs: meta.mode === 'speedox' ? QS.SPEED_TENSION_MS : QS.TENSION_MS,
       figureSvg: q.svg || '', image: q.image || '', silhouette: !!q.silhouette,
-      hasFigure: !!(q.svg || q.image), hintRemove: hintRemove,
+      hasFigure: !!(q.svg || q.image || (q.images && q.images.length)), hintRemove: hintRemove,
       qId: q.id || '', qKey: this.currentQKey(),
       players: this.playerList()
     });
@@ -412,27 +461,52 @@
     this.roundTimer = setTimeout(function () {
       self.roundTimer = null;
       self.finishRound();
-    }, this.limitMs);
+    }, this.qLimitMs);
   };
 
-  QuizEngine.prototype.submitAnswer = function (pid, qIndex, choice) {
+  // v4.1: choice = 0/1(ox) · 0~3(4지선다/quad_img) · short 는 text(문자열)로 정답 판정
+  QuizEngine.prototype.submitAnswer = function (pid, qIndex, choice, text) {
     if (this.phase !== 'question' || qIndex !== this.qIndex) return { ok: false, reason: 'late' };
     var p = this.players.get(pid);
     if (!p || !p.connected) return { ok: false, reason: 'noplayer' };
     if (this.answers.has(pid)) return { ok: false, reason: 'dup' };
-    choice = Number(choice);
-    if (!(choice >= 0 && choice <= 3) || Math.floor(choice) !== choice) return { ok: false, reason: 'bad' };
 
     var now = Date.now();
     if (now > this.qDeadline + 60) return { ok: false, reason: 'late' };
 
     var elapsed = now - this.qStartAt;
     if (elapsed < 0) elapsed = 0;
-    if (elapsed > this.limitMs) elapsed = this.limitMs;
+    if (elapsed > this.qLimitMs) elapsed = this.qLimitMs;
 
     var q = this.curQ;
-    var correct = choice === q.answer;
-    var base = QS.calcScore(correct);                 // v3: 정답 100 / 오답 0 (시간제 폐지)
+    var qtype = q.type || 'choice';
+    var correct = false, ansText = null;
+    if (qtype === 'short') {
+      // 단답형: 앞뒤·내부 공백 무시, 대소문자 무시, 쉼표/슬래시로 등록한 복수 허용답안 중 하나와 일치하면 정답
+      if (typeof text !== 'string' || !text.trim()) return { ok: false, reason: 'bad' };
+      var rawText = text.trim().slice(0, 60);
+      var norm = QS.CustomQ.norm(rawText);
+      if (!norm) return { ok: false, reason: 'bad' };
+      var toks = q.answerText || [];
+      for (var ti = 0; ti < toks.length; ti++) {
+        if (QS.CustomQ.norm(toks[ti]) === norm) { correct = true; break; }
+      }
+      choice = null; ansText = rawText;
+    } else {
+      choice = Number(choice);
+      var maxIdx = (qtype === 'ox') ? 1 : 3;
+      if (!(choice >= 0 && choice <= maxIdx) || Math.floor(choice) !== choice) return { ok: false, reason: 'bad' };
+      correct = choice === q.answer;
+    }
+
+    // v4.1: 맞춘 순서(등수)별 고정 차등 점수 — 먼저 맞힌 사람부터 100/80/60/50 × 라운드 배수 × ×2 점수권
+    var order = null, base = 0;
+    if (correct) {
+      var correctBefore = 0;
+      this.answers.forEach(function (a) { if (a && a.correct) correctBefore++; });
+      order = correctBefore + 1;
+      base = QS.rankPoints(order);
+    }
     var mult = this.curMeta ? (this.curMeta.roundMult || 1) : 1;
     var dbl = (correct && this.doubleActive[pid]) ? 2 : 1;
     var gained = base * mult * dbl;
@@ -440,7 +514,7 @@
     p.roundGained += gained;
 
     this.answers.set(pid, {
-      choice: choice, elapsedMs: elapsed, correct: correct,
+      choice: choice, text: ansText, elapsedMs: elapsed, correct: correct, order: order,
       base: base, mult: mult, double: dbl, gained: gained
     });
 
@@ -451,7 +525,7 @@
     this.emit('answered', { count: answeredCount, total: active.length, pid: pid, choice: choice });
 
     if (active.length > 0 && answeredCount >= active.length) this.endRoundSoon(450);
-    return { ok: true, correct: correct, gained: gained, base: base, mult: mult, double: dbl };
+    return { ok: true, correct: correct, order: order, gained: gained, base: base, mult: mult, double: dbl };
   };
 
   QuizEngine.prototype.checkAllAnswered = function () {
@@ -487,7 +561,9 @@
       return {
         pid: p.pid, nick: p.nick, avatar: p.avatar,
         choice: a ? a.choice : null,
+        text: a && a.text ? a.text : null,
         correct: a ? a.correct : false,
+        order: a ? (a.order || null) : null,
         base: a ? a.base : 0,
         mult: meta.roundMult || 1,
         double: a ? a.double : 1,
@@ -510,23 +586,28 @@
     } else {
       isLast = this.qIndex >= this.seq.length - 1;
     }
+    var autoNext = (meta.mode === 'speedox') ? QS.SPEED_REVEAL_MS : this.autoNextMs;
+    this.revealAutoNextMs = autoNext;
+    var isShort = q.type === 'short';
+    var optionText = isShort ? (q.answerRaw || (q.answerText || []).join(' / ')) : (q.options ? q.options[q.answer] : '');
 
     this.emit('reveal', {
-      index: this.qIndex, total: this.total(), answer: q.answer, optionText: q.options[q.answer],
+      index: this.qIndex, total: this.total(), answer: isShort ? -1 : q.answer, optionText: optionText,
+      answerText: isShort ? optionText : '', type: q.type || '', images: q.images || null,
       explanation: q.explanation, results: results, ranking: ranking,
-      autoNextMs: this.autoNextMs, isLast: isLast, roundEnd: roundEnd,
+      autoNextMs: autoNext, isLast: isLast, roundEnd: roundEnd,
       mode: meta.mode, round: meta.round, roundMult: meta.roundMult, mult: meta.mult,
       roundName: meta.roundName || '', roundIcon: meta.roundIcon || '', itemRound: meta.itemRound,
       inRoundNo: meta.inRoundNo, inRoundOf: meta.inRoundOf, category: q.category,
-      hasFigure: !!(q.svg || q.image), image: q.image || '', silhouette: !!q.silhouette,
+      hasFigure: !!(q.svg || q.image || (q.images && q.images.length)), image: q.image || '', silhouette: !!q.silhouette,
       players: this.playerList()
     });
 
-    if (this.autoNextMs > 0) {
+    if (autoNext > 0) {
       this.nextTimer = setTimeout(function () {
         self.nextTimer = null;
         if (self.phase === 'reveal') self.afterReveal();
-      }, this.autoNextMs);
+      }, autoNext);
     }
   };
 
@@ -937,7 +1018,7 @@
     this.emit('final', {
       ranking: ranking,
       mode: this.mode,
-      modeLabel: this.mode === 'board' ? '5라운드 보드' : ('클래식 ' + this.seq.length + '문제'),
+      modeLabel: this.mode === 'board' ? '5라운드 보드' : (this.mode === 'speedox' ? '⚡ 스피드 OX 20' : ('클래식 ' + this.seq.length + '문제')),
       totalQuestions: this.total(),
       players: ranking
     });
@@ -977,12 +1058,13 @@
   };
 
   QuizEngine.prototype.isItemRoundNow = function () {
-    return !!(this.phase === 'question' && this.curMeta && this.curMeta.itemRound);
+    return !!(this.phase === 'question' && this.curMeta && this.curMeta.itemRound && this.curQ && this.curQ.type !== 'short');
   };
 
   // 아이템 사용 검증(TV 호스트가 권한 보유): 아이템전 라운드인지, 중복 사용 아닌지, 대상이 유효한지
   QuizEngine.prototype.useItem = function (fromPid, kind, targetPid) {
     if (this.phase !== 'question' || !this.curQ) return { ok: false, reason: '문제 풀이 중에만 쓸 수 있어요.' };
+    if (this.curQ.type === 'short') return { ok: false, reason: '단답형 문제에서는 아이템을 쓸 수 없어요.' };
     if (!this.used[kind] || QS.ITEM_KINDS.indexOf(kind) < 0) return { ok: false, reason: '알 수 없는 아이템이에요.' };
     if (!this.curMeta || !this.curMeta.itemRound) {
       return { ok: false, reason: '아이템전 라운드에서만 쓸 수 있어요.' };

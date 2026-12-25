@@ -15,7 +15,7 @@
   <!-- 1. 입장 -->
   <section id="screen-join" class="screen">
     <div class="join-wrap">
-      <div class="brand-mini">🎉 우리집 퀴즈쇼 <em class="brand-v3m">v4</em></div>
+      <div class="brand-mini">🎉 우리집 퀴즈쇼 <em class="brand-v3m">v4.1</em></div>
       <h1 class="join-title">폰 버저로 참가</h1>
       <p id="joinDemoNote" class="demo-note hidden">🎮 데모 연습 모드 · 봇 친구들과 함께해요</p>
 
@@ -91,6 +91,7 @@
             <button class="hp-mode-btn" type="button" data-mode="board">🗺️ 5라운드 보드</button>
             <button class="hp-mode-btn" type="button" data-mode="classic">🎯 클래식</button>
             <button class="hp-mode-btn" type="button" data-mode="custom">🧩 커스텀</button>
+            <button class="hp-mode-btn" type="button" data-mode="speedox">⚡ 스피드 OX 20</button>
           </div>
           <div id="hpClassicRow" class="hp-count-row hidden">
             <button class="hp-count" type="button" data-count="5">5</button>
@@ -147,6 +148,7 @@
       <span id="qCat" class="q-cat">일반상식</span>
     </div>
     <div id="qText" class="q-mini-text"></div>
+    <div id="qPhotoWrap" class="q-photo-wrap hidden"><img id="qPhoto" class="q-photo" alt="문제 사진"></div>
     <div id="qFigureNote" class="q-fig-note hidden">🖼 그림 문제예요 — TV 화면을 보고 답을 고르세요!</div>
     <div class="ptimer" id="qTimer">
       <span id="qTimerNum" class="ptimer-num">20</span>
@@ -158,6 +160,14 @@
 
     <div class="play-area">
       <div class="choices-wrap">
+        <div id="shortBox" class="short-box hidden">
+          <div class="short-hint">✍️ 단답형 — 정답을 입력하고 제출하세요!</div>
+          <div class="short-row">
+            <input id="shortInput" class="input short-input" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="정답 입력">
+            <button id="shortSubmit" class="btn btn-primary short-submit" type="button">제출</button>
+          </div>
+          <div id="shortRibbon" class="submitted-ribbon hidden"></div>
+        </div>
         <div id="choices" class="choices"></div>
         <div id="fogOverlay" class="fog-overlay hidden" aria-hidden="true">
           <span class="fog-icon">🌫️</span>
@@ -258,22 +268,32 @@
       </div>
       <p id="aqState" class="aq-state">📡 TV에 연결하는 중…</p>
       <div class="aq-form">
+        <div class="aq-type-tabs" role="tablist" aria-label="내 문제 형식">
+          <button id="aqTypeShort" class="aq-type-btn sel" type="button" data-qtype="short">단답형 (정답 1개)</button>
+          <button id="aqTypeChoice" class="aq-type-btn" type="button" data-qtype="choice">4지선다</button>
+        </div>
         <label class="field-label" for="aqQuestion">질문</label>
         <input id="aqQuestion" class="input aq-input" type="text" maxlength="120" placeholder="예: 우리 엄마의 생일은 몇 월 며칠일까요?">
-        <div class="aq-opts">
-          <input id="aqOpt0" class="input aq-input" type="text" maxlength="40" placeholder="보기 A">
-          <input id="aqOpt1" class="input aq-input" type="text" maxlength="40" placeholder="보기 B">
-          <input id="aqOpt2" class="input aq-input" type="text" maxlength="40" placeholder="보기 C">
-          <input id="aqOpt3" class="input aq-input" type="text" maxlength="40" placeholder="보기 D">
+        <div id="aqShortBox" class="aq-short-box">
+          <label class="field-label" for="aqAnswerText">정답 (1개만 · 쉼표/슬래시로 복수 허용: 12월 4일, 12/4)</label>
+          <input id="aqAnswerText" class="input aq-input" type="text" maxlength="120" placeholder="예: 12월 4일">
         </div>
-        <div class="aq-row">
-          <label class="field-label" for="aqAnswer">정답</label>
-          <select id="aqAnswer" class="input aq-input aq-select">
-            <option value="0">A</option>
-            <option value="1">B</option>
-            <option value="2">C</option>
-            <option value="3">D</option>
-          </select>
+        <div id="aqChoiceBox" class="aq-choice-box hidden">
+          <div class="aq-opts">
+            <input id="aqOpt0" class="input aq-input" type="text" maxlength="40" placeholder="보기 A">
+            <input id="aqOpt1" class="input aq-input" type="text" maxlength="40" placeholder="보기 B">
+            <input id="aqOpt2" class="input aq-input" type="text" maxlength="40" placeholder="보기 C">
+            <input id="aqOpt3" class="input aq-input" type="text" maxlength="40" placeholder="보기 D">
+          </div>
+          <div class="aq-row">
+            <label class="field-label" for="aqAnswer">정답</label>
+            <select id="aqAnswer" class="input aq-input aq-select">
+              <option value="0">A</option>
+              <option value="1">B</option>
+              <option value="2">C</option>
+              <option value="3">D</option>
+            </select>
+          </div>
         </div>
         <label class="field-label" for="aqExplain">해설 (선택)</label>
         <input id="aqExplain" class="input aq-input" type="text" maxlength="120" placeholder="정답 공개 때 보여 줄 한 줄">

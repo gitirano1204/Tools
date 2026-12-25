@@ -753,3 +753,65 @@ body.demo .tv-app { padding-right: 270px; }
 .cq-qr-url { color: #64748b; font-weight: 700; word-break: break-all; }
 .cq-privacy { color: #b45309; font-weight: 800; }
 .rank-foot-btns { display: inline-flex; gap: .5vw; align-items: center; }
+
+/* =====================================================================
+   v4.1: 사진 가짜 찾기(OX·4칸) · 스피드 OX 20 · 단답형 · 내 문제 형식 탭
+   ===================================================================== */
+.q-type-badge { font-size: clamp(12px, 1.15vw, 24px); font-weight: 900; background: #dbeafe; color: #1e40af; padding: .35vw 1vw; border-radius: 999px; white-space: nowrap; }
+.q-round.speed { background: linear-gradient(90deg, #fde68a, #fbbf24); color: #7a4b00; }
+.q-short-hint { flex: none; align-self: center; font-size: clamp(16px, 1.8vw, 40px); font-weight: 900; color: #1d4ed8; background: #e0edff; border: .18vw solid #93c5fd; border-radius: 999px; padding: .35vw 1.4vw; }
+.q-fig-img.q-fig-photo { border-radius: 1.2vw; box-shadow: 0 .6vw 1.6vw rgba(20, 33, 61, .22); max-height: 100%; width: auto; }
+.scene.question.has-ox .q-figure { height: clamp(170px, 39vh, 500px); }
+
+/* 4칸 사진 그리드 (TV) */
+.q-figure.quad-figure { flex: 1; min-height: 0; height: auto; display: flex; }
+.quad-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1vw; width: 100%; height: 100%; flex: 1; min-height: 0; }
+.quad-cell { position: relative; border-radius: 1.2vw; overflow: hidden; background: #0f172a; box-shadow: 0 .5vw 1.2vw rgba(20, 33, 61, .2); border: .25vw solid transparent; min-height: 0; }
+.quad-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.quad-badge { position: absolute; left: .8vw; top: .8vw; width: clamp(30px, 3.2vw, 76px); height: clamp(30px, 3.2vw, 76px); border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: clamp(18px, 1.9vw, 44px); font-weight: 900; box-shadow: 0 .25vw 0 rgba(0, 0, 0, .25); }
+.quad-cell.c0 .quad-badge { background: #e11d48; }
+.quad-cell.c1 .quad-badge { background: #2563eb; }
+.quad-cell.c2 .quad-badge { background: #f59e0b; color: #3b2500; }
+.quad-cell.c3 .quad-badge { background: #15803d; }
+.quad-mark { position: absolute; right: .7vw; bottom: .7vw; background: rgba(255, 255, 255, .94); color: #0f172a; font-weight: 900; font-size: clamp(13px, 1.25vw, 28px); padding: .2vw .8vw; border-radius: 999px; }
+.quad-grid.reveal .quad-cell.correct { border-color: #16a34a; box-shadow: 0 0 0 .35vw rgba(22, 163, 74, .35); }
+.quad-grid.reveal .quad-cell.correct .quad-mark { background: #dc2626; color: #fff; }
+.quad-grid.reveal .quad-cell.wrong { opacity: .45; filter: grayscale(.5); }
+.reveal-opts.quad-reveal { flex: none; min-height: 0; height: clamp(190px, 36vh, 420px); display: flex; }
+.reveal-opts.quad-reveal .quad-grid { gap: .7vw; }
+.reveal-opts.quad-reveal .quad-badge { width: clamp(24px, 2.4vw, 56px); height: clamp(24px, 2.4vw, 56px); font-size: clamp(14px, 1.4vw, 32px); }
+
+/* OX 빅 카드 (TV) */
+.ox-opt.ox-o { --c: #16a34a; }
+.ox-opt.ox-x { --c: #dc2626; }
+.q-options.ox-opts { grid-template-columns: 1fr 1fr; gap: 1.6vw; }
+.q-options.ox-opts .opt { justify-content: center; padding: .8vw 1.4vw; border-radius: 1.8vw; gap: 1vw; }
+.q-options.ox-opts .opt::before { width: .5vw; }
+.q-options.ox-opts .opt-letter { width: clamp(48px, 5.4vw, 140px); height: clamp(48px, 5.4vw, 140px); font-size: clamp(28px, 3.4vw, 86px); }
+.q-options.ox-opts .opt-text { font-size: clamp(22px, 2.5vw, 64px); -webkit-line-clamp: 1; }
+.q-options.ox-opts.reveal-ox { flex: none; }
+.q-options.ox-opts.reveal-ox .opt { min-height: clamp(60px, 6.4vw, 150px); }
+.q-options.ox-opts.reveal-ox .opt-letter { width: clamp(34px, 3.8vw, 96px); height: clamp(34px, 3.8vw, 96px); font-size: clamp(20px, 2.2vw, 52px); }
+.q-options.ox-opts.reveal-ox .opt-text { font-size: clamp(17px, 1.7vw, 40px); }
+
+/* 단답형 정답 공개 */
+.short-reveal { display: flex; }
+.short-answer-box { flex: 1; display: flex; align-items: center; justify-content: center; gap: 1.2vw; background: #e0edff; border: .22vw solid #60a5fa; border-radius: 1.2vw; padding: .8vw 1.6vw; }
+.sab-label { font-size: clamp(14px, 1.36vw, 32px); font-weight: 900; color: #1d4ed8; background: #fff; border-radius: 999px; padding: .15vw .8vw; }
+.sab-text { font-size: clamp(22px, 2.5vw, 60px); font-weight: 900; color: #1e3a8a; word-break: keep-all; }
+.ac-rank { font-style: normal; font-size: .82em; font-weight: 900; background: #1d4ed8; color: #fff; border-radius: 999px; padding: 0 .5vw; }
+.ac-rank.r1 { background: #f59e0b; color: #3b2500; }
+.ac-rank.r2 { background: #94a3b8; color: #fff; }
+.ac-rank.r3 { background: #b45309; color: #fff; }
+.ac-text { font-weight: 800; color: #1e40af; }
+.ans-chip.first { background: #fff7cc; box-shadow: 0 0 0 .14vw #fbbf24; }
+.ans-title small { font-size: .68em; font-weight: 700; color: #64748b; margin-left: .6vw; }
+
+/* 내 문제 모달: 형식 탭 */
+.cq-type-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.cq-type-btn { flex: 1; border: 2px solid #cbd5e1; background: #fff; color: #334155; border-radius: 10px; padding: 8px 6px; font-family: inherit; font-weight: 800; font-size: clamp(12px, 1vw, 20px); cursor: pointer; }
+.cq-type-btn.sel { border-color: var(--blue); background: #e0edff; color: #1d4ed8; }
+
+/* v4.1: 단답형 문제 화면 — 힌트를 화면 중앙에 크게 (빈 공간 채움) */
+.scene.question.is-short .q-short-hint { margin: auto 0; padding: 1.1vw 2.6vw; font-size: clamp(24px, 3vw, 72px); box-shadow: 0 .5vw 1.4vw rgba(37, 99, 235, .18); }
+.scene.question.is-short .q-foot { margin-top: 0; }

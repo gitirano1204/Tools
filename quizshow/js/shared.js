@@ -3,8 +3,12 @@
   'use strict';
   var QS = {};
 
-  QS.VERSION = 'v4';
+  QS.VERSION = 'v4.1';
   QS.TENSION_MS = 5000;   // v4: 남은 5초부터 막판 텐션(BGM 덕킹 + 똑! 딱!)
+  QS.SPEED_TENSION_MS = 3000; // v4.1: 스피드 OX 막판 3초 가벼운 똑·딱
+  QS.SPEED_OX_COUNT = 20;     // v4.1: 번외 모드 ⚡ 스피드 OX 20문제
+  QS.SPEED_OX_MS = 5000;      // v4.1: 스피드 OX 문제당 5초
+  QS.SPEED_REVEAL_MS = 2200;  // v4.1: 스피드 OX 정답 공개 2.2초 자동 다음
   QS.LETTERS = ['A', 'B', 'C', 'D'];
   QS.ID_PREFIX = 'pikl-quiz-';
   QS.CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 0/O/1/I 제외
@@ -37,8 +41,10 @@
   QS.BOARD_Q_PER_ROUND = 3;     // 라운드당 3문제 = 총 15문제
   QS.CLASSIC_COUNTS = [5, 10, 15, 20];
 
-  // v3 점수: 시간제 폐지 → 고정 점수 (×1=100 / R3 ×2=200 / R5 ×3=300 / ×2 점수권 정확히 ×2)
-  QS.BASE_SCORE = 100;    // 기본 정답 점수
+  // v4.1 점수: 맞춘 순서(등수)별 고정 차등 점수 — 1등 100 / 2등 80 / 3등 60 / 4등 이상 50
+  //   라운드 배수(×1 / R3 ×2 / R5 ×3)를 곱하고, ×2 점수권은 본인 획득 점수를 ×2 (밀리초 랜덤 점수 없음)
+  QS.BASE_SCORE = 100;    // 1등 정답 점수
+  QS.RANK_SCORES = [100, 80, 60, 50];  // 1등 / 2등 / 3등 / 4등 이상
   QS.SPEED_BONUS = 0;     // (v3) 시간 가산점 없음
   QS.FREEZE_MS = 3000;    // 얼리기 3초
   QS.FOG_MS = 4000;       // 안개 가리기 4초
@@ -77,9 +83,18 @@
     { id: 'adult', name: '어른 픽', icon: '🧑', cats: ['역사', '상식', '청주 로컬', '동짓날', '가짜 찾기', '세대 차이 번역소', '연예·인물 힌트', '역사·세계 위인'] }
   ];
 
-  // v3 점수 계산: 정답이면 무조건 기본 100점(라운드 배수는 호출부에서 곱함). 오답은 0.
-  QS.calcScore = function (correct) {
-    return correct ? QS.BASE_SCORE : 0;
+  // v4.1: 맞춘 순서 order(1=가장 먼저 맞힘)별 기본 점수. 4등 이상은 50점.
+  QS.rankPoints = function (order) {
+    var o = Math.max(1, Math.round(Number(order) || 1));
+    return QS.RANK_SCORES[Math.min(o, QS.RANK_SCORES.length) - 1];
+  };
+  // 라운드 배수(×1 / ×2 / ×3)까지 곱한 점수
+  QS.rankScore = function (order, mult) {
+    return QS.rankPoints(order) * (Math.max(1, Math.round(Number(mult) || 1)));
+  };
+  // (호환) 정답이면 order 등 기본 점수(라운드 배수는 호출부에서 곱함). 오답은 0.
+  QS.calcScore = function (correct, order) {
+    return correct ? QS.rankPoints(order || 1) : 0;
   };
 
   QS.roundDef = function (r) {
@@ -327,7 +342,30 @@
   // ---------------- v3: TV 전용 내 문제(localStorage 전용 · 깃허브 미업로드) ----------------
   QS.CUSTOMQ_KEY = 'qs-custom-q-v1';
   QS.CUSTOMQ_CAT = '우리집';
+  // v4.1: 단답형 정답 문자열을 허용답안 목록으로 분리
+  //   — 쉼표(,)나 줄바꿈이 있으면 그걸로 분리(예: "12월 4일, 12/4" → ['12월 4일','12/4']),
+  //     쉼표가 없을 때만 슬래시(/)로 분리(예: "네/아니오" → ['네','아니오']) — '12/4' 같은 날짜 표기를 깨지 않는다
+  QS.CUSTOMQ_SPLIT = /[,\n]+/;
   QS.CustomQ = {
+    splitAnswers: function (raw) {
+      var s = String(raw == null ? '' : raw);
+      var parts = (/[,\n]/.test(s)) ? s.split(/[,\n]+/) : s.split(/\s*\/\s*/);
+      var out = [], seen = {};
+      for (var i = 0; i < parts.length; i++) {
+        var t = parts[i].replace(/\s+/g, ' ').trim().slice(0, 40);
+        if (!t) continue;
+        var k = t.toLowerCase();
+        if (seen[k]) continue;
+        seen[k] = true;
+        out.push(t);
+        if (out.length >= 8) break;
+      }
+      return out;
+    },
+    // 판정용 정규화: 앞뒤·내부 공백 무시 + 대소문자 무시
+    norm: function (s) {
+      return String(s == null ? '' : s).replace(/[\s\u200b\u00a0]+/g, '').toLowerCase();
+    },
     load: function () {
       try {
         var raw = localStorage.getItem(QS.CUSTOMQ_KEY);
@@ -338,15 +376,24 @@
         arr.forEach(function (q) {
           if (!q || typeof q !== 'object') return;
           var qt = String(q.question == null ? '' : q.question).trim().slice(0, 200);
+          var expl = String(q.explanation == null ? '' : q.explanation).trim().slice(0, 200);
+          var id = String(q.id || ('my-' + Date.now().toString(36)));
+          // v4.1 단답형(정답 1개 — 쉼표/슬래시로 복수 허용)
+          if (q.type === 'short') {
+            if (!qt) return;
+            var ansRaw = String(q.answerText == null ? '' : q.answerText).trim().slice(0, 120);
+            var toks = QS.CustomQ.splitAnswers(ansRaw);
+            if (!toks.length) return;
+            var si = { id: id, type: 'short', question: qt, answerText: toks.join(', '), options: [], answer: -1, explanation: expl };
+            if (typeof q.image === 'string' && q.image.indexOf('data:image/') === 0) si.image = q.image;
+            out.push(si);
+            return;
+          }
           var opts = Array.isArray(q.options) ? q.options.slice(0, 4).map(function (o) { return String(o == null ? '' : o).trim().slice(0, 60); }) : [];
           var ans = Number(q.answer);
           if (!qt || opts.length !== 4 || opts.some(function (o) { return !o; })) return;
           if (!(ans >= 0 && ans <= 3) || Math.floor(ans) !== ans) return;
-          var item = {
-            id: String(q.id || ('my-' + Date.now().toString(36))),
-            question: qt, options: opts, answer: ans,
-            explanation: String(q.explanation == null ? '' : q.explanation).trim().slice(0, 200)
-          };
+          var item = { id: id, question: qt, options: opts, answer: ans, explanation: expl };
           if (typeof q.image === 'string' && q.image.indexOf('data:image/') === 0) item.image = q.image;
           out.push(item);
         });
@@ -356,9 +403,19 @@
     saveRaw: function (arr) {
       try { localStorage.setItem(QS.CUSTOMQ_KEY, JSON.stringify(arr || [])); return true; } catch (e) { return false; }
     },
-    // 엔진용 문항 형태로 변환(카테고리 '우리집')
+    // 엔진용 문항 형태로 변환(카테고리 '우리집'). 기존 4지선다·v4.1 단답형 모두 지원
     toEngine: function (list) {
       return (list || []).map(function (q) {
+        if (q.type === 'short') {
+          var toks = QS.CustomQ.splitAnswers(q.answerText);
+          var so = {
+            id: q.id, category: QS.CUSTOMQ_CAT, question: q.question, type: 'short',
+            answerText: toks, answerRaw: toks.join(' / '), options: [], answer: -1,
+            explanation: q.explanation || '', custom: true
+          };
+          if (q.image) so.image = q.image;
+          return so;
+        }
         var o = {
           id: q.id, category: QS.CUSTOMQ_CAT, question: q.question, options: q.options.slice(),
           answer: q.answer, explanation: q.explanation || '', custom: true
