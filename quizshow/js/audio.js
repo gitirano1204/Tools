@@ -343,8 +343,68 @@
       for (var i = 0; i < 16; i++) {
         tone({ f: 900 - i * 25, t: t + i * 0.16, dur: 0.035, type: 'square', vol: 0.12 - i * 0.004 });
       }
+    },
+    // ---------------- v5.1 미니게임 전용 효과음 ----------------
+    // 뿅망치 퐁! (일반 두더지 +10)
+    hammer: function () {
+      var t = nowSec();
+      tone({ f: 620, to: 150, t: t, dur: 0.14, type: 'sine', vol: 0.34 });
+      tone({ f: 930, to: 320, t: t, dur: 0.07, type: 'triangle', vol: 0.18 });
+      noise({ t: t, dur: 0.06, freq: 2200, vol: 0.08, filter: 'bandpass', Q: 1.4 });
+    },
+    // 황금 두더지 띠링! (+20)
+    goldMole: function () {
+      var t = nowSec();
+      tone({ m: 96, t: t, dur: 0.13, type: 'sine', vol: 0.3 });
+      tone({ m: 103, t: t + 0.07, dur: 0.3, type: 'sine', vol: 0.28 });
+      tone({ m: 108, t: t + 0.07, dur: 0.24, type: 'triangle', vol: 0.14 });
+      noise({ t: t + 0.04, dur: 0.22, freq: 7000, vol: 0.045, filter: 'highpass' });
+    },
+    // 폭탄 펑! (−10)
+    bomb: function () {
+      var t = nowSec();
+      noise({ t: t, dur: 0.34, freq: 900, to: 120, vol: 0.32, filter: 'lowpass' });
+      tone({ f: 140, to: 42, t: t, dur: 0.36, type: 'sawtooth', vol: 0.22 });
+      kick(t, 0.26);
+    },
+    // 신호등 삐—! (초록불)
+    trafficGo: function () {
+      var t = nowSec();
+      tone({ f: 880, to: 880, t: t, dur: 0.42, type: 'square', vol: 0.24 });
+      tone({ f: 1320, to: 1320, t: t, dur: 0.42, type: 'triangle', vol: 0.12 });
+    },
+    // 신호등 빨간불 대기 틱 (짧은 낮은 삑)
+    trafficRed: function () {
+      var t = nowSec();
+      tone({ f: 330, to: 330, t: t, dur: 0.08, type: 'square', vol: 0.12 });
+    },
+    // 사이먼 4음계 — 도(C5)·미(E5)·솔(G5)·도↑(C6)
+    simon0: function () { tone2(72, 'sine'); },
+    simon1: function () { tone2(76, 'sine'); },
+    simon2: function () { tone2(79, 'sine'); },
+    simon3: function () { tone2(84, 'sine'); },
+    // 다른 그림 찾기: 정답 카드 톡!
+    oddRight: function () {
+      var t = nowSec();
+      tone({ m: 88, t: t, dur: 0.09, type: 'triangle', vol: 0.22 });
+      tone({ m: 93, t: t + 0.06, dur: 0.16, type: 'sine', vol: 0.2 });
+    },
+    // 콤보(연타) 상승 블립
+    combo: function (opt) {
+      var t = nowSec();
+      var n = Math.min(8, (opt && opt.n) || 0);
+      var f = 660 * Math.pow(1.09, n);
+      tone({ f: f, to: f * 1.3, t: t, dur: 0.07, type: 'triangle', vol: 0.2 });
     }
   };
+  // v5.1: 사이먼 4음계 도움 함수 (midi → 주파수, 살짝 긴 여운)
+  function tone2(midi, type) {
+    if (!A.ctx) return;
+    var t = nowSec();
+    var f = 440 * Math.pow(2, (midi - 69) / 12);
+    tone({ f: f, t: t, dur: 0.42, type: type || 'sine', vol: 0.3 });
+    tone({ f: f * 2, t: t, dur: 0.22, type: 'triangle', vol: 0.08 });
+  }
 
   // ---------- 풍성한 신스 BGM (MP3 폴백 · ES5) ----------
   // 각 곡: bpm, steps(8분음표 기준), chords: 코드 진행 [[루트midi, [3음반음? ...]]...] 을 직접 패턴으로 전개

@@ -3,7 +3,7 @@
   'use strict';
   var QS = {};
 
-  QS.VERSION = 'v5';
+  QS.VERSION = 'v5.1';
   QS.TENSION_MS = 5000;   // v4: 남은 5초부터 막판 텐션(BGM 덕킹 + 똑! 딱!)
   QS.SPEED_TENSION_MS = 3000; // v4.1: 스피드 OX 막판 3초 가벼운 똑·딱
   QS.SPEED_OX_COUNT = 20;     // v4.1: 번외 모드 ⚡ 스피드 OX 20문제
@@ -68,11 +68,13 @@
   // v5: 단답형 제한시간 20초 (일반 객관식 10초 유지)
   QS.SHORT_LIMIT_MS = 20000;
 
-  // v5: 보너스 미니게임 2종 (R1 끝 야바위 컵 섞기 / R3 끝 폰 두더지 잡기)
-  QS.CUP_COUNT = 3;
+  // v5: 보너스 미니게임 (야바위 컵 섞기 / 폰 두더지 잡기)
+  QS.CUP_COUNT = 3;            // 기본 컵 수 (v5.1: 3개 → 랜덤·후반 4개 지원)
+  QS.CUP_COUNT_MAX = 4;        // v5.1: 최대 컵 4개
+  QS.CUP_LATE_PROB = 0.5;      // v5.1: 4개 컵이 나올 확률 (미니게임 슬롯이 뒤로 갈수록↑)
   QS.CUP_REVEAL_MS = 2000;     // 공 위치 보여 주는 시간
   QS.CUP_SWAP_MS = 620;        // 컵 섞기 1회 간격
-  QS.CUP_SWAPS = 7;            // 섞기 횟수
+  QS.CUP_SWAPS = 7;            // 섞기 횟수 (3개 기준 · 4개면 +1)
   QS.CUP_PICK_MS = 8000;       // 폰에서 컵 선택 시간
   QS.CUP_RESULT_MS = 4200;     // 결과 표시 후 자동 진행
   QS.CUP_BONUS = 100;          // 정답 보너스
@@ -80,6 +82,59 @@
   QS.MOLE_GRACE_MS = 1800;     // 점수 제출 대기
   QS.MOLE_RESULT_MS = 5500;    // 결과 표시 후 자동 진행
   QS.MOLE_BONUS = [150, 100, 50, 0];  // 등수별 보너스
+  QS.MOLE_SCORES = { normal: 10, golden: 20, bomb: -10 };  // v5.1: 두더지 3종 점수
+
+  // ---------------- v5.1: 미니게임 6종 풀 ----------------
+  //  보드 5라운드: R1·R2·R3 끝에 미니게임 1개씩 (매 판 로테이션) + R4 끝 하극상 룰렛
+  QS.MINIGAMES = [
+    { id: 'cup',     icon: '🥤', name: '야바위 컵 섞기',      sub: '컵 3~4개를 섞어요 · 공이 든 컵 찾기',        bonus: '+100' },
+    { id: 'mole',    icon: '🐹', name: '폰 두더지 잡기',      sub: '10초 터치! 일반 +10 · 황금 +20 · 폭탄 −10',  bonus: '150/100/50' },
+    { id: 'stop',    icon: '⏱', name: '눈치 7.00초 스톱',    sub: '정확히 7.00초에 STOP! 가까운 순서',          bonus: '150/100/50' },
+    { id: 'odd',     icon: '🎨', name: '다른 그림 1개 찾기',  sub: '미묘하게 다른 카드 1장! 4×4 → 4×4 색차 → 5×5', bonus: '150/100/50' },
+    { id: 'traffic', icon: '⚡', name: '신호등 반응속도',     sub: '빨간불 → 랜덤 2~5초 뒤 초록불! 가장 빨리',   bonus: '150/100/50' },
+    { id: 'simon',   icon: '🎵', name: '순서 기억 (사이먼)',  sub: '빛·소리(도·미·솔·도↑) 순서 따라 누르기! 3칸부터', bonus: '150/100/50' }
+  ];
+  QS.MINIGAME_IDS = ['cup', 'mole', 'stop', 'odd', 'traffic', 'simon'];
+  QS.MINIGAME_MAP = {};
+  QS.MINIGAMES.forEach(function (m) { QS.MINIGAME_MAP[m.id] = m; });
+  QS.miniInfo = function (id) { return QS.MINIGAME_MAP[id] || QS.MINIGAME_MAP.cup; };
+  QS.MINI_BONUS = [150, 100, 50, 0];
+  QS.MINI_ROT_KEY = 'qs-mini-rot-v1';
+
+  // 🎨 다른 그림 1개 찾기
+  QS.ODD_STAGES = [
+    { size: 4, mode: 'face',  label: '4×4 · 표정 차이' },
+    { size: 4, mode: 'color', label: '4×4 · 색 차이' },
+    { size: 5, mode: 'mixed', label: '5×5 · 종합' }
+  ];
+  QS.ODD_MS = 45000;          // 3단계 전체 제한시간
+  QS.ODD_GRACE_MS = 1600;     // 제출 대기
+  QS.ODD_RESULT_MS = 5600;    // 결과 표시 후 자동 진행
+  QS.ODD_BONUS = [150, 100, 50, 0];
+
+  // ⚡ 신호등 반응속도
+  QS.TRAFFIC_MIN_MS = 2000;   // 빨간불 대기 최소
+  QS.TRAFFIC_MAX_MS = 5000;   // 빨간불 대기 최대
+  QS.TRAFFIC_WAIT_MS = 5000;  // 초록불 후 입력 대기
+  QS.TRAFFIC_RESULT_MS = 5600;
+  QS.TRAFFIC_BONUS = [150, 100, 50, 0];
+
+  // 🎵 순서 기억 (사이먼) — 빨강(도) · 파랑(미) · 초록(솔) · 노랑(도↑)
+  QS.SIMON_COLORS = [
+    { id: 'r', name: '빨강', key: 'r', hz: 523.25, midi: 72, note: '도',  color: '#ef4444' },
+    { id: 'b', name: '파랑', key: 'b', hz: 659.25, midi: 76, note: '미',  color: '#3b82f6' },
+    { id: 'g', name: '초록', key: 'g', hz: 783.99, midi: 79, note: '솔',  color: '#22c55e' },
+    { id: 'y', name: '노랑', key: 'y', hz: 1046.5, midi: 84, note: '도↑', color: '#facc15' }
+  ];
+  QS.SIMON_START_LEN = 3;     // 첫 단계 3칸
+  QS.SIMON_MAX_LEN = 9;       // 최대 9칸
+  QS.SIMON_ON_MS = 440;       // 버튼 켜짐
+  QS.SIMON_OFF_MS = 200;      // 버튼 꺼짐 간격
+  QS.SIMON_LEAD_MS = 700;     // 시퀀스 시작 전 여유
+  QS.SIMON_INPUT_BASE_MS = 2500;  // 입력 시간 = 기본 + 칸수 × 700ms
+  QS.SIMON_INPUT_PER_MS = 700;
+  QS.SIMON_RESULT_MS = 5600;
+  QS.SIMON_BONUS = [150, 100, 50, 0];
 
   // v5 하극상 룰렛 8칸 (R5 직전)
   QS.ROULETTE = [
@@ -444,6 +499,75 @@
         return o;
       });
     }
+  };
+
+  // ---------------- v5.1: 다른 그림 1개 찾기 — 시드 기반 결정적 그리드 + SVG 카드 ----------------
+  QS.hashStr = function (str) {
+    var h = 2166136261, s = String(str == null ? '' : str);
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul ? Math.imul(h, 16777619) : ((h * 16777619) | 0); }
+    return h >>> 0;
+  };
+  QS.rngFrom = function (seed) {
+    var s = (seed >>> 0) || 1;
+    return function () { s = (Math.imul ? Math.imul(s, 1664525) : (s * 1664525)) + 1013904223; s = s >>> 0; return s / 4294967296; };
+  };
+  QS.ODD_PALETTE = [
+    { h: 345, s: 78, l: 58 }, { h: 26, s: 88, l: 56 }, { h: 48, s: 86, l: 54 }, { h: 118, s: 52, l: 48 },
+    { h: 190, s: 72, l: 52 }, { h: 232, s: 70, l: 60 }, { h: 276, s: 56, l: 58 }, { h: 318, s: 64, l: 56 }
+  ];
+  // stageIdx: 0 = 4×4 표정차이 / 1 = 4×4 색차이 / 2 = 5×5 종합
+  QS.buildOddGrid = function (seed, stageIdx) {
+    var st = QS.ODD_STAGES[stageIdx] || QS.ODD_STAGES[0];
+    var rnd = QS.rngFrom(seed);
+    var n = st.size * st.size;
+    var odd = Math.floor(rnd() * n);
+    var base = QS.ODD_PALETTE[Math.floor(rnd() * QS.ODD_PALETTE.length)];
+    var faceKind = Math.floor(rnd() * 4);
+    var diff = st.mode === 'face' ? 'face' : (st.mode === 'color' ? 'color' : ['face', 'color', 'rot'][Math.floor(rnd() * 3)]);
+    var dFace = (faceKind + 1 + Math.floor(rnd() * 3)) % 4;
+    var dHue = (base.h + 13 + Math.floor(rnd() * 7)) % 360;
+    var dL = Math.max(30, Math.min(74, base.l + (rnd() < 0.5 ? -8 : 8)));
+    var cards = [];
+    for (var i = 0; i < n; i++) {
+      var c = { h: base.h, s: base.s, l: base.l, face: faceKind, rot: 0 };
+      if (i === odd) {
+        if (diff === 'face') c.face = dFace;
+        else if (diff === 'color') { c.h = dHue; c.l = dL; }
+        else c.rot = 14;
+      }
+      cards.push(c);
+    }
+    return { size: st.size, mode: st.mode, diff: diff, odd: odd, cards: cards };
+  };
+  // 카드 얼굴 SVG(표정 4종) — 100×100 좌표계
+  QS.oddFaceSvg = function (face) {
+    var eyeL = '<circle cx="37" cy="47" r="6.4" fill="#2a2035"/><circle cx="39.2" cy="44.4" r="2.1" fill="#fff"/>';
+    var eyeR = '<circle cx="63" cy="47" r="6.4" fill="#2a2035"/><circle cx="65.2" cy="44.4" r="2.1" fill="#fff"/>';
+    var mouth, eyes = eyeL + eyeR;
+    if (face === 0) {
+      mouth = '<path d="M39 63 Q50 75 61 63" stroke="#2a2035" stroke-width="4.2" fill="none" stroke-linecap="round"/>';
+    } else if (face === 1) {
+      mouth = '<ellipse cx="50" cy="68" rx="6.6" ry="7.6" fill="#2a2035"/><ellipse cx="50" cy="70.6" rx="3.4" ry="3.1" fill="#ff8fa3"/>';
+    } else if (face === 2) {
+      eyes = eyeL + '<path d="M56 47 Q63 40 70 47" stroke="#2a2035" stroke-width="4.2" fill="none" stroke-linecap="round"/>';
+      mouth = '<path d="M40 64 Q50 73 60 64" stroke="#2a2035" stroke-width="4.2" fill="none" stroke-linecap="round"/>';
+    } else {
+      mouth = '<path d="M40 65 Q45 60 50 65 Q55 60 60 65" stroke="#2a2035" stroke-width="4.2" fill="none" stroke-linecap="round"/>';
+    }
+    return '<svg class="odd-face" viewBox="0 0 100 100" aria-hidden="true">' +
+      '<ellipse cx="50" cy="88" rx="27" ry="5" fill="rgba(0,0,0,.20)"/>' +
+      '<path d="M50 12 C73 12 86 31 86 52 C86 74 70 88 50 88 C30 88 14 74 14 52 C14 31 27 12 50 12 Z" fill="currentColor"/>' +
+      '<ellipse cx="36" cy="30" rx="13" ry="7" fill="rgba(255,255,255,.42)" transform="rotate(-18 36 30)"/>' +
+      '<ellipse cx="50" cy="88" rx="25" ry="4" fill="rgba(0,0,0,.10)"/>' +
+      eyes + mouth + '</svg>';
+  };
+  QS.oddCardHtml = function (c, idx, extraCls) {
+    var light = 'hsl(' + c.h + ',' + c.s + '%,' + Math.min(90, c.l + 16) + '%)';
+    var mid = 'hsl(' + c.h + ',' + c.s + '%,' + c.l + '%)';
+    var dark = 'hsl(' + c.h + ',' + c.s + '%,' + Math.max(24, c.l - 16) + '%)';
+    return '<button type="button" class="odd-card' + (extraCls ? ' ' + extraCls : '') + '" data-idx="' + idx + '" ' +
+      'style="color:' + mid + ';background:radial-gradient(circle at 32% 22%, ' + light + ' 0%, ' + mid + ' 46%, ' + dark + ' 100%);transform:rotate(' + (c.rot || 0) + 'deg)">' +
+      QS.oddFaceSvg(c.face) + '</button>';
   };
 
   window.QS = QS;

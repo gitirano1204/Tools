@@ -14,7 +14,8 @@
       loading: $('#scene-loading'), error: $('#scene-error'), lobby: $('#scene-lobby'),
       board: $('#scene-board'), question: $('#scene-question'), reveal: $('#scene-reveal'),
       stop: $('#scene-stop'), roulette: $('#scene-roulette'), final: $('#scene-final'),
-      cup: $('#scene-cup'), mole: $('#scene-mole')
+      cup: $('#scene-cup'), mole: $('#scene-mole'),
+      odd: $('#scene-odd'), traffic: $('#scene-traffic'), simon: $('#scene-simon')
     },
     errorTitle: $('#errorTitle'), errorText: $('#errorText'), errorRetry: $('#errorRetry'),
     roomCode: $('#roomCode'), roomCodeRow: $('#roomCodeRow'), joinUrl: $('#joinUrl'),
@@ -40,7 +41,15 @@
     autoNextBar: $('#autoNextBar'), autoNextHint: $('#autoNextHint'), rRanking: $('#rRanking'),
     stopClock: $('#stopClock'), stopDots: $('#stopDots'), stopResultBox: $('#stopResultBox'), stopHint: $('#stopHint'),
     cupTitle: $('#cupTitle'), cupSub: $('#cupSub'), cupTrack: $('#cupTrack'), cupResultBox: $('#cupResultBox'), cupHint: $('#cupHint'),
-    moleCount: $('#moleCount'), moleDots: $('#moleDots'), moleResultBox: $('#moleResultBox'), moleHint: $('#moleHint'),
+    cupRoundChip: $('#cupRoundChip'), cupSlots: $('#cupSlots'),
+    moleCount: $('#moleCount'), moleDots: $('#moleDots'), moleResultBox: $('#moleResultBox'), moleHint: $('#moleHint'), moleRoundChip: $('#moleRoundChip'),
+    oddRoundChip: $('#oddRoundChip'), oddStageLabel: $('#oddStageLabel'), oddTvGrid: $('#oddTvGrid'), oddDots: $('#oddDots'),
+    oddResultBox: $('#oddResultBox'), oddHint: $('#oddHint'),
+    trafficRoundChip: $('#trafficRoundChip'), trafficLight: $('#trafficLight'), tlRed: $('#tlRed'), tlGreen: $('#tlGreen'),
+    trafficStatus: $('#trafficStatus'), trafficDots: $('#trafficDots'), trafficTime: $('#trafficTime'), trafficResultBox: $('#trafficResultBox'), trafficHint: $('#trafficHint'),
+    simonRoundChip: $('#simonRoundChip'), simonPad: $('#simonPad'), simonLevel: $('#simonLevel'), simonLen: $('#simonLen'),
+    simonDots: $('#simonDots'), simonStatus: $('#simonStatus'), simonResultBox: $('#simonResultBox'), simonHint: $('#simonHint'),
+    miniPickRow: $('#miniPickRow'), miniPickNow: $('#miniPickNow'), miniTestBtn: $('#miniTestBtn'), miniTestNote: $('#miniTestNote'),
     rouletteTitle: $('#rouletteTitle'), rouletteSub: $('#rouletteSub'), rouletteGrid: $('#rouletteGrid'),
     rouletteResult: $('#rouletteResult'), rouletteHint: $('#rouletteHint'),
     pod2: $('#pod2'), pod3: $('#pod3'), champion: $('#champion'), champAv: $('#champAv'), champNick: $('#champNick'),
@@ -77,6 +86,22 @@
   var lastCupResultData = null;
   var lastMoleData = null;
   var lastMoleResultData = null;
+  var lastOddData = null;
+  var lastOddResultData = null;
+  var lastTrafficData = null;
+  var lastTrafficResultData = null;
+  var lastSimonStartData = null;
+  var lastSimonLevelData = null;
+  var lastSimonResultData = null;
+  var oddTimers = [];
+  var oddProgress = {};      // pid -> cleared (폰이 보내는 진행 상황)
+  var tvOddGrid = null;
+  var tvOddStageIdx = 0;
+  var tvOddCycleTimer = 0;
+  var trafficTimers = [];
+  var trafficRaf = 0;
+  var trafficGreenLocal = 0;
+  var simonTimers = [];
   var cupTimers = [];
   var moleTickInt = 0;
   var cupSlots = [0, 1, 2];
@@ -91,7 +116,7 @@
   window.__qsErrors = renderErrors;   // E2E: TV 렌더 예외 기록(정상 0건)
 
   // v3 모드 상태 (TV 또는 방장 폰에서 변경 → lobbyCfg 로 동기화)
-  var modeState = { mode: 'board', count: 10, customStyle: 'board', customCount: 10, cats: null };
+  var modeState = { mode: 'board', count: 10, customStyle: 'board', customCount: 10, cats: null, miniPick: null };
 
   var timerRaf = 0;
   var timerInt = 0;     // v4: TV 문제 타이머 setInterval(100ms)
@@ -333,7 +358,7 @@
     });
     currentScene = name;
     // 점수판은 게임 중 화면(보드·문제·정답·미니게임) 상단에 항상 고정
-    var inGame = (name === 'board' || name === 'question' || name === 'reveal' || name === 'stop' || name === 'roulette' || name === 'cup' || name === 'mole');
+    var inGame = (name === 'board' || name === 'question' || name === 'reveal' || name === 'stop' || name === 'roulette' || name === 'cup' || name === 'mole' || name === 'odd' || name === 'traffic' || name === 'simon');
     el.scorebar.classList.toggle('hidden', !inGame);
     fitViewport();
     if (inGame && engine) renderScorebar(engine.playerList());
@@ -742,6 +767,26 @@
         engine.submitMole(pid, msg.score);
         break;
       }
+      case 'odd': {
+        engine.submitOdd(pid, { cleared: msg.cleared, elapsedMs: msg.elapsedMs, wrongs: msg.wrongs });
+        break;
+      }
+      case 'oddProgress': {
+        if (engine.phase === 'odd' && engine.odd) {
+          oddProgress[pid] = Math.max(0, Math.min(QS.ODD_STAGES.length, Math.round(Number(msg.cleared) || 0)));
+          renderOddDots();
+        }
+        break;
+      }
+      case 'traffic': {
+        engine.submitTraffic(pid, { ms: msg.ms, falseStart: !!msg.falseStart });
+        break;
+      }
+      case 'simon': {
+        var sr = engine.submitSimon(pid, { level: msg.level, taps: msg.taps });
+        if (!sr.ok && sr.reason !== 'dup' && sr.reason !== 'stale') sendTo(pid, { t: 'simonReject', reason: sr.reason || '지금은 누를 수 없어요.' });
+        break;
+      }
       case 'rouletteSpin': {
         var rr = engine.spinRoulette(pid, false);
         if (!rr.ok) sendTo(pid, { t: 'rouletteReject', reason: rr.reason || '지금은 돌릴 수 없어요.' });
@@ -802,6 +847,12 @@
       if (engine.phase !== 'final') return;
       if (DEMO) { clearBotTimers(); botEffects.clear(); }
       engine.restart();
+    } else if (act === 'miniTest') {
+      // v5.1: 대기실에서 미니게임 바로 체험 (1판 끝나면 점수 복원 후 대기실 복귀)
+      if (engine.phase !== 'lobby') { sendTo(pid, { t: 'hostReject', reason: '대기실에서만 미니게임을 체험할 수 있어요.' }); return; }
+      var mid = (msg.id && QS.MINIGAME_IDS.indexOf(msg.id) >= 0) ? msg.id : (modeState.miniPick || null);
+      engine.startMiniTest(mid);
+      sfx('start');
     } else if (act === 'tvctl') {
       // v4: 방장 폰 리모컨 — TV BGM/효과음 토글·랭킹 모달·상태 조회
       var what = String(msg.what || '');
@@ -869,6 +920,9 @@
       var valid = c.cats.filter(function (x) { return engine.categories.indexOf(x) >= 0; });
       modeState.cats = valid.length === engine.categories.length ? null : valid;
     }
+    if (c.miniPick !== undefined) {
+      modeState.miniPick = (c.miniPick && QS.MINIGAME_IDS.indexOf(c.miniPick) >= 0) ? c.miniPick : null;
+    }
     updateModeUi();
   }
 
@@ -876,7 +930,8 @@
     return {
       mode: modeState.mode, count: modeState.count,
       customStyle: modeState.customStyle, customCount: modeState.customCount,
-      cats: modeState.cats ? modeState.cats.slice() : null
+      cats: modeState.cats ? modeState.cats.slice() : null,
+      miniPick: modeState.miniPick || null
     };
   }
 
@@ -890,6 +945,8 @@
       t: 'lobbyCfg', cfg: cfgWire(), hostPid: engine.hostPid,
       categories: engine.categories.slice(), counts: counts,
       presets: QS.PRESETS,
+      minigames: QS.MINIGAMES,
+      miniPlan: engine.miniPlan ? engine.miniPlan.slice() : [],
       customQCount: (QS.CustomQ.load() || []).length,
       customCat: QS.CUSTOMQ_CAT,
       players: engine.playerList()
@@ -918,7 +975,7 @@
   function startGameFromState() {
     if (bgmGameStarted) bgmGameNo = (bgmGameNo + 1) % BGM_PROFILES.length;
     bgmGameStarted = true;
-    var opts = { cats: null, count: modeState.count, mode: modeState.mode };
+    var opts = { cats: null, count: modeState.count, mode: modeState.mode, miniPick: modeState.miniPick || null };
     if (modeState.mode === 'speedox') {
       opts.mode = 'speedox';
       var extraOx = QS.CustomQ.toEngine(QS.CustomQ.load());
@@ -1011,6 +1068,40 @@
     }
     if (engine.phase === 'moleResult' && lastMoleResultData) {
       sendTo(pid, lastMoleResultData);
+      return;
+    }
+    if (engine.phase === 'odd' && lastOddData) {
+      var od = {};
+      for (var ok in lastOddData) if (Object.prototype.hasOwnProperty.call(lastOddData, ok)) od[ok] = lastOddData[ok];
+      var orem = Math.max(0, lastOddData._endAt - Date.now());
+      od.ms = orem; od.remainingMs = orem;
+      delete od._endAt;
+      sendTo(pid, od);
+      return;
+    }
+    if (engine.phase === 'oddResult' && lastOddResultData) {
+      sendTo(pid, lastOddResultData);
+      return;
+    }
+    if (engine.phase === 'traffic' && lastTrafficData) {
+      var td = {};
+      for (var tk in lastTrafficData) if (Object.prototype.hasOwnProperty.call(lastTrafficData, tk)) td[tk] = lastTrafficData[tk];
+      td.delayMs = Math.max(0, lastTrafficData._greenAt - Date.now());
+      delete td._greenAt;
+      sendTo(pid, td);
+      return;
+    }
+    if (engine.phase === 'trafficResult' && lastTrafficResultData) {
+      sendTo(pid, lastTrafficResultData);
+      return;
+    }
+    if (engine.phase === 'simon' && lastSimonStartData) {
+      sendTo(pid, lastSimonStartData);
+      if (lastSimonLevelData) sendTo(pid, lastSimonLevelData);
+      return;
+    }
+    if (engine.phase === 'simonResult' && lastSimonResultData) {
+      sendTo(pid, lastSimonResultData);
       return;
     }
     if (engine.phase === 'stop' && lastStopData) {
@@ -1240,7 +1331,9 @@
         currentQuestion = null; revealData = null; lastBoardData = null; lastStopData = null; lastRouletteData = null;
         lastStopResultData = null; lastRouletteResultData = null;
         lastCupData = null; lastCupPickData = null; lastCupResultData = null; lastMoleData = null; lastMoleResultData = null;
-        clearCupTimers(); stopMoleClock();
+        lastOddData = null; lastOddResultData = null; lastTrafficData = null; lastTrafficResultData = null;
+        lastSimonStartData = null; lastSimonLevelData = null; lastSimonResultData = null;
+        clearCupTimers(); stopMoleClock(); clearOddTimers(); clearTrafficTimers(); clearSimonTimers();
         beginState('lobby', 'LOBBY');
         showScene('lobby');
         renderLobby(data.players || engine.playerList());
@@ -1301,6 +1394,52 @@
 
       case 'moleResult':
         handleMoleResult(data);
+        break;
+
+      case 'oddStart':
+        handleOddStart(data);
+        break;
+
+      case 'oddAnswered':
+        broadcast({ t: 'oddAnswered', count: data.count, total: data.total });
+        renderOddDots();
+        break;
+
+      case 'oddResult':
+        handleOddResult(data);
+        break;
+
+      case 'trafficStart':
+        handleTrafficStart(data);
+        break;
+
+      case 'trafficAnswered':
+        broadcast({ t: 'trafficAnswered', count: data.count, total: data.total });
+        renderTrafficDots();
+        break;
+
+      case 'trafficResult':
+        handleTrafficResult(data);
+        break;
+
+      case 'simonStart':
+        handleSimonStart(data);
+        break;
+
+      case 'simonLevel':
+        handleSimonLevel(data);
+        break;
+
+      case 'simonInput':
+        handleSimonInput(data);
+        break;
+
+      case 'simonAnswered':
+        broadcast({ t: 'simonAnswered', count: data.count, total: data.total, pid: data.pid, ok: !!data.ok, level: data.level });
+        break;
+
+      case 'simonResult':
+        handleSimonResult(data);
         break;
 
       case 'roulette':
@@ -1505,18 +1644,91 @@
     tick();
   }
 
-  // ---------- v5: 야바위 컵 섞기 (R1 끝) ----------
+  // ---------- v5.1: 야바위 컵 섞기 (우드 테이블 · 입체 마술 컵 · 황금 별 공 · 호 궤적 스왑) ----------
+  var MG_ASSET = 'assets/minigames/';
   function clearCupTimers() {
     for (var i = 0; i < cupTimers.length; i++) clearTimeout(cupTimers[i]);
     cupTimers = [];
   }
+  function capItems() { return el.cupTrack ? el.cupTrack.querySelectorAll('.cup-item') : []; }
+  function cupSlotLeft(slot, n) { return (slot * 100 / n) + '%'; }
   function positionCups() {
-    var items = el.cupTrack ? el.cupTrack.querySelectorAll('.cup-item') : [];
+    var items = capItems();
+    var n = cupSlots.length;
     for (var i = 0; i < items.length; i++) {
       var cid = Number(items[i].getAttribute('data-cup'));
-      var slot = cupSlots[cid];
-      items[i].style.left = (slot * 33.333 + 1.666) + '%';
+      items[i].style.left = cupSlotLeft(cupSlots[cid], n);
+      items[i].style.width = (100 / n) + '%';
     }
+    var ball = document.getElementById('cupBall');
+    if (ball) ball.style.width = (100 / n) + '%';
+  }
+  function placeCupBall(slot) {
+    var ball = document.getElementById('cupBall');
+    if (!ball) return;
+    var n = cupSlots.length;
+    ball.style.left = cupSlotLeft(slot, n);
+    ball.style.width = (100 / n) + '%';
+  }
+  function spawnCupSparkles() {
+    var ballEl = document.getElementById('cupBall');
+    if (!ballEl) return;
+    for (var i = 0; i < 16; i++) {
+      (function () {
+        var s = document.createElement('i');
+        s.className = 'cup-spark';
+        var ang = Math.random() * Math.PI * 2, dist = 38 + Math.random() * 96;
+        s.style.setProperty('--tx', Math.round(Math.cos(ang) * dist) + 'px');
+        s.style.setProperty('--ty', Math.round(Math.sin(ang) * dist - 18) + 'px');
+        s.style.animationDelay = (Math.random() * 0.14) + 's';
+        ballEl.appendChild(s);
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1500);
+      })();
+    }
+  }
+  // 컵 스왑: a,b 는 '자리(슬롯)' 번호. 그 자리에 있는 두 컵이 호(arc)를 그리며 앞뒤 z-index 를 교차한다.
+  function cupAtSlot(slot) {
+    for (var c = 0; c < cupSlots.length; c++) if (cupSlots[c] === slot) return c;
+    return -1;
+  }
+  function animateCupSwap(slotA, slotB, swapMs) {
+    var items = capItems(), n = cupSlots.length;
+    var ca = cupAtSlot(slotA), cb = cupAtSlot(slotB);
+    if (ca < 0 || cb < 0) return;
+    var trackW = el.cupTrack ? el.cupTrack.clientWidth : 0;
+    var cellW = trackW / n;
+    var dur = Math.max(220, swapMs * 0.84);
+    var arcH = Math.max(54, Math.min(150, trackW * 0.13));
+    var over = (Math.random() < 0.5) ? ca : cb;
+    cupSlots[ca] = slotB; cupSlots[cb] = slotA;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i], cid = Number(it.getAttribute('data-cup'));
+      if (cid !== ca && cid !== cb) continue;
+      var from = (cid === ca) ? slotA : slotB, to = (cid === ca) ? slotB : slotA;
+      var dx = (from - to) * cellW;
+      it.style.left = cupSlotLeft(to, n);
+      var isOver = (cid === over);
+      it.style.zIndex = isOver ? '6' : '3';
+      var arc = isOver ? arcH : -arcH * 0.30;
+      var tilt = isOver ? (dx > 0 ? 9 : -9) : (dx > 0 ? -5 : 5);
+      if (it.animate) {
+        try {
+          it.animate([
+            { transform: 'translate3d(' + dx + 'px,0,0) rotate(0deg)' },
+            { transform: 'translate3d(' + (dx * 0.5) + 'px,' + (-arc) + 'px,0) rotate(' + tilt + 'deg)', offset: 0.5 },
+            { transform: 'translate3d(0,0,0) rotate(0deg)' }
+          ], { duration: dur, easing: 'cubic-bezier(.42,.02,.58,.98)', fill: 'none' });
+        } catch (e) {}
+      }
+    }
+    cupTimers.push(setTimeout(function () {
+      var its = capItems();
+      for (var k = 0; k < its.length; k++) if (its[k].style.zIndex !== '5') its[k].style.zIndex = '2';
+    }, dur + 40));
+  }
+  function miniChipText(prefix, p) {
+    if (p && p.test) return prefix + ' 대기실 체험';
+    return prefix + ' R' + ((p && p.round) || 1) + ' 보너스 미니게임';
   }
   function handleCupStart(p) {
     lastCupData = p; lastCupPickData = null; lastCupResultData = null;
@@ -1524,38 +1736,48 @@
     beginState('cup', 'R1-CUP');
     try {
       showScene('cup');
+      el.cupRoundChip.textContent = miniChipText('🥤', p);
       el.cupTitle.textContent = '공은 어느 컵에 있을까요?';
-      el.cupSub.innerHTML = '공 위치를 잘 보고, 섞인 뒤 폰에서 <b>1 · 2 · 3</b>을 고르세요! 정답 <b>+' + (QS.CUP_BONUS || 100) + '점</b>';
+      var n = p.cups || 3;
+      el.cupSub.innerHTML = '공 위치를 잘 보고, 섞인 뒤 폰에서 <b>1 ~ ' + n + '</b> 중 하나를 고르세요! 정답 <b>+' + (QS.CUP_BONUS || 100) + '점</b>';
       el.cupResultBox.classList.add('hidden');
       el.cupResultBox.innerHTML = '';
       el.cupHint.textContent = '공이 든 컵을 잘 기억하세요…';
-      var n = p.cups || 3;
       el.cupTrack.innerHTML = '';
+      el.cupTrack.className = 'cup-track n' + n;
+      el.cupSlots.innerHTML = '';
+      for (var s = 0; s < n; s++) el.cupSlots.innerHTML += '<span>' + (s + 1) + '</span>';
+      cupSlots = [];
+      for (var k = 0; k < n; k++) cupSlots.push(k);
       for (var i = 0; i < n; i++) {
         var d = document.createElement('div');
         d.className = 'cup-item';
         d.setAttribute('data-cup', String(i));
-        d.innerHTML = '<div class="cup-ball"></div><div class="cup-shape"></div>';
+        d.innerHTML = '<div class="cup-shadow"></div><img class="cup-img" src="' + MG_ASSET + 'cup.png" alt="" draggable="false">';
         el.cupTrack.appendChild(d);
       }
-      cupSlots = [];
-      for (var k = 0; k < n; k++) cupSlots.push(k);
+      var ballEl = document.createElement('div');
+      ballEl.className = 'cup-ball';
+      ballEl.id = 'cupBall';
+      ballEl.innerHTML = '<img class="cup-ball-img" src="' + MG_ASSET + 'ball.png" alt="" draggable="false">';
+      el.cupTrack.appendChild(ballEl);
       positionCups();
-      var items = el.cupTrack.querySelectorAll('.cup-item');
-      if (items[p.ballStart]) items[p.ballStart].classList.add('show-ball');
+      var items = capItems();
+      var ballCup = items[p.ballStart];
+      if (ballCup) ballCup.classList.add('lift', 'show-ball');
+      placeCupBall(p.ballStart);
+      ballEl.classList.add('show');
+      cupTimers.push(setTimeout(function () { spawnCupSparkles(); }, 120));
       var revealMs = p.revealMs || QS.CUP_REVEAL_MS, swapMs = p.swapMs || QS.CUP_SWAP_MS;
       cupTimers.push(setTimeout(function () {
-        var its = el.cupTrack.querySelectorAll('.cup-item');
-        for (var q = 0; q < its.length; q++) its[q].classList.remove('show-ball');
+        var its = capItems();
+        for (var q = 0; q < its.length; q++) its[q].classList.remove('lift', 'show-ball');
+        ballEl.classList.remove('show');
         el.cupHint.textContent = '컵이 섞이고 있어요! 잘 따라오세요…';
       }, revealMs));
       (p.swaps || []).forEach(function (sw, idx) {
         cupTimers.push(setTimeout(function () {
-          var a = sw[0], b = sw[1], ca = -1, cb = -1;
-          for (var c = 0; c < cupSlots.length; c++) {
-            if (cupSlots[c] === a) ca = c; else if (cupSlots[c] === b) cb = c;
-          }
-          if (ca >= 0 && cb >= 0) { cupSlots[ca] = b; cupSlots[cb] = a; positionCups(); }
+          animateCupSwap(sw[0], sw[1], swapMs);
           sfx('select');
         }, revealMs + 380 + idx * swapMs));
       });
@@ -1568,8 +1790,10 @@
     lastCupPickData = p;
     broadcast(p);
     try {
-      el.cupHint.textContent = '폰에서 1 · 2 · 3 중 공이 든 컵을 고르세요! (' + Math.round((p.pickMs || QS.CUP_PICK_MS) / 1000) + '초)';
-      el.cupSub.innerHTML = '공이 들어 있는 컵의 번호를 <b>폰에서</b> 고르세요!';
+      el.cupRoundChip.textContent = miniChipText('🥤', p);
+      el.cupHint.textContent = '폰에서 1 ~ ' + (p.cups || 3) + ' 중 공이 든 컵을 고르세요! (' + Math.round((p.pickMs || QS.CUP_PICK_MS) / 1000) + '초)';
+      el.cupSub.innerHTML = '공이 들어 있는 컵의 <b>번호</b>를 폰에서 고르세요!';
+      stopAllCupLift();
     } catch (err) { reportRenderError('cupPick', err); }
     sfx('pick');
     if (DEMO && engine.cup) {
@@ -1587,15 +1811,22 @@
       });
     }
   }
+  function stopAllCupLift() {
+    var its = capItems();
+    for (var i = 0; i < its.length; i++) its[i].classList.remove('lift', 'show-ball');
+  }
   function handleCupResult(d) {
     lastCupResultData = d;
     broadcast(d);
     try {
-      var items = el.cupTrack.querySelectorAll('.cup-item');
-      for (var i = 0; i < items.length; i++) items[i].classList.remove('show-ball');
-      var ballCup = -1;
-      for (var c = 0; c < cupSlots.length; c++) if (cupSlots[c] === d.answer) ballCup = c;
-      if (ballCup >= 0 && items[ballCup]) items[ballCup].classList.add('show-ball');
+      stopAllCupLift();
+      var ballCupId = cupAtSlot(d.answer);
+      var ballCup = ballCupId >= 0 ? capItems()[ballCupId] : null;
+      var ballEl = document.getElementById('cupBall');
+      placeCupBall(d.answer);
+      if (ballEl) ballEl.classList.add('show');
+      if (ballCup) ballCup.classList.add('lift', 'show-ball');
+      spawnCupSparkles();
       el.cupHint.textContent = '정답은 ' + (d.answer + 1) + '번 컵!';
       var chips = (d.results || []).map(function (r) {
         var cls = r.correct ? ' correct' : (r.pick == null ? ' none' : ' wrong');
@@ -1614,7 +1845,7 @@
   }
   function afterCupInHost() { clearCupTimers(); }
 
-  // ---------- v5: 폰 10초 두더지 잡기 (R3 끝) ----------
+  // ---------- v5.1: 폰 두더지 잡기 TV 화면 (3종 캐릭터 · 10초 · 실시간 제출 상태) ----------
   function stopMoleClock() {
     if (moleTickInt) { clearInterval(moleTickInt); moleTickInt = 0; }
   }
@@ -1630,6 +1861,7 @@
     beginState('mole', 'R3-MOLE');
     try {
       showScene('mole');
+      el.moleRoundChip.textContent = miniChipText('🐹', p);
       el.moleResultBox.classList.add('hidden');
       el.moleResultBox.innerHTML = '';
       el.moleHint.textContent = '각자 폰 화면에서 두더지를 잡는 중…';
@@ -1663,6 +1895,7 @@
     stopMoleClock();
     try {
       el.moleHint.textContent = '결과 발표!';
+      el.moleCount.textContent = '0';
       var rows = (d.results || []).map(function (r) {
         var medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : (r.rank + '등');
         return '<div class="mole-res-row' + (r.bonus > 0 ? ' on' : '') + '">' +
@@ -1672,9 +1905,354 @@
           '<span class="mrr-score">' + (r.submitted ? (r.score + '점') : '미제출') + '</span>' +
           '<b class="mrr-bonus">' + (r.bonus > 0 ? ('+' + QS.fmt(r.bonus)) : '0') + '</b></div>';
       }).join('');
-      el.moleResultBox.innerHTML = '<div class="mini-res-title">🐹 폰 두더지 잡기 결과</div><div class="mole-res-list">' + rows + '</div>';
+      el.moleResultBox.innerHTML = '<div class="mini-res-title">🐹 폰 두더지 잡기 결과 <small>일반 +10 · 황금 +20 · 폭탄 −10</small></div><div class="mole-res-list">' + rows + '</div>';
       el.moleResultBox.classList.remove('hidden');
     } catch (err) { reportRenderError('moleResult', err); }
+    broadcast(d);
+    sfx('bonus');
+    renderScorebar(engine.playerList());
+  }
+
+  // ---------- v5.1: 🎨 다른 그림 1개 찾기 (TV 안내판: 독립 그리드 + 참가자 진행) ----------
+  function clearOddTimers() {
+    for (var i = 0; i < oddTimers.length; i++) clearTimeout(oddTimers[i]);
+    oddTimers = [];
+    if (tvOddCycleTimer) { clearTimeout(tvOddCycleTimer); tvOddCycleTimer = 0; }
+  }
+  function tvOddRender(stageIdx) {
+    var st = QS.ODD_STAGES[stageIdx] || QS.ODD_STAGES[0];
+    tvOddStageIdx = stageIdx;
+    tvOddGrid = QS.buildOddGrid(QS.hashStr('tv-' + tvOddStageIdx + '-' + Math.floor(Math.random() * 1e9)), stageIdx);
+    el.oddStageLabel.textContent = (stageIdx + 1) + '단계 · ' + st.size + '×' + st.size + ' · ' + (st.mode === 'face' ? '표정 차이' : (st.mode === 'color' ? '색 차이' : '종합'));
+    var html = '';
+    for (var i = 0; i < tvOddGrid.cards.length; i++) {
+      var c = tvOddGrid.cards[i];
+      var light = 'hsl(' + c.h + ',' + c.s + '%,' + Math.min(90, c.l + 16) + '%)';
+      var mid = 'hsl(' + c.h + ',' + c.s + '%,' + c.l + '%)';
+      var dark = 'hsl(' + c.h + ',' + c.s + '%,' + Math.max(24, c.l - 16) + '%)';
+      html += '<div class="odd-card tv' + '" data-idx="' + i + '" ' +
+        'style="color:' + mid + ';background:radial-gradient(circle at 32% 22%, ' + light + ' 0%, ' + mid + ' 46%, ' + dark + ' 100%);transform:rotate(' + (c.rot || 0) + 'deg)">' +
+        QS.oddFaceSvg(c.face) + '</div>';
+    }
+    el.oddTvGrid.className = 'odd-grid size-' + tvOddGrid.size;
+    el.oddTvGrid.innerHTML = html;
+  }
+  function handleOddStart(p) {
+    lastOddData = p; lastOddResultData = null;
+    lastOddData._endAt = Date.now() + (p.ms || QS.ODD_MS);
+    oddProgress = {};
+    clearOddTimers(); clearCupTimers(); stopMoleClock();
+    beginState('odd', 'ODD');
+    try {
+      showScene('odd');
+      el.oddRoundChip.textContent = miniChipText('🎨', p);
+      el.scenes.odd.classList.remove('has-result');
+      el.oddResultBox.classList.add('hidden');
+      el.oddResultBox.innerHTML = '';
+      el.oddHint.textContent = 'TV 카드 판도 따로 있어요 — 같이 찾아보세요!';
+      tvOddRender(0);
+      renderOddDots();
+      startOddEndClock();
+      var cycle = function () {
+        if (!engine || engine.phase !== 'odd') return;
+        tvOddRender((tvOddStageIdx + 1) % QS.ODD_STAGES.length);
+        tvOddCycleTimer = setTimeout(cycle, 6500);
+      };
+      tvOddCycleTimer = setTimeout(cycle, 6500);
+    } catch (err) { reportRenderError('oddStart', err); }
+    broadcast(p);
+    sfx('start');
+    bgmFor('question', 2);
+    if (DEMO) {
+      demoBots.forEach(function (b) {
+        if (!engine.getPlayer(b.pid) || !engine.getPlayer(b.pid).connected) return;
+        var t = setTimeout(function () {
+          if (engine.phase !== 'odd') return;
+          var cl = Math.random() < (b.acc || 0.6) ? 3 : 2;
+          engine.submitOdd(b.pid, { cleared: cl, elapsedMs: 9000 + Math.round(Math.random() * 18000), wrongs: Math.floor(Math.random() * 3) });
+        }, 9000 + Math.random() * 14000);
+        botTimers.push(t);
+      });
+    }
+  }
+  function startOddEndClock() {
+    if (!el.oddHint) return;
+    var tick = function () {
+      if (!engine || engine.phase !== 'odd' || !lastOddData) return;
+      var rem = Math.max(0, lastOddData._endAt - Date.now());
+      el.oddHint.textContent = '⏱ 남은 시간 ' + Math.ceil(rem / 1000) + '초 · 폰에서 다른 카드 1장을 찾아 탭!';
+      if (rem > 0) oddTimers.push(setTimeout(tick, 250));
+    };
+    tick();
+  }
+  function renderOddDots() {
+    if (!el.oddDots || !engine) return;
+    var list = engine.activePlayers();
+    el.oddDots.innerHTML = list.map(function (p) {
+      var cl = oddProgress[p.pid] || 0;
+      var pips = '';
+      for (var i = 0; i < QS.ODD_STAGES.length; i++) pips += '<i class="' + (i < cl ? 'on' : '') + '"></i>';
+      var done = engine.odd && engine.odd.results && engine.odd.results[p.pid];
+      return '<div class="odd-dot' + (done ? ' done' : '') + '">' +
+        '<span class="odd-dot-av">' + QS.avatarHtml(p.avatar) + '</span>' +
+        '<span class="odd-dot-nick">' + QS.esc(p.nick) + '</span>' +
+        '<span class="odd-dot-pips">' + pips + '</span>' +
+        '<b class="odd-dot-tag">' + (done ? ('제출 ' + (done.cleared || 0) + '/3') : (cl + '/3')) + '</b></div>';
+    }).join('');
+  }
+  function handleOddResult(d) {
+    lastOddResultData = d;
+    clearOddTimers();
+    try {
+      el.oddHint.textContent = '결과 발표!';
+      var cards = el.oddTvGrid.querySelectorAll('.odd-card');
+      for (var i = 0; i < cards.length; i++) cards[i].classList.remove('odd-reveal');
+      if (tvOddGrid && cards[tvOddGrid.odd]) cards[tvOddGrid.odd].classList.add('odd-reveal');
+      var rows = (d.results || []).map(function (r) {
+        var medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : (r.rank + '등');
+        var stTxt = r.cleared >= 3 ? '3/3 완주' : (r.cleared + '/3단계');
+        var tTxt = r.elapsedMs == null ? '-' : (r.elapsedMs / 1000).toFixed(1) + '초';
+        return '<div class="mini-res-row' + (r.bonus > 0 ? ' on' : '') + '">' +
+          '<span class="mrr-rank">' + medal + '</span>' +
+          '<span class="mrr-av">' + QS.avatarHtml(r.avatar) + '</span>' +
+          '<span class="mrr-nick">' + QS.esc(r.nick) + '</span>' +
+          '<span class="mrr-mid">' + stTxt + (r.wrongs ? ' · 오탭 ' + r.wrongs : '') + '</span>' +
+          '<span class="mrr-score">' + tTxt + '</span>' +
+          '<b class="mrr-bonus">' + (r.bonus > 0 ? ('+' + QS.fmt(r.bonus)) : '0') + '</b></div>';
+      }).join('');
+      el.oddResultBox.innerHTML = '<div class="mini-res-title">🎨 다른 그림 1개 찾기 결과 <small>단계 완주 우선 · 같은 단계면 빨리!</small></div><div class="mini-res-list">' + rows + '</div>';
+      el.oddResultBox.classList.remove('hidden');
+      el.scenes.odd.classList.add('has-result');
+    } catch (err) { reportRenderError('oddResult', err); }
+    broadcast(d);
+    sfx('bonus');
+    renderScorebar(engine.playerList());
+  }
+
+  // ---------- v5.1: ⚡ 신호등 반응속도 (TV 대형 신호등 · 0.001초 표시) ----------
+  function clearTrafficTimers() {
+    for (var i = 0; i < trafficTimers.length; i++) clearTimeout(trafficTimers[i]);
+    trafficTimers = [];
+    if (trafficRaf) { cancelAnimationFrame(trafficRaf); trafficRaf = 0; }
+  }
+  function setTrafficLights(state) {
+    if (!el.trafficLight) return;
+    el.trafficLight.classList.toggle('go', state === 'go');
+    el.trafficLight.classList.toggle('red', state !== 'go');
+  }
+  function renderTrafficDots() {
+    if (!el.trafficDots || !engine) return;
+    var list = engine.activePlayers();
+    var res = (engine.traffic && engine.traffic.results) || {};
+    el.trafficDots.innerHTML = list.map(function (p) {
+      var r = res[p.pid];
+      var cls = r ? (r.falseStart ? ' bad' : ' done') : '';
+      return '<div class="traffic-dot' + cls + '"><span class="traffic-dot-av">' + QS.avatarHtml(p.avatar) + '</span>' +
+        '<span class="traffic-dot-nick">' + QS.esc(p.nick) + '</span></div>';
+    }).join('');
+  }
+  function handleTrafficStart(p) {
+    lastTrafficData = p; lastTrafficResultData = null;
+    lastTrafficData._greenAt = Date.now() + (p.delayMs || 0);
+    clearTrafficTimers(); clearCupTimers(); clearOddTimers();
+    beginState('traffic', 'TRAFFIC');
+    try {
+      showScene('traffic');
+      el.trafficRoundChip.textContent = miniChipText('⚡', p);
+      el.scenes.traffic.classList.remove('has-result');
+      el.trafficResultBox.classList.add('hidden');
+      el.trafficResultBox.innerHTML = '';
+      setTrafficLights('red');
+      el.trafficStatus.textContent = '🔴 빨간불… 아직 누르면 안 돼요!';
+      el.trafficTime.textContent = '0.000초';
+      el.trafficHint.textContent = '빨간불 대기 중… 랜덤 2~5초 뒤 초록불이 켜져요!';
+      renderTrafficDots();
+      trafficGreenLocal = 0;
+      trafficTimers.push(setTimeout(function () {
+        if (!engine || engine.phase !== 'traffic') return;
+        setTrafficLights('go');
+        el.trafficStatus.textContent = '🟢 초록불!! 지금 누르세요!';
+        el.trafficHint.textContent = '🟢 초록불! 폰에서 가장 빨리 누르세요!';
+        sfx('trafficGo');
+        trafficGreenLocal = performance.now();
+        var tick = function () {
+          if (!engine || (engine.phase !== 'traffic' && engine.phase !== 'trafficResult')) { trafficRaf = 0; return; }
+          var ms = performance.now() - trafficGreenLocal;
+          el.trafficTime.textContent = (Math.min(ms, 9999) / 1000).toFixed(3) + '초';
+          if (engine.phase === 'traffic') trafficRaf = requestAnimationFrame(tick); else trafficRaf = 0;
+        };
+        tick();
+      }, p.delayMs || 0));
+    } catch (err) { reportRenderError('trafficStart', err); }
+    broadcast(p);
+    sfx('select');
+    bgmFor('question', 2);
+    if (DEMO) {
+      demoBots.forEach(function (b) {
+        if (!engine.getPlayer(b.pid) || !engine.getPlayer(b.pid).connected) return;
+        var t = setTimeout(function () {
+          if (engine.phase !== 'traffic') return;
+          var fs = Math.random() < 0.12;
+          var ms = 180 + Math.round(Math.random() * (b.acc > 0.5 ? 160 : 420));
+          engine.submitTraffic(b.pid, fs ? { falseStart: true } : { ms: ms });
+        }, (p.delayMs || 0) + 150 + Math.random() * 400);
+        botTimers.push(t);
+      });
+    }
+  }
+  function handleTrafficResult(d) {
+    lastTrafficResultData = d;
+    clearTrafficTimers();
+    try {
+      el.trafficHint.textContent = '기록 발표! · 부정출발은 0점';
+      var rows = (d.results || []).map(function (r) {
+        var medal = r.valid ? (r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : (r.rank + '등')) : (r.falseStart ? '🚫' : '—');
+        var tTxt = r.valid ? ((r.ms / 1000).toFixed(3) + '초') : (r.falseStart ? '부정출발' : '미응답');
+        var cls = 'mini-res-row' + (r.bonus > 0 ? ' on' : '') + (r.falseStart ? ' bad' : '');
+        return '<div class="' + cls + '">' +
+          '<span class="mrr-rank">' + medal + '</span>' +
+          '<span class="mrr-av">' + QS.avatarHtml(r.avatar) + '</span>' +
+          '<span class="mrr-nick">' + QS.esc(r.nick) + '</span>' +
+          '<span class="mrr-mid">' + tTxt + '</span>' +
+          '<b class="mrr-bonus">' + (r.bonus > 0 ? ('+' + QS.fmt(r.bonus)) : '0') + '</b></div>';
+      }).join('');
+      el.trafficResultBox.innerHTML = '<div class="mini-res-title">⚡ 신호등 반응속도 결과 <small>0.001초 단위 · 부정출발 0점</small></div><div class="mini-res-list">' + rows + '</div>';
+      el.trafficResultBox.classList.remove('hidden');
+      el.trafficStatus.textContent = '🏁 결과 발표!';
+      el.trafficTime.textContent = '🏁';
+      el.scenes.traffic.classList.add('has-result');
+      renderTrafficDots();
+    } catch (err) { reportRenderError('trafficResult', err); }
+    broadcast(d);
+    sfx('bonus');
+    renderScorebar(engine.playerList());
+  }
+
+  // ---------- v5.1: 🎵 순서 기억 (사이먼) TV — 4색 아케이드 버튼 + 도·미·솔·도↑ 음정 ----------
+  function clearSimonTimers() {
+    for (var i = 0; i < simonTimers.length; i++) clearTimeout(simonTimers[i]);
+    simonTimers = [];
+    if (el.simonPad) {
+      var bs = el.simonPad.querySelectorAll('.smpad');
+      for (var k = 0; k < bs.length; k++) bs[k].classList.remove('lit', 'down');
+    }
+  }
+  function setSimonLit(c, on) {
+    if (!el.simonPad) return;
+    var b = el.simonPad.querySelector('.smpad[data-c="' + c + '"]');
+    if (b) b.classList.toggle('lit', !!on);
+  }
+  function handleSimonStart(p) {
+    lastSimonStartData = p; lastSimonLevelData = null; lastSimonResultData = null;
+    clearSimonTimers(); clearCupTimers(); clearOddTimers(); clearTrafficTimers();
+    beginState('simon', 'SIMON');
+    try {
+      showScene('simon');
+      el.simonRoundChip.textContent = miniChipText('🎵', p);
+      el.scenes.simon.classList.remove('has-result');
+      el.simonResultBox.classList.add('hidden');
+      el.simonResultBox.innerHTML = '';
+      el.simonLevel.textContent = '-';
+      el.simonLen.textContent = '준비…';
+      el.simonDots.innerHTML = '';
+      el.simonStatus.textContent = '곧 시작합니다!';
+      el.simonHint.textContent = '4색 버튼이 빛과 소리로 순서를 알려줘요!';
+    } catch (err) { reportRenderError('simonStart', err); }
+    broadcast(p);
+    sfx('start');
+    bgmFor('question', 1);
+  }
+  function renderSimonAlive(p) {
+    if (!el.simonDots || !engine) return;
+    var alive = {};
+    (p.alive || []).forEach(function (pid) { alive[pid] = true; });
+    el.simonDots.innerHTML = engine.activePlayers().map(function (pl) {
+      var on = !!alive[pl.pid];
+      return '<span class="simon-alive' + (on ? ' on' : ' out') + '">' +
+        '<span class="simon-alive-av">' + QS.avatarHtml(pl.avatar) + '</span>' +
+        '<span class="simon-alive-nick">' + QS.esc(pl.nick) + '</span>' +
+        '<b>' + (on ? '생존' : '탈락') + '</b></span>';
+    }).join('');
+  }
+  function handleSimonLevel(p) {
+    lastSimonLevelData = p;
+    clearSimonTimers();
+    try {
+      el.simonLevel.textContent = String(p.level);
+      el.simonLen.textContent = p.len + '칸';
+      el.simonStatus.textContent = '👀 잘 보고 기억하세요!';
+      el.simonHint.textContent = '레벨 ' + p.level + ' · ' + p.len + '칸 · ' + QS.SIMON_COLORS.map(function (c) { return c.name + '(' + c.note + ')'; }).join(' · ');
+      renderSimonAlive(p);
+      var seq = p.seq || [];
+      var lead = p.leadMs || QS.SIMON_LEAD_MS, onMs = p.onMs || QS.SIMON_ON_MS, offMs = p.offMs || QS.SIMON_OFF_MS;
+      seq.forEach(function (c, i) {
+        var at = lead + i * (onMs + offMs);
+        simonTimers.push(setTimeout(function () {
+          if (!engine || engine.phase !== 'simon') return;
+          setSimonLit(c, true);
+          sfx('simon' + c);
+        }, at));
+        simonTimers.push(setTimeout(function () { setSimonLit(c, false); }, at + onMs));
+      });
+      simonTimers.push(setTimeout(function () {
+        if (!engine || engine.phase !== 'simon') return;
+        el.simonStatus.textContent = '👆 폰에서 따라 누르세요!';
+      }, p.showMs || 0));
+      if (DEMO) {
+        // 데모 봇: 생존한 봇이 확률적으로 정답/오답 제출
+        demoBots.forEach(function (b) {
+          if (!engine.getPlayer(b.pid) || !engine.getPlayer(b.pid).connected) return;
+          if ((p.alive || []).indexOf(b.pid) < 0) return;
+          var t = setTimeout(function () {
+            if (engine.phase !== 'simon' || !engine.simon || engine.simon.level !== p.level) return;
+            var ok = Math.random() < Math.max(0.35, Math.min(0.95, (b.acc || 0.6) + 0.15 - p.level * 0.08));
+            var taps = seq.slice();
+            if (!ok) taps[Math.min(taps.length - 1, Math.floor(Math.random() * taps.length))] = (taps[Math.floor(Math.random() * taps.length)] + 1) % 4;
+            engine.submitSimon(b.pid, { level: p.level, taps: taps });
+          }, (p.showMs || 0) + 350 + Math.random() * 900);
+          botTimers.push(t);
+        });
+      }
+    } catch (err) { reportRenderError('simonLevel', err); }
+    broadcast(p);
+  }
+  function handleSimonInput(p) {
+    if (!engine || engine.phase !== 'simon') return;
+    try {
+      el.simonStatus.textContent = '👆 폰에서 따라 누르세요!';
+      var tick = function () {
+        if (!engine || engine.phase !== 'simon') return;
+        if (lastSimonLevelData && engine.simon && engine.simon.level === p.level && lastSimonLevelData.deadline) {
+          var rem = Math.max(0, lastSimonLevelData.deadline - Date.now());
+          el.simonHint.textContent = '⏱ 입력 남은 시간 ' + (rem / 1000).toFixed(1) + '초';
+          if (rem > 0) simonTimers.push(setTimeout(tick, 200));
+          else el.simonStatus.textContent = '⌛ 시간 초과!';
+        }
+      };
+      tick();
+    } catch (err) { reportRenderError('simonInput', err); }
+    broadcast(p);
+  }
+  function handleSimonResult(d) {
+    lastSimonResultData = d;
+    clearSimonTimers();
+    try {
+      el.simonHint.textContent = '결과 발표! · 최고 도달 단계가 높은 순';
+      var rows = (d.results || []).map(function (r) {
+        var medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : (r.rank + '등');
+        var txt = r.best > 0 ? ('최고 ' + r.best + '단계') : '탈락';
+        return '<div class="mini-res-row' + (r.bonus > 0 ? ' on' : '') + '">' +
+          '<span class="mrr-rank">' + medal + '</span>' +
+          '<span class="mrr-av">' + QS.avatarHtml(r.avatar) + '</span>' +
+          '<span class="mrr-nick">' + QS.esc(r.nick) + '</span>' +
+          '<span class="mrr-mid">' + txt + '</span>' +
+          '<b class="mrr-bonus">' + (r.bonus > 0 ? ('+' + QS.fmt(r.bonus)) : '0') + '</b></div>';
+      }).join('');
+      el.simonResultBox.innerHTML = '<div class="mini-res-title">🎵 순서 기억 (사이먼) 결과 <small>최고 도달 단계 · 동단계는 빠른 순</small></div><div class="mini-res-list">' + rows + '</div>';
+      el.simonResultBox.classList.remove('hidden');
+      el.simonStatus.textContent = '🏁 결과 발표!';
+      el.scenes.simon.classList.add('has-result');
+    } catch (err) { reportRenderError('simonResult', err); }
     broadcast(d);
     sfx('bonus');
     renderScorebar(engine.playerList());
@@ -2024,7 +2602,7 @@
     if (m === 'custom') renderCustomBox();
 
     if (m === 'board') {
-      el.modeDesc.textContent = 'R1 기본 → R2 ⚡아이템전 → R3 💰찬스 ×2 → R4 ⚡아이템전 → R5 🔥파이널 ×3 · 맞춘 순서 점수 100/80/60/50 · R2 뒤 스톱 미니게임 · R4 뒤 하극상 룰렛';
+      el.modeDesc.textContent = 'R1 기본 → R2 ⚡아이템전 → R3 💰찬스 ×2 → R4 ⚡아이템전 → R5 🔥파이널 ×3 · 맞춘 순서 점수 100/80/60/50 · R1~R3 뒤 미니게임 6종 로테이션 · R4 뒤 하극상 룰렛';
     } else if (m === 'classic') {
       el.modeDesc.textContent = '클래식 ' + modeState.count + '문제 · 맞춘 순서 100/80/60/50점, 중간 1문제 ×2(200/160/120/100), 마지막 1문제 ×3(300/240/180/150) · 전 문제 아이템 5종 사용 가능';
     } else if (m === 'speedox') {
@@ -2034,6 +2612,28 @@
       if (modeState.customStyle === 'board') el.modeDesc.textContent = '커스텀 보드 · 고른 ' + n + '분야에서 R1~R5 (15문제) · 맞춘 순서 100/80/60/50점';
       else el.modeDesc.textContent = '커스텀 클래식 ' + modeState.customCount + '문제 · 고른 ' + n + '분야에서 출제 · 맞춘 순서 100/80/60/50점';
     }
+    renderMiniPicker();
+  }
+
+  // v5.1: 대기실 미니게임 선택(6종 + 자동 로테이션) · 랜덤 출격 버튼
+  function renderMiniPicker() {
+    if (!el.miniPickRow) return;
+    var cur = modeState.miniPick || null;
+    var html = '<button type="button" class="mini-chip' + (!cur ? ' sel' : '') + '" data-mini="" role="radio" aria-checked="' + (!cur ? 'true' : 'false') + '">🔀 자동 로테이션</button>';
+    QS.MINIGAMES.forEach(function (m) {
+      html += '<button type="button" class="mini-chip' + (cur === m.id ? ' sel' : '') + '" data-mini="' + m.id + '" role="radio" aria-checked="' + (cur === m.id ? 'true' : 'false') + '" title="' + QS.esc(m.sub) + '">' + m.icon + ' ' + QS.esc(m.name) + '</button>';
+    });
+    el.miniPickRow.innerHTML = html;
+    var plan = (engine && engine.miniPlan && engine.miniPlan.length) ? engine.miniPlan : null;
+    if (el.miniPickNow) {
+      if (cur) {
+        var mm = QS.miniInfo(cur);
+        el.miniPickNow.textContent = '선택: ' + mm.icon + ' ' + mm.name + ' (R1 끝 먼저 출격) · ' + mm.sub;
+      } else {
+        el.miniPickNow.textContent = plan ? ('이번 판 순서: ' + plan.map(function (id) { var x = QS.miniInfo(id); return x.icon + x.name; }).join(' → ')) : '매 판 6종이 로테이션돼요';
+      }
+    }
+    if (el.miniTestBtn) el.miniTestBtn.textContent = cur ? ('🎲 ' + QS.miniInfo(cur).icon + ' ' + QS.miniInfo(cur).name + ' 출격 (대기실 체험)') : '🎲 미니게임 랜덤 출격 (대기실 체험)';
   }
 
   function updateAnswered(count, total) {
@@ -2442,17 +3042,18 @@
     var nextLabel;
     if (d.isLast) nextLabel = '🏆 최종 결과 보기';
     else if (d.roundEnd) {
-      if (isBoard && d.round === 1) nextLabel = '🥤 다음: 야바위 컵 섞기 ▶';
-      else if (isBoard && d.round === 2) nextLabel = '⏱ 다음: 눈치 7.00초 스톱 ▶';
-      else if (isBoard && d.round === 3) nextLabel = '🐹 다음: 두더지 잡기 ▶';
+      var mg1 = (engine && engine.miniPlan && engine.miniPlan[d.round - 1]) || 'cup';
+      var mi1 = QS.miniInfo(mg1);
+      if (isBoard && d.round >= 1 && d.round <= 3) nextLabel = mi1.icon + ' 다음: ' + mi1.name + ' ▶';
       else if (isBoard && d.round === 4) nextLabel = '🎰 다음: 하극상 룰렛 ▶';
       else nextLabel = '🗺️ 다음 라운드 ▶';
     } else nextLabel = '다음 문제 ▶';
     el.nextBtn.textContent = nextLabel;
 
     var secs = Math.round(d.autoNextMs / 1000);
+    var mgNext = (isBoard && d.roundEnd && d.round >= 1 && d.round <= 3) ? QS.miniInfo((engine && engine.miniPlan && engine.miniPlan[d.round - 1]) || 'cup') : null;
     el.autoNextHint.textContent = secs > 0
-      ? secs + '초 후 자동으로 ' + (d.isLast ? '최종 결과' : (d.roundEnd ? (isBoard && d.round === 1 ? '야바위 컵 미니게임' : (isBoard && d.round === 2 ? '스톱 미니게임' : (isBoard && d.round === 3 ? '두더지 잡기' : (isBoard && d.round === 4 ? '하극상 룰렛' : '스테이지 보드')))) : '다음 문제')) + '로 넘어가요'
+      ? secs + '초 후 자동으로 ' + (d.isLast ? '최종 결과' : (d.roundEnd ? (mgNext ? mgNext.name + ' 미니게임' : (isBoard && d.round === 4 ? '하극상 룰렛' : '스테이지 보드')) : '다음 문제')) + '로 넘어가요'
       : '';
 
     if (autoInt) { clearInterval(autoInt); autoInt = 0; }
@@ -2969,7 +3570,25 @@
     });
 
     el.nextBtn.addEventListener('click', function () {
-      if (engine.phase === 'reveal' || engine.phase === 'stopResult' || engine.phase === 'rouletteResult' || engine.phase === 'cupResult' || engine.phase === 'moleResult') engine.goNext();
+      if (engine.phase === 'reveal' || engine.phase === 'stopResult' || engine.phase === 'rouletteResult' || engine.phase === 'cupResult' || engine.phase === 'moleResult' ||
+          engine.phase === 'oddResult' || engine.phase === 'trafficResult' || engine.phase === 'simonResult') engine.goNext();
+    });
+
+    // v5.1: 대기실 미니게임 선택 + 랜덤 출격 체험
+    if (el.miniPickRow) el.miniPickRow.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== el.miniPickRow && !(t.getAttribute && t.getAttribute('data-mini') != null)) t = t.parentNode;
+      if (!t || t === el.miniPickRow) return;
+      var v = t.getAttribute('data-mini');
+      applyCfgPatch({ miniPick: v || null });
+      broadcastLobbyCfg();
+      sfx('select');
+    });
+    if (el.miniTestBtn) el.miniTestBtn.addEventListener('click', function () {
+      if (engine.phase !== 'lobby') return;
+      audioUnlock();
+      engine.startMiniTest(modeState.miniPick || null);
+      sfx('start');
     });
 
     el.restartBtn.addEventListener('click', function () {
@@ -3017,8 +3636,10 @@
           addqUrl: function () { return addqUrl(); },
           bgm: function () { return { profile: bgmProfile(), gameNo: bgmGameNo, profiles: BGM_PROFILES.slice(), audio: QS.Audio ? QS.Audio.state() : null }; },
           tts: function () { return { supported: TTS.supported, checked: TTS.checked, koAvailable: TTS.koAvailable, enabled: TTS.enabled, voice: TTS.voice ? TTS.voice.name : null }; },
-          cup: function () { return engine.cup ? { ball: engine.cup.ball, picks: engine.cup.picks, slots: cupSlots.slice() } : null; },
-          mole: function () { return engine.mole ? { scores: engine.mole.scores } : null; }
+          cup: function () { return engine.cup ? { ball: engine.cup.ball, picks: engine.cup.picks, slots: cupSlots.slice(), n: engine.cup.n } : null; },
+          mole: function () { return engine.mole ? { scores: engine.mole.scores } : null; },
+          miniPlan: function () { return engine.miniPlan ? engine.miniPlan.slice() : []; },
+          miniTest: function (id) { return engine.startMiniTest(id || null); },
         };
       }
       if (deck.title) document.title = deck.title + ' · TV 호스트';

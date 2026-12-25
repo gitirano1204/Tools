@@ -15,7 +15,7 @@
   <!-- 1. 입장 -->
   <section id="screen-join" class="screen">
     <div class="join-wrap">
-      <div class="brand-mini">🎉 우리집 퀴즈쇼 <em class="brand-v3m">v5</em></div>
+      <div class="brand-mini">🎉 우리집 퀴즈쇼 <em class="brand-v3m">v5.1</em></div>
       <h1 class="join-title">폰 버저로 참가</h1>
       <p id="joinDemoNote" class="demo-note hidden">🎮 데모 연습 모드 · 봇 친구들과 함께해요</p>
 
@@ -116,6 +116,11 @@
             </div>
           </div>
           <p id="hpDesc" class="hp-desc"></p>
+        </div>
+        <div class="hp-section">
+          <div class="hp-label">🎮 미니게임 (R1·R2·R3 끝) — 고르면 R1 끝에 먼저 출격!</div>
+          <div id="hpMiniRow" class="hp-mini-row" role="radiogroup" aria-label="미니게임 선택"></div>
+          <button id="hpMiniTest" class="btn btn-ghost btn-small hp-mini-test" type="button">🎲 미니게임 랜덤 출격 (대기실 체험)</button>
         </div>
         <button id="hostStartBtn" class="btn btn-primary hp-start" type="button" disabled>🚀 게임 시작</button>
       </div>
@@ -225,23 +230,27 @@
     <p class="r-hint">다음 문제는 TV 화면에서 곧 시작돼요!</p>
   </section>
 
-  <!-- 5.4 v5: 야바위 컵 섞기 -->
+  <!-- 5.4 v5.1: 야바위 컵 섞기 -->
   <section id="screen-cup" class="screen hidden">
     <div class="mini-wrap">
       <div class="mini-emoji">🥤</div>
       <h2 class="mini-title" id="cupPhoneTitle">야바위 컵 섞기!</h2>
       <p class="mini-sub" id="cupPhoneSub">TV를 보고 공이 어느 컵으로 갔는지 맞혀 보세요!</p>
+      <div class="cup-phone-stage">
+        <img class="cup-phone-art" src="assets/minigames/cup.png" alt="마술 컵">
+      </div>
       <div id="cupPhoneGrid" class="cup-pick-grid hidden">
         <button class="cup-pick-btn" type="button" data-pick="0">1</button>
         <button class="cup-pick-btn" type="button" data-pick="1">2</button>
         <button class="cup-pick-btn" type="button" data-pick="2">3</button>
+        <button class="cup-pick-btn" type="button" data-pick="3">4</button>
       </div>
       <div id="cupPhoneResult" class="cup-phone-result hidden"></div>
       <p class="mini-note" id="cupPhoneNote">TV에서 컵이 섞인 뒤에 고를 수 있어요!</p>
     </div>
   </section>
 
-  <!-- 5.45 v5: 폰 10초 두더지 잡기 -->
+  <!-- 5.45 v5.1: 폰 10초 두더지 잡기 (정사각형 잔디밭 · 3종 캐릭터) -->
   <section id="screen-mole" class="screen hidden">
     <div class="mole-wrap">
       <div class="mole-head">
@@ -249,9 +258,70 @@
         <span class="mole-time"><b id="moleTime">10</b>초</span>
         <span class="mole-score">점수 <b id="moleScore">0</b></span>
       </div>
-      <div id="moleGrid" class="mole-grid"></div>
+      <div class="mole-board" id="moleBoard">
+        <div id="moleGrid" class="mole-grid"></div>
+        <div id="moleCombo" class="mole-combo hidden"></div>
+      </div>
       <div id="molePhoneResult" class="mole-phone-result hidden"></div>
       <p class="mini-note" id="molePhoneNote">10초 동안 두더지를 터치해 점수를 쌓으세요!</p>
+    </div>
+  </section>
+
+  <!-- 5.46 v5.1: 🎨 다른 그림 1개 찾기 -->
+  <section id="screen-odd" class="screen hidden">
+    <div class="odd-wrap">
+      <div class="odd-head">
+        <span class="mini-chip" id="oddPhoneChip">🎨 다른 그림 1개 찾기</span>
+        <span class="odd-timer"><b id="oddTime">45</b>초</span>
+      </div>
+      <div class="odd-stage-row">
+        <span class="odd-stage-pill" data-st="0">1 · 4×4 표정</span>
+        <span class="odd-stage-pill" data-st="1">2 · 4×4 색차</span>
+        <span class="odd-stage-pill" data-st="2">3 · 5×5 종합</span>
+      </div>
+      <div id="oddStageName" class="odd-stage-name">1단계 · 4×4 · 표정 차이</div>
+      <div class="odd-board-wrap">
+        <div id="oddGrid" class="odd-grid phone"></div>
+      </div>
+      <div id="oddPhoneResult" class="odd-phone-result hidden"></div>
+      <p class="mini-note" id="oddNote">미묘하게 다른 카드 1장을 찾아 탭!</p>
+    </div>
+  </section>
+
+  <!-- 5.47 v5.1: ⚡ 신호등 반응속도 -->
+  <section id="screen-traffic" class="screen hidden">
+    <div class="traffic-wrap">
+      <span class="mini-chip" id="trafficPhoneChip">⚡ 신호등 반응속도</span>
+      <h2 class="mini-title" id="trafficPhoneTitle">빨간불! 기다리세요…</h2>
+      <div class="ptl" id="ptl">
+        <div class="ptl-lamp ptl-red" id="ptlRed"></div>
+        <div class="ptl-lamp ptl-yellow"></div>
+        <div class="ptl-lamp ptl-green" id="ptlGreen"></div>
+      </div>
+      <button id="trafficTapBtn" class="traffic-tap-btn" type="button" disabled>초록불이 켜지면 누르세요!</button>
+      <div id="trafficPhoneTime" class="traffic-phone-time">0.000초</div>
+      <p class="mini-note" id="trafficNote">빨간불일 때 누르면 부정출발 0점!</p>
+      <div id="trafficPhoneResult" class="traffic-phone-result hidden"></div>
+    </div>
+  </section>
+
+  <!-- 5.48 v5.1: 🎵 순서 기억 (사이먼) -->
+  <section id="screen-simon" class="screen hidden">
+    <div class="simon-wrap">
+      <div class="simon-head">
+        <span class="mini-chip" id="simonPhoneChip">🎵 순서 기억</span>
+        <span class="simon-phone-level">레벨 <b id="simonPhoneLevel">-</b> · <b id="simonPhoneLen">3칸</b></span>
+      </div>
+      <h2 class="mini-title" id="simonPhoneTitle">잘 보고 기억하세요!</h2>
+      <div class="psimon-pad" id="simonPad">
+        <button class="psimon-btn r" data-c="0" type="button">도</button>
+        <button class="psimon-btn b" data-c="1" type="button">미</button>
+        <button class="psimon-btn g" data-c="2" type="button">솔</button>
+        <button class="psimon-btn y" data-c="3" type="button">도↑</button>
+      </div>
+      <div id="simonProgress" class="simon-progress"></div>
+      <p class="mini-note" id="simonNote">4색 버튼이 빛나면 같은 순서로 따라 누르세요!</p>
+      <div id="simonPhoneResult" class="simon-phone-result hidden"></div>
     </div>
   </section>
 
@@ -360,6 +430,9 @@
     <span>⚠ TV와 연결이 끊겼어요</span>
     <button id="discRetry" type="button">다시 연결</button>
   </div>
+
+  <!-- 뿅망치 스윙 이펙트 (터치 지점에 고정 표시) -->
+  <div id="moleHammer" class="mole-hammer" aria-hidden="true"><img src="assets/minigames/hammer.png" alt=""></div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </div>

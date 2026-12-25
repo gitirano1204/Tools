@@ -48,6 +48,12 @@
     this.next2ActivePid = null;       // v5: 이번 문제에 ×2 적용할 pid
     this.cup = null;          // v5: 야바위 컵 섞기 상태
     this.mole = null;         // v5: 폰 두더지 잡기 상태
+    this.odd = null;          // v5.1: 다른 그림 1개 찾기 상태
+    this.traffic = null;      // v5.1: 신호등 반응속도 상태
+    this.simon = null;        // v5.1: 순서 기억 (사이먼) 상태
+    this.miniPlan = [];       // v5.1: 보드 R1·R2·R3 끝에 나올 미니게임 3종 (매 판 로테이션)
+    this.miniCtx = null;      // v5.1: 진행 중인 미니게임의 문맥 { round, test }
+    this._preTestScores = null;
 
     this.answers = new Map(); // pid -> { choice, elapsedMs, correct, base, mult, double, gained }
     this.used = { freeze: new Set(), fog: new Set(), double: new Set(), fifty: new Set(), shuffle: new Set() };
@@ -200,6 +206,24 @@
       if (this.mole.nextTimer) clearTimeout(this.mole.nextTimer);
       this.mole = null;
     }
+    if (this.odd) {
+      if (this.odd.timers) for (var oi = 0; oi < this.odd.timers.length; oi++) clearTimeout(this.odd.timers[oi]);
+      if (this.odd.nextTimer) clearTimeout(this.odd.nextTimer);
+      this.odd = null;
+    }
+    if (this.traffic) {
+      if (this.traffic.timers) for (var ti = 0; ti < this.traffic.timers.length; ti++) clearTimeout(this.traffic.timers[ti]);
+      if (this.traffic.nextTimer) clearTimeout(this.traffic.nextTimer);
+      this.traffic = null;
+    }
+    if (this.simon) {
+      if (this.simon.timer) clearTimeout(this.simon.timer);
+      if (this.simon.showTimer) clearTimeout(this.simon.showTimer);
+      if (this.simon.endTimer) clearTimeout(this.simon.endTimer);
+      if (this.simon.nextTimer) clearTimeout(this.simon.nextTimer);
+      this.simon = null;
+    }
+    this.miniCtx = null;
   };
 
   // 입장 / 재접속(같은 pid면 점수·아이템 사용 기록 유지)
@@ -299,6 +323,9 @@
       if (this.phase === 'stop' && this.stop && !this.stop.done) this.checkAllStopped();
       if (this.phase === 'cupPick' && this.cup && !this.cup.done) this.checkAllCup();
       if (this.phase === 'mole' && this.mole && !this.mole.done) this.checkAllMole();
+      if (this.phase === 'odd' && this.odd && !this.odd.done) this.checkAllOdd();
+      if (this.phase === 'traffic' && this.traffic && !this.traffic.done) this.checkAllTraffic();
+      if (this.phase === 'simon' && this.simon && !this.simon.done) this.checkAllSimon();
     }
   };
 
@@ -364,6 +391,9 @@
     this.rounds = [];
     this.seq = [];
     this.r5Hint = false;
+    // v5.1: 보드 5라운드면 R1·R2·R3 끝 미니게임 3종을 풀(6종)에서 로테이션으로 계획
+    this.miniPlan = [];
+    if (this.mode === 'board') this.miniPlan = this.buildMiniPlan(opts.miniPick || null);
 
     if (this.mode === 'speedox') {
       // v4.1: 번외 모드 ⚡ 스피드 OX 20 — 문제당 5초(스피드), 아이템 없음, 맞춘 순서 차등 점수
@@ -707,6 +737,9 @@
     if (this.phase === 'rouletteResult') { this.afterRouletteResult(); return; }
     if (this.phase === 'cupResult') { this.afterCupResult(); return; }
     if (this.phase === 'moleResult') { this.afterMoleResult(); return; }
+    if (this.phase === 'oddResult') { this.afterOddResult(); return; }
+    if (this.phase === 'trafficResult') { this.afterTrafficResult(); return; }
+    if (this.phase === 'simonResult') { this.afterSimonResult(); return; }
   };
 
   QuizEngine.prototype.afterReveal = function () {
@@ -739,15 +772,76 @@
       rd.winner = null;
     }
     if (this.roundIndex >= QS.BOARD_ROUNDS) { this.finish(); return; }
-    // v5: R1이 끝나면 '야바위 컵 섞기' 보너스 미니게임
-    if (this.roundIndex === 1) { this.startCupGame(); return; }
-    // v3: R2가 끝나면 '눈치 7.00초 스톱' 미니게임 1회
-    if (this.roundIndex === 2) { this.startStopGame(); return; }
-    // v5: R3이 끝나면 '폰 10초 두더지 잡기' 보너스 미니게임
-    if (this.roundIndex === 3) { this.startMoleGame(); return; }
-    // v3: R4가 끝나면 '하극상 룰렛' 1회 → 그다음 R5 분야 선택
+    // v5.1: R1·R2·R3 끝 → 로테이션 미니게임 (6종 풀: 컵·두더지·스톱·다른 그림·신호등·순서 기억)
+    if (this.roundIndex >= 1 && this.roundIndex <= 3) {
+      var gid = (this.miniPlan && this.miniPlan[this.roundIndex - 1]) || 'cup';
+      this.startMinigame(gid, { round: this.roundIndex, test: false });
+      return;
+    }
+    // R4가 끝나면 '하극상 룰렛' 1회 → 그다음 R5 분야 선택
     if (this.roundIndex === 4) { this.startRoulette(); return; }
     this.startPick(this.roundIndex + 1);
+  };
+
+  // ---------------- v5.1: 미니게임 로테이션 · 출격 · 결과 후 진행 ----------------
+  QuizEngine.prototype.loadMiniRot = function () {
+    try { return parseInt(localStorage.getItem(QS.MINI_ROT_KEY) || '0', 10) || 0; } catch (e) { return 0; }
+  };
+  QuizEngine.prototype.saveMiniRot = function (v) {
+    try { localStorage.setItem(QS.MINI_ROT_KEY, String(v)); } catch (e) {}
+  };
+  QuizEngine.prototype.buildMiniPlan = function (pickedId) {
+    var ids = QS.MINIGAME_IDS.slice();
+    var rot = this.loadMiniRot() % ids.length;
+    var rotated = ids.slice(rot).concat(ids.slice(0, rot));
+    var plan = rotated.slice(0, 3);
+    if (pickedId && ids.indexOf(pickedId) >= 0) {
+      plan = [pickedId].concat(plan.filter(function (x) { return x !== pickedId; })).slice(0, 3);
+      for (var i = 0; i < rotated.length && plan.length < 3; i++) if (plan.indexOf(rotated[i]) < 0) plan.push(rotated[i]);
+    }
+    this.saveMiniRot((rot + 1) % ids.length);
+    return plan;
+  };
+  QuizEngine.prototype.miniMeta = function () {
+    var c = this.miniCtx || { round: 0, test: false };
+    return { round: c.round || 0, test: !!c.test, nextRound: c.test ? 0 : ((c.round || 1) + 1) };
+  };
+  QuizEngine.prototype.startMinigame = function (id, ctx) {
+    switch (id) {
+      case 'mole': this.startMoleGame(ctx); break;
+      case 'stop': this.startStopGame(ctx); break;
+      case 'odd': this.startOddGame(ctx); break;
+      case 'traffic': this.startTrafficGame(ctx); break;
+      case 'simon': this.startSimonGame(ctx); break;
+      case 'cup':
+      default: this.startCupGame(ctx); break;
+    }
+  };
+  // 대기실에서 미니게임 바로 체험(테스트 출격): 끝나면 점수 복구 후 대기실로 복귀
+  QuizEngine.prototype.startMiniTest = function (id) {
+    if (this.phase !== 'lobby') return false;
+    var gid = (id && QS.MINIGAME_IDS.indexOf(id) >= 0) ? id : QS.MINIGAME_IDS[Math.floor(Math.random() * QS.MINIGAME_IDS.length)];
+    var self = this;
+    this._preTestScores = {};
+    this.players.forEach(function (p) { self._preTestScores[p.pid] = p.score; });
+    this.startMinigame(gid, { round: 0, test: true });
+    return gid;
+  };
+  QuizEngine.prototype.afterMiniResult = function (id) {
+    var ctx = this.miniCtx || {};
+    this.miniCtx = null;
+    if (ctx.test) {
+      var self = this;
+      if (this._preTestScores) {
+        this.players.forEach(function (p) { if (self._preTestScores[p.pid] != null) p.score = self._preTestScores[p.pid]; });
+      }
+      this._preTestScores = null;
+      this.clearAllTimers();
+      this.phase = 'lobby';
+      this.emit('lobby', { players: this.playerList() });
+      return;
+    }
+    this.startPick((ctx.round || 1) + 1);
   };
 
   // 꼴찌(누적 최하위, 동점 시 랜덤) + 후보 4개를 고른다
@@ -900,22 +994,28 @@
   };
 
 
-  // ---------------- v5 보너스 미니게임 ①: 야바위 컵 섞기 (R1 끝) ----------------
+  // ---------------- v5 보너스 미니게임 ①: 야바위 컵 섞기 (v5.1 아트 대개편 · 컵 3~4개) ----------------
   QuizEngine.prototype.cupPayload = function () {
+    var mm = this.miniMeta();
     return {
       t: 'cupStart', cups: this.cup.n, ballStart: this.cup.ballStart, swaps: this.cup.swaps,
       revealMs: QS.CUP_REVEAL_MS, swapMs: QS.CUP_SWAP_MS, pickMs: QS.CUP_PICK_MS,
-      round: 1, players: this.playerList()
+      round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
     };
   };
 
-  QuizEngine.prototype.startCupGame = function () {
+  QuizEngine.prototype.startCupGame = function (ctx) {
     this.clearTimers();
-    var n = QS.CUP_COUNT || 3;
+    this.miniCtx = ctx || { round: 1, test: false };
+    // v5.1: 컵 3개 기본 → 슬롯이 뒤로 갈수록·랜덤으로 4개
+    var slot = this.miniCtx.round || 1;
+    var p4 = this.miniCtx.test ? 0.5 : (slot === 1 ? 0.35 : (slot === 2 ? 0.55 : 0.75));
+    var n = (Math.random() < p4) ? QS.CUP_COUNT_MAX : QS.CUP_COUNT;
     var ball = Math.floor(Math.random() * n);
     var swaps = [];
     var prevKey = '';
-    for (var i = 0; i < QS.CUP_SWAPS; i++) {
+    var swapCount = QS.CUP_SWAPS + (n > 3 ? 1 : 0);
+    for (var i = 0; i < swapCount; i++) {
       var a = Math.floor(Math.random() * n), b = Math.floor(Math.random() * n);
       var guard = 0;
       while (b === a) { b = (b + 1) % n; guard++; if (guard > 6) break; }
@@ -947,9 +1047,10 @@
     this.phase = 'cupPick';
     this.cup.deadline = Date.now() + QS.CUP_PICK_MS;
     var self = this;
+    var mm = this.miniMeta();
     this.emit('cupPick', {
       t: 'cupPick', cups: this.cup.n, deadline: this.cup.deadline, pickMs: QS.CUP_PICK_MS,
-      round: 1, players: this.playerList()
+      round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
     });
     this.cup.pickTimer = setTimeout(function () {
       self.cup && (self.cup.pickTimer = 0);
@@ -1033,9 +1134,10 @@
     });
     var results = this.cupResultsArray();
     this.phase = 'cupResult';
+    var mm = this.miniMeta();
     this.emit('cupResult', {
       t: 'cupResult', answer: this.cup.ball, cups: this.cup.n, results: results, bonus: QS.CUP_BONUS,
-      autoNextMs: QS.CUP_RESULT_MS, round: 1, players: this.playerList()
+      autoNextMs: QS.CUP_RESULT_MS, round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
     });
     this.cup.nextTimer = setTimeout(function () {
       self.cup && (self.cup.nextTimer = 0);
@@ -1047,19 +1149,22 @@
     if (this.phase !== 'cupResult') return;
     if (this.cup && this.cup.nextTimer) clearTimeout(this.cup.nextTimer);
     this.cup = null;
-    this.startPick(2);
+    this.afterMiniResult('cup');
   };
 
-  // ---------------- v5 보너스 미니게임 ②: 폰 10초 두더지 잡기 (R3 끝) ----------------
+  // ---------------- v5 보너스 미니게임 ②: 폰 10초 두더지 잡기 (v5.1 정사각형 잔디밭·3종 캐릭터) ----------------
   QuizEngine.prototype.molePayload = function () {
+    var mm = this.miniMeta();
     return {
       t: 'moleStart', ms: this.mole.ms, startAt: this.mole.startAt, endAt: this.mole.endAt,
-      graceMs: QS.MOLE_GRACE_MS, bonusTable: QS.MOLE_BONUS.slice(), round: 3, players: this.playerList()
+      graceMs: QS.MOLE_GRACE_MS, bonusTable: QS.MOLE_BONUS.slice(), scores: QS.MOLE_SCORES,
+      round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
     };
   };
 
-  QuizEngine.prototype.startMoleGame = function () {
+  QuizEngine.prototype.startMoleGame = function (ctx) {
     this.clearTimers();
+    this.miniCtx = ctx || { round: 3, test: false };
     this.phase = 'mole';
     var now = Date.now();
     this.mole = {
@@ -1140,9 +1245,10 @@
       if (pl) { if (b) pl.score += b; rr.total = pl.score; }
     }
     this.phase = 'moleResult';
+    var mm = this.miniMeta();
     this.emit('moleResult', {
-      t: 'moleResult', results: list, bonusTable: QS.MOLE_BONUS.slice(),
-      autoNextMs: QS.MOLE_RESULT_MS, round: 3, players: this.playerList()
+      t: 'moleResult', results: list, bonusTable: QS.MOLE_BONUS.slice(), scores: QS.MOLE_SCORES,
+      autoNextMs: QS.MOLE_RESULT_MS, round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
     });
     this.mole.nextTimer = setTimeout(function () {
       self.mole && (self.mole.nextTimer = 0);
@@ -1154,20 +1260,23 @@
     if (this.phase !== 'moleResult') return;
     if (this.mole && this.mole.nextTimer) clearTimeout(this.mole.nextTimer);
     this.mole = null;
-    this.startPick(4);
+    this.afterMiniResult('mole');
   };
 
   // ---------------- v3 미니게임: 눈치 7.00초 스톱 ----------------
   QuizEngine.prototype.stopPayload = function () {
+    var mm = this.miniMeta();
     return {
       t: 'stopStart', targetMs: QS.STOP_TARGET_MS,
       startAt: this.stop.startAt, endAt: this.stop.endAt,
-      collectMs: QS.STOP_COLLECT_MS, round: 2,
+      collectMs: QS.STOP_COLLECT_MS, round: mm.round, test: mm.test, nextRound: mm.nextRound,
       players: this.playerList()
     };
   };
 
-  QuizEngine.prototype.startStopGame = function () {
+  QuizEngine.prototype.startStopGame = function (ctx) {
+    this.clearTimers();
+    this.miniCtx = ctx || { round: 2, test: false };
     this.phase = 'stop';
     var now = Date.now();
     this.stop = {
@@ -1259,9 +1368,11 @@
     });
 
     this.phase = 'stopResult';
+    var mm2 = this.miniMeta();
     this.emit('stopResult', {
       targetMs: target, results: results,
       bonusTable: QS.STOP_BONUS.slice(), autoNextMs: QS.STOP_RESULT_MS,
+      round: mm2.round, test: mm2.test, nextRound: mm2.nextRound,
       players: this.playerList()
     });
     this.stop.nextTimer = setTimeout(function () {
@@ -1274,7 +1385,441 @@
     if (this.phase !== 'stopResult') return;
     if (this.stop && this.stop.nextTimer) clearTimeout(this.stop.nextTimer);
     if (this.stop) this.stop = null;
-    this.startPick(3);
+    this.afterMiniResult('stop');
+  };
+
+  // ---------------- v5.1 미니게임 ④: 다른 그림 1개 찾기 (3단계 · 각자 폰 독립 그리드) ----------------
+  QuizEngine.prototype.startOddGame = function (ctx) {
+    this.clearTimers();
+    this.miniCtx = ctx || { round: 1, test: false };
+    this.phase = 'odd';
+    var now = Date.now();
+    this.odd = { ms: QS.ODD_MS, startAt: now, endAt: now + QS.ODD_MS, results: {}, done: false, timers: [], nextTimer: 0 };
+    var self = this;
+    var mm = this.miniMeta();
+    this.emit('oddStart', {
+      t: 'oddStart', stages: QS.ODD_STAGES.slice(), ms: QS.ODD_MS, startAt: now, endAt: this.odd.endAt,
+      graceMs: QS.ODD_GRACE_MS, bonusTable: QS.ODD_BONUS.slice(),
+      round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
+    });
+    this.odd.timers.push(setTimeout(function () {
+      if (self.phase === 'odd' && self.odd && !self.odd.done) self.finishOddGame();
+    }, QS.ODD_MS + QS.ODD_GRACE_MS));
+  };
+
+  QuizEngine.prototype.submitOdd = function (pid, msg) {
+    msg = msg || {};
+    if (this.phase !== 'odd' || !this.odd || this.odd.done) return { ok: false, reason: 'late' };
+    var p = this.players.get(pid);
+    if (!p || !p.connected) return { ok: false, reason: 'noplayer' };
+    if (this.odd.results[pid]) return { ok: false, reason: 'dup' };
+    var cleared = Math.max(0, Math.min(QS.ODD_STAGES.length, Math.round(Number(msg.cleared) || 0)));
+    var elapsedMs = Math.max(0, Math.min(QS.ODD_MS + 3000, Math.round(Number(msg.elapsedMs) || 0)));
+    var wrongs = Math.max(0, Math.min(999, Math.round(Number(msg.wrongs) || 0)));
+    this.odd.results[pid] = { cleared: cleared, elapsedMs: elapsedMs, wrongs: wrongs };
+    var active = this.activePlayers(), done = 0;
+    for (var i = 0; i < active.length; i++) if (this.odd.results[active[i].pid]) done++;
+    this.emit('oddAnswered', { t: 'oddAnswered', count: done, total: active.length, pid: pid, cleared: cleared });
+    if (active.length > 0 && done >= active.length) this.endOddSoon(600);
+    return { ok: true };
+  };
+
+  QuizEngine.prototype.checkAllOdd = function () {
+    if (this.phase !== 'odd' || !this.odd || this.odd.done) return;
+    var active = this.activePlayers();
+    if (!active.length) return;
+    var done = 0;
+    for (var i = 0; i < active.length; i++) if (this.odd.results[active[i].pid]) done++;
+    if (done >= active.length) this.endOddSoon(600);
+  };
+
+  QuizEngine.prototype.endOddSoon = function (delay) {
+    if (!this.odd || this.odd.nextTimer || this.odd.done) return;
+    var self = this;
+    if (this.odd.timers) for (var i = 0; i < this.odd.timers.length; i++) clearTimeout(this.odd.timers[i]);
+    this.odd.timers = [];
+    this.odd.nextTimer = setTimeout(function () {
+      if (self.odd) self.odd.nextTimer = 0;
+      if (self.phase === 'odd' && self.odd && !self.odd.done) self.finishOddGame();
+    }, delay);
+  };
+
+  QuizEngine.prototype.finishOddGame = function () {
+    if (!this.odd || this.odd.done) return;
+    this.odd.done = true;
+    if (this.odd.timers) for (var i = 0; i < this.odd.timers.length; i++) clearTimeout(this.odd.timers[i]);
+    this.odd.timers = [];
+    if (this.odd.nextTimer) { clearTimeout(this.odd.nextTimer); this.odd.nextTimer = 0; }
+    var self = this, maxSt = QS.ODD_STAGES.length;
+    var list = [];
+    this.players.forEach(function (p) {
+      var r = self.odd.results[p.pid];
+      list.push({
+        pid: p.pid, nick: p.nick, avatar: p.avatar, connected: !!p.connected, isBot: !!p.isBot,
+        cleared: r ? r.cleared : 0, elapsedMs: r ? r.elapsedMs : null, wrongs: r ? r.wrongs : 0,
+        submitted: !!r, clearedAll: !!(r && r.cleared >= maxSt), rank: null, bonus: 0, total: p.score
+      });
+    });
+    list.sort(function (a, b) {
+      if (b.cleared !== a.cleared) return b.cleared - a.cleared;
+      var ea = a.elapsedMs == null ? 1e12 : a.elapsedMs, eb = b.elapsedMs == null ? 1e12 : b.elapsedMs;
+      if (ea !== eb) return ea - eb;
+      return String(a.pid) < String(b.pid) ? -1 : 1;
+    });
+    var prevC = null, prevE = null, prevRank = 0;
+    for (var k = 0; k < list.length; k++) {
+      var it = list[k];
+      if (prevC !== it.cleared || prevE !== it.elapsedMs) { prevRank = k + 1; prevC = it.cleared; prevE = it.elapsedMs; }
+      it.rank = prevRank;
+    }
+    for (var j = 0; j < list.length; j++) {
+      var r2 = list[j];
+      var b = r2.cleared > 0 ? (QS.ODD_BONUS[Math.min(r2.rank - 1, QS.ODD_BONUS.length - 1)] || 0) : 0;
+      r2.bonus = b;
+      var pl = self.players.get(r2.pid);
+      if (pl) { if (b) pl.score += b; r2.total = pl.score; }
+    }
+    this.phase = 'oddResult';
+    var mm = this.miniMeta();
+    this.emit('oddResult', {
+      t: 'oddResult', results: list, bonusTable: QS.ODD_BONUS.slice(), stages: QS.ODD_STAGES.slice(),
+      autoNextMs: QS.ODD_RESULT_MS, round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
+    });
+    this.odd.nextTimer = setTimeout(function () {
+      if (self.odd) self.odd.nextTimer = 0;
+      if (self.phase === 'oddResult') self.afterOddResult();
+    }, QS.ODD_RESULT_MS);
+  };
+
+  QuizEngine.prototype.afterOddResult = function () {
+    if (this.phase !== 'oddResult') return;
+    if (this.odd && this.odd.nextTimer) clearTimeout(this.odd.nextTimer);
+    this.odd = null;
+    this.afterMiniResult('odd');
+  };
+
+  // ---------------- v5.1 미니게임 ⑤: 신호등 반응속도 (빨강 대기 2~5초 → 초록! ms 단위) ----------------
+  QuizEngine.prototype.startTrafficGame = function (ctx) {
+    this.clearTimers();
+    this.miniCtx = ctx || { round: 1, test: false };
+    this.phase = 'traffic';
+    var now = Date.now();
+    var delay = Math.round(QS.TRAFFIC_MIN_MS + Math.random() * (QS.TRAFFIC_MAX_MS - QS.TRAFFIC_MIN_MS));
+    this.traffic = {
+      delayMs: delay, greenAt: now + delay, deadline: now + delay + QS.TRAFFIC_WAIT_MS,
+      results: {}, done: false, timers: [], nextTimer: 0
+    };
+    var self = this;
+    var mm = this.miniMeta();
+    this.emit('trafficStart', {
+      t: 'trafficStart', delayMs: delay, waitMs: QS.TRAFFIC_WAIT_MS, minMs: QS.TRAFFIC_MIN_MS, maxMs: QS.TRAFFIC_MAX_MS,
+      graceMs: 900, round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
+    });
+    this.traffic.timers.push(setTimeout(function () {
+      if (self.phase === 'traffic' && self.traffic && !self.traffic.done) self.finishTrafficGame();
+    }, delay + QS.TRAFFIC_WAIT_MS + 900));
+  };
+
+  QuizEngine.prototype.submitTraffic = function (pid, msg) {
+    msg = msg || {};
+    if (this.phase !== 'traffic' || !this.traffic || this.traffic.done) return { ok: false, reason: 'late' };
+    var p = this.players.get(pid);
+    if (!p || !p.connected) return { ok: false, reason: 'noplayer' };
+    if (this.traffic.results[pid]) return { ok: false, reason: 'dup' };
+    var falseStart = !!msg.falseStart;
+    var ms = null;
+    if (!falseStart) {
+      ms = Number(msg.ms);
+      if (!isFinite(ms) || ms < 0) return { ok: false, reason: 'bad' };
+      ms = Math.min(30000, Math.round(ms));
+    }
+    this.traffic.results[pid] = { falseStart: falseStart, ms: ms };
+    var active = this.activePlayers(), done = 0;
+    for (var i = 0; i < active.length; i++) if (this.traffic.results[active[i].pid]) done++;
+    this.emit('trafficAnswered', { t: 'trafficAnswered', count: done, total: active.length, pid: pid, falseStart: falseStart, ms: ms });
+    if (active.length > 0 && done >= active.length) this.endTrafficSoon(650);
+    return { ok: true, ms: ms, falseStart: falseStart };
+  };
+
+  QuizEngine.prototype.checkAllTraffic = function () {
+    if (this.phase !== 'traffic' || !this.traffic || this.traffic.done) return;
+    var active = this.activePlayers();
+    if (!active.length) return;
+    var done = 0;
+    for (var i = 0; i < active.length; i++) if (this.traffic.results[active[i].pid]) done++;
+    if (done >= active.length) this.endTrafficSoon(650);
+  };
+
+  QuizEngine.prototype.endTrafficSoon = function (delay) {
+    if (!this.traffic || this.traffic.nextTimer || this.traffic.done) return;
+    var self = this;
+    if (this.traffic.timers) for (var i = 0; i < this.traffic.timers.length; i++) clearTimeout(this.traffic.timers[i]);
+    this.traffic.timers = [];
+    this.traffic.nextTimer = setTimeout(function () {
+      if (self.traffic) self.traffic.nextTimer = 0;
+      if (self.phase === 'traffic' && self.traffic && !self.traffic.done) self.finishTrafficGame();
+    }, delay);
+  };
+
+  QuizEngine.prototype.finishTrafficGame = function () {
+    if (!this.traffic || this.traffic.done) return;
+    this.traffic.done = true;
+    if (this.traffic.timers) for (var i = 0; i < this.traffic.timers.length; i++) clearTimeout(this.traffic.timers[i]);
+    this.traffic.timers = [];
+    if (this.traffic.nextTimer) { clearTimeout(this.traffic.nextTimer); this.traffic.nextTimer = 0; }
+    var self = this;
+    var list = [];
+    this.players.forEach(function (p) {
+      var r = self.traffic.results[p.pid];
+      var valid = !!(r && !r.falseStart && r.ms != null);
+      list.push({
+        pid: p.pid, nick: p.nick, avatar: p.avatar, connected: !!p.connected, isBot: !!p.isBot,
+        ms: r ? r.ms : null, falseStart: !!(r && r.falseStart), submitted: !!r, valid: valid,
+        rank: null, bonus: 0, total: p.score
+      });
+    });
+    // 정렬: 유효 기록(빠른 순) → 부정출발 → 미응답
+    function bucket(x) { return x.valid ? 0 : (x.falseStart ? 1 : 2); }
+    list.sort(function (a, b) {
+      var ba = bucket(a), bb = bucket(b);
+      if (ba !== bb) return ba - bb;
+      if (a.valid && b.valid && a.ms !== b.ms) return a.ms - b.ms;
+      return String(a.pid) < String(b.pid) ? -1 : 1;
+    });
+    var prevMs = null, prevRank = 0, vrank = 0;
+    for (var k = 0; k < list.length; k++) {
+      var it = list[k];
+      if (it.valid) {
+        vrank++;
+        if (prevMs === null || it.ms !== prevMs) { prevRank = vrank; prevMs = it.ms; }
+        it.rank = prevRank;
+      }
+    }
+    for (var j = 0; j < list.length; j++) {
+      var r2 = list[j];
+      var b = r2.valid ? (QS.TRAFFIC_BONUS[Math.min(r2.rank - 1, QS.TRAFFIC_BONUS.length - 1)] || 0) : 0;
+      r2.bonus = b;
+      var pl = self.players.get(r2.pid);
+      if (pl) { if (b) pl.score += b; r2.total = pl.score; }
+    }
+    this.phase = 'trafficResult';
+    var mm = this.miniMeta();
+    this.emit('trafficResult', {
+      t: 'trafficResult', results: list, bonusTable: QS.TRAFFIC_BONUS.slice(), delayMs: this.traffic.delayMs,
+      autoNextMs: QS.TRAFFIC_RESULT_MS, round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
+    });
+    this.traffic.nextTimer = setTimeout(function () {
+      if (self.traffic) self.traffic.nextTimer = 0;
+      if (self.phase === 'trafficResult') self.afterTrafficResult();
+    }, QS.TRAFFIC_RESULT_MS);
+  };
+
+  QuizEngine.prototype.afterTrafficResult = function () {
+    if (this.phase !== 'trafficResult') return;
+    if (this.traffic && this.traffic.nextTimer) clearTimeout(this.traffic.nextTimer);
+    this.traffic = null;
+    this.afterMiniResult('traffic');
+  };
+
+  // ---------------- v5.1 미니게임 ⑥: 순서 기억 (사이먼) — 3칸→4칸→5칸… 성공할 때마다 단계 상승 ----------------
+  QuizEngine.prototype.simonAliveList = function () {
+    var out = [];
+    if (!this.simon) return out;
+    for (var pid in this.simon.alive) if (Object.prototype.hasOwnProperty.call(this.simon.alive, pid) && this.simon.alive[pid]) out.push(pid);
+    return out;
+  };
+
+  QuizEngine.prototype.startSimonGame = function (ctx) {
+    this.clearTimers();
+    this.miniCtx = ctx || { round: 1, test: false };
+    this.phase = 'simon';
+    var alive = {};
+    var act = this.activePlayers();
+    act.forEach(function (p) { alive[p.pid] = true; });
+    this.simon = {
+      level: 0, seq: [], alive: alive, best: {}, clearedMs: {}, results: {}, responded: {},
+      stage: 'idle', deadline: 0, levelStartAt: 0, done: false,
+      timer: 0, showTimer: 0, endTimer: 0, nextTimer: 0
+    };
+    var self = this;
+    var mm = this.miniMeta();
+    this.emit('simonStart', { t: 'simonStart', round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList() });
+    this.simon.showTimer = setTimeout(function () {
+      if (self.simon) self.simon.showTimer = 0;
+      if (self.phase === 'simon' && self.simon && !self.simon.done) {
+        if (!self.simonAliveList().length) { self.finishSimonGame(); return; }
+        self.emitSimonLevel();
+      }
+    }, 450);
+  };
+
+  QuizEngine.prototype.emitSimonLevel = function () {
+    var s = this.simon;
+    if (!s || s.done) return;
+    s.level++;
+    var len = Math.min(QS.SIMON_MAX_LEN, QS.SIMON_START_LEN + s.level - 1);
+    // 클래식 사이먼: 앞 단계 순서에 새 색 1개를 이어 붙인다(같은 색 3연속만 피함)
+    while (s.seq.length < len) {
+      var c = Math.floor(Math.random() * 4), n = s.seq.length;
+      if (n >= 2 && c === s.seq[n - 1] && c === s.seq[n - 2]) continue;
+      s.seq.push(c);
+    }
+    s.seq = s.seq.slice(0, len);
+    var seq = s.seq.slice(0, len);
+    var showMs = QS.SIMON_LEAD_MS + len * (QS.SIMON_ON_MS + QS.SIMON_OFF_MS) + 260;
+    var inputMs = QS.SIMON_INPUT_BASE_MS + len * QS.SIMON_INPUT_PER_MS;
+    var now = Date.now();
+    s.stage = 'show';
+    s.responded = {};
+    s.levelStartAt = now;
+    s.deadline = now + showMs + inputMs;
+    var self = this;
+    var mm = this.miniMeta();
+    var lv = s.level;
+    this.emit('simonLevel', {
+      t: 'simonLevel', level: s.level, len: len, seq: seq, onMs: QS.SIMON_ON_MS, offMs: QS.SIMON_OFF_MS,
+      leadMs: QS.SIMON_LEAD_MS, showMs: showMs, inputMs: inputMs, deadline: s.deadline,
+      alive: this.simonAliveList(), maxLen: QS.SIMON_MAX_LEN,
+      round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
+    });
+    if (s.timer) clearTimeout(s.timer);
+    s.timer = setTimeout(function () {
+      if (self.simon) self.simon.timer = 0;
+      if (self.phase !== 'simon' || self.simon !== s || s.done || s.level !== lv) return;
+      s.stage = 'input';
+      self.emit('simonInput', { t: 'simonInput', level: s.level, inputMs: inputMs, deadline: s.deadline, alive: self.simonAliveList() });
+    }, showMs);
+    if (s.endTimer) clearTimeout(s.endTimer);
+    s.endTimer = setTimeout(function () {
+      if (self.simon) self.simon.endTimer = 0;
+      if (self.phase !== 'simon' || self.simon !== s || s.done || s.level !== lv) return;
+      if (s.stage !== 'input') return;
+      var alive = self.simonAliveList();
+      for (var i = 0; i < alive.length; i++) if (!s.responded[alive[i]]) s.responded[alive[i]] = { ok: false, timeout: true };
+      var done = 0;
+      for (var j = 0; j < alive.length; j++) if (s.responded[alive[j]]) done++;
+      self.emit('simonAnswered', { t: 'simonAnswered', count: done, total: alive.length, pid: null, ok: false, level: s.level, timeout: true });
+      self.endSimonLevelSoon(500);
+    }, showMs + inputMs);
+  };
+
+  QuizEngine.prototype.submitSimon = function (pid, msg) {
+    msg = msg || {};
+    var s = this.simon;
+    if (this.phase !== 'simon' || !s || s.done) return { ok: false, reason: 'late' };
+    if (!s.alive[pid]) return { ok: false, reason: 'out' };
+    if (Number(msg.level) !== s.level) return { ok: false, reason: 'stale' };
+    if (s.responded[pid]) return { ok: false, reason: 'dup' };
+    if (s.stage !== 'input') return { ok: false, reason: 'early' };
+    var taps = Array.isArray(msg.taps) ? msg.taps.slice(0, 12) : [];
+    var ok = taps.length === s.seq.length;
+    for (var i = 0; ok && i < taps.length; i++) if (Number(taps[i]) !== s.seq[i]) ok = false;
+    s.responded[pid] = { ok: !!ok, taps: taps };
+    if (ok) {
+      s.best[pid] = s.level;
+      s.clearedMs[pid] = (s.clearedMs[pid] || 0) + Math.max(0, Date.now() - s.levelStartAt);
+    }
+    var alive = this.simonAliveList(), done = 0;
+    for (var j = 0; j < alive.length; j++) if (s.responded[alive[j]]) done++;
+    this.emit('simonAnswered', { t: 'simonAnswered', count: done, total: alive.length, pid: pid, ok: !!ok, level: s.level });
+    if (alive.length > 0 && done >= alive.length) this.endSimonLevelSoon(900);
+    return { ok: true, correct: !!ok, level: s.level };
+  };
+
+  QuizEngine.prototype.checkAllSimon = function () {
+    var s = this.simon;
+    if (this.phase !== 'simon' || !s || s.done) return;
+    var alive = this.simonAliveList();
+    if (!alive.length) return;
+    var done = 0;
+    for (var i = 0; i < alive.length; i++) if (s.responded[alive[i]]) done++;
+    if (done >= alive.length) this.endSimonLevelSoon(900);
+  };
+
+  QuizEngine.prototype.endSimonLevelSoon = function (delay) {
+    var s = this.simon;
+    if (!s || s.nextTimer || s.done) return;
+    var self = this;
+    if (s.timer) { clearTimeout(s.timer); s.timer = 0; }
+    if (s.endTimer) { clearTimeout(s.endTimer); s.endTimer = 0; }
+    s.nextTimer = setTimeout(function () {
+      if (self.simon) self.simon.nextTimer = 0;
+      if (self.phase === 'simon' && self.simon === s && !s.done) self.evaluateSimonLevel();
+    }, delay);
+  };
+
+  QuizEngine.prototype.evaluateSimonLevel = function () {
+    var s = this.simon;
+    if (!s || s.done) return;
+    var alive = this.simonAliveList();
+    var anyOk = false;
+    for (var i = 0; i < alive.length; i++) {
+      var r = s.responded[alive[i]];
+      if (r && r.ok) anyOk = true;
+      else {
+        s.alive[alive[i]] = false;
+        s.results[alive[i]] = { best: s.level - 1, clearedMs: s.clearedMs[alive[i]] || 0, out: true };
+      }
+    }
+    if (anyOk && s.seq.length < QS.SIMON_MAX_LEN) { this.emitSimonLevel(); return; }
+    this.finishSimonGame();
+  };
+
+  QuizEngine.prototype.finishSimonGame = function () {
+    var s = this.simon;
+    if (!s || s.done) return;
+    s.done = true;
+    if (s.timer) { clearTimeout(s.timer); s.timer = 0; }
+    if (s.showTimer) { clearTimeout(s.showTimer); s.showTimer = 0; }
+    if (s.endTimer) { clearTimeout(s.endTimer); s.endTimer = 0; }
+    if (s.nextTimer) { clearTimeout(s.nextTimer); s.nextTimer = 0; }
+    var self = this;
+    var list = [];
+    this.players.forEach(function (p) {
+      var res = s.results[p.pid];
+      var best = res ? res.best : (s.best[p.pid] || 0);
+      var clearedMs = res ? res.clearedMs : (s.clearedMs[p.pid] || 0);
+      list.push({
+        pid: p.pid, nick: p.nick, avatar: p.avatar, connected: !!p.connected, isBot: !!p.isBot,
+        best: best, clearedMs: clearedMs, out: !!(res && res.out), rank: null, bonus: 0, total: p.score
+      });
+    });
+    list.sort(function (a, b) {
+      if (b.best !== a.best) return b.best - a.best;
+      if (a.best > 0 && a.clearedMs !== b.clearedMs) return a.clearedMs - b.clearedMs;
+      return String(a.pid) < String(b.pid) ? -1 : 1;
+    });
+    var prevB = null, prevT = null, prevRank = 0;
+    for (var k = 0; k < list.length; k++) {
+      var it = list[k];
+      var tk = it.best > 0 ? it.clearedMs : null;
+      if (prevB !== it.best || prevT !== tk) { prevRank = k + 1; prevB = it.best; prevT = tk; }
+      it.rank = prevRank;
+    }
+    for (var j = 0; j < list.length; j++) {
+      var r2 = list[j];
+      var b = r2.best > 0 ? (QS.SIMON_BONUS[Math.min(r2.rank - 1, QS.SIMON_BONUS.length - 1)] || 0) : 0;
+      r2.bonus = b;
+      var pl = self.players.get(r2.pid);
+      if (pl) { if (b) pl.score += b; r2.total = pl.score; }
+    }
+    this.phase = 'simonResult';
+    var mm = this.miniMeta();
+    this.emit('simonResult', {
+      t: 'simonResult', results: list, bonusTable: QS.SIMON_BONUS.slice(), levels: s.level,
+      autoNextMs: QS.SIMON_RESULT_MS, round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
+    });
+    this.simon.nextTimer = setTimeout(function () {
+      if (self.simon) self.simon.nextTimer = 0;
+      if (self.phase === 'simonResult') self.afterSimonResult();
+    }, QS.SIMON_RESULT_MS);
+  };
+
+  QuizEngine.prototype.afterSimonResult = function () {
+    if (this.phase !== 'simonResult') return;
+    if (this.simon && this.simon.nextTimer) clearTimeout(this.simon.nextTimer);
+    this.simon = null;
+    this.afterMiniResult('simon');
   };
 
   // ---------------- v3 미니게임: 하극상 룰렛 (R5 직전) ----------------
@@ -1408,7 +1953,8 @@
     this.pendingNextDoublePid = null;
     this.next2ActivePid = null;
     this.curOpts = []; this.curAns = -1; this.optOrder = null;
-    this.cup = null; this.mole = null;
+    this.cup = null; this.mole = null; this.odd = null; this.traffic = null; this.simon = null;
+    this.miniCtx = null; this.miniPlan = []; this._preTestScores = null;
     for (var k in this.used) if (this.used[k]) this.used[k].clear();
     this.doubleActive = {};
     this.fiftyRemoved = {};

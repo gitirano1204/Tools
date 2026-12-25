@@ -11,7 +11,8 @@
       join: $('#screen-join'), connect: $('#screen-connect'), lobby: $('#screen-lobby'),
       board: $('#screen-board'), question: $('#screen-question'), reveal: $('#screen-reveal'),
       stop: $('#screen-stop'), roulette: $('#screen-roulette'), final: $('#screen-final'),
-      cup: $('#screen-cup'), mole: $('#screen-mole'), addq: $('#screen-addq')
+      cup: $('#screen-cup'), mole: $('#screen-mole'), addq: $('#screen-addq'),
+      odd: $('#screen-odd'), traffic: $('#screen-traffic'), simon: $('#screen-simon')
     },
     joinDemoNote: $('#joinDemoNote'), joinCodeRow: $('#joinCodeRow'), joinCode: $('#joinCode'),
     nick: $('#nickInput'), avatarGrid: $('#avatarGrid'), joinBtn: $('#joinBtn'), joinMsg: $('#joinMsg'),
@@ -32,6 +33,7 @@
     aqTypeShort: $('#aqTypeShort'), aqTypeChoice: $('#aqTypeChoice'), aqShortBox: $('#aqShortBox'), aqChoiceBox: $('#aqChoiceBox'), aqAnswerText: $('#aqAnswerText'),
     hpClassicRow: $('#hpClassicRow'), hpCustomBox: $('#hpCustomBox'), hpPresets: $('#hpPresets'), hpCats: $('#hpCats'),
     hpStyleBoard: $('#hpStyleBoard'), hpStyleClassic: $('#hpStyleClassic'), hpCustomCountRow: $('#hpCustomCountRow'), hpDesc: $('#hpDesc'),
+    hpMiniRow: $('#hpMiniRow'), hpMiniTest: $('#hpMiniTest'),
     bRoundChip: $('#bRoundChip'), bEmoji: $('#bEmoji'), bTitle: $('#bTitle'), bSub: $('#bSub'),
     bPickTimer: $('#bPickTimer'), pickBar: $('#pickBar'), pickSec: $('#pickSec'),
     pickOptions: $('#pickOptions'), pickConfirm: $('#pickConfirm'), bPickerNote: $('#bPickerNote'),
@@ -51,6 +53,12 @@
     cupPhoneTitle: $('#cupPhoneTitle'), cupPhoneSub: $('#cupPhoneSub'), cupPhoneGrid: $('#cupPhoneGrid'),
     cupPhoneResult: $('#cupPhoneResult'), cupPhoneNote: $('#cupPhoneNote'),
     moleTime: $('#moleTime'), moleScore: $('#moleScore'), moleGrid: $('#moleGrid'), molePhoneResult: $('#molePhoneResult'), molePhoneNote: $('#molePhoneNote'),
+    moleBoard: $('#moleBoard'), moleCombo: $('#moleCombo'), moleHammer: $('#moleHammer'),
+    oddPhoneChip: $('#oddPhoneChip'), oddTime: $('#oddTime'), oddStageName: $('#oddStageName'), oddGrid: $('#oddGrid'), oddPhoneResult: $('#oddPhoneResult'), oddNote: $('#oddNote'),
+    trafficPhoneChip: $('#trafficPhoneChip'), trafficPhoneTitle: $('#trafficPhoneTitle'), ptl: $('#ptl'), ptlRed: $('#ptlRed'), ptlGreen: $('#ptlGreen'),
+    trafficTapBtn: $('#trafficTapBtn'), trafficPhoneTime: $('#trafficPhoneTime'), trafficNote: $('#trafficNote'), trafficPhoneResult: $('#trafficPhoneResult'),
+    simonPhoneChip: $('#simonPhoneChip'), simonPhoneLevel: $('#simonPhoneLevel'), simonPhoneLen: $('#simonPhoneLen'), simonPhoneTitle: $('#simonPhoneTitle'),
+    simonPad: $('#simonPad'), simonProgress: $('#simonProgress'), simonNote: $('#simonNote'), simonPhoneResult: $('#simonPhoneResult'),
     stopBigClock: $('#stopBigClock'), stopBtn: $('#stopBtn'), stopNote: $('#stopNote'), stopResultList: $('#stopResultList'),
     roulettePhoneTitle: $('#roulettePhoneTitle'), roulettePhoneSub: $('#roulettePhoneSub'),
     roulettePhoneGrid: $('#roulettePhoneGrid'), rouletteSpinBtn: $('#rouletteSpinBtn'),
@@ -87,7 +95,8 @@
   // v3: 방장·방 규칙 상태
   var hostPid = null;
   var cfg = { mode: 'board', count: 10, customStyle: 'board', customCount: 10, cats: null };
-  var cfgInfo = { categories: [], counts: {}, presets: QS.PRESETS, customQCount: 0, customCat: QS.CUSTOMQ_CAT };
+  var cfgInfo = { categories: [], counts: {}, presets: QS.PRESETS, customQCount: 0, customCat: QS.CUSTOMQ_CAT, miniPlan: [] };
+  var miniPlan = [];
 
   // v3: 셔플 폭탄
   var choiceOrder = [0, 1, 2, 3];
@@ -100,7 +109,10 @@
   var stopPressed = false;
   var cupPickDeadline = 0, cupPickTimer = 0, cupPicked = false;
   var moleRunning = false, moleScore = 0, moleEndAt = 0, moleTickTimer = 0, moleSpawnTimer = 0, moleUpCells = [];
-  var moleRunToken = 0;
+  var moleRunToken = 0, moleCombo = 0, moleComboTimer = 0, moleScoreVals = { normal: 10, golden: 20, bomb: -10 };
+  var odd = { active: false, stage: 0, grid: null, wrongs: 0, startAt: 0, clearedAt: [], deadline: 0, done: false, token: 0, tickTimer: 0, lock: 0, seedBase: 0 };
+  var traffic = { active: false, state: 'idle', greenAt: 0, pressed: false, greenLocal: 0, deadline: 0, timers: [], raf: 0, resultSent: false };
+  var simon = { level: 0, seq: [], alive: true, stage: 'idle', taps: [], timers: [], inputActive: false, deadline: 0, raf: 0, done: false };
   var stopTargetMs = QS.STOP_TARGET_MS;
   var rouletteOutcomes = [];
   var rouletteIndex = -1;
@@ -114,7 +126,7 @@
   // v4: TV 상태 동기화 (stateSeq·phase·qKey)
   var curState = { seq: 0, phase: '', qKey: '' };
   var lastSyncReq = 0;
-  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1, cupStart: 1, cupPick: 1, cupResult: 1, moleStart: 1, moleResult: 1 };
+  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1, cupStart: 1, cupPick: 1, cupResult: 1, moleStart: 1, moleResult: 1, oddStart: 1, oddResult: 1, trafficStart: 1, trafficResult: 1, simonStart: 1, simonLevel: 1, simonInput: 1, simonResult: 1 };
 
   // v4: 내 문제 추가 화면 (QR addq=1 모드 또는 방장 폰 패널)
   var ADDQ_MODE = params.get('addq') === '1';
@@ -139,6 +151,9 @@
     if (rouletteSpinTimer) { clearTimeout(rouletteSpinTimer); rouletteSpinTimer = 0; }
     if (cupPickTimer) { clearInterval(cupPickTimer); cupPickTimer = 0; }
     stopMoleLocal();
+    clearOddLocal();
+    clearTrafficLocal();
+    clearSimonLocal();
   }
 
   function toast(text, ms) {
@@ -204,13 +219,16 @@
     send = guestSend;
     if (params.has('debug')) {
       window.__qsPlayer = {
-        getCfg: function () { return { mode: cfg.mode, count: cfg.count, customStyle: cfg.customStyle, customCount: cfg.customCount, cats: cfg.cats ? cfg.cats.slice() : null }; },
+        getCfg: function () { return { mode: cfg.mode, count: cfg.count, customStyle: cfg.customStyle, customCount: cfg.customCount, cats: cfg.cats ? cfg.cats.slice() : null, miniPick: cfg.miniPick || null, miniPlan: miniPlan.slice() }; },
         getHostPid: function () { return hostPid; },
         getPid: function () { return me.pid; },
         getState: function () { return { seq: curState.seq, phase: curState.phase, qKey: curState.qKey, screen: phase }; },
         _stale: function () { curState.seq = -1; },   // E2E 전용: 폰 상태를 인위적으로 어긋나게 해 sync 회복을 점검
-        getMole: function () { return { running: moleRunning, score: moleScore, time: el.moleTime ? el.moleTime.textContent : '' }; },
-        getCup: function () { return { picked: cupPicked }; }
+        getMole: function () { return { running: moleRunning, score: moleScore, time: el.moleTime ? el.moleTime.textContent : '', combo: moleCombo, up: document.querySelectorAll('#moleGrid .mole-cell.up').length }; },
+        getCup: function () { return { picked: cupPicked, n: cupPickN }; },
+        getOdd: function () { return { stage: odd.stage, wrongs: odd.wrongs, active: odd.active, done: odd.done, odd: odd.grid ? odd.grid.odd : -1, size: odd.grid ? odd.grid.size : 0 }; },
+        getTraffic: function () { return { state: traffic.state, pressed: traffic.pressed, active: traffic.active, time: el.trafficPhoneTime ? el.trafficPhoneTime.textContent : '' }; },
+        getSimon: function () { return { level: simon.level, seq: simon.seq.slice(), taps: simon.taps.slice(), alive: simon.alive, inputActive: simon.inputActive, stage: simon.stage }; }
       };
     }
     // v4: TV 「✏️ 내 문제」 모달의 QR → play.html?room=XXXX&addq=1 (입장 없이 바로 내 문제 추가 화면)
@@ -321,15 +339,30 @@
     });
     el.moleGrid.addEventListener('pointerdown', function (e) {
       var cell = e.target && e.target.closest ? e.target.closest('.mole-cell') : null;
-      if (!cell || !moleRunning) return;
-      if (!cell.classList.contains('up')) return;
-      e.preventDefault();
-      cell.classList.remove('up');
-      cell.classList.add('hit');
-      setTimeout(function () { cell.classList.remove('hit'); }, 180);
-      moleScore++;
-      el.moleScore.textContent = String(moleScore);
-      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e2) {}
+      onMolePointerDown(cell, e);
+    });
+    // v5.1: 다른 그림 1개 찾기 · 신호등 · 사이먼 + 방장 폰 미니게임 선택
+    el.oddGrid.addEventListener('click', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest('.odd-card') : null;
+      if (!card) return;
+      onOddCardTap(Number(card.getAttribute('data-idx')), card);
+    });
+    el.trafficTapBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); onTrafficTap(); });
+    el.simonPad.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.psimon-btn') : null;
+      if (!b) return;
+      onSimonTap(Number(b.getAttribute('data-c')));
+    });
+    if (el.hpMiniRow) el.hpMiniRow.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== el.hpMiniRow && !(t.getAttribute && t.getAttribute('data-mini') != null)) t = t.parentNode;
+      if (!t || t === el.hpMiniRow) return;
+      var v = t.getAttribute('data-mini');
+      sendHostCtl({ action: 'cfg', cfg: { miniPick: v || null } });
+      sfx('select');
+    });
+    if (el.hpMiniTest) el.hpMiniTest.addEventListener('click', function () {
+      sendHostCtl({ action: 'miniTest', id: cfg.miniPick || null });
       sfx('select');
     });
     // v4.1: 단답형 입력 + 내 문제 형식 탭
@@ -680,6 +713,44 @@
       case 'moleResult':
         showMoleResult(msg);
         break;
+      case 'oddStart':
+        players = msg.players || players;
+        showOddStart(msg);
+        break;
+      case 'oddResult':
+        players = msg.players || players;
+        showOddResult(msg);
+        break;
+      case 'trafficStart':
+        players = msg.players || players;
+        showTrafficStart(msg);
+        break;
+      case 'trafficAnswered':
+        break;
+      case 'trafficResult':
+        players = msg.players || players;
+        showTrafficResult(msg);
+        break;
+      case 'simonStart':
+        players = msg.players || players;
+        showSimonStart(msg);
+        break;
+      case 'simonLevel':
+        players = msg.players || players;
+        showSimonLevel(msg);
+        break;
+      case 'simonInput':
+        showSimonInput(msg);
+        break;
+      case 'simonAnswered':
+        break;
+      case 'simonResult':
+        players = msg.players || players;
+        showSimonResult(msg);
+        break;
+      case 'simonReject':
+        toast(msg.reason || '지금은 누를 수 없어요.');
+        break;
       case 'cupReject':
         cupPicked = false;
         setCupButtonsEnabled(true);
@@ -756,6 +827,8 @@
     if (Array.isArray(msg.categories)) cfgInfo.categories = msg.categories.slice();
     if (msg.counts && typeof msg.counts === 'object') cfgInfo.counts = msg.counts;
     if (Array.isArray(msg.presets)) cfgInfo.presets = msg.presets;
+    if (Array.isArray(msg.minigames)) cfgInfo.minigames = msg.minigames;
+    if (Array.isArray(msg.miniPlan)) { miniPlan = msg.miniPlan.slice(); cfgInfo.miniPlan = miniPlan; }
     if (msg.customQCount != null) cfgInfo.customQCount = msg.customQCount;
     if (msg.customCat) cfgInfo.customCat = msg.customCat;
     if (msg.players) players = msg.players;
@@ -815,7 +888,17 @@
       });
     }
     var n = cfg.cats ? cfg.cats.length : (cfgInfo.categories || []).length;
-    if (m === 'board') el.hpDesc.textContent = '5라운드 보드 15문제 · 맞춘 순서 100/80/60/50점 · R1 뒤 야바위 컵 · R2 뒤 스톱 · R3 뒤 두더지 · R4 뒤 룰렛';
+    if (m === 'board') el.hpDesc.textContent = '5라운드 보드 15문제 · 맞춘 순서 100/80/60/50점 · R1~R3 뒤 미니게임 6종 로테이션 · R4 뒤 하극상 룰렛';
+    // v5.1: 방장 폰 미니게임 선택 칩
+    if (el.hpMiniRow) {
+      var curMini = cfg.miniPick || null;
+      var mh = '<button type="button" class="hp-mini-chip' + (!curMini ? ' sel' : '') + '" data-mini="">🔀 자동 로테이션</button>';
+      QS.MINIGAMES.forEach(function (mg) {
+        mh += '<button type="button" class="hp-mini-chip' + (curMini === mg.id ? ' sel' : '') + '" data-mini="' + mg.id + '">' + mg.icon + ' ' + QS.esc(mg.name) + '</button>';
+      });
+      el.hpMiniRow.innerHTML = mh;
+      if (el.hpMiniTest) el.hpMiniTest.textContent = curMini ? ('🎲 ' + QS.miniInfo(curMini).icon + ' ' + QS.miniInfo(curMini).name + ' 출격 (대기실 체험)') : '🎲 미니게임 랜덤 출격 (대기실 체험)';
+    }
     else if (m === 'classic') el.hpDesc.textContent = '클래식 ' + (cfg.count || 10) + '문제 · 맞춘 순서 100/80/60/50점, 중간 ×2, 마지막 ×3 · 아이템 5종';
     else if (m === 'speedox') el.hpDesc.textContent = '⚡ 스피드 OX 20 · 5초 광속 O/X 20문제 · 맞춘 순서 100/80/60/50점 · 아이템 없음';
     else if (cfg.customStyle === 'classic') el.hpDesc.textContent = '커스텀 클래식 ' + (cfg.customCount || 10) + '문제 · 고른 ' + n + '분야에서 출제 · 맞춘 순서 차등 점수';
@@ -1581,8 +1664,13 @@
     el.hostNextBtn.classList.toggle('hidden', !host);
     if (host) {
       if (r.isLast) el.hostNextBtn.textContent = '🏆 최종 결과 보기 ▶';
-      else if (r.roundEnd) el.hostNextBtn.textContent = (r.mode === 'board' && r.round === 1) ? '🥤 야바위 컵 섞기 ▶' : (r.mode === 'board' && r.round === 2) ? '⏱ 눈치 7.00초 스톱 ▶' : (r.mode === 'board' && r.round === 3) ? '🐹 두더지 잡기 ▶' : (r.mode === 'board' && r.round === 4) ? '🎰 하극상 룰렛 ▶' : '🗺️ 다음 라운드 ▶';
-      else el.hostNextBtn.textContent = '다음 문제 ▶';
+      else if (r.roundEnd) {
+        if (r.mode === 'board' && r.round >= 1 && r.round <= 3) {
+          var mgn = (miniPlan && miniPlan[r.round - 1]) ? QS.miniInfo(miniPlan[r.round - 1]) : null;
+          el.hostNextBtn.textContent = mgn ? (mgn.icon + ' ' + mgn.name + ' ▶') : '🎮 미니게임 ▶';
+        } else if (r.mode === 'board' && r.round === 4) el.hostNextBtn.textContent = '🎰 하극상 룰렛 ▶';
+        else el.hostNextBtn.textContent = '🗺️ 다음 라운드 ▶';
+      } else el.hostNextBtn.textContent = '다음 문제 ▶';
     }
 
     sfx(myRes && myRes.correct ? 'correct' : 'wrong');
@@ -1591,10 +1679,11 @@
     doubleActive = false; fiftyRemoved = null; hintRemoved = -1;
   }
 
-  // ---------------- v5: 야바위 컵 섞기 (폰 선택) ----------------
+  // ---------------- v5.1: 야바위 컵 섞기 (폰 선택 · 1~4번 버튼) ----------------
+  var cupPickN = 3;
   function setCupButtonsEnabled(on) {
     var btns = el.cupPhoneGrid.querySelectorAll('.cup-pick-btn');
-    for (var i = 0; i < btns.length; i++) btns[i].disabled = !on;
+    for (var i = 0; i < btns.length; i++) if (!btns[i].classList.contains('hidden')) btns[i].disabled = !on;
   }
   function resetCupButtons() {
     var btns = el.cupPhoneGrid.querySelectorAll('.cup-pick-btn');
@@ -1605,10 +1694,11 @@
     showScreen('cup');
     cupPicked = false; cupPickDeadline = 0;
     el.cupPhoneTitle.textContent = '야바위 컵 섞기!';
-    el.cupPhoneSub.textContent = 'TV를 보고 공이 어느 컵으로 갔는지 맞혀 보세요!';
-    var n = p.cups || 3;
+    cupPickN = p.cups || 3;
+    el.cupPhoneSub.textContent = 'TV를 보고 공이 어느 컵으로 갔는지 맞혀 보세요! (컵 ' + cupPickN + '개)';
     var btns = el.cupPhoneGrid.querySelectorAll('.cup-pick-btn');
-    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('hidden', i >= n);
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('hidden', i >= cupPickN);
+    el.cupPhoneGrid.classList.toggle('n4', cupPickN > 3);
     resetCupButtons();
     el.cupPhoneGrid.classList.add('hidden');
     setCupButtonsEnabled(false);
@@ -1620,6 +1710,7 @@
   function showCupPick(p) {
     if (phase !== 'cup') showScreen('cup');
     cupPicked = false;
+    cupPickN = p.cups || 3;
     resetCupButtons();
     el.cupPhoneGrid.classList.remove('hidden');
     setCupButtonsEnabled(true);
@@ -1642,7 +1733,7 @@
   }
   function onCupPick(choice) {
     if (phase !== 'cup' || cupPicked) return;
-    if (choice < 0 || choice > 2) return;
+    if (choice < 0 || choice >= cupPickN) return;
     cupPicked = true;
     setCupButtonsEnabled(false);
     var btns = el.cupPhoneGrid.querySelectorAll('.cup-pick-btn');
@@ -1671,16 +1762,19 @@
     el.cupPhoneResult.innerHTML = '<span class="cpr-icon">' + icon + '</span><b class="cpr-label">' + QS.esc(label) + '</b>' +
       '<span class="cpr-detail">' + QS.esc(detail) + '</span>';
     el.cupPhoneResult.classList.remove('hidden');
-    el.cupPhoneNote.textContent = '잠시 후 다음 분야 선택으로 이어져요!';
+    el.cupPhoneNote.textContent = (d.test ? '잠시 후 대기실로 돌아가요!' : '잠시 후 다음 분야 선택으로 이어져요!');
     sfx(mine && mine.correct ? 'correct' : 'wrong');
   }
 
-  // ---------------- v5: 폰 10초 두더지 잡기 ----------------
+  // ---------------- v5.1: 폰 10초 두더지 잡기 (정사각형 잔디밭 · 3종 캐릭터 · 타격감) ----------------
+  var MOLE_ASSET = 'assets/minigames/';
   function stopMoleLocal() {
     moleRunning = false;
     moleRunToken++;
     if (moleTickTimer) { clearInterval(moleTickTimer); moleTickTimer = 0; }
     if (moleSpawnTimer) { clearTimeout(moleSpawnTimer); moleSpawnTimer = 0; }
+    if (moleComboTimer) { clearTimeout(moleComboTimer); moleComboTimer = 0; }
+    if (el.moleHammer) el.moleHammer.classList.remove('swing');
   }
   function buildMoleGrid() {
     el.moleGrid.innerHTML = '';
@@ -1689,31 +1783,142 @@
       b.type = 'button';
       b.className = 'mole-cell';
       b.setAttribute('data-cell', String(i));
-      b.innerHTML = '<span class="mole-hole"></span><span class="mole-mole">🐹</span>';
+      b.innerHTML = '<span class="mole-turf"></span>' +
+        '<span class="mole-clip"><img class="mole-char" src="' + MOLE_ASSET + 'mole_normal.png" alt="" draggable="false"></span>' +
+        '<img class="mole-hole-img" src="' + MOLE_ASSET + 'hole.png" alt="" draggable="false">' +
+        '<span class="mole-pts"></span>';
       el.moleGrid.appendChild(b);
     }
+  }
+  function moleSetCell(cell, type) {
+    var img = cell.querySelector('.mole-char');
+    var src = type === 'golden' ? (MOLE_ASSET + 'mole_golden.png') : (type === 'bomb' ? (MOLE_ASSET + 'mole_bomb.png') : (MOLE_ASSET + 'mole_normal.png'));
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    cell.setAttribute('data-type', type);
+    cell.classList.remove('type-normal', 'type-golden', 'type-bomb');
+    cell.classList.add('type-' + type, 'up');
+  }
+  function moleClearCell(cell) {
+    cell.classList.remove('up', 'type-normal', 'type-golden', 'type-bomb');
   }
   function spawnMoles(token) {
     if (!moleRunning || token !== moleRunToken) return;
     var cells = el.moleGrid.querySelectorAll('.mole-cell');
     var free = [];
     for (var i = 0; i < cells.length; i++) if (!cells[i].classList.contains('up')) free.push(cells[i]);
-    var want = Math.random() < 0.45 ? 2 : 1;
+    var elapsed = moleEndAt - performance.now();
+    var total = QS.MOLE_MS || 10000;
+    var late = elapsed < total * 0.45;
+    var want = (late ? Math.random() < 0.62 : Math.random() < 0.42) ? 2 : 1;
     for (var k = 0; k < want && free.length; k++) {
       var idx = Math.floor(Math.random() * free.length);
       var cell = free.splice(idx, 1)[0];
-      cell.classList.add('up');
-      (function (c) {
-        setTimeout(function () { if (c) c.classList.remove('up'); }, 680 + Math.random() * 260);
-      })(cell);
+      var r = Math.random();
+      var type = r < 0.13 ? 'golden' : (r < 0.28 ? 'bomb' : 'normal');
+      moleSetCell(cell, type);
+      (function (c, tp) {
+        var upMs = tp === 'golden' ? (420 + Math.random() * 130) : (tp === 'bomb' ? (640 + Math.random() * 200) : (700 + Math.random() * 240));
+        setTimeout(function () { if (moleRunning) moleClearCell(c); }, upMs);
+      })(cell, type);
     }
-    moleSpawnTimer = setTimeout(function () { spawnMoles(token); }, 340 + Math.random() * 260);
+    var gap = late ? (270 + Math.random() * 180) : (350 + Math.random() * 240);
+    moleSpawnTimer = setTimeout(function () { spawnMoles(token); }, gap);
+  }
+  function moleFxAt(x, y, kind) {
+    var br = el.moleBoard.getBoundingClientRect();
+    var px = x - br.left, py = y - br.top;
+    // 떠오르는 점수 팝업
+    var pop = document.createElement('span');
+    pop.className = 'mole-popup ' + (kind === 'bomb' ? 'p-bomb' : (kind === 'golden' ? 'p-gold' : 'p-plus'));
+    pop.textContent = kind === 'bomb' ? ('-' + Math.abs(moleScoreVals.bomb || 10)) : ('+' + (moleScoreVals[kind] || 10));
+    pop.style.left = px + 'px'; pop.style.top = py + 'px';
+    el.moleBoard.appendChild(pop);
+    setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 760);
+    // 먼지/별 파티클
+    var n = kind === 'golden' ? 10 : (kind === 'bomb' ? 12 : 6);
+    for (var i = 0; i < n; i++) {
+      (function () {
+        var p = document.createElement('i');
+        p.className = 'mole-fx ' + (kind === 'golden' ? 'gold' : (kind === 'bomb' ? 'smoke' : 'dust'));
+        var ang = Math.random() * Math.PI * 2, dist = 26 + Math.random() * 46;
+        p.style.left = px + 'px'; p.style.top = py + 'px';
+        p.style.setProperty('--tx', Math.round(Math.cos(ang) * dist) + 'px');
+        p.style.setProperty('--ty', Math.round(Math.sin(ang) * dist - 12) + 'px');
+        el.moleBoard.appendChild(p);
+        setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 520);
+      })();
+    }
+  }
+  function moleShowHammer(x, y) {
+    if (!el.moleHammer) return;
+    el.moleHammer.style.left = x + 'px';
+    el.moleHammer.style.top = y + 'px';
+    el.moleHammer.classList.remove('swing');
+    void el.moleHammer.offsetWidth;
+    el.moleHammer.classList.add('swing');
+    setTimeout(function () { if (el.moleHammer) el.moleHammer.classList.remove('swing'); }, 240);
+  }
+  function moleShake(big) {
+    if (!el.moleBoard) return;
+    el.moleBoard.classList.remove('m-shake', 'm-shake-big');
+    void el.moleBoard.offsetWidth;
+    el.moleBoard.classList.add(big ? 'm-shake-big' : 'm-shake');
+    setTimeout(function () { if (el.moleBoard) el.moleBoard.classList.remove('m-shake', 'm-shake-big'); }, 220);
+  }
+  function moleComboShow(n) {
+    if (!el.moleCombo) return;
+    if (n < 3) { el.moleCombo.classList.remove('show'); return; }
+    el.moleCombo.textContent = n + '연타!';
+    el.moleCombo.classList.remove('show', 'bump');
+    void el.moleCombo.offsetWidth;
+    el.moleCombo.classList.add('show', 'bump');
+  }
+  function onMolePointerDown(cell, e) {
+    if (!cell || !moleRunning) return;
+    if (!cell.classList.contains('up')) return;
+    if (e && e.preventDefault) e.preventDefault();
+    var type = cell.getAttribute('data-type') || 'normal';
+    var br = cell.getBoundingClientRect();
+    var cx = (e && e.clientX) ? e.clientX : (br.left + br.width / 2);
+    var cy = (e && e.clientY) ? e.clientY : (br.top + br.height / 2);
+    moleClearCell(cell);
+    var pts = (type === 'bomb') ? -Math.abs(moleScoreVals.bomb || 10) : (moleScoreVals[type] || (type === 'golden' ? 20 : 10));
+    moleScore = Math.max(0, moleScore + pts);
+    el.moleScore.textContent = String(moleScore);
+    cell.classList.remove('hit', 'hit-bomb', 'hit-gold');
+    void cell.offsetWidth;
+    cell.classList.add(type === 'bomb' ? 'hit-bomb' : (type === 'golden' ? 'hit-gold' : 'hit'));
+    setTimeout(function () { cell.classList.remove('hit', 'hit-bomb', 'hit-gold'); }, 260);
+    moleShowHammer(cx, cy);
+    moleFxAt(cx, cy, type);
+    if (type === 'bomb') {
+      sfx('bomb');
+      try { if (navigator.vibrate) navigator.vibrate(45); } catch (e2) {}
+      moleShake(true);
+      moleCombo = 0; moleComboShow(0);
+    } else if (type === 'golden') {
+      sfx('goldMole');
+      try { if (navigator.vibrate) navigator.vibrate([12, 22, 12]); } catch (e3) {}
+      moleShake(false);
+      moleCombo++;
+      if (moleCombo >= 3) sfx('combo', { n: moleCombo });
+      moleComboShow(moleCombo);
+    } else {
+      sfx('hammer');
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e4) {}
+      moleShake(false);
+      moleCombo++;
+      if (moleCombo >= 3) sfx('combo', { n: moleCombo });
+      moleComboShow(moleCombo);
+    }
+    if (moleComboTimer) clearTimeout(moleComboTimer);
+    moleComboTimer = setTimeout(function () { moleCombo = 0; moleComboShow(0); }, 1400);
   }
   function finishMoleLocal(token) {
     if (!moleRunning || token !== moleRunToken) return;
     stopMoleLocal();
     el.moleTime.textContent = '0';
-    el.molePhoneNote.textContent = '점수 제출 완료! 결과를 기다려요… (+' + moleScore + '점)';
+    el.molePhoneNote.textContent = '점수 제출 완료! 결과를 기다려요… (' + moleScore + '점)';
     try { if (navigator.vibrate) navigator.vibrate([30, 40, 30]); } catch (e) {}
     send({ t: 'moleScore', score: moleScore });
     sfx('bonus');
@@ -1722,17 +1927,20 @@
     clearTimers(); clearEffects(); hideSheet(); clearPick();
     showScreen('mole');
     stopMoleLocal();
+    moleScoreVals = p.scores || QS.MOLE_SCORES || { normal: 10, golden: 20, bomb: -10 };
     moleRunning = true;
-    moleScore = 0;
+    moleScore = 0; moleCombo = 0;
     var ms = p.ms || QS.MOLE_MS;
     moleEndAt = performance.now() + ms;
     var token = ++moleRunToken;
     buildMoleGrid();
+    if (el.moleBoard) el.moleBoard.classList.remove('hidden');
     el.moleScore.textContent = '0';
     el.moleTime.textContent = String(Math.ceil(ms / 1000));
     el.molePhoneResult.classList.add('hidden');
     el.molePhoneResult.innerHTML = '';
-    el.molePhoneNote.textContent = '두더지가 올라오면 바로 터치! 10초 동안 최대한 많이 잡으세요!';
+    el.molePhoneNote.textContent = '두더지·황금 두더지·폭탄! 올라오면 바로 터치! (폭탄은 −10)';
+    moleComboShow(0);
     spawnMoles(token);
     moleTickTimer = setInterval(function () {
       if (!moleRunning || token !== moleRunToken) return;
@@ -1746,6 +1954,7 @@
     if (phase !== 'mole') showScreen('mole');
     stopMoleLocal();
     if (el.moleGrid) el.moleGrid.innerHTML = '';
+    if (el.moleBoard) el.moleBoard.classList.add('hidden');
     var mine = null;
     (d.results || []).forEach(function (x) { if (x.pid === me.pid) mine = x; });
     var rows = (d.results || []).map(function (x) {
@@ -1760,7 +1969,379 @@
     var head = mine ? (mine.bonus > 0 ? ('🎉 ' + mine.rank + '등! 보너스 +' + QS.fmt(mine.bonus) + '점') : ('🐹 내 점수 ' + mine.score + '점 · 이번엔 보너스 없음')) : '🐹 두더지 잡기 결과';
     el.molePhoneResult.innerHTML = '<div class="mpr-head">' + QS.esc(head) + '</div>' + rows;
     el.molePhoneResult.classList.remove('hidden');
-    el.molePhoneNote.textContent = '잠시 후 R4 분야 선택으로 이어져요!';
+    el.molePhoneNote.textContent = d.test ? '잠시 후 대기실로 돌아가요!' : ('잠시 후 R' + ((d.nextRound || 4)) + ' 분야 선택으로 이어져요!');
+    sfx(mine && mine.bonus > 0 ? 'correct' : 'wrong');
+  }
+
+  // ---------------- v5.1: 🎨 다른 그림 1개 찾기 (폰 독립 그리드 · 3단계) ----------------
+  function clearOddLocal() {
+    if (odd.tickTimer) { clearInterval(odd.tickTimer); odd.tickTimer = 0; }
+    odd.active = false;
+    odd.token++;
+  }
+  function oddStagePills() {
+    var pills = document.querySelectorAll('.odd-stage-pill');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('done', i < odd.stage);
+      pills[i].classList.toggle('on', i === odd.stage);
+    }
+  }
+  function renderOddStage() {
+    var st = QS.ODD_STAGES[odd.stage] || QS.ODD_STAGES[0];
+    odd.grid = QS.buildOddGrid(QS.hashStr(odd.seedBase + '-s' + odd.stage), odd.stage);
+    el.oddGrid.className = 'odd-grid phone size-' + odd.grid.size;
+    var html = '';
+    for (var i = 0; i < odd.grid.cards.length; i++) html += QS.oddCardHtml(odd.grid.cards[i], i);
+    el.oddGrid.innerHTML = html;
+    el.oddStageName.textContent = (odd.stage + 1) + '단계 · ' + st.size + '×' + st.size + ' · ' + (st.mode === 'face' ? '표정 차이' : (st.mode === 'color' ? '색 차이' : '종합'));
+    oddStagePills();
+  }
+  function oddRestartNow() {
+    odd.lock = performance.now() + 420;
+    setTimeout(function () {
+      if (!odd.active || odd.done) return;
+      if (odd.stage >= QS.ODD_STAGES.length) return;
+      renderOddStage();
+      odd.lock = 0;
+      el.oddNote.textContent = (odd.stage + 1) + '단계! 다른 카드 1장을 찾아 탭!';
+    }, 420);
+  }
+  function onOddCardTap(idx, cardEl) {
+    if (!odd.active || odd.done || !odd.grid) return;
+    if (performance.now() < odd.lock) return;
+    if (idx === odd.grid.odd) {
+      if (cardEl) cardEl.classList.add('found');
+      sfx('oddRight');
+      try { if (navigator.vibrate) navigator.vibrate(22); } catch (e) {}
+      odd.stage++;
+      odd.clearedAt.push(Math.round(Date.now() - odd.startAt));
+      try { send({ t: 'oddProgress', cleared: odd.stage }); } catch (e2) {}
+      if (odd.stage >= QS.ODD_STAGES.length) {
+        finishOddLocal(true);
+      } else {
+        el.oddNote.textContent = '✅ 정답! 다음 단계 준비…';
+        oddRestartNow();
+      }
+    } else {
+      odd.wrongs++;
+      if (cardEl) {
+        cardEl.classList.add('wrong');
+        (function (c) { setTimeout(function () { if (c) c.classList.remove('wrong'); }, 380); })(cardEl);
+      }
+      sfx('wrong');
+      try { if (navigator.vibrate) navigator.vibrate(30); } catch (e3) {}
+      odd.lock = performance.now() + 480;
+      el.oddNote.textContent = '❌ 다른 카드예요! (오탭 ' + odd.wrongs + ')';
+    }
+  }
+  function finishOddLocal(allDone) {
+    if (odd.done) return;
+    odd.done = true;
+    odd.active = false;
+    odd.token++;
+    if (odd.tickTimer) { clearInterval(odd.tickTimer); odd.tickTimer = 0; }
+    var elapsed = allDone ? (odd.clearedAt[odd.clearedAt.length - 1] || Math.round(Date.now() - odd.startAt)) : Math.round(Math.min(QS.ODD_MS, Date.now() - odd.startAt));
+    el.oddTime.textContent = '0';
+    send({ t: 'odd', cleared: odd.stage, elapsedMs: elapsed, wrongs: odd.wrongs });
+    el.oddNote.textContent = allDone ? '🎉 3단계 완주! 결과를 기다려요…' : '⏰ 시간 종료! ' + odd.stage + '/3단계 제출 완료';
+    sfx(allDone ? 'bonus' : 'select');
+  }
+  function showOddStart(p) {
+    clearTimers(); clearEffects(); hideSheet(); clearPick();
+    showScreen('odd');
+    clearOddLocal();
+    odd.active = true; odd.done = false; odd.stage = 0; odd.wrongs = 0; odd.clearedAt = []; odd.lock = 0;
+    odd.startAt = Date.now();
+    odd.deadline = Date.now() + (p.remainingMs != null ? p.remainingMs : (p.ms || QS.ODD_MS));
+    odd.seedBase = QS.hashStr(me.pid + '-' + Date.now() + '-' + Math.floor(Math.random() * 1e9));
+    odd.token++;
+    var myToken = odd.token;
+    el.oddPhoneChip.textContent = (p.test ? '🎨 대기실 체험' : '🎨 R' + (p.round || 1) + ' 보너스 미니게임') + ' · 다른 그림 1개 찾기';
+    el.oddPhoneResult.classList.add('hidden');
+    el.oddPhoneResult.innerHTML = '';
+    el.oddNote.textContent = '미묘하게 다른 카드 1장을 찾아 탭! 3단계를 먼저 다 찾으면 보너스!';
+    renderOddStage();
+    var tick = function () {
+      if (!odd.active || myToken !== odd.token) return;
+      var rem = Math.max(0, odd.deadline - Date.now());
+      el.oddTime.textContent = String(Math.ceil(rem / 1000));
+      if (rem <= 0) { finishOddLocal(false); }
+    };
+    tick();
+    odd.tickTimer = setInterval(tick, 200);
+    sfx('start');
+  }
+  function showOddResult(d) {
+    if (phase !== 'odd') showScreen('odd');
+    odd.active = false;
+    if (odd.tickTimer) { clearInterval(odd.tickTimer); odd.tickTimer = 0; }
+    var mine = null;
+    (d.results || []).forEach(function (x) { if (x.pid === me.pid) mine = x; });
+    var rows = (d.results || []).map(function (x) {
+      var medal = x.rank === 1 ? '🥇' : x.rank === 2 ? '🥈' : x.rank === 3 ? '🥉' : (x.rank + '등');
+      return '<div class="mpr-row' + (x.pid === me.pid ? ' me' : '') + (x.bonus > 0 ? ' on' : '') + '">' +
+        '<span class="mpr-rank">' + medal + '</span>' +
+        '<span class="mpr-av">' + QS.avatarHtml(x.avatar) + '</span>' +
+        '<span class="mpr-nick">' + QS.esc(x.nick) + '</span>' +
+        '<span class="mpr-score">' + x.cleared + '/3단계' + (x.elapsedMs != null ? (' · ' + (x.elapsedMs / 1000).toFixed(1) + '초') : '') + '</span>' +
+        '<b class="mpr-bonus">' + (x.bonus > 0 ? ('+' + QS.fmt(x.bonus)) : '+0') + '</b></div>';
+    }).join('');
+    var head = mine ? (mine.bonus > 0 ? ('🎉 ' + mine.rank + '등! 보너스 +' + QS.fmt(mine.bonus) + '점') : ('🎨 내 기록 ' + mine.cleared + '/3단계 · 이번엔 보너스 없음')) : '🎨 다른 그림 1개 찾기 결과';
+    el.oddPhoneResult.innerHTML = '<div class="mpr-head">' + QS.esc(head) + '</div>' + rows;
+    el.oddPhoneResult.classList.remove('hidden');
+    el.oddNote.textContent = d.test ? '잠시 후 대기실로 돌아가요!' : ('잠시 후 R' + (d.nextRound || 2) + ' 분야 선택으로 이어져요!');
+    sfx(mine && mine.bonus > 0 ? 'correct' : 'wrong');
+  }
+
+  // ---------------- v5.1: ⚡ 신호등 반응속도 (폰 입체 신호등 · ms 단위) ----------------
+  function clearTrafficLocal() {
+    for (var i = 0; i < traffic.timers.length; i++) clearTimeout(traffic.timers[i]);
+    traffic.timers = [];
+    if (traffic.raf) { cancelAnimationFrame(traffic.raf); traffic.raf = 0; }
+    traffic.active = false;
+    traffic.state = 'idle';
+  }
+  function trafficSetLamps(state) {
+    if (el.ptl) {
+      el.ptl.classList.toggle('go', state === 'go');
+      el.ptl.classList.toggle('red', state !== 'go');
+    }
+  }
+  function trafficGoLocal() {
+    if (!traffic.active || traffic.pressed) return;
+    traffic.state = 'green';
+    traffic.greenLocal = performance.now();
+    trafficSetLamps('go');
+    el.trafficPhoneTitle.textContent = '🟢 초록불! 지금 눌러!';
+    el.trafficNote.textContent = '🟢 지금! 가장 빨리 누르세요!';
+    sfx('trafficGo');
+    try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
+    var tick = function () {
+      if (!traffic.active) { traffic.raf = 0; return; }
+      var ms = performance.now() - traffic.greenLocal;
+      el.trafficPhoneTime.textContent = (Math.min(ms, 9999) / 1000).toFixed(3) + '초';
+      if (traffic.state === 'green' && !traffic.pressed) traffic.raf = requestAnimationFrame(tick); else traffic.raf = 0;
+    };
+    tick();
+    traffic.timers.push(setTimeout(function () {
+      if (!traffic.active || traffic.pressed) return;
+      traffic.state = 'missed';
+      el.trafficTapBtn.disabled = true;
+      el.trafficPhoneTitle.textContent = '⏰ 놓쳤어요!';
+      el.trafficNote.textContent = '초록불이 켜졌는데 누르지 못했어요 (0점)';
+      sfx('wrong');
+    }, QS.TRAFFIC_WAIT_MS || 5000));
+  }
+  function onTrafficTap() {
+    if (!traffic.active || traffic.pressed) return;
+    if (traffic.state === 'red') {
+      traffic.pressed = true;
+      el.trafficTapBtn.disabled = true;
+      el.trafficPhoneTitle.textContent = '🚫 부정출발!';
+      el.trafficNote.textContent = '초록불 전에 눌렀어요 → 0점 처리!';
+      el.trafficPhoneTime.textContent = '부정출발';
+      sfx('wrong');
+      try { if (navigator.vibrate) navigator.vibrate([40, 30, 40]); } catch (e) {}
+      send({ t: 'traffic', falseStart: true });
+    } else if (traffic.state === 'green') {
+      traffic.pressed = true;
+      el.trafficTapBtn.disabled = true;
+      var ms = performance.now() - traffic.greenLocal;
+      var msR = Math.round(ms * 1000) / 1000;
+      el.trafficPhoneTime.textContent = (ms / 1000).toFixed(3) + '초';
+      el.trafficPhoneTitle.textContent = '⚡ ' + (ms / 1000).toFixed(3) + '초!';
+      el.trafficNote.textContent = '기록 제출 완료! 결과를 기다려요…';
+      sfx('oddRight');
+      try { if (navigator.vibrate) navigator.vibrate(20); } catch (e2) {}
+      send({ t: 'traffic', ms: msR });
+    }
+  }
+  function showTrafficStart(p) {
+    clearTimers(); clearEffects(); hideSheet(); clearPick();
+    showScreen('traffic');
+    clearTrafficLocal();
+    traffic.active = true; traffic.pressed = false; traffic.state = 'red';
+    el.trafficPhoneChip.textContent = (p.test ? '⚡ 대기실 체험' : '⚡ R' + (p.round || 1) + ' 보너스 미니게임') + ' · 신호등 반응속도';
+    el.trafficPhoneTitle.textContent = '🔴 빨간불! 기다리세요…';
+    el.trafficNote.textContent = '빨간불일 때 누르면 부정출발 0점! 초록불이 켜지면 바로 누르세요!';
+    el.trafficPhoneTime.textContent = '0.000초';
+    el.trafficTapBtn.disabled = false;
+    el.trafficTapBtn.textContent = '초록불이 켜지면 누르세요!';
+    trafficSetLamps('red');
+    el.trafficPhoneResult.classList.add('hidden');
+    el.trafficPhoneResult.innerHTML = '';
+    traffic.timers.push(setTimeout(function () { trafficGoLocal(); }, Math.max(0, p.delayMs || 0)));
+    sfx('select');
+  }
+  function showTrafficResult(d) {
+    if (phase !== 'traffic') showScreen('traffic');
+    traffic.active = false;
+    if (traffic.raf) { cancelAnimationFrame(traffic.raf); traffic.raf = 0; }
+    var mine = null;
+    (d.results || []).forEach(function (x) { if (x.pid === me.pid) mine = x; });
+    var rows = (d.results || []).map(function (x) {
+      var medal = x.valid ? (x.rank === 1 ? '🥇' : x.rank === 2 ? '🥈' : x.rank === 3 ? '🥉' : (x.rank + '등')) : (x.falseStart ? '🚫' : '—');
+      return '<div class="mpr-row' + (x.pid === me.pid ? ' me' : '') + (x.bonus > 0 ? ' on' : '') + '">' +
+        '<span class="mpr-rank">' + medal + '</span>' +
+        '<span class="mpr-av">' + QS.avatarHtml(x.avatar) + '</span>' +
+        '<span class="mpr-nick">' + QS.esc(x.nick) + '</span>' +
+        '<span class="mpr-score">' + (x.valid ? ((x.ms / 1000).toFixed(3) + '초') : (x.falseStart ? '부정출발' : '미응답')) + '</span>' +
+        '<b class="mpr-bonus">' + (x.bonus > 0 ? ('+' + QS.fmt(x.bonus)) : '+0') + '</b></div>';
+    }).join('');
+    var head = '';
+    if (mine) {
+      if (mine.falseStart) head = '🚫 부정출발! 0점';
+      else if (mine.valid) head = (mine.bonus > 0 ? ('⚡ ' + mine.rank + '등! ' + (mine.ms / 1000).toFixed(3) + '초 · 보너스 +' + QS.fmt(mine.bonus) + '점') : ('⚡ 내 기록 ' + (mine.ms / 1000).toFixed(3) + '초 · 이번엔 보너스 없음'));
+      else head = '⚡ 미응답 · 0점';
+    } else head = '⚡ 신호등 반응속도 결과';
+    el.trafficPhoneResult.innerHTML = '<div class="mpr-head">' + QS.esc(head) + '</div>' + rows;
+    el.trafficPhoneResult.classList.remove('hidden');
+    el.trafficNote.textContent = d.test ? '잠시 후 대기실로 돌아가요!' : ('잠시 후 R' + (d.nextRound || 3) + ' 분야 선택으로 이어져요!');
+    sfx(mine && mine.bonus > 0 ? 'correct' : 'wrong');
+  }
+
+  // ---------------- v5.1: 🎵 순서 기억 (사이먼) 폰 — 4색 입체 버튼 · 도·미·솔·도↑ ----------------
+  function clearSimonLocal() {
+    for (var i = 0; i < simon.timers.length; i++) clearTimeout(simon.timers[i]);
+    simon.timers = [];
+    if (simon.raf) { cancelAnimationFrame(simon.raf); simon.raf = 0; }
+    simon.inputActive = false;
+    simon.stage = 'idle';
+  }
+  function simonSetLit(c, on) {
+    if (!el.simonPad) return;
+    var b = el.simonPad.querySelector('.psimon-btn[data-c="' + c + '"]');
+    if (b) b.classList.toggle('lit', !!on);
+  }
+  function simonSetEnabled(on) {
+    if (!el.simonPad) return;
+    var bs = el.simonPad.querySelectorAll('.psimon-btn');
+    for (var i = 0; i < bs.length; i++) bs[i].disabled = !on;
+  }
+  function simonRenderProgress() {
+    if (!el.simonProgress) return;
+    var html = '';
+    for (var i = 0; i < simon.seq.length; i++) html += '<i class="' + (i < simon.taps.length ? 'on' : '') + '"></i>';
+    el.simonProgress.innerHTML = html;
+  }
+  function showSimonStart(p) {
+    clearTimers(); clearEffects(); hideSheet(); clearPick();
+    showScreen('simon');
+    clearSimonLocal();
+    simon.level = 0; simon.seq = []; simon.taps = []; simon.alive = true; simon.done = false;
+    el.simonPhoneChip.textContent = (p.test ? '🎵 대기실 체험' : '🎵 R' + (p.round || 1) + ' 보너스 미니게임') + ' · 순서 기억';
+    el.simonPhoneLevel.textContent = '-';
+    el.simonPhoneLen.textContent = '3칸';
+    el.simonPhoneTitle.textContent = '곧 시작합니다!';
+    el.simonNote.textContent = '4색 버튼이 빛과 소리(도·미·솔·도↑)로 순서를 알려줘요!';
+    el.simonProgress.innerHTML = '';
+    el.simonPhoneResult.classList.add('hidden');
+    el.simonPhoneResult.innerHTML = '';
+    simonSetEnabled(false);
+  }
+  function showSimonLevel(p) {
+    clearSimonLocal();
+    if (phase !== 'simon') showScreen('simon');
+    simon.level = p.level;
+    simon.seq = (p.seq || []).slice();
+    simon.taps = [];
+    simon.alive = (p.alive || []).indexOf(me.pid) >= 0;
+    simon.done = false;
+    el.simonPhoneLevel.textContent = String(p.level);
+    el.simonPhoneLen.textContent = p.len + '칸';
+    simonRenderProgress();
+    simonSetEnabled(false);
+    simonSetLit(0, false); simonSetLit(1, false); simonSetLit(2, false); simonSetLit(3, false);
+    if (!simon.alive) {
+      el.simonPhoneTitle.textContent = '탈락! 다음 단계를 기다려요…';
+      el.simonNote.textContent = '다른 친구들이 이어서 도전 중이에요';
+      return;
+    }
+    el.simonPhoneTitle.textContent = '👀 잘 보고 기억하세요!';
+    el.simonNote.textContent = '레벨 ' + p.level + ' · ' + p.len + '칸 · ' + p.seq.map(function (c) { return QS.SIMON_COLORS[c].note; }).join(' ');
+    var lead = p.leadMs || QS.SIMON_LEAD_MS, onMs = p.onMs || QS.SIMON_ON_MS, offMs = p.offMs || QS.SIMON_OFF_MS;
+    var myLevel = p.level, mySeq = simon.seq.slice();
+    simon.stage = 'show';
+    simon.seq.forEach(function (c, i) {
+      var at = lead + i * (onMs + offMs);
+      simon.timers.push(setTimeout(function () {
+        if (simon.level !== myLevel || phase !== 'simon') return;
+        simonSetLit(c, true); sfx('simon' + c);
+      }, at));
+      simon.timers.push(setTimeout(function () { simonSetLit(c, false); }, at + onMs));
+    });
+    simon.timers.push(setTimeout(function () {
+      if (simon.level !== myLevel || phase !== 'simon' || simon.done) return;
+      simon.stage = 'input';
+      simon.inputActive = true;
+      el.simonPhoneTitle.textContent = '👆 따라 누르세요!';
+      el.simonNote.textContent = '같은 순서로 누르세요! (' + mySeq.length + '칸)';
+      simonSetEnabled(true);
+      simon.deadline = performance.now() + (p.inputMs || 3000);
+      var tick = function () {
+        if (!simon.inputActive || simon.level !== myLevel) { simon.raf = 0; return; }
+        var rem = Math.max(0, simon.deadline - performance.now());
+        el.simonPhoneTitle.textContent = '👆 따라 누르세요! (' + (rem / 1000).toFixed(1) + '초)';
+        if (rem <= 0) {
+          simon.inputActive = false; simonSetEnabled(false); simon.raf = 0;
+          el.simonPhoneTitle.textContent = '⏰ 시간 초과!';
+          el.simonNote.textContent = '입력 시간이 끝났어요…';
+          send({ t: 'simon', level: myLevel, taps: simon.taps.slice() });
+          return;
+        }
+        simon.raf = requestAnimationFrame(tick);
+      };
+      tick();
+    }, p.showMs || 0));
+  }
+  function showSimonInput(p) { /* 폰은 showMs 시점에 로컬로 입력을 연다 */ }
+  function onSimonTap(c) {
+    if (!simon.inputActive || !simon.alive || phase !== 'simon') return;
+    simonSetLit(c, true);
+    sfx('simon' + c);
+    (function (cc) { setTimeout(function () { simonSetLit(cc, false); }, 170); })(c);
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    var idx = simon.taps.length;
+    simon.taps.push(c);
+    simonRenderProgress();
+    if (simon.seq[idx] !== c) {
+      simon.inputActive = false; simonSetEnabled(false);
+      if (simon.raf) { cancelAnimationFrame(simon.raf); simon.raf = 0; }
+      el.simonPhoneTitle.textContent = '❌ 틀렸어요! 탈락';
+      el.simonNote.textContent = '최고 ' + Math.max(0, simon.level - 1) + '단계 · 다음 결과를 기다려요…';
+      sfx('wrong');
+      try { if (navigator.vibrate) navigator.vibrate([40, 30, 40]); } catch (e2) {}
+      send({ t: 'simon', level: simon.level, taps: simon.taps.slice() });
+      return;
+    }
+    if (simon.taps.length >= simon.seq.length) {
+      simon.inputActive = false; simonSetEnabled(false);
+      if (simon.raf) { cancelAnimationFrame(simon.raf); simon.raf = 0; }
+      el.simonPhoneTitle.textContent = '✅ 정답!';
+      el.simonNote.textContent = '다음 단계를 기다려요…';
+      sfx('oddRight');
+      send({ t: 'simon', level: simon.level, taps: simon.taps.slice() });
+    }
+  }
+  function showSimonResult(d) {
+    if (phase !== 'simon') showScreen('simon');
+    clearSimonLocal();
+    simonSetEnabled(false);
+    var mine = null;
+    (d.results || []).forEach(function (x) { if (x.pid === me.pid) mine = x; });
+    var rows = (d.results || []).map(function (x) {
+      var medal = x.rank === 1 ? '🥇' : x.rank === 2 ? '🥈' : x.rank === 3 ? '🥉' : (x.rank + '등');
+      return '<div class="mpr-row' + (x.pid === me.pid ? ' me' : '') + (x.bonus > 0 ? ' on' : '') + '">' +
+        '<span class="mpr-rank">' + medal + '</span>' +
+        '<span class="mpr-av">' + QS.avatarHtml(x.avatar) + '</span>' +
+        '<span class="mpr-nick">' + QS.esc(x.nick) + '</span>' +
+        '<span class="mpr-score">' + (x.best > 0 ? ('최고 ' + x.best + '단계') : '탈락') + '</span>' +
+        '<b class="mpr-bonus">' + (x.bonus > 0 ? ('+' + QS.fmt(x.bonus)) : '+0') + '</b></div>';
+    }).join('');
+    var head = mine ? (mine.bonus > 0 ? ('🎉 ' + mine.rank + '등! 최고 ' + mine.best + '단계 · 보너스 +' + QS.fmt(mine.bonus) + '점') : ('🎵 내 기록 최고 ' + mine.best + '단계 · 이번엔 보너스 없음')) : '🎵 순서 기억 결과';
+    el.simonPhoneResult.innerHTML = '<div class="mpr-head">' + QS.esc(head) + '</div>' + rows;
+    el.simonPhoneResult.classList.remove('hidden');
+    el.simonNote.textContent = d.test ? '잠시 후 대기실로 돌아가요!' : ('잠시 후 R' + (d.nextRound || 2) + ' 분야 선택으로 이어져요!');
     sfx(mine && mine.bonus > 0 ? 'correct' : 'wrong');
   }
 

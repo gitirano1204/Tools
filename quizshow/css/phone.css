@@ -638,3 +638,229 @@ html, body { height: 100%; }
 .mpr-av .pk { width: 100%; height: 100%; }
 .mpr-nick { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mpr-bonus { color: #15803d; }
+
+/* =====================================================================
+   v5.1 미니게임 아트 대개편 + 신규 3종 (폰)
+   ===================================================================== */
+#screen-mole, #screen-odd, #screen-traffic, #screen-simon, #screen-cup { overflow: hidden; }
+#screen-mole { padding-left: 8px; padding-right: 8px; }
+
+/* 방장 폰 미니게임 선택 */
+.hp-mini-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.hp-mini-chip { border: 2px solid #cbd5e1; background: #fff; color: #334155; border-radius: 999px; padding: 5px 9px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+.hp-mini-chip.sel { border-color: #d97706; background: #fef3c7; color: #7c2d12; }
+.hp-mini-test { width: 100%; }
+
+/* 공용 결과 카드 (신규 3종) */
+.odd-phone-result, .traffic-phone-result, .simon-phone-result {
+  width: 100%; background: #fff; border-radius: 16px; padding: 8px 10px; box-shadow: 0 4px 14px rgba(20, 33, 61, .08);
+  text-align: left; max-height: 46%; overflow-y: auto; box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------
+   1) 🥤 야바위 컵 — 폰 번호 버튼 (1~4)
+   --------------------------------------------------------------- */
+.cup-phone-stage { display: flex; justify-content: center; padding: 2px 0 4px; }
+.cup-phone-art { height: 108px; width: auto; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .22)); }
+.cup-pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.cup-pick-grid.n4 { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cup-pick-btn {
+  border: none; border-radius: 22px; background: linear-gradient(180deg, #f97316, #c2410c); color: #fff;
+  font-family: inherit; font-size: 46px; font-weight: 900; padding: 24px 0; box-shadow: 0 7px 0 #7c2d12;
+  touch-action: manipulation;
+}
+.cup-pick-grid.n4 .cup-pick-btn { font-size: 38px; padding: 20px 0; border-radius: 20px; }
+.cup-pick-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #7c2d12; }
+.cup-pick-btn:disabled { opacity: .4; box-shadow: none; }
+.cup-pick-btn.sel { outline: 4px solid #fff; outline-offset: -4px; background: linear-gradient(180deg, #22c55e, #15803d); box-shadow: 0 7px 0 #14532d; }
+
+/* ---------------------------------------------------------------
+   2) 🐹 두더지 잡기 — 정사각형 잔디밭 · 나무 울타리 · 흙구멍 · 3종 캐릭터
+   --------------------------------------------------------------- */
+.mole-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 2px 0; }
+.mole-head { width: 100%; display: flex; align-items: center; gap: 8px; font-weight: 900; flex: none; }
+.mole-title { font-size: 18px; }
+.mole-time { margin-left: auto; font-size: 16px; color: #dc2626; }
+.mole-time b { font-size: 24px; }
+.mole-score { font-size: 15px; color: #1d4ed8; }
+.mole-score b { font-size: 22px; }
+.mole-board {
+  position: relative; width: 100%; max-width: 100%; aspect-ratio: 1 / 1; flex: none; box-sizing: border-box;
+  padding: 16% 15.6% 16.4%; border-radius: 6.5%;
+  background: #2f9e5f url('../assets/minigames/bg_grass.jpg') center / cover no-repeat;
+  box-shadow: 0 12px 24px rgba(6, 50, 25, .38), inset 0 0 0 4px rgba(0, 0, 0, .14);
+  margin: 3px 0 2px;
+}
+.mole-board::before {
+  content: ''; position: absolute; inset: -2.8%; border-radius: 8.6%; pointer-events: none; z-index: 40;
+  background: url('../assets/minigames/fence.png') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .35));
+}
+.mole-grid { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 5px; }
+.mole-cell {
+  position: relative; border: none; border-radius: 14px; padding: 0; margin: 0; overflow: hidden;
+  background: transparent; touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .12), inset 0 0 12px rgba(0, 0, 0, .16);
+}
+.mole-turf { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 62%, rgba(255, 255, 255, .10), rgba(0, 0, 0, .06) 75%); }
+.mole-clip {
+  position: absolute; left: 5%; right: 5%; bottom: 21%; height: 79%; overflow: hidden; z-index: 2;
+  display: flex; align-items: flex-end; justify-content: center; pointer-events: none;
+}
+.mole-char {
+  width: 88%; height: auto; display: block; pointer-events: none; user-select: none;
+  transform: translateY(116%); transition: transform .11s cubic-bezier(.22, 1.45, .5, 1);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35));
+}
+.mole-cell.type-golden .mole-char { width: 80%; }
+.mole-cell.type-bomb .mole-char { width: 56%; }
+.mole-cell.up .mole-char { transform: translateY(-2%); }
+.mole-hole-img {
+  position: absolute; left: 8%; width: 84%; bottom: -1%; z-index: 3; pointer-events: none; user-select: none;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35));
+}
+.mole-pts { position: absolute; right: 5%; top: 4%; z-index: 4; font-size: 11px; font-weight: 900; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); pointer-events: none; }
+.mole-cell.type-normal.up .mole-pts::after { content: '+10'; }
+.mole-cell.type-golden.up .mole-pts::after { content: '+20'; color: #ffe066; }
+.mole-cell.type-bomb.up .mole-pts::after { content: '−10'; color: #ff8a8a; }
+.mole-cell.type-golden.up { box-shadow: inset 0 0 0 3px #fde047, 0 0 18px rgba(253, 224, 71, .85); animation: moleGoldGlow .45s ease-in-out infinite alternate; }
+.mole-cell.type-bomb.up { box-shadow: inset 0 0 0 3px #ef4444, 0 0 16px rgba(239, 68, 68, .7); }
+@keyframes moleGoldGlow { from { filter: brightness(1); } to { filter: brightness(1.22); } }
+.mole-cell.hit { animation: moleHit .26s ease; }
+.mole-cell.hit-gold { animation: moleHitGold .26s ease; }
+.mole-cell.hit-bomb { animation: moleHitBomb .26s ease; }
+@keyframes moleHit { 0% { transform: scale(1); } 40% { transform: scale(.9); background: rgba(255, 255, 255, .35); } 100% { transform: scale(1); } }
+@keyframes moleHitGold { 0% { transform: scale(1); } 40% { transform: scale(.9); background: rgba(255, 224, 102, .5); } 100% { transform: scale(1); } }
+@keyframes moleHitBomb { 0% { transform: scale(1); } 25% { transform: translateX(-4px) scale(1.04); background: rgba(239, 68, 68, .45); } 60% { transform: translateX(4px) scale(1.04); } 100% { transform: translateX(0) scale(1); } }
+
+.mole-board.m-shake { animation: mShake .2s linear; }
+.mole-board.m-shake-big { animation: mShakeBig .22s linear; }
+@keyframes mShake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3px, 2px); } 75% { transform: translate(3px, -2px); } }
+@keyframes mShakeBig { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-6px, 4px) rotate(-1deg); } 60% { transform: translate(6px, -4px) rotate(1deg); } }
+
+.mole-popup {
+  position: absolute; z-index: 30; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+  font-size: 23px; font-weight: 900; text-shadow: 0 2px 0 rgba(0, 0, 0, .45), 0 0 6px rgba(0, 0, 0, .35);
+  animation: molePopUp .75s ease-out forwards;
+}
+.mole-popup.p-plus { color: #fff; }
+.mole-popup.p-gold { color: #ffe066; font-size: 27px; }
+.mole-popup.p-bomb { color: #ff6b6b; }
+@keyframes molePopUp {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  22% { opacity: 1; transform: translate(-50%, -78%) scale(1.14); }
+  100% { opacity: 0; transform: translate(-50%, -180%) scale(1); }
+}
+.mole-fx { position: absolute; z-index: 29; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; animation: moleFx .5s ease-out forwards; }
+.mole-fx.dust { background: radial-gradient(circle, #fff8dc 0%, #d6b98c 60%, rgba(214, 185, 140, 0) 100%); }
+.mole-fx.gold { background: radial-gradient(circle, #fff 0%, #ffe066 50%, rgba(255, 224, 102, 0) 100%); box-shadow: 0 0 6px #ffe066; }
+.mole-fx.smoke { width: 11px; height: 11px; background: radial-gradient(circle, #d1d5db 0%, #4b5563 60%, rgba(75, 85, 99, 0) 100%); }
+@keyframes moleFx {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) scale(.45); }
+}
+.mole-combo {
+  position: absolute; top: 4px; left: 50%; transform: translateX(-50%); z-index: 55; pointer-events: none;
+  background: linear-gradient(180deg, #fb923c, #ea580c); color: #fff; font-size: 19px; font-weight: 900;
+  padding: 3px 14px; border-radius: 999px; box-shadow: 0 4px 0 #9a3412; opacity: 0; transition: opacity .12s;
+}
+.mole-combo.show { opacity: 1; }
+.mole-combo.bump { animation: comboBump .25s ease; }
+@keyframes comboBump { 0% { transform: translateX(-50%) scale(.8); } 60% { transform: translateX(-50%) scale(1.18); } 100% { transform: translateX(-50%) scale(1); } }
+
+.mole-hammer {
+  position: fixed; z-index: 80; width: 86px; height: 86px; margin-left: -46px; margin-top: -74px;
+  pointer-events: none; opacity: 0; transform-origin: 22% 84%;
+}
+.mole-hammer img { width: 100%; height: 100%; display: block; }
+.mole-hammer.swing { animation: hammerSwing .22s ease-out; }
+@keyframes hammerSwing {
+  0% { opacity: 0; transform: rotate(-58deg) scale(.72); }
+  30% { opacity: 1; transform: rotate(-12deg) scale(1.06); }
+  62% { opacity: 1; transform: rotate(18deg) scale(1.1); }
+  100% { opacity: 0; transform: rotate(28deg) scale(1); }
+}
+
+/* ---------------------------------------------------------------
+   3) 🎨 다른 그림 1개 찾기 — 폰 (기본 카드 스타일은 TV와 공용으로 여기 포함)
+   --------------------------------------------------------------- */
+.odd-grid { display: grid; gap: .42vw; }
+.odd-card {
+  position: relative; aspect-ratio: 1 / 1; border: none; padding: 4%; border-radius: 22%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-family: inherit;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, .22), inset 0 3px 5px rgba(255, 255, 255, .45), inset 0 -4px 6px rgba(0, 0, 0, .26);
+  transition: transform .08s ease; -webkit-tap-highlight-color: transparent;
+}
+.odd-card:active { transform: scale(.96) !important; }
+.odd-face { width: 100%; height: 100%; display: block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); pointer-events: none; }
+.odd-card.found { box-shadow: 0 0 0 4px #22c55e, 0 0 22px rgba(34, 197, 94, .85); animation: oddFound .45s ease; }
+.odd-card.wrong { animation: oddWrong .36s ease; }
+@keyframes oddFound { 0% { transform: scale(1); } 45% { transform: scale(1.16); } 100% { transform: scale(1); } }
+@keyframes oddWrong { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.odd-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 2px 0; }
+.odd-head { width: 100%; display: flex; align-items: center; gap: 8px; }
+.odd-head .mini-chip { font-size: 11.5px; padding: 5px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 74%; }
+.odd-timer { margin-left: auto; font-size: 16px; font-weight: 900; color: #dc2626; }
+.odd-timer b { font-size: 22px; }
+.odd-stage-row { display: flex; gap: 5px; width: 100%; justify-content: center; }
+.odd-stage-pill { font-size: 11.5px; font-weight: 900; padding: 4px 8px; border-radius: 999px; background: #e2e8f0; color: #64748b; white-space: nowrap; }
+.odd-stage-pill.on { background: #2563eb; color: #fff; }
+.odd-stage-pill.done { background: #dcfce7; color: #15803d; }
+.odd-stage-name { font-size: 14px; font-weight: 900; color: #334155; }
+.odd-board-wrap { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.odd-grid.phone { width: 100%; gap: 6px; padding: 8px; border-radius: 20px; background: rgba(255, 255, 255, .88); box-shadow: 0 6px 18px rgba(20, 33, 61, .12); }
+.odd-grid.phone.size-4 { grid-template-columns: repeat(4, 1fr); }
+.odd-grid.phone.size-5 { grid-template-columns: repeat(5, 1fr); gap: 5px; padding: 7px; }
+.odd-grid.phone .odd-card { border-radius: 22%; box-shadow: 0 3px 5px rgba(0, 0, 0, .22), inset 0 3px 5px rgba(255, 255, 255, .45), inset 0 -4px 6px rgba(0, 0, 0, .26); }
+.odd-grid.phone .odd-face { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+
+/* ---------------------------------------------------------------
+   4) ⚡ 신호등 반응속도 — 폰
+   --------------------------------------------------------------- */
+.traffic-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 4px 2px; overflow: hidden; }
+.traffic-wrap .mini-chip { font-size: 11.5px; padding: 5px 10px; }
+.ptl {
+  width: 118px; padding: 12px; border-radius: 28px; box-sizing: border-box;
+  background: linear-gradient(160deg, #4b5160 0%, #23262e 42%, #101216 100%);
+  box-shadow: inset 0 5px 8px rgba(255, 255, 255, .22), inset 0 -6px 9px rgba(0, 0, 0, .5), 0 12px 22px rgba(0, 0, 0, .35);
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+}
+.ptl-lamp { width: 86%; aspect-ratio: 1 / 1; border-radius: 50%; background: #1f232b; box-shadow: inset 0 5px 9px rgba(0, 0, 0, .75); transition: background .1s, box-shadow .1s; }
+.ptl.red .ptl-red { background: radial-gradient(circle at 35% 30%, #ffd9d9 0%, #ef4444 42%, #991b1b 100%); box-shadow: 0 0 28px rgba(239, 68, 68, .95), inset 0 4px 6px rgba(255, 255, 255, .5); }
+.ptl.go .ptl-green { background: radial-gradient(circle at 35% 30%, #dcffe6 0%, #22c55e 42%, #166534 100%); box-shadow: 0 0 32px rgba(34, 197, 94, 1), inset 0 4px 6px rgba(255, 255, 255, .5); animation: tlPop .28s ease; }
+@keyframes tlPop { 0% { transform: scale(.86); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.traffic-tap-btn {
+  width: 100%; max-width: 330px; border: none; border-radius: 24px; background: linear-gradient(180deg, #fbbf24, #d97706);
+  color: #3b2405; font-family: inherit; font-size: 21px; font-weight: 900; padding: 22px 10px; box-shadow: 0 8px 0 #92400e;
+  touch-action: manipulation; transition: transform .06s, background .1s;
+}
+.ptl.go ~ .traffic-tap-btn { background: linear-gradient(180deg, #4ade80, #16a34a); color: #fff; box-shadow: 0 8px 0 #166534; }
+.traffic-tap-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #166534; }
+.traffic-tap-btn:disabled { opacity: .5; box-shadow: none; }
+.traffic-phone-time { font-size: 40px; font-weight: 900; color: #1d4ed8; font-variant-numeric: tabular-nums; line-height: 1.1; }
+
+/* ---------------------------------------------------------------
+   5) 🎵 순서 기억 (사이먼) — 폰
+   --------------------------------------------------------------- */
+.simon-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 2px 0; }
+.simon-head { width: 100%; display: flex; align-items: center; gap: 8px; }
+.simon-head .mini-chip { font-size: 11.5px; padding: 5px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 64%; }
+.simon-phone-level { margin-left: auto; font-size: 14px; font-weight: 900; color: #475569; white-space: nowrap; }
+.simon-phone-level b { color: #7c3aed; font-size: 19px; }
+.psimon-pad { width: 100%; max-width: 330px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 2px; }
+.psimon-btn {
+  aspect-ratio: 1 / 1; border: none; border-radius: 24%; font-family: inherit; font-size: 34px; font-weight: 900;
+  color: rgba(255, 255, 255, .92); text-shadow: 0 2px 3px rgba(0, 0, 0, .4); cursor: pointer;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, .35), inset 0 5px 8px rgba(255, 255, 255, .45), inset 0 -6px 9px rgba(0, 0, 0, .28);
+  touch-action: manipulation; transition: filter .08s, transform .08s;
+}
+.psimon-btn.r { background: radial-gradient(circle at 34% 28%, #ffb0b0 0%, #ef4444 46%, #7f1d1d 100%); }
+.psimon-btn.b { background: radial-gradient(circle at 34% 28%, #b3d4ff 0%, #3b82f6 46%, #1e3a8a 100%); }
+.psimon-btn.g { background: radial-gradient(circle at 34% 28%, #bdffcf 0%, #22c55e 46%, #14532d 100%); }
+.psimon-btn.y { background: radial-gradient(circle at 34% 28%, #fff6b8 0%, #facc15 46%, #854d0e 100%); color: #4a2f05; text-shadow: none; }
+.psimon-btn.lit { filter: brightness(1.85) saturate(1.35); transform: scale(1.05); box-shadow: 0 0 26px rgba(255, 255, 255, .95), 0 8px 0 rgba(0, 0, 0, .3), inset 0 5px 8px rgba(255, 255, 255, .7); }
+.psimon-btn:active:not(:disabled) { transform: scale(.96); }
+.psimon-btn:disabled:not(.lit) { opacity: .92; filter: saturate(.78) brightness(.95); box-shadow: 0 5px 0 rgba(0, 0, 0, .28), inset 0 5px 8px rgba(255, 255, 255, .35); cursor: default; }
+.simon-progress { display: flex; gap: 6px; min-height: 14px; }
+.simon-progress i { width: 13px; height: 13px; border-radius: 50%; background: #cbd5e1; }
+.simon-progress i.on { background: #7c3aed; box-shadow: 0 0 6px rgba(124, 58, 237, .7); }
