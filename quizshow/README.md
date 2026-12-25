@@ -181,7 +181,7 @@ quizshow/
 - 폴드8(768×820) 미니게임 4종 스크롤 0 · `window.__qsErrors []` · TV/폰 3대 콘솔·페이지 에러 0
 
 ### 스크린샷 (`scratch/qs_v51/`)
-`00_tv_lobby_v51_1280x720.png`, `01_tv_cup_v51.png`(나무 테이블·입체 컵·황금 공), `01b_tv_cup_shuffling_v51.png`, `01c_phone_cup_pick_v51.png`, `01d_tv_cup_result_v51.png`, `02_phone_mole_v51.png`(정사각형 잔디밭·두더지·타격 팝업), `02b_tv_mole_v51.png`, `02c_tv_mole_result_v51.png`, `02d_phone_mole_result_v51.png`, `02e_phone_mole_fold8.png`, `03_tv_odd_one_out.png`, `03b_phone_odd_one_out.png`, `03c_phone_odd_stage3.png`, `03d_tv_odd_progress.png`, `03e_tv_odd_result.png`, `04_phone_traffic_red.png`, `04_phone_traffic_light.png`, `04b_tv_traffic_green.png`, `04c_tv_traffic_result.png`, `05_phone_simon_show.png`, `05_phone_simon_memory.png`, `05b_tv_simon_result.png`, `05c_phone_simon_result.png`, `06_live_v51.png`, `07_final_v51.png`
+`00_tv_lobby_v51_1280x720.png`, `01_tv_cup_v51.png`(나무 테이블·입체 컵·황금 공), `01b_tv_cup_shuffling_v51.png`, `01c_phone_cup_pick_v51.png`, `01d_tv_cup_result_v51.png`, `02_phone_mole_v51.png`(정사각형 잔디밭·두더지·타격 팝업), `02b_tv_mole_v51.png`, `02c_tv_mole_result_v51.png`, `02d_phone_mole_result_v51.png`, `02e_phone_mole_fold8.png`, `03_tv_odd_one_out.png`, `03b_phone_odd_one_out.png`, `03c_phone_odd_stage3.png`, `03d_tv_odd_progress.png`, `03e_tv_odd_result.png`, `04_phone_traffic_red.png`, `04_phone_traffic_light.png`, `04b_tv_traffic_green.png`, `04b_tv_traffic_result.png`, `05_phone_simon_show.png`, `05_phone_simon_memory.png`, `05b_tv_simon_result.png`, `05c_phone_simon_result.png`, `06_live_v51.png`, `07_final_v51.png`
 
 ### v5 검증 결과 (변경 없음 · 참고)
 
