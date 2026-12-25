@@ -2160,7 +2160,7 @@
       var img = '';
       if (typeof it.image === 'string' && it.image) {
         if (it.image.indexOf('data:image/jpeg;base64,') !== 0) { sendAddqAck(pid, false, { reason: '사진은 JPEG 형식만 보낼 수 있어요.' }); return; }
-        if (it.image.length > 400000) { sendAddqAck(pid, false, { reason: '사진이 너무 커요 (약 300KB 이하로 보내 주세요).' }); return; }
+        if (it.image.length > 46000) { sendAddqAck(pid, false, { reason: '사진이 너무 커요 (약 34KB 이하로 보내 주세요).' }); return; }
         img = it.image;
       }
       var raw = QS.CustomQ.load();

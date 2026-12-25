@@ -1623,10 +1623,43 @@
         setAqMsg('TV와 연결 중이에요… 잠시 후 다시 눌러 주세요.', 'warn');
         return false;
       }
-      return addqNet.client.publish(topics.toHost, QS.pack(msg));
+      var txt = QS.pack(msg);
+      if (txt == null) {
+        setAqMsg('⚠ 보낼 내용이 너무 커요(사진 용량). 사진을 빼거나 더 작게 다시 시도해 주세요.', 'warn');
+        return false;
+      }
+      return addqNet.client.publish(topics.toHost, txt);
     }
     msg.pid = me.pid;
+    if (QS.pack(msg) == null) {
+      setAqMsg('⚠ 보낼 내용이 너무 커요(사진 용량). 사진을 빼거나 더 작게 다시 시도해 주세요.', 'warn');
+      return false;
+    }
     return send(msg);
+  }
+  // v4: 420px JPEG dataURL 압축 — 공개 중계 PACK_LIMIT(48,000자) 안에 들어오도록 품질·크기를 자동으로 낮춰가며 맞춘다
+  var AQ_IMG_MAX = 42000;
+  function compressAqImage(img, maxDim, quality) {
+    var w = img.width, h = img.height;
+    var s = Math.min(1, maxDim / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
+    var cv = document.createElement('canvas');
+    cv.width = cw; cv.height = ch;
+    cv.getContext('2d').drawImage(img, 0, 0, cw, ch);
+    return cv.toDataURL('image/jpeg', quality);
+  }
+  function fitAqImage(img) {
+    var dims = [420, 320, 240];
+    var quals = [0.72, 0.6, 0.5, 0.4, 0.3];
+    var best = '';
+    for (var di = 0; di < dims.length; di++) {
+      for (var qi = 0; qi < quals.length; qi++) {
+        var url = compressAqImage(img, dims[di], quals[qi]);
+        if (!best || url.length < best.length) best = url;
+        if (url.length <= AQ_IMG_MAX) return url;
+      }
+    }
+    return best;
   }
   function handleAqImage(file) {
     if (!file) return;
@@ -1636,17 +1669,17 @@
       var img = new Image();
       img.onload = function () {
         try {
-          var max = 420;
-          var w = img.width, h = img.height;
-          var s = Math.min(1, max / Math.max(w, h));
-          var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
-          var cv = document.createElement('canvas');
-          cv.width = cw; cv.height = ch;
-          cv.getContext('2d').drawImage(img, 0, 0, cw, ch);
-          addq.imageData = cv.toDataURL('image/jpeg', 0.72);
-          el.aqPreview.src = addq.imageData;
+          var url = fitAqImage(img);
+          if (url.length > AQ_IMG_MAX) {
+            addq.imageData = '';
+            el.aqPreview.classList.add('hidden');
+            setAqMsg('사진이 너무 커서 보낼 수 없어요. 다른 사진을 써 주세요.', 'warn');
+            return;
+          }
+          addq.imageData = url;
+          el.aqPreview.src = url;
           el.aqPreview.classList.remove('hidden');
-          setAqMsg('사진 첨부됨 (약 ' + Math.round(addq.imageData.length / 1024) + 'KB) · TV에만 저장돼요.', 'ok');
+          setAqMsg('사진 첨부됨 (약 ' + Math.round(url.length / 1024) + 'KB · 420px JPEG) · TV에만 저장돼요.', 'ok');
         } catch (e) { setAqMsg('사진을 처리하지 못했어요.', 'warn'); }
       };
       img.onerror = function () { setAqMsg('사진을 읽지 못했어요.', 'warn'); };
