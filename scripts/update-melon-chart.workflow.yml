@@ -1,19 +1,28 @@
-# [설명] 이 파일을 GitHub 웹에서 `.github/workflows/update-melon-chart.yml` 경로로 복사해 두면 매일 07:00(KST) 차트가 자동 갱신됩니다.
-# (Pickle GitHub 앱 토큰에는 workflows 권한이 없어 워크플로 파일을 직접 푸시할 수 없습니다.)
-name: Update Melon TOP100 chart
+# 멜론 차트(전체 TOP100 + 장르별 일간 TOP100)를 매일 자동으로 갱신해 GitHub Pages 로 배포합니다.
+# - music/scripts/build_genres.py 가 멜론에서 차트를 받아 music/data/*.json (전체·장르 10종·genres.json·recommend.json)을 갱신
+# - 기존 YouTube videoId 는 songId 기준으로 재사용하고, 새 곡만 YouTube 검색으로 매핑
+# - 변경분만 commit/push 하고, GITHUB_TOKEN 푸시로는 Pages 빌드가 자동 트리거되지 않을 수 있어
+#   Pages 빌드 API(POST /pages/builds)로 배포를 명시적으로 요청합니다.
+name: Update Melon chart
 
-# 매일 오전 7시(KST) 자동 갱신 + 필요할 때 수동 실행(workflow_dispatch)
 on:
   schedule:
-    - cron: '0 22 * * *'   # 22:00 UTC = 07:00 KST
+    - cron: '10 21 * * *'   # 21:10 UTC = 06:10 KST
+    - cron: '10 9 * * *'    # 09:10 UTC = 18:10 KST
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+
+concurrency:
+  group: update-melon-chart
+  cancel-in-progress: false
 
 jobs:
   update-chart:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,17 +32,33 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Build music/data/melon-top100.json
-        run: python3 scripts/update_melon.py
+      - name: Build Melon charts (ALL + genres + recommend)
+        run: python3 music/scripts/build_genres.py
 
       - name: Commit and push if changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add music/data/melon-top100.json
+          git add music/data
           if git diff --cached --quiet; then
             echo "변경 없음"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "chore(music): 멜론 TOP100 차트 자동 갱신 ($(TZ=Asia/Seoul date +%F))"
+            git commit -m "chore(music): 멜론 차트 자동 갱신 ($(TZ=Asia/Seoul date +%F))"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Trigger GitHub Pages build
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" \
+            -o /tmp/pages-build.json -w "pages build HTTP %{http_code}\n"
+          head -c 400 /tmp/pages-build.json || true

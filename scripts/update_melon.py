@@ -6,9 +6,13 @@
 - 표준 라이브러리만 사용 (GitHub Actions / 로컬 공용)
 
 사용법:
-  python3 scripts/update_melon.py                 # 전체 갱신
+  python3 music/scripts/build_genres.py          # 전체·장르·추천 한 번에 갱신(일일 자동화가 쓰는 경로)
+  python3 scripts/update_melon.py                 # 전체(melon-top100.json)만 빠르게 갱신
   python3 scripts/update_melon.py --no-genre      # 장르 상세 조회 생략(빠름)
   python3 scripts/update_melon.py --limit 5 --out /tmp/test.json
+
+- 이 파일의 search_youtube/score_candidate/find_video/fetch_genre 는 build_genres.py 가 재사용한다.
+- 단독 실행하면 melon-top100.json 을 예전 스키마(chart·chartId·code 없음)로 덮어쓰므로 일상 갱신은 build_genres.py 를 쓰는 것이 맞다.
 """
 from __future__ import annotations
 
@@ -138,6 +142,7 @@ _BAD_WORDS = (
     "악보", "dance practice", "안무", "직캠", "fancam", "shorts", "쇼츠", "틱톡",
     "리믹스", "remix", "rem/x", "sped up", "slowed", "8d", "노래방", "karaoke", "tutorial", "튜토리얼",
     "loop", "asmr", "가사", "lyrics", "color coded", "번역", "해석", "한글자막", "원곡",
+    "nightcore", "cmv", "カナルビ", "日本語", "일본어",
 )
 # 살짝만 감점(공식 라이브 클립이 정본인 곡도 있음)
 _SOFT_BAD = ("live", "라이브", "stage", "무대", "concert", "콘서트", "음방", "음악방송", "방송")
@@ -250,8 +255,8 @@ def score_candidate(cand: dict, title: str, artist: str) -> float:
     score = 0.0
     if not secs:
         return -100.0  # live 등 길이 없는 영상 제외
-    if secs < 45:
-        return -100.0
+    if secs < 75:
+        return -100.0  # 1분 안팎 티저·쇼츠·댄스 클립 제외
     if 90 <= secs <= 420:
         score += 2.0
     elif secs <= 600:
