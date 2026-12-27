@@ -51,10 +51,17 @@ def clean(s: str) -> str:
     return re.sub(r"[\s\u00a0]+", " ", str(s or "")).strip()
 
 
-def http_get(url: str, timeout: int = 25) -> str:
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        return res.read().decode(res.headers.get_content_charset() or "utf-8", "replace")
+def http_get(url: str, timeout: int = 25, retries: int = 2) -> str:
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=timeout) as res:
+                return res.read().decode(res.headers.get_content_charset() or "utf-8", "replace")
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"GET 실패 {url}: {last}")
 
 
 def parse_chart(page: str) -> list[dict]:
@@ -216,40 +223,52 @@ def norm(s: str) -> str:
     return re.sub(r"[\s\W_]+", "", str(s).lower())
 
 
-def resolve_pick(pool: list[dict], title_hint: str, artist_hint: str) -> dict:
+def resolve_pick(pool: list[dict], title_hint: str, artist_hint: str) -> dict | None:
+    """풀에서 (곡명 힌트, 가수 힌트)에 맞는 곡 하나. 없으면 None."""
     th, ah = norm(title_hint), norm(artist_hint)
     cands = [s for s in pool if th in norm(s["title"]) and ah in norm(s["artist"])]
     if not cands:
         # 가수 힌트를 부분 토큰으로 완화
         cands = [s for s in pool if th in norm(s["title"]) and any(norm(p) and norm(p) in norm(s["artist"]) for p in re.split(r"[,&]", artist_hint))]
     if not cands:
-        raise SystemExit(f"추천 곡을 차트에서 찾지 못함: {title_hint} / {artist_hint}")
-    # 차트 순위가 가장 높은(=먼저 나온) 곡
-    return sorted(cands, key=lambda s: (CHARTS.index(next(c for c in CHARTS if c["name"] == s["_chart"])), s["rank"]))[0]
+        return None
+
+    # 차트 순위가 가장 높은(=먼저 나온) 곡. 차트 이름이 목록에 없으면 맨 뒤로.
+    def sort_key(s: dict):
+        name = s.get("_chartName") or s.get("chart") or ""
+        idx = next((i for i, c in enumerate(CHARTS) if c["name"] == name), len(CHARTS))
+        return (idx, s.get("rank", 999))
+
+    return sorted(cands, key=sort_key)[0]
 
 
-def build_recommend(pool: list[dict], now: dt.datetime) -> dict:
-    for s in pool:
-        s["_chart"] = s.get("_chartName", "전체")
+def build_recommend(pool: list[dict], now: dt.datetime, fallback: list[dict] | None = None) -> dict:
+    """pool(현재 차트 곡)에서 추천 목록을 만든다.
+
+    차트에서 빠진 곡은 fallback(직전 recommend.json 의 곡)에서 찾아 유지하고,
+    거기에도 없으면 경고만 남기고 건너뛴다(하루치 차트 변동으로 전체 갱신이 실패하지 않도록).
+    """
+    fallback = fallback or []
     sections = []
-    seen_lists = set()
     for sec in RECOMMEND:
         lists = []
         for lst in sec["lists"]:
             songs, seen = [], set()
             for th, ah in lst["picks"]:
-                s = resolve_pick(pool, th, ah)
+                s = resolve_pick(pool, th, ah) or resolve_pick(fallback, th, ah)
+                if s is None:
+                    print(f"  [warn] 추천 곡을 차트·직전 추천에서 찾지 못함: {th} / {ah}", flush=True)
+                    continue
                 if s["songId"] in seen or not s.get("videoId"):
                     continue
                 seen.add(s["songId"])
                 songs.append({
                     "songId": s["songId"], "title": s["title"], "artist": s["artist"], "album": s["album"],
                     "albumArt": s["albumArt"], "genre": s.get("genre", ""), "videoId": s["videoId"],
-                    "chart": s["_chart"], "rank": s["rank"],
+                    "chart": s.get("_chartName") or s.get("chart") or "", "rank": s["rank"],
                 })
             if len(songs) < 12:
                 print(f"  [warn] {lst['id']} 곡 수 {len(songs)}", flush=True)
-            seen_lists.add(lst["id"])
             lists.append({
                 "id": lst["id"], "title": lst["title"], "subtitle": lst["subtitle"], "emoji": lst["emoji"],
                 "accent": lst["accent"], "count": len(songs), "songs": songs,
@@ -295,6 +314,7 @@ def main() -> int:
         vidmap.update(json.loads(Path(args.vidmap).read_text("utf-8")))
 
     raw_pages: dict[str, dict] = {}
+    reused: list[str] = []
     for c in CHARTS:
         cid = c["id"]
         if args.raw:
@@ -302,10 +322,23 @@ def main() -> int:
             raw_pages[cid] = {"name": raw["name"], "date": raw["date"], "songs": raw["songs"]}
             print(f"[raw] {c['name']}: {len(raw['songs'])}곡 ({raw['date']})", flush=True)
         else:
-            page = http_get(c["url"])
-            songs = parse_chart(page)
-            raw_pages[cid] = {"name": c["name"], "date": page_date(page), "songs": songs}
-            print(f"[melon] {c['name']}: {len(songs)}곡 ({raw_pages[cid]['date']})", flush=True)
+            try:
+                page = http_get(c["url"])
+                songs = parse_chart(page)
+                if len(songs) < 50:
+                    raise RuntimeError(f"파싱된 곡이 {len(songs)}개뿐")
+                raw_pages[cid] = {"name": c["name"], "date": page_date(page), "songs": songs}
+                print(f"[melon] {c['name']}: {len(songs)}곡 ({raw_pages[cid]['date']})", flush=True)
+            except Exception as exc:  # noqa: BLE001
+                # 장르 차트 하나가 실패하면 기존 파일 내용으로 유지(전체 차트 실패는 그대로 오류)
+                old_path = DATA / c["file"]
+                if cid == "ALL" or not old_path.exists():
+                    raise
+                old = json.loads(old_path.read_text("utf-8"))
+                old_songs = sorted(old.get("songs", []), key=lambda s: s.get("rank", 999))
+                raw_pages[cid] = {"name": c["name"], "date": old.get("date") or now.strftime("%Y-%m-%d"), "songs": old_songs}
+                reused.append(c["name"])
+                print(f"[warn] {c['name']} 차트 받기 실패 → 기존 데이터 유지: {exc}", flush=True)
             time.sleep(1.1)
 
     # 전체 차트 곡별 장르 상세(기존 데이터와 같은 형식 유지)
@@ -396,9 +429,24 @@ def main() -> int:
             item["genre"] = (s.get("genre") or c["name"]) if c["id"] == "ALL" else c["name"]
             item["_chartName"] = c["name"]
             pool.append(item)
-    rec = build_recommend(pool, now)
+    # 직전 recommend.json 곡들 — 오늘 차트에서 빠진 추천곡을 그대로 유지하기 위한 fallback
+    fallback = []
+    old_rec_path = DATA / "recommend.json"
+    if old_rec_path.exists():
+        try:
+            old_rec = json.loads(old_rec_path.read_text("utf-8"))
+            for sec in old_rec.get("sections", []):
+                for l in sec.get("lists", []):
+                    for s in l.get("songs", []):
+                        if s.get("videoId"):
+                            fallback.append(s)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] 기존 recommend.json 읽기 실패: {exc}", flush=True)
+    rec = build_recommend(pool, now, fallback)
     (DATA / "recommend.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), "utf-8")
     print("[saved] recommend.json:", ", ".join(f"{l['id']}={l['count']}" for sec in rec["sections"] for l in sec["lists"]), flush=True)
+    if reused:
+        print("[warn] 기존 데이터로 유지한 차트:", ", ".join(reused), flush=True)
     return 0
 
 
