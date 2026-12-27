@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/phone.css">
   <link rel="stylesheet" href="css/phone52.css">
+  <link rel="stylesheet" href="css/v53.css">
 </head>
 <body class="phone-body">
 <div id="app">
@@ -16,7 +17,7 @@
   <!-- 1. 입장 -->
   <section id="screen-join" class="screen">
     <div class="join-wrap">
-      <div class="brand-mini brand52">🎉 신영네 <b>파티</b> <em class="brand-v3m">v5.2</em></div>
+      <div class="brand-mini brand52">🎉 신영네 <b>파티</b> <em class="brand-v3m">v5.3</em></div>
       <h1 class="join-title">폰 리모컨으로 참가</h1>
       <p id="joinDemoNote" class="demo-note hidden">🎮 데모 연습 모드 · 봇 친구들과 함께해요</p>
 
@@ -37,6 +38,10 @@
       </div>
 
       <p id="joinMsg" class="join-msg" role="alert"></p>
+    </div>
+    <!-- v5.3: 폴드 접힘/펼침·세로/가로 어느 뷰포트에서도 확인 버튼이 항상 첫 화면에 온전히 보이도록 하단 고정 바 -->
+    <div class="join-foot" id="joinFoot">
+      <div class="join-foot-info" id="joinFootInfo">아바타를 고르고 입장하세요</div>
       <button id="joinBtn" class="btn btn-primary btn-join" type="button">입장하기 ▶</button>
     </div>
   </section>
@@ -93,6 +98,16 @@
             <button class="hp-mode-btn" type="button" data-mode="classic">🎯 클래식</button>
             <button class="hp-mode-btn" type="button" data-mode="custom">🧩 커스텀</button>
             <button class="hp-mode-btn" type="button" data-mode="speedox">⚡ 스피드 OX 20</button>
+          </div>
+          <div id="hpRoundBox" class="hp-round-box">
+            <div class="hp-label">🔢 라운드 수 <span id="hpRoundEst" class="hp-round-est">약 15분</span></div>
+            <div id="hpRoundPresets" class="hp-round-presets"></div>
+            <div class="hp-round-step">
+              <button id="hpRoundDec" class="hp-count" type="button" aria-label="라운드 줄이기">−</button>
+              <b id="hpRoundVal" class="hp-round-val">5라운드</b>
+              <button id="hpRoundInc" class="hp-count" type="button" aria-label="라운드 늘리기">＋</button>
+              <span id="hpRoundInfo" class="hp-round-info"></span>
+            </div>
           </div>
           <div id="hpClassicRow" class="hp-count-row hidden">
             <button class="hp-count" type="button" data-count="5">5</button>
@@ -376,6 +391,9 @@
     </div>
   </div>
 
+  <!-- v5.3: 미니게임 천국 나가기 (폰) -->
+  <button id="miniExitBtn" class="mini-exit-fab hidden" type="button">↩ 나가기</button>
+
   <!-- 5.6 v4: 하극상 룰렛 -->
   <section id="screen-roulette" class="screen hidden">
     <div class="mini-wrap">
@@ -394,7 +412,8 @@
     <div class="final-head">🏆 최종 결과</div>
     <div id="fMe" class="final-me"></div>
     <ol id="fRanking" class="mini-ranking final"></ol>
-    <button id="hostRestartBtn" class="btn btn-primary host-restart hidden" type="button">🔄 새 게임 시작</button>
+    <button id="hostAgainBtn" class="btn btn-success host-again hidden" type="button">🔁 같은 멤버로 한 판 더!</button>
+    <button id="hostRestartBtn" class="btn btn-primary host-restart hidden" type="button">🎯 대기실로 (설정 바꾸기)</button>
     <p id="finalGuestNote" class="r-hint hidden">방장이 새 게임을 준비하는 중...</p>
     <p id="finalHint" class="r-hint">방장이 ‘새 게임 시작’을 누르면 대기실로 돌아가요.</p>
   </section>

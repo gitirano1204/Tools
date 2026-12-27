@@ -26,27 +26,40 @@
   function sendTo(pid, msg) { try { if (H) H.sendTo(pid, msg); } catch (e) {} }
 
   // ================= 🔊 사회자 음성 (MC MP3 / 가족 녹음 / TTS 폴백) =================
-  var TTS_FALLBACK = {
-    start: '신영네 파티! 지금부터 게임을 시작합니다!',
-    lookphone: '폰 화면을 보세요!',
-    count321: '셋, 둘, 하나!',
-    correct: '정답입니다!',
-    wrong: '땡! 아쉽습니다!',
-    comeback: '역전 기회!',
-    win: '우승을 축하합니다!'
-  };
+  // MC 멘트 폴백 문구는 audio.js 의 보이스 카탈로그(MC_LABELS)에서 그대로 가져온다
+  function ttsText(key) {
+    try { if (QS.Audio && QS.Audio.voiceLabel) return QS.Audio.voiceLabel(key) || ''; } catch (e) {}
+    return '';
+  }
+  var lastSay = { key: '', at: 0 };
   function say(key, opt) {
     var A = QS.Audio;
+    if (!key) return false;
+    // 같은 멘트가 0.8초 안에 중복 재생되지 않게
+    var tn = now();
+    if (lastSay.key === key && tn - lastSay.at < 800) return false;
+    lastSay.key = key; lastSay.at = tn;
     var played = false;
     try { if (A && A.voice) played = A.voice(key, opt); } catch (e) {}
     if (played) return true;
     // 폴백: 브라우저 TTS (켜져 있고 한국어 음성이 있을 때)
     if (H && H.TTS && H.TTS.enabled && H.TTS.canUse()) {
-      try { H.TTS.speak(TTS_FALLBACK[key] || ''); } catch (e2) {}
+      try { H.TTS.speak(ttsText(key)); } catch (e2) {}
       return true;
     }
     return false;
   }
+  function sayOne(keys) {
+    if (!keys || !keys.length) return false;
+    var k = keys[Math.floor(Math.random() * keys.length)];
+    return say(k);
+  }
+  // 미니게임별 MC 멘트 (TV 주시 + 폰 컨트롤러 게임들)
+  var GAME_VOICE = {
+    dice: ['game_dice'], blockpull: ['game_block'], burger: ['game_burger'], mugunghwa: ['game_mugunghwa', 'mug1'],
+    count31: ['game_bomb', 'bomb1'], mash: ['game_pencil'], zoomout: ['game_zoomout'], sound1s: ['game_sound'],
+    cup: ['game_cup'], mole: ['game_mole'], odd: ['game_odd'], traffic: ['game_traffic'], simon: ['game_simon'], stop: ['game_stop']
+  };
   function unlockAll() {
     try { if (QS.Audio && QS.Audio.unlock) QS.Audio.unlock(); } catch (e) {}
     // speechSynthesis 언락: 첫 사용자 제스처에서 무음 발화로 잠금 해제
@@ -62,7 +75,7 @@
   }
 
   // ================= ⏱ 3-2-1 유예 오버레이 (TV) =================
-  function tvGrace(until, sub, onDone) {
+  function tvGrace(until, sub, onDone, voiceKey) {
     var el = H.el;
     if (!el.tvGrace) { if (onDone) onDone(); return; }
     clearInterval(st.graceTick);
@@ -71,7 +84,7 @@
     el.tvGrace.classList.remove('counting');
     if (el.tgSub) el.tgSub.textContent = sub || '곧 시작합니다!';
     var last = '';
-    var said = false;
+    var saidBanner = false, saidCount = false;
     var tick = function () {
       var rem = until - now();
       if (rem <= 0) {
@@ -82,19 +95,19 @@
         return;
       }
       if (rem > QS.M52_GRACE_MS) {
-        // 게임명·규칙 배너 단계 (아직 카운트다운 전)
+        // 게임명·규칙 배너 단계 (아직 카운트다운 전) — 이때 게임 멘트를 말한다
         if (el.tgNum) el.tgNum.textContent = '';
         el.tvGrace.classList.remove('counting');
         if (el.tgSub && sub) el.tgSub.textContent = sub;
+        if (!saidBanner) { saidBanner = true; sayOne(voiceKey && voiceKey.length ? voiceKey : ['lookphone']); }
         return;
       }
-      if (!said) { said = true; el.tvGrace.classList.add('counting'); say('lookphone'); }
+      if (!saidCount) { saidCount = true; el.tvGrace.classList.add('counting'); say('count321'); }
       var n = String(Math.max(1, Math.min(3, Math.ceil(rem / 1000))));
       if (n !== last) {
         last = n;
         if (el.tgNum) { el.tgNum.textContent = n; el.tgNum.classList.remove('pop'); void el.tgNum.offsetWidth; el.tgNum.classList.add('pop'); }
         sfx('countdown', { n: Number(n) });
-        if (n === '3') say('count321');
       }
     };
     tick();
@@ -139,6 +152,7 @@
     }
     sfx('round');
     bgm('mini');
+    sayOne(['rlt1', 'rlt2']);
   }
   function tvMiniRouletteResult(d) {
     var el = H.el;
@@ -156,7 +170,7 @@
       '<div class="mr-b-txt"><b>' + esc(d.picked.icon) + ' ' + esc(d.picked.name) + '</b><small>' + esc(d.picked.sub || '') + '</small>' +
       '<em>잠시 후 폰 화면을 보세요! 3-2-1 뒤 시작!</em></div></div>');
     sfx('rouletteWin'); sfx('fanfare'); sfx('applause');
-    say('comeback');
+    say('roulette_win');
     try { launchFx('🎉'); } catch (e) {}
   }
   function launchFx(sym) {
@@ -329,7 +343,7 @@
     if (H.el.arcadeBtn) H.el.arcadeBtn.addEventListener('click', function () {
       var e = eng(); if (!e || e.phase !== 'lobby') return;
       unlockAll();
-      say('start');
+      sayOne(['mini_intro', 'start']);
       sfx('start');
       e.startArcade();
     });
@@ -417,25 +431,41 @@
 
   TVG.blockpull = {
     start: function (p) {
-      var d = p.data;
+      var d = p.data, g = st.g52;
       var colors = ['block_red.png', 'block_green.png', 'block_blue.png'];
       var names = ['🔴 빨강', '🟢 초록', '🔵 파랑'];
-      var tower = '';
-      for (var i = 0; i < 9; i++) {
-        var c = d.seq[i];
-        tower += '<div class="tb-block tb-' + c + '">' + (i === 0 ? '<img src="assets/v52/' + colors[c] + '" alt=""><b>' + names[c] + '</b>' : '') + '</div>';
-      }
+      var blockMs = d.blockMs || 500;
+      var seq = d.seq || [];
       H.el.g52Stage.innerHTML =
         '<div class="tv-block">' +
-        '<div class="tv-block-left"><div class="tb-timer">맨 아래 블럭과 <b>같은 색 버튼</b>을 연타!</div>' +
-        '<div class="tb-tower">' + tower + '</div></div>' +
-        '<div class="tv-block-right"><div class="tb-big" id="tbCur"><img src="assets/v52/' + colors[d.seq[0]] + '" alt=""></div>' +
-        '<div class="tb-flow" id="tbFlow"></div>' +
-        '<div class="tb-rule">같은 색만 +10 · 5콤보마다 +10 보너스!</div></div>' +
-        '</div><div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div>';
-      var flow = '';
-      for (var j = 0; j < 24; j++) flow += '<i class="tbf tb-' + d.seq[j % d.seq.length] + '" style="animation-delay:' + (j * 40) + 'ms"></i>';
-      var fEl = $('#tbFlow'); if (fEl) fEl.innerHTML = flow;
+        '<div class="tv-block-main"><div class="tb-title">🧱 TV에 뜬 블록과 <b>같은 색 버튼</b>을 눌러라!</div>' +
+        '<div class="tb-now" id="tbNow"><img id="tbNowImg" src="assets/v52/' + colors[seq[0] || 0] + '" alt=""><b id="tbNowName">' + names[seq[0] || 0] + '</b></div>' +
+        '<div class="tb-prog"><i id="tbBar"></i></div>' +
+        '<div class="tb-next" id="tbNext"></div></div>' +
+        '<div class="tb-side"><div class="tb-rule">✅ 같은 색 +10 · ❌ 틀리면 잠깐 정지!<br>15초 동안 최대한 많이!<br><b>폰은 색 버튼만!</b></div>' +
+        '<div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div></div>' +
+        '</div>';
+      var lastIdx = -1;
+      clearInterval(g.tick);
+      g.tick = setInterval(function () {
+        if (!st.g52 || st.g52.gid !== 'blockpull') return;
+        var e = now() - g.startAt;
+        if (e < 0) return;
+        var idx = Math.floor(e / blockMs);
+        if (idx >= seq.length) { var bar0 = $('#tbBar'); if (bar0) bar0.style.width = '0%'; return; }
+        if (idx !== lastIdx) {
+          lastIdx = idx;
+          var c = seq[idx];
+          var img = $('#tbNowImg'), nm = $('#tbNowName'), bx = $('#tbNow');
+          if (img) img.src = 'assets/v52/' + colors[c];
+          if (nm) nm.textContent = names[c];
+          if (bx) { bx.className = 'tb-now tb-' + c + ' pop'; void bx.offsetWidth; }
+          var nx = '';
+          for (var k = 1; k <= 6 && idx + k < seq.length; k++) nx += '<i class="tb-nx tb-' + seq[idx + k] + '"><img src="assets/v52/' + colors[seq[idx + k]] + '" alt=""></i>';
+          var nxEl = $('#tbNext'); if (nxEl) nxEl.innerHTML = nx;
+        }
+        var bar = $('#tbBar'); if (bar) bar.style.width = Math.min(100, ((e % blockMs) / blockMs) * 100).toFixed(1) + '%';
+      }, 40);
     }
   };
 
@@ -454,7 +484,7 @@
         return h;
       }
       H.el.g52Stage.innerHTML =
-        '<div class="tv-burger"><div class="tv-bu-title">🍔 견본 햄버거 재료 순서를 기억해! <span id="tbuState"></span></div>' +
+        '<div class="tv-burger"><div class="tv-bu-title">🍔 견본 햄버거를 기억하고 <b>TV를 보며</b> 폰으로 순서대로! <span id="tbuState"></span></div>' +
         '<div class="tbu-board" id="tbuBoard"></div>' +
         '<div class="tbu-legend"><span>🔴 빨강 = 패티</span><span>🟢 초록 = 양상추</span><span>🔵 파랑 = 치즈</span></div>' +
         '</div><div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div>';
@@ -596,7 +626,7 @@
     var top = (d.results || [])[0];
     sfx('fanfare'); sfx('applause');
     H.renderScorebar(eng().playerList());
-    if (top) say('correct');
+    if (top && top.bonus > 0) sayOne(['mini_win', 'corr1', 'corr2']); else say('correct');
   }
 
   // ----- 틀린그림찾기 60초 TV -----
@@ -640,7 +670,7 @@
       }
     }, 120);
     sfx('start'); bgm('mini');
-    tvGrace(p.startAt, '틀린그림찾기 60초!', function () { });
+    tvGrace(p.startAt, '틀린그림찾기 60초!', function () { }, GAME_VOICE.odd);
   }
   function renderOddResult(d) {
     st.lastOddResult = d;
@@ -686,7 +716,7 @@
     bc(p);
     sfx('start');
     bgm('mini');
-    tvGrace(p.startAt, '두더지 잡기! 10초!', function () { el.moleHint.textContent = '각자 폰 화면에서 두더지를 잡는 중…'; el.moleCount.textContent = '10'; });
+    tvGrace(p.startAt, '두더지 잡기! 10초!', function () { el.moleHint.textContent = '각자 폰 화면에서 두더지를 잡는 중…'; el.moleCount.textContent = '10'; }, GAME_VOICE.mole);
   }
 
   // ================= 엔진 이벤트 =================
@@ -729,7 +759,7 @@
         }, 200);
         bc(data);
         sfx('start'); bgm('mini');
-        tvGrace(data.startAt, (data.icon || '🎮') + ' ' + (data.name || data.gid) + ' — ' + (data.sub || ''), function () { });
+        tvGrace(data.startAt, (data.icon || '🎮') + ' ' + (data.name || data.gid) + ' — ' + (data.sub || ''), function () { }, GAME_VOICE[data.gid] || ['mini_start']);
         return true;
       }
       case 'm52sub':
@@ -765,10 +795,10 @@
         st.lastMole = null;
         return false;
       case 'trafficStart':
-        tvGrace(now() + (data.bannerMs || 0) + QS.M52_GRACE_MS, '⚡ 신호등 반응속도 — 빨간불이면 기다리고, 초록불에 가장 빨리 누르세요!', function () { });
+        tvGrace(now() + (data.bannerMs || 0) + QS.M52_GRACE_MS, '⚡ 신호등 반응속도 — TV의 빨간불이면 기다리고, 초록불에 가장 빨리 누르세요!', function () { }, GAME_VOICE.traffic);
         return false;
       case 'simonStart':
-        tvGrace(now() + (data.bannerMs || 0) + QS.M52_GRACE_MS, '🎵 순서 기억 — 빛과 소리 순서를 따라 폰에서 누르세요!', function () { });
+        tvGrace(now() + (data.bannerMs || 0) + QS.M52_GRACE_MS, '🎵 순서 기억 — TV의 빛·소리 순서를 따라 폰에서 누르세요!', function () { }, GAME_VOICE.simon);
         return false;
       default:
         return false;
@@ -785,10 +815,13 @@
         break;
       }
       case 'm52prog': {
-        if (e.phase === 'm52' && st.g52) {
-          var sc = Math.max(0, Math.round(Number(msg.score) || 0));
-          setProg(pid, sc);
-          if (msg.extra) setProg(pid, sc, String(msg.extra).slice(0, 16));
+        if (e.g52 && !e.g52.done) {
+          // v5.3: 실시간 점수를 엔진에 저장 → 종료 시 최종 제출이 늦어도 이 값으로 집계(미제출 +0 방지)
+          e.noteG52Progress(pid, msg);
+          if (e.phase === 'm52' && st.g52) {
+            var sc = Math.max(0, Math.round(Number(msg.score) || 0));
+            setProg(pid, sc, msg.extra ? String(msg.extra).slice(0, 16) : '');
+          }
         }
         break;
       }
@@ -803,26 +836,6 @@
       case 'c31take': {
         var cr = e.c31Take(pid, msg.take);
         if (!cr.ok) sendTo(pid, { t: 'c31Reject', reason: cr.reason || '지금은 누를 수 없어요.' });
-        break;
-      }
-      case 'wlClue': {
-        var wr = e.submitWlClue(pid, msg.text);
-        if (!wr.ok) sendTo(pid, { t: 'wlReject', reason: wr.reason || '힌트를 낼 수 없어요.' });
-        break;
-      }
-      case 'wlGuess': {
-        var wg = e.submitWlGuess(pid, msg.val);
-        sendTo(pid, { t: 'wlAck', ok: wg.ok, reason: wg.reason || '', val: wg.val });
-        break;
-      }
-      case 'joHint': {
-        var jr = e.submitJoHint(pid, msg.text);
-        sendTo(pid, { t: 'joAck', ok: jr.ok, reason: jr.reason || '' });
-        break;
-      }
-      case 'joPick': {
-        var jp = e.submitJoPick(pid, msg.choice);
-        if (!jp.ok) sendTo(pid, { t: 'joAck', ok: false, reason: jp.reason || '' });
         break;
       }
       case 'snAnswer': {
@@ -843,7 +856,7 @@
     var act = String(msg.action || '');
     if (act === 'arcade') {
       if (e.phase !== 'lobby') return true;
-      unlockAll(); say('start'); sfx('start');
+      unlockAll(); sayOne(['mini_intro', 'start']); sfx('start');
       e.startArcade();
       return true;
     }
@@ -855,6 +868,14 @@
     }
     if (act === 'arcadeRandom') { unlockAll(); e.arcadeRandom(); return true; }
     if (act === 'exitArcade') { if (e.mode === 'arcade') e.exitArcade(); return true; }
+    if (act === 'miniExit') {
+      // v5.3: 폰 방장의 '↩ 나가기' — 천국 메뉴/대기실/다음 단계로
+      if (e.mode === 'arcade' && e.phase === 'arcade') { e.exitArcade(); return true; }
+      var okExit = false;
+      try { okExit = e.abortMinigame(); } catch (err) { okExit = false; }
+      if (!okExit && e.mode === 'arcade') e.exitArcade();
+      return true;
+    }
     return false;
   }
 
@@ -869,8 +890,6 @@
     if (e.phase === 'oddResult' && st.lastOddResult) { sendTo(pid, st.lastOddResult); return true; }
     if (e.phase === 'mole' && st.lastMole) { sendTo(pid, st.lastMole); return true; }
     if (e.phase === 'c31' && e.g31) { sendTo(pid, e.c31Payload()); return true; }
-    if (e.phase === 'wl' && e.wl && e.wlPayload) { sendTo(pid, e.wlPayload()); return true; }
-    if (e.phase === 'jo' && e.jo && e.joPayload) { sendTo(pid, e.joPayload()); return true; }
     if (e.phase === 'sn' && e.sn && e.snPayload) { sendTo(pid, e.snPayload()); return true; }
     return false;
   }
@@ -907,82 +926,6 @@
     el.g52Stage.innerHTML = '<div class="tv-c31 intro"><div class="c31-bomb big"><img src="assets/v52/bomb.png" alt=""></div>' +
       '<div class="c31-intro-t">31에서 시작! 차례마다 <b>1~3</b>을 빼고 패스!<br><b>0에 걸리면 폭발💥</b></div></div>';
   }
-  function wlScaleSvg(center, half, guesses, reveal) {
-    var ticks = '';
-    for (var i = 1; i <= 10; i++) {
-      var x = 40 + (i - 1) * 80;
-      ticks += '<line x1="' + x + '" y1="' + (reveal ? 150 : 120) + '" x2="' + x + '" y2="200" stroke="rgba(255,255,255,.55)" stroke-width="3"/>' +
-        '<text x="' + x + '" y="232" text-anchor="middle" class="wl-tick-t">' + i + '</text>';
-    }
-    var band = reveal ? ('<rect x="' + (40 + (center - half - 1) * 80) + '" y="150" width="' + (half * 2 * 80) + '" height="50" rx="8" fill="rgba(255,224,102,.55)" stroke="#ffe066" stroke-width="3"/>') : '';
-    var marks = '';
-    (guesses || []).forEach(function (g, i) {
-      if (g.val == null) return;
-      var x = 40 + (g.val - 1) * 80;
-      var yy = 64 - (i % 2) * 30;
-      marks += '<g class="wl-mark"><line x1="' + x + '" y1="' + (yy + 6) + '" x2="' + x + '" y2="160" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>' +
-        '<circle cx="' + x + '" cy="175" r="13" fill="#7c3aed" stroke="#fff" stroke-width="5"/>' +
-        '<rect x="' + (x - 86) + '" y="' + (yy - 24) + '" width="172" height="34" rx="17" fill="rgba(124,58,237,.92)" stroke="#fff" stroke-width="2"/>' +
-        '<text x="' + x + '" y="' + (yy - 1) + '" text-anchor="middle" class="wl-mark-t">' + esc(g.nick) + ' · ' + g.val + ' · +' + g.score + '</text></g>';
-    });
-    return '<svg viewBox="0 0 820 270" class="wl-scale">' + ticks + band + '<line x1="40" y1="175" x2="760" y2="175" stroke="#fff" stroke-width="8" stroke-linecap="round"/>' + marks + '</svg>';
-  }
-  function tvWlRound(d) {
-    st.wl = d;
-    H.showScene('g52');
-    H.el.g52Chip.textContent = '📏 가족 텔레파시 눈금 ' + (d.round ? (d.round + ' / ' + d.total) : '');
-    H.el.g52Cat.textContent = '📏 가족 텔레파시 눈금';
-    H.el.g52Stage.innerHTML = '<div class="tv-wl"><div class="wl-poles"><span class="wl-left">' + esc(d.left) + '</span>' +
-      '<span class="wl-giver">히트를 내는 사람: <b>' + esc(d.giver ? d.giver.nick : '?') + '</b></span>' +
-      '<span class="wl-right">' + esc(d.right) + '</span></div>' +
-      '<div class="wl-mid" id="wlMid">' + wlScaleSvg(0, 0, [], false) + '</div>' +
-      '<div class="wl-status" id="wlStatus">' + (d.giver ? esc(d.giver.nick) : '') + '님이 폰에서 힌트를 입력하는 중…</div></div>';
-    if (d.grace) tvGrace(d.graceUntil || (now() + QS.M52_GRACE_MS), '📏 가족 텔레파시 눈금 — 힌트를 듣고 1~10 다이얼을 맞혀라!', function () { });
-  }
-  function tvWlClue(d) {
-    var mid = $('#wlMid'), stt = $('#wlStatus');
-    if (stt) stt.innerHTML = '💡 힌트: <b class="wl-clue">“' + esc(d.clue) + '”</b> — 폰 다이얼을 <b>1~10</b>으로 맞혀라!';
-  }
-  function tvWlResult(d) {
-    var mid = $('#wlMid'), stt = $('#wlStatus');
-    if (mid) mid.innerHTML = wlScaleSvg(d.center, d.half, d.guesses, true);
-    if (stt) stt.innerHTML = '🎯 정답 구간 <b>' + (d.center - d.half).toFixed(1) + ' ~ ' + (d.center + d.half).toFixed(1) + '</b> · 힌트 “' + esc(d.clue) + '” · ' +
-      (d.giver ? ('힌트 점수 ' + d.giver.score) : '');
-    sfx('correct');
-  }
-  function tvJoRound(d) {
-    st.jo = d;
-    H.showScene('g52');
-    H.el.g52Chip.textContent = '🚫 나만 아는 금기어 힌트 ' + (d.round ? (d.round + ' / ' + d.total) : '');
-    H.el.g52Cat.textContent = '🚫 나만 아는 금기어 힌트';
-    H.el.g52Stage.innerHTML = '<div class="tv-jo"><div class="jo-word">❓ ' + new Array(d.wordLen + 1).join('O ') + '<small>(' + d.wordLen + '글자)</small></div>' +
-      '<div class="jo-guesser">추측자: <b>' + esc(d.guesser ? d.guesser.nick : '?') + '</b> — 제시어는 추측자만 빼고 폰으로 몰래!</div>' +
-      '<div class="jo-hints" id="joHints"></div>' +
-      '<div class="jo-status" id="joStatus">각자 금기어를 피해 1단어 힌트를 입력하는 중…</div></div>';
-    if (d.grace) tvGrace(d.graceUntil || (now() + QS.M52_GRACE_MS), '🚫 금기어 힌트 — 제시어를 몰래 보고 1단어 힌트!', function () { });
-  }
-  function tvJoHints(d) {
-    var box = $('#joHints'), stt = $('#joStatus');
-    if (box) box.innerHTML = (d.hints || []).map(function (h) {
-      var cls = h.status === 'ok' ? 'ok' : (h.status === 'dup' ? 'dup' : 'ban');
-      var tag = h.status === 'ok' ? '' : (h.status === 'dup' ? ' 중복 삭제' : ' 금기어!');
-      return '<div class="jo-hint ' + cls + '"><span>' + QS.avatarHtml(h.avatar) + '</span><b>' + esc(h.text) + '</b><small>' + esc(h.nick) + tag + '</small></div>';
-    }).join('');
-    if (stt) stt.innerHTML = '💡 남은 힌트로 <b>' + esc(d.guesser ? d.guesser.nick : '추측자') + '</b>님이 추측 중…';
-    sfx('pop');
-  }
-  function tvJoResult(d) {
-    var stt = $('#joStatus'), box = $('#joHints');
-    if (box) box.innerHTML = (d.hints || []).map(function (h) {
-      var cls = h.status === 'ok' ? 'ok' : (h.status === 'dup' ? 'dup' : 'ban');
-      var tag = h.status === 'ok' ? '' : (h.status === 'dup' ? ' 중복 삭제' : ' 금기어!');
-      return '<div class="jo-hint ' + cls + '"><span>' + QS.avatarHtml(h.avatar) + '</span><b>' + esc(h.text) + '</b><small>' + esc(h.nick) + tag + '</small></div>';
-    }).join('');
-    if (stt) stt.innerHTML = (d.correct ? '🎉 정답! 제시어는 <b>' + esc(d.word) + '</b>' : '💥 아쉽다! 제시어는 <b>' + esc(d.word) + '</b>') +
-      (d.correct ? ' — 추측자 +100 · 살아남은 힌트 +40' : '');
-    var wd = $('.jo-word'); if (wd) wd.innerHTML = '🔤 ' + esc(d.word);
-    sfx(d.correct ? 'correct' : 'wrong');
-  }
   function tvSnRound(d) {
     st.sn = d;
     H.showScene('g52');
@@ -1012,17 +955,6 @@
       case 'c31State':
         if (data.grace) { tvC31StartGrace(); tvGrace(data.graceUntil, '💣 대폭발 31 — 1~3씩 빼고 0에 걸리면 폭발!', function () { var e = eng(); if (e && e.g31 && e.c31Payload) tvC31(e.c31Payload()); }); bc(data); return true; }
         tvC31(data); bc(data); return true;
-      case 'wlRound': tvWlRound(data); bc(data); return true;
-      case 'wlGiver': sendTo(data.pid, data); return true;
-      case 'wlClue': tvWlClue(data); bc(data); return true;
-      case 'wlAnswered': bc({ t: 'wlAnswered', count: data.count, total: data.total }); return true;
-      case 'wlResult': tvWlResult(data); bc(data); return true;
-      case 'joRound': tvJoRound(data); bc(data); return true;
-      case 'joWord': sendTo(data.pid, data); return true;
-      case 'joAnswered': bc({ t: 'joAnswered', count: data.count, total: data.total }); return true;
-      case 'joHints': tvJoHints(data); bc(data); return true;
-      case 'joGuess': sendTo(data.pid, data); return true;
-      case 'joResult': tvJoResult(data); bc(data); return true;
       case 'snGrace': bc(data); return true;
       case 'snRound': tvSnRound(data); bc(data); return true;
       case 'snAnswered': bc({ t: 'snAnswered', count: data.count, total: data.total }); return true;
@@ -1049,7 +981,7 @@
   }
   function reset() {
     st.lastM52 = null; st.lastM52Result = null; st.lastArcade = null; st.lastOdd = null; st.lastOddResult = null; st.lastMole = null;
-    st.g52 = null; st.wl = null; st.jo = null; st.sn = null; st.lastMRoul = null;
+    st.g52 = null; st.sn = null; st.lastMRoul = null;
     for (var i = 0; i < (st.mRoulTick || []).length; i++) clearTimeout(st.mRoulTick[i]);
     st.mRoulTick = [];
     clearInterval(st.tick); st.tick = 0;
@@ -1062,6 +994,7 @@
     reset: reset,
     unlockAll: unlockAll,
     say: say,
+    sayOne: sayOne,
     onEngineEvent: function (type, data) {
       if (onEngineEvent(type, data)) return true;
       if (handleExtraEngineEvent(type, data)) return true;

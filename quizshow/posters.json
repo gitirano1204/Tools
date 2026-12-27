@@ -1,0 +1,278 @@
+{
+  "version": "v5.3",
+  "note": "드라마·영화 초성 문제(id cs_01~cs_34)의 포스터 매핑. src가 비어 있으면 TV에서 폴백 카드로 표시. 가족 전용 비공개 앱용 로컬 저장.",
+  "posters": {
+    "cs_01": {
+      "title": "기생충",
+      "kind": "영화",
+      "year": 2019,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_02": {
+      "title": "오징어 게임",
+      "kind": "드라마",
+      "year": 2021,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_03": {
+      "title": "시그널",
+      "kind": "드라마",
+      "year": 2016,
+      "src": "assets/posters/signal.jpg",
+      "alt": "시그널 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_04": {
+      "title": "도깨비",
+      "kind": "드라마",
+      "year": 2016,
+      "src": "assets/posters/dokkaebi.jpg",
+      "alt": "도깨비 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_05": {
+      "title": "미생",
+      "kind": "드라마",
+      "year": 2014,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_06": {
+      "title": "태양의 후예",
+      "kind": "드라마",
+      "year": 2016,
+      "src": "assets/posters/taeyang_hooye.jpg",
+      "alt": "태양의 후예 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_07": {
+      "title": "슬기로운 의사생활",
+      "kind": "드라마",
+      "year": 2020,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_08": {
+      "title": "이태원 클라쓰",
+      "kind": "드라마",
+      "year": 2020,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_09": {
+      "title": "범죄도시",
+      "kind": "영화",
+      "year": 2017,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_10": {
+      "title": "극한직업",
+      "kind": "영화",
+      "year": 2019,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_11": {
+      "title": "명량",
+      "kind": "영화",
+      "year": 2014,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_12": {
+      "title": "신과함께",
+      "kind": "영화",
+      "year": 2017,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_13": {
+      "title": "부산행",
+      "kind": "영화",
+      "year": 2016,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_14": {
+      "title": "베테랑",
+      "kind": "영화",
+      "year": 2015,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_15": {
+      "title": "암살",
+      "kind": "영화",
+      "year": 2015,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_16": {
+      "title": "타이타닉",
+      "kind": "영화",
+      "year": 1997,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_17": {
+      "title": "해리 포터",
+      "kind": "영화",
+      "year": 2001,
+      "src": "assets/posters/harry_potter.jpg",
+      "alt": "해리 포터 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_18": {
+      "title": "어벤져스",
+      "kind": "영화",
+      "year": 2012,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_19": {
+      "title": "겨울왕국",
+      "kind": "영화",
+      "year": 2013,
+      "src": "assets/posters/frozen.jpg",
+      "alt": "겨울왕국 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_20": {
+      "title": "토이스토리",
+      "kind": "영화",
+      "year": 1995,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_21": {
+      "title": "알라딘",
+      "kind": "영화",
+      "year": 1992,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_22": {
+      "title": "라이온 킹",
+      "kind": "영화",
+      "year": 1994,
+      "src": "assets/posters/lion_king.jpg",
+      "alt": "라이온 킹 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_23": {
+      "title": "쥬라기 공원",
+      "kind": "영화",
+      "year": 1993,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_24": {
+      "title": "인터스텔라",
+      "kind": "영화",
+      "year": 2014,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_25": {
+      "title": "인셉션",
+      "kind": "영화",
+      "year": 2010,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_26": {
+      "title": "쇼생크 탈출",
+      "kind": "영화",
+      "year": 1994,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_27": {
+      "title": "포레스트 검프",
+      "kind": "영화",
+      "year": 1994,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_28": {
+      "title": "스타워즈",
+      "kind": "영화",
+      "year": 1977,
+      "src": "",
+      "alt": "",
+      "source": ""
+    },
+    "cs_29": {
+      "title": "스파이더맨",
+      "kind": "영화",
+      "year": 2002,
+      "src": "assets/posters/spiderman.jpg",
+      "alt": "스파이더맨 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_30": {
+      "title": "반지의 제왕",
+      "kind": "영화",
+      "year": 2001,
+      "src": "assets/posters/lotr.jpg",
+      "alt": "반지의 제왕 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_31": {
+      "title": "인어공주",
+      "kind": "영화",
+      "year": 1989,
+      "src": "assets/posters/little_mermaid.jpg",
+      "alt": "인어공주 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_32": {
+      "title": "니모를 찾아서",
+      "kind": "영화",
+      "year": 2003,
+      "src": "assets/posters/finding_nemo.jpg",
+      "alt": "니모를 찾아서 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_33": {
+      "title": "캐리비안의 해적",
+      "kind": "영화",
+      "year": 2003,
+      "src": "assets/posters/pirates.jpg",
+      "alt": "캐리비안의 해적 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    },
+    "cs_34": {
+      "title": "지금 우리 학교는",
+      "kind": "드라마",
+      "year": 2022,
+      "src": "assets/posters/all_of_us_dead.jpg",
+      "alt": "지금 우리 학교는 포스터",
+      "source": "ko.wikipedia.org / en.wikipedia.org (가족 비공개용 로컬 저장)"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-/* 신영네 파티 v5.2 — 신규 미니게임 10종 공용 데이터·헬퍼 (host / player / engine 공통, ES5)
+/* 신영네 파티 v5.3 — 미니게임 공용 데이터·헬퍼 (host / player / engine 공통, ES5)
  *  - QS.M52 : 미니게임 10종 메타 + 라운드 데이터 빌더
  *  - QS.CTRL : 폰 리모컨 ▲ 삼각형 3색 버튼 (위 초록 · 아래왼쪽 빨강 · 아래오른쪽 파랑)
  *  - QS.FD : 틀린그림찾기(SVG 장면 생성기 · 60초 시간제)
@@ -89,31 +89,37 @@
     { id: 'firework', name: '폭죽', opts: ['폭죽', '천둥', '박수', '총소리'] }
   ];
 
-  // ---------------- 가족 텔레파시 눈금 / 금기어 힌트 기본 데이터 ----------------
-  QS.WAVELENGTH = [
-    { left: '아침형', right: '밤형' }, { left: '계획 여행', right: '즉흥 여행' }, { left: '순한맛', right: '매운맛' },
-    { left: '집에서 충전', right: '밖에서 충전' }, { left: '코미디 영화', right: '공포 영화' },
-    { left: '저축 먼저', right: '갖고 싶은 건 바로' }, { left: '혼자 쉬기', right: '여럿이 놀기' },
-    { left: '책상 깔끔', right: '어질러져도 위치 앎' }, { left: '가벼운 산책', right: '땀나는 운동' },
-    { left: '발라드', right: '댄스곡' }, { left: '사진 찍히기', right: '사진 찍어주기' },
-    { left: '겨울이 좋아', right: '여름이 좋아' }, { left: '먹던 메뉴', right: '새 메뉴 도전' },
-    { left: '게임은 가볍게', right: '지면 재대결' }, { left: '실용 선물', right: '경험 선물' }
-  ];
-  QS.TABOO = [
-    { word: '냉장고', banned: ['문', '음식', '차갑다'] }, { word: '리모컨', banned: ['텔레비전', '채널', '버튼'] },
-    { word: '양말', banned: ['발', '신발', '짝'] }, { word: '우산', banned: ['비', '펴다', '젖다'] },
-    { word: '엘리베이터', banned: ['층', '버튼', '타다'] }, { word: '편의점', banned: ['삼각김밥', '24시간', '계산'] },
-    { word: '떡볶이', banned: ['떡', '고추장', '매운맛'] }, { word: '노래방', banned: ['마이크', '노래', '점수'] },
-    { word: '캠핑', banned: ['텐트', '야외', '모닥불'] }, { word: '충전기', banned: ['스마트폰', '배터리', '꽂다'] },
-    { word: '세탁기', banned: ['빨래', '세제', '돌리다'] }, { word: '자전거', banned: ['페달', '바퀴', '타다'] },
-    { word: '팝콘', banned: ['영화', '옥수수', '튀기다'] }, { word: '눈사람', banned: ['겨울', '당근', '녹다'] },
-    { word: '롤러코스터', banned: ['놀이공원', '빠르다', '무섭다'] }, { word: '치킨', banned: ['닭', '튀기다', '배달'] },
-    { word: '급식', banned: ['학교', '식판', '점심'] }, { word: '버스정류장', banned: ['버스', '기다리다', '노선'] },
-    { word: '에어컨', banned: ['시원하다', '여름', '바람'] }, { word: '생일케이크', banned: ['촛불', '축하', '자르다'] }
+  // ---------------- v5.3: 초고속 줌아웃 — 사물·음식·동물 이미지 24종 (assets/zoomout/) ----------------
+  //  v5.3 (#92095): 포켓몬 비율은 20% 이하로 낮추고 사물·음식·동물 위주(80%+)로 출제. name 은 4지선다 정답명.
+  QS.ZOOM_ITEMS = [
+    { id: 'apple',      name: '사과',     src: 'assets/zoomout/apple.jpg' },
+    { id: 'bicycle',    name: '자전거',   src: 'assets/zoomout/bicycle.jpg' },
+    { id: 'coffee',     name: '커피',     src: 'assets/zoomout/coffee.jpg' },
+    { id: 'alarmclock', name: '알람시계', src: 'assets/zoomout/alarmclock.jpg' },
+    { id: 'umbrella',   name: '우산',     src: 'assets/zoomout/umbrella.jpg' },
+    { id: 'penguin',    name: '펭귄',     src: 'assets/zoomout/penguin.jpg' },
+    { id: 'cat',        name: '고양이',   src: 'assets/zoomout/cat.jpg' },
+    { id: 'giraffe',    name: '기린',     src: 'assets/zoomout/giraffe.jpg' },
+    { id: 'pizza',      name: '피자',     src: 'assets/zoomout/pizza.jpg' },
+    { id: 'soccerball', name: '축구공',   src: 'assets/zoomout/soccerball.jpg' },
+    { id: 'guitar',     name: '기타',     src: 'assets/zoomout/guitar.jpg' },
+    { id: 'sunflower',  name: '해바라기', src: 'assets/zoomout/sunflower.jpg' },
+    { id: 'banana',     name: '바나나',   src: 'assets/zoomout/banana.jpg' },
+    { id: 'watermelon', name: '수박',     src: 'assets/zoomout/watermelon.jpg' },
+    { id: 'camera',     name: '카메라',   src: 'assets/zoomout/camera.jpg' },
+    { id: 'toothbrush', name: '칫솔',     src: 'assets/zoomout/toothbrush.jpg' },
+    { id: 'sock',       name: '양말',     src: 'assets/zoomout/sock.jpg' },
+    { id: 'firetruck',  name: '소방차',   src: 'assets/zoomout/firetruck.jpg' },
+    { id: 'rabbit',     name: '토끼',     src: 'assets/zoomout/rabbit.jpg' },
+    { id: 'elephant',   name: '코끼리',   src: 'assets/zoomout/elephant.jpg' },
+    { id: 'robot',      name: '로봇',     src: 'assets/zoomout/robot.jpg' },
+    { id: 'key',        name: '열쇠',     src: 'assets/zoomout/key.jpg' },
+    { id: 'donut',      name: '도넛',     src: 'assets/zoomout/donut.jpg' },
+    { id: 'panda',      name: '판다',     src: 'assets/zoomout/panda.jpg' }
   ];
 
-  // ---------------- 미니게임 10종 메타 ----------------
-  QS.M52_IDS = ['dice', 'blockpull', 'burger', 'mugunghwa', 'count31', 'mash', 'zoomout', 'wavelength', 'justone', 'sound1s'];
+  // ---------------- 미니게임 8종 메타 (v5.3: 텔레파시 눈금 · 금기어 힌트 삭제) ----------------
+  QS.M52_IDS = ['dice', 'blockpull', 'burger', 'mugunghwa', 'count31', 'mash', 'zoomout', 'sound1s'];
   QS.M52 = {
     dice: {
       id: 'dice', icon: '🎲', name: '주사위 놀이', img: 'assets/v52/icon_dice.png', imgKey: 'icon_dice.png',
@@ -142,15 +148,7 @@
     },
     zoomout: {
       id: 'zoomout', icon: '🔍', name: '초고속 줌아웃', img: 'assets/v52/icon_zoom.png', imgKey: 'icon_zoom.png',
-      sub: '극단 확대에서 점점 줌아웃! 빨리 맞힐수록 점수↑', tvSub: '무지개 포켓몬이 점점 멀어져요! 빨리 맞힐수록 점수↑', durMs: 39500, data: 'zoomout'
-    },
-    wavelength: {
-      id: 'wavelength', icon: '📏', name: '가족 텔레파시 눈금', img: 'assets/v52/icon_dial.png', imgKey: 'icon_dial.png',
-      sub: '양극 척도 1~10 다이얼 슬라이더 맞추기!', tvSub: '힌트를 듣고 1~10 눈금 다이얼을 맞혀라!', durMs: 0, data: 'custom'
-    },
-    justone: {
-      id: 'justone', icon: '🚫', name: '나만 아는 금기어 힌트', img: 'assets/v52/icon_forbidden.png', imgKey: 'icon_forbidden.png',
-      sub: '금기어 피해 1단어 힌트 → 중복 단어 자동 삭제!', tvSub: '제시어를 몰래 보고 1단어 힌트! 같은 단어는 삭제!', durMs: 0, data: 'custom'
+      sub: '극단 확대에서 점점 줌아웃! 사물·음식·동물·포켓몬이 점점 멀어져요!', tvSub: '극단 확대로 시작해 점점 줌아웃! 무엇일까요?', durMs: 39500, data: 'zoomout'
     },
     sound1s: {
       id: 'sound1s', icon: '🔊', name: '1초 소리 퀴즈', img: 'assets/v52/icon_sound.png', imgKey: 'icon_sound.png',
@@ -175,14 +173,15 @@
     return { rounds: rounds, rollMs: QS.M52_DICE_ROLL_MS, ansMs: QS.M52_DICE_ANS_MS, roundMs: QS.M52_DICE_ROLL_MS + QS.M52_DICE_ANS_MS + 300 };
   };
 
+  // v5.3: TV 주시형 — 15초 동안 500ms마다 다음 블록(30개)이 큰 화면에 뜬다. 폰은 같은 색 버튼만 누른다.
   QS.m52BlockData = function (seed) {
     var re = rng(seed), seq = [];
-    for (var i = 0; i < 60; i++) {
+    for (var i = 0; i < 30; i++) {
       var c = Math.floor(re() * 3);
       if (i >= 2 && seq[i - 1] === c && seq[i - 2] === c) c = (c + 1 + Math.floor(re() * 2)) % 3;
       seq.push(c);
     }
-    return { seq: seq, durMs: 15000 };
+    return { seq: seq, durMs: 15000, blockMs: 500 };
   };
 
   QS.m52BurgerData = function (seed) {

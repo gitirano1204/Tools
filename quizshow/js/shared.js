@@ -1,9 +1,9 @@
-/* 신영네 파티 v5.2 - 공용 유틸 (host / player / landing 공통, ES5) */
+/* 신영네 파티 v5.3 - 공용 유틸 (host / player / landing 공통, ES5) */
 (function () {
   'use strict';
   var QS = {};
 
-  QS.VERSION = 'v5.2';
+  QS.VERSION = 'v5.3';
   QS.TITLE = '신영네 파티';
   QS.KEYART = 'assets/v52/keyart_banner.jpg';
   QS.STAGE_BG = 'assets/v52/stage_bg.jpg';
@@ -35,17 +35,66 @@
   };
   QS.AVATAR_BASE = 'assets/avatars/';
 
-  // 5라운드 보드 구성 (기본 모드)
+  // 5라운드 보드 기본 구성 (기본 모드)
+  // v5.3: 마지막 라운드는 🔥 2배 역전 찬스 — 총 라운드 수를 1~15 로 고를 수 있고 라운드 구성은 QS.buildRounds(n) 이 만든다.
   QS.ROUNDS = [
     { r: 1, mult: 1, item: false, name: '기본', icon: '🎲' },
     { r: 2, mult: 1, item: true,  name: '아이템전', icon: '⚡' },
     { r: 3, mult: 2, item: false, name: '찬스', icon: '💰' },
     { r: 4, mult: 1, item: true,  name: '아이템전', icon: '⚡' },
-    { r: 5, mult: 3, item: false, name: '파이널', icon: '🔥' }
+    { r: 5, mult: 2, item: false, name: '역전 찬스', icon: '🔥', final: true }
   ];
-  QS.BOARD_ROUNDS = 5;
-  QS.BOARD_Q_PER_ROUND = 3;     // 라운드당 3문제 = 총 15문제
+  QS.BOARD_ROUNDS = 5;          // 기본(보통) 라운드 수
+  QS.BOARD_Q_PER_ROUND = 3;     // 라운드당 3문제 = 총 15문제(보통)
   QS.CLASSIC_COUNTS = [5, 10, 15, 20];
+
+  // ---------------- v5.3: 라운드 선택 (1~15) · 예상 플레이 시간 ----------------
+  QS.MIN_ROUNDS = 1;
+  QS.MAX_ROUNDS = 15;
+  QS.DEFAULT_ROUNDS = 5;
+  QS.ROUND_PRESETS = [
+    { n: 3,  name: '짧게',   icon: '⚡' },
+    { n: 5,  name: '보통',   icon: '🎯' },
+    { n: 7,  name: '길게',   icon: '🔥' },
+    { n: 10, name: '풀코스', icon: '🏆' }
+  ];
+  // 실제 라운드당 소요 시간 기준 — 문제 3개(제한 10초 + 정답 공개 5초 → ~40초) + 분야 선택(~8초) + 보드 전환(2.6초)
+  //   + 미니게임 룰렛(스핀 3.6+2.3초) + 3-2-1 유예(4.5초) + 미니게임(10~25초) + 결과(5.6초) ≈ 2.8분, 준비·최종 결과 약 1.5분
+  QS.EST_MIN_PER_ROUND = 2.8;
+  QS.EST_BASE_MIN = 1.5;
+  QS.estMinutes = function (n) {
+    n = Math.max(1, Math.round(Number(n) || QS.DEFAULT_ROUNDS));
+    var m = QS.EST_BASE_MIN + n * QS.EST_MIN_PER_ROUND;
+    return Math.max(5, Math.round(m / 5) * 5);
+  };
+  QS.estText = function (n) { return '약 ' + QS.estMinutes(n) + '분'; };
+  QS.ROUND_CYCLE = [
+    { mult: 1, item: false, name: '기본', icon: '🎲' },
+    { mult: 1, item: true,  name: '아이템전', icon: '⚡' },
+    { mult: 2, item: false, name: '찬스', icon: '💰' },
+    { mult: 1, item: true,  name: '아이템전', icon: '⚡' }
+  ];
+  QS.clampRounds = function (n) {
+    n = Math.round(Number(n) || QS.DEFAULT_ROUNDS);
+    return Math.max(QS.MIN_ROUNDS, Math.min(QS.MAX_ROUNDS, n));
+  };
+  // 총 라운드 수 n 의 라운드 구성 — 마지막 라운드는 🔥 2배 역전 찬스(1라운드 단독이면 배수 없음)
+  QS.buildRounds = function (n) {
+    n = QS.clampRounds(n);
+    var out = [];
+    for (var i = 1; i <= n; i++) {
+      var d;
+      if (i === n && n >= 2) d = { r: i, mult: 2, item: false, name: '역전 찬스', icon: '🔥', final: true };
+      else {
+        var c = QS.ROUND_CYCLE[(i - 1) % QS.ROUND_CYCLE.length];
+        d = { r: i, mult: c.mult, item: c.item, name: c.name, icon: c.icon };
+      }
+      out.push(d);
+    }
+    return out;
+  };
+  QS.ACTIVE_ROUNDS = null;      // 진행 중 보드 게임의 라운드 구성 (engine.startGame → QS.setRoundCount)
+  QS.setRoundCount = function (n) { QS.ACTIVE_ROUNDS = QS.buildRounds(n); return QS.ACTIVE_ROUNDS; };
 
   // v4.1 점수: 맞춘 순서(등수)별 고정 차등 점수 — 1등 100 / 2등 80 / 3등 60 / 4등 이상 50
   //   라운드 배수(×1 / R3 ×2 / R5 ×3)를 곱하고, ×2 점수권은 본인 획득 점수를 ×2 (밀리초 랜덤 점수 없음)
@@ -90,8 +139,8 @@
   QS.MOLE_BONUS = [150, 100, 50, 0];  // 등수별 보너스
   QS.MOLE_SCORES = { normal: 10, golden: 20, bomb: -10 };  // v5.1: 두더지 3종 점수
 
-  // ---------------- v5.2: 미니게임 16종 풀 ----------------
-  //  신규 10종(오락실 ▲ 3버튼·파티형) + 기존 6종(컵·두더지·스톱·틀린그림찾기 60초·신호등·사이먼)
+  // ---------------- v5.3: 미니게임 14종 풀 ----------------
+  //  v5.3: '가족 텔레파시 눈금' · '나만 아는 금기어 힌트' 삭제 → 14종 (신규 8종 + 기존 6종)
   QS.MINIGAMES = [
     { id: 'dice',       icon: '🎲', name: '주사위 놀이',        sub: '3개 주사위! 가장 큰 눈의 위치 버튼 (7·8·9 특수 눈)',   bonus: '150/100/50', img: 'assets/v52/icon_dice.png',     grp: 'arcade' },
     { id: 'blockpull',  icon: '🧱', name: '블럭 빼내기',        sub: '맨 아래 블럭 색과 같은 3색 버튼 연타! (달마치기)',      bonus: '150/100/50', img: 'assets/v52/icon_block.png',    grp: 'arcade' },
@@ -100,10 +149,8 @@
     { id: 'count31',    icon: '💣', name: '대폭발 31',          sub: '차례에 1~3 감소 후 패스! 0에 걸리면 폭발!',           bonus: '150/100/50', img: 'assets/v52/icon_bomb.png',     grp: 'party' },
     { id: 'mash',       icon: '✏️', name: '샤프심 연타',        sub: '10초 동안 3색 버튼 광클 연타! 색 바꿔 치면 보너스',      bonus: '150/100/50', img: 'assets/v52/icon_pencil.png',   grp: 'arcade' },
     { id: 'zoomout',    icon: '🔍', name: '초고속 줌아웃',      sub: '극단 확대에서 점점 줌아웃! 빨리 맞힐수록 점수↑',       bonus: '150/100/50', img: 'assets/v52/icon_zoom.png',     grp: 'arcade' },
-    { id: 'wavelength', icon: '📏', name: '가족 텔레파시 눈금', sub: '양극 척도 1~10 다이얼 슬라이더 맞추기!',              bonus: '150/100/50', img: 'assets/v52/icon_dial.png',     grp: 'party' },
-    { id: 'justone',    icon: '🚫', name: '나만 아는 금기어 힌트', sub: '금기어 피해 1단어 힌트 → 중복 단어 자동 삭제!',       bonus: '150/100/50', img: 'assets/v52/icon_forbidden.png', grp: 'party' },
     { id: 'sound1s',    icon: '🔊', name: '1초 소리 퀴즈',      sub: '1초 소리를 듣고 즉시 4지선다 터치!',                 bonus: '150/100/50', img: 'assets/v52/icon_sound.png',    grp: 'arcade' },
-    { id: 'cup',        icon: '🥤', name: '야바위 컵 섞기',      sub: '컵 3~4개를 섞어요 · 공이 든 컵 찾기',                bonus: '+100',        img: 'assets/v52/icon_cup.png',      grp: 'classic' },
+    { id: 'cup',        icon: '🥤', name: '야바위 컵 섞기',      sub: '컵 3~4개를 섞어요 · 공이 든 컵 찾기',                bonus: '100',         img: 'assets/v52/icon_cup.png',      grp: 'classic' },
     { id: 'mole',       icon: '🐹', name: '폰 두더지 잡기',      sub: '10초 터치! 일반 +10 · 황금 +20 · 폭탄 −10',         bonus: '150/100/50', img: 'assets/v52/icon_mole.png',     grp: 'classic' },
     { id: 'stop',       icon: '⏱', name: '눈치 7.00초 스톱',    sub: '정확히 7.00초에 STOP! 가까운 순서',                  bonus: '150/100/50', img: 'assets/v52/icon_stop.png',     grp: 'classic' },
     { id: 'odd',        icon: '🔎', name: '틀린그림찾기 60초',   sub: '60초 시간제! 정답 +3초·콤보 보너스 / 오답 −2초',       bonus: '150/100/50', img: 'assets/v52/icon_odd.png',      grp: 'classic' },
@@ -117,7 +164,7 @@
   QS.miniImg = function (id) { var m = QS.miniInfo(id); return m && m.img ? m.img : ''; };
   QS.MINI_BONUS = [150, 100, 50, 0];
   QS.MINI_ROT_KEY = 'qs-mini-rot-v1';
-  // 보드 로테이션은 신규 10종 + 기존 6종 전체에서 3종
+  // 보드 로테이션은 남은 14종 전체에서 (라운드 수 - 1)종
   QS.MINI_ROT_IDS = QS.MINIGAME_IDS.slice();
 
   // v5.2: 틀린그림찾기 60초 시간제 (정답 +3초 · 오답 −2초 · 콤보 보너스)
@@ -196,7 +243,8 @@
   };
 
   QS.roundDef = function (r) {
-    return QS.ROUNDS[r - 1] || null;
+    var arr = QS.ACTIVE_ROUNDS || QS.ROUNDS;
+    return arr[r - 1] || null;
   };
 
   // R3 "💰 찬스 ×2배" / R5 "🔥 파이널 ×3배" 같은 짧은 라운드 표기

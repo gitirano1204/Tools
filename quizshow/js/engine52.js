@@ -105,8 +105,9 @@
     opts = opts || {};
     this.mode = (opts.mode === 'classic') ? 'classic' : (opts.mode === 'speedox' ? 'speedox' : 'board');
     this.classicCount = Math.round(Number(opts.count) || 10);
+    this.totalRounds = QS.clampRounds(opts.rounds || QS.DEFAULT_ROUNDS);
     this.cfg = {
-      mode: opts.mode || 'board', count: this.classicCount,
+      mode: opts.mode || 'board', count: this.classicCount, rounds: this.totalRounds,
       cats: Array.isArray(opts.cats) ? opts.cats.slice() : null
     };
     if (Array.isArray(opts.extra)) this.setExtraQuestions(opts.extra);
@@ -128,8 +129,13 @@
     this.seq = [];
     this.r5Hint = false;
     this.arcade = null;
+    this.g52Live = {};
     this.miniPlan = [];
     this.forcedMini = (opts.miniPick && QS.MINIGAME_IDS.indexOf(opts.miniPick) >= 0) ? opts.miniPick : null;
+    if (this.mode === 'board') {
+      QS.setRoundCount(this.totalRounds);
+      this.miniPlan = this.buildMiniPlan(opts.miniPick || null, this.totalRounds - 1);
+    }
 
     if (this.mode === 'speedox') {
       var oxAll = this.speedOxPool();
@@ -141,7 +147,7 @@
       return true;
     }
     if (this.mode === 'board') {
-      for (var r = 1; r <= QS.BOARD_ROUNDS; r++) {
+      for (var r = 1; r <= this.totalRounds; r++) {
         this.rounds.push({ r: r, def: QS.roundDef(r), category: null, qs: [], qPtr: 0, done: false, winner: null });
       }
       var firstCat = this.catPool[Math.floor(Math.random() * this.catPool.length)];
@@ -195,8 +201,6 @@
     if (!connected) {
       if (this.phase === 'm52' && this.g52 && !this.g52.done) this.checkAllG52();
       if (this.phase === 'c31' && this.g31 && !this.g31.done) this.c31CheckTurn();
-      if (this.phase === 'wl' && this.wl && !this.wl.done) this.wlCheckAll();
-      if (this.phase === 'jo' && this.jo && !this.jo.done) this.joCheckAll();
       if (this.phase === 'sn' && this.sn && !this.sn.done) this.snCheckAll();
     }
   };
@@ -225,7 +229,7 @@
   QE.molePayload = function () {
     var mm = this.miniMeta();
     return {
-      t: 'moleStart', ms: this.mole.ms, startAt: this.mole.startAt, endAt: this.mole.endAt,
+      t: 'moleStart', ms: this.mole.ms, startAt: this.mole.startAt, endAt: this.mole.endAt, sentAt: this.mole.sentAt || Date.now(),
       graceMs: this.mole.graceMs, bannerMs: this.mole.bannerMs || 0, bonusTable: QS.MOLE_BONUS.slice(), scores: QS.MOLE_SCORES,
       round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
     };
@@ -236,7 +240,7 @@
     this.phase = 'mole';
     var now = Date.now(), grace = QS.M52_GRACE_MS, banner = QS.M52_BANNER_MS;
     this.mole = {
-      ms: QS.MOLE_MS, graceMs: grace, bannerMs: banner, startAt: now + banner + grace, endAt: now + banner + grace + QS.MOLE_MS,
+      ms: QS.MOLE_MS, graceMs: grace, bannerMs: banner, sentAt: now, startAt: now + banner + grace, endAt: now + banner + grace + QS.MOLE_MS,
       scores: {}, done: false, timer: 0, endTimer: 0, nextTimer: 0
     };
     var self = this;
@@ -264,7 +268,7 @@
   QE.oddPayload = function () {
     var mm = this.miniMeta();
     return {
-      t: 'oddStart', ms: this.odd.ms, graceMs: this.odd.graceMs, bannerMs: this.odd.bannerMs || 0, startAt: this.odd.startAt, endAt: this.odd.endAt,
+      t: 'oddStart', ms: this.odd.ms, graceMs: this.odd.graceMs, bannerMs: this.odd.bannerMs || 0, startAt: this.odd.startAt, endAt: this.odd.endAt, sentAt: this.odd.sentAt || Date.now(),
       seeds: this.odd.seeds.slice(), bonusTable: QS.ODD_BONUS.slice(), addMs: QS.ODD_ADD_MS, wrongMs: QS.ODD_WRONG_MS,
       round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList(),
       rules: { boards: QS.ODD_BOARDS, addMs: QS.ODD_ADD_MS, wrongMs: QS.ODD_WRONG_MS }
@@ -280,7 +284,7 @@
     for (var i = 0; i < QS.ODD_BOARDS; i++) seeds.push((seedBase + i * 7919) % 2147483647);
     var banner = QS.M52_BANNER_MS;
     this.odd = {
-      ms: QS.ODD_MS, graceMs: grace, bannerMs: banner, startAt: now + banner + grace, endAt: now + banner + grace + QS.ODD_MS,
+      ms: QS.ODD_MS, graceMs: grace, bannerMs: banner, sentAt: now, startAt: now + banner + grace, endAt: now + banner + grace + QS.ODD_MS,
       seeds: seeds, results: {}, progress: {}, done: false, timers: [], nextTimer: 0
     };
     var self = this;
@@ -410,7 +414,26 @@
     if (id === 'mugunghwa') return { seed: seed, data: QS.m52MugunghwaData(seed), durMs: 18200 };
     if (id === 'mash') return { seed: seed, data: { durMs: 10000 }, durMs: 10000 };
     if (id === 'zoomout') {
-      // 포켓몬 사진 4지선다 5문항 (그림이 있는 문제에서 무작위 추출)
+      // v5.3: 포켓몬 사진 + 사물·음식·동물 이미지(assets/zoomout)를 섞어 4지선다 5문항
+      var rounds = [];
+      var usedNames = {};
+      var items = (QS.ZOOM_ITEMS || []).slice();
+      var re = QS.rngFrom ? QS.rngFrom(seed) : function () { return Math.random(); };
+      // v5.3 (#92095): 포켓몬은 20% 이하(5문항 중 0~1문항, 가끔 깜짝 등장) · 나머지 80%+ 는 사물·음식·동물
+      var wantObj = (re() < 0.55) ? 5 : 4;
+      var objSeen = (this.seenMap['ZOOM-OBJ'] || []);
+      var objFresh = shuffle(items.filter(function (it) { return objSeen.indexOf(it.id) < 0; }));
+      var objPick = (objFresh.length >= wantObj ? objFresh : shuffle(items)).slice(0, wantObj);
+      for (var oi = 0; oi < objPick.length; oi++) {
+        var it = objPick[oi];
+        var others = shuffle(items.filter(function (x) { return x.id !== it.id; }).map(function (x) { return x.name; })).slice(0, 3);
+        var optsO = shuffle([it.name].concat(others));
+        rounds.push({ src: it.src, options: optsO, ans: optsO.indexOf(it.name), name: it.name, kind: 'object' });
+        usedNames[it.name] = true;
+        if (!this.seenMap['ZOOM-OBJ']) this.seenMap['ZOOM-OBJ'] = [];
+        this.seenMap['ZOOM-OBJ'].push(it.id);
+      }
+      this.seenMap['ZOOM-OBJ'] = (this.seenMap['ZOOM-OBJ'] || []).slice(-24);
       var pool = this.all.filter(function (q) {
         return q.category === '포켓몬' && q.image && q.options && q.options.length === 4 && typeof q.answer === 'number'
           && q.answer >= 0 && q.answer <= 3 && String(q.image).indexOf('trap_') < 0;
@@ -418,15 +441,26 @@
       var arr = shuffle(pool);
       var arrSeen = (this.seenMap['포켓몬-ZOOM'] || []);
       var fresh = arr.filter(function (q) { return arrSeen.indexOf(q.id) < 0; });
-      var pickFrom = fresh.length >= 5 ? fresh : arr;
-      var rounds = [];
-      for (var i = 0; i < Math.min(5, pickFrom.length); i++) {
+      var pickFrom = fresh.length >= (5 - rounds.length) ? fresh : arr;
+      for (var i = 0; rounds.length < 5 && i < pickFrom.length; i++) {
         var q = pickFrom[i];
-        rounds.push({ src: q.image, options: q.options.slice(), ans: q.answer, name: q.options[q.answer] });
+        if (usedNames[q.options[q.answer]]) continue;
+        rounds.push({ src: q.image, options: q.options.slice(), ans: q.answer, name: q.options[q.answer], kind: 'pokemon' });
+        usedNames[q.options[q.answer]] = true;
         if (!this.seenMap['포켓몬-ZOOM']) this.seenMap['포켓몬-ZOOM'] = [];
         this.seenMap['포켓몬-ZOOM'].push(q.id);
       }
       this.seenMap['포켓몬-ZOOM'] = (this.seenMap['포켓몬-ZOOM'] || []).slice(-140);
+      // 5문항이 안 채워지면 사물 픽으로 채운다
+      while (rounds.length < 5 && items.length) {
+        var it2 = items[Math.floor(Math.random() * items.length)];
+        if (usedNames[it2.name]) continue;
+        var others2 = shuffle(items.filter(function (x) { return x.id !== it2.id; }).map(function (x) { return x.name; })).slice(0, 3);
+        var opts2 = shuffle([it2.name].concat(others2));
+        rounds.push({ src: it2.src, options: opts2, ans: opts2.indexOf(it2.name), name: it2.name, kind: 'object' });
+        usedNames[it2.name] = true;
+      }
+      rounds = shuffle(rounds);
       this.seenSave();
       return { seed: seed, data: { rounds: rounds, zoomMs: 7000, gapMs: 800, roundMs: 7800 }, durMs: 39200 };
     }
@@ -438,7 +472,7 @@
     return {
       t: 'm52Start', gid: g.id, icon: (QS.M52[g.id] || {}).icon || '', name: (QS.M52[g.id] || {}).name || g.id,
       sub: (QS.M52[g.id] || {}).sub || '', seed: g.seed, data: g.data,
-      graceMs: g.graceMs, bannerMs: g.bannerMs || 0, startAt: g.startAt, endAt: g.endAt, durMs: g.durMs,
+      graceMs: g.graceMs, bannerMs: g.bannerMs || 0, startAt: g.startAt, endAt: g.endAt, durMs: g.durMs, sentAt: g.sentAt || Date.now(),
       bonusTable: QS.MINI_BONUS.slice(), round: mm.round, test: mm.test, nextRound: mm.nextRound,
       arcade: !!g.arcade, players: this.playerList()
     };
@@ -450,24 +484,46 @@
     var gd = this.g52Data(id);
     var now = Date.now(), grace = QS.M52_GRACE_MS, banner = QS.M52_BANNER_MS;
     this.phase = 'm52';
+    this.g52Live = {};
     this.g52 = {
-      id: id, def: QS.M52[id], seed: gd.seed, data: gd.data, durMs: gd.durMs, graceMs: grace, bannerMs: banner,
+      id: id, def: QS.M52[id], seed: gd.seed, data: gd.data, durMs: gd.durMs, graceMs: grace, bannerMs: banner, sentAt: now,
       startAt: now + banner + grace, endAt: now + banner + grace + gd.durMs, subs: {}, done: false,
       timer: 0, endTimer: 0, nextTimer: 0, arcade: !!(ctx && ctx.arcade)
     };
     var self = this;
     this.emit('m52Start', this.g52Payload());
+    // v5.3: 종료 후 3.2초 수집 창 — 폰 자동 제출의 네트워크 지연에도 '미제출 +0'이 나오지 않게 한다
     this.g52.timer = setTimeout(function () {
       if (self.g52) self.g52.timer = 0;
       if (self.phase === 'm52' && self.g52 && !self.g52.done) self.finishG52();
-    }, banner + grace + gd.durMs + 1800);
+    }, banner + grace + gd.durMs + 3200);
   };
+  // v5.3: 폰이 보내는 실시간 진행 점수 — 종료 시 최종 제출이 늦거나 유실돼도 이 값으로 결과를 채운다
+  QE.noteG52Progress = function (pid, msg) {
+    var g = this.g52;
+    if (!g || g.done) return;
+    if (msg && msg.gid && msg.gid !== g.id) return;
+    var p = this.players.get(pid);
+    if (!p || !p.connected) return;
+    var score = Math.max(0, Math.min(9999, Math.round(Number(msg.score) || 0)));
+    var tie = Number(msg.tie);
+    this.g52Live[pid] = {
+      score: score, tie: isFinite(tie) ? tie : 1e9,
+      detail: String(msg.detail == null ? ('실시간 ' + score + '점') : msg.detail).slice(0, 40),
+      submitted: false, live: true
+    };
+  };
+  // v5.3: 제출 허용 — 진행 중이면 정상 제출, 이미 결과로 넘어갔어도 같은 게임이면 받아 둔다
   QE.submitG52 = function (pid, msg) {
-    if (this.phase !== 'm52' || !this.g52 || this.g52.done) return { ok: false, reason: 'late' };
+    if (!this.g52) return { ok: false, reason: 'late' };
     if (msg.gid && msg.gid !== this.g52.id) return { ok: false, reason: 'stale' };
     var p = this.players.get(pid);
     if (!p || !p.connected) return { ok: false, reason: 'noplayer' };
     if (this.g52.subs[pid]) return { ok: false, reason: 'dup' };
+    if (this.phase !== 'm52' || this.g52.done) {
+      // 결과 계산 뒤 도착한 제출은 버린다(이미 화면에 반영됨) — 대신 실시간 진행 점수(m52prog)로 이미 채워져 있다
+      return { ok: false, reason: 'late' };
+    }
     var score = Math.max(0, Math.min(9999, Math.round(Number(msg.score) || 0)));
     var tie = Number(msg.tie);
     this.g52.subs[pid] = {
@@ -505,8 +561,9 @@
     if (g.endTimer) { clearTimeout(g.endTimer); g.endTimer = 0; }
     var self = this;
     var entries = [];
+    var live = this.g52Live || {};
     this.players.forEach(function (p) {
-      var s = g.subs[p.pid];
+      var s = g.subs[p.pid] || live[p.pid];
       entries.push({
         pid: p.pid, nick: p.nick, avatar: p.avatar, score: s ? s.score : 0, tie: s ? s.tie : 1e9,
         submitted: !!s, detail: s && s.detail ? s.detail : '미제출'
@@ -527,6 +584,7 @@
     if (this.g52 && this.g52.nextTimer) clearTimeout(this.g52.nextTimer);
     var id = this.g52 ? this.g52.id : 'dice';
     this.g52 = null;
+    this.g52Live = {};
     this.afterMiniResult(id);
   };
 
@@ -562,7 +620,7 @@
     return {
       t: 'c31State', n: g.n, order: players, turnPid: turnPid,
       turnNick: turnP ? turnP.nick : '', turnNo: g.turn, deadline: g.deadline, grace: g.grace,
-      graceUntil: g.graceUntil, moves: g.moves.slice(-10), exploded: g.exploded,
+      graceUntil: g.graceUntil, graceMs: QS.M52_GRACE_MS, bannerMs: 0, moves: g.moves.slice(-10), exploded: g.exploded,
       round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
     };
   };
@@ -640,425 +698,6 @@
     this.afterMiniResult('count31');
   };
 
-  // ================= 7) 가족 텔레파시 눈금 (Wavelength) =================
-  QE.startWlGame = function (ctx) {
-    this.clearTimers();
-    this.miniCtx = ctx || { round: 1, test: false };
-    this.phase = 'wl';
-    var now = Date.now();
-    var prompts = shuffle((this.wavelength && this.wavelength.length ? this.wavelength : QS.WAVELENGTH).slice()).slice(0, 2);
-    var ord = this.activePlayers().slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-    this.wl = {
-      r: 0, total: prompts.length, prompts: prompts, order: ord.map(function (p) { return p.pid; }),
-      scores: {}, stage: 'idle', giverPid: null, center: 0, half: 0.7, clue: '', guesses: {},
-      deadline: 0, timer: 0, nextTimer: 0, done: false, graceUntil: now + QS.M52_GRACE_MS
-    };
-    var self = this;
-    this.wl.graceTimer = setTimeout(function () {
-      if (self.phase !== 'wl' || !self.wl || self.wl.done) return;
-      self.wlNextRound();
-    }, QS.M52_GRACE_MS);
-    this.wlEmitRound();
-  };
-  QE.wlEmitRound = function () {
-    var w = this.wl, mm = this.miniMeta();
-    var pr = w.prompts[w.r] || { left: '왼쪽', right: '오른쪽' };
-    var giverPid = w.order[w.r % w.order.length];
-    var gp = this.players.get(giverPid);
-    this.emit('wlRound', {
-      t: 'wlRound', round: w.r + 1, total: w.total, left: pr.left, right: pr.right,
-      giver: gp ? { pid: gp.pid, nick: gp.nick, avatar: gp.avatar } : null,
-      grace: true, graceUntil: w.graceUntil, stage: 'clue',
-      ctxRound: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
-    });
-  };
-  QE.wlNextRound = function () {
-    var w = this.wl;
-    if (!w || w.done) return;
-    w.r++;
-    if (w.r > w.total) { this.finishWl(); return; }
-    var pr = w.prompts[w.r - 1];
-    w.giverPid = w.order[(w.r - 1) % w.order.length];
-    w.center = Math.round((2.0 + Math.random() * 6.8) * 10) / 10;
-    w.half = 0.7;
-    w.clue = ''; w.guesses = {}; w.stage = 'clue';
-    w.deadline = Date.now() + 18000;
-    var self = this;
-    if (w.timer) clearTimeout(w.timer);
-    var lv = w.r;
-    w.timer = setTimeout(function () {
-      if (self.phase !== 'wl' || !self.wl || self.wl.r !== lv || self.wl.stage !== 'clue') return;
-      // 시간 안에 힌트가 없으면 자동으로 '힌트 없음' 처리하고 추측 단계로
-      self.wlClueFrom(w.giverPid, '(힌트 없음)', true);
-    }, 18000);
-    var mm = this.miniMeta();
-    var gp = this.players.get(w.giverPid);
-    this.emit('wlRound', {
-      t: 'wlRound', round: w.r, total: w.total, left: pr.left, right: pr.right,
-      giver: gp ? { pid: gp.pid, nick: gp.nick, avatar: gp.avatar } : null,
-      grace: false, stage: 'clue', deadline: w.deadline,
-      ctxRound: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
-    });
-    if (gp) {
-      this.emit('wlGiver', { t: 'wlGiver', pid: gp.pid, round: w.r, total: w.total, center: w.center, half: w.half, left: pr.left, right: pr.right, deadline: w.deadline, ctxRound: mm.round });
-    }
-  };
-  QE.submitWlClue = function (pid, text) {
-    var w = this.wl;
-    if (this.phase !== 'wl' || !w || w.done || w.stage !== 'clue') return { ok: false, reason: '지금은 힌트를 낼 수 없어요.' };
-    if (pid !== w.giverPid) return { ok: false, reason: '힌트를 내는 사람만 낼 수 있어요.' };
-    var t = String(text == null ? '' : text).replace(/\s+/g, ' ').trim().slice(0, 20);
-    if (!t) return { ok: false, reason: '힌트를 입력해 주세요.' };
-    this.wlClueFrom(pid, t, false);
-    return { ok: true, clue: t };
-  };
-  QE.wlClueFrom = function (pid, text, auto) {
-    var w = this.wl;
-    if (!w || w.done || w.stage !== 'clue') return;
-    w.clue = text; w.stage = 'guess'; w.guesses = {};
-    w.deadline = Date.now() + 18000;
-    if (w.timer) clearTimeout(w.timer);
-    var self = this;
-    var lv = w.r;
-    w.timer = setTimeout(function () {
-      if (self.phase !== 'wl' || !self.wl || self.wl.r !== lv || self.wl.stage !== 'guess') return;
-      self.wlFinishRound();
-    }, 18000);
-    this.emit('wlClue', {
-      t: 'wlClue', round: w.r, total: w.total, clue: w.clue, giverPid: pid, auto: !!auto,
-      left: w.prompts[w.r - 1].left, right: w.prompts[w.r - 1].right, deadline: w.deadline, players: this.playerList()
-    });
-  };
-  QE.submitWlGuess = function (pid, val) {
-    var w = this.wl;
-    if (this.phase !== 'wl' || !w || w.done || w.stage !== 'guess') return { ok: false, reason: '지금은 맞힐 수 없어요.' };
-    if (pid === w.giverPid) return { ok: false, reason: '힌트를 낸 사람은 추측하지 않아요.' };
-    var p = this.players.get(pid);
-    if (!p || !p.connected) return { ok: false, reason: '플레이어를 찾을 수 없어요.' };
-    if (w.guesses[pid]) return { ok: false, reason: '이미 제출했어요.' };
-    val = Math.round(Number(val) * 10) / 10;
-    if (!(val >= 1 && val <= 10)) return { ok: false, reason: '1~10 사이로 맞춰 주세요.' };
-    w.guesses[pid] = val;
-    var guessers = w.order.filter(function (x) { return x !== w.giverPid && self_alive(this, x); }, this);
-    var done = 0;
-    for (var i = 0; i < guessers.length; i++) if (w.guesses[guessers[i]] != null) done++;
-    this.emit('wlAnswered', { t: 'wlAnswered', round: w.r, count: done, total: guessers.length, pid: pid });
-    if (guessers.length > 0 && done >= guessers.length) {
-      var self = this;
-      if (w.timer) { clearTimeout(w.timer); w.timer = 0; }
-      if (!w.nextTimer) {
-        w.nextTimer = setTimeout(function () {
-          if (self.wl) self.wl.nextTimer = 0;
-          if (self.phase === 'wl' && self.wl === w && w.stage === 'guess') self.wlFinishRound();
-        }, 350);
-      }
-    }
-    return { ok: true, val: val };
-  };
-  function self_alive(eng, pid) { var p = eng.players.get(pid); return !!(p && p.connected); }
-  QE.wlCheckAll = function () {
-    var w = this.wl;
-    if (this.phase !== 'wl' || !w || w.done || w.stage !== 'guess') return;
-    var guessers = w.order.filter(function (x) { return x !== w.giverPid && self_alive(this, x); }, this);
-    var done = 0;
-    for (var i = 0; i < guessers.length; i++) if (w.guesses[guessers[i]] != null) done++;
-    if (guessers.length > 0 && done >= guessers.length) {
-      var self = this;
-      if (w.timer) { clearTimeout(w.timer); w.timer = 0; }
-      if (!w.nextTimer) {
-        w.nextTimer = setTimeout(function () {
-          if (self.wl) self.wl.nextTimer = 0;
-          if (self.phase === 'wl' && self.wl === w && w.stage === 'guess') self.wlFinishRound();
-        }, 350);
-      }
-    }
-  };
-  QE.wlScoreOf = function (val, center, half) {
-    var dist = Math.abs(val - center);
-    if (dist <= half + 0.001) return 100;
-    return Math.max(0, Math.round(100 - (dist - half) * 60));
-  };
-  QE.wlFinishRound = function () {
-    var w = this.wl;
-    if (!w || w.done || w.stage === 'result') return;
-    if (w.timer) { clearTimeout(w.timer); w.timer = 0; }
-    if (w.nextTimer) { clearTimeout(w.nextTimer); w.nextTimer = 0; }
-    w.stage = 'result';
-    var self = this;
-    var guesses = [], sum = 0, cnt = 0;
-    for (var i = 0; i < w.order.length; i++) {
-      var pid = w.order[i];
-      if (pid === w.giverPid) continue;
-      var p = this.players.get(pid);
-      if (!p || !p.connected) continue;
-      var v = w.guesses[pid];
-      var sc = (v == null) ? 0 : this.wlScoreOf(v, w.center, w.half);
-      w.scores[pid] = (w.scores[pid] || 0) + sc;
-      guesses.push({ pid: pid, nick: p.nick, avatar: p.avatar, val: v == null ? null : v, score: sc, delta: (v == null ? null : Math.round(Math.abs(v - w.center) * 10) / 10) });
-      sum += sc; cnt++;
-    }
-    var giverScore = cnt ? Math.round(sum / cnt) : 0;
-    w.scores[w.giverPid] = (w.scores[w.giverPid] || 0) + giverScore;
-    var gp = this.players.get(w.giverPid);
-    var mm = this.miniMeta();
-    guesses.sort(function (a, b) { return b.score - a.score; });
-    this.emit('wlResult', {
-      t: 'wlResult', round: w.r, total: w.total, center: w.center, half: w.half, clue: w.clue,
-      left: w.prompts[w.r - 1].left, right: w.prompts[w.r - 1].right,
-      guesses: guesses, giver: gp ? { pid: gp.pid, nick: gp.nick, avatar: gp.avatar, score: giverScore } : null,
-      scores: w.scores, isLast: w.r >= w.total,
-      ctxRound: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
-    });
-    w.timer = setTimeout(function () {
-      if (self.phase !== 'wl' || !self.wl) return;
-      if (w.r >= w.total) self.finishWl(); else self.wlNextRound();
-    }, 6500);
-  };
-  QE.finishWl = function () {
-    var w = this.wl;
-    if (!w || w.done) return;
-    w.done = true;
-    if (w.timer) { clearTimeout(w.timer); w.timer = 0; }
-    if (w.graceTimer) { clearTimeout(w.graceTimer); w.graceTimer = 0; }
-    var entries = [];
-    var self = this;
-    this.players.forEach(function (p) {
-      var sc = w.scores[p.pid] || 0;
-      entries.push({ pid: p.pid, nick: p.nick, avatar: p.avatar, score: sc, tie: -sc, detail: sc + '점' });
-    });
-    this.phase = 'm52Result';
-    var payload = this.emitM52Result('wavelength', entries, {});
-    this.emit('m52Result', payload);
-    w.nextTimer = setTimeout(function () {
-      if (self.wl) self.wl.nextTimer = 0;
-      if (self.phase === 'm52Result') { self.afterWlResult(); }
-    }, 5600);
-  };
-  QE.afterWlResult = function () {
-    if (this.phase !== 'm52Result') return;
-    if (this.wl && this.wl.nextTimer) clearTimeout(this.wl.nextTimer);
-    this.wl = null;
-    this.afterMiniResult('wavelength');
-  };
-
-  // ================= 8) 나만 아는 금기어 힌트 (Just One) =================
-  QE.startJoGame = function (ctx) {
-    this.clearTimers();
-    this.miniCtx = ctx || { round: 1, test: false };
-    this.phase = 'jo';
-    var now = Date.now();
-    var words = shuffle((this.taboo && this.taboo.length ? this.taboo : QS.TABOO).slice()).slice(0, 2);
-    var ord = this.activePlayers().slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-    this.jo = {
-      r: 0, total: words.length, items: words, order: ord.map(function (p) { return p.pid; }),
-      guesserPid: null, hints: {}, stage: 'idle', scores: {}, options: [], ansIdx: 0,
-      deadline: 0, timer: 0, nextTimer: 0, done: false, graceUntil: now + QS.M52_GRACE_MS
-    };
-    var self = this;
-    this.jo.graceTimer = setTimeout(function () {
-      if (self.phase !== 'jo' || !self.jo || self.jo.done) return;
-      self.joNextRound();
-    }, QS.M52_GRACE_MS);
-    this.joEmitRound(true);
-  };
-  QE.joEmitRound = function (isGrace) {
-    var j = this.jo, mm = this.miniMeta();
-    var item = j.items[Math.max(0, j.r - 1)] || j.items[0];
-    var gpid = j.guesserPid || j.order[(j.r || 1) - 1 < 0 ? 0 : (j.r - 1) % Math.max(1, j.order.length)];
-    if (!isGrace) gpid = j.guesserPid;
-    var gp = this.players.get(gpid);
-    this.emit('joRound', {
-      t: 'joRound', round: isGrace ? 0 : j.r, total: j.total, grace: !!isGrace, graceUntil: j.graceUntil,
-      guesser: gp ? { pid: gp.pid, nick: gp.nick, avatar: gp.avatar } : null,
-      wordLen: item.word.length, stage: 'clue', hintMs: 15000, deadline: j.deadline,
-      ctxRound: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
-    });
-  };
-  QE.joNextRound = function () {
-    var j = this.jo;
-    if (!j || j.done) return;
-    j.r++;
-    if (j.r > j.total) { this.finishJo(); return; }
-    var item = j.items[j.r - 1];
-    j.guesserPid = j.order[(j.r - 1) % j.order.length];
-    j.hints = {}; j.stage = 'hint';
-    j.deadline = Date.now() + 18000;
-    var self = this;
-    if (j.timer) clearTimeout(j.timer);
-    var lv = j.r;
-    j.timer = setTimeout(function () {
-      if (self.phase !== 'jo' || !self.jo || self.jo.r !== lv || self.jo.stage !== 'hint') return;
-      self.joCloseHints();
-    }, 18000);
-    var mm = this.miniMeta();
-    var gp = this.players.get(j.guesserPid);
-    this.emit('joRound', {
-      t: 'joRound', round: j.r, total: j.total, grace: false, stage: 'clue',
-      guesser: gp ? { pid: gp.pid, nick: gp.nick, avatar: gp.avatar } : null,
-      wordLen: item.word.length, hintMs: 18000, deadline: j.deadline,
-      ctxRound: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
-    });
-    // 제시어·금기어는 추측자 외 참가자 폰에만
-    var ord = j.order;
-    for (var i = 0; i < ord.length; i++) {
-      if (ord[i] === j.guesserPid) continue;
-      var p = this.players.get(ord[i]);
-      if (p && p.connected) this.emit('joWord', { t: 'joWord', pid: ord[i], round: j.r, total: j.total, word: item.word, banned: item.banned.slice(), deadline: j.deadline, ctxRound: this.miniMeta().round });
-    }
-  };
-  QE.submitJoHint = function (pid, text) {
-    var j = this.jo;
-    if (this.phase !== 'jo' || !j || j.done || j.stage !== 'hint') return { ok: false, reason: '지금은 힌트를 낼 수 없어요.' };
-    if (pid === j.guesserPid) return { ok: false, reason: '추측자는 힌트를 낼 수 없어요.' };
-    var p = this.players.get(pid);
-    if (!p || !p.connected) return { ok: false, reason: '플레이어를 찾을 수 없어요.' };
-    if (j.hints[pid]) return { ok: false, reason: '이미 제출했어요.' };
-    var raw = String(text == null ? '' : text).replace(/\s+/g, ' ').trim().slice(0, 20);
-    if (!raw) return { ok: false, reason: '단어를 입력해 주세요.' };
-    var word = raw.split(' ')[0].slice(0, 10);
-    var item = j.items[j.r - 1];
-    var norm = word.toLowerCase();
-    var status = 'ok';
-    if (norm === item.word.toLowerCase()) status = 'answer';
-    else {
-      for (var b = 0; b < item.banned.length; b++) {
-        if (norm.indexOf(item.banned[b].toLowerCase()) >= 0) { status = 'banned'; break; }
-      }
-    }
-    j.hints[pid] = { pid: pid, nick: p.nick, avatar: p.avatar, text: word, norm: norm, status: status };
-    var hinters = this.joHinters();
-    var done = 0;
-    for (var i = 0; i < hinters.length; i++) if (j.hints[hinters[i]]) done++;
-    this.emit('joAnswered', { t: 'joAnswered', round: j.r, count: done, total: hinters.length, pid: pid });
-    if (hinters.length === 0 || done >= hinters.length) this.joCloseHints();
-    return { ok: true };
-  };
-  QE.joHinters = function () {
-    var j = this.jo, out = [];
-    for (var i = 0; i < j.order.length; i++) {
-      var pid = j.order[i];
-      if (pid === j.guesserPid) continue;
-      var p = this.players.get(pid);
-      if (p && p.connected) out.push(pid);
-    }
-    return out;
-  };
-  QE.joCheckAll = function () {
-    var j = this.jo;
-    if (this.phase !== 'jo' || !j || j.done) return;
-    if (j.stage === 'hint') {
-      var hinters = this.joHinters(), done = 0;
-      for (var i = 0; i < hinters.length; i++) if (j.hints[hinters[i]]) done++;
-      if (hinters.length === 0 || done >= hinters.length) this.joCloseHints();
-    }
-  };
-  QE.joCloseHints = function () {
-    var j = this.jo;
-    if (!j || j.done || j.stage !== 'hint') return;
-    if (j.timer) { clearTimeout(j.timer); j.timer = 0; }
-    j.stage = 'guess';
-    var self = this;
-    // 중복 단어 자동 삭제
-    var counts = {};
-    Object.keys(j.hints).forEach(function (pid) { var h = j.hints[pid]; if (h.status === 'ok') counts[h.norm] = (counts[h.norm] || 0) + 1; });
-    var list = [];
-    Object.keys(j.hints).forEach(function (pid) {
-      var h = j.hints[pid];
-      var st = h.status;
-      if (st === 'ok' && counts[h.norm] > 1) st = 'dup';
-      h.final = st;
-      list.push({ pid: pid, nick: h.nick, avatar: h.avatar, text: h.text, status: st });
-    });
-    list.sort(function (a, b) { return (a.status === 'ok' ? 0 : 1) - (b.status === 'ok' ? 0 : 1); });
-    var item = j.items[j.r - 1];
-    var others = shuffle((this.taboo && this.taboo.length ? this.taboo : QS.TABOO).filter(function (t) { return t.word !== item.word; }).map(function (t) { return t.word; })).slice(0, 3);
-    var opts = shuffle([item.word].concat(others));
-    j.options = opts; j.ansIdx = opts.indexOf(item.word);
-    j.deadline = Date.now() + 10000;
-    var lv = j.r;
-    j.timer = setTimeout(function () {
-      if (self.phase !== 'jo' || !self.jo || self.jo.r !== lv || self.jo.stage !== 'guess') return;
-      self.joPick(null, true);
-    }, 10000);
-    this.emit('joHints', {
-      t: 'joHints', round: j.r, total: j.total, hints: list, guesserPid: j.guesserPid, deadline: j.deadline,
-      stage: 'guess', wordLen: item.word.length, players: this.playerList()
-    });
-    var gp = this.players.get(j.guesserPid);
-    if (gp && gp.connected) this.emit('joGuess', { t: 'joGuess', pid: gp.pid, round: j.r, total: j.total, options: opts.slice(), deadline: j.deadline, ctxRound: this.miniMeta().round });
-  };
-  QE.submitJoPick = function (pid, choice) {
-    var j = this.jo;
-    if (this.phase !== 'jo' || !j || j.done || j.stage !== 'guess') return { ok: false, reason: '지금은 고를 수 없어요.' };
-    if (pid !== j.guesserPid) return { ok: false, reason: '추측자만 고를 수 있어요.' };
-    choice = Math.round(Number(choice));
-    if (!(choice >= 0 && choice <= 3)) return { ok: false, reason: '보기를 골라 주세요.' };
-    this.joPick(choice, false);
-    return { ok: true };
-  };
-  QE.joPick = function (choice, timeout) {
-    var j = this.jo;
-    if (!j || j.done || j.stage !== 'guess') return;
-    if (j.timer) { clearTimeout(j.timer); j.timer = 0; }
-    j.stage = 'result';
-    var item = j.items[j.r - 1];
-    var correct = (choice != null && choice === j.ansIdx);
-    var gains = {};
-    if (correct) {
-      j.scores[j.guesserPid] = (j.scores[j.guesserPid] || 0) + 100; gains[j.guesserPid] = 100;
-      Object.keys(j.hints).forEach(function (pid) {
-        if (j.hints[pid].final === 'ok') {
-          j.scores[pid] = (j.scores[pid] || 0) + 40; gains[pid] = 40;
-        }
-      });
-    }
-    var list = [];
-    Object.keys(j.hints).forEach(function (pid) {
-      var h = j.hints[pid];
-      list.push({ pid: pid, nick: h.nick, avatar: h.avatar, text: h.text, status: h.final });
-    });
-    list.sort(function (a, b) { return (a.status === 'ok' ? 0 : 1) - (b.status === 'ok' ? 0 : 1); });
-    var self = this;
-    var gp = this.players.get(j.guesserPid);
-    this.emit('joResult', {
-      t: 'joResult', round: j.r, total: j.total, word: item.word, correct: correct, choice: choice == null ? null : choice,
-      ansIdx: j.ansIdx, options: j.options.slice(), timeout: !!timeout,
-      guesser: gp ? { pid: gp.pid, nick: gp.nick, avatar: gp.avatar } : null,
-      hints: list, gains: gains, scores: j.scores, isLast: j.r >= j.total,
-      ctxRound: this.miniMeta().round, test: this.miniMeta().test, nextRound: this.miniMeta().nextRound, players: this.playerList()
-    });
-    j.nextTimer = setTimeout(function () {
-      if (self.phase !== 'jo' || !self.jo) return;
-      if (j.r >= j.total) self.finishJo(); else self.joNextRound();
-    }, 6500);
-  };
-  QE.finishJo = function () {
-    var j = this.jo;
-    if (!j || j.done) return;
-    j.done = true;
-    if (j.timer) { clearTimeout(j.timer); j.timer = 0; }
-    if (j.graceTimer) { clearTimeout(j.graceTimer); j.graceTimer = 0; }
-    var self = this;
-    var entries = [];
-    this.players.forEach(function (p) {
-      var sc = j.scores[p.pid] || 0;
-      entries.push({ pid: p.pid, nick: p.nick, avatar: p.avatar, score: sc, tie: -sc, detail: sc + '점' });
-    });
-    this.phase = 'm52Result';
-    var payload = this.emitM52Result('justone', entries, {});
-    this.emit('m52Result', payload);
-    j.nextTimer = setTimeout(function () {
-      if (self.jo) self.jo.nextTimer = 0;
-      if (self.phase === 'm52Result') { self.afterJoResult(); }
-    }, 5600);
-  };
-  QE.afterJoResult = function () {
-    if (this.phase !== 'm52Result') return;
-    if (this.jo && this.jo.nextTimer) clearTimeout(this.jo.nextTimer);
-    this.jo = null;
-    this.afterMiniResult('justone');
-  };
-
   // ================= 9) 1초 소리 퀴즈 =================
   QE.startSnGame = function (ctx) {
     this.clearTimers();
@@ -1080,7 +719,7 @@
       self.snNextRound();
     }, QS.M52_GRACE_MS);
     var mm = this.miniMeta();
-    this.emit('snGrace', { t: 'snGrace', graceUntil: this.sn.graceUntil, total: items.length, ctxRound: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList() });
+    this.emit('snGrace', { t: 'snGrace', graceUntil: this.sn.graceUntil, graceMs: QS.M52_GRACE_MS, bannerMs: 0, total: items.length, ctxRound: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList() });
   };
   QE.snNextRound = function () {
     var s = this.sn;
@@ -1202,8 +841,6 @@
       case 'dice': case 'blockpull': case 'burger': case 'mugunghwa': case 'mash': case 'zoomout':
         this.startG52(id, ctx); break;
       case 'count31': this.startC31Game(ctx); break;
-      case 'wavelength': this.startWlGame(ctx); break;
-      case 'justone': this.startJoGame(ctx); break;
       case 'sound1s': this.startSnGame(ctx); break;
       case 'mole': this.startMoleGame(ctx); break;
       case 'stop': this.startStopGame(ctx); break;
@@ -1214,14 +851,15 @@
       default: this.startCupGame(ctx); break;
     }
   };
-  QE.buildMiniPlan = function (pickedId) {
+  QE.buildMiniPlan = function (pickedId, count) {
     var ids = (QS.MINI_ROT_IDS || QS.MINIGAME_IDS).slice();
+    var n = Math.max(0, Math.min(ids.length, count == null ? 3 : Math.round(count)));
     var rot = this.loadMiniRot() % ids.length;
     var rotated = ids.slice(rot).concat(ids.slice(0, rot));
-    var plan = rotated.slice(0, 3);
-    if (pickedId && ids.indexOf(pickedId) >= 0) {
-      plan = [pickedId].concat(plan.filter(function (x) { return x !== pickedId; })).slice(0, 3);
-      for (var i = 0; i < rotated.length && plan.length < 3; i++) if (plan.indexOf(rotated[i]) < 0) plan.push(rotated[i]);
+    var plan = rotated.slice(0, n);
+    if (pickedId && ids.indexOf(pickedId) >= 0 && n > 0) {
+      plan = [pickedId].concat(plan.filter(function (x) { return x !== pickedId; })).slice(0, n);
+      for (var i = 0; i < rotated.length && plan.length < n; i++) if (plan.indexOf(rotated[i]) < 0) plan.push(rotated[i]);
     }
     this.saveMiniRot((rot + 1) % ids.length);
     return plan;
@@ -1238,6 +876,48 @@
     }
     origAfterMiniResult.call(this, id);
   };
+  // v5.3: 미니게임 진행 중 '← 나가기 / 목록으로' — 엔진 상태를 즉시 정리하고 대기실·천국 메뉴·다음 단계로 복귀
+  QE.abortMinigame = function () {
+    var p = this.phase;
+    var inMini = ['m52', 'm52Result', 'c31', 'c31Result', 'sn', 'snResult', 'cup', 'cupPick', 'cupResult', 'mole', 'moleResult',
+      'odd', 'oddResult', 'traffic', 'trafficResult', 'simon', 'simonResult', 'stop', 'stopResult', 'miniRoulette'];
+    if (inMini.indexOf(p) < 0) return false;
+    var ctx = this.miniCtx || {};
+    var roulRound = (this.miniRoul && this.miniRoul.round) || 0;
+    var wasArcade = (this.mode === 'arcade');
+    var testCtx = !!ctx.test;
+    var self = this;
+    this.clearAllTimers();   // g52·g31·sn·cup·mole·odd·traffic·simon·stop·miniRoul + miniCtx 정리
+    this.miniCtx = null;
+    this.miniRoul = null;
+    this.g52 = null; this.g31 = null; this.sn = null; this.g52Live = {};
+    this.arcade = this.arcade || { played: [] };
+    if (wasArcade) {
+      this.phase = 'arcade';
+      this.emit('arcade', this.arcadePayload(null));
+      return true;
+    }
+    if (testCtx) {
+      if (this._preTestScores) {
+        this.players.forEach(function (pl) { if (self._preTestScores[pl.pid] != null) pl.score = self._preTestScores[pl.pid]; });
+      }
+      this._preTestScores = null;
+      this.phase = 'lobby';
+      this.emit('lobby', { players: this.playerList() });
+      return true;
+    }
+    if (this.mode !== 'board' || !this.rounds.length) {
+      this.phase = 'lobby';
+      this.emit('lobby', { players: this.playerList() });
+      return true;
+    }
+    var baseRound = (p === 'miniRoulette' && roulRound) ? roulRound : (ctx.round || this.roundIndex || 1);
+    var nextRound = baseRound + 1;
+    if (nextRound > this.totalRounds) { this.finish(); return true; }
+    this.startPick(nextRound);
+    return true;
+  };
+
   QE.arcadePayload = function (lastId) {
     return {
       t: 'arcade', at: 'menu', lastId: lastId || null,
@@ -1252,7 +932,7 @@
     this.resetPerGamePlayerState();
     this.mode = 'arcade';
     this.cfg = { mode: 'arcade' };
-    this.rounds = []; this.seq = []; this.miniPlan = []; this.miniCtx = null;
+    this.rounds = []; this.seq = []; this.miniPlan = []; this.miniCtx = null; this.g52Live = {};
     this.arcade = { played: [] };
     this.phase = 'arcade';
     this.emit('arcade', this.arcadePayload(null));
@@ -1281,7 +961,7 @@
   QE.clearAllTimers = function () {
     origClearAllTimers.call(this);
     var self = this;
-    ['g52', 'g31', 'wl', 'jo', 'sn'].forEach(function (k) {
+    ['g52', 'g31', 'sn'].forEach(function (k) {
       var st = self[k];
       if (!st) return;
       if (st.timer) clearTimeout(st.timer);
@@ -1300,15 +980,13 @@
   };
   QE.restart = function () {
     origRestart.call(this);
-    this.g52 = null; this.g31 = null; this.wl = null; this.jo = null; this.sn = null; this.arcade = null; this.miniRoul = null; this.forcedMini = null;
+    this.g52 = null; this.g31 = null; this.sn = null; this.arcade = null; this.miniRoul = null; this.forcedMini = null; this.g52Live = {};
   };
 
   // goNext 확장(결과 화면에서 수동 '다음' 클릭)
   QE.goNext = function () {
     if (this.phase === 'm52Result') {
       if (this.g52) { this.afterG52Result(); return; }
-      if (this.wl) { this.afterWlResult(); return; }
-      if (this.jo) { this.afterJoResult(); return; }
       if (this.sn) { this.afterSnResult(); return; }
     }
     if (this.phase === 'c31Result') { this.afterC31Result(); return; }
@@ -1397,15 +1075,16 @@
     });
     if (best && best.roundGained > 0) rd.winner = { pid: best.pid, nick: best.nick, avatar: best.avatar, gained: best.roundGained };
     else rd.winner = null;
-    if (this.roundIndex >= QS.BOARD_ROUNDS) { this.finish(); return; }
-    if (this.roundIndex === 4) { this.startRoulette(); return; }
+    if (this.roundIndex >= this.totalRounds) { this.finish(); return; }
+    // v5.3: 마지막 라운드 직전(총 라운드 - 1) → 하극상 룰렛 → 미니게임 룰렛 → 마지막 라운드
+    if (this.totalRounds >= 2 && this.roundIndex === this.totalRounds - 1) { this.startRoulette(); return; }
     this.startMiniRoulette(this.roundIndex);
   };
   QE.afterRouletteResult = function () {
     if (this.phase !== 'rouletteResult') return;
     if (this.roulette && this.roulette.nextTimer) clearTimeout(this.roulette.nextTimer);
     this.roulette = null;
-    this.startMiniRoulette(4);
+    this.startMiniRoulette(Math.max(1, this.totalRounds - 1));
   };
 
   // ================= 10.5) 기존 2종에도 3-2-1 유예 적용 (신호등 · 사이먼) =================

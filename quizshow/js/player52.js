@@ -94,378 +94,388 @@
     setTimeout(function () { btn.classList.remove('pressed'); }, 110);
   }
 
-  // ================= 신규 미니게임 10종 =================
-  var G = {};
+  // ================= v5.3: TV 주시 + 폰 최소 컨트롤러 (8종) =================
+  //  폰은 시선을 TV에 둔 채 누를 수 있는 버튼 패드만 띄운다. 모든 게임에서 진행 점수를 실시간(m52prog)으로 보내
+  //  종료 시점에 최종 제출이 늦거나 유실돼도 결과가 '미제출 +0'이 되지 않게 한다.
+  var progLast = 0;
+  function sendProg(gid, score, tie, detail, force) {
+    var tn = now();
+    if (!force && tn - progLast < 250) return;
+    progLast = tn;
+    send({ t: 'm52prog', gid: gid, score: Math.round(score), tie: tie, detail: detail || '' });
+  }
+  function submitScore(gid, score, tie, detail) {
+    send({ t: 'm52sub', gid: gid, score: Math.round(score), tie: tie, detail: detail || '' });
+  }
+  function tvHint(txt) { return '<div class="tvhint">📺 ' + txt + '</div>'; }
+  // A·B·C·D 4지 선택 패드 (초고속 줌아웃 · 1초 소리 퀴즈)
+  function choicePadHtml(labels) {
+    labels = labels || ['A', 'B', 'C', 'D'];
+    var h = '<div class="c4-pad">';
+    for (var i = 0; i < 4; i++) h += '<button type="button" class="c4-btn c4-' + i + '" data-ctl="' + i + '"><b>' + labels[i] + '</b></button>';
+    h += '</div>';
+    return h;
+  }
+  // 폰 로컬 기준 시작/종료 시각 — 기기 시계 오차와 네트워크 지연에 영향받지 않는다
+  function timing(p) {
+    var recv = now();
+    var sent = Number(p.sentAt) || 0;
+    var lead = (p.bannerMs || 0) + (p.graceMs == null ? QS.M52_GRACE_MS : p.graceMs);
+    var localStart = (sent && p.startAt) ? (recv + (p.startAt - sent)) : (recv + lead);
+    if (localStart < recv - 400) localStart = recv;   // 이미 시작된 뒤 받은 경우(재접속) 즉시 시작
+    return { startAt: localStart, endAt: localStart + (p.durMs || 0) };
+  }
+  function localStartFrom(msg) {
+    var recv = now();
+    var lead = (msg.bannerMs || 0) + (msg.graceMs == null ? QS.M52_GRACE_MS : msg.graceMs);
+    return recv + lead;
+  }
+  function waitScreen(ico, txt, sub) {
+    showM52(null, '<div class="g52-wait ctl-wait"><div class="gw-ico">' + ico + '</div><div class="gw-t">' + txt + '</div>' +
+      (sub ? '<div class="gw-s">' + sub + '</div>' : '') + '</div>');
+  }
 
-  // 1) 주사위 놀이
+  var G = {};   // gid → 폰 컨트롤러 시작 함수
+
+  // 1) 🎲 주사위 놀이 — TV: 3주사위 / 폰: ▲ 3색 버튼만
   G.dice = function (p) {
-    var d = p.data;
-    showM52((p.arcade ? '🎮 천국 · ' : '') + '🎲 주사위 놀이', '<div class="g52-wait"><div class="gw-ico">🎲</div><div class="gw-t">주사위를 준비하는 중…</div></div>');
-    var res = { score: 0, ok: 0, ms: 0, answered: false, round: -1, phase: '' };
-    var timing = 0;
+    var d = p.data, tm = timing(p);
+    var res = { score: 0, ok: 0, ms: 0, round: -1, done: false };
+    waitScreen('🎲', '주사위를 굴리는 중…', 'TV의 가장 큰 주사위 눈을 찾아 버튼을 누르세요!');
     cur = {
       onCtl: function (idx) {
-        if (!res.answered || res.phase !== 'show' || res.round < 0) return;
-        res.answered = false;
-        var round = d.rounds[res.round];
-        var el = $('#dcDie' + idx);
+        if (res.done) return;
+        var e = now() - tm.startAt;
+        if (e < 0) return;
+        var r = Math.floor(e / d.roundMs);
+        if (r >= d.rounds.length) return;
+        var inR = e - r * d.roundMs;
+        if (inR < d.rollMs) return;             // 굴리는 중에는 무시
+        if (res.round === r) return;            // 이번 라운드 이미 눌렀다
+        res.round = r;
+        var round = d.rounds[r];
+        var fb = $('#dcFb');
         if (idx === round.max) {
           var gain = 10 + round.mx;
           res.score += gain; res.ok++;
-          res.ms += Math.max(0, now() - timing);
-          if (el) el.classList.add('good');
-          sfx('comboUp', { n: res.ok }); QS.vib(25);
-          var fb = $('#dcFb'); if (fb) { fb.textContent = '+' + gain; fb.className = 'dc-fb show good'; }
+          if (fb) { fb.textContent = '+' + gain; fb.className = 'dc-fb show good'; }
+          sfx('diceGood'); QS.vib(25);
         } else {
           res.ms += 4000;
-          if (el) el.classList.add('bad');
-          sfx('buzz'); QS.vib([30, 25, 30]);
-          var fb2 = $('#dcFb'); if (fb2) { fb2.textContent = '땡!'; fb2.className = 'dc-fb show bad'; }
-          var good = $('#dcDie' + round.max); if (good) good.classList.add('good');
+          if (fb) { fb.textContent = '땡!'; fb.className = 'dc-fb show bad'; }
+          sfx('diceBad'); QS.vib([30, 25, 30]);
         }
+        updatePadScore();
+        sendProg('dice', res.score, res.ms, res.ok + '/' + d.rounds.length + ' 정답', true);
       }
     };
+    function updatePadScore() {
+      var sc = $('#dcScore'); if (sc) sc.textContent = res.score;
+      var rd = $('#dcRound'); if (rd) rd.textContent = '점수 ' + res.score + ' · ' + res.ok + '정답';
+    }
     function playFrom() {
-      showM52(null, '<div class="dc-wrap"><div class="dc-round" id="dcRound">1 / ' + d.rounds.length + '</div>' +
-        '<div class="dc-board"><div class="dc-slot top"><span>🟢 위</span><div class="dc-die" id="dcDie0"></div></div>' +
-        '<div class="dc-slot bl"><span>🔴 왼쪽</span><div class="dc-die" id="dcDie1"></div></div>' +
-        '<div class="dc-slot br"><span>🔵 오른쪽</span><div class="dc-die" id="dcDie2"></div></div>' +
-        '<div class="dc-fb" id="dcFb"></div></div>' +
-        '<div class="dc-score">점수 <b id="dcScore">0</b></div>' + QS.ctlPadHtml({ 0: '위', 1: '왼쪽', 2: '오른쪽' }) + '</div>');
-      var startAt = p.startAt;
+      showM52(null, '<div class="ctl-wrap dc-wrap"><div class="ctl-head"><b class="ctl-score" id="dcScore">0</b><span id="dcRound">TV를 보세요</span></div>' +
+        tvHint('가장 큰 주사위 눈의 위치 버튼! 🟢위 · 🔴왼쪽 · 🔵오른쪽') +
+        '<div class="dc-fb" id="dcFb"></div>' +
+        QS.ctlPadHtml({ 0: '위', 1: '왼쪽', 2: '오른쪽' }) + '</div>');
       addInt(function () {
-        var e = now() - startAt;
+        if (res.done) return;
+        var e = now() - tm.startAt;
         if (e < 0) return;
-        var r = Math.floor(e / d.roundMs);
-        if (r >= d.rounds.length) {
-          var timerEl = $('#dcRound'); if (timerEl) timerEl.textContent = d.rounds.length + ' / ' + d.rounds.length;
-          finishDice(); return;
+        if (e >= d.rounds.length * d.roundMs) {
+          res.done = true; clearGame();
+          submitScore('dice', res.score, res.ms, res.ok + '/' + d.rounds.length + ' 정답');
+          waitScreen('🎲', '제출 완료! 결과를 기다려요…', '점수 <b>' + res.score + '</b>');
         }
-        var inR = e - r * d.roundMs;
-        if (r !== res.round) {
-          res.round = r; res.answered = true; res.phase = 'roll';
-          var els = [0, 1, 2].map(function (i) { return $('#dcDie' + i); });
-          els.forEach(function (x) { if (x) { x.className = 'dc-die'; x.innerHTML = ''; } });
-          var rd = $('#dcRound'); if (rd) rd.textContent = (r + 1) + ' / ' + d.rounds.length;
-          var fb = $('#dcFb'); if (fb) fb.className = 'dc-fb';
-        }
-        var round = d.rounds[r];
-        if (inR < d.rollMs) {
-          for (var i = 0; i < 3; i++) { var x = $('#dcDie' + i); if (x) x.innerHTML = QS.diceFaceSvg(1 + Math.floor(Math.random() * 9)); }
-          var msg = document.querySelector('.dc-slot.top span'); if (msg) msg.textContent = '🎲 굴리는 중…';
-        } else {
-          if (res.phase === 'roll') {
-            res.phase = 'show'; timing = now();
-            for (var j = 0; j < 3; j++) { var y = $('#dcDie' + j); if (y) y.innerHTML = QS.diceFaceSvg(round.d[j]); }
-            sfx('pop'); QS.vib(15);
-          }
-        }
-      }, 70);
+      }, 120);
     }
-    var finished = false;
-    function finishDice() {
-      if (finished) return; finished = true;
-      clearGame();
-      send({ t: 'm52sub', gid: 'dice', score: res.score, tie: res.ms, detail: res.ok + '/' + d.rounds.length + ' 정답' });
-      stage().innerHTML = '<div class="g52-wait"><div class="gw-ico">🎲</div><div class="gw-t">제출 완료! 결과를 기다려요…</div><div class="gw-s">점수 <b>' + res.score + '</b></div></div>';
-    }
-    graceOverlay(p.startAt, '주사위 놀이!', playFrom);
+    graceOverlay(tm.startAt, '주사위 놀이!', playFrom);
   };
 
-  // 2) 블럭 빼내기
+  // 2) 🧱 블럭 빼내기 — TV에 뜬 블록 색과 같은 버튼 연타 / 폰: ▲ 3색 버튼 + 색깔 외치기
   G.blockpull = function (p) {
-    var d = p.data;
-    var names = ['빨강', '초록', '파랑'];
-    showM52((p.arcade ? '🎮 천국 · ' : '') + '🧱 블럭 빼내기', '<div class="g52-wait"><div class="gw-ico">🧱</div><div class="gw-t">블럭을 준비하는 중…</div></div>');
-    var s = { i: 0, score: 0, combo: 0, bestCombo: 0, lock: 0, done: false };
-    function renderTarget() {
-      var c = d.seq[Math.min(s.i, d.seq.length - 1)];
-      var next = '';
-      for (var k = 1; k <= 4; k++) {
-        var cc = d.seq[Math.min(s.i + k, d.seq.length - 1)];
-        next += '<i class="bp-next bp-' + cc + '"></i>';
-      }
-      var t = $('#bpTarget'); if (t) { t.className = 'bp-target bp-' + c; t.innerHTML = '<img src="assets/v52/' + ['block_red.png', 'block_green.png', 'block_blue.png'][c] + '" alt=""><b>' + names[c] + '</b>'; }
-      var nx = $('#bpNext'); if (nx) nx.innerHTML = next;
-      var sc = $('#bpScore'); if (sc) sc.textContent = s.score;
-      var cb = $('#bpCombo'); if (cb) cb.textContent = s.combo >= 2 ? ('🔥 ' + s.combo + '콤보!') : '';
-    }
+    var d = p.data, tm = timing(p);
+    var blockMs = d.blockMs || 500;
+    var seq = d.seq || [];
+    var COLKEY = ['block_red', 'block_green', 'block_blue'];   // 0=빨강 1=초록 2=파랑
+    var CTL2COL = [1, 0, 2];                                   // 0=초록 1=빨강 2=파랑
+    var s = { score: 0, ok: 0, combo: 0, bestCombo: 0, lock: 0, lastBi: -1, done: false };
+    waitScreen('🧱', '블럭을 준비하는 중…', 'TV에 뜬 블록과 같은 색 버튼을 누르세요!');
     cur = {
       onCtl: function (idx) {
-        if (s.done || now() < s.lock) return;
-        var c = d.seq[Math.min(s.i, d.seq.length - 1)];
-        if ([1, 0, 2][idx] === c) {   // ctl0=초록(color1) · ctl1=빨강(color0) · ctl2=파랑(color2)
-          s.i++; s.combo++; s.score += 10;
+        if (s.done) return;
+        var ci = CTL2COL[idx];
+        // 색깔 외치기 — AudioBuffer 캐시로 0ms 지연 재생 (연타해도 밀리지 않는다)
+        try { if (QS.Audio && QS.Audio.sayFast) QS.Audio.sayFast(COLKEY[ci]); } catch (e) {}
+        if (now() < s.lock) return;
+        var e = now() - tm.startAt;
+        if (e < 0 || e >= seq.length * blockMs) return;
+        var bi = Math.floor(e / blockMs);
+        var fb = $('#bpFb');
+        if (ci === seq[bi]) {
+          if (s.lastBi === bi) return;   // 한 블록은 한 번만 점수 (연타 방지)
+          s.lastBi = bi;
+          s.ok++; s.combo++; s.score += 10;
           if (s.combo > s.bestCombo) s.bestCombo = s.combo;
-          if (s.combo % 5 === 0) { s.score += 10; sfx('comboUp', { n: s.combo / 5 }); } else sfx('hit', { f: 520 + (s.combo % 5) * 60 });
-          QS.vib(10);
-          renderTarget();
-          var t = $('#bpTarget'); if (t) { t.classList.remove('punch'); void t.offsetWidth; t.classList.add('punch'); }
+          sfx('blockHit', { c: ci }); QS.vib(10);
+          if (fb) { fb.textContent = '+' + (s.combo >= 5 && s.combo % 5 === 0 ? '10 🔥' : '10'); fb.className = 'dc-fb show good'; }
+          if (s.combo > 0 && s.combo % 5 === 0) sfx('comboUp', { n: s.combo / 5 });
         } else {
-          s.combo = 0; s.lock = now() + 200;
-          sfx('buzz'); QS.vib(30);
-          var sc = $('#bpScore'); if (sc) { sc.classList.add('shake'); setTimeout(function () { sc.classList.remove('shake'); }, 260); }
-          renderTarget();
+          s.combo = 0; s.lock = now() + 260;
+          sfx('blockMiss'); QS.vib(30);
+          if (fb) { fb.textContent = '땡!'; fb.className = 'dc-fb show bad'; }
         }
+        var sc = $('#bpScore'); if (sc) sc.textContent = s.score;
+        var cb = $('#bpCombo'); if (cb) cb.textContent = s.combo >= 2 ? ('🔥 ' + s.combo + '콤보') : '';
+        sendProg('blockpull', s.score, -s.ok, s.ok + '블럭 · 최고 ' + s.bestCombo + '콤보');
       }
     };
     function playFrom() {
-      showM52(null, '<div class="bp-wrap"><div class="bp-head"><span>맨 아래 블럭과 <b>같은 색</b> 연타!</span><b id="bpScore">0</b></div>' +
-        '<div class="bp-flow" id="bpNext"></div>' +
-        '<div class="bp-target bp-0" id="bpTarget"></div>' +
-        '<div class="bp-combo" id="bpCombo"></div>' +
+      showM52(null, '<div class="ctl-wrap bp-wrap"><div class="ctl-head"><b class="ctl-score" id="bpScore">0</b><span id="bpCombo"></span></div>' +
+        tvHint('TV에 뜬 블록과 <b>같은 색</b> 버튼을 연타! 🟢초록 · 🔴빨강 · 🔵파랑') +
+        '<div class="dc-fb" id="bpFb"></div>' +
         QS.ctlPadHtml({ 0: '초록', 1: '빨강', 2: '파랑' }) + '</div>');
-      renderTarget();
-      var timerId = addInt(function () {
+      // 색깔 음성 3종을 미리 버퍼로 받아 둔다(0ms 재생)
+      try { if (QS.Audio && QS.Audio.preloadVoices) QS.Audio.preloadVoices(['block_red', 'block_green', 'block_blue']); } catch (e) {}
+      addInt(function () {
         if (s.done) return;
-        var rem = Math.max(0, p.endAt - now());
+        var rem = Math.max(0, tm.endAt - now());
         setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
         if (rem <= 0) {
           s.done = true; clearGame();
-          send({ t: 'm52sub', gid: 'blockpull', score: s.score, tie: -s.i, detail: s.i + '블럭 · 최고 ' + s.bestCombo + '콤보' });
-          stage().innerHTML = '<div class="g52-wait"><div class="gw-ico">🧱</div><div class="gw-t">제출 완료! 결과를 기다려요…</div><div class="gw-s">점수 <b>' + s.score + '</b> · ' + s.i + '블럭</div></div>';
+          submitScore('blockpull', s.score, -s.ok, s.ok + '블럭 · 최고 ' + s.bestCombo + '콤보');
+          sendProg('blockpull', s.score, -s.ok, s.ok + '블럭 · 최고 ' + s.bestCombo + '콤보', true);
+          waitScreen('🧱', '제출 완료! 결과를 기다려요…', '점수 <b>' + s.score + '</b> · ' + s.ok + '블럭');
         }
       }, 100);
     }
-    graceOverlay(p.startAt, '블럭 빼내기!', playFrom);
+    graceOverlay(tm.startAt, '블럭 빼내기!', playFrom);
   };
 
-  // 3) 햄버거 쌓기
+  // 3) 🍔 햄버거 쌓기 — TV: 견본 햄버거 / 폰: ▲ 3색 버튼만 (초록=양상추 · 빨강=패티 · 파랑=치즈)
   G.burger = function (p) {
-    var d = p.data;
-    var ing = ['patty.png', 'lettuce.png', 'cheese.png'];
-    var iname = ['패티', '양상추', '치즈'];
-    showM52((p.arcade ? '🎮 천국 · ' : '') + '🍔 햄버거 쌓기', '<div class="g52-wait"><div class="gw-ico">🍔</div><div class="gw-t">햄버거를 준비하는 중…</div></div>');
-    var s = { round: -1, ptr: 0, score: 0, phase: '', rStart: 0, done: false, locked: false };
+    var d = p.data, tm = timing(p);
+    var CTL2COL = [1, 0, 2];
+    var s = { round: -1, ptr: 0, score: 0, phase: '', rEnd: 0, done: false, locked: false, doneCount: 0 };
+    waitScreen('🍔', '햄버거를 준비하는 중…', 'TV의 견본 햄버거 순서를 기억하세요!');
     cur = {
       onCtl: function (idx) {
         if (s.done || s.locked || s.phase !== 'input' || s.round < 0) return;
         var seq = d.rounds[s.round].seq;
+        var ci = CTL2COL[idx];
         var slot = $('#buSlot' + s.ptr);
-        if ([1, 0, 2][idx] === seq[s.ptr]) {   // ctl0=초록(양상추) · ctl1=빨강(패티) · ctl2=파랑(치즈)
-          s.ptr++; sfx('hit', { f: 460 + s.ptr * 60 }); QS.vib(12);
-          if (slot) { var col = [1, 0, 2][idx]; slot.className = 'bu-slot ok bu-' + col; slot.innerHTML = '<img src="assets/v52/' + ing[col] + '" alt="">'; }
+        if (ci === seq[s.ptr]) {
+          s.ptr++; sfx('burgerPick'); QS.vib(12);
+          if (slot) { slot.className = 'bu-slot ok bu-' + ci; slot.textContent = (ci === 0 ? '패티' : ci === 1 ? '양상추' : '치즈'); }
           var nx = $('#buSlot' + s.ptr); if (nx) nx.classList.add('cur');
           if (s.ptr >= seq.length) {
             var rem = Math.max(0, s.rEnd - now());
             var gain = seq.length * 10 + Math.ceil(rem / 1000) * 2;
-            s.score += gain; s.locked = true;
-            sfx('correct'); QS.vib(40);
+            s.score += gain; s.locked = true; s.doneCount++;
+            sfx('burgerDone'); QS.vib(40);
             var fb = $('#buFb'); if (fb) { fb.textContent = '🎉 완성! +' + gain; fb.className = 'bu-fb good'; }
+            sendProg('burger', s.score, -s.score, s.doneCount + '개 완성', true);
           }
         } else {
-          s.locked = true; sfx('wrong'); QS.vib([40, 30, 40]);
+          s.locked = true; sfx('burgerFail'); QS.vib([40, 30, 40]);
           if (slot) { slot.className = 'bu-slot bad'; slot.textContent = '✕'; }
-          var fb2 = $('#buFb'); if (fb2) { fb2.textContent = '❌ 순서가 달라요!'; fb2.className = 'bu-fb bad'; }
+          var fb2 = $('#buFb'); if (fb2) { fb2.textContent = '❌ 순서가 달라요! 다음 라운드에 도전!'; fb2.className = 'bu-fb bad'; }
         }
       }
     };
-    function renderRound(r) {
-      var seq = d.rounds[r].seq;
-      var stack = '<div class="bu-bun"><img src="assets/v52/bun_top.png" alt=""></div>';
-      for (var i = 0; i < seq.length; i++) stack += '<div class="bu-ing bu-' + seq[i] + '" style="animation-delay:' + (i * 120) + 'ms"><img src="assets/v52/' + ing[seq[i]] + '" alt=""><b>' + iname[seq[i]] + '</b></div>';
-      stack += '<div class="bu-bun bu-bottom"></div>';
+    function padHtml() {
+      return QS.ctlPadHtml({ 0: '양상추', 1: '패티', 2: '치즈' });
+    }
+    function renderShell(r, seqLen) {
       var slots = '';
-      for (var j = 0; j < seq.length; j++) slots += '<div class="bu-slot' + (j === 0 ? ' cur' : '') + '" id="buSlot' + j + '">' + (j + 1) + '</div>';
-      stage().innerHTML = '<div class="bu-wrap"><div class="bu-round">라운드 ' + (r + 1) + ' / ' + d.rounds.length + '</div>' +
-        '<div class="bu-show" id="buShow"><div class="bu-sample">' + stack + '</div><div class="bu-memo">이 순서를 기억해!</div></div>' +
-        '<div class="bu-input hidden" id="buInput"><div class="bu-slots">' + slots + '</div><div class="bu-fb" id="buFb"></div>' +
-        '<div class="bu-pad">' + QS.ctlPadHtml({ 0: '양상추', 1: '패티', 2: '치즈' }) + '</div></div>' +
-        '<div class="bu-score">점수 <b id="buScore">' + s.score + '</b></div></div>';
+      for (var j = 0; j < seqLen; j++) slots += '<div class="bu-slot' + (j === 0 ? ' cur' : '') + '" id="buSlot' + j + '">' + (j + 1) + '</div>';
+      stage().innerHTML = '<div class="ctl-wrap bu-wrap"><div class="ctl-head"><b class="ctl-score" id="buScore">' + s.score + '</b><span id="buState">라운드 ' + (r + 1) + ' / ' + d.rounds.length + '</span></div>' +
+        '<div class="bu-slots">' + slots + '</div><div class="bu-fb" id="buFb"></div>' + padHtml() + '</div>';
     }
     function playFrom() {
-      var startAt = p.startAt;
       addInt(function () {
         if (s.done) return;
-        var e = now() - startAt;
+        var e = now() - tm.startAt;
         if (e < 0) return;
         var acc = 0, r = -1, inR = 0;
         for (var i = 0; i < d.rounds.length; i++) {
-          var rlen = d.showMs + d.rounds[i].seq.length * d.perMs + 600;
+          var rlen = d.showMs + d.rounds[i].seq.length * d.perMs + 500;
           if (e < acc + rlen) { r = i; inR = e - acc; break; }
           acc += rlen;
         }
         if (r < 0) {
           s.done = true; clearGame();
-          send({ t: 'm52sub', gid: 'burger', score: s.score, tie: -s.score, detail: s.score + '점' });
-          stage().innerHTML = '<div class="g52-wait"><div class="gw-ico">🍔</div><div class="gw-t">제출 완료! 결과를 기다려요…</div><div class="gw-s">점수 <b>' + s.score + '</b></div></div>';
+          submitScore('burger', s.score, -s.score, s.doneCount + '/' + d.rounds.length + ' 완성');
+          waitScreen('🍔', '제출 완료! 결과를 기다려요…', '점수 <b>' + s.score + '</b>');
           return;
         }
         var seq = d.rounds[r].seq;
         var show = inR < d.showMs;
         if (r !== s.round) {
           s.round = r; s.ptr = 0; s.locked = false; s.phase = show ? 'show' : 'input';
-          s.rStart = startAt + acc; s.rEnd = s.rStart + d.showMs + seq.length * d.perMs;
-          renderRound(r);
+          s.rEnd = tm.startAt + acc + d.showMs + seq.length * d.perMs;
+          renderShell(r, seq.length);
         }
         if (s.phase === 'show' && !show) {
           s.phase = 'input';
-          var a = $('#buShow'), b = $('#buInput');
-          if (a) a.classList.add('hidden');
-          if (b) b.classList.remove('hidden');
-          sfx('select');
+          var stt = $('#buState'); if (stt) stt.textContent = '라운드 ' + (r + 1) + ' / ' + d.rounds.length + ' · 폰으로 입력!';
+          sfx('burgerShow');
         }
-        var rl = Math.max(0, (s.rEnd) - now());
+        if (s.phase === 'show') {
+          var stt2 = $('#buState'); if (stt2) stt2.textContent = '라운드 ' + (r + 1) + ' / ' + d.rounds.length + ' · 👀 TV 견본을 기억!';
+        }
+        var rl = Math.max(0, s.rEnd - now());
         setTimerTxt('⏱ ' + Math.ceil(rl / 1000) + '초');
         var sc = $('#buScore'); if (sc) sc.textContent = s.score;
       }, 80);
     }
-    graceOverlay(p.startAt, '햄버거 쌓기!', playFrom);
+    graceOverlay(tm.startAt, '햄버거 쌓기!', playFrom);
   };
 
-  // 4) 무궁화 탈출
+  // 4) 🌺 무궁화 탈출 — TV: 보초 / 폰: ▲ 3색 버튼 (보초가 등 돌렸을 때 연타)
   G.mugunghwa = function (p) {
-    var d = p.data;
-    showM52((p.arcade ? '🎮 천국 · ' : '') + '🌺 무궁화 탈출', '<div class="g52-wait"><div class="gw-ico">🌺</div><div class="gw-t">보초가 보는 중…</div></div>');
-    var s = { progress: 0, wrongs: 0, freeze: 0, done: false, away: true, taps: 0 };
+    var d = p.data, tm = timing(p);
+    var s = { progress: 0, wrongs: 0, freeze: 0, done: false, taps: 0 };
     function segAt(e) { var acc = 0; for (var i = 0; i < d.segs.length; i++) { if (e < acc + d.segs[i].ms) return d.segs[i].away; acc += d.segs[i].ms; } return false; }
+    waitScreen('🌺', '보초가 보는 중…', 'TV의 보초를 보고, 등 돌렸을 때 버튼을 누르세요!');
     cur = {
       onCtl: function () {
         if (s.done) return;
+        var e = now() - tm.startAt;
+        if (e < 0) return;
         if (now() < s.freeze) return;
-        if (s.away) {
+        if (segAt(e)) {
           s.progress = Math.min(100, s.progress + 2); s.taps++;
-          sfx('hit', { f: 380 + s.progress * 6 }); QS.vib(8);
-          if (s.progress >= 100) { finish(); }
+          sfx('blockHit', { c: 1 }); QS.vib(8);
+          if (s.progress >= 100) { finish(true); return; }
         } else {
           s.progress = 0; s.wrongs++; s.freeze = now() + 1200;
-          sfx('buzz'); QS.vib([60, 40, 60]);
+          sfx('mugCatch'); QS.vib([60, 40, 60]);
           var st = $('#mgStatus'); if (st) { st.textContent = '🚨 잡혔다! 원점!'; st.className = 'mg-status caught'; }
-          var w = $('#mgWrap'); if (w) { w.classList.remove('caught'); void w.offsetWidth; w.classList.add('caught'); }
         }
+        var bar = $('#mgBar'); if (bar) bar.style.width = s.progress + '%';
+        var pct = $('#mgPct'); if (pct) pct.textContent = s.progress + '%';
+        sendProg('mugunghwa', s.progress >= 100 ? 100 : s.progress, s.wrongs, s.progress + '%', s.progress === 0);
       }
     };
     var finished = false;
-    function finish() {
+    function finish(escaped) {
       if (finished) return; finished = true; s.done = true;
-      var rem = Math.max(0, p.endAt - now());
-      var score = s.progress >= 100 ? (100 + Math.ceil(rem / 1000) * 4) : s.progress;
+      var rem = Math.max(0, tm.endAt - now());
+      var score = (escaped || s.progress >= 100) ? (100 + Math.ceil(rem / 1000) * 4) : s.progress;
       clearGame();
-      send({ t: 'm52sub', gid: 'mugunghwa', score: score, tie: s.wrongs, detail: (s.progress >= 100 ? '🎉 탈출!' : s.progress + '%') + (s.wrongs ? (' · 잡힘 ' + s.wrongs) : '') });
-      stage().innerHTML = '<div class="g52-wait"><div class="gw-ico">🌺</div><div class="gw-t">' + (s.progress >= 100 ? '🎉 무궁화 탈출 성공!' : '시간 종료!') + '</div><div class="gw-s">점수 <b>' + score + '</b></div></div>';
+      submitScore('mugunghwa', score, s.wrongs, (s.progress >= 100 ? '🎉 탈출!' : s.progress + '%') + (s.wrongs ? (' · 잡힘 ' + s.wrongs) : ''));
+      waitScreen('🌺', (s.progress >= 100 ? '🎉 무궁화 탈출 성공!' : '시간 종료!'), '점수 <b>' + score + '</b>');
     }
     function playFrom() {
-      showM52(null, '<div class="mg-wrap" id="mgWrap"><div class="mg-guard-box"><img id="mgGuard" class="mg-guard" src="assets/v52/guard_away.png" alt=""></div>' +
-        '<div class="mg-status" id="mgStatus">보초가 등 돌렸어요! 달려!!</div>' +
-        '<div class="mg-bar"><i id="mgBar" style="width:0%"></i><b id="mgPct">0%</b></div>' +
+      showM52(null, '<div class="ctl-wrap mg-wrap" id="mgWrap"><div class="ctl-head"><b class="ctl-score" id="mgPct">0%</b><span id="mgStatus" class="mg-status">TV를 보세요!</span></div>' +
+        '<div class="mg-bar"><i id="mgBar" style="width:0%"></i></div>' +
+        tvHint('보초가 <b>등 돌렸을 때만</b> 연타! 돌아보면 멈춰!') +
         QS.ctlPadHtml({ 0: '달려!', 1: '달려!', 2: '달려!' }) + '</div>');
       addInt(function () {
         if (s.done) return;
-        var e = now() - p.startAt;
+        var e = now() - tm.startAt;
         if (e < 0) return;
-        if (e >= d.durMs) { finish(); return; }
-        var aw = segAt(e);
-        if (aw !== s.away) {
-          s.away = aw;
-          var gd = $('#mgGuard'); if (gd) gd.src = aw ? 'assets/v52/guard_away.png' : 'assets/v52/guard_turn.png';
-          var st = $('#mgStatus'); if (st && now() >= s.freeze) { st.textContent = aw ? '🌺 보초가 등 돌렸어요! 달려!!' : '👀 멈춰!! 보초가 돌아봤다!'; st.className = 'mg-status' + (aw ? ' go' : ' stop'); }
-          if (!aw) { sfx('buzz'); QS.vib(30); } else { sfx('pop'); }
-        }
-        if (now() < s.freeze) { var st2 = $('#mgStatus'); if (st2) { st2.textContent = '🧊 얼었어요… (' + Math.ceil((s.freeze - now()) / 1000) + ')'; } }
+        if (e >= d.durMs) { finish(false); return; }
+        if (now() < s.freeze) { var st2 = $('#mgStatus'); if (st2) st2.textContent = '🧊 얼었어요… (' + Math.ceil((s.freeze - now()) / 1000) + ')'; }
+        setTimerTxt('⏱ ' + Math.max(0, Math.ceil((tm.endAt - now()) / 1000)) + '초');
         var bar = $('#mgBar'); if (bar) bar.style.width = s.progress + '%';
-        var pct = $('#mgPct'); if (pct) pct.textContent = s.progress + '%';
-        setTimerTxt('⏱ ' + Math.max(0, Math.ceil((p.endAt - now()) / 1000)) + '초');
-      }, 60);
+      }, 80);
     }
-    graceOverlay(p.startAt, '무궁화 탈출!', playFrom);
+    graceOverlay(tm.startAt, '무궁화 탈출!', playFrom);
   };
 
-  // 5) 샤프심 연타
+  // 5) ✏️ 샤프심 연타 — TV: 연필·실시간 점수 / 폰: ▲ 3색 버튼 + 내 점수
   G.mash = function (p) {
-    showM52((p.arcade ? '🎮 천국 · ' : '') + '✏️ 샤프심 연타', '<div class="g52-wait"><div class="gw-ico">✏️</div><div class="gw-t">샤프심을 챙기는 중…</div></div>');
+    var tm = timing(p);
     var s = { score: 0, taps: 0, last: -1, done: false };
-    var progTimer = 0;
+    waitScreen('✏️', '샤프심을 챙기는 중…', '10초 동안 TV를 보며 3색 버튼을 최대한 빨리!');
     cur = {
       onCtl: function (idx) {
         if (s.done) return;
         s.taps++;
         var gain = (s.last === idx) ? 1 : 2;
         s.last = idx; s.score += gain;
-        if (s.taps % 10 === 0) { s.score += 5; sfx('comboUp', { n: s.taps / 10 }); } else sfx('hit', { f: 420 + idx * 140 });
+        if (s.taps % 10 === 0) { s.score += 5; sfx('comboUp', { n: s.taps / 10 }); } else sfx('pencilTap', { n: s.taps });
         QS.vib(8);
         var sc = $('#msScore'); if (sc) sc.textContent = s.score;
         var pn = $('#msPencil'); if (pn) { pn.classList.remove('jab'); void pn.offsetWidth; pn.classList.add('jab'); }
+        sendProg('mash', s.score, -s.taps, s.taps + '타', s.taps % 5 === 0);
       }
     };
     function playFrom() {
-      showM52(null, '<div class="ms-wrap"><div class="ms-top"><img class="ms-pencil" id="msPencil" src="assets/v52/pencil.png" alt=""><div class="ms-score"><b id="msScore">0</b><small>타!</small></div></div>' +
-        '<div class="ms-rule">다른 색 이어 치면 <b>+2</b> · 10번마다 <b>+5</b>!</div>' + QS.ctlPadHtml({ 0: '연타!', 1: '연타!', 2: '연타!' }) + '</div>');
+      showM52(null, '<div class="ctl-wrap ms-wrap"><div class="ctl-head"><b class="ctl-score"><span id="msScore">0</span><small>점</small></b><span id="msTaps">0타</span></div>' +
+        tvHint('10초 광클 연타! 다른 색으로 이어 치면 <b>+2</b> · 10번마다 <b>+5</b>') +
+        QS.ctlPadHtml({ 0: '연타!', 1: '연타!', 2: '연타!' }) + '</div>');
       addInt(function () {
         if (s.done) return;
-        var rem = Math.max(0, p.endAt - now());
+        var rem = Math.max(0, tm.endAt - now());
         setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
+        var tp = $('#msTaps'); if (tp) tp.textContent = s.taps + '타';
         if (rem <= 0) {
           s.done = true; clearGame();
-          send({ t: 'm52sub', gid: 'mash', score: s.score, tie: -s.taps, detail: s.taps + '번 연타' });
-          stage().innerHTML = '<div class="g52-wait"><div class="gw-ico">✏️</div><div class="gw-t">제출 완료! 결과를 기다려요…</div><div class="gw-s">점수 <b>' + s.score + '</b> · ' + s.taps + '타</div></div>';
+          submitScore('mash', s.score, -s.taps, s.taps + '번 연타');
+          sendProg('mash', s.score, -s.taps, s.taps + '번 연타', true);
+          waitScreen('✏️', '제출 완료! 결과를 기다려요…', '점수 <b>' + s.score + '</b> · ' + s.taps + '타');
         }
       }, 100);
-      addInt(function () {
-        if (s.done) return;
-        send({ t: 'm52prog', gid: 'mash', score: s.score, extra: s.taps + '타' });
-      }, 500);
+      addInt(function () { if (!s.done) sendProg('mash', s.score, -s.taps, s.taps + '타', true); }, 700);
     }
-    graceOverlay(p.startAt, '샤프심 연타!', playFrom);
+    graceOverlay(tm.startAt, '샤프심 연타!', playFrom);
   };
 
-  // 6) 초고속 줌아웃
+  // 6) 🔍 초고속 줌아웃 — TV: 확대→줌아웃 사진 + 4지선다 / 폰: A·B·C·D 버튼만
   G.zoomout = function (p) {
-    var d = p.data;
-    showM52((p.arcade ? '🎮 천국 · ' : '') + '🔍 초고속 줌아웃', '<div class="g52-wait"><div class="gw-ico">🔍</div><div class="gw-t">확대경을 준비하는 중…</div></div>');
-    var s = { round: -1, score: 0, picked: -1, roundStart: 0, locked: false, done: false, ok: 0 };
-    function renderRound(r) {
-      var rd = d.rounds[r];
-      stage().innerHTML = '<div class="zo-wrap"><div class="zo-round">라운드 ' + (r + 1) + ' / ' + d.rounds.length + '</div>' +
-        '<div class="zo-imgbox"><img id="zoImg" class="zo-img" src="' + esc(rd.src) + '" alt="무엇일까요?"></div>' +
-        '<div class="zo-opts">' + rd.options.map(function (o, i) {
-          return '<button type="button" class="zo-opt" data-zo="' + i + '"><span>' + QS.LETTERS[i] + '</span>' + esc(o) + '</button>';
-        }).join('') + '</div><div class="zo-fb" id="zoFb"></div></div>';
-      $$('.zo-opt').forEach(function (b) {
-        b.addEventListener('click', function () {
-          if (s.locked || s.round < 0) return;
-          var idx = Number(b.getAttribute('data-zo'));
-          s.locked = true; s.picked = idx;
-          var ms = Math.max(0, now() - s.roundStart);
-          var rd2 = d.rounds[s.round];
-          if (idx === rd2.ans) {
-            var pts = Math.max(40, Math.round(100 - 60 * (ms / d.zoomMs)));
-            s.score += pts; s.ok++;
-            b.classList.add('ok'); sfx('correct'); QS.vib(30);
-            var fb = $('#zoFb'); if (fb) { fb.textContent = '🎉 정답! +' + pts; fb.className = 'zo-fb good'; }
-          } else {
-            b.classList.add('bad'); sfx('wrong'); QS.vib([30, 30, 30]);
-            $$('.zo-opt')[rd2.ans].classList.add('ok');
-            var fb2 = $('#zoFb'); if (fb2) { fb2.textContent = '❌ 정답은 ' + rd2.name; fb2.className = 'zo-fb bad'; }
-          }
-        });
-      });
-    }
+    var d = p.data, tm = timing(p);
+    var s = { round: -1, score: 0, ok: 0, locked: false, done: false, roundStart: 0 };
+    waitScreen('🔍', '확대경을 준비하는 중…', 'TV 사진이 점점 작아져요. 정체를 맞혀 보세요!');
+    cur = {
+      onCtl: function (idx) {
+        if (s.done || s.locked || s.round < 0) return;
+        var r = s.round;
+        if (r >= d.rounds.length) return;
+        s.locked = true;
+        var ms = Math.max(0, now() - s.roundStart);
+        var rd = d.rounds[r];
+        var fb = $('#zoFb');
+        if (idx === rd.ans) {
+          var pts = Math.max(40, Math.round(100 - 60 * (ms / d.zoomMs)));
+          s.score += pts; s.ok++;
+          if (fb) { fb.textContent = '🎉 정답! +' + pts; fb.className = 'dc-fb show good'; }
+          sfx('zoomAnswer'); QS.vib(30);
+        } else {
+          if (fb) { fb.textContent = '❌ 오답! 정답은 ' + rd.name; fb.className = 'dc-fb show bad'; }
+          sfx('wrong'); QS.vib([30, 30, 30]);
+        }
+        var sc = $('#zoScore'); if (sc) sc.textContent = s.score;
+        sendProg('zoomout', s.score, -s.ok, s.ok + '/' + d.rounds.length + ' 정답', true);
+      }
+    };
     function playFrom() {
+      showM52(null, '<div class="ctl-wrap zo-wrap"><div class="ctl-head"><b class="ctl-score" id="zoScore">0</b><span id="zoRound">1 / ' + d.rounds.length + '</span></div>' +
+        tvHint('TV의 사진과 보기를 보고 <b>A·B·C·D</b> 버튼을 누르세요!') +
+        '<div class="dc-fb" id="zoFb"></div>' + choicePadHtml(['A', 'B', 'C', 'D']) + '</div>');
       addInt(function () {
         if (s.done) return;
-        var e = now() - p.startAt;
+        var e = now() - tm.startAt;
         if (e < 0) return;
         var r = Math.floor(e / d.roundMs);
         if (r >= d.rounds.length) {
           s.done = true; clearGame();
-          send({ t: 'm52sub', gid: 'zoomout', score: s.score, tie: -s.ok, detail: s.ok + '/' + d.rounds.length + ' 정답' });
-          stage().innerHTML = '<div class="g52-wait"><div class="gw-ico">🔍</div><div class="gw-t">제출 완료! 결과를 기다려요…</div><div class="gw-s">점수 <b>' + s.score + '</b></div></div>';
+          submitScore('zoomout', s.score, -s.ok, s.ok + '/' + d.rounds.length + ' 정답');
+          waitScreen('🔍', '제출 완료! 결과를 기다려요…', '점수 <b>' + s.score + '</b>');
           return;
         }
         var inR = e - r * d.roundMs;
         if (r !== s.round) {
-          s.round = r; s.locked = false; s.picked = -1; s.roundStart = p.startAt + r * d.roundMs;
-          renderRound(r);
-        }
-        var img = $('#zoImg');
-        if (img) {
-          var t = Math.min(1, inR / d.zoomMs);
-          img.style.transform = 'scale(' + (10 - 9 * t).toFixed(2) + ')';
+          s.round = r; s.locked = false; s.roundStart = tm.startAt + r * d.roundMs;
+          var rdEl = $('#zoRound'); if (rdEl) rdEl.textContent = (r + 1) + ' / ' + d.rounds.length;
+          var fb = $('#zoFb'); if (fb) fb.className = 'dc-fb';
         }
         setTimerTxt('⏱ ' + Math.ceil(Math.max(0, d.zoomMs - inR) / 1000) + '초');
       }, 70);
     }
-    graceOverlay(p.startAt, '초고속 줌아웃!', playFrom);
+    graceOverlay(tm.startAt, '초고속 줌아웃!', playFrom);
   };
 
   // ================= 7) 대폭발 31 =================
@@ -474,7 +484,7 @@
     if (d.grace) {
       showM52((d.ctxRound ? ('🎁 R' + d.ctxRound + ' 보너스 미니게임') : '🎮 미니게임') + ' · 💣 대폭발 31',
         '<div class="g52-wait"><div class="gw-ico">💣</div><div class="gw-t">대폭발 31!</div><div class="gw-s">31에서 시작해 1~3씩 빼요. <b>0에 걸리면 폭발!</b></div></div>');
-      graceOverlay(d.graceUntil, '대폭발 31!', function () { });
+      graceOverlay(localStartFrom(d), '대폭발 31!', function () { });
       return;
     }
     var myTurn = d.turnPid === me().pid;
@@ -501,211 +511,29 @@
     }
   }
 
-  // ================= 8) 가족 텔레파시 눈금 =================
-  function wlChip(d) {
-    return (d.ctxRound ? ('🎁 R' + d.ctxRound + ' 보너스 미니게임') : '🎮 미니게임') + ' · 📏 가족 텔레파시 눈금' + (d.round ? (' ' + d.round + '/' + d.total) : '');
-  }
-  function showWlRound(d) {
-    clearGame();
-    var isGiver = d.giver && d.giver.pid === me().pid;
-    showM52(wlChip(d), '<div class="wl-wrap"><div class="wl-poles"><b>' + esc(d.left) + '</b><span>↔</span><b>' + esc(d.right) + '</b></div>' +
-      '<div class="wl-role">' + (d.grace ? '곧 시작합니다…' : (isGiver ? '🎯 내가 힌트를 내는 차례!' : '💡 <b>' + esc(d.giver ? d.giver.nick : '?') + '</b>님이 힌트를 내는 중…')) + '</div>' +
-      '<div class="wl-wait">' + (d.grace ? '📱 폰 화면을 보세요!' : (isGiver ? '잠시 뒤 목표 구간이 열려요!' : '힌트를 기다리는 중…')) + '</div></div>');
-    if (d.grace) graceOverlay(d.graceUntil, '가족 텔레파시 눈금!', function () { });
-    cur = {
-      onTap: function (val) {
-        if (isGiver) return;
-        send({ t: 'wlGuess', val: val });
-      }
-    };
-  }
-  function showWlGiver(d) {
-    clearGame();
-    showM52(wlChip(d) + ' · 힌트', '<div class="wl-g-wrap"><div class="wl-poles"><b>' + esc(d.left) + '</b><span>↔</span><b>' + esc(d.right) + '</b></div>' +
-      '<div class="wl-target-box"><small>🎯 우리 가족이 맞힐 목표 구간 (1~10)</small><b>' + (d.center - d.half).toFixed(1) + ' ~ ' + (d.center + d.half).toFixed(1) + '</b>' +
-      '<i>가운데 = ' + d.center.toFixed(1) + '</i></div>' +
-      '<div class="wl-ask">이 구간을 떠올리게 하는 <b>한마디 힌트</b>를 적어 주세요!</div>' +
-      '<div class="wl-input-row"><input id="wlInput" class="input wl-input" type="text" maxlength="20" placeholder="예: 주말 아침 9시" autocomplete="off">' +
-      '<button type="button" class="btn btn-primary wl-send" id="wlSend">힌트 내기</button></div></div>');
-    var inp = $('#wlInput'), btn = $('#wlSend');
-    var done = false;
-    function go() {
-      if (done) return;
-      var v = (inp.value || '').trim();
-      if (!v) { toast('힌트를 입력해 주세요.'); return; }
-      done = true; btn.disabled = true;
-      send({ t: 'wlClue', text: v });
-      btn.textContent = '냈어요!';
-    }
-    btn.addEventListener('click', go);
-    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
-    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 200);
-  }
-  function showWlClue(d) {
-    clearGame();
-    var isGiver = d.giverPid === me().pid;
-    var guessers = PH().players().filter(function (p) { return p.connected !== false && p.pid !== d.giverPid; }).length;
-    if (!isGiver) {
-      showM52(wlChip(d) + ' · 추측', '<div class="wl-c-wrap"><div class="wl-poles"><b>' + esc(d.left) + '</b><span>↔</span><b>' + esc(d.right) + '</b></div>' +
-        '<div class="wl-clue">💬 “' + esc(d.clue) + '”</div>' +
-        '<div class="wl-dial-val"><b id="wlVal">5.5</b><small> / 10</small></div>' +
-        '<input id="wlRange" class="wl-range" type="range" min="1" max="10" step="0.1" value="5.5">' +
-        '<div class="wl-scale-lr"><span>' + esc(d.left) + '</span><span>' + esc(d.right) + '</span></div>' +
-        '<button type="button" class="btn btn-primary wl-confirm" id="wlConfirm">✅ 이 위치로 확정!</button><div class="wl-fb" id="wlFb"></div></div>');
-      var rng = $('#wlRange'), val = $('#wlVal'), cf = $('#wlConfirm');
-      rng.addEventListener('input', function () { val.textContent = Number(rng.value).toFixed(1); sfx('select'); });
-      cf.addEventListener('click', function () {
-        cf.disabled = true;
-        send({ t: 'wlGuess', val: Number(rng.value) });
-        var fb = $('#wlFb'); if (fb) fb.textContent = '제출 중…';
-      });
-      cur = { onCtl: function () {} };
-    } else {
-      showM52(wlChip(d) + ' · 힌트 완료', '<div class="wl-c-wrap"><div class="wl-poles"><b>' + esc(d.left) + '</b><span>↔</span><b>' + esc(d.right) + '</b></div>' +
-        '<div class="wl-clue">💬 “' + esc(d.clue) + '”</div><div class="wl-wait">우리 가족이 다이얼을 맞추는 중… 결과를 기다려요!</div></div>');
-    }
-    addInt(function () {
-      if (!d.deadline) return;
-      setTimerTxt('⏱ ' + Math.max(0, Math.ceil((d.deadline - now()) / 1000)) + '초');
-    }, 200);
-  }
-  function onWlAck(m) {
-    var cf = $('#wlConfirm'), fb = $('#wlFb');
-    if (m.ok) { if (fb) fb.textContent = '✅ 제출! (' + Number(m.val).toFixed(1) + ') 결과를 기다려요'; }
-    else { if (cf) cf.disabled = false; if (fb) fb.textContent = m.reason || '다시 시도해 주세요'; toast(m.reason || '다시 시도해 주세요'); }
-  }
-  function showWlResult(d) {
-    clearGame();
-    var mine = null;
-    (d.guesses || []).forEach(function (g) { if (g.pid === me().pid) mine = g; });
-    var isGiver = d.giver && d.giver.pid === me().pid;
-    var line = isGiver ? ('🎯 힌트 점수 <b>+' + (d.giver ? d.giver.score : 0) + '</b>')
-      : (mine ? (mine.val == null ? '😢 시간 초과 (0점)' : ('내 선택 <b>' + mine.val + '</b> → <b>+' + mine.score + '점</b>')) : '');
-    showM52(wlChip(d) + ' · 결과', '<div class="wl-wrap"><div class="wl-poles"><b>' + esc(d.left) + '</b><span>↔</span><b>' + esc(d.right) + '</b></div>' +
-      '<div class="wl-target-box"><small>🎯 정답 구간</small><b>' + (d.center - d.half).toFixed(1) + ' ~ ' + (d.center + d.half).toFixed(1) + '</b></div>' +
-      '<div class="wl-res-me">' + line + '</div>' +
-      '<div class="wl-res-list">' + (d.guesses || []).map(function (g) {
-        return '<div class="wl-res-row' + (g.pid === me().pid ? ' me' : '') + '"><span>' + QS.avatarHtml(g.avatar) + '</span><b>' + esc(g.nick) + '</b><i>' + (g.val == null ? '—' : g.val) + '</i><em>+' + g.score + '</em></div>';
-      }).join('') + '</div><div class="wl-wait">' + (d.isLast ? '최종 결과를 계산 중…' : '다음 라운드 준비 중…') + '</div></div>');
-    sfx('correct');
-  }
-
-  // ================= 9) 나만 아는 금기어 힌트 =================
-  function joChip(d) {
-    return (d.ctxRound ? ('🎁 R' + d.ctxRound + ' 보너스 미니게임') : '🎮 미니게임') + ' · 🚫 금기어 힌트' + (d.round ? (' ' + d.round + '/' + d.total) : '');
-  }
-  function showJoRound(d) {
-    clearGame();
-    var isGuesser = d.guesser && d.guesser.pid === me().pid;
-    showM52(joChip(d), '<div class="jo-wrap"><div class="jo-word-len">❓ ' + new Array((d.wordLen || 3) + 1).join('O ') + '<small>(' + (d.wordLen || 3) + '글자)</small></div>' +
-      '<div class="jo-role">' + (d.grace ? '곧 시작합니다…' : (isGuesser ? '🕵️ 오늘의 추측자는 <b>나</b>! 다른 사람이 힌트를 내요' : '📝 제시어가 곧 열려요…')) + '</div>' +
-      '<div class="wl-wait">' + (d.grace ? '📱 폰 화면을 보세요!' : (isGuesser ? '힌트를 기다리는 중…' : '잠시만요!')) + '</div></div>');
-    if (d.grace) graceOverlay(d.graceUntil, '금기어 힌트!', function () { });
-  }
-  function showJoWord(d) {
-    clearGame();
-    showM52(null, '<div class="jo-wrap"><div class="jo-secret-box"><small>🔒 나만 보는 제시어</small><b>' + esc(d.word) + '</b></div>' +
-      '<div class="jo-banned"><small>🚫 금기어 (이 단어가 들어가면 실격!)</small><div>' + d.banned.map(function (b) { return '<i>' + esc(b) + '</i>'; }).join('') + '</div></div>' +
-      '<div class="jo-ask">제시어를 떠올리게 하는 <b>1단어 힌트</b>를 적어 주세요!</div>' +
-      '<div class="wl-input-row"><input id="joInput" class="input wl-input" type="text" maxlength="10" placeholder="한 단어만!" autocomplete="off">' +
-      '<button type="button" class="btn btn-primary wl-send" id="joSend">힌트 내기</button></div><div class="wl-fb" id="joFb"></div></div>');
-    var inp = $('#joInput'), btn = $('#joSend'), sent = false;
-    function go() {
-      if (sent) return;
-      var v = (inp.value || '').trim();
-      if (!v) { toast('단어를 입력해 주세요.'); return; }
-      sent = true; btn.disabled = true;
-      send({ t: 'joHint', text: v });
-      var fb = $('#joFb'); if (fb) fb.textContent = '제출 중…';
-      addTimer(function () { if (sent) { btn.disabled = false; sent = false; } }, 2500);
-    }
-    btn.addEventListener('click', go);
-    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
-    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 200);
-  }
-  function onJoAck(m) {
-    var fb = $('#joFb'), btn = $('#joSend');
-    if (m.ok) { if (fb) fb.textContent = '✅ 힌트를 냈어요! 중복이면 자동 삭제돼요'; if (btn) { btn.textContent = '냈어요!'; btn.disabled = true; } }
-    else {
-      if (fb) fb.textContent = (m.reason || '') + ' 다시 시도해 주세요';
-      toast(m.reason || '다시 시도해 주세요');
-      if (btn) { btn.disabled = false; btn.textContent = '힌트 내기'; }
-      var inp2 = $('#joInput'); if (inp2) { /* 재제출 가능하도록 player52 상태 초기화 */ }
-    }
-  }
-  function joHintsHtml(list) {
-    return (list || []).map(function (h) {
-      var cls = h.status === 'ok' ? 'ok' : (h.status === 'dup' ? 'dup' : 'ban');
-      var tag = h.status === 'ok' ? '' : (h.status === 'dup' ? '중복 삭제' : '금기어!');
-      return '<div class="jo-hint ' + cls + '"><span>' + QS.avatarHtml(h.avatar) + '</span><b>' + esc(h.text) + '</b><small>' + esc(h.nick) + (tag ? (' · ' + tag) : '') + '</small></div>';
-    }).join('');
-  }
-  var lastJoHints = [];
-  function showJoHints(d) {
-    lastJoHints = d.hints || [];
-    var isGuesser = d.guesserPid === me().pid;
-    if (isGuesser) {
-      showM52(joChip(d) + ' · 추측', '<div class="jo-wrap"><div class="jo-ask">💡 남은 힌트를 보고 제시어를 고르세요!</div><div class="jo-hints" id="joHintsBox">' + joHintsHtml(d.hints) + '</div><div class="wl-wait">잠시 뒤 보기가 열려요…</div></div>');
-    } else {
-      var box = $('#joHintsBox');
-      if (box) box.innerHTML = joHintsHtml(d.hints);
-      else showM52(joChip(d), '<div class="jo-wrap"><div class="jo-ask">💡 힌트 공개!</div><div class="jo-hints" id="joHintsBox">' + joHintsHtml(d.hints) + '</div><div class="wl-wait">추측자가 고르는 중…</div></div>');
-    }
-    sfx('pop');
-  }
-  function showJoGuess(d) {
-    clearGame();
-    showM52(joChip(d) + ' · 추측', '<div class="jo-wrap"><div class="jo-ask">🕵️ 네가 추측자! 제시어는 무엇일까?</div>' +
-      (lastJoHints.length ? ('<div class="jo-hints">' + joHintsHtml(lastJoHints) + '</div>') : '') + '<div class="jo-opts">' +
-      d.options.map(function (o, i) { return '<button type="button" class="jo-opt" data-jo="' + i + '"><span>' + QS.LETTERS[i] + '</span>' + esc(o) + '</button>'; }).join('') + '</div>' +
-      '<div class="wl-fb" id="joPickFb"></div></div>');
-    $$('.jo-opt').forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (b.disabled) return;
-        $$('.jo-opt').forEach(function (x) { x.disabled = true; });
-        b.classList.add('picked');
-        send({ t: 'joPick', choice: Number(b.getAttribute('data-jo')) });
-        var fb = $('#joPickFb'); if (fb) fb.textContent = '제출!';
-      });
-    });
-  }
-  function showJoResult(d) {
-    clearGame();
-    lastJoHints = d.hints || [];
-    var mine = d.guesser && d.guesser.pid === me().pid;
-    showM52(joChip(d) + ' · 결과', '<div class="jo-wrap"><div class="jo-result ' + (d.correct ? 'good' : 'bad') + '">' +
-      (d.correct ? '🎉 정답!' : '💥 아쉽다!') + ' 제시어는 <b>' + esc(d.word) + '</b></div>' +
-      '<div class="jo-hints">' + joHintsHtml(d.hints) + '</div>' +
-      '<div class="wl-wait">' + (d.correct ? (mine ? '추측자 +100점!' : '살아남은 힌트 +40점!') : '이번 라운드 점수 없음') + '</div></div>');
-    sfx(d.correct ? 'correct' : 'wrong');
-  }
-
   // ================= 10) 1초 소리 퀴즈 =================
   function showSnGrace(d) {
     clearGame();
     showM52((d.ctxRound ? ('🎁 R' + d.ctxRound + ' 보너스 미니게임') : '🎮 미니게임') + ' · 🔊 1초 소리 퀴즈', '<div class="g52-wait"><div class="gw-ico">🔊</div><div class="gw-t">1초 소리 퀴즈!</div><div class="gw-s">소리를 듣고 가장 빨리 4지선다 터치!</div></div>');
-    graceOverlay(d.graceUntil, '1초 소리 퀴즈!', function () { });
+    graceOverlay(localStartFrom(d), '1초 소리 퀴즈!', function () { });
   }
   function showSnRound(d) {
+    // v5.3: TV 주시 — 소리와 보기 글자는 TV에만, 폰은 A·B·C·D 버튼만
     clearGame();
-    showM52('🔊 1초 소리 퀴즈 ' + d.round + ' / ' + d.total, '<div class="sn-wrap"><div class="sn-head"><b>🔊 ' + d.round + ' / ' + d.total + '</b><span id="snTime">4초</span></div>' +
-      '<div class="sn-speaker"><img id="snSpeaker" src="assets/v52/icon_sound.png" alt=""></div>' +
-      '<div class="sn-opts">' + d.options.map(function (o, i) {
-        return '<button type="button" class="sn-opt" data-sn="' + i + '"><span>' + QS.LETTERS[i] + '</span>' + esc(o) + '</button>';
-      }).join('') + '</div><div class="sn-fb" id="snFb"></div></div>');
+    showM52('🔊 1초 소리 퀴즈 ' + d.round + ' / ' + d.total, '<div class="ctl-wrap sn-wrap"><div class="ctl-head"><b class="ctl-score">' + d.round + ' / ' + d.total + '</b><span id="snTime">4초</span></div>' +
+      tvHint('TV에서 소리를 듣고 보기를 확인한 뒤 <b>A·B·C·D</b> 버튼을 누르세요!') +
+      '<div class="dc-fb" id="snFb"></div>' + choicePadHtml(['A', 'B', 'C', 'D']) + '</div>');
     var answered = false, started = now();
     try { QS.Audio.playSfx('sound_' + d.sound); } catch (e) {}
-    var sp = $('#snSpeaker'); if (sp) { sp.classList.add('play'); }
     QS.vib(30);
-    $$('.sn-opt').forEach(function (b) {
-      b.addEventListener('click', function () {
+    cur = {
+      onCtl: function (idx) {
         if (answered) return;
         answered = true;
-        $$('.sn-opt').forEach(function (x) { x.disabled = true; });
-        b.classList.add('picked');
-        send({ t: 'snAnswer', round: d.round, choice: Number(b.getAttribute('data-sn')), ms: now() - started });
-      });
-    });
+        send({ t: 'snAnswer', round: d.round, choice: idx, ms: now() - started });
+        var fb = $('#snFb'); if (fb) { fb.textContent = QS.LETTERS[idx] + ' 선택!'; fb.className = 'dc-fb show'; }
+      }
+    };
     addInt(function () {
       var rem = Math.max(0, d.deadline - now());
       var t = $('#snTime'); if (t) t.textContent = Math.ceil(rem / 1000) + '초';
@@ -717,9 +545,9 @@
     if (m.ok) { sfx(m.correct ? 'correct' : 'wrong'); QS.vib(m.correct ? 40 : 25); }
   }
   function showSnReveal(d) {
-    var opts = document.querySelectorAll('.sn-wrap .sn-opt');
+    var opts = document.querySelectorAll('.sn-wrap .c4-btn');
     for (var i = 0; i < opts.length; i++) { opts[i].classList.add(i === d.ans ? 'ok' : 'dim'); opts[i].disabled = true; }
-    var fb = $('#snFb'); if (fb) { fb.textContent = '정답: ' + d.name; fb.className = 'sn-fb good'; }
+    var fb = $('#snFb'); if (fb) { fb.textContent = '정답: ' + d.name; fb.className = 'dc-fb show good'; }
   }
 
   // ================= 틀린그림찾기 60초 (폰) =================
@@ -888,6 +716,7 @@
       return '<div class="arcp-sc' + (p.pid === myPid ? ' me' : '') + '"><span>' + (p.rank === 1 ? '🥇' : p.rank) + '</span>' + QS.avatarHtml(p.avatar) + '<b>' + esc(p.nick) + '</b><i>' + QS.fmt(p.score) + '</i></div>';
     }).join('');
     PH().showScreen('arc');
+    try { PH().setMiniExit(true, true); } catch (e0) {}
     $('#arcSub').textContent = isHost ? '👑 방장 폰 — 게임을 골라 바로 출격!' : '방장이 게임을 고르는 중… TV를 봐 주세요!';
     var lastHtml = '';
     if (lastRes && lastRes.gid) {
@@ -915,6 +744,7 @@
   function onM52Start(p) {
     clearGame();
     lastM52Result = null;
+    try { PH().setMiniExit(!!p.arcade, !!p.arcade); } catch (e0) {}
     var g = G[p.gid];
     if (!g) {
       showM52('🎮 ' + (p.name || p.gid), '<div class="g52-wait"><div class="gw-ico">🎮</div><div class="gw-t">준비 중…</div></div>');
@@ -933,26 +763,13 @@
       case 'oddAnswered': case 'oddProg': return true;
       case 'miniRoulette': showMiniRoulette(msg); return true;
       case 'miniRouletteResult': showMiniRouletteResult(msg); return true;
-      case 'moleStart': graceOverlay(msg.startAt, '🐹 두더지 잡기 — 올라오면 바로 터치!', null); return false;
-      case 'trafficStart': graceOverlay(now() + (msg.bannerMs || 0) + QS.M52_GRACE_MS, '⚡ 신호등 반응속도 — 초록불에 가장 빨리!', null); return false;
-      case 'simonStart': graceOverlay(msg.graceUntil || (now() + (msg.bannerMs || 0) + QS.M52_GRACE_MS), '🎵 순서 기억 — 빛·소리 순서를 따라 누르세요!', null); return false;
+      // 두더지: player.js showMoleStart 가 자체 카운트다운(#moleGrace)을 그리므로 여기서 pGrace 를 겹쳐 띄우지 않는다(먹통 원인 제거)
+      case 'moleStart': hideGrace(); return false;
+      case 'trafficStart': graceOverlay(localStartFrom(msg), '⚡ 신호등 반응속도 — TV의 초록불에 가장 빨리!', null); return false;
+      case 'simonStart': graceOverlay(localStartFrom(msg), '🎵 순서 기억 — TV의 빛·소리 순서를 따라 누르세요!', null); return false;
       case 'arcade': showArcade(msg); return true;
       case 'c31State': showC31(msg); return true;
       case 'c31Reject': toast(msg.reason || '지금은 누를 수 없어요.'); return true;
-      case 'wlRound': showWlRound(msg); return true;
-      case 'wlGiver': showWlGiver(msg); return true;
-      case 'wlClue': showWlClue(msg); return true;
-      case 'wlAck': onWlAck(msg); return true;
-      case 'wlReject': toast(msg.reason || '다시 시도해 주세요.'); return true;
-      case 'wlAnswered': return true;
-      case 'wlResult': showWlResult(msg); return true;
-      case 'joRound': showJoRound(msg); return true;
-      case 'joWord': showJoWord(msg); return true;
-      case 'joAnswered': return true;
-      case 'joHints': showJoHints(msg); return true;
-      case 'joGuess': showJoGuess(msg); return true;
-      case 'joAck': onJoAck(msg); return true;
-      case 'joResult': showJoResult(msg); return true;
       case 'snGrace': showSnGrace(msg); return true;
       case 'snRound': showSnRound(msg); return true;
       case 'snAnswered': return true;

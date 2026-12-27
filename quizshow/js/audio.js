@@ -27,19 +27,49 @@
     result: 'assets/audio/v52/bgm_result.mp3'
   };
   var BASE_VOL = 0.72;
-  var MC_FILES = {
-    start: 'assets/audio/v52/mc_start.mp3',
-    lookphone: 'assets/audio/v52/mc_lookphone.mp3',
-    count321: 'assets/audio/v52/mc_count321.mp3',
-    correct: 'assets/audio/v52/mc_correct.mp3',
-    wrong: 'assets/audio/v52/mc_wrong.mp3',
-    comeback: 'assets/audio/v52/mc_comeback.mp3',
-    win: 'assets/audio/v52/mc_win.mp3'
+  // v5.3: MC 멘트 70종 (tts CLI 생성 · assets/audio/v53) — @보라 대본 30줄 + 게임별 멘트 + 블럭 3색 음성
+  var MC_V53 = {
+    // 오프닝 · 기본
+    start: '게임 시작!', open1: '자, 신영네 파티 시작합니다!', open2: '오늘 우승은 누가 가져갈까요?',
+    lookphone: '폰 화면을 보세요!', count321: '셋, 둘, 하나!',
+    // 문제 출제
+    round_start: '라운드 시작!', round_item: '아이템전 라운드!', round_chance: '찬스 라운드!', round_final2x: '마지막 라운드! 점수 두 배! 역전 찬스!', final2x_b: '마지막 라운드, 점수 두 배 찬스입니다!',
+    q1: '다음 문제 나갑니다!', q2: '이거 맞히면 분위기 확 바뀝니다!',
+    timeup: '시간 종료!', timewarn: '시간 얼마 안 남았어요!', all_answered: '모두 답했습니다!', all1: '전원 완료! 다들 빠르네요!', all2: '모두 제출했습니다!',
+    // 정답 · 오답
+    correct: '정답입니다!', corr1: '정답입니다! 이걸 맞히네요!', corr2: '딩동댕! 속도가 장난 아니에요!',
+    wrong: '땡! 아쉽습니다!', wr1: '아쉽습니다! 조금만 더 생각해 보세요!', wr2: '땡! 한 번 더 가볼까요?',
+    // 분야 선택 · 보드
+    pick_lowest: '꼴찌가 다음 분야를 고릅니다!', board_next: '다음 라운드로 출발!',
+    // 룰렛 · 미니게임 천국
+    mini_intro: '미니게임 천국!', roulette_spin: '룰렛! 돌려라!', rlt1: '룰렛 돌립니다! 행운은 누구에게?', rlt2: '멈춰라, 멈춰라! 어디에 설까요?',
+    roulette_win: '룰렛 당첨! 바로 시작합니다!', mini_start: '미니게임 시작!', mstart1: '미니게임 시작! 손가락 준비하세요!', mstart2: '지금부터 진짜 승부입니다!',
+    mini_win: '일등입니다! 축하합니다!',
+    // 역전 · 우승 · 마무리
+    comeback: '역전 기회!', come1: '역전입니다! 순위가 뒤집혔어요!', come2: '마지막에 이렇게 뒤집네요!',
+    elim1: '아쉽게 탈락입니다!', elim2: '여기서 한 분이 떨어집니다!', tie: '동점입니다! 한 문제로 갈리겠네요!',
+    win: '우승을 축하합니다!', fwin1: '최종 우승입니다! 오늘의 주인공이에요!', fwin2: '축하합니다! 우승 트로피는 당신 거예요!',
+    closing: '오늘 파티 여기까지, 다들 수고하셨습니다!', again: '같은 멤버로 한 판 더!', again_b: '같은 멤버로 바로 재시작합니다!',
+    // 콤보
+    combo2: '연속 정답! 불타오릅니다!', combo3: '삼연속 정답! 무적입니다!', combo_b: '연속 정답 콤보! 불이 붙었어요!',
+    // 미니게임별
+    game_dice: '주사위를 굴려라!', game_block: '블록 빼내기! 같은 색 블록!', game_burger: '햄버거 쌓기! 견본 순서를 기억해라!',
+    game_mugunghwa: '무궁화 꽃이 피었습니다!', game_bomb: '대폭발 삼십일!', game_pencil: '샤프심 연타!', game_zoomout: '초고속 줌아웃!',
+    game_cup: '야바위! 공은 어디로?', game_traffic: '신호등 반응속도!', game_simon: '순서 기억!', game_mole: '두더지를 잡아라!',
+    game_odd: '틀린 그림 찾기!', game_stop: '눈치 칠 점 영영초!', game_sound: '일초 소리 퀴즈!',
+    mug1: '무궁화꽃이 피었습니다, 움직이면 탈락이에요!', mug2: '자, 멈추세요! 누가 움직였을까요?',
+    bomb1: '폭탄이 넘어갑니다, 빨리 넘기세요!', bomb2: '터지기 직전이에요, 서두르세요!',
+    // 블럭 빼내기 3색 음성
+    block_red: '빨강!', block_green: '초록!', block_blue: '파랑!'
   };
-  var MC_LABELS = {
-    start: '게임 시작!', lookphone: '폰 화면을 보세요!', count321: '셋, 둘, 하나!',
-    correct: '정답입니다!', wrong: '땡! 아쉽습니다!', comeback: '역전 기회!', win: '우승 축하합니다!'
-  };
+  var MC_FILES = {};
+  var MC_LABELS = {};
+  (function () {
+    for (var k in MC_V53) if (Object.prototype.hasOwnProperty.call(MC_V53, k)) {
+      MC_FILES[k] = 'assets/audio/v53/mc_' + k + '.mp3';
+      MC_LABELS[k] = MC_V53[k];
+    }
+  })();
 
   var A = {
     supported: !!AC,
@@ -56,7 +86,11 @@
     mode: 'off',         // 'mp3' | 'synth' | 'off'
     vol: 1.0,            // v5.2: BGM 볼륨(0~1)
     fadeTimer: 0,
-    voiceOn: true,       // v5.2: MC 멘트(기본 MP3 + 가족 녹음) ON/OFF
+    voiceOn: true,       // v5.3: MC 멘트(기본 MP3 + 가족 녹음) ON/OFF — 기본 ON
+    voiceVol: 1.0,       // v5.3: MC 음성 볼륨(0~1)
+    sfxVol: 1.0,         // v5.3: 효과음 볼륨(0~1)
+    voiceBus: null,      // v5.3: AudioBuffer 음성 버스
+    bufCache: {},        // v5.3: 즉시 재생용 AudioBuffer 캐시 (블럭 3색 음성 등)
     vel: null,           // MC 멘트 재생용 <audio>
     voiceCustom: {},     // key -> blob
     voiceLoading: false,
@@ -87,6 +121,9 @@
       A.bgmBus = A.ctx.createGain();
       A.bgmBus.gain.value = 0.7;
       A.bgmBus.connect(A.master);
+      A.voiceBus = A.ctx.createGain();
+      A.voiceBus.gain.value = 1.0;
+      A.voiceBus.connect(A.master);
       return true;
     } catch (e) {
       A.ctx = null;
@@ -125,7 +162,10 @@
     } catch (e) {}
     if (A.bgmOn && A.bgmName && A.playing !== A.bgmName) startBgm(A.bgmName);
     else if (A.bgmOn && A.bgmName && A.mode === 'mp3' && A.el && A.el.paused) {
-      try { var p2 = A.el.play(); if (p2 && p2.catch) p2.catch(function () {}); } catch (e2) {}
+      try {
+        var p2 = A.el.play();
+        if (p2 && p2.catch) p2.catch(function () { mp3PlayBlocked(A.bgmName, A.elSrc); });
+      } catch (e2) { mp3PlayBlocked(A.bgmName, A.elSrc); }
     }
   }
 
@@ -554,7 +594,87 @@
       tone({ f: 1200, to: 200, t: t, dur: 0.2, type: 'sine', vol: 0.16 });
       noise({ t: t + 0.12, dur: 0.75, freq: 2000, to: 200, vol: 0.32, filter: 'lowpass' });
       for (var i = 0; i < 5; i++) noise({ t: t + 0.3 + i * 0.09, dur: 0.05, freq: 5000, vol: 0.1, filter: 'highpass' });
-    }
+    },
+    // ================= v5.3: 미니게임 액션별 구별되는 효과음 =================
+    click: function () { var t = nowSec(); tone({ f: 880, to: 660, t: t, dur: 0.045, type: 'triangle', vol: 0.18 }); },
+    // 🎲 주사위 굴리기 / 착지
+    diceRoll: function () {
+      var t = nowSec();
+      for (var i = 0; i < 6; i++) {
+        noise({ t: t + i * 0.07, dur: 0.05, freq: 2600 + i * 300, vol: 0.16, filter: 'bandpass', Q: 2.2 });
+        tone({ f: 360 + i * 70, to: 220, t: t + i * 0.07, dur: 0.04, type: 'square', vol: 0.08 });
+      }
+    },
+    diceLand: function () {
+      var t = nowSec();
+      tone({ f: 420, to: 140, t: t, dur: 0.1, type: 'triangle', vol: 0.28 });
+      noise({ t: t, dur: 0.06, freq: 1800, vol: 0.14, filter: 'bandpass', Q: 1.5 });
+      tone({ f: 700, to: 300, t: t + 0.07, dur: 0.07, type: 'square', vol: 0.14 });
+    },
+    diceGood: function () { var t = nowSec(); tone({ m: 88, t: t, dur: 0.1, type: 'triangle', vol: 0.26 }); tone({ m: 95, t: t + 0.07, dur: 0.26, type: 'sine', vol: 0.24 }); },
+    diceBad: function () { var t = nowSec(); tone({ f: 220, to: 120, t: t, dur: 0.22, type: 'sawtooth', vol: 0.18 }); },
+    // 🧱 블럭 빼내기
+    blockHit: function (opt) {
+      var t = nowSec();
+      var c = (opt && opt.c) || 0;
+      var f = [300, 420, 560][c] || 420;
+      tone({ f: f, to: f * 0.55, t: t, dur: 0.07, type: 'square', vol: 0.2 });
+      noise({ t: t, dur: 0.045, freq: 2400 + c * 500, vol: 0.09, filter: 'bandpass', Q: 1.4 });
+    },
+    blockMiss: function () { var t = nowSec(); tone({ f: 180, to: 90, t: t, dur: 0.18, type: 'sawtooth', vol: 0.17 }); },
+    // 🍔 햄버거 쌓기
+    burgerShow: function () { var t = nowSec(); [72, 76, 79].forEach(function (m, i) { tone({ m: m, t: t + i * 0.08, dur: 0.14, type: 'triangle', vol: 0.2 }); }); },
+    burgerPick: function () { var t = nowSec(); tone({ f: 560, to: 760, t: t, dur: 0.06, type: 'triangle', vol: 0.2 }); },
+    burgerDone: function () { var t = nowSec(); [76, 79, 84, 88].forEach(function (m, i) { tone({ m: m, t: t + i * 0.06, dur: 0.16, type: 'triangle', vol: 0.22 }); }); noise({ t: t + 0.2, dur: 0.25, freq: 6000, vol: 0.05, filter: 'highpass' }); },
+    burgerFail: function () { var t = nowSec(); tone({ f: 200, to: 110, t: t, dur: 0.26, type: 'square', vol: 0.16 }); },
+    // 🌺 무궁화 탈출
+    mugAway: function () { var t = nowSec(); tone({ m: 79, t: t, dur: 0.08, type: 'triangle', vol: 0.2 }); tone({ m: 84, t: t + 0.08, dur: 0.12, type: 'triangle', vol: 0.22 }); },
+    mugTurn: function () { var t = nowSec(); tone({ f: 660, to: 440, t: t, dur: 0.12, type: 'square', vol: 0.22 }); tone({ f: 440, t: t + 0.13, dur: 0.1, type: 'square', vol: 0.16 }); },
+    mugCatch: function () { var t = nowSec(); noise({ t: t, dur: 0.3, freq: 700, to: 100, vol: 0.3, filter: 'lowpass' }); tone({ f: 160, to: 60, t: t, dur: 0.35, type: 'sawtooth', vol: 0.24 }); },
+    // 💣 대폭발 31
+    bombTick: function (opt) {
+      var t = nowSec(); var n = (opt && opt.n) || 0;
+      var f = 1200 + Math.min(8, n) * 120;
+      tone({ f: f, to: f * 0.8, t: t, dur: 0.035, type: 'square', vol: 0.26 });
+    },
+    c31Pass: function () { var t = nowSec(); tone({ f: 520, to: 700, t: t, dur: 0.08, type: 'triangle', vol: 0.2 }); noise({ t: t, dur: 0.05, freq: 2400, vol: 0.07, filter: 'highpass' }); },
+    // ✏️ 샤프심 연타
+    pencilTap: function (opt) {
+      var t = nowSec(); var n = (opt && opt.n) || 0;
+      var f = 900 + (n % 6) * 110;
+      tone({ f: f, to: f * 0.7, t: t, dur: 0.03, type: 'square', vol: 0.2 });
+      noise({ t: t, dur: 0.025, freq: 4200, vol: 0.1, filter: 'highpass' });
+    },
+    pencilBreak: function () { var t = nowSec(); noise({ t: t, dur: 0.12, freq: 3200, to: 600, vol: 0.26, filter: 'bandpass', Q: 1.2 }); tone({ f: 700, to: 180, t: t, dur: 0.14, type: 'sawtooth', vol: 0.18 }); },
+    // ⚡ 신호등 반응속도
+    trafficReady: function (opt) { var t = nowSec(); var n = (opt && opt.n) || 0; tone({ f: 440, t: t, dur: 0.09, type: 'square', vol: 0.16 + Math.min(4, n) * 0.02 }); },
+    trafficFalse: function () { var t = nowSec(); tone({ f: 240, to: 110, t: t, dur: 0.34, type: 'sawtooth', vol: 0.22 }); noise({ t: t, dur: 0.2, freq: 600, vol: 0.16, filter: 'lowpass' }); },
+    // 🥤 야바위 컵
+    cupShuffle: function (opt) { var t = nowSec(); var d = (opt && opt.d) || 0; noise({ t: t, dur: 0.26, freq: 700 + (d % 3) * 260, to: 2400, vol: 0.13, filter: 'bandpass', Q: 1.1 }); tone({ f: 300 + (d % 4) * 60, to: 520, t: t, dur: 0.2, type: 'triangle', vol: 0.1 }); },
+    cupReveal: function () { var t = nowSec(); [84, 88, 91, 96].forEach(function (m, i) { tone({ m: m, t: t + i * 0.045, dur: 0.1, type: 'sine', vol: 0.18 }); }); },
+    cupWin: function () { var t = nowSec(); [84, 88, 91, 96, 100].forEach(function (m, i) { tone({ m: m, t: t + i * 0.06, dur: 0.14, type: 'triangle', vol: 0.22 }); }); },
+    cupLose: function () { var t = nowSec(); tone({ f: 260, to: 140, t: t, dur: 0.3, type: 'square', vol: 0.17 }); },
+    // ⏱ 눈치 스톱
+    stopTick: function () { var t = nowSec(); tone({ f: 1500, to: 1200, t: t, dur: 0.025, type: 'square', vol: 0.14 }); },
+    stopHit: function () { var t = nowSec(); tone({ m: 88, t: t, dur: 0.1, type: 'sine', vol: 0.26 }); tone({ m: 93, t: t + 0.08, dur: 0.26, type: 'triangle', vol: 0.2 }); },
+    // 🔍 초고속 줌아웃
+    zoomOut: function () { var t = nowSec(); tone({ f: 1400, to: 420, t: t, dur: 0.5, type: 'sine', vol: 0.14 }); noise({ t: t, dur: 0.45, freq: 4200, to: 500, vol: 0.08, filter: 'bandpass', Q: 0.8 }); },
+    zoomAnswer: function () { var t = nowSec(); tone({ f: 620, to: 920, t: t, dur: 0.12, type: 'triangle', vol: 0.2 }); },
+    // 🔥 콤보 불꽃 · 최종 라운드 팡파레 · 라운드 시작 · 시간 종료
+    comboFlame: function (opt) {
+      var t = nowSec(); var n = (opt && opt.n) || 2;
+      noise({ t: t, dur: 0.24, freq: 600, to: 5200, vol: 0.12, filter: 'bandpass', Q: 0.8 });
+      [72, 76, 79, 84].forEach(function (m, i) { tone({ m: m + Math.min(5, n), t: t + i * 0.055, dur: 0.16, type: 'triangle', vol: 0.22 }); });
+    },
+    finalBanner: function () {
+      var t = nowSec();
+      [67, 72, 76, 79, 84].forEach(function (m, i) { tone({ m: m, t: t + i * 0.075, dur: 0.2, type: 'triangle', vol: 0.24 }); });
+      [72, 79, 84, 91].forEach(function (m) { tone({ m: m, t: t + 0.42, dur: 0.6, type: 'sawtooth', vol: 0.1 }); tone({ m: m, t: t + 0.42, dur: 0.6, type: 'triangle', vol: 0.16 }); });
+      kick(t + 0.42, 0.28); kick(t + 0.42, 0.2);
+      noise({ t: t + 0.42, dur: 0.6, freq: 6500, vol: 0.06, filter: 'highpass' });
+    },
+    roundStart: function () { var t = nowSec(); [76, 79, 84].forEach(function (m, i) { tone({ m: m, t: t + i * 0.07, dur: 0.14, type: 'triangle', vol: 0.2 }); }); },
+    timeUp: function () { var t = nowSec(); tone({ f: 330, t: t, dur: 0.2, type: 'square', vol: 0.24 }); tone({ f: 247, t: t + 0.22, dur: 0.34, type: 'square', vol: 0.24 }); }
   };
   // v5.1: 사이먼 4음계 도움 함수 (midi → 주파수, 살짝 긴 여운)
   function tone2(midi, type) {
@@ -741,6 +861,31 @@
     tick();
   }
 
+  // ---------------- v5.3: 3단 사운드 설정 (BGM / 효과음 / MC 음성 · localStorage 유지 · 기본 전부 ON) ----------------
+  var SET_KEY = 'qs-audio-v1';
+  function loadAudioSettings() {
+    try {
+      var raw = localStorage.getItem(SET_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return;
+      if (d.bgmOn === false) A.bgmOn = false;
+      if (d.sfxOn === false) A.sfxOn = false;
+      if (d.voiceOn === false) A.voiceOn = false;
+      if (typeof d.bgmVol === 'number' && isFinite(d.bgmVol)) A.vol = Math.max(0, Math.min(1, d.bgmVol));
+      if (typeof d.sfxVol === 'number' && isFinite(d.sfxVol)) A.sfxVol = Math.max(0, Math.min(1, d.sfxVol));
+      if (typeof d.voiceVol === 'number' && isFinite(d.voiceVol)) A.voiceVol = Math.max(0, Math.min(1, d.voiceVol));
+    } catch (e) {}
+  }
+  function saveAudioSettings() {
+    try {
+      localStorage.setItem(SET_KEY, JSON.stringify({
+        bgmOn: !!A.bgmOn, sfxOn: !!A.sfxOn, voiceOn: !!A.voiceOn,
+        bgmVol: A.vol == null ? 1 : A.vol, sfxVol: A.sfxVol == null ? 1 : A.sfxVol, voiceVol: A.voiceVol == null ? 1 : A.voiceVol
+      }));
+    } catch (e) {}
+  }
+  var bgmDuckIv = 0;
   function applyBgmLevel() {
     var duck = A.ducked ? 0.35 : 1;   // v4.1: 텐션은 볼륨 덕킹(0.35)만 — playbackRate 변경 없음
     var lvl = Math.max(0, Math.min(1, BASE_VOL * (A.vol == null ? 1 : A.vol) * duck));
@@ -749,14 +894,32 @@
       // v4.1: A.el.playbackRate 는 건드리지 않는다 (1.0 고정 — Tizen 멈춤·무음 방지)
     }
     if (A.bgmBus) A.bgmBus.gain.value = 0.7 * duck * (A.vol == null ? 1 : A.vol);
+    if (A.sfxBus) A.sfxBus.gain.value = 1.15 * (A.sfxVol == null ? 1 : A.sfxVol);
+    if (A.voiceBus) A.voiceBus.gain.value = (A.voiceVol == null ? 1 : A.voiceVol);
+  }
+  // MC 음성이 나오는 동안만 BGM을 살짝 눌러 준다(던킹) → 끝나면 원복
+  function duckForVoice(on, ms) {
+    if (on) {
+      A._voiceDuck = true;
+      try { applyBgmLevel(); } catch (e) {}
+      if (bgmDuckIv) clearTimeout(bgmDuckIv);
+      bgmDuckIv = setTimeout(function () { duckForVoice(false); }, ms || 6000);
+    } else {
+      A._voiceDuck = false;
+      if (bgmDuckIv) { clearTimeout(bgmDuckIv); bgmDuckIv = 0; }
+      try { applyBgmLevel(); } catch (e2) {}
+    }
   }
   A.setVolume = function (v) {
     v = Number(v);
     if (!isFinite(v)) v = 1;
     A.vol = Math.max(0, Math.min(1, v));
-    applyBgmLevel();
+    applyBgmLevel(); saveAudioSettings();
     return A.vol;
   };
+  A.setSfxVol = function (v) { v = Number(v); if (!isFinite(v)) v = 1; A.sfxVol = Math.max(0, Math.min(1, v)); applyBgmLevel(); saveAudioSettings(); return A.sfxVol; };
+  A.setVoiceVol = function (v) { v = Number(v); if (!isFinite(v)) v = 1; A.voiceVol = Math.max(0, Math.min(1, v)); if (A.vel) { try { A.vel.volume = A.voiceVol; } catch (e) {} } applyBgmLevel(); saveAudioSettings(); return A.voiceVol; };
+  A.settings = function () { return { bgmOn: !!A.bgmOn, sfxOn: !!A.sfxOn, voiceOn: !!A.voiceOn, bgmVol: A.vol == null ? 1 : A.vol, sfxVol: A.sfxVol == null ? 1 : A.sfxVol, voiceVol: A.voiceVol == null ? 1 : A.voiceVol }; };
 
   function startMp3(name, src) {
     var el = ensureAudioEl();
@@ -802,12 +965,36 @@
       try { el.volume = target * (s / st); } catch (e4) {}
       if (s >= st) { clearInterval(iv); A._fading = false; applyBgmLevel(); }
     }, 34);
+    var playedOk = false;
     try {
       var pr = el.play();
-      if (pr && pr.catch) {
-        pr.catch(function () { /* 자동재생 차단 → unlock 때 재시도 */ });
-      }
-    } catch (e5) {}
+      if (pr && pr.then) {
+        pr.then(function () { playedOk = true; }).catch(function () { mp3PlayBlocked(name, src); });
+      } else { playedOk = true; }
+    } catch (e5) { mp3PlayBlocked(name, src); }
+    // v5.3: 재생 감시 — 800ms 뒤에도 멈춰 있으면 한 번 더 시도하고, 그래도 안 되면 합성 BGM으로 폴백
+    setTimeout(function () {
+      if (A.mode !== 'mp3' || A.elSrc !== src || !A.el) return;
+      if (!A.el.paused) return;
+      try {
+        var p2 = A.el.play();
+        if (p2 && p2.catch) p2.catch(function () { mp3PlayBlocked(name, src); });
+      } catch (e6) { mp3PlayBlocked(name, src); }
+      setTimeout(function () {
+        if (A.mode === 'mp3' && A.elSrc === src && A.el && A.el.paused) mp3PlayBlocked(name, src);
+      }, 900);
+    }, 800);
+  }
+  // MP3 재생이 브라우저 정책/코덱 때문에 막히면 그 트랙을 bad 로 표시하고 Web Audio 합성 BGM으로 즉시 폴백
+  function mp3PlayBlocked(name, src) {
+    if (A.mode !== 'mp3' || A.elSrc !== src) return;
+    if (A.el && !A.el.paused) return;
+    if (src) A.mp3Bad[src] = true;
+    A.mode = 'off'; A.playing = null;
+    if (A.ctx && A.unlocked && A.bgmOn && A.bgmName) {
+      var synthName = SONGS[A.bgmName] ? A.bgmName : 'lobby';
+      try { startSynth(synthName); } catch (e) {}
+    }
   }
 
   function startBgm(name) {
@@ -892,11 +1079,13 @@
   A.setSfx = function (on) {
     A.sfxOn = !!on;
     if (!A.sfxOn) stopTension();
+    saveAudioSettings();
   };
   A.setBgm = function (on) {
     A.bgmOn = !!on;
     if (!A.bgmOn) { stopAllBgm(); }
     else if (A.bgmName && A.unlocked) startBgm(A.bgmName);
+    saveAudioSettings();
   };
   A.startTension = startTension;
   A.stopTension = stopTension;
@@ -909,7 +1098,8 @@
       playbackRate: A.el ? A.el.playbackRate : null, elVolume: A.el ? A.el.volume : null,
       ctxState: A.ctx ? A.ctx.state : 'none', songs: Object.keys(SONGS),
       elPaused: A.el ? A.el.paused : null, elTime: A.el ? A.el.currentTime : 0,
-      elSrc: A.elSrc
+      elSrc: A.elSrc, voiceOn: !!A.voiceOn, voiceVol: A.voiceVol, sfxVol: A.sfxVol,
+      settings: A.settings(), bufCache: Object.keys(A.bufCache || {})
     };
   };
 
@@ -975,7 +1165,7 @@
   A.voiceLoad = voiceLoadAll;
   A.voiceSet = voicePut;
   A.voiceClear = voiceRemove;
-  A.setVoiceOn = function (on) { A.voiceOn = !!on; if (!A.voiceOn && A.vel) { try { A.vel.pause(); } catch (e) {} } };
+  A.setVoiceOn = function (on) { A.voiceOn = !!on; if (!A.voiceOn && A.vel) { try { A.vel.pause(); } catch (e) {} } saveAudioSettings(); };
   A.stopVoice = function () { if (A.vel) { try { A.vel.pause(); A.vel.currentTime = 0; } catch (e) {} } };
   // MC 멘트 재생: 가족 녹음 → 기본 MP3 순. 재생을 시작했으면 true, 실패(파일 없음 등)면 false → TTS 폴백
   A.voice = function (key, opt) {
@@ -988,15 +1178,69 @@
     if (!src) src = MC_FILES[key];
     try {
       if (!A.vel) { A.vel = new Audio(); A.vel.preload = 'auto'; }
-      A.vel.onended = function () { if (revoke) { try { URL.revokeObjectURL(src); } catch (e) {} } };
+      var baseVol = (A.voiceVol == null ? 1 : A.voiceVol) * ((opt && opt.vol) || 1);
+      A.vel.onended = function () {
+        duckForVoice(false);
+        if (revoke) { try { URL.revokeObjectURL(src); } catch (e) {} }
+      };
       A.vel.src = src;
-      A.vel.volume = Math.min(1, (opt && opt.vol) || 0.95);
+      A.vel.volume = Math.max(0, Math.min(1, baseVol));
+      duckForVoice(true, 6000);
       var pr = A.vel.play();
-      if (pr && pr.catch) pr.catch(function () { if (revoke) { try { URL.revokeObjectURL(src); } catch (e) {} } });
+      if (pr && pr.catch) pr.catch(function () { duckForVoice(false); if (revoke) { try { URL.revokeObjectURL(src); } catch (e) {} } });
       return true;
-    } catch (e2) { return false; }
+    } catch (e2) { duckForVoice(false); return false; }
   };
 
+  // ---------------- v5.3: 즉시 재생 AudioBuffer 음성 (블럭 빼내기 3색 음성 — 0ms 지연 · 겹쳐 재생) ----------------
+  A.preloadVoices = function (keys, cb) {
+    if (!A.supported) { if (cb) cb(); return; }
+    var list = (keys || []).filter(function (k) { return MC_FILES[k] && !A.bufCache[k] && !A.voiceCustom[k]; });
+    if (!list.length) { if (cb) cb(); return; }
+    if (!A.ctx) { if (cb) cb(); return; }
+    var left = list.length;
+    var done = function () { left--; if (left <= 0 && cb) cb(); };
+    list.forEach(function (k) {
+      try {
+        fetch(MC_FILES[k]).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+          return new Promise(function (res, rej) {
+            try { A.ctx.decodeAudioData(ab, function (buf) { A.bufCache[k] = buf; res(buf); }, function (e) { rej(e); }); }
+            catch (e) { rej(e); }
+          });
+        }).then(function () { done(); }).catch(function () { done(); });
+      } catch (e) { done(); }
+    });
+  };
+  // 버퍼 캐시가 있으면 즉시(0ms) 겹쳐 재생, 없으면 일반 <audio> 재생으로 폴백
+  A.sayFast = function (key, opt) {
+    if (!A.voiceOn) return false;
+    try {
+      if (A.ctx && A.unlocked && A.bufCache[key] && !A.voiceCustom[key]) {
+        var src = A.ctx.createBufferSource();
+        src.buffer = A.bufCache[key];
+        var g = A.ctx.createGain();
+        g.gain.value = (A.voiceVol == null ? 1 : A.voiceVol);
+        src.connect(g);
+        g.connect(A.voiceBus || A.master || A.ctx.destination);
+        src.start(0);
+        return true;
+      }
+    } catch (e) {}
+    return A.voice(key, opt);
+  };
+
+  // 🔊 사운드 켜기 · 테스트 (TV 상단 사운드 팝오버에서 호출)
+  A.test = function () {
+    unlock();
+    try { if (A.ctx && A.ctx.state === 'suspended' && A.ctx.resume) A.ctx.resume(); } catch (e) {}
+    if (A.bgmOn && A.bgmName && A.playing !== A.bgmName) { try { startBgm(A.bgmName); } catch (e2) {} }
+    try { SFX.fanfare(); } catch (e3) {}
+    var played = A.voice('start');
+    return { unlocked: A.unlocked, ctx: A.ctx ? A.ctx.state : 'none', mode: A.mode, playing: A.playing, voice: played };
+  };
+
+  loadAudioSettings();
+  if (A.sfxBus) applyBgmLevel();
   bindUnlock();
   QS.Audio = A;
   try { voiceLoadAll(); } catch (e) {}

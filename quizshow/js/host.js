@@ -8,7 +8,14 @@
   function $(sel) { return document.querySelector(sel); }
 
   var el = {
-    customQBtn: $('#customQBtn'), bgmBtn: $('#bgmBtn'), sfxBtn: $('#sfxBtn'), ttsBtn: $('#ttsBtn'), rankBtn: $('#rankBtn'), exitBtn: $('#exitBtn'),
+    customQBtn: $('#customQBtn'), soundBtn: $('#soundBtn'), soundPop: $('#soundPop'), soundTestBtn: $('#soundTestBtn'),
+    spBgmOn: $('#spBgmOn'), spBgmVol: $('#spBgmVol'), spBgmVal: $('#spBgmVal'),
+    spSfxOn: $('#spSfxOn'), spSfxVol: $('#spSfxVol'), spSfxVal: $('#spSfxVal'),
+    spVoiceOn: $('#spVoiceOn'), spVoiceVol: $('#spVoiceVol'), spVoiceVal: $('#spVoiceVal'), spVoiceRec: $('#spVoiceRec'), spStatus: $('#spStatus'),
+    tvExitMini: $('#tvExitMini'), againBtn: $('#againBtn'), lobbyVoiceBtn: $('#lobbyVoiceBtn'),
+    roundBox: $('#roundBox'), roundPresets: $('#roundPresets'), roundDec: $('#roundDec'), roundInc: $('#roundInc'),
+    roundVal: $('#roundVal'), roundEst: $('#roundEst'), roundInfo: $('#roundInfo'),
+    rankBtn: $('#rankBtn'), exitBtn: $('#exitBtn'),
     scorebar: $('#scorebar'), scorebarList: $('#scorebarList'),
     scenes: {
       loading: $('#scene-loading'), error: $('#scene-error'), lobby: $('#scene-lobby'),
@@ -120,7 +127,7 @@
   window.__qsErrors = renderErrors;   // E2E: TV 렌더 예외 기록(정상 0건)
 
   // v3 모드 상태 (TV 또는 방장 폰에서 변경 → lobbyCfg 로 동기화)
-  var modeState = { mode: 'board', count: 10, customStyle: 'board', customCount: 10, cats: null, miniPick: null };
+  var modeState = { mode: 'board', count: 10, customStyle: 'board', customCount: 10, cats: null, miniPick: null, rounds: QS.DEFAULT_ROUNDS };
 
   var timerRaf = 0;
   var timerInt = 0;     // v4: TV 문제 타이머 setInterval(100ms)
@@ -202,6 +209,7 @@
   };
 
   function updateTtsBtn() {
+    if (!el.ttsBtn) return;   // v5.3: 헤더에서 음성 토글은 🔊 사운드 팝오버로 이동
     if (TTS.supported && !TTS.checked) {
       TTS.enabled = false;
       el.ttsBtn.textContent = '🔇 음성 확인 중…';
@@ -226,17 +234,65 @@
     el.ttsBtn.title = TTS.voice ? ('한국어 음성: ' + TTS.voice.name) : '';
   }
 
-  function updateAudioBtns() {
+  function updateAudioBtns() { syncSoundUi(); }
+
+  // v5.3: 🔊 사운드 3단 믹서 (BGM / 효과음 / MC 음성) — 기본 전부 ON · localStorage 유지
+  function syncSoundUi() {
     var A = QS.Audio;
     if (!A) return;
-    el.bgmBtn.textContent = A.bgmOn ? '🎵 BGM ON' : '🔇 BGM OFF';
-    el.bgmBtn.classList.toggle('off', !A.bgmOn);
-    el.bgmBtn.setAttribute('aria-pressed', A.bgmOn ? 'true' : 'false');
-    el.sfxBtn.textContent = A.sfxOn ? '🔔 효과음 ON' : '🔇 효과음 OFF';
-    el.sfxBtn.classList.toggle('off', !A.sfxOn);
-    el.sfxBtn.setAttribute('aria-pressed', A.sfxOn ? 'true' : 'false');
-    if (!A.supported) {
-      el.bgmBtn.disabled = true; el.sfxBtn.disabled = true;
+    var st = A.settings ? A.settings() : { bgmOn: A.bgmOn, sfxOn: A.sfxOn, voiceOn: A.voiceOn, bgmVol: 1, sfxVol: 1, voiceVol: 1 };
+    if (el.spBgmOn) { el.spBgmOn.textContent = st.bgmOn ? '🎵 BGM ON' : '🎵 BGM OFF'; el.spBgmOn.classList.toggle('off', !st.bgmOn); el.spBgmOn.setAttribute('aria-pressed', st.bgmOn ? 'true' : 'false'); }
+    if (el.spSfxOn) { el.spSfxOn.textContent = st.sfxOn ? '🔔 효과음 ON' : '🔔 효과음 OFF'; el.spSfxOn.classList.toggle('off', !st.sfxOn); el.spSfxOn.setAttribute('aria-pressed', st.sfxOn ? 'true' : 'false'); }
+    if (el.spVoiceOn) { el.spVoiceOn.textContent = st.voiceOn ? '🗣 MC 음성 ON' : '🗣 MC 음성 OFF'; el.spVoiceOn.classList.toggle('off', !st.voiceOn); el.spVoiceOn.setAttribute('aria-pressed', st.voiceOn ? 'true' : 'false'); }
+    if (el.spBgmVol) { el.spBgmVol.value = String(Math.round(st.bgmVol * 100)); if (el.spBgmVal) el.spBgmVal.textContent = el.spBgmVol.value + '%'; }
+    if (el.spSfxVol) { el.spSfxVol.value = String(Math.round(st.sfxVol * 100)); if (el.spSfxVal) el.spSfxVal.textContent = el.spSfxVol.value + '%'; }
+    if (el.spVoiceVol) { el.spVoiceVol.value = String(Math.round(st.voiceVol * 100)); if (el.spVoiceVal) el.spVoiceVal.textContent = el.spVoiceVol.value + '%'; }
+    if (el.spStatus) {
+      var stt = A.state ? A.state() : {};
+      var modeTxt = stt.mode === 'mp3' ? ('MP3 재생 중 (' + (stt.elSrc || '').split('/').pop() + ')') : (stt.mode === 'synth' ? '합성 BGM 재생 중' : (stt.unlocked ? '대기 중' : '잠금 — 첫 터치 필요'));
+      el.spStatus.textContent = '상태: ' + modeTxt + ' · MC 음성 ' + ((stt.voiceOn === false) ? 'OFF' : 'ON') + ' · 효과음 ' + (stt.sfxOn ? 'ON' : 'OFF');
+    }
+  }
+  function toggleSoundPop(force) {
+    if (!el.soundPop) return;
+    var show = (force === true) ? true : (force === false ? false : el.soundPop.classList.contains('hidden'));
+    el.soundPop.classList.toggle('hidden', !show);
+    if (el.soundBtn) el.soundBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    if (show) syncSoundUi();
+  }
+  function bindSoundPop() {
+    var A = QS.Audio;
+    if (el.soundTestBtn) el.soundTestBtn.addEventListener('click', function () {
+      audioUnlock();
+      var r = null;
+      try { if (A && A.test) r = A.test(); } catch (e) {}
+      syncSoundUi();
+      tvToast((r && r.unlocked) ? '🔊 사운드 ON! BGM·효과음·MC 음성 재생을 시작했어요' : '🔊 사운드 테스트 — 첫 터치 후 소리가 켜져요', 1800);
+    });
+    if (el.spBgmOn) el.spBgmOn.addEventListener('click', function () { if (!A) return; audioUnlock(); A.setBgm(!A.bgmOn); syncSoundUi(); });
+    if (el.spSfxOn) el.spSfxOn.addEventListener('click', function () { if (!A) return; audioUnlock(); A.setSfx(!A.sfxOn); syncSoundUi(); if (A.sfxOn) sfx('select'); });
+    if (el.spVoiceOn) el.spVoiceOn.addEventListener('click', function () { if (!A) return; audioUnlock(); A.setVoiceOn(!A.voiceOn); syncSoundUi(); if (A.voiceOn) { try { A.voice('correct'); } catch (e) {} } });
+    if (el.spBgmVol) el.spBgmVol.addEventListener('input', function () { if (A) A.setVolume(Number(el.spBgmVol.value) / 100); syncSoundUi(); });
+    if (el.spSfxVol) el.spSfxVol.addEventListener('input', function () { if (A) A.setSfxVol(Number(el.spSfxVol.value) / 100); syncSoundUi(); });
+    if (el.spVoiceVol) el.spVoiceVol.addEventListener('input', function () { if (A) A.setVoiceVol(Number(el.spVoiceVol.value) / 100); syncSoundUi(); });
+    if (el.spVoiceRec) el.spVoiceRec.addEventListener('click', function () { toggleSoundPop(false); if (window.QS.Host52 && QS.Host52.voiceModalOpen) QS.Host52.voiceModalOpen(); });
+  }
+  // MC 멘트 재생 도우미 (audio.js → TTS 폴백은 Host52.say 가 처리)
+  function mcSay(key) { if (window.QS.Host52 && QS.Host52.say) { try { return QS.Host52.say(key); } catch (e) {} } return false; }
+  function mcSayOne(list) { if (window.QS.Host52 && QS.Host52.sayOne) { try { return QS.Host52.sayOne(list); } catch (e) {} } return false; }
+  function fxBurst(sym) {
+    var layer = el.fxLayer || document.getElementById('fxLayer');
+    if (!layer) return;
+    var chars = ['🔥', '✨', '🎉', '⭐'];
+    for (var i = 0; i < 18; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'fx-piece';
+      sp.textContent = sym || chars[Math.floor(Math.random() * chars.length)];
+      sp.style.left = (Math.random() * 100) + '%';
+      sp.style.animationDelay = (Math.random() * 0.2) + 's';
+      sp.style.fontSize = (18 + Math.random() * 24) + 'px';
+      layer.appendChild(sp);
+      (function (nd) { setTimeout(function () { if (nd.parentNode) nd.parentNode.removeChild(nd); }, 2000); })(sp);
     }
   }
 
@@ -354,8 +410,42 @@
     // 점수판은 게임 중 화면(보드·문제·정답·미니게임) 상단에 항상 고정
     var inGame = (name === 'board' || name === 'question' || name === 'reveal' || name === 'stop' || name === 'roulette' || name === 'cup' || name === 'mole' || name === 'odd' || name === 'traffic' || name === 'simon' || name === 'g52' || name === 'arcade');
     el.scorebar.classList.toggle('hidden', !inGame);
+    // v5.3: 미니게임 진행 중 ← 나가기 버튼 (목록으로 / 대기실로 / 건너뛰기)
+    if (el.tvExitMini) {
+      var miniScene = (name === 'arcade' || name === 'g52' || name === 'cup' || name === 'mole' || name === 'odd' || name === 'traffic' || name === 'simon' || name === 'stop');
+      el.tvExitMini.classList.toggle('hidden', !miniScene);
+      if (miniScene) {
+        var inArc = engine && engine.mode === 'arcade';
+        el.tvExitMini.textContent = (name === 'arcade') ? '↩ 대기실로' : (inArc ? '← 목록으로' : '← 나가기');
+      }
+    }
     fitViewport();
     if (inGame && engine) renderScorebar(engine.playerList());
+  }
+
+  // v5.3: TV 미니게임 ← 나가기 — 천국 메뉴/대기실/다음 단계로 즉시 복귀하고 폰 리모컨도 함께 동기화
+  function onTvMiniExit() {
+    if (!engine) return;
+    if (engine.mode === 'arcade' && engine.phase === 'arcade') { engine.exitArcade(); sfx('select'); return; }
+    var ok = false;
+    try { ok = engine.abortMinigame(); } catch (e) { ok = false; }
+    if (!ok) {
+      if (engine.mode === 'arcade') engine.exitArcade();
+      else if (engine.phase === 'miniRoulette') { /* nothing */ }
+    }
+    sfx('select');
+    tvToast('미니게임을 나갔어요', 1400);
+  }
+
+  // v5.3: 같은 멤버로 한 판 더 — 점수·라운드·진행 상태만 초기화하고 즉시 새 판 시작
+  function onPlayAgain() {
+    if (!engine || engine.phase !== 'final') return;
+    var keepMode = modeState.mode, rounds = modeState.rounds;
+    engine.restart();
+    mcSayOne(['again_b', 'again']);
+    sfx('roundStart');
+    startGameFromState();
+    if (keepMode === 'board') tvToast('🔁 같은 멤버로 ' + rounds + '라운드 한 판 더!', 1800);
   }
 
   function showError(title, text) {
@@ -406,6 +496,23 @@
   }
 
   // ---------------- 문제 덱 ----------------
+  var posterMap = null;
+  function loadPosters() {
+    if (posterMap) return Promise.resolve(posterMap);
+    return fetch('posters.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      posterMap = (d && d.posters) ? d.posters : {};
+      return posterMap;
+    }).catch(function () { posterMap = {}; return posterMap; });
+  }
+  function attachPosters(list) {
+    return loadPosters().then(function (map) {
+      (list || []).forEach(function (q) {
+        var p = map && map[q.id];
+        if (p && typeof p === 'object') q.poster = { title: p.title || '', kind: p.kind || '', year: p.year || 0, src: p.src || '', alt: p.alt || ((p.title || '') + ' 포스터') };
+      });
+      return map;
+    });
+  }
   function loadDeck() {
     return fetch('questions.json', { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error('questions.json 응답 오류 (HTTP ' + res.status + ')');
@@ -462,11 +569,11 @@
       var sec = Number(data.timeLimitSec);
       if (!(sec > 2)) sec = 20;
       sec = Math.min(120, sec);
-      return {
-        title: data.title || '신영네 파티', questions: qs, oxBank: oxBank, timeLimitMs: Math.round(sec * 1000),
-        wavelength: Array.isArray(data.wavelength) ? data.wavelength : null,
-        taboo: Array.isArray(data.taboo) ? data.taboo : null
-      };
+      return attachPosters(qs).then(function () {
+        return {
+          title: data.title || '신영네 파티', questions: qs, oxBank: oxBank, timeLimitMs: Math.round(sec * 1000)
+        };
+      });
     });
   }
 
@@ -848,6 +955,11 @@
       if (engine.phase !== 'final') return;
       if (DEMO) { clearBotTimers(); botEffects.clear(); }
       engine.restart();
+    } else if (act === 'again') {
+      // v5.3: 같은 멤버로 한 판 더 (폰 방장 버튼)
+      if (engine.phase !== 'final') return;
+      if (DEMO) { clearBotTimers(); botEffects.clear(); }
+      onPlayAgain();
     } else if (act === 'miniTest') {
       // v5.1: 대기실에서 미니게임 바로 체험 (1판 끝나면 점수 복원 후 대기실 복귀)
       if (engine.phase !== 'lobby') { sendTo(pid, { t: 'hostReject', reason: '대기실에서만 미니게임을 체험할 수 있어요.' }); return; }
@@ -924,6 +1036,10 @@
     if (c.miniPick !== undefined) {
       modeState.miniPick = (c.miniPick && QS.MINIGAME_IDS.indexOf(c.miniPick) >= 0) ? c.miniPick : null;
     }
+    if (c.rounds != null) {
+      modeState.rounds = QS.clampRounds(c.rounds);
+      QS.setRoundCount(modeState.rounds);
+    }
     updateModeUi();
   }
 
@@ -932,7 +1048,8 @@
       mode: modeState.mode, count: modeState.count,
       customStyle: modeState.customStyle, customCount: modeState.customCount,
       cats: modeState.cats ? modeState.cats.slice() : null,
-      miniPick: modeState.miniPick || null
+      miniPick: modeState.miniPick || null,
+      rounds: modeState.rounds
     };
   }
 
@@ -976,7 +1093,8 @@
   function startGameFromState() {
     if (bgmGameStarted) bgmGameNo = (bgmGameNo + 1) % BGM_PROFILES.length;
     bgmGameStarted = true;
-    var opts = { cats: null, count: modeState.count, mode: modeState.mode, miniPick: modeState.miniPick || null };
+    var opts = { cats: null, count: modeState.count, mode: modeState.mode, miniPick: modeState.miniPick || null, rounds: modeState.rounds };
+    setTimeout(function () { mcSayOne(['open1', 'open2']); sfx('roundStart'); }, 350);
     if (modeState.mode === 'speedox') {
       opts.mode = 'speedox';
       var extraOx = QS.CustomQ.toEngine(QS.CustomQ.load());
@@ -1010,7 +1128,8 @@
     return {
       image: img, silhouette: !!d.silhouette, hasFigure: !!d.hasFigure,
       type: d.type || '', images: (d.images && d.images.length) ? d.images.slice() : null,
-      tensionMs: d.tensionMs || QS.TENSION_MS
+      tensionMs: d.tensionMs || QS.TENSION_MS,
+      poster: d.poster ? { title: d.poster.title || '', kind: d.poster.kind || '', alt: d.poster.alt || '', src: (d.poster.src || '').indexOf('data:') === 0 ? '' : (d.poster.src || '') } : null
     };
   }
 
@@ -1142,7 +1261,8 @@
         mode: currentQuestion.mode, round: currentQuestion.round, roundMult: currentQuestion.roundMult,
         mult: currentQuestion.mult, roundName: currentQuestion.roundName, roundIcon: currentQuestion.roundIcon,
         itemRound: currentQuestion.itemRound, inRoundNo: currentQuestion.inRoundNo, inRoundOf: currentQuestion.inRoundOf,
-        hasFigure: wf.hasFigure, image: wf.image, silhouette: wf.silhouette,
+        finalRound: !!currentQuestion.finalRound, totalRounds: currentQuestion.totalRounds || 0,
+        hasFigure: wf.hasFigure, image: wf.image, silhouette: wf.silhouette, poster: wf.poster,
         type: wf.type, images: wf.images, tensionMs: wf.tensionMs,
         hintRemove: (typeof currentQuestion.hintRemove === 'number') ? currentQuestion.hintRemove : -1,
         hostPid: engine.hostPid,
@@ -1166,6 +1286,7 @@
         roundEnd: revealData.roundEnd, mode: revealData.mode, round: revealData.round,
         roundMult: revealData.roundMult, roundName: revealData.roundName, roundIcon: revealData.roundIcon,
         itemRound: revealData.itemRound, inRoundNo: revealData.inRoundNo, inRoundOf: revealData.inRoundOf,
+        finalRound: !!revealData.finalRound, totalRounds: revealData.totalRounds || 0,
         autoNextMs: Math.max(0, (engine.revealAutoNextMs || engine.autoNextMs) - (Date.now() - engine.revealAt)),
         hostPid: engine.hostPid, players: players, you: { used: used }
       });
@@ -1173,7 +1294,7 @@
     }
     if (engine.phase === 'final') {
       sendTo(pid, { t: 'final', ranking: QS.rankPlayers(players), mode: engine.mode,
-        modeLabel: engine.mode === 'board' ? '5라운드 보드' : (engine.mode === 'speedox' ? '⚡ 스피드 OX 20' : ('클래식 ' + engine.seq.length + '문제')),
+        modeLabel: engine.mode === 'board' ? ((engine.totalRounds || 5) + '라운드 보드') : (engine.mode === 'speedox' ? '⚡ 스피드 OX 20' : ('클래식 ' + engine.seq.length + '문제')),
         hostPid: engine.hostPid });
     }
   }
@@ -1474,7 +1595,8 @@
             mode: data.mode, round: data.round, roundMult: data.roundMult, mult: data.mult,
             roundName: data.roundName, roundIcon: data.roundIcon, itemRound: data.itemRound,
             inRoundNo: data.inRoundNo, inRoundOf: data.inRoundOf,
-            hasFigure: wf.hasFigure, image: wf.image, silhouette: wf.silhouette,
+            finalRound: !!data.finalRound, totalRounds: data.totalRounds || 0,
+            hasFigure: wf.hasFigure, image: wf.image, silhouette: wf.silhouette, poster: wf.poster,
             type: wf.type, images: wf.images, tensionMs: wf.tensionMs,
             hintRemove: (typeof data.hintRemove === 'number') ? data.hintRemove : -1,
             hostPid: engine.hostPid,
@@ -1485,6 +1607,15 @@
         if (data.roundMult > 1) sfx('gold');
         if (DEMO) scheduleBots(data);
         if (TTS.enabled) TTS.speak('문제 ' + (data.index + 1) + '번. ' + data.question);
+        // v5.3: MC 멘트 — 라운드 첫 문제(라운드 멘트) / 중간 문제는 가끔 문제 멘트
+        if (data.mode === 'board' && data.inRoundNo === 1) {
+          if (data.finalRound) mcSay('round_final2x');
+          else if (data.roundMult > 1) mcSay('round_chance');
+          else if (data.itemRound) mcSay('round_item');
+          else mcSay('round_start');
+        } else if (data.index > 0 && (data.index % 2 === 1)) {
+          mcSayOne(['q1', 'q2']);
+        }
         renderScorebar(engine.playerList());
         break;
       }
@@ -1493,6 +1624,7 @@
         updateAnswered(data.count, data.total);
         broadcast({ t: 'answered', count: data.count, total: data.total });
         renderScorebar(engine.playerList());
+        if (data.total > 0 && data.count >= data.total) mcSayOne(['all1', 'all2']);
         break;
 
       case 'reveal': {
@@ -1518,13 +1650,20 @@
             roundEnd: data.roundEnd, mode: data.mode, round: data.round, roundMult: data.roundMult,
             roundName: data.roundName, roundIcon: data.roundIcon, itemRound: data.itemRound,
             inRoundNo: data.inRoundNo, inRoundOf: data.inRoundOf,
+            finalRound: !!data.finalRound, totalRounds: data.totalRounds || 0,
             autoNextMs: data.autoNextMs, hostPid: engine.hostPid, players: engine.playerList()
           });
         } catch (e4) { reportRenderError('reveal-broadcast', e4); }
         (function () {
-          var anyCorrect = false;
-          (data.results || []).forEach(function (r) { if (r.correct) anyCorrect = true; });
+          var anyCorrect = false, maxCombo = 0;
+          (data.results || []).forEach(function (r) { if (r.correct) anyCorrect = true; if (r.combo > maxCombo) maxCombo = r.combo; });
           sfx(anyCorrect ? 'correct' : 'wrong');
+          // v5.3: 콤보 배지·불꽃 연출 + MC 멘트
+          if (maxCombo >= 2) {
+            sfx('comboFlame', { n: maxCombo }); fxBurst('🔥');
+            mcSay(maxCombo >= 3 ? (Math.random() < 0.5 ? 'combo3' : 'combo_b') : 'combo2');
+          } else if (anyCorrect) mcSayOne(['corr1', 'corr2', 'correct']);
+          else mcSayOne(['wr1', 'wr2', 'wrong']);
         })();
         bgm(null);
         if (TTS.enabled) TTS.speak((data.type === 'short' ? ('정답은 ' + data.optionText + '! ') : ('정답은 ' + QS.LETTERS[data.answer] + ', ' + data.optionText + '! ')) + data.explanation);
@@ -1546,6 +1685,7 @@
         } catch (e4) { reportRenderError('final-broadcast', e4); }
         sfx('win');
         bgmFor('result');
+        mcSayOne(['fwin1', 'fwin2', 'win']);
         if (TTS.enabled) TTS.speak('게임 종료! 우승자는 ' + (data.ranking[0] ? data.ranking[0].nick : '없음') + '입니다. 축하합니다!');
         break;
 
@@ -1570,7 +1710,8 @@
     try {
       showScene('board');
       renderBoard(p.board, { nextRound: p.round, animate: true, pickerPid: pickerPid });
-      el.boardChip.textContent = p.roundInfo ? ('R' + p.round + ' 입장 준비 · ' + p.roundInfo.tag.replace(/^R\d+\s*/, '')) : ('R' + p.round + ' 입장 준비');
+      el.boardChip.textContent = p.roundInfo ? ('R' + p.round + '/' + ((engine && engine.totalRounds) || 5) + ' 입장 준비 · ' + p.roundInfo.tag.replace(/^R\d+\s*/, '')) : ('R' + p.round + ' 입장 준비');
+      mcSay('pick_lowest');
       el.boardNextInfo.textContent = boardRoundFootText(p.round);
     } catch (err) { reportRenderError('pick', err); }
     bgm('board');
@@ -1625,7 +1766,7 @@
     try {
       if (currentScene !== 'board') showScene('board');
       renderBoard(d.board, { nextRound: d.round, animate: false, pickerPid: null });
-      el.boardChip.textContent = 'R' + d.round + ' 시작 준비 완료!';
+      el.boardChip.textContent = 'R' + d.round + '/' + ((engine && engine.totalRounds) || 5) + ' 시작 준비 완료!';
       el.boardMsg.textContent = '분야: ' + d.category + (d.auto ? ' (자동 선택)' : '') + ' — 곧 시작합니다!';
       el.boardCount.textContent = '';
       el.boardNextInfo.textContent = boardRoundFootText(d.round);
@@ -2605,8 +2746,13 @@
     });
     if (m === 'custom') renderCustomBox();
 
+    var showRounds = (m === 'board' || (m === 'custom' && modeState.customStyle === 'board'));
+    if (el.roundBox) el.roundBox.classList.toggle('hidden', !showRounds);
+    renderRoundUi();
     if (m === 'board') {
-      el.modeDesc.textContent = 'R1 기본 → R2 ⚡아이템전 → R3 💰찬스 ×2 → R4 ⚡아이템전 → R5 🔥파이널 ×3 · R1~R4 끝 🎰 미니게임 룰렛(16종 랜덤!) · R4 뒤 하극상 룰렛';
+      var rn = modeState.rounds;
+      var rseq = QS.buildRounds(rn).map(function (d) { return d.icon + (d.mult > 1 ? ' ×' + d.mult : ''); }).join(' → ');
+      el.modeDesc.textContent = '총 ' + rn + '라운드(' + (rn * QS.BOARD_Q_PER_ROUND) + '문제) · ' + rseq + ' · 라운드마다 끝나면 🎰 미니게임 룰렛(14종 랜덤) · 마지막 라운드 🔥 2배 역전 찬스 · 예상 ' + QS.estText(rn);
     } else if (m === 'classic') {
       el.modeDesc.textContent = '클래식 ' + modeState.count + '문제 · 맞춘 순서 100/80/60/50점, 중간 1문제 ×2(200/160/120/100), 마지막 1문제 ×3(300/240/180/150) · 전 문제 아이템 5종 사용 가능';
     } else if (m === 'speedox') {
@@ -2619,7 +2765,27 @@
     renderMiniPicker();
   }
 
-  // v5.1: 대기실 미니게임 선택(6종 + 자동 로테이션) · 랜덤 출격 버튼
+  // v5.3: 라운드 수 선택 UI — 프리셋(짧게 3 / 보통 5 / 길게 7 / 풀코스 10) + −/＋ 미세조절(1~15) + 예상 시간 즉시 갱신
+  function renderRoundUi() {
+    if (!el.roundPresets) return;
+    var n = QS.clampRounds(modeState.rounds);
+    if (modeState.rounds !== n) modeState.rounds = n;
+    el.roundPresets.innerHTML = QS.ROUND_PRESETS.map(function (pr) {
+      var on = pr.n === n;
+      return '<button type="button" class="round-preset' + (on ? ' sel' : '') + '" data-rounds="' + pr.n + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '">' +
+        '<b>' + pr.icon + ' ' + pr.name + '</b><small>' + pr.n + 'R · ' + QS.estText(pr.n) + '</small></button>';
+    }).join('');
+    if (el.roundVal) el.roundVal.textContent = n + '라운드';
+    if (el.roundEst) el.roundEst.textContent = '⏱ ' + QS.estText(n);
+    if (el.roundInfo) {
+      el.roundInfo.textContent = '총 ' + (n * QS.BOARD_Q_PER_ROUND) + '문제 · 미니게임 룰렛 ' + Math.max(0, n - 1) + '회' + (n >= 2 ? ' · 마지막 라운드 🔥 2배 역전 찬스' : ' · 1라운드 단독(배수 없음)');
+    }
+    if (el.roundDec) el.roundDec.disabled = n <= QS.MIN_ROUNDS;
+    if (el.roundInc) el.roundInc.disabled = n >= QS.MAX_ROUNDS;
+    QS.setRoundCount(n);
+  }
+
+  // v5.1: 대기실 미니게임 선택(14종 + 자동 로테이션) · 랜덤 출격 버튼
   function renderMiniPicker() {
     if (!el.miniPickRow) return;
     var cur = modeState.miniPick || null;
@@ -2668,6 +2834,7 @@
   function boardRoundFootText(r) {
     var d = QS.roundDef(r);
     if (!d) return '';
+    if (d.final) return '🔥 ' + d.name + ' 라운드! 정답 점수 ×' + d.mult + '배 (' + QS.fmt(100 * d.mult) + '점) · 마지막 역전 기회!';
     if (d.item && d.mult > 1) return d.icon + ' ' + d.name + ' 라운드 ×' + d.mult + '배 · ⚡ 아이템전';
     if (d.mult > 1) return d.icon + ' ' + d.name + ' 라운드! 정답 점수 ×' + d.mult + '배 (' + QS.fmt(100 * d.mult) + '점)';
     if (d.item) return '⚡ 아이템전 라운드! 아이템 5종(얼리기·안개·×2 점수권·50:50·셔플 폭탄) 사용 가능';
@@ -2696,12 +2863,14 @@
   function renderBoard(board, opts) {
     opts = opts || {};
     var nextRound = opts.nextRound || board.nextRound || 0;
+    var NR = Math.max(1, (board.rounds || []).length);
     var html = '';
+    el.stageNodes.className = 'stage-nodes' + (NR >= 7 ? ' dense' : '') + (NR >= 11 ? ' dense2' : '');
     board.rounds.forEach(function (rd) {
       var isNext = rd.r === nextRound;
       var cls = 'stage-node r' + rd.r + (rd.done ? ' done' : '') + (isNext ? ' next' : '') + (!rd.done && !isNext ? ' locked' : '');
       var tag = rd.icon + ' ' + rd.name + (rd.mult > 1 ? ' ×' + rd.mult : '') + (rd.item && rd.icon !== '⚡' ? ' ⚡' : '');
-      html += '<div class="stage-node-col">' +
+      html += '<div class="stage-node-col" style="width:' + (100 / NR).toFixed(4) + '%">' +
         '<div class="' + cls + '" data-r="' + rd.r + '">' +
         '<div class="node-top"><span class="node-r">R' + rd.r + '</span><span class="node-tag">' + QS.esc(tag) + '</span></div>' +
         '<div class="node-body">' + nodeBodyHtml(rd, isNext) + '</div>' +
@@ -2716,8 +2885,8 @@
     if (!players.length) return;
     var bw = el.stageBoard.clientWidth || (window.innerWidth * 0.94);
     function centerOf(r) {
-      if (r < 1) r = 1; if (r > 5) r = 5;
-      return Math.round(bw * (r - 0.5) / 5);
+      if (r < 1) r = 1; if (r > NR) r = NR;
+      return Math.round(bw * (r - 0.5) / NR);
     }
     var fromRound = opts.animate ? (nextRound - 1) : (nextRound || board.currentRound);
     var toRound = nextRound || board.currentRound;
@@ -2754,7 +2923,12 @@
   function showMultFlash(d) {
     el.multFlash.classList.add('hidden');
     var icon, text, sub;
-    if (d.roundMult > 1) {
+    if (d.finalRound) {
+      icon = '🔥';
+      text = '마지막 라운드! 역전 찬스 ×2배!';
+      sub = '1등 200 · 2등 160 · 3등 120 · 4등+ 100점 — 점수가 두 배!';
+      sfx('finalBanner');
+    } else if (d.roundMult > 1) {
       icon = d.roundMult === 3 ? '🔥' : '💰';
       if (d.mode === 'board') {
         text = d.roundName + ' 라운드 ×' + d.roundMult + '배!';
@@ -2798,6 +2972,20 @@
     }).join('') + '</div>';
   }
 
+  // v5.3: 드라마·영화 초성 문제 포스터 카드 (실패 시 깔끔한 폴백 카드)
+  function posterHtml(p) {
+    if (!p) return '';
+    var src = p.src || '', title = p.title || '', alt = p.alt || ((title || '작품') + ' 포스터');
+    var cap = '🎬 ' + QS.esc(p.kind || '작품') + (p.year ? (' · ' + p.year) : '') + ' · 포스터를 보고 제목을 맞혀 보세요!';
+    if (src) {
+      return '<div class="poster-card"><div class="poster-frame" data-title="' + QS.esc(title) + '">' +
+        '<img class="poster-img" src="' + QS.esc(src) + '" alt="' + QS.esc(alt) + '" onerror="if(this.parentNode){this.parentNode.classList.add(\'poster-fail\');this.style.display=\'none\';}">' +
+        '</div><div class="poster-cap">' + cap + '</div></div>';
+    }
+    return '<div class="poster-card poster-noimg"><div class="poster-frame poster-fail" data-title="' + QS.esc(title) + '"></div>' +
+      '<div class="poster-cap">' + cap + '</div></div>';
+  }
+
   function renderQuestion(d) {
     var isBoard = d.mode === 'board';
     var isSpeed = d.mode === 'speedox';
@@ -2805,11 +2993,11 @@
     var isShort = qtype === 'short';
     var isQuad = qtype === 'quad_img';
     var isOx = qtype === 'ox';
-    if (isBoard) el.qProgress.textContent = 'R' + d.round + ' · 문제 ' + d.inRoundNo + ' / ' + d.inRoundOf;
+    if (isBoard) el.qProgress.textContent = 'R' + d.round + '/' + (d.totalRounds || 5) + ' · 문제 ' + d.inRoundNo + ' / ' + d.inRoundOf;
     else if (isSpeed) el.qProgress.textContent = '⚡ ' + (d.index + 1) + ' / ' + d.total;
     else el.qProgress.textContent = '문제 ' + (d.index + 1) + ' / ' + d.total;
 
-    if (isBoard) el.qRoundChip.textContent = QS.roundTag(d.round);
+    if (isBoard) el.qRoundChip.textContent = d.finalRound ? ('🔥 역전 찬스 ×2배') : QS.roundTag(d.round);
     else if (isSpeed) el.qRoundChip.textContent = '⚡ 스피드 OX 20';
     else el.qRoundChip.textContent = d.roundMult === 3 ? '🔥 파이널 문제 ×3배' : d.roundMult === 2 ? '💰 찬스 문제 ×2배' : '🎯 클래식';
     el.qRoundChip.className = 'q-round' + (d.roundMult > 1 ? ' gold' : '') + (d.itemRound ? ' item' : '') + (isSpeed ? ' speed' : '');
@@ -2830,16 +3018,17 @@
     el.qText.textContent = d.question;
 
     // 그림 문제: quad_img 2×2 그리드 > 인라인 SVG(수학) > 사진(포켓몬 실루엣·가짜 찾기·위인·내 문제)
-    var fig = '';
+    var fig = '', isPoster = false;
     if (isQuad && d.images && d.images.length === 4) fig = quadGridHtml(d.images, -1, false);
     else if (d.figureSvg) fig = d.figureSvg;
     else if (d.image) {
       var src = d.silhouette ? QS.silSrc(d.image) : d.image;
       if (src) fig = '<img class="q-fig-img' + (d.silhouette ? ' silhouette-img' : (isOx ? ' q-fig-photo' : '')) + '" src="' + QS.esc(src) + '" alt="문제 그림">';
-    }
+    } else if (d.poster) { fig = posterHtml(d.poster); isPoster = true; }
     el.qFigure.innerHTML = fig;
     el.qFigure.classList.toggle('hidden', !fig);
     el.qFigure.classList.toggle('quad-figure', isQuad);
+    el.qFigure.classList.toggle('poster-figure', isPoster);
     el.scenes.question.classList.toggle('has-fig', !!fig);
     el.scenes.question.classList.toggle('has-quad', isQuad);
     el.scenes.question.classList.toggle('has-ox', isOx);
@@ -2959,10 +3148,10 @@
     var isQuad = qtype === 'quad_img';
     var isOx = qtype === 'ox';
     el.rProgress.textContent = isBoard
-      ? ('R' + d.round + ' · 문제 ' + d.inRoundNo + ' / ' + d.inRoundOf)
+      ? ('R' + d.round + '/' + (d.totalRounds || 5) + ' · 문제 ' + d.inRoundNo + ' / ' + d.inRoundOf)
       : (isSpeed ? ('⚡ ' + (d.index + 1) + ' / ' + d.total) : ('문제 ' + (d.index + 1) + ' / ' + d.total));
 
-    if (isBoard) el.rRoundChip.textContent = QS.roundTag(d.round);
+    if (isBoard) el.rRoundChip.textContent = d.finalRound ? ('🔥 역전 찬스 ×2배') : QS.roundTag(d.round);
     else if (isSpeed) el.rRoundChip.textContent = '⚡ 스피드 OX 20';
     else el.rRoundChip.textContent = d.roundMult === 3 ? '🔥 파이널 문제 ×3배' : d.roundMult === 2 ? '💰 찬스 문제 ×2배' : '🎯 클래식';
     el.rRoundChip.className = 'q-round' + (d.roundMult > 1 ? ' gold' : '') + (d.itemRound ? ' item' : '') + (isSpeed ? ' speed' : '');
@@ -2991,6 +3180,19 @@
         return isOx ? oxOptHtml(opt, i, i === d.answer ? 'correct' : 'wrong') : optHtml(opt, i, i === d.answer ? 'correct' : 'wrong');
       }).join('');
     }
+
+    // v5.3: 포스터 초성 문제 정답 공개 — 정답 옆에 작은 포스터 카드
+    (function () {
+      var rp = document.getElementById('rPosterBox');
+      if (!rp) {
+        rp = document.createElement('div');
+        rp.id = 'rPosterBox';
+        rp.className = 'r-poster-box';
+        if (el.rExplain && el.rExplain.parentNode) el.rExplain.parentNode.insertBefore(rp, el.rExplain);
+      }
+      rp.innerHTML = d.poster ? posterHtml(d.poster) : '';
+      rp.classList.toggle('hidden', !d.poster);
+    })();
 
     el.rExplain.textContent = d.explanation || '';
 
@@ -3032,8 +3234,9 @@
           } else if (picked) status = '오답';
           else status = '미응답';
           var cls = 'ans-chip all ' + (r.correct ? 'correct' : (picked ? 'wrong' : 'none')) + (isFirst ? ' first' : '') + (r.correct && r.mult > 1 ? ' gold' : '');
-          return '<span class="' + cls + '" data-pid="' + QS.esc(r.pid) + '" data-choice="' + (r.choice == null ? '' : r.choice) + '" data-correct="' + (r.correct ? '1' : '0') + '" data-picked="' + (picked ? '1' : '0') + '">' +
-            badge +
+          var comboBadge = (r.correct && r.combo >= 2) ? ('<i class="ac-combo c' + Math.min(r.combo, 4) + '">🔥 ' + r.combo + '연속' + (r.comboBonus ? (' +' + QS.fmt(r.comboBonus)) : '') + '</i>') : '';
+          return '<span class="' + cls + (r.correct && r.combo >= 2 ? ' combo' : '') + '" data-pid="' + QS.esc(r.pid) + '" data-choice="' + (r.choice == null ? '' : r.choice) + '" data-correct="' + (r.correct ? '1' : '0') + '" data-picked="' + (picked ? '1' : '0') + '">' +
+            badge + comboBadge +
             '<span class="ac-av">' + QS.avatarHtml(r.avatar) + '</span>' +
             '<span class="ac-nick">' + QS.esc(r.nick) + '</span>' +
             '<span class="ac-pick">→ ' + QS.esc(pickTxt) + '</span>' +
@@ -3044,20 +3247,19 @@
     renderRanking(el.rRanking, d.ranking, 12);
 
     var nextLabel;
+    var totalR = d.totalRounds || (engine && engine.totalRounds) || 5;
+    var mgNext = (isBoard && d.roundEnd && d.round < totalR - 1) ? QS.miniInfo((engine && engine.miniPlan && engine.miniPlan[d.round - 1]) || 'cup') : null;
     if (d.isLast) nextLabel = '🏆 최종 결과 보기';
     else if (d.roundEnd) {
-      var mg1 = (engine && engine.miniPlan && engine.miniPlan[d.round - 1]) || 'cup';
-      var mi1 = QS.miniInfo(mg1);
-      if (isBoard && d.round >= 1 && d.round <= 3) nextLabel = mi1.icon + ' 다음: ' + mi1.name + ' ▶';
-      else if (isBoard && d.round === 4) nextLabel = '🎰 다음: 하극상 룰렛 ▶';
+      if (isBoard && d.round < totalR - 1) nextLabel = mgNext.icon + ' 다음: ' + mgNext.name + ' ▶';
+      else if (isBoard && d.round === totalR - 1) nextLabel = '🎰 다음: 하극상 룰렛 ▶';
       else nextLabel = '🗺️ 다음 라운드 ▶';
     } else nextLabel = '다음 문제 ▶';
     el.nextBtn.textContent = nextLabel;
 
     var secs = Math.round(d.autoNextMs / 1000);
-    var mgNext = (isBoard && d.roundEnd && d.round >= 1 && d.round <= 3) ? QS.miniInfo((engine && engine.miniPlan && engine.miniPlan[d.round - 1]) || 'cup') : null;
     el.autoNextHint.textContent = secs > 0
-      ? secs + '초 후 자동으로 ' + (d.isLast ? '최종 결과' : (d.roundEnd ? (mgNext ? mgNext.name + ' 미니게임' : (isBoard && d.round === 4 ? '하극상 룰렛' : '스테이지 보드')) : '다음 문제')) + '로 넘어가요'
+      ? secs + '초 후 자동으로 ' + (d.isLast ? '최종 결과' : (d.roundEnd ? (mgNext ? mgNext.name + ' 미니게임' : (isBoard && d.round === totalR - 1 ? '하극상 룰렛' : '스테이지 보드')) : '다음 문제')) + '로 넘어가요'
       : '';
 
     if (autoInt) { clearInterval(autoInt); autoInt = 0; }
@@ -3439,36 +3641,27 @@
 
   // ================= 이벤트 바인딩 & 부팅 =================
   function bindEvents() {
-    el.bgmBtn.addEventListener('click', function () {
-      if (!QS.Audio) return;
-      try { QS.Audio.setBgm(!QS.Audio.bgmOn); } catch (e) {}
-      updateAudioBtns();
-      tvToast(QS.Audio.bgmOn ? '🎵 BGM 켬' : '🔇 BGM 끔', 1200);
-      broadcast(tvStatePayload());
+    // v5.3: 🔊 사운드 3단 믹서 팝오버 (BGM / 효과음 / MC 음성)
+    if (el.soundBtn) el.soundBtn.addEventListener('click', function (e) { if (e && e.stopPropagation) e.stopPropagation(); toggleSoundPop(); });
+    if (el.soundPop) el.soundPop.addEventListener('click', function (e) { if (e && e.stopPropagation) e.stopPropagation(); });
+    document.addEventListener('click', function () { if (el.soundPop && !el.soundPop.classList.contains('hidden')) toggleSoundPop(false); });
+    bindSoundPop();
+    if (el.tvExitMini) el.tvExitMini.addEventListener('click', onTvMiniExit);
+    if (el.againBtn) el.againBtn.addEventListener('click', onPlayAgain);
+    if (el.lobbyVoiceBtn) el.lobbyVoiceBtn.addEventListener('click', function () {
+      audioUnlock();
+      if (window.QS.Host52 && QS.Host52.voiceModalOpen) QS.Host52.voiceModalOpen();
     });
-
-    el.sfxBtn.addEventListener('click', function () {
-      if (!QS.Audio) return;
-      try { QS.Audio.setSfx(!QS.Audio.sfxOn); } catch (e) {}
-      updateAudioBtns();
-      if (QS.Audio.sfxOn) sfx('select');
-      tvToast(QS.Audio.sfxOn ? '🔔 효과음 켬' : '🔇 효과음 끔', 1200);
-      broadcast(tvStatePayload());
+    // v5.3: 라운드 수 선택 — 프리셋 + −/＋ 미세조절
+    if (el.roundPresets) el.roundPresets.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== el.roundPresets && !(t.getAttribute && t.getAttribute('data-rounds'))) t = t.parentNode;
+      if (!t || t === el.roundPresets) return;
+      applyCfgPatch({ rounds: Number(t.getAttribute('data-rounds')) });
+      broadcastLobbyCfg(); sfx('select');
     });
-
-    el.ttsBtn.addEventListener('click', function () {
-      TTS.init();
-      if (!TTS.checked) { updateTtsBtn(); return; }
-      if (!TTS.canUse()) {
-        updateTtsBtn();
-        tvToast('🔇 이 브라우저/TV에는 한국어 목소리가 없어 음성 사회자를 켤 수 없어요', 2200);
-        return;
-      }
-      TTS.enabled = !TTS.enabled;
-      if (!TTS.enabled) TTS.stop();
-      updateTtsBtn();
-      tvToast(TTS.enabled ? '🔊 음성 사회자 켬' : '🔇 음성 사회자 끔', 1200);
-    });
+    if (el.roundDec) el.roundDec.addEventListener('click', function () { applyCfgPatch({ rounds: modeState.rounds - 1 }); broadcastLobbyCfg(); sfx('select'); });
+    if (el.roundInc) el.roundInc.addEventListener('click', function () { applyCfgPatch({ rounds: modeState.rounds + 1 }); broadcastLobbyCfg(); sfx('select'); });
 
     el.rankBtn.addEventListener('click', function () { openRankModal(); });
     el.lobbyRankBtn.addEventListener('click', function () { openRankModal(); });
@@ -3628,8 +3821,6 @@
         onEvent: handleEngineEvent
       });
       engine.setExtraQuestions(QS.CustomQ.toEngine(QS.CustomQ.load()));
-      engine.wavelength = deck.wavelength || null;
-      engine.taboo = deck.taboo || null;
       if (DEMO) window.__qsDemoEngine = engine;
       if (window.QS.Host52 && QS.Host52.init) QS.Host52.init({ engine: function () { return engine; }, showScene: showScene, el: el, sfx: sfx, bgm: bgm, broadcast: broadcast, sendTo: sendTo, beginState: beginState, tvToast: tvToast, TTS: TTS, fitViewport: fitViewport, miniChipText: miniChipText, updateAudioBtns: updateAudioBtns, renderScorebar: renderScorebar, DEMO: DEMO });
       window.__qsHostHooks = { engine: function () { return engine; }, state: function () { return state; }, sfx: sfx };

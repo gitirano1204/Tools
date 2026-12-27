@@ -35,6 +35,9 @@
     hpClassicRow: $('#hpClassicRow'), hpCustomBox: $('#hpCustomBox'), hpPresets: $('#hpPresets'), hpCats: $('#hpCats'),
     hpStyleBoard: $('#hpStyleBoard'), hpStyleClassic: $('#hpStyleClassic'), hpCustomCountRow: $('#hpCustomCountRow'), hpDesc: $('#hpDesc'),
     hpMiniRow: $('#hpMiniRow'), hpMiniTest: $('#hpMiniTest'),
+    hpRoundBox: $('#hpRoundBox'), hpRoundPresets: $('#hpRoundPresets'), hpRoundDec: $('#hpRoundDec'), hpRoundInc: $('#hpRoundInc'),
+    hpRoundVal: $('#hpRoundVal'), hpRoundEst: $('#hpRoundEst'), hpRoundInfo: $('#hpRoundInfo'),
+    hostAgainBtn: $('#hostAgainBtn'), miniExitBtn: $('#miniExitBtn'),
     bRoundChip: $('#bRoundChip'), bEmoji: $('#bEmoji'), bTitle: $('#bTitle'), bSub: $('#bSub'),
     bPickTimer: $('#bPickTimer'), pickBar: $('#pickBar'), pickSec: $('#pickSec'),
     pickOptions: $('#pickOptions'), pickConfirm: $('#pickConfirm'), bPickerNote: $('#bPickerNote'),
@@ -127,7 +130,7 @@
   // v4: TV 상태 동기화 (stateSeq·phase·qKey)
   var curState = { seq: 0, phase: '', qKey: '' };
   var lastSyncReq = 0;
-  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1, cupStart: 1, cupPick: 1, cupResult: 1, moleStart: 1, moleResult: 1, oddStart: 1, oddResult: 1, trafficStart: 1, trafficResult: 1, simonStart: 1, simonLevel: 1, simonInput: 1, simonResult: 1, m52Start: 1, m52Result: 1, c31State: 1, wlRound: 1, wlClue: 1, wlResult: 1, joRound: 1, joHints: 1, joResult: 1, snGrace: 1, snRound: 1, snReveal: 1, arcade: 1 };
+  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1, cupStart: 1, cupPick: 1, cupResult: 1, moleStart: 1, moleResult: 1, oddStart: 1, oddResult: 1, trafficStart: 1, trafficResult: 1, simonStart: 1, simonLevel: 1, simonInput: 1, simonResult: 1, m52Start: 1, m52Result: 1, c31State: 1, snGrace: 1, snRound: 1, snReveal: 1, arcade: 1 };
 
   // v4: 내 문제 추가 화면 (QR addq=1 모드 또는 방장 폰 패널)
   var ADDQ_MODE = params.get('addq') === '1';
@@ -319,6 +322,19 @@
     });
     el.hostNextBtn.addEventListener('click', function () { sendHostCtl({ action: 'next' }); });
     el.hostRestartBtn.addEventListener('click', function () { sendHostCtl({ action: 'restart' }); });
+    // v5.3: 같은 멤버로 한 판 더
+    if (el.hostAgainBtn) el.hostAgainBtn.addEventListener('click', function () { sendHostCtl({ action: 'again' }); });
+    // v5.3: 라운드 수 선택
+    if (el.hpRoundPresets) el.hpRoundPresets.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== el.hpRoundPresets && !(t.getAttribute && t.getAttribute('data-rounds'))) t = t.parentNode;
+      if (!t || t === el.hpRoundPresets) return;
+      sendHostCtl({ action: 'cfg', patch: { rounds: Number(t.getAttribute('data-rounds')) } });
+    });
+    if (el.hpRoundDec) el.hpRoundDec.addEventListener('click', function () { sendHostCtl({ action: 'cfg', patch: { rounds: (cfg.rounds || 5) - 1 } }); });
+    if (el.hpRoundInc) el.hpRoundInc.addEventListener('click', function () { sendHostCtl({ action: 'cfg', patch: { rounds: (cfg.rounds || 5) + 1 } }); });
+    // v5.3: 미니게임 천국 나가기 (폰)
+    if (el.miniExitBtn) el.miniExitBtn.addEventListener('click', onMiniExit);
 
     // v4: 방장 폰 TV 리모컨 (BGM/효과음 토글·랭킹 모달·내 문제 추가)
     if (el.hpBgmBtn) el.hpBgmBtn.addEventListener('click', function () { sendHostCtl({ action: 'tvctl', what: 'bgm' }); });
@@ -812,6 +828,7 @@
 
   // ---------------- 대기실 ----------------
   function showLobby() {
+    setMiniExit(false, false);
     clearTimers(); clearEffects(); hideSheet(); clearPick();
     answered = false; myChoice = null; curQ = null; timeUp = false;
     pendingItemKind = null; itemReq = null;
@@ -846,7 +863,7 @@
     el.lobbyTitle.textContent = host ? '방장 폰이에요!' : '대기 중…';
     el.lobbySub.textContent = host
       ? '아래에서 게임 모드와 분야를 고르고 게임을 시작하세요. (TV 리모컨 없이도 OK!)'
-      : '방장(TV 또는 첫 입장 폰)이 게임을 시작하면 자동으로 넘어가요.';
+      : ('방장(TV 또는 첫 입장 폰)이 게임을 시작하면 자동으로 넘어가요. · ' + (cfg.rounds ? (cfg.rounds + '라운드 · ' + QS.estText(cfg.rounds)) : ''));
     el.lobbyCount.textContent = active ? '현재 ' + active + '명 대기 중' : '';
     markAvatarGrid(el.lobbyAvatarGrid, selectedAvatar);
 
@@ -890,7 +907,24 @@
       });
     }
     var n = cfg.cats ? cfg.cats.length : (cfgInfo.categories || []).length;
-    if (m === 'board') el.hpDesc.textContent = '5라운드 보드 15문제 · R1~R4 끝 🎰 미니게임 룰렛(16종 랜덤!) · R4 뒤 하극상 룰렛';
+    // v5.3: 라운드 수 선택 (프리셋 + −/＋ + 예상 시간)
+    var rounds = QS.clampRounds(cfg.rounds || QS.DEFAULT_ROUNDS);
+    var showRb = (m === 'board' || (m === 'custom' && cfg.customStyle === 'board'));
+    if (el.hpRoundBox) {
+      el.hpRoundBox.classList.toggle('hidden', !showRb);
+      if (showRb) {
+        el.hpRoundPresets.innerHTML = QS.ROUND_PRESETS.map(function (pr) {
+          var on = pr.n === rounds;
+          return '<button type="button" class="hp-round-preset' + (on ? ' sel' : '') + '" data-rounds="' + pr.n + '"><b>' + pr.icon + ' ' + pr.name + '</b><small>' + pr.n + 'R · ' + QS.estText(pr.n) + '</small></button>';
+        }).join('');
+        el.hpRoundVal.textContent = rounds + '라운드';
+        el.hpRoundEst.textContent = '⏱ ' + QS.estText(rounds);
+        el.hpRoundInfo.textContent = '총 ' + (rounds * QS.BOARD_Q_PER_ROUND) + '문제 · 룰렛 ' + Math.max(0, rounds - 1) + '회' + (rounds >= 2 ? ' · 마지막 🔥 2배' : '');
+        el.hpRoundDec.disabled = rounds <= QS.MIN_ROUNDS;
+        el.hpRoundInc.disabled = rounds >= QS.MAX_ROUNDS;
+      }
+    }
+    if (m === 'board') el.hpDesc.textContent = rounds + '라운드 보드 ' + (rounds * QS.BOARD_Q_PER_ROUND) + '문제 · 라운드마다 끝나면 🎰 미니게임 룰렛(14종 랜덤) · 마지막 라운드 🔥 2배 역전 찬스 · ' + QS.estText(rounds);
     // v5.1: 방장 폰 미니게임 선택 칩
     if (el.hpMiniRow) {
       var curMini = cfg.miniPick || null;
@@ -903,7 +937,7 @@
     }
     if (m === 'classic') el.hpDesc.textContent = '클래식 ' + (cfg.count || 10) + '문제 · 맞춘 순서 100/80/60/50점, 중간 ×2, 마지막 ×3 · 아이템 5종';
     else if (m === 'speedox') el.hpDesc.textContent = '⚡ 스피드 OX 20 · 5초 광속 O/X 20문제 · 맞춘 순서 100/80/60/50점 · 아이템 없음';
-    else if (m === 'custom') { if (cfg.customStyle === 'classic') el.hpDesc.textContent = '커스텀 클래식 ' + (cfg.customCount || 10) + '문제 · 고른 ' + n + '분야에서 출제 · 맞춘 순서 차등 점수'; else el.hpDesc.textContent = '커스텀 보드 15문제 · 고른 ' + n + '분야에서 R1~R5 출제 · 맞춘 순서 차등 점수'; }
+    else if (m === 'custom') { if (cfg.customStyle === 'classic') el.hpDesc.textContent = '커스텀 클래식 ' + (cfg.customCount || 10) + '문제 · 고른 ' + n + '분야에서 출제 · 맞춘 순서 차등 점수'; else el.hpDesc.textContent = '커스텀 보드 ' + rounds + '라운드 ' + (rounds * QS.BOARD_Q_PER_ROUND) + '문제 · 고른 ' + n + '분야에서 출제 · ' + QS.estText(rounds); }
     var active = activePlayers().length;
     el.hostStartBtn.disabled = active < 1;
     // v4: TV 현재 상태(BGM/효과음/랭킹/내 문제 수) 회신 요청
@@ -1086,7 +1120,7 @@
     choiceOrder = [0, 1, 2, 3];
 
     el.qChip.textContent = (curQ.mode === 'board')
-      ? ('R' + curQ.round + ' · ' + curQ.inRoundNo + '/' + curQ.inRoundOf)
+      ? ('R' + curQ.round + '/' + (q.totalRounds || 5) + ' · ' + curQ.inRoundNo + '/' + curQ.inRoundOf)
       : ((curQ.mode === 'speedox') ? ('⚡ ' + (q.index + 1) + ' / ' + q.total) : ('문제 ' + (q.index + 1) + ' / ' + q.total));
     if (curQ.roundMult > 1) {
       el.qMultBadge.textContent = '×' + curQ.roundMult + '배';
@@ -1113,6 +1147,7 @@
       }
     }
     el.qFigureNote.classList.toggle('hidden', !(curQ.hasFigure && !isPhoto && curQ.type !== 'short'));
+    if (el.qFigureNote && q.poster) el.qFigureNote.textContent = '🎬 TV에 포스터가 떴어요! 제목을 보고 보기를 고르세요!';
     el.hintBadge.classList.toggle('hidden', !(hintRemoved >= 0 && hintRemoved < 4));
     el.shuffleBadge.classList.add('hidden');
 
@@ -1586,13 +1621,13 @@
 
     var rtype = r.type || '';
     el.rChip.textContent = (r.mode === 'board')
-      ? ('R' + r.round + ' · ' + (r.inRoundNo || 1) + '/' + (r.inRoundOf || 3))
+      ? ('R' + r.round + '/' + (r.totalRounds || 5) + ' · ' + (r.inRoundNo || 1) + '/' + (r.inRoundOf || 3))
       : ((r.mode === 'speedox') ? ('⚡ ' + (r.index + 1) + ' / ' + r.total) : ('문제 ' + (r.index + 1) + ' / ' + r.total));
     el.rCat.textContent = r.category || (curQ ? curQ.category : '');
 
     if (myRes && myRes.correct) {
-      el.rHero.textContent = '🎉 정답!';
-      el.rHero.className = 'r-hero good';
+      el.rHero.textContent = (myRes.combo >= 2 ? ('🔥 ' + myRes.combo + '연속 정답!') : '🎉 정답!');
+      el.rHero.className = 'r-hero good' + (myRes.combo >= 2 ? ' combo' : '');
       el.rHeroPoints.textContent = '+' + QS.fmt(myRes.gained) + '점';
       el.rHeroPoints.classList.remove('zero');
       // v4.1: 맞춘 순서(등수) 배지 + 차등 점수 안내
@@ -1643,6 +1678,7 @@
         if (rtype === 'short') pickTxt = (x.text != null && x.text !== '') ? ('“' + x.text + '”') : '—';
         else if (x.choice != null) pickTxt = (rtype === 'ox') ? (x.choice === 0 ? 'O' : 'X') : (QS.LETTERS[x.choice] || '—');
         var badge = x.correct ? ((x.order === 1 ? '🥇 ' : x.order === 2 ? '🥈 ' : x.order === 3 ? '🥉 ' : '') + (x.order || 1) + '등') : (picked ? '오답' : '미응답');
+        if (x.correct && x.combo >= 2) badge += ' 🔥' + x.combo;
         var status = x.correct ? ('+' + QS.fmt(x.gained)) : (picked ? '오답' : '미응답');
         var cls = x.correct ? 'correct' : (picked ? 'wrong' : 'none');
         return '<div class="rc-row ' + cls + (x.pid === me.pid ? ' me' : '') + '" data-pid="' + QS.esc(x.pid) + '">' +
@@ -1664,12 +1700,13 @@
     var host = isHost();
     el.hostNextBtn.classList.toggle('hidden', !host);
     if (host) {
+      var tR = r.totalRounds || 5;
       if (r.isLast) el.hostNextBtn.textContent = '🏆 최종 결과 보기 ▶';
       else if (r.roundEnd) {
-        if (r.mode === 'board' && r.round >= 1 && r.round <= 3) {
+        if (r.mode === 'board' && r.round < tR - 1) {
           var mgn = (miniPlan && miniPlan[r.round - 1]) ? QS.miniInfo(miniPlan[r.round - 1]) : null;
           el.hostNextBtn.textContent = mgn ? (mgn.icon + ' ' + mgn.name + ' ▶') : '🎮 미니게임 ▶';
-        } else if (r.mode === 'board' && r.round === 4) el.hostNextBtn.textContent = '🎰 하극상 룰렛 ▶';
+        } else if (r.mode === 'board' && r.round === tR - 1) el.hostNextBtn.textContent = '🎰 하극상 룰렛 ▶';
         else el.hostNextBtn.textContent = '🗺️ 다음 라운드 ▶';
       } else el.hostNextBtn.textContent = '다음 문제 ▶';
     }
@@ -1807,9 +1844,9 @@
     var cells = el.moleGrid.querySelectorAll('.mole-cell');
     var free = [];
     for (var i = 0; i < cells.length; i++) if (!cells[i].classList.contains('up')) free.push(cells[i]);
-    var elapsed = moleEndAt - performance.now();
+    var remain = moleEndAt - Date.now();
     var total = QS.MOLE_MS || 10000;
-    var late = elapsed < total * 0.45;
+    var late = remain < total * 0.45;
     var want = (late ? Math.random() < 0.62 : Math.random() < 0.42) ? 2 : 1;
     for (var k = 0; k < want && free.length; k++) {
       var idx = Math.floor(Math.random() * free.length);
@@ -1929,7 +1966,8 @@
     showScreen('mole');
     stopMoleLocal();
     moleScoreVals = p.scores || QS.MOLE_SCORES || { normal: 10, golden: 20, bomb: -10 };
-    var graceEnd = p.startAt || (Date.now() + (p.graceMs || 0));
+    // v5.3: 폰 로컬 기준 유예(배너 + 3-2-1) — 기기 시계 오차와 무관하게 항상 카운트다운이 돈다
+    var graceEnd = Date.now() + (p.bannerMs || 0) + (p.graceMs == null ? QS.M52_GRACE_MS : p.graceMs);
     var ms = p.ms || QS.MOLE_MS;
     moleEndAt = graceEnd + ms;
     var token = ++moleRunToken;
@@ -1949,7 +1987,8 @@
     gScreen.classList.remove('hidden');
     var waitToken = token;
     var gTick = function () {
-      if (!moleRunning || waitToken !== moleRunToken) return;
+      // v5.3 버그수정: 유예 중에는 moleRunning=false 이므로 이 가드에 moleRunning 을 넣으면 카운트다운이 시작조차 못 했다(먹통 원인)
+      if (waitToken !== moleRunToken) return;
       var rem = graceEnd - Date.now();
       if (rem <= 0) {
         clearInterval(gInt);
@@ -1960,7 +1999,7 @@
         spawnMoles(waitToken);
         moleTickTimer = setInterval(function () {
           if (!moleRunning || waitToken !== moleRunToken) return;
-          var r2 = Math.max(0, moleEndAt - performance.now());
+          var r2 = Math.max(0, moleEndAt - Date.now());
           el.moleTime.textContent = String(Math.ceil(r2 / 1000));
           if (r2 <= 0) finishMoleLocal(waitToken);
         }, 100);
@@ -1975,9 +2014,9 @@
         QS.vib(40);
       }
     };
-    var gInt = setInterval(gTick, 60);
     moleRunning = false;   // 유예 중에는 터치 무시
     gTick();
+    var gInt = setInterval(gTick, 60);
   }
   function showMoleResult(d) {
     if (phase !== 'mole') showScreen('mole');
@@ -2191,11 +2230,12 @@
     clearTrafficLocal();
     traffic.active = true; traffic.pressed = false; traffic.state = 'red';
     el.trafficPhoneChip.textContent = (p.test ? '⚡ 대기실 체험' : '⚡ R' + (p.round || 1) + ' 보너스 미니게임') + ' · 신호등 반응속도';
-    el.trafficPhoneTitle.textContent = '🔴 빨간불! 기다리세요…';
-    el.trafficNote.textContent = '빨간불일 때 누르면 부정출발 0점! 초록불이 켜지면 바로 누르세요!';
+    el.trafficPhoneTitle.textContent = '🔴 빨간불! TV를 보세요…';
+    el.trafficNote.textContent = 'TV의 신호등이 초록불로 바뀌면 바로 누르세요! 빨간불에 누르면 부정출발 0점!';
     el.trafficPhoneTime.textContent = '0.000초';
     el.trafficTapBtn.disabled = false;
     el.trafficTapBtn.textContent = '초록불이 켜지면 누르세요!';
+    if (el.ptl) el.ptl.classList.add('hidden');   // v5.3: 신호등은 TV에만 크게 — 폰은 버튼만
     trafficSetLamps('red');
     el.trafficPhoneResult.classList.add('hidden');
     el.trafficPhoneResult.innerHTML = '';
@@ -2561,9 +2601,10 @@
   function renderFinalHostUI() {
     var host = isHost();
     el.hostRestartBtn.classList.toggle('hidden', !host);
+    if (el.hostAgainBtn) el.hostAgainBtn.classList.toggle('hidden', !host);
     el.finalGuestNote.classList.toggle('hidden', host);
     el.finalHint.classList.toggle('hidden', !host);
-    el.finalHint.textContent = '방장이 ‘새 게임 시작’을 누르면 대기실로 돌아가요.';
+    el.finalHint.textContent = '방장이 ‘🔁 같은 멤버로 한 판 더!’를 누르면 바로 새 판이 시작돼요. ‘대기실로’는 설정을 바꿀 때!';
   }
 
   function showFinal(f) {
@@ -2862,12 +2903,27 @@
     }, 6000);
   }
 
+  // v5.3: 미니게임 천국 나가기 버튼 (폰) — 방장 폰은 TV 명령 전송, 참가자 폰은 안내
+  var miniExitArc = false;
+  function setMiniExit(show, isArcade) {
+    if (!el.miniExitBtn) return;
+    miniExitArc = !!isArcade;
+    el.miniExitBtn.classList.toggle('hidden', !show);
+    el.miniExitBtn.textContent = isArcade ? '↩ 미니게임 천국 나가기' : '↩ 나가기';
+  }
+  function onMiniExit() {
+    if (!isHost()) { toast('TV에서 ← 나가기를 누르면 돌아가요!'); return; }
+    sendHostCtl({ action: miniExitArc ? 'exitArcade' : 'miniExit' });
+    sfx('select');
+  }
+
   // v5.2: Player52가 쓰는 훅
   QS.PlayerHooks = {
     send: guestSend, sendHostCtl: sendHostCtl,
     me: function () { return me; }, hostPid: function () { return hostPid; },
     phase: function () { return phase; }, toast: toast, sfx: sfx, showScreen: showScreen,
-    players: function () { return players; }, clearTimers: clearTimers, clearEffects: clearEffects, hideSheet: hideSheet
+    players: function () { return players; }, clearTimers: clearTimers, clearEffects: clearEffects, hideSheet: hideSheet,
+    setMiniExit: setMiniExit
   };
   var __hpb = document.getElementById('hpArcadeBtn');
   if (__hpb) __hpb.addEventListener('click', function () { sendHostCtl({ action: 'arcade' }); });

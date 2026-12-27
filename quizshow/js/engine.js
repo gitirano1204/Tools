@@ -21,9 +21,10 @@
     this.autoNextMs = opts.autoNextMs == null ? QS.AUTO_NEXT_MS : opts.autoNextMs;
     this.onEvent = opts.onEvent || function () {};
 
-    this.players = new Map(); // pid -> { pid, nick, avatar, score, roundGained, connected, isBot, order }
+    this.players = new Map(); // pid -> { pid, nick, avatar, score, roundGained, combo, connected, isBot, order }
     this.phase = 'lobby';     // lobby | question | reveal | stop | stopResult | roulette | rouletteResult | pick | board | final
     this.mode = 'board';
+    this.totalRounds = QS.DEFAULT_ROUNDS;   // v5.3: 보드 모드 총 라운드 수 (1~15)
     this.classicCount = 10;
     this.cfg = { mode: 'board', count: 10, cats: null };
     this.catPool = [];        // 이 판에서 출제 허용된 카테고리
@@ -119,7 +120,7 @@
   };
 
   QuizEngine.prototype.total = function () {
-    if (this.mode === 'board') return QS.BOARD_ROUNDS * QS.BOARD_Q_PER_ROUND;
+    if (this.mode === 'board') return this.totalRounds * QS.BOARD_Q_PER_ROUND;
     return this.seq.length;
   };
 
@@ -143,7 +144,7 @@
 
   QuizEngine.prototype.pub = function (p) {
     return {
-      pid: p.pid, nick: p.nick, avatar: p.avatar, score: p.score,
+      pid: p.pid, nick: p.nick, avatar: p.avatar, score: p.score, combo: p.combo || 0,
       connected: !!p.connected, isBot: !!p.isBot, isHost: p.pid === this.hostPid, order: p.order
     };
   };
@@ -330,7 +331,7 @@
   };
 
   QuizEngine.prototype.resetPerGamePlayerState = function () {
-    this.players.forEach(function (p) { p.score = 0; p.roundGained = 0; });
+    this.players.forEach(function (p) { p.score = 0; p.roundGained = 0; p.combo = 0; p.bestCombo = 0; });
     for (var k in this.used) if (this.used[k]) this.used[k].clear();
     this.doubleActive = {};
     this.fiftyRemoved = {};
@@ -368,6 +369,8 @@
     opts = opts || {};
     this.mode = (opts.mode === 'classic') ? 'classic' : (opts.mode === 'speedox' ? 'speedox' : 'board');
     this.classicCount = Math.round(Number(opts.count) || 10);
+    this.totalRounds = QS.clampRounds(opts.rounds || QS.DEFAULT_ROUNDS);
+    if (this.mode === 'board') QS.setRoundCount(this.totalRounds);
     this.cfg = {
       mode: opts.mode || 'board',
       count: this.classicCount,
@@ -393,7 +396,7 @@
     this.r5Hint = false;
     // v5.1: 보드 5라운드면 R1·R2·R3 끝 미니게임 3종을 풀(6종)에서 로테이션으로 계획
     this.miniPlan = [];
-    if (this.mode === 'board') this.miniPlan = this.buildMiniPlan(opts.miniPick || null);
+    if (this.mode === 'board') this.miniPlan = this.buildMiniPlan(opts.miniPick || null, this.totalRounds - 1);
 
     if (this.mode === 'speedox') {
       // v4.1: 번외 모드 ⚡ 스피드 OX 20 — 문제당 5초(스피드), 아이템 없음, 맞춘 순서 차등 점수
@@ -411,7 +414,7 @@
       return true;
     }
     if (this.mode === 'board') {
-      for (var r = 1; r <= QS.BOARD_ROUNDS; r++) {
+      for (var r = 1; r <= this.totalRounds; r++) {
         this.rounds.push({ r: r, def: QS.roundDef(r), category: null, qs: [], qPtr: 0, done: false, winner: null });
       }
       var firstCat = this.catPool[Math.floor(Math.random() * this.catPool.length)];
@@ -493,6 +496,7 @@
       meta = {
         mode: 'board', round: rd.r, roundMult: rd.def.mult, roundName: rd.def.name, roundIcon: rd.def.icon,
         itemRound: !!rd.def.item, mult: rd.def.mult,
+        finalRound: !!(rd.def.final && this.totalRounds >= 2), totalRounds: this.totalRounds,
         inRoundNo: rd.qPtr, inRoundOf: rd.qs.length, roundCategory: rd.category
       };
     } else if (this.mode === 'speedox') {
@@ -538,9 +542,9 @@
     this.next2ActivePid = this.pendingNextDoublePid || null;
     this.pendingNextDoublePid = null;
 
-    // v3: 하극상 룰렛 힌트 → R5(파이널 라운드) 전 문제에서 오답 1개 제거
+    // v3: 하극상 룰렛 힌트 → 마지막 라운드 전 문제에서 오답 1개 제거
     var hintRemove = -1;
-    if (this.r5Hint && meta.mode === 'board' && meta.round === 5 && qtype0 !== 'short' && qtype0 !== 'ox' && qtype0 !== 'quad_img') {
+    if (this.r5Hint && meta.mode === 'board' && meta.round === this.totalRounds && this.totalRounds >= 2 && qtype0 !== 'short' && qtype0 !== 'ox' && qtype0 !== 'quad_img') {
       hintRemove = (this.curAns + 1 + (this.qIndex % 3)) % 4;
     }
     // v4.1: 단답형(내 문제)은 보기·힌트·아이템이 없으므로 아이템전 잠금
@@ -564,8 +568,9 @@
       mode: meta.mode, round: meta.round, roundMult: meta.roundMult, mult: meta.mult,
       roundName: meta.roundName, roundIcon: meta.roundIcon, itemRound: meta.itemRound,
       inRoundNo: meta.inRoundNo, inRoundOf: meta.inRoundOf,
+      finalRound: !!meta.finalRound, totalRounds: meta.mode === 'board' ? this.totalRounds : 0,
       type: q.type || '', images: q.images || null, tensionMs: meta.mode === 'speedox' ? QS.SPEED_TENSION_MS : QS.TENSION_MS,
-      figureSvg: q.svg || '', image: q.image || '', silhouette: !!q.silhouette,
+      figureSvg: q.svg || '', image: q.image || '', silhouette: !!q.silhouette, poster: q.poster || null,
       hasFigure: !!(q.svg || q.image || (q.images && q.images.length)), hintRemove: hintRemove,
       optionShuffled: !!this.optOrder, optionOrder: this.optOrder,
       qId: q.id || '', qKey: this.currentQKey(),
@@ -623,13 +628,23 @@
     }
     var mult = this.curMeta ? (this.curMeta.roundMult || 1) : 1;
     var dbl = (correct && (this.doubleActive[pid] || this.next2ActivePid === pid)) ? 2 : 1;
-    var gained = base * mult * dbl;
+    // v5.3: 연속 정답 콤보 — 2연속 +20 · 3연속 이상 +50 (라운드 배수·×2권과 무관한 고정 보너스), 오답이면 초기화
+    var combo = 0, comboBonus = 0;
+    if (correct) {
+      p.combo = (p.combo || 0) + 1;
+      combo = p.combo;
+      comboBonus = combo === 2 ? 20 : (combo >= 3 ? 50 : 0);
+      if (p.combo > (p.bestCombo || 0)) p.bestCombo = p.combo;
+    } else {
+      p.combo = 0;
+    }
+    var gained = base * mult * dbl + comboBonus;
     p.score += gained;
     p.roundGained += gained;
 
     this.answers.set(pid, {
       choice: choice, text: ansText, elapsedMs: elapsed, correct: correct, order: order,
-      base: base, mult: mult, double: dbl, gained: gained
+      base: base, mult: mult, double: dbl, combo: combo, comboBonus: comboBonus, gained: gained
     });
 
     var active = this.activePlayers();
@@ -639,7 +654,7 @@
     this.emit('answered', { count: answeredCount, total: active.length, pid: pid, choice: choice });
 
     if (active.length > 0 && answeredCount >= active.length) this.endRoundSoon(450);
-    return { ok: true, correct: correct, order: order, gained: gained, base: base, mult: mult, double: dbl };
+    return { ok: true, correct: correct, order: order, gained: gained, base: base, mult: mult, double: dbl, combo: combo, comboBonus: comboBonus };
   };
 
   QuizEngine.prototype.checkAllAnswered = function () {
@@ -681,6 +696,8 @@
         base: a ? a.base : 0,
         mult: meta.roundMult || 1,
         double: a ? a.double : 1,
+        combo: a ? (a.combo || 0) : 0,
+        comboBonus: a ? (a.comboBonus || 0) : 0,
         gained: a ? a.gained : 0,
         elapsedMs: a ? a.elapsedMs : null,
         score: p.score,
@@ -696,7 +713,7 @@
     if (meta.mode === 'board') {
       var rd = this.rounds[this.roundIndex - 1];
       roundEnd = rd.qPtr >= rd.qs.length;
-      isLast = roundEnd && this.roundIndex >= QS.BOARD_ROUNDS;
+      isLast = roundEnd && this.roundIndex >= this.totalRounds;
     } else {
       isLast = this.qIndex >= this.seq.length - 1;
     }
@@ -714,7 +731,9 @@
       mode: meta.mode, round: meta.round, roundMult: meta.roundMult, mult: meta.mult,
       roundName: meta.roundName || '', roundIcon: meta.roundIcon || '', itemRound: meta.itemRound,
       inRoundNo: meta.inRoundNo, inRoundOf: meta.inRoundOf, category: q.category,
+      finalRound: !!meta.finalRound, totalRounds: meta.mode === 'board' ? this.totalRounds : 0,
       hasFigure: !!(q.svg || q.image || (q.images && q.images.length)), image: q.image || '', silhouette: !!q.silhouette,
+      poster: q.poster || null,
       players: this.playerList()
     });
 
@@ -771,7 +790,7 @@
     } else {
       rd.winner = null;
     }
-    if (this.roundIndex >= QS.BOARD_ROUNDS) { this.finish(); return; }
+    if (this.roundIndex >= this.totalRounds) { this.finish(); return; }
     // v5.1: R1·R2·R3 끝 → 로테이션 미니게임 (6종 풀: 컵·두더지·스톱·다른 그림·신호등·순서 기억)
     if (this.roundIndex >= 1 && this.roundIndex <= 3) {
       var gid = (this.miniPlan && this.miniPlan[this.roundIndex - 1]) || 'cup';
@@ -790,14 +809,15 @@
   QuizEngine.prototype.saveMiniRot = function (v) {
     try { localStorage.setItem(QS.MINI_ROT_KEY, String(v)); } catch (e) {}
   };
-  QuizEngine.prototype.buildMiniPlan = function (pickedId) {
+  QuizEngine.prototype.buildMiniPlan = function (pickedId, count) {
     var ids = QS.MINIGAME_IDS.slice();
+    var n = Math.max(0, Math.min(ids.length, count == null ? 3 : Math.round(count)));
     var rot = this.loadMiniRot() % ids.length;
     var rotated = ids.slice(rot).concat(ids.slice(0, rot));
-    var plan = rotated.slice(0, 3);
-    if (pickedId && ids.indexOf(pickedId) >= 0) {
-      plan = [pickedId].concat(plan.filter(function (x) { return x !== pickedId; })).slice(0, 3);
-      for (var i = 0; i < rotated.length && plan.length < 3; i++) if (plan.indexOf(rotated[i]) < 0) plan.push(rotated[i]);
+    var plan = rotated.slice(0, n);
+    if (pickedId && ids.indexOf(pickedId) >= 0 && n > 0) {
+      plan = [pickedId].concat(plan.filter(function (x) { return x !== pickedId; })).slice(0, n);
+      for (var i = 0; i < rotated.length && plan.length < n; i++) if (plan.indexOf(rotated[i]) < 0) plan.push(rotated[i]);
     }
     this.saveMiniRot((rot + 1) % ids.length);
     return plan;
@@ -1834,7 +1854,7 @@
 
   QuizEngine.prototype.startRoulette = function () {
     var spinner = this.findLowest(null);
-    if (!spinner) { this.startPick(5); return; }
+    if (!spinner) { this.startPick(this.totalRounds); return; }
     this.phase = 'roulette';
     this.roulette = {
       spinner: { pid: spinner.pid, nick: spinner.nick, avatar: spinner.avatar },
@@ -1912,7 +1932,7 @@
     if (this.phase !== 'rouletteResult') return;
     if (this.roulette && this.roulette.nextTimer) clearTimeout(this.roulette.nextTimer);
     this.roulette = null;
-    this.startPick(5);
+    this.startPick(this.totalRounds);
   };
 
   // v4: 현재 문제의 qKey (라운드·문제번호·문제id) — TV·폰 동기화 기준
@@ -1931,8 +1951,9 @@
     this.emit('final', {
       ranking: ranking,
       mode: this.mode,
-      modeLabel: this.mode === 'board' ? '5라운드 보드' : (this.mode === 'speedox' ? '⚡ 스피드 OX 20' : ('클래식 ' + this.seq.length + '문제')),
+      modeLabel: this.mode === 'board' ? (this.totalRounds + '라운드 보드') : (this.mode === 'speedox' ? '⚡ 스피드 OX 20' : ('클래식 ' + this.seq.length + '문제')),
       totalQuestions: this.total(),
+      totalRounds: this.totalRounds,
       players: ranking
     });
   };
@@ -1958,7 +1979,7 @@
     for (var k in this.used) if (this.used[k]) this.used[k].clear();
     this.doubleActive = {};
     this.fiftyRemoved = {};
-    this.players.forEach(function (p) { p.score = 0; p.roundGained = 0; });
+    this.players.forEach(function (p) { p.score = 0; p.roundGained = 0; p.combo = 0; p.bestCombo = 0; });
     this.reassignHost();
     this.emit('lobby', { players: this.playerList() });
   };

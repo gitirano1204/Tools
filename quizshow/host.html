@@ -9,23 +9,50 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/tv.css">
   <link rel="stylesheet" href="css/tv52.css">
+  <link rel="stylesheet" href="css/v53.css">
 </head>
 <body class="tv-body">
 <div class="tv-app" id="tvApp">
 
   <!-- 상단 바 -->
   <header class="tv-top">
-    <div class="brand brand52"><span class="brand-star">🎉</span> 신영네 <span>파티</span><em class="brand-v3">v5.2</em></div>
+    <div class="brand brand52"><span class="brand-star">🎉</span> 신영네 <span>파티</span><em class="brand-v3">v5.3</em></div>
     <div class="top-right">
       <button id="customQBtn" class="pill-btn" type="button" title="TV에만 저장되는 내 문제 추가">✏️ 내 문제</button>
-      <button id="voiceBtn" class="pill-btn" type="button" title="MC 목소리·가족 목소리 녹음·BGM 볼륨">🎙️ 목소리</button>
-      <button id="bgmBtn" class="pill-btn" type="button" aria-pressed="true">🎵 BGM ON</button>
-      <button id="sfxBtn" class="pill-btn" type="button" aria-pressed="true">🔔 효과음 ON</button>
-      <button id="ttsBtn" class="pill-btn off" type="button" aria-pressed="false">🔇 음성 OFF</button>
+      <button id="voiceBtn" class="pill-btn" type="button" title="가족 목소리로 MC 멘트 직접 녹음·덮어쓰기">🎙 MC 음성 녹음</button>
+      <button id="soundBtn" class="pill-btn" type="button" title="BGM · 효과음 · MC 음성 3단 볼륨과 사운드 테스트" aria-haspopup="true" aria-expanded="false">🔊 사운드</button>
       <button id="rankBtn" class="pill-btn" type="button">🏆 랭킹</button>
       <button id="exitBtn" class="pill-btn ghost" type="button" title="처음 화면으로">↩ 나가기</button>
     </div>
   </header>
+
+  <!-- v5.3: 🔊 사운드 3단 믹서 팝오버 (BGM / 효과음 / MC 음성 · localStorage 유지) -->
+  <div id="soundPop" class="sound-pop hidden" role="dialog" aria-label="사운드 설정">
+    <div class="sp-head">
+      <b>🔊 사운드</b>
+      <button id="soundTestBtn" class="pill-btn accent" type="button">▶ 사운드 켜기 · 테스트</button>
+    </div>
+    <div class="sp-row" data-sp="bgm">
+      <button id="spBgmOn" class="sp-toggle" type="button">🎵 BGM</button>
+      <input id="spBgmVol" class="sp-range" type="range" min="0" max="100" value="100" aria-label="BGM 볼륨">
+      <span id="spBgmVal" class="sp-val">100%</span>
+    </div>
+    <div class="sp-row" data-sp="sfx">
+      <button id="spSfxOn" class="sp-toggle" type="button">🔔 효과음</button>
+      <input id="spSfxVol" class="sp-range" type="range" min="0" max="100" value="100" aria-label="효과음 볼륨">
+      <span id="spSfxVal" class="sp-val">100%</span>
+    </div>
+    <div class="sp-row" data-sp="voice">
+      <button id="spVoiceOn" class="sp-toggle" type="button">🗣 MC 음성</button>
+      <input id="spVoiceVol" class="sp-range" type="range" min="0" max="100" value="100" aria-label="MC 음성 볼륨">
+      <span id="spVoiceVal" class="sp-val">100%</span>
+    </div>
+    <div id="spStatus" class="sp-status">첫 터치 전에는 브라우저 정책으로 소리가 잠겨 있어요. [▶ 사운드 켜기 · 테스트]를 누르세요!</div>
+    <div class="sp-foot"><button id="spVoiceRec" class="pill-btn" type="button">🎙 MC 음성 녹음</button><span class="sp-note">기본값: 모두 ON · 설정은 이 TV에 저장</span></div>
+  </div>
+
+  <!-- v5.3: 미니게임 진행 중 ← 나가기 (TV) -->
+  <button id="tvExitMini" class="tv-mini-exit hidden" type="button">← 나가기</button>
 
   <!-- v3: 실시간 현재 게임 점수판 (마리오파티 상단 HUD 스타일 · 헤더 바로 아래 고정) -->
   <div id="scorebar" class="scorebar hidden" aria-label="현재 게임 점수판">
@@ -81,7 +108,7 @@
     <div class="lobby-actions">
       <div class="mode-box">
         <div class="mode-row" role="radiogroup" aria-label="게임 모드">
-          <button id="modeBoard" class="mode-btn sel" type="button" data-mode="board" role="radio" aria-checked="true">🗺️ 5라운드 보드 <small>기본 · 15문제</small></button>
+          <button id="modeBoard" class="mode-btn sel" type="button" data-mode="board" role="radio" aria-checked="true">🗺️ 라운드 보드 <small>1~15R 선택</small></button>
           <button id="modeClassic" class="mode-btn" type="button" data-mode="classic" role="radio" aria-checked="false">🎯 클래식 <small>문제 수 선택</small></button>
           <button id="modeCustom" class="mode-btn" type="button" data-mode="custom" role="radio" aria-checked="false">🧩 커스텀 <small>분야 체크</small></button>
           <button id="modeSpeedOx" class="mode-btn" type="button" data-mode="speedox" role="radio" aria-checked="false">⚡ 스피드 OX 20 <small>5초 광속 O/X</small></button>
@@ -91,6 +118,20 @@
             <button class="count-btn" type="button" data-count="15">15</button>
             <button class="count-btn" type="button" data-count="20">20</button>
           </span>
+        </div>
+        <!-- v5.3: 라운드 수 선택 (프리셋 + 1~15 미세 조절 + 예상 플레이 시간) -->
+        <div id="roundBox" class="round-box">
+          <div class="round-head">
+            <span class="round-label">🔢 라운드 수</span>
+            <span id="roundEst" class="round-est">약 15분</span>
+          </div>
+          <div class="round-presets" id="roundPresets" role="radiogroup" aria-label="라운드 프리셋"></div>
+          <div class="round-step-row">
+            <button id="roundDec" class="round-step" type="button" aria-label="라운드 줄이기">−</button>
+            <b id="roundVal" class="round-val">5라운드</b>
+            <button id="roundInc" class="round-step" type="button" aria-label="라운드 늘리기">＋</button>
+            <span id="roundInfo" class="round-info">총 15문제 · 미니게임 룰렛 4회 · 마지막 🔥 2배 역전 찬스</span>
+          </div>
         </div>
         <div id="customBox" class="custom-box hidden">
           <div class="preset-row" id="presetRow"></div>
@@ -124,6 +165,7 @@
         <p id="startHint" class="hint">폰으로 접속한 참가자를 기다리는 중…</p>
         <div class="start-row">
           <button id="lobbyRankBtn" class="pill-btn" type="button">🏆 랭킹</button>
+          <button id="lobbyVoiceBtn" class="pill-btn" type="button" title="가족 목소리로 MC 멘트 직접 녹음">🎙 MC 음성 녹음</button>
           <button id="arcadeBtn" class="big-btn arcade-btn" type="button">🎮 미니게임 천국</button>
           <button id="startBtn" class="big-btn success" type="button" disabled>🚀 게임 시작</button>
         </div>
@@ -382,7 +424,7 @@
   <!-- v5.2: 폰 화면 보세요! 3-2-1 유예 오버레이 -->
   <div id="tvGrace" class="tv-grace hidden" aria-hidden="true">
     <div class="tg-card">
-      <img class="tg-phone" src="assets/v52/icon_dial.png" alt="">
+      <img class="tg-phone" src="assets/v52/icon_dice.png" alt="">
       <div class="tg-title">📱 폰 화면을 보세요!</div>
       <div id="tgNum" class="tg-num">3</div>
       <div id="tgSub" class="tg-sub">곧 시작합니다!</div>
@@ -410,7 +452,8 @@
     <div class="final-actions">
       <span id="finalMode" class="final-mode"></span>
       <button id="finalRankBtn" class="pill-btn" type="button">🏆 랭킹</button>
-      <button id="restartBtn" class="big-btn success" type="button">🔄 새 게임 시작</button>
+      <button id="againBtn" class="big-btn primary" type="button">🔁 같은 멤버로 한 판 더!</button>
+      <button id="restartBtn" class="big-btn success" type="button">🎯 대기실로 (설정 바꾸기)</button>
     </div>
   </section>
 </div>

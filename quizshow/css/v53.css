@@ -1,0 +1,283 @@
+/* 신영네 파티 v5.3 — TV 주시 + 폰 컨트롤러 · 라운드 선택 · 사운드 3단 믹서 · 콤보 · 포스터 · 입장 버튼 고정 · 문제 화면 100dvh */
+
+/* ================= 1. 폰 입장 화면: 확인 버튼 하단 고정 + 아바타 그리드 컴팩트 ================= */
+#screen-join { height: 100dvh; max-height: 100dvh; padding: 12px 14px 0; overflow: hidden; }
+#screen-join .join-wrap { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 8px; }
+#screen-join .join-title { margin: 2px 0 8px; font-size: 25px; }
+#screen-join .field { margin-bottom: 9px; }
+#screen-join .code-input { font-size: 22px; padding: 8px 8px; }
+#screen-join .avatar-grid { gap: 5px; }
+#screen-join .avatar-btn { aspect-ratio: auto; height: clamp(42px, 10.5vw, 56px); font-size: 20px; border-radius: 12px; }
+#screen-join .avatar-btn img { max-width: 80%; max-height: 80%; object-fit: contain; }
+#screen-join .join-msg { margin: 0 0 2px; }
+.join-foot {
+  position: sticky; bottom: 0; z-index: 30; flex: none;
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 -14px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(255, 248, 231, .92), #fff8e7 30%);
+  box-shadow: 0 -8px 18px rgba(20, 33, 61, .14);
+  border-top: 1px solid rgba(20, 33, 61, .08);
+}
+.join-foot-info { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 800; color: #64748b; line-height: 1.25; }
+.join-foot .btn-join { width: auto; min-width: 58%; margin: 0; padding: 14px 18px; font-size: 19px; border-radius: 16px; flex: none; }
+@media (max-height: 720px) {
+  #screen-join .join-title { font-size: 21px; margin-bottom: 5px; }
+  #screen-join .field-label { margin-bottom: 3px; font-size: 12px; }
+  #screen-join .input { padding: 8px 10px; font-size: 16px; }
+  #screen-join .code-input { font-size: 20px; padding: 6px; }
+  #screen-join .avatar-btn { height: clamp(38px, 9.5vw, 48px); }
+  .join-foot .btn-join { padding: 11px 16px; font-size: 18px; }
+}
+@media (max-height: 560px) {
+  #screen-join .avatar-btn { height: 36px; }
+  #screen-join .demo-note { display: none; }
+}
+
+/* ================= 2. 폰 문제 화면: 100dvh 안에 4지선다 + 아이템 5종이 모두 보이게 ================= */
+#screen-question {
+  height: 100dvh; max-height: 100dvh; display: flex; flex-direction: column;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 6px; overflow: hidden;
+}
+#screen-question .q-mini-text { min-height: 0; flex: none; font-size: 12.5px; padding: 5px 8px; }
+#screen-question .ptimer { flex: none; }
+#screen-question .play-area { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+#screen-question .choices-wrap { flex: 1 1 0; min-height: 0; }
+#screen-question .choices { min-height: 0; height: 100%; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+#screen-question .choice { min-height: 0; padding: 6px 6px; border-radius: 16px; gap: 4px; }
+#screen-question .choice .letter { width: 34px; height: 34px; font-size: 20px; }
+#screen-question .choice .ctext { font-size: clamp(13px, 3.7vw, 17px); line-height: 1.18; -webkit-line-clamp: 3; }
+#screen-question .ox-choices { grid-template-rows: minmax(0, 1fr); }
+#screen-question .quad-choices { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+#screen-question .items { flex: 0 0 auto; }
+#screen-question .items.items5 .item-btn { height: 52px; }
+#screen-question .items.items4 .item-btn { height: 52px; }
+#screen-question .item-notice { flex: none; }
+#screen-question .q-photo-wrap { flex: 0 1 auto; max-height: 26%; }
+#screen-m52, #screen-arc { height: 100dvh; max-height: 100dvh; overflow: hidden; }
+#screen-m52 { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+
+/* ================= 3. 라운드 수 선택 (TV 대기실 + 방장 폰) ================= */
+#roundBox, .hp-round-box {
+  background: rgba(255, 255, 255, .88); border-radius: 14px; padding: 8px 12px; margin-top: 6px;
+  display: flex; flex-direction: column; gap: 6px; box-sizing: border-box;
+}
+.round-head, .hp-round-box .hp-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.round-label { font-size: clamp(13px, 1.15vw, 22px); font-weight: 900; color: #1e293b; }
+.round-est, .hp-round-est {
+  font-size: clamp(12px, 1.05vw, 20px); font-weight: 900; color: #fff;
+  background: linear-gradient(135deg, #f97316, #ef4444); border-radius: 999px; padding: 2px 10px;
+}
+.round-presets, .hp-round-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.round-preset, .hp-round-preset {
+  border: 2px solid #e2e8f0; background: #fff; border-radius: 12px; padding: 5px 4px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 1px; font-family: inherit; color: #1e293b;
+  box-shadow: 0 3px 0 #e2e8f0; transition: transform .06s;
+}
+.round-preset b, .hp-round-preset b { font-size: clamp(12px, 1.1vw, 20px); font-weight: 900; }
+.round-preset small, .hp-round-preset small { font-size: clamp(10px, .82vw, 15px); font-weight: 800; color: #64748b; }
+.round-preset.sel, .hp-round-preset.sel { border-color: #2563eb; background: #e0edff; color: #1d4ed8; box-shadow: 0 0 0 3px rgba(37, 99, 235, .2); }
+.round-preset:active, .hp-round-preset:active { transform: translateY(2px); }
+.round-step-row, .hp-round-step { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.round-step, .hp-round-step .hp-count {
+  width: 40px; height: 40px; border-radius: 12px; border: 2px solid #bfdbfe; background: #fff;
+  font-size: 24px; font-weight: 900; color: #1d4ed8; cursor: pointer; line-height: 1; box-shadow: 0 3px 0 #dbeafe;
+}
+.round-step:disabled, .hp-round-step .hp-count:disabled { opacity: .35; box-shadow: none; }
+.round-val, .hp-round-val { font-size: clamp(17px, 1.5vw, 28px); font-weight: 900; color: #1d4ed8; min-width: 5.2em; text-align: center; }
+.round-info, .hp-round-info { font-size: clamp(11px, .95vw, 18px); font-weight: 700; color: #64748b; }
+.hp-round-box { background: #fff; border-radius: 16px; padding: 10px; margin-bottom: 8px; }
+.hp-round-box .hp-round-presets { gap: 5px; }
+.hp-round-box .hp-label { font-size: 14px; font-weight: 900; color: #1e293b; }
+.hp-round-box .hp-round-est { font-size: 12px; }
+.hp-round-box .hp-round-preset b { font-size: 12.5px; }
+.hp-round-box .hp-round-preset small { font-size: 10px; }
+.hp-round-box .hp-round-val { font-size: 19px; }
+.hp-round-box .hp-round-info { font-size: 11.5px; flex-basis: 100%; }
+.hp-round-box .hp-round-step .hp-count { width: 38px; height: 38px; font-size: 22px; }
+
+/* ================= 4. TV 🔊 사운드 3단 믹서 팝오버 ================= */
+.sound-pop {
+  position: absolute; top: 62px; right: 14px; z-index: 80; width: 360px; max-width: 92vw;
+  background: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: 0 18px 40px rgba(15, 23, 42, .35);
+  border: 2px solid #bfdbfe; display: flex; flex-direction: column; gap: 9px;
+  font-size: 14px; color: #1e293b;
+}
+.sound-pop.hidden { display: none; }
+.sp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sp-head b { font-size: 17px; font-weight: 900; }
+.sp-row { display: flex; align-items: center; gap: 8px; }
+.sp-toggle {
+  flex: none; min-width: 112px; padding: 7px 9px; border-radius: 10px; border: 2px solid #bfdbfe;
+  background: #eff6ff; color: #1d4ed8; font-weight: 900; font-size: 13px; cursor: pointer; font-family: inherit;
+}
+.sp-toggle.off { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+.sp-range { flex: 1; min-width: 0; accent-color: #2563eb; height: 22px; }
+.sp-val { flex: none; width: 44px; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 13px; }
+.sp-status { font-size: 12px; font-weight: 700; color: #475569; background: #f8fafc; border-radius: 10px; padding: 6px 8px; line-height: 1.35; word-break: keep-all; }
+.sp-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.sp-note { font-size: 11px; color: #64748b; font-weight: 700; }
+.pill-btn.accent { background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; border-color: transparent; font-weight: 900; }
+
+/* ================= 5. 미니게임 ← 나가기 (TV + 폰) ================= */
+.tv-mini-exit {
+  position: absolute; top: 68px; right: 16px; left: auto; z-index: 70;
+  padding: 10px 18px; border-radius: 999px; border: none; cursor: pointer; font-family: inherit;
+  font-size: clamp(14px, 1.25vw, 24px); font-weight: 900; color: #fff;
+  background: linear-gradient(135deg, #475569, #1e293b); box-shadow: 0 4px 0 rgba(15, 23, 42, .55), 0 6px 14px rgba(15, 23, 42, .3);
+}
+.tv-mini-exit:active { transform: translateY(2px); }
+.tv-mini-exit.hidden { display: none; }
+.mini-exit-fab {
+  /* 3색 ▲ 패드의 아래 가운데 빈 공간에 떠 있는 작은 나가기 버튼 (헤더·버튼을 가리지 않는다) */
+  position: fixed; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 95;
+  padding: 8px 14px; border-radius: 999px; border: none; font-family: inherit;
+  font-size: 13px; font-weight: 900; color: #fff; background: rgba(15, 23, 42, .82);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .35); cursor: pointer; white-space: nowrap;
+}
+.mini-exit-fab.hidden { display: none; }
+
+/* ================= 6. TV: 드라마·영화 초성 포스터 카드 ================= */
+.q-figure.poster-figure { padding: 6px 8px; }
+.poster-card { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.poster-frame {
+  position: relative; height: 26vh; min-height: 150px; max-height: 300px; aspect-ratio: 2 / 3;
+  border-radius: 1vw; overflow: hidden; background: #0f172a;
+  box-shadow: 0 1vw 2vw rgba(15, 23, 42, .35), 0 0 0 .25vw rgba(255, 255, 255, .85);
+  display: flex; align-items: center; justify-content: center;
+}
+.poster-frame .poster-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.poster-frame.poster-fail { background: linear-gradient(135deg, #4c1d95, #1e3a8a); }
+.poster-frame.poster-fail::after {
+  content: "🎬 " attr(data-title) "\A포스터를 불러오지 못했어요 · 초성과 제목으로 맞혀 보세요!";
+  white-space: pre-wrap; text-align: center; padding: 10px; font-size: clamp(13px, 1.3vw, 24px); font-weight: 900;
+  color: #fff; line-height: 1.4; word-break: keep-all;
+}
+.poster-cap { font-size: clamp(12px, 1.05vw, 20px); font-weight: 800; color: #475569; text-align: center; word-break: keep-all; }
+/* 포스터가 있을 때 정답 공개 화면에서는 작게 */
+.scene-reveal .poster-frame { height: 18vh; min-height: 110px; }
+
+/* ================= 7. TV: 콤보 배지 · 불꽃 이펙트 ================= */
+.ac-combo {
+  font-style: normal; font-size: clamp(11px, .95vw, 19px); font-weight: 900; color: #fff;
+  background: linear-gradient(135deg, #f97316, #ef4444); border-radius: 999px; padding: .08vw .5vw;
+  margin-left: .25vw; box-shadow: 0 0 .8vw rgba(249, 115, 22, .7); white-space: nowrap;
+  animation: comboPop .35s cubic-bezier(.2, 1.7, .4, 1);
+}
+.ac-combo.c3 { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+.ac-combo.c4 { background: linear-gradient(135deg, #a855f7, #ef4444); }
+.ac-row.combo { box-shadow: 0 0 0 .2vw #fb923c, 0 0 1.2vw rgba(251, 146, 60, .6) !important; }
+@keyframes comboPop { 0% { transform: scale(.4); } 100% { transform: scale(1); } }
+.fx-piece {
+  position: absolute; bottom: -10%; z-index: 60; pointer-events: none;
+  animation: fxRise 1.8s ease-out forwards; filter: drop-shadow(0 0 6px rgba(251, 146, 60, .8));
+}
+@keyframes fxRise {
+  0% { transform: translateY(0) scale(.7) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-115vh) scale(1.3) rotate(28deg); opacity: 0; }
+}
+#fxLayer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 60; }
+
+/* ================= 8. TV: 블럭 빼내기 (TV 주시용 큰 블록) ================= */
+.tv-block { display: flex; gap: 1.6vw; width: 100%; align-items: stretch; justify-content: center; padding: 0 .6vw; box-sizing: border-box; }
+.tv-block-main { flex: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7vw; }
+.tb-title { font-size: clamp(18px, 2vw, 38px); font-weight: 900; color: #1e293b; }
+.tb-title b { color: #dc2626; }
+.tb-now {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 1.2vw;
+  width: 78%; padding: 1vw 1.4vw; border-radius: 2vw; background: rgba(255, 255, 255, .9);
+  box-shadow: 0 .6vw 0 rgba(15, 23, 42, .16), inset 0 0 0 .25vw #e2e8f0;
+}
+.tb-now img { height: 16vh; width: auto; max-width: 40%; object-fit: contain; }
+.tb-now b { font-size: clamp(40px, 5.6vw, 112px); font-weight: 900; line-height: 1; }
+.tb-now.tb-0 b { color: #dc2626; } .tb-now.tb-1 b { color: #16a34a; } .tb-now.tb-2 b { color: #2563eb; }
+.tb-now.tb-0 { box-shadow: 0 .6vw 0 #fca5a5, inset 0 0 0 .3vw #ef4444; }
+.tb-now.tb-1 { box-shadow: 0 .6vw 0 #86efac, inset 0 0 0 .3vw #22c55e; }
+.tb-now.tb-2 { box-shadow: 0 .6vw 0 #93c5fd, inset 0 0 0 .3vw #3b82f6; }
+.tb-now.pop { animation: tbPop .22s cubic-bezier(.2, 1.8, .4, 1); }
+@keyframes tbPop { 0% { transform: scale(.88); } 100% { transform: scale(1); } }
+.tb-prog { width: 78%; height: 1.4vw; min-height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.tb-prog i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #facc15, #ef4444); border-radius: 999px; }
+.tb-next { display: flex; gap: .5vw; align-items: center; justify-content: center; height: 6.4vh; }
+.tb-nx { display: flex; align-items: center; justify-content: center; width: 5vh; height: 5vh; border-radius: .8vw; background: #fff; box-shadow: 0 .25vw 0 rgba(15, 23, 42, .14); }
+.tb-nx img { height: 70%; width: auto; object-fit: contain; }
+.tb-nx.tb-0 { box-shadow: 0 .25vw 0 #ef4444; } .tb-nx.tb-1 { box-shadow: 0 .25vw 0 #22c55e; } .tb-nx.tb-2 { box-shadow: 0 .25vw 0 #3b82f6; }
+.tb-side { flex: 1; display: flex; flex-direction: column; gap: .6vw; justify-content: center; }
+.tb-rule { font-size: clamp(13px, 1.15vw, 22px); font-weight: 800; color: #334155; line-height: 1.35; background: rgba(255, 255, 255, .85); border-radius: 1vw; padding: .5vw .8vw; }
+.tb-rule b { color: #dc2626; }
+
+/* ================= 9. 폰: TV 주시 최소 컨트롤러 (3색 패드 · 4지 A~D · 상태) ================= */
+.ctl-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; min-height: 0; }
+.ctl-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; padding: 0 4px; }
+.ctl-score { font-size: 44px; font-weight: 900; line-height: 1; color: #ffe066; text-shadow: 0 3px 0 #b45309; font-variant-numeric: tabular-nums; }
+.ctl-score small { font-size: 18px; margin-left: 3px; font-weight: 800; }
+.ctl-head span { font-size: 15px; font-weight: 900; color: #e9d5ff; }
+.tvhint {
+  width: 100%; flex: none; text-align: center; font-size: 14px; font-weight: 800; color: #fff;
+  background: rgba(255, 255, 255, .14); border-radius: 12px; padding: 8px 10px; line-height: 1.3; word-break: keep-all;
+}
+.tvhint b { color: #ffe066; }
+.ctl-wrap .ctl-pad { flex: 1 1 auto; height: auto; min-height: 250px; max-height: 50vh; max-width: 380px; width: 100%; margin: 2px auto 0; }
+.ctl-wrap .ctl-slot { width: 33.333%; }
+.ctl-wrap .ctl-slot-top { left: 33.333%; top: 0; transform: none; }
+.ctl-wrap .ctl-slot-bl { left: 0; bottom: 0; }
+.ctl-wrap .ctl-slot-br { right: 0; bottom: 0; }
+.ctl-wrap .ctl-btn { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+.ctl-wrap .ctl-btn .ctl-label { font-size: 22px; }
+.ctl-wait { min-height: 40vh; }
+.dc-fb { flex: none; height: 26px; font-size: 18px; font-weight: 900; color: #ffe066; opacity: 0; transition: opacity .12s; }
+.dc-fb.show { opacity: 1; }
+.dc-fb.good { color: #86efac; }
+.dc-fb.bad { color: #fca5a5; }
+/* 4지 선택 패드 A~D */
+.c4-pad { flex: 1 1 auto; width: 100%; min-height: 220px; max-height: 50vh; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; padding: 4px; box-sizing: border-box; }
+.c4-btn {
+  border: none; border-radius: 20px; color: #fff; cursor: pointer; font-family: inherit;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, .32); touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform .05s, filter .08s;
+}
+.c4-btn b { font-size: 56px; font-weight: 900; line-height: 1; text-shadow: 0 3px 4px rgba(0, 0, 0, .35); }
+.c4-btn:active, .c4-btn.pressed { transform: translateY(5px); filter: brightness(1.2); box-shadow: 0 2px 0 rgba(0, 0, 0, .32); }
+.c4-btn.c4-0 { background: #e11d48; } .c4-btn.c4-1 { background: #2563eb; } .c4-btn.c4-2 { background: #f59e0b; color: #2b1a00; } .c4-btn.c4-3 { background: #15803d; }
+.c4-btn.ok { outline: 5px solid #fff; outline-offset: -5px; }
+.c4-btn.dim { opacity: .3; }
+/* 햄버거 쌓기 슬롯 */
+.bu-slots { flex: none; display: flex; gap: 6px; justify-content: center; width: 100%; }
+.bu-slot { flex: 1; height: 46px; border-radius: 12px; background: rgba(255, 255, 255, .16); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: #e9d5ff; border: 2px dashed rgba(255, 255, 255, .3); }
+.bu-slot.cur { border-color: #ffe066; color: #ffe066; }
+.bu-slot.ok { border-style: solid; border-color: transparent; color: #fff; font-size: 13px; }
+.bu-slot.ok.bu-0 { background: #ef4444; } .bu-slot.ok.bu-1 { background: #22c55e; } .bu-slot.ok.bu-2 { background: #3b82f6; }
+.bu-slot.bad { border-color: #fca5a5; color: #fca5a5; }
+.bu-fb { flex: none; min-height: 24px; font-size: 16px; font-weight: 900; color: #ffe066; }
+.bu-fb.good { color: #86efac; } .bu-fb.bad { color: #fca5a5; }
+/* 무궁화 탈출 진행 바 */
+.mg-bar { flex: none; width: 100%; height: 16px; border-radius: 999px; background: rgba(255, 255, 255, .18); overflow: hidden; }
+.mg-bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #a3e635); border-radius: 999px; transition: width .08s linear; }
+.mg-status { font-size: 15px; font-weight: 900; color: #e9d5ff; }
+.mg-status.caught { color: #fca5a5; }
+/* 샤프심 아이콘 등 잔여 */
+.ms-pencil { font-size: 40px; line-height: 1; }
+.ms-pencil.jab { animation: msJab .12s; }
+@keyframes msJab { 50% { transform: translateY(8px) rotate(-6deg); } }
+
+/* ================= 10. 미니게임 천국 아이콘 넘침 정리 (신호등 등) ================= */
+.arc-card-img { overflow: hidden; }
+.arc-card-img img { max-height: 84%; max-width: 80%; }
+.arc-card { overflow: hidden; }
+.arcp-img { overflow: hidden; }
+.arcp-img img { max-height: 92%; max-width: 92%; }
+.arc-card-icon, .arcp-card .arc-card-icon { line-height: 1; overflow: hidden; }
+.pill-btn, .mode-btn, .hp-mode-btn, .big-btn { font-family: inherit; }
+
+/* ================= 11. TV: 미니게임 천국 카드 뱃지(++100) 방지 ================= */
+.arc-card-bonus { max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ================= 12. 정답 공개: 콤보 강조 (폰) ================= */
+.r-hero.combo { background: linear-gradient(135deg, #fff7ed, #ffedd5); box-shadow: 0 0 0 4px #fdba74, 0 8px 22px rgba(249, 115, 22, .4); }
+
+/* ================= 13. TV 정답 공개: 포스터 카드 ================= */
+.r-poster-box { display: flex; justify-content: center; margin: .2vw 0; }
+.r-poster-box.hidden { display: none; }
+.r-poster-box .poster-frame { height: 16vh; min-height: 100px; max-height: 190px; }
+.r-poster-box .poster-cap { display: none; }
