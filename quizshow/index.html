@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>우리집 퀴즈쇼 v5.1</title>
-  <meta name="description" content="거실 TV와 스마트폰만 있으면 바로 즐기는 가족용 퀴즈쇼 v5.1. 18분야 1841문제(분야별 100문제·포켓몬 141종) · 보기 셔플 · 단답형 20초 · 미니게임 6종(🥤 야바위 컵 · 🐹 두더지 · ⏱ 7.00초 스톱 · 🎨 다른 그림 찾기 · ⚡ 신호등 반응속도 · 🎵 순서 기억 사이먼) · 8칸 하극상 룰렛 · BGM 5트랙 · 정답 공개 때 참가자 선택·맞힌 순서 공개 · ⚡ 스피드 OX 20 · ✏️ 내 문제 · 사진 가짜 찾기 · 크레스티드 게코·동짓날 신규 분야">
-  <meta name="theme-color" content="#fff7e6">
-  <meta property="og:title" content="우리집 퀴즈쇼">
-  <meta property="og:description" content="TV는 사회자, 폰은 버저! 18분야 1841문제 · 미니게임 6종(야바위 컵·두더지·스톱·다른 그림·신호등·사이먼) · 8칸 하극상 룰렛 · 참가자 선택 공개 · ⚡ 스피드 OX 20이 있는 가족 퀴즈쇼 v5.1">
+  <title>신영네 파티 v5.2</title>
+  <meta name="description" content="마리오 파티 아니고 신영네 파티! 거실 TV와 스마트폰만 있으면 바로 즐기는 가족 파티 게임 v5.2. 위인·인물 맞추기·가짜를 찾아라 포함 19분야 2015문제 · 미니게임 16종(🎮 미니게임 천국) · 5트랙 BGM · MC 멘트·가족 목소리 녹음 · 3색 ▲ 오락실 컨트롤러">
+  <meta name="theme-color" content="#1a0f3d">
+  <meta property="og:title" content="신영네 파티">
+  <meta property="og:description" content="TV는 사회자, 폰은 오락실 ▲ 3색 리모컨! 가족 파티 게임 v5.2 — 미니게임 천국 16종 · 위인·인물 맞추기 · 가짜를 찾아라 · 5트랙 BGM">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/tv52.css">
   <script>
-    // QR(?room=XXXXXX)로 들어오면 바로 폰 버저 참가 화면으로
+    // QR(?room=XXXXXX)로 들어오면 바로 폰 리모컨 참가 화면으로
     (function () {
       var p = new URLSearchParams(location.search);
       var room = (p.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
@@ -21,12 +22,22 @@
     })();
   </script>
 </head>
-<body class="landing-body">
+<body class="landing-body landing52">
 <main class="landing">
-  <div class="landing-hero">
-    <div class="hero-emoji" aria-hidden="true">🎉📺📱</div>
-    <h1 class="landing-title">우리집 <span>퀴즈쇼</span> <em class="v3-tag">v5.1</em></h1>
-    <p class="landing-sub">거실 TV는 사회자, 가족 폰은 버저!<br>5라운드 보드 · 아이템 5종 · <b>18분야 1841문제</b>(분야별 100문제 · 포켓몬 141종 · 크레스티드 게코 · 동짓날)<br>맞춘 순서 차등 점수(100/80/60/50) · 매번 보기 셔플 · 단답형 20초 · ⚡ 스피드 OX 20<br><b>🎮 미니게임 6종 로테이션</b> · 🥤 야바위 컵(3~4개) · 🐹 두더지(일반+10·횡금+20·폭탄−10) · ⏱ 7.00초 스톱 · 🎨 다른 그림 찾기 · ⚡ 신호등 반응속도 · 🎵 순서 기억 사이먼 · 🎰 8칸 하극상 룰렛<br>정답 공개 때 참가자별 선택·맞힌 순서 공개 · BGM 5트랙 · 사진 가짜 찾기(O/X) · ✏️ 내 문제<br>별도 가입·설치 없이 바로 시작해요.</p>
+  <div class="landing-hero l52-hero">
+    <div class="l52-keyart" role="img" aria-label="신영네 파티 게임쇼 무대">
+      <img class="l52-keyart-img" src="assets/v52/keyart_banner.jpg" alt="">
+      <div class="l52-title-wrap">
+        <span class="l52-crown" aria-hidden="true">🎉</span>
+        <h1 class="l52-title">신영네 <span>파티</span></h1>
+        <em class="l52-ver">v5.2</em>
+        <p class="l52-tag">마리오 파티 아니고 <b>신영네 파티</b>다!</p>
+      </div>
+    </div>
+    <p class="landing-sub l52-sub">거실 TV는 사회자, 가족 폰은 <b>오락실 ▲ 3색 리모컨</b>!<br>
+      <b>19분야 2,015문제</b> (위인 50:50 · 인물 맞추기 · 가짜를 찾아라 · 역사 204) · 5라운드 보드 · 아이템 5종<br>
+      <b>🎮 미니게임 천국 16종</b> — 주사위 놀이 · 블럭 빼내기 · 햄버거 쌓기 · 무궁화 탈출 · 대폭발 31 · 샤프심 연타 · 초고속 줌아웃 · 텔레파시 눈금 · 금기어 힌트 · 1초 소리 퀴즈 + 야바위 컵 · 두더지 · 7.00초 스톱 · 틀린그림찾기 60초 · 신호등 · 사이먼<br>
+      <b>BGM 5트랙 · MC 멘트 + 가족 목소리 녹음 · 풍부한 효과음</b> · 정답 공개 때 참가자 선택·맞힌 순서 · ⚡ 스피드 OX 20 · ✏️ 내 문제</p>
   </div>
 
   <div class="landing-actions">
@@ -38,7 +49,7 @@
 
     <button class="landing-btn guest" id="joinToggle" type="button" aria-expanded="false" aria-controls="codePanel">
       <span class="lb-ic" aria-hidden="true">📱</span>
-      <span class="lb-txt"><b>폰 버저로 참가</b><small>TV에 뜬 6자리 코드를 입력해요</small></span>
+      <span class="lb-txt"><b>폰 리모컨으로 참가</b><small>TV에 뜬 6자리 코드를 입력해요</small></span>
       <span class="lb-arrow" aria-hidden="true">▼</span>
     </button>
 
@@ -58,12 +69,12 @@
     <ol>
       <li><b>TV</b>(노트북·태블릿도 OK)에서 ‘TV 화면으로 시작’을 눌러 방을 만들어요.</li>
       <li>TV에 뜬 <b>QR 코드</b>를 폰 카메라로 찍거나, 6자리 방 코드를 입력해요.</li>
-      <li>닉네임·<b>포켓몬 아바타(24종)</b>를 고르고 입장 → TV 또는 <b>첫 입장한 방장 폰</b>에서 규칙을 정하고 <b>게임 시작</b>!</li>
+      <li>닉네임·<b>포켓몬 아바타(24종)</b>를 고르고 입장 → TV 또는 <b>첫 입장한 방장 폰</b>에서 규칙을 정하고 <b>게임 시작</b>! 퀴즈 없이 미니게임만 즐기려면 <b>🎮 미니게임 천국</b>!</li>
     </ol>
-    <p class="howto-note">⏱ 문제당 <b>10초</b>(단답형 20초 · 막판 5초 똑! 딱!) · 보기는 <b>매번 셔플</b> · 정답은 <b>고정 점수</b>(기본 100 · 찬스 ×2 200 · 파이널 ×3 300, ×2 점수권은 정확히 2배) · 아이템 5종(<b>얼리기·안개·×2 점수권·50:50·셔플 폭탄</b>)은 아이템전 라운드(R2·R4)에서 각 1회! R1~R3 뒤 <b>미니게임 6종 로테이션</b>(🥤 야바위 컵 +100 · 🐹 두더지 +150/+100/+50 · ⏱ 7.00초 스톱 · 🎨 다른 그림 찾기 · ⚡ 신호등 반응속도 · 🎵 순서 기억 사이먼 · 대기실에서 선택·랜덤 출격 체험 가능) · R4 뒤 <b>하극상 룰렛 8칸</b>(±150) · 정답 공개 때 각자 무엇을 골랐는지·맞힌 순서(🥇1등…)를 보여 주고, 라운드마다 꼴찌가 20초 안에 다음 분야를 고르며, 우승자는 <b>🏆 명예의 전당</b>에 남아요.</p>
+    <p class="howto-note">⏱ 문제당 <b>10초</b>(단답형 20초) · 보기는 <b>매번 셔플</b> · 최근 출제 문제 <b>중복 차단</b> · 맞춘 순서 차등 점수(100/80/60/50, 찬스 ×2 · 파이널 ×3) · 아이템 5종 · 미니게임은 <b>TV ‘폰 화면을 보세요!’ + 폰 3-2-1 유예</b> 뒤 시작 · 폰 조작 게임은 <b>▲ 3색 오락실 버튼</b>(🟢 위 · 🔴 아래왼쪽 · 🔵 아래오른쪽) · 우승자는 <b>🏆 명예의 전당</b>에 남아요.</p>
   </section>
 
-  <footer class="landing-foot">가족용 · 별도 가입 없음 · TV와 폰은 WSS 중계로 연결돼요(같은 Wi-Fi가 아니어도 OK)</footer>
+  <footer class="landing-foot">가족용 비공개 · 별도 가입 없음 · TV와 폰은 WSS 중계로 연결돼요(같은 Wi-Fi가 아니어도 OK)</footer>
 </main>
 
 <script src="js/shared.js"></script>

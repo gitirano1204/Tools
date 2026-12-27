@@ -12,7 +12,8 @@
       board: $('#screen-board'), question: $('#screen-question'), reveal: $('#screen-reveal'),
       stop: $('#screen-stop'), roulette: $('#screen-roulette'), final: $('#screen-final'),
       cup: $('#screen-cup'), mole: $('#screen-mole'), addq: $('#screen-addq'),
-      odd: $('#screen-odd'), traffic: $('#screen-traffic'), simon: $('#screen-simon')
+      odd: $('#screen-odd'), traffic: $('#screen-traffic'), simon: $('#screen-simon'),
+      m52: $('#screen-m52'), arc: $('#screen-arc')
     },
     joinDemoNote: $('#joinDemoNote'), joinCodeRow: $('#joinCodeRow'), joinCode: $('#joinCode'),
     nick: $('#nickInput'), avatarGrid: $('#avatarGrid'), joinBtn: $('#joinBtn'), joinMsg: $('#joinMsg'),
@@ -126,7 +127,7 @@
   // v4: TV 상태 동기화 (stateSeq·phase·qKey)
   var curState = { seq: 0, phase: '', qKey: '' };
   var lastSyncReq = 0;
-  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1, cupStart: 1, cupPick: 1, cupResult: 1, moleStart: 1, moleResult: 1, oddStart: 1, oddResult: 1, trafficStart: 1, trafficResult: 1, simonStart: 1, simonLevel: 1, simonInput: 1, simonResult: 1 };
+  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1, cupStart: 1, cupPick: 1, cupResult: 1, moleStart: 1, moleResult: 1, oddStart: 1, oddResult: 1, trafficStart: 1, trafficResult: 1, simonStart: 1, simonLevel: 1, simonInput: 1, simonResult: 1, m52Start: 1, m52Result: 1, c31State: 1, wlRound: 1, wlClue: 1, wlResult: 1, joRound: 1, joHints: 1, joResult: 1, snGrace: 1, snRound: 1, snReveal: 1, arcade: 1 };
 
   // v4: 내 문제 추가 화면 (QR addq=1 모드 또는 방장 폰 패널)
   var ADDQ_MODE = params.get('addq') === '1';
@@ -647,6 +648,7 @@
     hideDisconnect();
     if (msg.t === 'hb') { onHb(msg); return; }
     if (STATE_TYPES[msg.t]) noteState(msg);
+    if (window.QS && QS.Player52 && QS.Player52.intercept && QS.Player52.intercept(msg)) return;
     if (typeof msg.hostPid === 'string' || msg.hostPid === null) hostPid = msg.hostPid;
     switch (msg.t) {
       case 'lobby':
@@ -888,7 +890,7 @@
       });
     }
     var n = cfg.cats ? cfg.cats.length : (cfgInfo.categories || []).length;
-    if (m === 'board') el.hpDesc.textContent = '5라운드 보드 15문제 · 맞춘 순서 100/80/60/50점 · R1~R3 뒤 미니게임 6종 로테이션 · R4 뒤 하극상 룰렛';
+    if (m === 'board') el.hpDesc.textContent = '5라운드 보드 15문제 · R1~R4 끝 🎰 미니게임 룰렛(16종 랜덤!) · R4 뒤 하극상 룰렛';
     // v5.1: 방장 폰 미니게임 선택 칩
     if (el.hpMiniRow) {
       var curMini = cfg.miniPick || null;
@@ -899,10 +901,9 @@
       el.hpMiniRow.innerHTML = mh;
       if (el.hpMiniTest) el.hpMiniTest.textContent = curMini ? ('🎲 ' + QS.miniInfo(curMini).icon + ' ' + QS.miniInfo(curMini).name + ' 출격 (대기실 체험)') : '🎲 미니게임 랜덤 출격 (대기실 체험)';
     }
-    else if (m === 'classic') el.hpDesc.textContent = '클래식 ' + (cfg.count || 10) + '문제 · 맞춘 순서 100/80/60/50점, 중간 ×2, 마지막 ×3 · 아이템 5종';
+    if (m === 'classic') el.hpDesc.textContent = '클래식 ' + (cfg.count || 10) + '문제 · 맞춘 순서 100/80/60/50점, 중간 ×2, 마지막 ×3 · 아이템 5종';
     else if (m === 'speedox') el.hpDesc.textContent = '⚡ 스피드 OX 20 · 5초 광속 O/X 20문제 · 맞춘 순서 100/80/60/50점 · 아이템 없음';
-    else if (cfg.customStyle === 'classic') el.hpDesc.textContent = '커스텀 클래식 ' + (cfg.customCount || 10) + '문제 · 고른 ' + n + '분야에서 출제 · 맞춘 순서 차등 점수';
-    else el.hpDesc.textContent = '커스텀 보드 15문제 · 고른 ' + n + '분야에서 R1~R5 출제 · 맞춘 순서 차등 점수';
+    else if (m === 'custom') { if (cfg.customStyle === 'classic') el.hpDesc.textContent = '커스텀 클래식 ' + (cfg.customCount || 10) + '문제 · 고른 ' + n + '분야에서 출제 · 맞춘 순서 차등 점수'; else el.hpDesc.textContent = '커스텀 보드 15문제 · 고른 ' + n + '분야에서 R1~R5 출제 · 맞춘 순서 차등 점수'; }
     var active = activePlayers().length;
     el.hostStartBtn.disabled = active < 1;
     // v4: TV 현재 상태(BGM/효과음/랭킹/내 문제 수) 회신 요청
@@ -1928,27 +1929,55 @@
     showScreen('mole');
     stopMoleLocal();
     moleScoreVals = p.scores || QS.MOLE_SCORES || { normal: 10, golden: 20, bomb: -10 };
-    moleRunning = true;
-    moleScore = 0; moleCombo = 0;
+    var graceEnd = p.startAt || (Date.now() + (p.graceMs || 0));
     var ms = p.ms || QS.MOLE_MS;
-    moleEndAt = performance.now() + ms;
+    moleEndAt = graceEnd + ms;
     var token = ++moleRunToken;
     buildMoleGrid();
-    if (el.moleBoard) el.moleBoard.classList.remove('hidden');
+    if (el.moleBoard) el.moleBoard.classList.add('hidden');
     el.moleScore.textContent = '0';
-    el.moleTime.textContent = String(Math.ceil(ms / 1000));
     el.molePhoneResult.classList.add('hidden');
     el.molePhoneResult.innerHTML = '';
-    el.molePhoneNote.textContent = '두더지·황금 두더지·폭탄! 올라오면 바로 터치! (폭탄은 −10)';
+    el.molePhoneNote.textContent = '📱 곧 시작! 3-2-1 카운트다운 뒤 두더지를 잡아요!';
     moleComboShow(0);
-    spawnMoles(token);
-    moleTickTimer = setInterval(function () {
-      if (!moleRunning || token !== moleRunToken) return;
-      var rem = Math.max(0, moleEndAt - performance.now());
-      el.moleTime.textContent = String(Math.ceil(rem / 1000));
-      if (rem <= 0) finishMoleLocal(token);
-    }, 100);
-    sfx('start');
+    var gScreen = document.getElementById('moleGrace');
+    if (!gScreen) {
+      gScreen = document.createElement('div');
+      gScreen.id = 'moleGrace'; gScreen.className = 'mole-grace';
+      el.moleBoard.parentNode.insertBefore(gScreen, el.moleBoard);
+    }
+    gScreen.classList.remove('hidden');
+    var waitToken = token;
+    var gTick = function () {
+      if (!moleRunning || waitToken !== moleRunToken) return;
+      var rem = graceEnd - Date.now();
+      if (rem <= 0) {
+        clearInterval(gInt);
+        gScreen.classList.add('hidden');
+        if (el.moleBoard) el.moleBoard.classList.remove('hidden');
+        el.molePhoneNote.textContent = '두더지·황금 두더지·폭탄! 올라오면 바로 터치! (폭탄은 −10)';
+        moleRunning = true;
+        spawnMoles(waitToken);
+        moleTickTimer = setInterval(function () {
+          if (!moleRunning || waitToken !== moleRunToken) return;
+          var r2 = Math.max(0, moleEndAt - performance.now());
+          el.moleTime.textContent = String(Math.ceil(r2 / 1000));
+          if (r2 <= 0) finishMoleLocal(waitToken);
+        }, 100);
+        sfx('go');
+        return;
+      }
+      var n = Math.max(1, Math.min(3, Math.ceil(rem / 1000)));
+      if (gScreen.getAttribute('data-n') !== String(n)) {
+        gScreen.setAttribute('data-n', String(n));
+        gScreen.innerHTML = '<div class="mg-num">' + n + '</div><div class="mg-txt">📱 폰 화면을 보세요!</div>';
+        sfx('countdown', { n: n });
+        QS.vib(40);
+      }
+    };
+    var gInt = setInterval(gTick, 60);
+    moleRunning = false;   // 유예 중에는 터치 무시
+    gTick();
   }
   function showMoleResult(d) {
     if (phase !== 'mole') showScreen('mole');
@@ -2832,6 +2861,16 @@
       if (g === addqNet.gen && !addqNet.open) { addqNet.idx++; addqConnect(); }
     }, 6000);
   }
+
+  // v5.2: Player52가 쓰는 훅
+  QS.PlayerHooks = {
+    send: guestSend, sendHostCtl: sendHostCtl,
+    me: function () { return me; }, hostPid: function () { return hostPid; },
+    phase: function () { return phase; }, toast: toast, sfx: sfx, showScreen: showScreen,
+    players: function () { return players; }, clearTimers: clearTimers, clearEffects: clearEffects, hideSheet: hideSheet
+  };
+  var __hpb = document.getElementById('hpArcadeBtn');
+  if (__hpb) __hpb.addEventListener('click', function () { sendHostCtl({ action: 'arcade' }); });
 
   init();
 })();

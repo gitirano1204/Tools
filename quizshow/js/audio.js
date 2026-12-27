@@ -14,15 +14,32 @@
 
   var AC = window.AudioContext || window.webkitAudioContext || null;
 
-  // MP3 트랙 매핑 (테마별). 'tense'는 problem 트랙을 템포·덕킹으로 재생
+  // v5.2: 상황별 5트랙 BGM (45~50초 MP3 · 트랙 전환 페이드)
   var TRACKS = {
-    lobby: 'assets/audio/bgm_lobby.mp3',
-    board: 'assets/audio/bgm_lobby.mp3',
-    question: 'assets/audio/bgm_question.mp3',
-    tense: 'assets/audio/bgm_question.mp3',
-    result: 'assets/audio/bgm_lobby.mp3'
+    lobby: 'assets/audio/v52/bgm_lobby.mp3',
+    board: 'assets/audio/v52/bgm_lobby.mp3',
+    quiz: 'assets/audio/v52/bgm_quiz.mp3',
+    question: 'assets/audio/v52/bgm_quiz.mp3',
+    tense: 'assets/audio/v52/bgm_final.mp3',
+    mini: 'assets/audio/v52/bgm_mini.mp3',
+    speed: 'assets/audio/v52/bgm_mini.mp3',
+    final: 'assets/audio/v52/bgm_final.mp3',
+    result: 'assets/audio/v52/bgm_result.mp3'
   };
   var BASE_VOL = 0.72;
+  var MC_FILES = {
+    start: 'assets/audio/v52/mc_start.mp3',
+    lookphone: 'assets/audio/v52/mc_lookphone.mp3',
+    count321: 'assets/audio/v52/mc_count321.mp3',
+    correct: 'assets/audio/v52/mc_correct.mp3',
+    wrong: 'assets/audio/v52/mc_wrong.mp3',
+    comeback: 'assets/audio/v52/mc_comeback.mp3',
+    win: 'assets/audio/v52/mc_win.mp3'
+  };
+  var MC_LABELS = {
+    start: '게임 시작!', lookphone: '폰 화면을 보세요!', count321: '셋, 둘, 하나!',
+    correct: '정답입니다!', wrong: '땡! 아쉽습니다!', comeback: '역전 기회!', win: '우승 축하합니다!'
+  };
 
   var A = {
     supported: !!AC,
@@ -37,6 +54,12 @@
     bgmName: null,       // 원하는 BGM 이름(꺼져 있어도 기억)
     playing: null,       // 실제 재생 중인 이름
     mode: 'off',         // 'mp3' | 'synth' | 'off'
+    vol: 1.0,            // v5.2: BGM 볼륨(0~1)
+    fadeTimer: 0,
+    voiceOn: true,       // v5.2: MC 멘트(기본 MP3 + 가족 녹음) ON/OFF
+    vel: null,           // MC 멘트 재생용 <audio>
+    voiceCustom: {},     // key -> blob
+    voiceLoading: false,
     el: null,            // <audio> 엘리먼트
     elSrc: '',
     mp3Bad: {},
@@ -395,6 +418,142 @@
       var n = Math.min(8, (opt && opt.n) || 0);
       var f = 660 * Math.pow(1.09, n);
       tone({ f: f, to: f * 1.3, t: t, dur: 0.07, type: 'triangle', vol: 0.2 });
+    },
+    // ---------------- v5.2: 파티 사운드 대개편 ----------------
+    // 카운트다운 '삐-' (3·2·1)
+    countdown: function (opt) {
+      var t = nowSec();
+      var n = (opt && opt.n) || 3;
+      var f = n <= 1 ? 990 : 660;
+      tone({ f: f, t: t, dur: 0.16, type: 'square', vol: 0.24 });
+      tone({ f: f * 2, t: t, dur: 0.1, type: 'sine', vol: 0.1 });
+    },
+    // 출발 '뿌-!' (GO)
+    go: function () {
+      var t = nowSec();
+      tone({ f: 880, to: 1760, t: t, dur: 0.3, type: 'square', vol: 0.26 });
+      tone({ f: 1320, t: t, dur: 0.25, type: 'triangle', vol: 0.14 });
+      noise({ t: t, dur: 0.25, freq: 6000, to: 9000, vol: 0.06, filter: 'highpass' });
+    },
+    // 콤보 상승음 (연속 정답)
+    comboUp: function (opt) {
+      var t = nowSec();
+      var n = Math.min(10, (opt && opt.n) || 1);
+      var base = 72 + Math.min(12, n * 2);
+      tone({ m: base, t: t, dur: 0.09, type: 'triangle', vol: 0.22 });
+      tone({ m: base + 4, t: t + 0.07, dur: 0.12, type: 'sine', vol: 0.2 });
+      tone({ m: base + 7, t: t + 0.14, dur: 0.2, type: 'triangle', vol: 0.18 });
+    },
+    // 버튼 타격음 (오락실 버튼 '튼!')
+    hit: function (opt) {
+      var t = nowSec();
+      var f = (opt && opt.f) || 520;
+      tone({ f: f, to: f * 0.45, t: t, dur: 0.07, type: 'square', vol: 0.2 });
+      noise({ t: t, dur: 0.04, freq: 3000, vol: 0.06, filter: 'bandpass', Q: 1.2 });
+    },
+    // 짧은 팡파레 (정답·1등)
+    fanfare: function () {
+      var t = nowSec();
+      [72, 76, 79, 84].forEach(function (m, i) { tone({ m: m, t: t + i * 0.075, dur: 0.14, type: 'triangle', vol: 0.24 }); });
+      [76, 79, 84, 88].forEach(function (m) { tone({ m: m, t: t + 0.32, dur: 0.5, type: 'triangle', vol: 0.13 }); });
+      noise({ t: t + 0.3, dur: 0.5, freq: 7000, vol: 0.05, filter: 'highpass' });
+      kick(t + 0.32, 0.22);
+    },
+    // 환호·박수 (노이즈 버스트 여러 겹)
+    applause: function () {
+      var t = nowSec();
+      for (var i = 0; i < 9; i++) {
+        noise({ t: t + i * 0.055 + Math.random() * 0.02, dur: 0.12, freq: 1400 + Math.random() * 1600, vol: 0.09, filter: 'bandpass', Q: 0.7 });
+      }
+      noise({ t: t, dur: 0.9, freq: 2600, vol: 0.05, filter: 'bandpass', Q: 0.5 });
+    },
+    // 폭발 '펑!' (31 게임)
+    explosion: function () {
+      var t = nowSec();
+      noise({ t: t, dur: 0.7, freq: 1200, to: 60, vol: 0.42, filter: 'lowpass' });
+      tone({ f: 160, to: 32, t: t, dur: 0.7, type: 'sawtooth', vol: 0.3 });
+      kick(t, 0.35); kick(t + 0.06, 0.25);
+    },
+    // 띠용 오답 응징음
+    buzz: function () {
+      var t = nowSec();
+      tone({ f: 150, to: 80, t: t, dur: 0.42, type: 'sawtooth', vol: 0.2 });
+      tone({ f: 110, to: 70, t: t + 0.08, dur: 0.3, type: 'square', vol: 0.1 });
+    },
+    coin: function () {
+      var t = nowSec();
+      tone({ m: 88, t: t, dur: 0.08, type: 'square', vol: 0.2 });
+      tone({ m: 95, t: t + 0.08, dur: 0.28, type: 'square', vol: 0.18 });
+    },
+    whoosh: function () {
+      var t = nowSec();
+      noise({ t: t, dur: 0.22, freq: 400, to: 4200, vol: 0.1, filter: 'bandpass', Q: 0.8 });
+    },
+    pop: function () {
+      var t = nowSec();
+      tone({ f: 760, to: 300, t: t, dur: 0.08, type: 'sine', vol: 0.22 });
+    },
+    // ---- 1초 소리 퀴즈 전용 효과음 (sound1s) ----
+    sound_phone: function () {
+      var t = nowSec();
+      for (var i = 0; i < 2; i++) {
+        var s = t + i * 0.5;
+        for (var k = 0; k < 10; k++) tone({ f: (k % 2 ? 1180 : 1040), t: s + k * 0.035, dur: 0.03, type: 'square', vol: 0.2 });
+      }
+    },
+    sound_siren: function () {
+      var t = nowSec();
+      for (var i = 0; i < 4; i++) tone({ f: i % 2 ? 640 : 980, to: i % 2 ? 980 : 640, t: t + i * 0.22, dur: 0.22, type: 'sawtooth', vol: 0.2 });
+    },
+    sound_horn: function () {
+      var t = nowSec();
+      tone({ f: 392, t: t, dur: 0.55, type: 'square', vol: 0.22 });
+      tone({ f: 494, t: t, dur: 0.55, type: 'sawtooth', vol: 0.14 });
+    },
+    sound_heartbeat: function () {
+      var t = nowSec();
+      tone({ f: 80, to: 45, t: t, dur: 0.16, type: 'sine', vol: 0.5 });
+      tone({ f: 70, to: 40, t: t + 0.2, dur: 0.16, type: 'sine', vol: 0.36 });
+      tone({ f: 80, to: 45, t: t + 0.62, dur: 0.16, type: 'sine', vol: 0.46 });
+      tone({ f: 70, to: 40, t: t + 0.82, dur: 0.16, type: 'sine', vol: 0.32 });
+    },
+    sound_thunder: function () {
+      var t = nowSec();
+      noise({ t: t, dur: 0.9, freq: 600, to: 70, vol: 0.4, filter: 'lowpass' });
+      tone({ f: 70, to: 30, t: t, dur: 0.8, type: 'sawtooth', vol: 0.22 });
+    },
+    sound_rain: function () {
+      var t = nowSec();
+      noise({ t: t, dur: 1.0, freq: 4200, vol: 0.2, filter: 'bandpass', Q: 0.5 });
+      noise({ t: t, dur: 1.0, freq: 1800, vol: 0.12, filter: 'lowpass' });
+    },
+    sound_bell: function () {
+      var t = nowSec();
+      for (var i = 0; i < 3; i++) { tone({ f: 1046, t: t + i * 0.32, dur: 0.5, type: 'sine', vol: 0.26 }); tone({ f: 1568, t: t + i * 0.32, dur: 0.3, type: 'triangle', vol: 0.1 }); }
+    },
+    sound_alarm: function () {
+      var t = nowSec();
+      for (var i = 0; i < 8; i++) tone({ f: 880, t: t + i * 0.12, dur: 0.06, type: 'square', vol: 0.18 });
+    },
+    sound_robot: function () {
+      var t = nowSec();
+      for (var i = 0; i < 6; i++) tone({ f: 220 + (i % 3) * 340, to: 180 + (i % 3) * 420, t: t + i * 0.13, dur: 0.11, type: 'sawtooth', vol: 0.18 });
+    },
+    sound_beep: function () {
+      var t = nowSec();
+      tone({ f: 1800, t: t, dur: 0.14, type: 'square', vol: 0.2 });
+      tone({ f: 1800, t: t + 0.28, dur: 0.14, type: 'square', vol: 0.2 });
+      tone({ f: 2400, t: t + 0.56, dur: 0.3, type: 'square', vol: 0.16 });
+    },
+    sound_drop: function () {
+      var t = nowSec();
+      for (var i = 0; i < 3; i++) tone({ f: 1200 - i * 200, to: 2400, t: t + i * 0.26, dur: 0.14, type: 'sine', vol: 0.28 });
+    },
+    sound_firework: function () {
+      var t = nowSec();
+      tone({ f: 1200, to: 200, t: t, dur: 0.2, type: 'sine', vol: 0.16 });
+      noise({ t: t + 0.12, dur: 0.75, freq: 2000, to: 200, vol: 0.32, filter: 'lowpass' });
+      for (var i = 0; i < 5; i++) noise({ t: t + 0.3 + i * 0.09, dur: 0.05, freq: 5000, vol: 0.1, filter: 'highpass' });
     }
   };
   // v5.1: 사이먼 4음계 도움 함수 (midi → 주파수, 살짝 긴 여운)
@@ -584,18 +743,48 @@
 
   function applyBgmLevel() {
     var duck = A.ducked ? 0.35 : 1;   // v4.1: 텐션은 볼륨 덕킹(0.35)만 — playbackRate 변경 없음
+    var lvl = Math.max(0, Math.min(1, BASE_VOL * (A.vol == null ? 1 : A.vol) * duck));
     if (A.mode === 'mp3' && A.el) {
-      try { A.el.volume = Math.max(0, Math.min(1, BASE_VOL * duck)); } catch (e) {}
+      try { if (!A._fading) A.el.volume = lvl; } catch (e) {}
       // v4.1: A.el.playbackRate 는 건드리지 않는다 (1.0 고정 — Tizen 멈춤·무음 방지)
     }
-    if (A.bgmBus) A.bgmBus.gain.value = 0.7 * duck;
+    if (A.bgmBus) A.bgmBus.gain.value = 0.7 * duck * (A.vol == null ? 1 : A.vol);
   }
+  A.setVolume = function (v) {
+    v = Number(v);
+    if (!isFinite(v)) v = 1;
+    A.vol = Math.max(0, Math.min(1, v));
+    applyBgmLevel();
+    return A.vol;
+  };
 
   function startMp3(name, src) {
     var el = ensureAudioEl();
     if (!el) return false;
     if (A.mp3Bad[src]) return false;
     if (A.schedTimer) { clearInterval(A.schedTimer); A.schedTimer = 0; }
+    // v5.2: 트랙이 바뀌면 짧게 페이드아웃 → 새 트랙 페이드인 (크로스페이드)
+    if (A.elSrc && A.elSrc !== src && el && !el.paused && !A.mp3Bad[A.elSrc]) {
+      if (A.fadeTimer) { clearInterval(A.fadeTimer); A.fadeTimer = 0; }
+      var fromVol = el.volume, step = 0, steps = 5;
+      A._fading = true;
+      A.fadeTimer = setInterval(function () {
+        step++;
+        try { el.volume = Math.max(0, fromVol * (1 - step / steps)); } catch (e) {}
+        if (step >= steps) {
+          clearInterval(A.fadeTimer); A.fadeTimer = 0; A._fading = false;
+          startMp3Now(name, src);
+        }
+      }, 32);
+      return true;
+    }
+    startMp3Now(name, src);
+    return true;
+  }
+
+  function startMp3Now(name, src) {
+    var el = ensureAudioEl();
+    if (!el) return;
     A.mode = 'mp3';
     A.playing = name;
     if (A.elSrc !== src) {
@@ -604,17 +793,21 @@
     } else {
       try { el.currentTime = 0; } catch (e2) {}
     }
-    applyBgmLevel();
+    var target = Math.max(0, Math.min(1, BASE_VOL * (A.vol == null ? 1 : A.vol) * (A.ducked ? 0.35 : 1)));
+    try { el.volume = 0; } catch (e3) {}
+    A._fading = true;
+    var s = 0, st = 5;
+    var iv = setInterval(function () {
+      s++;
+      try { el.volume = target * (s / st); } catch (e4) {}
+      if (s >= st) { clearInterval(iv); A._fading = false; applyBgmLevel(); }
+    }, 34);
     try {
       var pr = el.play();
       if (pr && pr.catch) {
-        pr.catch(function () {
-          // 자동재생 차단(첫 제스처 전) → unlock 때 다시 시도, 실패 시 신스
-          if (A.unlocked && A.mode === 'mp3' && A.playing === name) { /* unlock 이벤트 때 재시도 */ }
-        });
+        pr.catch(function () { /* 자동재생 차단 → unlock 때 재시도 */ });
       }
-    } catch (e3) {}
-    return true;
+    } catch (e5) {}
   }
 
   function startBgm(name) {
@@ -720,6 +913,91 @@
     };
   };
 
+  // ---------- v5.2: MC 멘트(기본 MP3 + 가족 목소리 녹음 IndexedDB 덮어쓰기) ----------
+  var VDB = 'qs-voice-db-v1';
+  function idbOpen(cb) {
+    if (!window.indexedDB) { cb(null); return; }
+    var req;
+    try { req = indexedDB.open(VDB, 1); } catch (e) { cb(null); return; }
+    req.onupgradeneeded = function (ev) {
+      var db = ev.target.result;
+      if (!db.objectStoreNames.contains('voices')) db.createObjectStore('voices');
+    };
+    req.onsuccess = function () { cb(req.result); };
+    req.onerror = function () { cb(null); };
+  }
+  function voiceLoadAll(cb) {
+    if (A.voiceLoading) { if (cb) cb(); return; }
+    A.voiceLoading = true;
+    idbOpen(function (db) {
+      if (!db) { A.voiceLoading = false; if (cb) cb(); return; }
+      try {
+        var tx = db.transaction('voices', 'readonly');
+        var st = tx.objectStore('voices');
+        var keysReq = st.getAllKeys();
+        var valsReq = st.getAll();
+        tx.oncomplete = function () {
+          var ks = keysReq.result || [], vs = valsReq.result || [];
+          A.voiceCustom = {};
+          for (var i = 0; i < ks.length; i++) if (vs[i]) A.voiceCustom[ks[i]] = vs[i];
+          A.voiceLoading = false;
+          if (cb) cb();
+        };
+        tx.onerror = function () { A.voiceLoading = false; if (cb) cb(); };
+      } catch (e) { A.voiceLoading = false; if (cb) cb(); }
+    });
+  }
+  function voicePut(key, blob, cb) {
+    idbOpen(function (db) {
+      if (!db) { if (cb) cb(false); return; }
+      try {
+        var tx = db.transaction('voices', 'readwrite');
+        tx.objectStore('voices').put(blob, key);
+        tx.oncomplete = function () { A.voiceCustom[key] = blob; if (cb) cb(true); };
+        tx.onerror = function () { if (cb) cb(false); };
+      } catch (e) { if (cb) cb(false); }
+    });
+  }
+  function voiceRemove(key, cb) {
+    idbOpen(function (db) {
+      if (!db) { if (cb) cb(false); return; }
+      try {
+        var tx = db.transaction('voices', 'readwrite');
+        tx.objectStore('voices').delete(key);
+        tx.oncomplete = function () { delete A.voiceCustom[key]; if (cb) cb(true); };
+        tx.onerror = function () { if (cb) cb(false); };
+      } catch (e) { if (cb) cb(false); }
+    });
+  }
+  A.voiceKeys = function () { return Object.keys(MC_FILES); };
+  A.voiceLabel = function (k) { return MC_LABELS[k] || k; };
+  A.voiceHas = function (k) { return !!A.voiceCustom[k]; };
+  A.voiceLoad = voiceLoadAll;
+  A.voiceSet = voicePut;
+  A.voiceClear = voiceRemove;
+  A.setVoiceOn = function (on) { A.voiceOn = !!on; if (!A.voiceOn && A.vel) { try { A.vel.pause(); } catch (e) {} } };
+  A.stopVoice = function () { if (A.vel) { try { A.vel.pause(); A.vel.currentTime = 0; } catch (e) {} } };
+  // MC 멘트 재생: 가족 녹음 → 기본 MP3 순. 재생을 시작했으면 true, 실패(파일 없음 등)면 false → TTS 폴백
+  A.voice = function (key, opt) {
+    if (!A.voiceOn) return false;
+    if (!MC_FILES[key]) return false;
+    var src, revoke = false;
+    if (A.voiceCustom[key]) {
+      try { src = URL.createObjectURL(A.voiceCustom[key]); revoke = true; } catch (e) { src = null; }
+    }
+    if (!src) src = MC_FILES[key];
+    try {
+      if (!A.vel) { A.vel = new Audio(); A.vel.preload = 'auto'; }
+      A.vel.onended = function () { if (revoke) { try { URL.revokeObjectURL(src); } catch (e) {} } };
+      A.vel.src = src;
+      A.vel.volume = Math.min(1, (opt && opt.vol) || 0.95);
+      var pr = A.vel.play();
+      if (pr && pr.catch) pr.catch(function () { if (revoke) { try { URL.revokeObjectURL(src); } catch (e) {} } });
+      return true;
+    } catch (e2) { return false; }
+  };
+
   bindUnlock();
   QS.Audio = A;
+  try { voiceLoadAll(); } catch (e) {}
 })();
