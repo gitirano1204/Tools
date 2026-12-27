@@ -6,17 +6,17 @@
       "title": "기생충",
       "kind": "영화",
       "year": 2019,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/parasite.jpg",
+      "alt": "기생충 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_02": {
       "title": "오징어 게임",
       "kind": "드라마",
       "year": 2021,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/squid_game.png",
+      "alt": "오징어 게임 로고",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_03": {
       "title": "시그널",
@@ -38,9 +38,9 @@
       "title": "미생",
       "kind": "드라마",
       "year": 2014,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/misaeng.jpg",
+      "alt": "미생 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_06": {
       "title": "태양의 후예",
@@ -54,81 +54,81 @@
       "title": "슬기로운 의사생활",
       "kind": "드라마",
       "year": 2020,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/hospital_playlist.jpg",
+      "alt": "슬기로운 의사생활 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_08": {
       "title": "이태원 클라쓰",
       "kind": "드라마",
       "year": 2020,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/itaewon_class.jpg",
+      "alt": "이태원 클라쓰 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_09": {
       "title": "범죄도시",
       "kind": "영화",
       "year": 2017,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/criminal_city.jpg",
+      "alt": "범죄도시 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_10": {
       "title": "극한직업",
       "kind": "영화",
       "year": 2019,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/extreme_job.jpg",
+      "alt": "극한직업 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_11": {
       "title": "명량",
       "kind": "영화",
       "year": 2014,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/myeongryang.jpg",
+      "alt": "명량 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_12": {
       "title": "신과함께",
       "kind": "영화",
       "year": 2017,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/along_with_the_gods.jpg",
+      "alt": "신과함께 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_13": {
       "title": "부산행",
       "kind": "영화",
       "year": 2016,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/train_to_busan.jpg",
+      "alt": "부산행 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_14": {
       "title": "베테랑",
       "kind": "영화",
       "year": 2015,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/veteran.jpg",
+      "alt": "베테랑 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_15": {
       "title": "암살",
       "kind": "영화",
       "year": 2015,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/assassination.jpg",
+      "alt": "암살 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_16": {
       "title": "타이타닉",
       "kind": "영화",
       "year": 1997,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/titanic.jpg",
+      "alt": "타이타닉 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_17": {
       "title": "해리 포터",
@@ -142,9 +142,9 @@
       "title": "어벤져스",
       "kind": "영화",
       "year": 2012,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/avengers.jpg",
+      "alt": "어벤져스 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_19": {
       "title": "겨울왕국",
@@ -158,17 +158,17 @@
       "title": "토이스토리",
       "kind": "영화",
       "year": 1995,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/toy_story.jpg",
+      "alt": "토이스토리 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_21": {
       "title": "알라딘",
       "kind": "영화",
       "year": 1992,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/aladdin.jpg",
+      "alt": "알라딘 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_22": {
       "title": "라이온 킹",
@@ -182,49 +182,49 @@
       "title": "쥬라기 공원",
       "kind": "영화",
       "year": 1993,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/jurassic_park.jpg",
+      "alt": "쥬라기 공원 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_24": {
       "title": "인터스텔라",
       "kind": "영화",
       "year": 2014,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/interstellar.jpg",
+      "alt": "인터스텔라 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_25": {
       "title": "인셉션",
       "kind": "영화",
       "year": 2010,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/inception.jpg",
+      "alt": "인셉션 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_26": {
       "title": "쇼생크 탈출",
       "kind": "영화",
       "year": 1994,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/shawshank.jpg",
+      "alt": "쇼생크 탈출 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_27": {
       "title": "포레스트 검프",
       "kind": "영화",
       "year": 1994,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/forrest_gump.jpg",
+      "alt": "포레스트 검프 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_28": {
       "title": "스타워즈",
       "kind": "영화",
       "year": 1977,
-      "src": "",
-      "alt": "",
-      "source": ""
+      "src": "assets/posters/star_wars.jpg",
+      "alt": "스타워즈 포스터",
+      "source": "en.wikipedia.org (제트 #825 직링크 · 가족 비공개용 로컬 저장)"
     },
     "cs_29": {
       "title": "스파이더맨",
