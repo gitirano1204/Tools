@@ -29,9 +29,11 @@
   text-shadow: 0 2px 3px rgba(0,0,0,.55), 0 0 8px rgba(0,0,0,.35); pointer-events: none;
   margin-top: 8px;
 }
-.ctl-green { background-color: var(--ctl-g); box-shadow: 0 8px 0 #12803c, 0 12px 22px rgba(0,0,0,.3), 0 0 26px rgba(34,197,94,.65), inset 0 -4px 10px rgba(0,0,0,.28); }
-.ctl-red { background-color: var(--ctl-r); box-shadow: 0 8px 0 #991b1b, 0 12px 22px rgba(0,0,0,.3), 0 0 26px rgba(239,68,68,.65), inset 0 -4px 10px rgba(0,0,0,.28); }
-.ctl-blue { background-color: var(--ctl-b); box-shadow: 0 8px 0 #1e40af, 0 12px 22px rgba(0,0,0,.3), 0 0 26px rgba(59,130,246,.65), inset 0 -4px 10px rgba(0,0,0,.28); }
+/* v5.3.1: 게임52.js가 붙이는 클래스는 ctl-g / ctl-r / ctl-b — 기존 ctl-green/red/blue와 함께 선택자에 넣어
+   이미지 로드 전·실패 시에도 색 폴백(#888 회색 방지)과 색별 발광 섀도가 적용되게 한다 */
+.ctl-green, .ctl-g { background-color: var(--ctl-g); box-shadow: 0 8px 0 #12803c, 0 12px 22px rgba(0,0,0,.3), 0 0 26px rgba(34,197,94,.65), inset 0 -4px 10px rgba(0,0,0,.28); }
+.ctl-red, .ctl-r { background-color: var(--ctl-r); box-shadow: 0 8px 0 #991b1b, 0 12px 22px rgba(0,0,0,.3), 0 0 26px rgba(239,68,68,.65), inset 0 -4px 10px rgba(0,0,0,.28); }
+.ctl-blue, .ctl-b { background-color: var(--ctl-b); box-shadow: 0 8px 0 #1e40af, 0 12px 22px rgba(0,0,0,.3), 0 0 26px rgba(59,130,246,.65), inset 0 -4px 10px rgba(0,0,0,.28); }
 .ctl-btn.pressed { transform: translateY(7px) scale(.955); filter: brightness(1.22) saturate(1.2); box-shadow: 0 1px 0 rgba(0,0,0,.35), 0 4px 10px rgba(0,0,0,.3), 0 0 34px rgba(255,255,255,.5); }
 .ctl-btn:active { transform: translateY(7px) scale(.955); }
 .ctl-ripple { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: rgba(255,255,255,.75); pointer-events: none; animation: ctlRip .38s ease-out forwards; z-index: 3; }

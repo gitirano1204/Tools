@@ -1,10 +1,19 @@
-# 🎉 신영네 파티 v5.3 (마리오 파티 아니고 신영네 파티다!)
+# 🎉 신영네 파티 v5.3.1 (마리오 파티 아니고 신영네 파티다!)
 
 거실 TV(노트북·태블릿 OK)는 **사회자 겸 무대**, 가족 폰은 **오락실 ▲ 3색 리모컨**으로 쓰는 가족용 파티 게임입니다.
 별도 가입·설치·API 키 없이 브라우저만으로 동작하며, TV와 폰은 **WSS 중계(공개 MQTT 브로커 pub/sub)** 로 연결됩니다. 가족 전용 비공개용.
 
 - 주소: https://gitirano1204.github.io/Tools/quizshow/
 - 데모(혼자 연습): https://gitirano1204.github.io/Tools/quizshow/host.html?demo=1
+
+---
+
+## v5.3.1 핫픽스 (v5.3 눈 검수 후속)
+- **3색 ▲ 버튼 크기 재확인·보강**: 폰 컨트롤러(`.ctl-wrap .ctl-pad`)의 3색 버튼은 390×844에서 **122×122px**, 폴드 접힘 344×882에서 107×107px, 폴드 펼침 768×720에서 127×127px, 360×640에서 112×112px로 모두 100px 이상. v5.3 최종 커밋(`fc6bc2b`)의 코드·CSS가 이미 반영된 상태이며, v5.3 초기 캡처(`screenshots/quizshow-v53/09`, `75`)는 수정 전 옛 파일이었다.
+- **버튼 색 폴백 클래스 교정**: `game52.js`가 붙이는 `ctl-g / ctl-r / ctl-b` 가 CSS(`.ctl-green/red/blue`만 정의)와 어긋나 이미지 로드 전·실패 시 회색(#888)으로 보이던 문제 — `phone52.css` 선택자에 `ctl-g/ctl-r/ctl-b`를 함께 추가해 초록·빨강·파랑 배경과 발광 섀도가 항상 적용됨.
+- **가로(낮은 화면) 나가기 버튼 겹침 방지**: `@media (orientation: landscape) and (max-height: 480px)`에서 `↩ 미니게임 천국 나가기` FAB을 오른쪽 아래로 이동해 빨강/파랑 버튼과 겹치지 않게 함(세로 화면은 하단 가운데 유지 — 타이머와 겹침 없음).
+- **두더지 타이머 전수 점검**: 두더지(`moleEndAt`·`graceEnd`·`moleTickTimer`)는 `Date.now()` 기준으로 통일 확인(유예 카운트다운 → `10 → 9 → … → 0`초, 실측 10→9). 다른 미니게임(`player52.js` `now()=Date.now()` + `sentAt/startAt` 로컬 정렬, `player.js`의 `performance.now()` 짝은 모두 같은 시계끼리 사용)도 혼용 없음.
+- UI 버전 표기 `v5.3.1`.
 
 ---
 
