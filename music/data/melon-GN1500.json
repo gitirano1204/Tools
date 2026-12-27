@@ -4,9 +4,9 @@
  "chartId": "GN1500",
  "code": "GN1500",
  "date": "2026-12-26",
- "updatedAt": "2026-12-27T18:17:59+09:00",
+ "updatedAt": "2026-12-28T06:13:14+09:00",
  "count": 100,
- "matched": 99,
+ "matched": 100,
  "songs": [
   {
    "rank": 1,
@@ -549,10 +549,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/159/48/943/15948943_20261222112258_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "604409158",
    "genre": "OST",
-   "videoId": "",
-   "ytTitle": "",
-   "ytChannel": "",
-   "ytSeconds": 0
+   "videoId": "MnuRqoSeEOg",
+   "ytTitle": "민희 - 눈물이 나 | 천천히 강렬하게 OST 가사 뮤직비디오 (김설현)",
+   "ytChannel": "울컥극장",
+   "ytSeconds": 244
   },
   {
    "rank": 43,

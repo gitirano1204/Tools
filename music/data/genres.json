@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T18:17:59+09:00",
+ "updatedAt": "2026-12-28T06:13:14+09:00",
  "source": "멜론 멜론차트(전체) + 장르별 일간 차트 TOP100",
  "note": "전체는 멜론차트, 장르별은 멜론 일간 장르차트(classCd) 100곡입니다.",
  "genres": [
@@ -9,7 +9,7 @@
    "code": null,
    "file": "melon-top100.json",
    "count": 100,
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "matched": 100
   },
   {
@@ -100,7 +100,7 @@
    "file": "melon-GN1500.json",
    "count": 100,
    "date": "2026-12-26",
-   "matched": 99
+   "matched": 100
   }
  ]
 }

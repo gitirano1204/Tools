@@ -3,8 +3,8 @@
  "chart": "전체",
  "chartId": "ALL",
  "code": null,
- "date": "2026-12-27",
- "updatedAt": "2026-12-27T18:17:59+09:00",
+ "date": "2026-12-28",
+ "updatedAt": "2026-12-28T06:13:14+09:00",
  "count": 100,
  "matched": 100,
  "songs": [
@@ -75,19 +75,6 @@
   },
   {
    "rank": 6,
-   "title": "LOVE ATTACK",
-   "artist": "RESCENE (리센느)",
-   "album": "SCENEDROME",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "37928381",
-   "genre": "댄스",
-   "videoId": "9XttLI0oH0I",
-   "ytTitle": "RESCENE (리센느) ‘LOVE ATTACK’ Official MV",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 198
-  },
-  {
-   "rank": 7,
    "title": "생각을 멈추다 보면",
    "artist": "최유리",
    "album": "생각을 멈추다 보면",
@@ -98,6 +85,19 @@
    "ytTitle": "최유리 - 생각을 멈추다 보면 (Live)",
    "ytChannel": "최유리 Choi Yu Ree",
    "ytSeconds": 202
+  },
+  {
+   "rank": 7,
+   "title": "LOVE ATTACK",
+   "artist": "RESCENE (리센느)",
+   "album": "SCENEDROME",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "37928381",
+   "genre": "댄스",
+   "videoId": "9XttLI0oH0I",
+   "ytTitle": "RESCENE (리센느) ‘LOVE ATTACK’ Official MV",
+   "ytChannel": "RESCENE",
+   "ytSeconds": 198
   },
   {
    "rank": 8,
@@ -140,32 +140,6 @@
   },
   {
    "rank": 11,
-   "title": "백화요란 (Inside Out)",
-   "artist": "RESCENE (리센느)",
-   "album": "PULSE",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "603712835",
-   "genre": "댄스",
-   "videoId": "n-rmTxbsjq0",
-   "ytTitle": "RESCENE (리센느) - 백화요란 (Inside Out) l Show Champion l EP.618 l 261111",
-   "ytChannel": "ALL THE K-POP",
-   "ytSeconds": 235
-  },
-  {
-   "rank": 12,
-   "title": "Deja Vu",
-   "artist": "RESCENE (리센느)",
-   "album": "Dearest",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/75/116/11875116_20250701165641_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "39231685",
-   "genre": "댄스",
-   "videoId": "ZbO9PBdFRdc",
-   "ytTitle": "RESCENE (리센느) 'Deja Vu' Official MV",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 207
-  },
-  {
-   "rank": 13,
    "title": "갑자기",
    "artist": "아이오아이 (I.O.I)",
    "album": "I.O.I 3rd MINI ALBUM [I.O.I : LOOP]",
@@ -178,20 +152,20 @@
    "ytSeconds": 210
   },
   {
-   "rank": 14,
-   "title": "Pretty Girl",
+   "rank": 12,
+   "title": "백화요란 (Inside Out)",
    "artist": "RESCENE (리센느)",
-   "album": "Pretty Girl - Special Single",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/88/545/13788545_20260707111659_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "602450078",
+   "album": "PULSE",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "603712835",
    "genre": "댄스",
-   "videoId": "qZlu2j2SiBA",
-   "ytTitle": "RESCENE (리센느) 'Pretty Girl' Special Video",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 214
+   "videoId": "n-rmTxbsjq0",
+   "ytTitle": "RESCENE (리센느) - 백화요란 (Inside Out) l Show Champion l EP.618 l 261111",
+   "ytChannel": "ALL THE K-POP",
+   "ytSeconds": 235
   },
   {
-   "rank": 15,
+   "rank": 13,
    "title": "Drowning",
    "artist": "WOODZ",
    "album": "OO-LI",
@@ -204,7 +178,20 @@
    "ytSeconds": 247
   },
   {
-   "rank": 16,
+   "rank": 14,
+   "title": "Deja Vu",
+   "artist": "RESCENE (리센느)",
+   "album": "Dearest",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/75/116/11875116_20250701165641_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "39231685",
+   "genre": "댄스",
+   "videoId": "ZbO9PBdFRdc",
+   "ytTitle": "RESCENE (리센느) 'Deja Vu' Official MV",
+   "ytChannel": "RESCENE",
+   "ytSeconds": 207
+  },
+  {
+   "rank": 15,
    "title": "REDRED",
    "artist": "CORTIS (코르티스)",
    "album": "GREENGREEN",
@@ -217,7 +204,7 @@
    "ytSeconds": 209
   },
   {
-   "rank": 17,
+   "rank": 16,
    "title": "BAD",
    "artist": "ATEEZ(에이티즈)",
    "album": "GOLDEN HOUR : Part.5",
@@ -228,6 +215,19 @@
    "ytTitle": "ATEEZ(에이티즈) - 'BAD' Official MV",
    "ytChannel": "KQ ENTERTAINMENT 및 ATEEZ",
    "ytSeconds": 225
+  },
+  {
+   "rank": 17,
+   "title": "Pretty Girl",
+   "artist": "RESCENE (리센느)",
+   "album": "Pretty Girl - Special Single",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/88/545/13788545_20260707111659_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "602450078",
+   "genre": "댄스",
+   "videoId": "qZlu2j2SiBA",
+   "ytTitle": "RESCENE (리센느) 'Pretty Girl' Special Video",
+   "ytChannel": "RESCENE",
+   "ytSeconds": 214
   },
   {
    "rank": 18,
@@ -283,19 +283,6 @@
   },
   {
    "rank": 22,
-   "title": "눈이 오잖아(Feat.헤이즈)",
-   "artist": "이무진",
-   "album": "눈이 오잖아(Feat.헤이즈)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/01/677/10801677_20211202181813_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "34360855",
-   "genre": "발라드",
-   "videoId": "9MJsZUCfuwM",
-   "ytTitle": "이무진 _ 눈이 오잖아(Feat.헤이즈) | 스페셜클립 | Special Clip | When it snows | 라이브 | LIVE | 4K",
-   "ytChannel": "1theK Originals - 원더케이 오리지널",
-   "ytSeconds": 242
-  },
-  {
-   "rank": 23,
    "title": "It′s Me",
    "artist": "아일릿(ILLIT)",
    "album": "MAMIHLAPINATAPAI",
@@ -308,20 +295,20 @@
    "ytSeconds": 147
   },
   {
-   "rank": 24,
-   "title": "기립 (GiiiRIP)",
-   "artist": "BIGBANG (빅뱅)",
-   "album": "기립 (GiiiRIP)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/85/441/15185441_20261120095643_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "604028779",
-   "genre": "랩/힙합",
-   "videoId": "4EFxXjiWDOM",
-   "ytTitle": "BIGBANG - ‘기립 (GiiiRIP)’ FILM",
-   "ytChannel": "BIGBANG",
-   "ytSeconds": 164
+   "rank": 23,
+   "title": "눈이 오잖아(Feat.헤이즈)",
+   "artist": "이무진",
+   "album": "눈이 오잖아(Feat.헤이즈)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/01/677/10801677_20211202181813_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "34360855",
+   "genre": "발라드",
+   "videoId": "9MJsZUCfuwM",
+   "ytTitle": "이무진 _ 눈이 오잖아(Feat.헤이즈) | 스페셜클립 | Special Clip | When it snows | 라이브 | LIVE | 4K",
+   "ytChannel": "1theK Originals - 원더케이 오리지널",
+   "ytSeconds": 242
   },
   {
-   "rank": 25,
+   "rank": 24,
    "title": "너의 모든 순간",
    "artist": "성시경",
    "album": "별에서 온 그대 OST Part.7",
@@ -334,20 +321,20 @@
    "ytSeconds": 344
   },
   {
-   "rank": 26,
-   "title": "Good Goodbye",
-   "artist": "화사 (HWASA)",
-   "album": "Good Goodbye",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/60/000/12160000_20251014164646_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "600287375",
-   "genre": "발라드",
-   "videoId": "Qe8fa4b5xNU",
-   "ytTitle": "화사 (HWASA) - 'Good Goodbye' MV",
-   "ytChannel": "HWASA",
-   "ytSeconds": 226
+   "rank": 25,
+   "title": "기립 (GiiiRIP)",
+   "artist": "BIGBANG (빅뱅)",
+   "album": "기립 (GiiiRIP)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/85/441/15185441_20261120095643_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "604028779",
+   "genre": "랩/힙합",
+   "videoId": "4EFxXjiWDOM",
+   "ytTitle": "BIGBANG - ‘기립 (GiiiRIP)’ FILM",
+   "ytChannel": "BIGBANG",
+   "ytSeconds": 164
   },
   {
-   "rank": 27,
+   "rank": 26,
    "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
    "artist": "AKMU (악뮤)",
    "album": "항해",
@@ -358,6 +345,19 @@
    "ytTitle": "AKMU - '어떻게 이별까지 사랑하겠어, 널 사랑하는 거지(How can I love the heartbreak, you`re the one I love)' M/V",
    "ytChannel": "AKMU",
    "ytSeconds": 296
+  },
+  {
+   "rank": 27,
+   "title": "Good Goodbye",
+   "artist": "화사 (HWASA)",
+   "album": "Good Goodbye",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/60/000/12160000_20251014164646_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "600287375",
+   "genre": "발라드",
+   "videoId": "Qe8fa4b5xNU",
+   "ytTitle": "화사 (HWASA) - 'Good Goodbye' MV",
+   "ytChannel": "HWASA",
+   "ytSeconds": 226
   },
   {
    "rank": 28,
@@ -374,19 +374,6 @@
   },
   {
    "rank": 29,
-   "title": "All I Want for Christmas Is You",
-   "artist": "Mariah Carey",
-   "album": "Merry Christmas (Deluxe Anniversary Edition)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/000/00/829/829_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "14776",
-   "genre": "R&B/Soul",
-   "videoId": "yXQViqx6GMY",
-   "ytTitle": "Mariah Carey - All I Want For Christmas Is You (Official Video)",
-   "ytChannel": "Mariah Carey",
-   "ytSeconds": 235
-  },
-  {
-   "rank": 30,
    "title": "사랑하게 될 거야",
    "artist": "한로로",
    "album": "이상비행",
@@ -399,7 +386,7 @@
    "ytSeconds": 167
   },
   {
-   "rank": 31,
+   "rank": 30,
    "title": "내게 사랑이 뭐냐고 물어본다면",
    "artist": "로이킴",
    "album": "내게 사랑이 뭐냐고 물어본다면",
@@ -412,7 +399,7 @@
    "ytSeconds": 274
   },
   {
-   "rank": 32,
+   "rank": 31,
    "title": "캐치 캐치",
    "artist": "YENA (최예나)",
    "album": "LOVE CATCHER",
@@ -425,7 +412,7 @@
    "ytSeconds": 189
   },
   {
-   "rank": 33,
+   "rank": 32,
    "title": "기쁨, 슬픔, 아름다운 마음",
    "artist": "AKMU (악뮤)",
    "album": "개화",
@@ -436,6 +423,19 @@
    "ytTitle": "AKMU - '기쁨, 슬픔, 아름다운 마음 (Joy, Sorrow, A Beautiful Heart)' M/V",
    "ytChannel": "AKMU",
    "ytSeconds": 276
+  },
+  {
+   "rank": 33,
+   "title": "All I Want for Christmas Is You",
+   "artist": "Mariah Carey",
+   "album": "Merry Christmas (Deluxe Anniversary Edition)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/000/00/829/829_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "14776",
+   "genre": "R&B/Soul",
+   "videoId": "yXQViqx6GMY",
+   "ytTitle": "Mariah Carey - All I Want For Christmas Is You (Official Video)",
+   "ytChannel": "Mariah Carey",
+   "ytSeconds": 235
   },
   {
    "rank": 34,
@@ -452,58 +452,6 @@
   },
   {
    "rank": 35,
-   "title": "Must Have Love",
-   "artist": "SG 워너비, 브라운아이드걸스",
-   "album": "SG워너비 & 브라운아이드걸스 싱글",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/31/377/331377_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "1489805",
-   "genre": "R&B/Soul",
-   "videoId": "X_XAuG8d1_c",
-   "ytTitle": "Must Have Love (Must Have Love)",
-   "ytChannel": "SG Wannabe - Topic",
-   "ytSeconds": 260
-  },
-  {
-   "rank": 36,
-   "title": "사랑은 늘 도망가",
-   "artist": "임영웅",
-   "album": "신사와 아가씨 OST Part.2",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/35/654/10735654_20211008114339_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "34061322",
-   "genre": "발라드, 국내드라마",
-   "videoId": "LKQ-18LoFQk",
-   "ytTitle": "[M/V] 임영웅 - 사랑은 늘 도망가 :: 신사와 아가씨(Young Lady and Gentleman) OST Part.2",
-   "ytChannel": "모스트콘텐츠 MOSTCONTENTS",
-   "ytSeconds": 243
-  },
-  {
-   "rank": 37,
-   "title": "타임캡슐",
-   "artist": "다비치",
-   "album": "타임캡슐",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/63/032/12163032_20251015164500_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "600299706",
-   "genre": "발라드",
-   "videoId": "qE35JN1ogeI",
-   "ytTitle": "다비치 (DAVICHI) '타임캡슐' Official Music Video",
-   "ytChannel": "다비치 DAVICHI",
-   "ytSeconds": 263
-  },
-  {
-   "rank": 38,
-   "title": "RUDE!",
-   "artist": "Hearts2Hearts (하츠투하츠)",
-   "album": "RUDE!",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/69/629/12869629_20260219143819_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "601332163",
-   "genre": "댄스",
-   "videoId": "F7sGJVUrkjQ",
-   "ytTitle": "Hearts2Hearts 하츠투하츠 'RUDE!' MV",
-   "ytChannel": "SMTOWN 및 Hearts2Hearts",
-   "ytSeconds": 216
-  },
-  {
-   "rank": 39,
    "title": "0+0",
    "artist": "한로로",
    "album": "자몽살구클럽",
@@ -516,7 +464,33 @@
    "ytSeconds": 193
   },
   {
-   "rank": 40,
+   "rank": 36,
+   "title": "타임캡슐",
+   "artist": "다비치",
+   "album": "타임캡슐",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/63/032/12163032_20251015164500_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "600299706",
+   "genre": "발라드",
+   "videoId": "qE35JN1ogeI",
+   "ytTitle": "다비치 (DAVICHI) '타임캡슐' Official Music Video",
+   "ytChannel": "다비치 DAVICHI",
+   "ytSeconds": 263
+  },
+  {
+   "rank": 37,
+   "title": "RUDE!",
+   "artist": "Hearts2Hearts (하츠투하츠)",
+   "album": "RUDE!",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/69/629/12869629_20260219143819_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "601332163",
+   "genre": "댄스",
+   "videoId": "F7sGJVUrkjQ",
+   "ytTitle": "Hearts2Hearts 하츠투하츠 'RUDE!' MV",
+   "ytChannel": "SMTOWN 및 Hearts2Hearts",
+   "ytSeconds": 216
+  },
+  {
+   "rank": 38,
    "title": "Popcorn",
    "artist": "도경수(D.O.)",
    "album": "성장 - THE 3RD MINI ALBUM",
@@ -529,33 +503,7 @@
    "ytSeconds": 208
   },
   {
-   "rank": 41,
-   "title": "LEMONADE",
-   "artist": "aespa",
-   "album": "LEMONADE - The 2nd Album",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/84/085/13384085_20260528181046_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "602115220",
-   "genre": "일렉트로니카",
-   "videoId": "83C3TZ4Zm_o",
-   "ytTitle": "aespa 에스파 'LEMONADE' MV",
-   "ytChannel": "SMTOWN",
-   "ytSeconds": 192
-  },
-  {
-   "rank": 42,
-   "title": "Runaway",
-   "artist": "RESCENE (리센느)",
-   "album": "Runaway",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/12/413/13312413_20260406143448_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "601719493",
-   "genre": "댄스",
-   "videoId": "rsZwrTNklos",
-   "ytTitle": "RESCENE (리센느) 'Runaway' Official MV",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 196
-  },
-  {
-   "rank": 43,
+   "rank": 39,
    "title": "봄 내음보다 너를",
    "artist": "김나영",
    "album": "봄 내음보다 너를",
@@ -568,7 +516,20 @@
    "ytSeconds": 228
   },
   {
-   "rank": 44,
+   "rank": 40,
+   "title": "LEMONADE",
+   "artist": "aespa",
+   "album": "LEMONADE - The 2nd Album",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/84/085/13384085_20260528181046_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "602115220",
+   "genre": "일렉트로니카",
+   "videoId": "83C3TZ4Zm_o",
+   "ytTitle": "aespa 에스파 'LEMONADE' MV",
+   "ytChannel": "SMTOWN",
+   "ytSeconds": 192
+  },
+  {
+   "rank": 41,
    "title": "천상연",
    "artist": "이창섭",
    "album": "천상연 (웹툰 '선녀외전' X 이창섭 (LEE CHANGSUB))",
@@ -581,7 +542,20 @@
    "ytSeconds": 100
   },
   {
-   "rank": 45,
+   "rank": 42,
+   "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
+   "artist": "너드커넥션 (Nerd Connection)",
+   "album": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/05/759/11305759_20230814111006_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "36699489",
+   "genre": "발라드",
+   "videoId": "_mgJ8NjbtM8",
+   "ytTitle": "[Live] 그대만 있다면(여름날 우리 X 너드커넥션) - ZEROBASEONE 김태래, 이석훈 | 썰플리🗣️",
+   "ytChannel": "스튜디오 썰",
+   "ytSeconds": 241
+  },
+  {
+   "rank": 43,
    "title": "Blue Valentine",
    "artist": "NMIXX",
    "album": "Blue Valentine",
@@ -592,6 +566,32 @@
    "ytTitle": "NMIXX(엔믹스) “Blue Valentine” Performance Video",
    "ytChannel": "NMIXX",
    "ytSeconds": 192
+  },
+  {
+   "rank": 44,
+   "title": "Must Have Love",
+   "artist": "SG 워너비, 브라운아이드걸스",
+   "album": "SG워너비 & 브라운아이드걸스 싱글",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/31/377/331377_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "1489805",
+   "genre": "R&B/Soul",
+   "videoId": "X_XAuG8d1_c",
+   "ytTitle": "Must Have Love (Must Have Love)",
+   "ytChannel": "SG Wannabe - Topic",
+   "ytSeconds": 260
+  },
+  {
+   "rank": 45,
+   "title": "모든 날, 모든 순간 (Every day, Every Moment)",
+   "artist": "폴킴",
+   "album": "'키스 먼저 할까요?' OST Part.3",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/49/492/10149492_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30962526",
+   "genre": "발라드, 국내드라마",
+   "videoId": "__42NedgjrQ",
+   "ytTitle": "[MV] 폴 킴(Paul Kim) - 모든 날 모든 순간(Every Day, Every Moment)[UNOFFICIAL]",
+   "ytChannel": "달보드레 프로덕션",
+   "ytSeconds": 234
   },
   {
    "rank": 46,
@@ -608,45 +608,6 @@
   },
   {
    "rank": 47,
-   "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
-   "artist": "너드커넥션 (Nerd Connection)",
-   "album": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/05/759/11305759_20230814111006_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "36699489",
-   "genre": "발라드",
-   "videoId": "_mgJ8NjbtM8",
-   "ytTitle": "[Live] 그대만 있다면(여름날 우리 X 너드커넥션) - ZEROBASEONE 김태래, 이석훈 | 썰플리🗣️",
-   "ytChannel": "스튜디오 썰",
-   "ytSeconds": 241
-  },
-  {
-   "rank": 48,
-   "title": "모든 날, 모든 순간 (Every day, Every Moment)",
-   "artist": "폴킴",
-   "album": "'키스 먼저 할까요?' OST Part.3",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/49/492/10149492_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30962526",
-   "genre": "발라드, 국내드라마",
-   "videoId": "__42NedgjrQ",
-   "ytTitle": "[MV] 폴 킴(Paul Kim) - 모든 날 모든 순간(Every Day, Every Moment)[UNOFFICIAL]",
-   "ytChannel": "달보드레 프로덕션",
-   "ytSeconds": 234
-  },
-  {
-   "rank": 49,
-   "title": "크리스마스니까",
-   "artist": "성시경, 박효신, 이석훈, 서인국, VIXX (빅스)",
-   "album": "Jelly Christmas 2012 HEART PROJECT",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/68/409/2168409_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "3973781",
-   "genre": "발라드",
-   "videoId": "JkRKxxLiDNI",
-   "ytTitle": "성시경, 박효신, 이석훈, 서인국, 빅스 - 크리스마스니까 Music Video",
-   "ytChannel": "Jellyfishenter",
-   "ytSeconds": 229
-  },
-  {
-   "rank": 50,
    "title": "모르시나요(PROD.로코베리)",
    "artist": "조째즈",
    "album": "모르시나요",
@@ -659,7 +620,7 @@
    "ytSeconds": 307
   },
   {
-   "rank": 51,
+   "rank": 48,
    "title": "소문의 낙원",
    "artist": "AKMU (악뮤)",
    "album": "개화",
@@ -672,7 +633,7 @@
    "ytSeconds": 218
   },
   {
-   "rank": 52,
+   "rank": 49,
    "title": "그대 작은 나의 세상이 되어",
    "artist": "카더가든",
    "album": "부재",
@@ -685,7 +646,20 @@
    "ytSeconds": 207
   },
   {
-   "rank": 53,
+   "rank": 50,
+   "title": "Runaway",
+   "artist": "RESCENE (리센느)",
+   "album": "Runaway",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/12/413/13312413_20260406143448_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "601719493",
+   "genre": "댄스",
+   "videoId": "rsZwrTNklos",
+   "ytTitle": "RESCENE (리센느) 'Runaway' Official MV",
+   "ytChannel": "RESCENE",
+   "ytSeconds": 196
+  },
+  {
+   "rank": 51,
    "title": "멸종위기사랑",
    "artist": "이찬혁",
    "album": "EROS",
@@ -698,7 +672,7 @@
    "ytSeconds": 230
   },
   {
-   "rank": 54,
+   "rank": 52,
    "title": "주저하는 연인들을 위해",
    "artist": "잔나비",
    "album": "전설",
@@ -711,7 +685,20 @@
    "ytSeconds": 279
   },
   {
-   "rank": 55,
+   "rank": 53,
+   "title": "크리스마스니까",
+   "artist": "성시경, 박효신, 이석훈, 서인국, VIXX (빅스)",
+   "album": "Jelly Christmas 2012 HEART PROJECT",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/68/409/2168409_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "3973781",
+   "genre": "발라드",
+   "videoId": "JkRKxxLiDNI",
+   "ytTitle": "성시경, 박효신, 이석훈, 서인국, 빅스 - 크리스마스니까 Music Video",
+   "ytChannel": "Jellyfishenter",
+   "ytSeconds": 229
+  },
+  {
+   "rank": 54,
    "title": "소나기",
    "artist": "이클립스 (ECLIPSE)",
    "album": "선재 업고 튀어 OST Part 1",
@@ -722,6 +709,19 @@
    "ytTitle": "ECLIPSE (이클립스) - Sudden Shower (소나기) | Lovely Runner (선재업고 튀어) OST Part. 1 (ENG) MV",
    "ytChannel": "ClsQ",
    "ytSeconds": 234
+  },
+  {
+   "rank": 55,
+   "title": "사랑은 늘 도망가",
+   "artist": "임영웅",
+   "album": "신사와 아가씨 OST Part.2",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/35/654/10735654_20211008114339_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "34061322",
+   "genre": "발라드, 국내드라마",
+   "videoId": "LKQ-18LoFQk",
+   "ytTitle": "[M/V] 임영웅 - 사랑은 늘 도망가 :: 신사와 아가씨(Young Lady and Gentleman) OST Part.2",
+   "ytChannel": "모스트콘텐츠 MOSTCONTENTS",
+   "ytSeconds": 243
   },
   {
    "rank": 56,
@@ -738,58 +738,6 @@
   },
   {
    "rank": 57,
-   "title": "Pinball",
-   "artist": "RESCENE (리센느)",
-   "album": "SCENEDROME",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "37928383",
-   "genre": "댄스",
-   "videoId": "B8JJ8RNM-60",
-   "ytTitle": "RESCENE (리센느) ‘Pinball’ Official MV",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 198
-  },
-  {
-   "rank": 58,
-   "title": "BiiiG",
-   "artist": "BIGBANG (빅뱅)",
-   "album": "BiiiG",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/63/127/14463127_20260819092848_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "602839323",
-   "genre": "랩/힙합",
-   "videoId": "L8ZnXgbyUuc",
-   "ytTitle": "BIGBANG - ‘BiiiG’ M/V",
-   "ytChannel": "BIGBANG",
-   "ytSeconds": 184
-  },
-  {
-   "rank": 59,
-   "title": "이 밤을 빌려 말해요",
-   "artist": "PLAVE",
-   "album": "이 밤을 빌려 말해요 (오늘 밤, 세계에서 이 사랑이 사라진다 해도 X PLAVE)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/58/320/12458320_20251226151630_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "600791038",
-   "genre": "발라드",
-   "videoId": "tDd_C7rm-6E",
-   "ytTitle": "[선공개] PLAVE - 이 밤을 빌려 말해요 MV (영화 '오늘 밤, 세계에서 이 사랑이 사라진다 해도')",
-   "ytChannel": "TOON STUDIO",
-   "ytSeconds": 178
-  },
-  {
-   "rank": 60,
-   "title": "Seven (feat. Latto) - Clean Ver.",
-   "artist": "정국",
-   "album": "Seven (feat. Latto) - Clean Ver.",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/86/070/11286070_20230713181059_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "36617841",
-   "genre": "댄스",
-   "videoId": "Vs64cZbeY88",
-   "ytTitle": "Seven (feat. Latto) - Clean Ver.",
-   "ytChannel": "Jung Kook - Topic",
-   "ytSeconds": 185
-  },
-  {
-   "rank": 61,
    "title": "청춘만화",
    "artist": "이무진",
    "album": "만화 (滿花)",
@@ -802,7 +750,7 @@
    "ytSeconds": 279
   },
   {
-   "rank": 62,
+   "rank": 58,
    "title": "눈사람",
    "artist": "정승환",
    "album": "그리고 봄",
@@ -815,20 +763,7 @@
    "ytSeconds": 280
   },
   {
-   "rank": 63,
-   "title": "미리 메리 크리스마스 (Feat. 천둥 Of MBLAQ)",
-   "artist": "아이유",
-   "album": "Real",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/010/93/562/1093562_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "3053259",
-   "genre": "댄스",
-   "videoId": "isiS2tA76E0",
-   "ytTitle": "【日本語字幕】IU 아이유 'Merry Christmas ahead 미리 메리 크리스마스' (feat.Chundung of MBLAQ) FMV",
-   "ytChannel": "りん",
-   "ytSeconds": 274
-  },
-  {
-   "rank": 64,
+   "rank": 59,
    "title": "404 (New Era)",
    "artist": "KiiiKiii (키키)",
    "album": "Delulu Pack",
@@ -841,59 +776,7 @@
    "ytSeconds": 207
   },
   {
-   "rank": 65,
-   "title": "봄날",
-   "artist": "방탄소년단",
-   "album": "YOU NEVER WALK ALONE",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/37/969/10037969_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30244931",
-   "genre": "랩/힙합",
-   "videoId": "xEeFrLSkMm8",
-   "ytTitle": "BTS (방탄소년단) '봄날 (Spring Day)' Official MV",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 329
-  },
-  {
-   "rank": 66,
-   "title": "BANG BANG",
-   "artist": "IVE (아이브)",
-   "album": "REVIVE+",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/45/274/12845274_20260223113048_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "601237102",
-   "genre": "댄스",
-   "videoId": "uVpGElT--E8",
-   "ytTitle": "IVE 아이브 'BANG BANG' PERFORMANCE VIDEO",
-   "ytChannel": "IVE",
-   "ytSeconds": 180
-  },
-  {
-   "rank": 67,
-   "title": "나는 반딧불",
-   "artist": "황가람",
-   "album": "나는 반딧불",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/20/541/11620541_20241018183253_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "38123338",
-   "genre": "발라드",
-   "videoId": "MezvFK_r-MI",
-   "ytTitle": "나는 반딧불 - 황가람",
-   "ytChannel": "황가람과 동네청년",
-   "ytSeconds": 241
-  },
-  {
-   "rank": 68,
-   "title": "너에게 닿기를",
-   "artist": "10CM",
-   "album": "너에게 닿기를",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/30/411/11730411_20250306095101_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "38626852",
-   "genre": "록/메탈",
-   "videoId": "Ry1RrIVyl1M",
-   "ytTitle": "[MV] 10CM _ To Reach You(너에게 닿기를)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 159
-  },
-  {
-   "rank": 69,
+   "rank": 60,
    "title": "노스탈지아",
    "artist": "BIG Naughty (서동현)",
    "album": "노스탈지아",
@@ -906,7 +789,59 @@
    "ytSeconds": 379
   },
   {
-   "rank": 70,
+   "rank": 61,
+   "title": "나는 반딧불",
+   "artist": "황가람",
+   "album": "나는 반딧불",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/20/541/11620541_20241018183253_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "38123338",
+   "genre": "발라드",
+   "videoId": "MezvFK_r-MI",
+   "ytTitle": "나는 반딧불 - 황가람",
+   "ytChannel": "황가람과 동네청년",
+   "ytSeconds": 241
+  },
+  {
+   "rank": 62,
+   "title": "너에게 닿기를",
+   "artist": "10CM",
+   "album": "너에게 닿기를",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/30/411/11730411_20250306095101_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "38626852",
+   "genre": "록/메탈",
+   "videoId": "Ry1RrIVyl1M",
+   "ytTitle": "[MV] 10CM _ To Reach You(너에게 닿기를)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 159
+  },
+  {
+   "rank": 63,
+   "title": "BANG BANG",
+   "artist": "IVE (아이브)",
+   "album": "REVIVE+",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/45/274/12845274_20260223113048_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "601237102",
+   "genre": "댄스",
+   "videoId": "uVpGElT--E8",
+   "ytTitle": "IVE 아이브 'BANG BANG' PERFORMANCE VIDEO",
+   "ytChannel": "IVE",
+   "ytSeconds": 180
+  },
+  {
+   "rank": 64,
+   "title": "BiiiG",
+   "artist": "BIGBANG (빅뱅)",
+   "album": "BiiiG",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/63/127/14463127_20260819092848_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "602839323",
+   "genre": "랩/힙합",
+   "videoId": "L8ZnXgbyUuc",
+   "ytTitle": "BIGBANG - ‘BiiiG’ M/V",
+   "ytChannel": "BIGBANG",
+   "ytSeconds": 184
+  },
+  {
+   "rank": 65,
    "title": "한 페이지가 될 수 있게",
    "artist": "DAY6 (데이식스)",
    "album": "The Book of Us : Gravity",
@@ -919,46 +854,7 @@
    "ytSeconds": 217
   },
   {
-   "rank": 71,
-   "title": "Santa Tell Me",
-   "artist": "Ariana Grande",
-   "album": "Santa Tell Me",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/92/117/2292117_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "5475060",
-   "genre": "POP",
-   "videoId": "nlR0MkrRklg",
-   "ytTitle": "Ariana Grande - Santa Tell Me (Official Video)",
-   "ytChannel": "Ariana Grande",
-   "ytSeconds": 340
-  },
-  {
-   "rank": 72,
-   "title": "첫 만남은 계획대로 되지 않아",
-   "artist": "TWS (투어스)",
-   "album": "Sparkling Blue",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/91/902/11391902_20250922111638_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "37140709",
-   "genre": "댄스",
-   "videoId": "hVAc1Vf2ITU",
-   "ytTitle": "TWS (투어스) '첫 만남은 계획대로 되지 않아' Official MV",
-   "ytChannel": "HYBE LABELS 및 TWS",
-   "ytSeconds": 215
-  },
-  {
-   "rank": 73,
-   "title": "우리들의 블루스",
-   "artist": "임영웅",
-   "album": "IM HERO",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/23/444/10923444_20220502140600_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "34908740",
-   "genre": "발라드",
-   "videoId": "JPPIrXdocjQ",
-   "ytTitle": "임영웅 X 우리들의블루스",
-   "ytChannel": "임영웅",
-   "ytSeconds": 212
-  },
-  {
-   "rank": 74,
+   "rank": 66,
    "title": "헤어지자 말해요",
    "artist": "박재정",
    "album": "1집 Alone",
@@ -971,72 +867,7 @@
    "ytSeconds": 253
   },
   {
-   "rank": 75,
-   "title": "Dynamite",
-   "artist": "방탄소년단",
-   "album": "Dynamite (DayTime Version)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/79/150/10479150_20200918102847_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "32872978",
-   "genre": "댄스",
-   "videoId": "gdZLi9oWNZg",
-   "ytTitle": "BTS (방탄소년단) 'Dynamite' Official MV",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 224
-  },
-  {
-   "rank": 76,
-   "title": "Finest Thing",
-   "artist": "RESCENE (리센느)",
-   "album": "PULSE",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "603712833",
-   "genre": "댄스",
-   "videoId": "wSTaSF2yY0o",
-   "ytTitle": "RESCENE (리센느) 'Finest Thing' MV",
-   "ytChannel": "HIWISH 외 5명",
-   "ytSeconds": 141
-  },
-  {
-   "rank": 77,
-   "title": "사랑인가 봐",
-   "artist": "멜로망스",
-   "album": "사랑인가 봐 (사내맞선 OST 스페셜 트랙)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/71/162/10871162_20220217162422_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "34657844",
-   "genre": "발라드, 국내드라마",
-   "videoId": "l3YfzCrTRXY",
-   "ytTitle": "멜로망스(MeloMance) - 사랑인가 봐 (Love, Maybe) (사내맞선 OST) A Business Proposal OST 스페셜 트랙",
-   "ytChannel": "kDrama Full OST",
-   "ytSeconds": 186
-  },
-  {
-   "rank": 78,
-   "title": "로맨틱 겨울 (Feat. 김진호 Of SG워너비)",
-   "artist": "김진표",
-   "album": "Romantic 겨울",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/007/45/152/745152_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "2511767",
-   "genre": "랩/힙합",
-   "videoId": "I-KHziDe9-k",
-   "ytTitle": "[MV] Kim Jinpyo(김진표) _ Romantic winter(로맨틱 겨울) (Feat. Kim Jin Ho(김진호) of SG Wannabe(SG워너비))",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 268
-  },
-  {
-   "rank": 79,
-   "title": "Whiplash",
-   "artist": "aespa",
-   "album": "Whiplash - The 5th Mini Album",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/20/540/11620540_20241018183208_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "38123332",
-   "genre": "댄스",
-   "videoId": "jWQx2f-CErU",
-   "ytTitle": "aespa 에스파 'Whiplash' MV",
-   "ytChannel": "SMTOWN",
-   "ytSeconds": 191
-  },
-  {
-   "rank": 80,
+   "rank": 67,
    "title": "청혼하지 않을 이유를 못 찾았어",
    "artist": "이무진",
    "album": "청혼하지 않을 이유를 못 찾았어",
@@ -1049,7 +880,59 @@
    "ytSeconds": 263
   },
   {
-   "rank": 81,
+   "rank": 68,
+   "title": "첫 만남은 계획대로 되지 않아",
+   "artist": "TWS (투어스)",
+   "album": "Sparkling Blue",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/91/902/11391902_20250922111638_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "37140709",
+   "genre": "댄스",
+   "videoId": "hVAc1Vf2ITU",
+   "ytTitle": "TWS (투어스) '첫 만남은 계획대로 되지 않아' Official MV",
+   "ytChannel": "HYBE LABELS 및 TWS",
+   "ytSeconds": 215
+  },
+  {
+   "rank": 69,
+   "title": "사랑인가 봐",
+   "artist": "멜로망스",
+   "album": "사랑인가 봐 (사내맞선 OST 스페셜 트랙)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/71/162/10871162_20220217162422_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "34657844",
+   "genre": "발라드, 국내드라마",
+   "videoId": "l3YfzCrTRXY",
+   "ytTitle": "멜로망스(MeloMance) - 사랑인가 봐 (Love, Maybe) (사내맞선 OST) A Business Proposal OST 스페셜 트랙",
+   "ytChannel": "kDrama Full OST",
+   "ytSeconds": 186
+  },
+  {
+   "rank": 70,
+   "title": "미리 메리 크리스마스 (Feat. 천둥 Of MBLAQ)",
+   "artist": "아이유",
+   "album": "Real",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/010/93/562/1093562_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "3053259",
+   "genre": "댄스",
+   "videoId": "isiS2tA76E0",
+   "ytTitle": "【日本語字幕】IU 아이유 'Merry Christmas ahead 미리 메리 크리스마스' (feat.Chundung of MBLAQ) FMV",
+   "ytChannel": "りん",
+   "ytSeconds": 274
+  },
+  {
+   "rank": 71,
+   "title": "Whiplash",
+   "artist": "aespa",
+   "album": "Whiplash - The 5th Mini Album",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/20/540/11620540_20241018183208_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "38123332",
+   "genre": "댄스",
+   "videoId": "jWQx2f-CErU",
+   "ytTitle": "aespa 에스파 'Whiplash' MV",
+   "ytChannel": "SMTOWN",
+   "ytSeconds": 191
+  },
+  {
+   "rank": 72,
    "title": "예뻤어",
    "artist": "DAY6 (데이식스)",
    "album": "Every DAY6 February",
@@ -1062,7 +945,20 @@
    "ytSeconds": 284
   },
   {
-   "rank": 82,
+   "rank": 73,
+   "title": "Pinball",
+   "artist": "RESCENE (리센느)",
+   "album": "SCENEDROME",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "37928383",
+   "genre": "댄스",
+   "videoId": "B8JJ8RNM-60",
+   "ytTitle": "RESCENE (리센느) ‘Pinball’ Official MV",
+   "ytChannel": "RESCENE",
+   "ytSeconds": 198
+  },
+  {
+   "rank": 74,
    "title": "Love wins all",
    "artist": "아이유",
    "album": "The Winning",
@@ -1075,33 +971,33 @@
    "ytSeconds": 272
   },
   {
-   "rank": 83,
-   "title": "SWIM",
-   "artist": "방탄소년단",
-   "album": "ARIRANG",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/129/27/820/12927820_20260320091310_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "601555642",
-   "genre": "R&B/Soul",
-   "videoId": "b4iVv91Z6lY",
-   "ytTitle": "BTS (방탄소년단) ‘SWIM’ Official MV",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 245
-  },
-  {
-   "rank": 84,
-   "title": "Snowman",
-   "artist": "Sia",
-   "album": "Everyday Is Christmas (Snowman Deluxe Edition)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/07/511/10107511_20230102164649_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30717645",
+   "rank": 75,
+   "title": "Santa Tell Me",
+   "artist": "Ariana Grande",
+   "album": "Santa Tell Me",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/92/117/2292117_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "5475060",
    "genre": "POP",
-   "videoId": "gset79KMmt0",
-   "ytTitle": "Sia - Snowman [Official Video]",
-   "ytChannel": "Sia",
-   "ytSeconds": 173
+   "videoId": "nlR0MkrRklg",
+   "ytTitle": "Ariana Grande - Santa Tell Me (Official Video)",
+   "ytChannel": "Ariana Grande",
+   "ytSeconds": 340
   },
   {
-   "rank": 85,
+   "rank": 76,
+   "title": "로맨틱 겨울 (Feat. 김진호 Of SG워너비)",
+   "artist": "김진표",
+   "album": "Romantic 겨울",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/007/45/152/745152_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "2511767",
+   "genre": "랩/힙합",
+   "videoId": "I-KHziDe9-k",
+   "ytTitle": "[MV] Kim Jinpyo(김진표) _ Romantic winter(로맨틱 겨울) (Feat. Kim Jin Ho(김진호) of SG Wannabe(SG워너비))",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 268
+  },
+  {
+   "rank": 77,
    "title": "다정히 내 이름을 부르면",
    "artist": "경서예지, 전건호",
    "album": "다정히 내 이름을 부르면 (경서예지 x 전건호)",
@@ -1114,59 +1010,46 @@
    "ytSeconds": 235
   },
   {
-   "rank": 86,
-   "title": "또또",
-   "artist": "임영웅",
-   "album": "IM HERO 10",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/98/154/14498154_20260910102107_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "602951446",
+   "rank": 78,
+   "title": "Seven (feat. Latto) - Clean Ver.",
+   "artist": "정국",
+   "album": "Seven (feat. Latto) - Clean Ver.",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/86/070/11286070_20230713181059_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "36617841",
    "genre": "댄스",
-   "videoId": "d6rrtRhN9YM",
-   "ytTitle": "임영웅 '또또' Official M/V",
-   "ytChannel": "임영웅",
-   "ytSeconds": 220
+   "videoId": "Vs64cZbeY88",
+   "ytTitle": "Seven (feat. Latto) - Clean Ver.",
+   "ytChannel": "Jung Kook - Topic",
+   "ytSeconds": 185
   },
   {
-   "rank": 87,
-   "title": "MEME",
-   "artist": "RESCENE (리센느)",
-   "album": "PULSE",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "603712836",
-   "genre": "댄스",
-   "videoId": "uGM5hvD6ku4",
-   "ytTitle": "MEME",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 181
+   "rank": 79,
+   "title": "봄날",
+   "artist": "방탄소년단",
+   "album": "YOU NEVER WALK ALONE",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/37/969/10037969_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30244931",
+   "genre": "랩/힙합",
+   "videoId": "xEeFrLSkMm8",
+   "ytTitle": "BTS (방탄소년단) '봄날 (Spring Day)' Official MV",
+   "ytChannel": "HYBE LABELS",
+   "ytSeconds": 329
   },
   {
-   "rank": 88,
-   "title": "하얀 그리움",
-   "artist": "프로미스나인",
-   "album": "하얀 그리움",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/16/920/12416920_20251201175734_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "600607173",
-   "genre": "댄스",
-   "videoId": "5ZB9JLfIw_Q",
-   "ytTitle": "fromis_9 (프로미스나인) '하얀 그리움' MV",
-   "ytChannel": "fromis_9",
-   "ytSeconds": 254
-  },
-  {
-   "rank": 89,
-   "title": "순간을 영원처럼",
-   "artist": "임영웅",
-   "album": "IM HERO 2",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/120/83/192/12083192_20250828155052_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "39765727",
+   "rank": 80,
+   "title": "이 밤을 빌려 말해요",
+   "artist": "PLAVE",
+   "album": "이 밤을 빌려 말해요 (오늘 밤, 세계에서 이 사랑이 사라진다 해도 X PLAVE)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/58/320/12458320_20251226151630_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "600791038",
    "genre": "발라드",
-   "videoId": "sFK89gemgKM",
-   "ytTitle": "임영웅 '순간을 영원처럼' Official M/V",
-   "ytChannel": "임영웅",
-   "ytSeconds": 216
+   "videoId": "tDd_C7rm-6E",
+   "ytTitle": "[선공개] PLAVE - 이 밤을 빌려 말해요 MV (영화 '오늘 밤, 세계에서 이 사랑이 사라진다 해도')",
+   "ytChannel": "TOON STUDIO",
+   "ytSeconds": 178
   },
   {
-   "rank": 90,
+   "rank": 81,
    "title": "HAPPY",
    "artist": "DAY6 (데이식스)",
    "album": "Fourever",
@@ -1179,7 +1062,20 @@
    "ytSeconds": 190
   },
   {
-   "rank": 91,
+   "rank": 82,
+   "title": "Dynamite",
+   "artist": "방탄소년단",
+   "album": "Dynamite (DayTime Version)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/79/150/10479150_20200918102847_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "32872978",
+   "genre": "댄스",
+   "videoId": "gdZLi9oWNZg",
+   "ytTitle": "BTS (방탄소년단) 'Dynamite' Official MV",
+   "ytChannel": "HYBE LABELS",
+   "ytSeconds": 224
+  },
+  {
+   "rank": 83,
    "title": "뛰어(JUMP)",
    "artist": "BLACKPINK",
    "album": "뛰어(JUMP)",
@@ -1192,20 +1088,7 @@
    "ytSeconds": 165
   },
   {
-   "rank": 92,
-   "title": "CRASH",
-   "artist": "ALLDAY PROJECT",
-   "album": "CRASH",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/145/75/403/14575403_20260922162806_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "603175883",
-   "genre": "댄스",
-   "videoId": "lQ-w9M447w0",
-   "ytTitle": "ALLDAY PROJECT - ‘CRASH’ M/V",
-   "ytChannel": "THEBLACKLABEL 및 ALLDAY PROJECT",
-   "ytSeconds": 185
-  },
-  {
-   "rank": 93,
+   "rank": 84,
    "title": "Golden",
    "artist": "HUNTR/X, EJAE, AUDREY NUNA, REI AMI, KPop Demon Hunters Cast",
    "album": "KPop Demon Hunters (Soundtrack from the Netflix Film)",
@@ -1218,7 +1101,33 @@
    "ytSeconds": 199
   },
   {
-   "rank": 94,
+   "rank": 85,
+   "title": "Snowman",
+   "artist": "Sia",
+   "album": "Everyday Is Christmas (Snowman Deluxe Edition)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/07/511/10107511_20230102164649_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30717645",
+   "genre": "POP",
+   "videoId": "gset79KMmt0",
+   "ytTitle": "Sia - Snowman [Official Video]",
+   "ytChannel": "Sia",
+   "ytSeconds": 173
+  },
+  {
+   "rank": 86,
+   "title": "CRASH",
+   "artist": "ALLDAY PROJECT",
+   "album": "CRASH",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/145/75/403/14575403_20260922162806_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "603175883",
+   "genre": "댄스",
+   "videoId": "lQ-w9M447w0",
+   "ytTitle": "ALLDAY PROJECT - ‘CRASH’ M/V",
+   "ytChannel": "THEBLACKLABEL 및 ALLDAY PROJECT",
+   "ytSeconds": 185
+  },
+  {
+   "rank": 87,
    "title": "오늘만 I LOVE YOU",
    "artist": "BOYNEXTDOOR",
    "album": "오늘만 I LOVE YOU",
@@ -1231,20 +1140,7 @@
    "ytSeconds": 249
   },
   {
-   "rank": 95,
-   "title": "Welcome to the Show",
-   "artist": "DAY6 (데이식스)",
-   "album": "Fourever",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/44/397/11444397_20240318115810_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "37323943",
-   "genre": "록/메탈",
-   "videoId": "RowlrvmyFEk",
-   "ytTitle": "DAY6(데이식스) \"Welcome to the Show\" M/V",
-   "ytChannel": "JYP Entertainment",
-   "ytSeconds": 236
-  },
-  {
-   "rank": 96,
+   "rank": 88,
    "title": "입춘",
    "artist": "한로로",
    "album": "입춘",
@@ -1257,33 +1153,59 @@
    "ytSeconds": 249
   },
   {
-   "rank": 97,
-   "title": "Dragon",
+   "rank": 89,
+   "title": "하얀 그리움",
+   "artist": "프로미스나인",
+   "album": "하얀 그리움",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/16/920/12416920_20251201175734_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "600607173",
+   "genre": "댄스",
+   "videoId": "5ZB9JLfIw_Q",
+   "ytTitle": "fromis_9 (프로미스나인) '하얀 그리움' MV",
+   "ytChannel": "fromis_9",
+   "ytSeconds": 254
+  },
+  {
+   "rank": 90,
+   "title": "Welcome to the Show",
+   "artist": "DAY6 (데이식스)",
+   "album": "Fourever",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/44/397/11444397_20240318115810_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "37323943",
+   "genre": "록/메탈",
+   "videoId": "RowlrvmyFEk",
+   "ytTitle": "DAY6(데이식스) \"Welcome to the Show\" M/V",
+   "ytChannel": "JYP Entertainment",
+   "ytSeconds": 236
+  },
+  {
+   "rank": 91,
+   "title": "Finest Thing",
    "artist": "RESCENE (리센느)",
    "album": "PULSE",
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "603712837",
+   "songId": "603712833",
    "genre": "댄스",
-   "videoId": "2mi_9Q01MkI",
-   "ytTitle": "Dragon",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 220
+   "videoId": "wSTaSF2yY0o",
+   "ytTitle": "RESCENE (리센느) 'Finest Thing' MV",
+   "ytChannel": "HIWISH 외 5명",
+   "ytSeconds": 141
   },
   {
-   "rank": 98,
-   "title": "Underneath The Tree",
-   "artist": "Kelly Clarkson",
-   "album": "Wrapped In Red (Deluxe Version)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/16/493/2216493_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "4322520",
-   "genre": "POP",
-   "videoId": "EM2Fnp_qnE8",
-   "ytTitle": "Kelly Clarkson - Underneath the Tree (Official Video)",
-   "ytChannel": "Kelly Clarkson",
-   "ytSeconds": 240
+   "rank": 92,
+   "title": "우리들의 블루스",
+   "artist": "임영웅",
+   "album": "IM HERO",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/23/444/10923444_20220502140600_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "34908740",
+   "genre": "발라드",
+   "videoId": "JPPIrXdocjQ",
+   "ytTitle": "임영웅 X 우리들의블루스",
+   "ytChannel": "임영웅",
+   "ytSeconds": 212
   },
   {
-   "rank": 99,
+   "rank": 93,
    "title": "APT.",
    "artist": "로제 (ROSÉ), Bruno Mars",
    "album": "APT.",
@@ -1296,7 +1218,7 @@
    "ytSeconds": 174
   },
   {
-   "rank": 100,
+   "rank": 94,
    "title": "Lemon Tang",
    "artist": "Hearts2Hearts (하츠투하츠)",
    "album": "Lemon Tang - The 2nd Mini Album",
@@ -1307,6 +1229,84 @@
    "ytTitle": "Hearts2Hearts 하츠투하츠 'Lemon Tang' MV",
    "ytChannel": "SMTOWN 및 Hearts2Hearts",
    "ytSeconds": 201
+  },
+  {
+   "rank": 95,
+   "title": "SWIM",
+   "artist": "방탄소년단",
+   "album": "ARIRANG",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/129/27/820/12927820_20260320091310_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "601555642",
+   "genre": "R&B/Soul",
+   "videoId": "b4iVv91Z6lY",
+   "ytTitle": "BTS (방탄소년단) ‘SWIM’ Official MV",
+   "ytChannel": "HYBE LABELS",
+   "ytSeconds": 245
+  },
+  {
+   "rank": 96,
+   "title": "Dear my crazy soulmate",
+   "artist": "아이유",
+   "album": "이 별로부터",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/145/35/765/14535765_20260909154035_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "603052340",
+   "genre": "R&B/Soul",
+   "videoId": "RdUV9Ms5GM4",
+   "ytTitle": "IU 'Dear my crazy soulmate' MV",
+   "ytChannel": "이지금 [IU Official]",
+   "ytSeconds": 211
+  },
+  {
+   "rank": 97,
+   "title": "별이 떨어지네",
+   "artist": "민희",
+   "album": "천천히 강렬하게 (Soundtrack from Netflix Series)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/159/48/943/15948943_20261222112258_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "604409156",
+   "genre": "국내드라마",
+   "videoId": "kS0r5TfFCfs",
+   "ytTitle": "The Stars Are Falling",
+   "ytChannel": "MINHUI - Topic",
+   "ytSeconds": 192
+  },
+  {
+   "rank": 98,
+   "title": "MEME",
+   "artist": "RESCENE (리센느)",
+   "album": "PULSE",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "603712836",
+   "genre": "댄스",
+   "videoId": "uGM5hvD6ku4",
+   "ytTitle": "MEME",
+   "ytChannel": "RESCENE",
+   "ytSeconds": 181
+  },
+  {
+   "rank": 99,
+   "title": "like JENNIE",
+   "artist": "제니 (JENNIE)",
+   "album": "Ruby",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/30/946/11730946_20250307173452_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "38629386",
+   "genre": "댄스",
+   "videoId": "JSFG-IE8n_c",
+   "ytTitle": "JENNIE - like JENNIE (Official Video)",
+   "ytChannel": "JENNIE",
+   "ytSeconds": 183
+  },
+  {
+   "rank": 100,
+   "title": "Pop Off Pop Off",
+   "artist": "KiiiKiii (키키)",
+   "album": "WhyKiiiKiii",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/29/080/14429080_20260806154450_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "602732384",
+   "genre": "댄스",
+   "videoId": "UsbRoaH6y-Q",
+   "ytTitle": "KiiiKiii 키키 'Pop Off Pop Off' MV",
+   "ytChannel": "STARSHIP 및 KiiiKiii",
+   "ytSeconds": 143
   }
  ]
 }
