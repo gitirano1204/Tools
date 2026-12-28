@@ -3,8 +3,8 @@
  "chart": "랩/힙합",
  "chartId": "GN0300",
  "code": "GN0300",
- "date": "2026-12-26",
- "updatedAt": "2026-12-28T06:13:14+09:00",
+ "date": "2026-12-27",
+ "updatedAt": "2026-12-28T18:12:54+09:00",
  "count": 100,
  "matched": 100,
  "songs": [
@@ -127,32 +127,6 @@
   },
   {
    "rank": 10,
-   "title": "TOO BAD (feat. Anderson .Paak)",
-   "artist": "G-DRAGON",
-   "album": "Übermensch",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/22/169/11722169_20250224160403_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "38589554",
-   "genre": "랩/힙합",
-   "videoId": "o9DhvbqYzns",
-   "ytTitle": "G-DRAGON - TOO BAD (feat. Anderson .Paak) (Official Video)",
-   "ytChannel": "OfficialGDRAGON",
-   "ytSeconds": 160
-  },
-  {
-   "rank": 11,
-   "title": "거짓말",
-   "artist": "BIGBANG (빅뱅)",
-   "album": "Always",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/55/853/355853_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "1698598",
-   "genre": "랩/힙합",
-   "videoId": "NeDeZUqNiVo",
-   "ytTitle": "BIGBANG - 거짓말(LIE) M/V",
-   "ytChannel": "BIGBANG",
-   "ytSeconds": 295
-  },
-  {
-   "rank": 12,
    "title": "미장센",
    "artist": "에픽하이 (EPIK HIGH), 다비치",
    "album": "미장센",
@@ -165,20 +139,33 @@
    "ytSeconds": 179
   },
   {
-   "rank": 13,
-   "title": "ROSE (Feat. Skinny Brown, Homeboy)",
-   "artist": "양홍원",
-   "album": "Stranger",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/51/951/10251951_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "31615308",
+   "rank": 11,
+   "title": "TOO BAD (feat. Anderson .Paak)",
+   "artist": "G-DRAGON",
+   "album": "Übermensch",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/22/169/11722169_20250224160403_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "38589554",
    "genre": "랩/힙합",
-   "videoId": "4sdN33l2WTw",
-   "ytTitle": "ROSE (Feat. Skinny Brown, Homeboy)",
-   "ytChannel": "YANGHONGWON - Topic",
-   "ytSeconds": 268
+   "videoId": "o9DhvbqYzns",
+   "ytTitle": "G-DRAGON - TOO BAD (feat. Anderson .Paak) (Official Video)",
+   "ytChannel": "OfficialGDRAGON",
+   "ytSeconds": 160
   },
   {
-   "rank": 14,
+   "rank": 12,
+   "title": "거짓말",
+   "artist": "BIGBANG (빅뱅)",
+   "album": "Always",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/55/853/355853_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "1698598",
+   "genre": "랩/힙합",
+   "videoId": "NeDeZUqNiVo",
+   "ytTitle": "BIGBANG - 거짓말(LIE) M/V",
+   "ytChannel": "BIGBANG",
+   "ytSeconds": 295
+  },
+  {
+   "rank": 13,
    "title": "하지하지마",
    "artist": "GOT7 (갓세븐)",
    "album": "Identify",
@@ -191,20 +178,20 @@
    "ytSeconds": 329
   },
   {
-   "rank": 15,
-   "title": "Y (Please Tell Me Why)",
-   "artist": "프리스타일",
-   "album": "Freestyle 3",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/000/35/102/35102_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "531840",
+   "rank": 14,
+   "title": "ROSE (Feat. Skinny Brown, Homeboy)",
+   "artist": "양홍원",
+   "album": "Stranger",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/51/951/10251951_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "31615308",
    "genre": "랩/힙합",
-   "videoId": "dYIT_jeUBKg",
-   "ytTitle": "[M/V] Free Style(프리스타일) - Y (Please Tell Me Why)",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 282
+   "videoId": "4sdN33l2WTw",
+   "ytTitle": "ROSE (Feat. Skinny Brown, Homeboy)",
+   "ytChannel": "YANGHONGWON - Topic",
+   "ytSeconds": 268
   },
   {
-   "rank": 16,
+   "rank": 15,
    "title": "And July (Feat. DEAN, DJ Friz)",
    "artist": "헤이즈 (Heize)",
    "album": "And July",
@@ -215,6 +202,19 @@
    "ytTitle": "헤이즈 (Heize) - And July (Feat. DEAN, DJ Friz) MV",
    "ytChannel": "STONE MUSIC",
    "ytSeconds": 229
+  },
+  {
+   "rank": 16,
+   "title": "Y (Please Tell Me Why)",
+   "artist": "프리스타일",
+   "album": "Freestyle 3",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/000/35/102/35102_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "531840",
+   "genre": "랩/힙합",
+   "videoId": "dYIT_jeUBKg",
+   "ytTitle": "[M/V] Free Style(프리스타일) - Y (Please Tell Me Why)",
+   "ytChannel": "SUPER SOUND Bugs!",
+   "ytSeconds": 282
   },
   {
    "rank": 17,
@@ -283,19 +283,6 @@
   },
   {
    "rank": 22,
-   "title": "Ballerino",
-   "artist": "리쌍",
-   "album": "Black Sun",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/51/473/351473_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "1637914",
-   "genre": "랩/힙합",
-   "videoId": "G3qS8dD4kOk",
-   "ytTitle": "리쌍 (LEESSANG) 4집 - '발레리노' (Ballerino)/Feat. Ali.  Official MV",
-   "ytChannel": "WEJHYS J 위지스제이",
-   "ytSeconds": 266
-  },
-  {
-   "rank": 23,
    "title": "우산 (Feat. 윤하)",
    "artist": "에픽하이 (EPIK HIGH)",
    "album": "Pieces, Part One",
@@ -306,6 +293,19 @@
    "ytTitle": "에픽하이 (EPIK HIGH)-우산 (Feat. 윤하)",
    "ytChannel": "WAILER",
    "ytSeconds": 303
+  },
+  {
+   "rank": 23,
+   "title": "Ballerino",
+   "artist": "리쌍",
+   "album": "Black Sun",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/51/473/351473_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "1637914",
+   "genre": "랩/힙합",
+   "videoId": "G3qS8dD4kOk",
+   "ytTitle": "리쌍 (LEESSANG) 4집 - '발레리노' (Ballerino)/Feat. Ali.  Official MV",
+   "ytChannel": "WEJHYS J 위지스제이",
+   "ytSeconds": 266
   },
   {
    "rank": 24,
@@ -374,32 +374,6 @@
   },
   {
    "rank": 29,
-   "title": "FLYING HIGH WITH U",
-   "artist": "빈첸",
-   "album": "FLYING HIGH WITH U",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/74/149/10574149_20210305155403_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "33334136",
-   "genre": "랩/힙합",
-   "videoId": "rGwK6uNIEEk",
-   "ytTitle": "[MV] 빈첸(VINXEN) _ FLYING HIGH WITH U",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 216
-  },
-  {
-   "rank": 30,
-   "title": "PO￦ER",
-   "artist": "G-DRAGON",
-   "album": "PO￦ER",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/30/124/11630124_20241031100530_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "38164895",
-   "genre": "랩/힙합",
-   "videoId": "rLWWel_fxv8",
-   "ytTitle": "G-DRAGON - PO₩ER | Coachella 2026 Ver. (Studio Version)",
-   "ytChannel": "GDC",
-   "ytSeconds": 176
-  },
-  {
-   "rank": 31,
    "title": "Body to Body",
    "artist": "방탄소년단",
    "album": "ARIRANG",
@@ -412,20 +386,20 @@
    "ytSeconds": 191
   },
   {
-   "rank": 32,
-   "title": "자니 (Feat. Dynamic Duo)",
-   "artist": "프라이머리",
-   "album": "자니",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/020/89/047/2089047_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "3726617",
+   "rank": 30,
+   "title": "FLYING HIGH WITH U",
+   "artist": "빈첸",
+   "album": "FLYING HIGH WITH U",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/74/149/10574149_20210305155403_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "33334136",
    "genre": "랩/힙합",
-   "videoId": "sQxrSj6g-3o",
-   "ytTitle": "프라이머리(Primary) - '자니 (Feat. Dynamicduo)' M/V",
-   "ytChannel": "Amoeba Culture (아메바컬쳐)",
-   "ytSeconds": 234
+   "videoId": "rGwK6uNIEEk",
+   "ytTitle": "[MV] 빈첸(VINXEN) _ FLYING HIGH WITH U",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 216
   },
   {
-   "rank": 33,
+   "rank": 31,
    "title": "OHAYO MY NIGHT",
    "artist": "디핵 (D-Hack), PATEKO (파테코)",
    "album": "OHAYO MY NIGHT",
@@ -438,7 +412,7 @@
    "ytSeconds": 190
   },
   {
-   "rank": 34,
+   "rank": 32,
    "title": "Officially Missing You",
    "artist": "긱스 (Geeks)",
    "album": "Officially Missing You",
@@ -449,6 +423,32 @@
    "ytTitle": "Officially Missing You",
    "ytChannel": "Geeks - Topic",
    "ytSeconds": 211
+  },
+  {
+   "rank": 33,
+   "title": "PO￦ER",
+   "artist": "G-DRAGON",
+   "album": "PO￦ER",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/30/124/11630124_20241031100530_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "38164895",
+   "genre": "랩/힙합",
+   "videoId": "rLWWel_fxv8",
+   "ytTitle": "G-DRAGON - PO₩ER | Coachella 2026 Ver. (Studio Version)",
+   "ytChannel": "GDC",
+   "ytSeconds": 176
+  },
+  {
+   "rank": 34,
+   "title": "자니 (Feat. Dynamic Duo)",
+   "artist": "프라이머리",
+   "album": "자니",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/020/89/047/2089047_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "3726617",
+   "genre": "랩/힙합",
+   "videoId": "sQxrSj6g-3o",
+   "ytTitle": "프라이머리(Primary) - '자니 (Feat. Dynamicduo)' M/V",
+   "ytChannel": "Amoeba Culture (아메바컬쳐)",
+   "ytSeconds": 234
   },
   {
    "rank": 35,
@@ -491,16 +491,16 @@
   },
   {
    "rank": 38,
-   "title": "뱅뱅뱅 (BANG BANG BANG)",
-   "artist": "BIGBANG (빅뱅)",
-   "album": "A",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/21/510/2321510_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "5719286",
+   "title": "살다보니",
+   "artist": "PLAY24",
+   "album": "PLAY24 2집",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/140/44/566/14044566_20261221134135_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "602607767",
    "genre": "랩/힙합",
-   "videoId": "2ips2mM7Zqw",
-   "ytTitle": "BIGBANG - 뱅뱅뱅 (BANG BANG BANG) M/V",
-   "ytChannel": "BIGBANG",
-   "ytSeconds": 230
+   "videoId": "IJG0NrGEPOU",
+   "ytTitle": "살다보니",
+   "ytChannel": "PLAY24",
+   "ytSeconds": 184
   },
   {
    "rank": 39,
@@ -517,19 +517,6 @@
   },
   {
    "rank": 40,
-   "title": "살다보니",
-   "artist": "PLAY24",
-   "album": "PLAY24 2집",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/140/44/566/14044566_20261221134135_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "602607767",
-   "genre": "랩/힙합",
-   "videoId": "IJG0NrGEPOU",
-   "ytTitle": "살다보니",
-   "ytChannel": "PLAY24",
-   "ytSeconds": 184
-  },
-  {
-   "rank": 41,
    "title": "METEOR",
    "artist": "창모 (CHANGMO)",
    "album": "Boyhood",
@@ -542,20 +529,20 @@
    "ytSeconds": 61
   },
   {
-   "rank": 42,
-   "title": "KISS KISS KISS (Feat. 선우 (THE BOYZ)) (Prod. by Hukky Shibaseki)",
-   "artist": "NOWIMYOUNG (나우아임영), Royal 44",
-   "album": "쇼미더머니 12 Episode 2",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/129/35/901/12935901_20260319143630_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "601587114",
+   "rank": 41,
+   "title": "뱅뱅뱅 (BANG BANG BANG)",
+   "artist": "BIGBANG (빅뱅)",
+   "album": "A",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/21/510/2321510_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "5719286",
    "genre": "랩/힙합",
-   "videoId": "Wz5cNMV5WGc",
-   "ytTitle": "[HAN/ENG] NOWIMYOUNG & Royal 44 - KISS KISS KISS (Feat. 선우 THE BOYZ) (Prod. by Hukky Shibaseki)",
-   "ytChannel": "KORBIT",
-   "ytSeconds": 219
+   "videoId": "2ips2mM7Zqw",
+   "ytTitle": "BIGBANG - 뱅뱅뱅 (BANG BANG BANG) M/V",
+   "ytChannel": "BIGBANG",
+   "ytSeconds": 230
   },
   {
-   "rank": 43,
+   "rank": 42,
    "title": "너에게 쓰는 편지 (Feat. 린)",
    "artist": "MC몽",
    "album": "180 Degree",
@@ -568,7 +555,7 @@
    "ytSeconds": 209
   },
   {
-   "rank": 44,
+   "rank": 43,
    "title": "회전목마 (Feat. Zion.T, 원슈타인) (Prod. Slom)",
    "artist": "sokodomo",
    "album": "쇼미더머니 10 Episode 2",
@@ -581,7 +568,7 @@
    "ytSeconds": 255
   },
   {
-   "rank": 45,
+   "rank": 44,
    "title": "SPOT! (feat. JENNIE)",
    "artist": "지코 (ZICO)",
    "album": "SPOT!",
@@ -594,7 +581,7 @@
    "ytSeconds": 193
   },
   {
-   "rank": 46,
+   "rank": 45,
    "title": "Trip (Feat. Hannah)",
    "artist": "릴러말즈 (Leellamarz)",
    "album": "Trip",
@@ -605,6 +592,19 @@
    "ytTitle": "[Unofficial M/V] Trip (Feat. hannah) - 릴러말즈(Leellamarz)",
    "ytChannel": "윤규리",
    "ytSeconds": 238
+  },
+  {
+   "rank": 46,
+   "title": "KISS KISS KISS (Feat. 선우 (THE BOYZ)) (Prod. by Hukky Shibaseki)",
+   "artist": "NOWIMYOUNG (나우아임영), Royal 44",
+   "album": "쇼미더머니 12 Episode 2",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/129/35/901/12935901_20260319143630_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "601587114",
+   "genre": "랩/힙합",
+   "videoId": "Wz5cNMV5WGc",
+   "ytTitle": "[HAN/ENG] NOWIMYOUNG & Royal 44 - KISS KISS KISS (Feat. 선우 THE BOYZ) (Prod. by Hukky Shibaseki)",
+   "ytChannel": "KORBIT",
+   "ytSeconds": 219
   },
   {
    "rank": 47,
@@ -621,32 +621,6 @@
   },
   {
    "rank": 48,
-   "title": "NO F**KERY (Feat. 양홍원, 아라흔)",
-   "artist": "식케이 (Sik-K), Lil Moshpit",
-   "album": "ANTIHERO",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/153/06/567/15306567_20261209155939_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "604249841",
-   "genre": "랩/힙합",
-   "videoId": "hIPb5B4_voA",
-   "ytTitle": "식케이 (Sik-K) x Lil Moshpit - NO FUCKERY (feat. 양홍원, 아라흔) [Official MV]",
-   "ytChannel": "KC 케이씨 외 3명",
-   "ytSeconds": 280
-  },
-  {
-   "rank": 49,
-   "title": "고백(Go Back) (Feat.정인)",
-   "artist": "다이나믹 듀오",
-   "album": "Double Dynamite",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/09/097/309097_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "985739",
-   "genre": "랩/힙합",
-   "videoId": "R7w8619UsvQ",
-   "ytTitle": "다이나믹 듀오(Dynamic Duo) - 고백(Go Back) (Feat. 정인) / 日本語歌詞",
-   "ytChannel": "나루세 유우",
-   "ytSeconds": 227
-  },
-  {
-   "rank": 50,
    "title": "LOVE me",
    "artist": "BE'O (비오)",
    "album": "LOVE me",
@@ -659,7 +633,7 @@
    "ytSeconds": 181
   },
   {
-   "rank": 51,
+   "rank": 49,
    "title": "Bk Love",
    "artist": "MC 스나이퍼",
    "album": "So Sniper",
@@ -672,7 +646,7 @@
    "ytSeconds": 332
   },
   {
-   "rank": 52,
+   "rank": 50,
    "title": "춤 (CHOOM)",
    "artist": "BABYMONSTER",
    "album": "춤 (CHOOM)",
@@ -683,6 +657,32 @@
    "ytTitle": "BABYMONSTER - '춤 (CHOOM)' M/V",
    "ytChannel": "BABYMONSTER",
    "ytSeconds": 205
+  },
+  {
+   "rank": 51,
+   "title": "NO F**KERY (Feat. 양홍원, 아라흔)",
+   "artist": "식케이 (Sik-K), Lil Moshpit",
+   "album": "ANTIHERO",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/153/06/567/15306567_20261209155939_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "604249841",
+   "genre": "랩/힙합",
+   "videoId": "hIPb5B4_voA",
+   "ytTitle": "식케이 (Sik-K) x Lil Moshpit - NO FUCKERY (feat. 양홍원, 아라흔) [Official MV]",
+   "ytChannel": "KC 케이씨 외 3명",
+   "ytSeconds": 280
+  },
+  {
+   "rank": 52,
+   "title": "고백(Go Back) (Feat.정인)",
+   "artist": "다이나믹 듀오",
+   "album": "Double Dynamite",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/09/097/309097_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "985739",
+   "genre": "랩/힙합",
+   "videoId": "R7w8619UsvQ",
+   "ytTitle": "다이나믹 듀오(Dynamic Duo) - 고백(Go Back) (Feat. 정인) / 日本語歌詞",
+   "ytChannel": "나루세 유우",
+   "ytSeconds": 227
   },
   {
    "rank": 53,
@@ -712,19 +712,6 @@
   },
   {
    "rank": 55,
-   "title": "어떻게 지내 (Prod. By VAN.C)",
-   "artist": "오반(OVAN)",
-   "album": "어떻게 지내",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/99/190/10399190_20200305151138_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "32438894",
-   "genre": "랩/힙합",
-   "videoId": "PsKZTOWql8g",
-   "ytTitle": "오반(OVAN) - 어떻게 지내 (Prod. By VAN.C)",
-   "ytChannel": "Deokboard Chart",
-   "ytSeconds": 271
-  },
-  {
-   "rank": 56,
    "title": "시간이 들겠지 (Feat. Colde)",
    "artist": "로꼬",
    "album": "시간이 들겠지",
@@ -737,7 +724,7 @@
    "ytSeconds": 245
   },
   {
-   "rank": 57,
+   "rank": 56,
    "title": "미안해서 미안해 (Feat. G.NA)",
    "artist": "김진표",
    "album": "JP6",
@@ -750,17 +737,30 @@
    "ytSeconds": 221
   },
   {
-   "rank": 58,
-   "title": "Jasmine",
-   "artist": "DPR LIVE",
-   "album": "Jasmine",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/00/658/10100658_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30660283",
+   "rank": 57,
+   "title": "어떻게 지내 (Prod. By VAN.C)",
+   "artist": "오반(OVAN)",
+   "album": "어떻게 지내",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/99/190/10399190_20200305151138_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "32438894",
    "genre": "랩/힙합",
-   "videoId": "6d-ygS1tKuU",
-   "ytTitle": "Jasmine (JASMINE)",
-   "ytChannel": "DPR LIVE - Topic",
-   "ytSeconds": 202
+   "videoId": "PsKZTOWql8g",
+   "ytTitle": "오반(OVAN) - 어떻게 지내 (Prod. By VAN.C)",
+   "ytChannel": "Deokboard Chart",
+   "ytSeconds": 271
+  },
+  {
+   "rank": 58,
+   "title": "가슴에 살아 (Feat. 나르샤 Of Brown Eyed Girls)",
+   "artist": "언터쳐블",
+   "album": "Untouchable Mini Album 2nd",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/007/90/957/790957_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "2566835",
+   "genre": "랩/힙합",
+   "videoId": "pJgGHvx2h4A",
+   "ytTitle": "언터쳐블(Untouchable) '가슴에 살아(Living In The Heart) (Feat. 나르샤 Of Brown Eyed Girls)' MV",
+   "ytChannel": "ＫＡＢＩＮＥＴ :) 🎧",
+   "ytSeconds": 239
   },
   {
    "rank": 59,
@@ -777,45 +777,6 @@
   },
   {
    "rank": 60,
-   "title": "사이렌 Remix (Feat. UNEDUCATED KID, Paul Blanco)",
-   "artist": "호미들",
-   "album": "사이렌 Remix",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/80/227/10580227_20210319163608_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "33359725",
-   "genre": "랩/힙합",
-   "videoId": "OBya1ONB_Dk",
-   "ytTitle": "[MV] 호미들 - 사이렌 Remix (Feat. UNEDUCATED KID, Paul Blanco)",
-   "ytChannel": "HIT10",
-   "ytSeconds": 198
-  },
-  {
-   "rank": 61,
-   "title": "가슴에 살아 (Feat. 나르샤 Of Brown Eyed Girls)",
-   "artist": "언터쳐블",
-   "album": "Untouchable Mini Album 2nd",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/007/90/957/790957_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "2566835",
-   "genre": "랩/힙합",
-   "videoId": "pJgGHvx2h4A",
-   "ytTitle": "언터쳐블(Untouchable) '가슴에 살아(Living In The Heart) (Feat. 나르샤 Of Brown Eyed Girls)' MV",
-   "ytChannel": "ＫＡＢＩＮＥＴ :) 🎧",
-   "ytSeconds": 239
-  },
-  {
-   "rank": 62,
-   "title": "Skrr (feat. 지젤 of aespa)",
-   "artist": "김하온 (HAON)",
-   "album": "Skrr (feat. 지젤 of aespa)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/44/819/11644819_20241119121510_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "38229421",
-   "genre": "랩/힙합",
-   "videoId": "w0pTX6XvjVo",
-   "ytTitle": "김하온(HAON) - Skrr (feat. 지젤 of aespa)",
-   "ytChannel": "Unamean 유나민",
-   "ytSeconds": 123
-  },
-  {
-   "rank": 63,
    "title": "살아보니 그렇더라",
    "artist": "국악딴따라",
    "album": "버텨낸날들의 노래",
@@ -828,7 +789,7 @@
    "ytSeconds": 163
   },
   {
-   "rank": 64,
+   "rank": 61,
    "title": "2.0",
    "artist": "방탄소년단",
    "album": "ARIRANG",
@@ -841,46 +802,46 @@
    "ytSeconds": 235
   },
   {
+   "rank": 62,
+   "title": "Jasmine",
+   "artist": "DPR LIVE",
+   "album": "Jasmine",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/00/658/10100658_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30660283",
+   "genre": "랩/힙합",
+   "videoId": "6d-ygS1tKuU",
+   "ytTitle": "Jasmine (JASMINE)",
+   "ytChannel": "DPR LIVE - Topic",
+   "ytSeconds": 202
+  },
+  {
+   "rank": 63,
+   "title": "사이렌 Remix (Feat. UNEDUCATED KID, Paul Blanco)",
+   "artist": "호미들",
+   "album": "사이렌 Remix",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/80/227/10580227_20210319163608_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "33359725",
+   "genre": "랩/힙합",
+   "videoId": "OBya1ONB_Dk",
+   "ytTitle": "[MV] 호미들 - 사이렌 Remix (Feat. UNEDUCATED KID, Paul Blanco)",
+   "ytChannel": "HIT10",
+   "ytSeconds": 198
+  },
+  {
+   "rank": 64,
+   "title": "Skrr (feat. 지젤 of aespa)",
+   "artist": "김하온 (HAON)",
+   "album": "Skrr (feat. 지젤 of aespa)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/44/819/11644819_20241119121510_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "38229421",
+   "genre": "랩/힙합",
+   "videoId": "w0pTX6XvjVo",
+   "ytTitle": "김하온(HAON) - Skrr (feat. 지젤 of aespa)",
+   "ytChannel": "Unamean 유나민",
+   "ytSeconds": 123
+  },
+  {
    "rank": 65,
-   "title": "사랑을 했다 (LOVE SCENARIO)",
-   "artist": "iKON",
-   "album": "Return",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/32/945/10132945_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30859584",
-   "genre": "랩/힙합",
-   "videoId": "vecSVX1QYbQ",
-   "ytTitle": "iKON - ‘사랑을 했다(LOVE SCENARIO)’ M/V",
-   "ytChannel": "iKON",
-   "ytSeconds": 212
-  },
-  {
-   "rank": 66,
-   "title": "내 기쁨은 너가 벤틀리를 끄는 거야",
-   "artist": "김승민",
-   "album": "PROTOTYPE RESEARCH #0063",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/43/373/10743373_20211018161315_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "34100776",
-   "genre": "랩/힙합",
-   "videoId": "mDasMVAMaLA",
-   "ytTitle": "My pleasure Is That You Ride The Bentley (내 기쁨은 너가 벤틀리를 끄는 거야)",
-   "ytChannel": "Kim Seungmin - Topic",
-   "ytSeconds": 182
-  },
-  {
-   "rank": 67,
-   "title": "Aqua Man",
-   "artist": "빈지노 (Beenzino)",
-   "album": "2 4 : 2 6",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/34/788/2134788_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "3843566",
-   "genre": "랩/힙합",
-   "videoId": "08h8u8Z9iJQ",
-   "ytTitle": "Aqua Man",
-   "ytChannel": "Beenzino",
-   "ytSeconds": 227
-  },
-  {
-   "rank": 68,
    "title": "WICKED",
    "artist": "ALLDAY PROJECT",
    "album": "FAMOUS",
@@ -893,20 +854,33 @@
    "ytSeconds": 160
   },
   {
-   "rank": 69,
-   "title": "우연히 봄",
-   "artist": "로꼬, 유주 (YUJU)",
-   "album": "냄새를 보는 소녀 OST Part.2",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/12/287/2312287_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "5650996",
+   "rank": 66,
+   "title": "Aqua Man",
+   "artist": "빈지노 (Beenzino)",
+   "album": "2 4 : 2 6",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/34/788/2134788_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "3843566",
    "genre": "랩/힙합",
-   "videoId": "LCZrhy6PbmY",
-   "ytTitle": "[MV] Loco, YUJU(로꼬, 유주) - Spring Is Gone by chance(우연히 봄)",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 146
+   "videoId": "08h8u8Z9iJQ",
+   "ytTitle": "Aqua Man",
+   "ytChannel": "Beenzino",
+   "ytSeconds": 227
   },
   {
-   "rank": 70,
+   "rank": 67,
+   "title": "사랑을 했다 (LOVE SCENARIO)",
+   "artist": "iKON",
+   "album": "Return",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/32/945/10132945_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30859584",
+   "genre": "랩/힙합",
+   "videoId": "vecSVX1QYbQ",
+   "ytTitle": "iKON - ‘사랑을 했다(LOVE SCENARIO)’ M/V",
+   "ytChannel": "iKON",
+   "ytSeconds": 212
+  },
+  {
+   "rank": 68,
    "title": "Rainy day (Feat. ASH ISLAND, Skinny Brown)",
    "artist": "PATEKO (파테코)",
    "album": "Rainy day",
@@ -919,17 +893,43 @@
    "ytSeconds": 123
   },
   {
-   "rank": 71,
-   "title": "I Love U Oh Thank U (Feat. 김태우 Of God)",
-   "artist": "MC몽",
-   "album": "His Story",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/02/961/302961_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "845586",
+   "rank": 69,
+   "title": "내 기쁨은 너가 벤틀리를 끄는 거야",
+   "artist": "김승민",
+   "album": "PROTOTYPE RESEARCH #0063",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/43/373/10743373_20211018161315_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "34100776",
    "genre": "랩/힙합",
-   "videoId": "KUi3kGl5Jbg",
-   "ytTitle": "I Love U Oh Thank U (Feat. 김태우)",
-   "ytChannel": "MC몽",
-   "ytSeconds": 253
+   "videoId": "mDasMVAMaLA",
+   "ytTitle": "My pleasure Is That You Ride The Bentley (내 기쁨은 너가 벤틀리를 끄는 거야)",
+   "ytChannel": "Kim Seungmin - Topic",
+   "ytSeconds": 182
+  },
+  {
+   "rank": 70,
+   "title": "아름다워",
+   "artist": "창모 (CHANGMO)",
+   "album": "돈 벌 시간 2",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/98/920/2698920_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "8276709",
+   "genre": "랩/힙합",
+   "videoId": "ywwU5ka1fBs",
+   "ytTitle": "창모 (CHANGMO) - 아름다워 (Beautiful) (OFFICIAL AUDIO)",
+   "ytChannel": "CHANGMO",
+   "ytSeconds": 221
+  },
+  {
+   "rank": 71,
+   "title": "띠로리 (DDI RO RI)",
+   "artist": "MEOVV (미야오)",
+   "album": "BITE NOW",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/136/96/373/13696373_20260529155059_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "602125921",
+   "genre": "랩/힙합",
+   "videoId": "aHM2RKeMaeM",
+   "ytTitle": "MEOVV(미야오) - ‘띠로리 (DDI RO RI)’ M/V",
+   "ytChannel": "THEBLACKLABEL",
+   "ytSeconds": 199
   },
   {
    "rank": 72,
@@ -946,6 +946,19 @@
   },
   {
    "rank": 73,
+   "title": "문득",
+   "artist": "BE'O (비오)",
+   "album": "Bipolar",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/01/149/10601149_20210430171555_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "33448767",
+   "genre": "랩/힙합",
+   "videoId": "ujLxG17Pxx4",
+   "ytTitle": "[MV] BE'O (비오) - 문득",
+   "ytChannel": "HIT10",
+   "ytSeconds": 162
+  },
+  {
+   "rank": 74,
    "title": "한여름밤의 꿀",
    "artist": "San E (산이), 레이나",
    "album": "San E, 레이나 Project Single '한여름밤의 꿀'",
@@ -956,19 +969,6 @@
    "ytTitle": "San E, 레이나 (Raina) '한여름밤의 꿀 : 다시 여름' M/V",
    "ytChannel": "San E",
    "ytSeconds": 237
-  },
-  {
-   "rank": 74,
-   "title": "아름다워",
-   "artist": "창모 (CHANGMO)",
-   "album": "돈 벌 시간 2",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/98/920/2698920_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "8276709",
-   "genre": "랩/힙합",
-   "videoId": "ywwU5ka1fBs",
-   "ytTitle": "창모 (CHANGMO) - 아름다워 (Beautiful) (OFFICIAL AUDIO)",
-   "ytChannel": "CHANGMO",
-   "ytSeconds": 221
   },
   {
    "rank": 75,
@@ -985,6 +985,32 @@
   },
   {
    "rank": 76,
+   "title": "우연히 봄",
+   "artist": "로꼬, 유주 (YUJU)",
+   "album": "냄새를 보는 소녀 OST Part.2",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/12/287/2312287_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "5650996",
+   "genre": "랩/힙합",
+   "videoId": "LCZrhy6PbmY",
+   "ytTitle": "[MV] Loco, YUJU(로꼬, 유주) - Spring Is Gone by chance(우연히 봄)",
+   "ytChannel": "SUPER SOUND Bugs!",
+   "ytSeconds": 146
+  },
+  {
+   "rank": 77,
+   "title": "I Love U Oh Thank U (Feat. 김태우 Of God)",
+   "artist": "MC몽",
+   "album": "His Story",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/02/961/302961_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "845586",
+   "genre": "랩/힙합",
+   "videoId": "KUi3kGl5Jbg",
+   "ytTitle": "I Love U Oh Thank U (Feat. 김태우)",
+   "ytChannel": "MC몽",
+   "ytSeconds": 253
+  },
+  {
+   "rank": 78,
    "title": "GO!",
    "artist": "CORTIS (코르티스)",
    "album": "COLOR OUTSIDE THE LINES",
@@ -997,20 +1023,7 @@
    "ytSeconds": 187
   },
   {
-   "rank": 77,
-   "title": "띠로리 (DDI RO RI)",
-   "artist": "MEOVV (미야오)",
-   "album": "BITE NOW",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/136/96/373/13696373_20260529155059_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "602125921",
-   "genre": "랩/힙합",
-   "videoId": "aHM2RKeMaeM",
-   "ytTitle": "MEOVV(미야오) - ‘띠로리 (DDI RO RI)’ M/V",
-   "ytChannel": "THEBLACKLABEL",
-   "ytSeconds": 199
-  },
-  {
-   "rank": 78,
+   "rank": 79,
    "title": "GONE (Feat. Paloalto) (Prod. TOIL)",
    "artist": "릴러말즈 (Leellamarz), TOIL",
    "album": "GONE",
@@ -1021,19 +1034,6 @@
    "ytTitle": "GONE (Feat. Paloalto) (Prod. TOIL)",
    "ytChannel": "LEELLAMARZ",
    "ytSeconds": 225
-  },
-  {
-   "rank": 79,
-   "title": "문득",
-   "artist": "BE'O (비오)",
-   "album": "Bipolar",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/01/149/10601149_20210430171555_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "33448767",
-   "genre": "랩/힙합",
-   "videoId": "ujLxG17Pxx4",
-   "ytTitle": "[MV] BE'O (비오) - 문득",
-   "ytChannel": "HIT10",
-   "ytSeconds": 162
   },
   {
    "rank": 80,
@@ -1050,19 +1050,6 @@
   },
   {
    "rank": 81,
-   "title": "Alone (Feat. 이하이)",
-   "artist": "쿠기 (Coogie)",
-   "album": "ALONE",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/91/051/10991051_20220627102528_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "35337708",
-   "genre": "랩/힙합",
-   "videoId": "V9G32deO0bk",
-   "ytTitle": "쿠기 (Coogie) - Alone (Feat. 이하이 (LeeHi)) Official MV (ENG)",
-   "ytChannel": "AOMGOFFICIAL",
-   "ytSeconds": 181
-  },
-  {
-   "rank": 82,
    "title": "악몽",
    "artist": "ASH ISLAND",
    "album": "More ASH",
@@ -1075,7 +1062,7 @@
    "ytSeconds": 116
   },
   {
-   "rank": 83,
+   "rank": 82,
    "title": "검정색하트 (Feat. Leellamarz, BE'O)",
    "artist": "TOIL",
    "album": "Between Sat & Sun",
@@ -1086,6 +1073,19 @@
    "ytTitle": "[CHOREO] TOIL - 검정색하트 (Feat. Leellamarz, BE'O) Choreography.Larf | 코레오 댄스학원 실용무용학원",
    "ytChannel": "2RABBEAT DANCE STUDIO",
    "ytSeconds": 164
+  },
+  {
+   "rank": 83,
+   "title": "Alone (Feat. 이하이)",
+   "artist": "쿠기 (Coogie)",
+   "album": "ALONE",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/91/051/10991051_20220627102528_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "35337708",
+   "genre": "랩/힙합",
+   "videoId": "V9G32deO0bk",
+   "ytTitle": "쿠기 (Coogie) - Alone (Feat. 이하이 (LeeHi)) Official MV (ENG)",
+   "ytChannel": "AOMGOFFICIAL",
+   "ytSeconds": 181
   },
   {
    "rank": 84,
@@ -1102,19 +1102,6 @@
   },
   {
    "rank": 85,
-   "title": "Stay With Me",
-   "artist": "찬열 (CHANYEOL), 펀치 (Punch)",
-   "album": "도깨비 OST Part.1",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/20/654/10020654_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30132687",
-   "genre": "랩/힙합",
-   "videoId": "pcKR0LPwoYs",
-   "ytTitle": "[도깨비 OST Part 1] 찬열, 펀치 (CHANYEOL, PUNCH) - Stay With Me MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 192
-  },
-  {
-   "rank": 86,
    "title": "수취인 불명",
    "artist": "프리스타일",
    "album": "수취인불명",
@@ -1127,17 +1114,30 @@
    "ytSeconds": 254
   },
   {
-   "rank": 87,
-   "title": "last day",
-   "artist": "Royal 44",
-   "album": "Unwanted Life",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/78/327/10878327_20220223164736_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "34687593",
+   "rank": 86,
+   "title": "싱숭생숭 (SsSs)",
+   "artist": "다이나믹 듀오, 박정현",
+   "album": "싱숭생숭 (SsSs)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/93/914/2293914_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "5493729",
    "genre": "랩/힙합",
-   "videoId": "btLRj_ueSeA",
-   "ytTitle": "last day",
-   "ytChannel": "Royal 44",
-   "ytSeconds": 130
+   "videoId": "GxAOaN74_nY",
+   "ytTitle": "SsSs (싱숭생숭 (SSSS))",
+   "ytChannel": "Dynamicduo - 다이나믹 듀오",
+   "ytSeconds": 261
+  },
+  {
+   "rank": 87,
+   "title": "Stay With Me",
+   "artist": "찬열 (CHANYEOL), 펀치 (Punch)",
+   "album": "도깨비 OST Part.1",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/20/654/10020654_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30132687",
+   "genre": "랩/힙합",
+   "videoId": "pcKR0LPwoYs",
+   "ytTitle": "[도깨비 OST Part 1] 찬열, 펀치 (CHANYEOL, PUNCH) - Stay With Me MV",
+   "ytChannel": "STONE MUSIC",
+   "ytSeconds": 192
   },
   {
    "rank": 88,
@@ -1154,19 +1154,6 @@
   },
   {
    "rank": 89,
-   "title": "아는사람 얘기",
-   "artist": "San E (산이)",
-   "album": "아는사람 얘기",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/95/252/2195252_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "4192787",
-   "genre": "랩/힙합",
-   "videoId": "eVdjb3AtKpM",
-   "ytTitle": "[MV] San E(산이) _ Story of someone I know(아는사람 얘기)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 221
-  },
-  {
-   "rank": 90,
    "title": "사계",
    "artist": "양홍원",
    "album": "오보에",
@@ -1179,33 +1166,33 @@
    "ytSeconds": 194
   },
   {
-   "rank": 91,
-   "title": "붕붕 (Feat. 식케이) (Prod. GroovyRoom)",
-   "artist": "김하온 (HAON)",
-   "album": "고등래퍼2 Final",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/58/254/10158254_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "31019584",
+   "rank": 90,
+   "title": "last day",
+   "artist": "Royal 44",
+   "album": "Unwanted Life",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/78/327/10878327_20220223164736_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "34687593",
    "genre": "랩/힙합",
-   "videoId": "cDq1vUwM21k",
-   "ytTitle": "[고등래퍼2 Final] 김하온 (HAON) - 붕붕 (Feat. Sik-K) (Prod. GroovyRoom) (Official Audio)",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 235
+   "videoId": "btLRj_ueSeA",
+   "ytTitle": "last day",
+   "ytChannel": "Royal 44",
+   "ytSeconds": 130
+  },
+  {
+   "rank": 91,
+   "title": "눈 (Prod. 기리보이)",
+   "artist": "Lil tachi, 호치키스 (HOTCHKISS)",
+   "album": "고등래퍼3 팀대항전 Part 1",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/61/773/10261773_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "31671295",
+   "genre": "랩/힙합",
+   "videoId": "_9A-UUIamxM",
+   "ytTitle": "Lil tachi, 호치키스 (HOTCHKISS) - 눈 (Prod. 기리보이)",
+   "ytChannel": "노지훈",
+   "ytSeconds": 210
   },
   {
    "rank": 92,
-   "title": "Angel",
-   "artist": "타이거JK, 윤미래, 비지 (Bizzy)",
-   "album": "Angel",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/94/107/2294107_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "5495681",
-   "genre": "랩/힙합",
-   "videoId": "XNQCyR8_2EQ",
-   "ytTitle": "[MV]  Yoonmirae(윤미래) with Tiger JK(타이거JK) & Bizzy(비지) _ Angel",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 263
-  },
-  {
-   "rank": 93,
    "title": "인생영화 (Feat. 정지소)",
    "artist": "pH-1",
    "album": "HANDS",
@@ -1218,59 +1205,20 @@
    "ytSeconds": 292
   },
   {
-   "rank": 94,
-   "title": "눈물샤워 (Feat. 에일리)",
-   "artist": "배치기",
-   "album": "4집 Part.2",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/72/455/2172455_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "4011596",
+   "rank": 93,
+   "title": "붕붕 (Feat. 식케이) (Prod. GroovyRoom)",
+   "artist": "김하온 (HAON)",
+   "album": "고등래퍼2 Final",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/58/254/10158254_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "31019584",
    "genre": "랩/힙합",
-   "videoId": "OZmy01O6UIo",
-   "ytTitle": "[M/V] 눈물샤워 (feat. 에일리) - 배치기",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 234
-  },
-  {
-   "rank": 95,
-   "title": "One (Feat. 지선)",
-   "artist": "에픽하이 (EPIK HIGH)",
-   "album": "Pieces, Part One",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/76/100/376100_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "1850242",
-   "genre": "랩/힙합",
-   "videoId": "OpTKLNjUdwQ",
-   "ytTitle": "에픽하이(Epik high) - One (Feat. 지선)",
+   "videoId": "cDq1vUwM21k",
+   "ytTitle": "[고등래퍼2 Final] 김하온 (HAON) - 붕붕 (Feat. Sik-K) (Prod. GroovyRoom) (Official Audio)",
    "ytChannel": "STONE MUSIC",
-   "ytSeconds": 250
+   "ytSeconds": 235
   },
   {
-   "rank": 96,
-   "title": "비 오는 날 듣기 좋은 노래 (Feat. Colde)",
-   "artist": "에픽하이 (EPIK HIGH)",
-   "album": "비 오는 날 듣기 좋은 노래",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/39/807/10639807_20210629105502_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "33632153",
-   "genre": "랩/힙합",
-   "videoId": "0CS8qFgFHxU",
-   "ytTitle": "Epik High (에픽하이) - 비 오는 날 듣기 좋은 노래 (Rain Song) ft. Colde | Official MV",
-   "ytChannel": "에픽하이",
-   "ytSeconds": 244
-  },
-  {
-   "rank": 97,
-   "title": "광대 (Feat. B.M.K)",
-   "artist": "리쌍",
-   "album": "Library Of Soul",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/08/473/308473_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "971441",
-   "genre": "랩/힙합",
-   "videoId": "eu7lsFJs0HM",
-   "ytTitle": "리쌍 - 광대 (feat. BMK)",
-   "ytChannel": "soup",
-   "ytSeconds": 228
-  },
-  {
-   "rank": 98,
+   "rank": 94,
    "title": "NOT SORRY (Feat. pH-1) (Prod. by Slom)",
    "artist": "이영지",
    "album": "쇼미더머니 11 Episode 3",
@@ -1283,7 +1231,20 @@
    "ytSeconds": 237
   },
   {
-   "rank": 99,
+   "rank": 95,
+   "title": "아는사람 얘기",
+   "artist": "San E (산이)",
+   "album": "아는사람 얘기",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/95/252/2195252_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "4192787",
+   "genre": "랩/힙합",
+   "videoId": "eVdjb3AtKpM",
+   "ytTitle": "[MV] San E(산이) _ Story of someone I know(아는사람 얘기)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 221
+  },
+  {
+   "rank": 96,
    "title": "몽환의 숲 (Feat. 이루마)",
    "artist": "키네틱 플로우",
    "album": "Challenge 4 da Change",
@@ -1296,17 +1257,56 @@
    "ytSeconds": 245
   },
   {
-   "rank": 100,
-   "title": "걘 아니야",
-   "artist": "지코 (ZICO)",
-   "album": "THINKING Part.1",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/33/851/10333851_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "32071686",
+   "rank": 97,
+   "title": "눈물샤워 (Feat. 에일리)",
+   "artist": "배치기",
+   "album": "4집 Part.2",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/72/455/2172455_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "4011596",
    "genre": "랩/힙합",
-   "videoId": "kVtmZWcmcRk",
-   "ytTitle": "ZICO (지코) ‘걘 아니야’ Stage Cam @ ZICO LIVE : JOIN THE PARADE",
-   "ytChannel": "ZICO",
-   "ytSeconds": 229
+   "videoId": "OZmy01O6UIo",
+   "ytTitle": "[M/V] 눈물샤워 (feat. 에일리) - 배치기",
+   "ytChannel": "SUPER SOUND Bugs!",
+   "ytSeconds": 234
+  },
+  {
+   "rank": 98,
+   "title": "OK OK OK (Feat. ZICO)",
+   "artist": "식케이 (Sik-K), Lil Moshpit",
+   "album": "ANTIHERO",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/153/06/567/15306567_20261209155939_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "604249845",
+   "genre": "랩/힙합",
+   "videoId": "TQLVa3iVtTw",
+   "ytTitle": "OK OK OK (Feat. ZICO)",
+   "ytChannel": "Sik K",
+   "ytSeconds": 178
+  },
+  {
+   "rank": 99,
+   "title": "광대 (Feat. B.M.K)",
+   "artist": "리쌍",
+   "album": "Library Of Soul",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/08/473/308473_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "971441",
+   "genre": "랩/힙합",
+   "videoId": "eu7lsFJs0HM",
+   "ytTitle": "리쌍 - 광대 (feat. BMK)",
+   "ytChannel": "soup",
+   "ytSeconds": 228
+  },
+  {
+   "rank": 100,
+   "title": "연애소설 (Feat. 아이유)",
+   "artist": "에픽하이 (EPIK HIGH)",
+   "album": "WE'VE DONE SOMETHING WONDERFUL",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/05/030/10105030_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30688500",
+   "genre": "랩/힙합",
+   "videoId": "_M4Tki-fTSI",
+   "ytTitle": "에픽하이(EPIK HIGH) feat 아이유 (IU) '연애소설'(no자막) Love story FMV Music Video",
+   "ytChannel": "쇼쏭 / ShowYourSong",
+   "ytSeconds": 239
   }
  ]
 }

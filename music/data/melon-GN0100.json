@@ -3,8 +3,8 @@
  "chart": "발라드",
  "chartId": "GN0100",
  "code": "GN0100",
- "date": "2026-12-26",
- "updatedAt": "2026-12-28T06:13:14+09:00",
+ "date": "2026-12-27",
+ "updatedAt": "2026-12-28T18:12:54+09:00",
  "count": 100,
  "matched": 100,
  "songs": [
@@ -49,6 +49,19 @@
   },
   {
    "rank": 4,
+   "title": "눈이 오잖아(Feat.헤이즈)",
+   "artist": "이무진",
+   "album": "눈이 오잖아(Feat.헤이즈)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/01/677/10801677_20211202181813_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "34360855",
+   "genre": "발라드",
+   "videoId": "9MJsZUCfuwM",
+   "ytTitle": "이무진 _ 눈이 오잖아(Feat.헤이즈) | 스페셜클립 | Special Clip | When it snows | 라이브 | LIVE | 4K",
+   "ytChannel": "1theK Originals - 원더케이 오리지널",
+   "ytSeconds": 242
+  },
+  {
+   "rank": 5,
    "title": "너의 모든 순간",
    "artist": "성시경",
    "album": "별에서 온 그대 OST Part.7",
@@ -61,7 +74,7 @@
    "ytSeconds": 344
   },
   {
-   "rank": 5,
+   "rank": 6,
    "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
    "artist": "AKMU (악뮤)",
    "album": "항해",
@@ -74,7 +87,7 @@
    "ytSeconds": 296
   },
   {
-   "rank": 6,
+   "rank": 7,
    "title": "Good Goodbye",
    "artist": "화사 (HWASA)",
    "album": "Good Goodbye",
@@ -85,19 +98,6 @@
    "ytTitle": "화사 (HWASA) - 'Good Goodbye' MV",
    "ytChannel": "HWASA",
    "ytSeconds": 226
-  },
-  {
-   "rank": 7,
-   "title": "눈이 오잖아(Feat.헤이즈)",
-   "artist": "이무진",
-   "album": "눈이 오잖아(Feat.헤이즈)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/01/677/10801677_20211202181813_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "34360855",
-   "genre": "발라드",
-   "videoId": "9MJsZUCfuwM",
-   "ytTitle": "이무진 _ 눈이 오잖아(Feat.헤이즈) | 스페셜클립 | Special Clip | When it snows | 라이브 | LIVE | 4K",
-   "ytChannel": "1theK Originals - 원더케이 오리지널",
-   "ytSeconds": 242
   },
   {
    "rank": 8,
@@ -140,19 +140,6 @@
   },
   {
    "rank": 11,
-   "title": "크리스마스니까",
-   "artist": "성시경, 박효신, 이석훈, 서인국, VIXX (빅스)",
-   "album": "Jelly Christmas 2012 HEART PROJECT",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/68/409/2168409_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "3973781",
-   "genre": "발라드",
-   "videoId": "JkRKxxLiDNI",
-   "ytTitle": "성시경, 박효신, 이석훈, 서인국, 빅스 - 크리스마스니까 Music Video",
-   "ytChannel": "Jellyfishenter",
-   "ytSeconds": 229
-  },
-  {
-   "rank": 12,
    "title": "타임캡슐",
    "artist": "다비치",
    "album": "타임캡슐",
@@ -165,7 +152,7 @@
    "ytSeconds": 263
   },
   {
-   "rank": 13,
+   "rank": 12,
    "title": "Popcorn",
    "artist": "도경수(D.O.)",
    "album": "성장 - THE 3RD MINI ALBUM",
@@ -178,7 +165,7 @@
    "ytSeconds": 208
   },
   {
-   "rank": 14,
+   "rank": 13,
    "title": "봄 내음보다 너를",
    "artist": "김나영",
    "album": "봄 내음보다 너를",
@@ -191,7 +178,7 @@
    "ytSeconds": 228
   },
   {
-   "rank": 15,
+   "rank": 14,
    "title": "천상연",
    "artist": "이창섭",
    "album": "천상연 (웹툰 '선녀외전' X 이창섭 (LEE CHANGSUB))",
@@ -204,7 +191,7 @@
    "ytSeconds": 100
   },
   {
-   "rank": 16,
+   "rank": 15,
    "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
    "artist": "너드커넥션 (Nerd Connection)",
    "album": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
@@ -217,7 +204,7 @@
    "ytSeconds": 241
   },
   {
-   "rank": 17,
+   "rank": 16,
    "title": "모든 날, 모든 순간 (Every day, Every Moment)",
    "artist": "폴킴",
    "album": "'키스 먼저 할까요?' OST Part.3",
@@ -230,7 +217,7 @@
    "ytSeconds": 234
   },
   {
-   "rank": 18,
+   "rank": 17,
    "title": "모르시나요(PROD.로코베리)",
    "artist": "조째즈",
    "album": "모르시나요",
@@ -241,6 +228,19 @@
    "ytTitle": "[MV] ZO ZAZZ(조째즈) _ Don`t you know(PROD.ROCOBERRY)(모르시나요(PROD.로코베리))",
    "ytChannel": "1theK (원더케이)",
    "ytSeconds": 307
+  },
+  {
+   "rank": 18,
+   "title": "그대 작은 나의 세상이 되어",
+   "artist": "카더가든",
+   "album": "부재",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/54/647/10554647_20210127173809_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "33241003",
+   "genre": "발라드",
+   "videoId": "ZurHW2kBqrw",
+   "ytTitle": "[Official Audio] 카더가든 (Car, the garden) - 그대 작은 나의 세상이 되어",
+   "ytChannel": "카더가든 (Car, the garden)",
+   "ytSeconds": 207
   },
   {
    "rank": 19,
@@ -257,19 +257,32 @@
   },
   {
    "rank": 20,
-   "title": "그대 작은 나의 세상이 되어",
-   "artist": "카더가든",
-   "album": "부재",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/54/647/10554647_20210127173809_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "33241003",
+   "title": "눈사람",
+   "artist": "정승환",
+   "album": "그리고 봄",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/36/251/10136251_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30877002",
    "genre": "발라드",
-   "videoId": "ZurHW2kBqrw",
-   "ytTitle": "[Official Audio] 카더가든 (Car, the garden) - 그대 작은 나의 세상이 되어",
-   "ytChannel": "카더가든 (Car, the garden)",
-   "ytSeconds": 207
+   "videoId": "gPNu9OIj4Zo",
+   "ytTitle": "[MV] Jung Seung Hwan(정승환) _ The Snowman(눈사람)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 280
   },
   {
    "rank": 21,
+   "title": "크리스마스니까",
+   "artist": "성시경, 박효신, 이석훈, 서인국, VIXX (빅스)",
+   "album": "Jelly Christmas 2012 HEART PROJECT",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/68/409/2168409_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "3973781",
+   "genre": "발라드",
+   "videoId": "JkRKxxLiDNI",
+   "ytTitle": "성시경, 박효신, 이석훈, 서인국, 빅스 - 크리스마스니까 Music Video",
+   "ytChannel": "Jellyfishenter",
+   "ytSeconds": 229
+  },
+  {
+   "rank": 22,
    "title": "사랑은 늘 도망가",
    "artist": "임영웅",
    "album": "신사와 아가씨 OST Part.2",
@@ -282,7 +295,7 @@
    "ytSeconds": 243
   },
   {
-   "rank": 22,
+   "rank": 23,
    "title": "나는 반딧불",
    "artist": "황가람",
    "album": "나는 반딧불",
@@ -295,7 +308,7 @@
    "ytSeconds": 241
   },
   {
-   "rank": 23,
+   "rank": 24,
    "title": "헤어지자 말해요",
    "artist": "박재정",
    "album": "1집 Alone",
@@ -306,19 +319,6 @@
    "ytTitle": "박재정(Parc Jae Jung) _ 헤어지자 말해요(Let's Say Goodbye)",
    "ytChannel": "1theK (원더케이)",
    "ytSeconds": 253
-  },
-  {
-   "rank": 24,
-   "title": "눈사람",
-   "artist": "정승환",
-   "album": "그리고 봄",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/36/251/10136251_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30877002",
-   "genre": "발라드",
-   "videoId": "gPNu9OIj4Zo",
-   "ytTitle": "[MV] Jung Seung Hwan(정승환) _ The Snowman(눈사람)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 280
   },
   {
    "rank": 25,
@@ -400,32 +400,6 @@
   },
   {
    "rank": 31,
-   "title": "Merry & Happy",
-   "artist": "TWICE (트와이스)",
-   "album": "Merry & Happy",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/18/955/10118955_20260306153044_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30781482",
-   "genre": "발라드",
-   "videoId": "gfKPzQN_9ng",
-   "ytTitle": "TWICE \"Merry & Happy\" 2022ver. - Mini M/V",
-   "ytChannel": "TWICE",
-   "ytSeconds": 213
-  },
-  {
-   "rank": 32,
-   "title": "겨울 고백",
-   "artist": "성시경, 박효신, 서인국, VIXX (빅스), 여동생",
-   "album": "Jelly Christmas 2013",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/20/514/2220514_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "4354180",
-   "genre": "발라드",
-   "videoId": "jwS_UbJ2Geg",
-   "ytTitle": "성시경, 박효신, 서인국, 빅스(VIXX), 여동생-겨울고백(Winter Propose) Official M/V",
-   "ytChannel": "Jellyfishenter",
-   "ytSeconds": 251
-  },
-  {
-   "rank": 33,
    "title": "순간을 영원처럼",
    "artist": "임영웅",
    "album": "IM HERO 2",
@@ -438,7 +412,7 @@
    "ytSeconds": 216
   },
   {
-   "rank": 34,
+   "rank": 32,
    "title": "사랑은 왜 해",
    "artist": "최정철",
    "album": "Identity",
@@ -451,20 +425,7 @@
    "ytSeconds": 239
   },
   {
-   "rank": 35,
-   "title": "여름아 부탁해",
-   "artist": "볼빨간사춘기",
-   "album": "여름아 부탁해",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/138/23/274/13823274_20260721152311_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "602552833",
-   "genre": "발라드",
-   "videoId": "hrkELy64_zA",
-   "ytTitle": "볼빨간사춘기 BOL4 '여름아 부탁해' Special Clip (with 적재)",
-   "ytChannel": "볼빨간사춘기 BOL4",
-   "ytSeconds": 237
-  },
-  {
-   "rank": 36,
+   "rank": 33,
    "title": "희재",
    "artist": "성시경",
    "album": "국화꽃 향기 OST",
@@ -477,7 +438,20 @@
    "ytSeconds": 357
   },
   {
-   "rank": 37,
+   "rank": 34,
+   "title": "여름아 부탁해",
+   "artist": "볼빨간사춘기",
+   "album": "여름아 부탁해",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/138/23/274/13823274_20260721152311_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "602552833",
+   "genre": "발라드",
+   "videoId": "hrkELy64_zA",
+   "ytTitle": "볼빨간사춘기 BOL4 '여름아 부탁해' Special Clip (with 적재)",
+   "ytChannel": "볼빨간사춘기 BOL4",
+   "ytSeconds": 237
+  },
+  {
+   "rank": 35,
    "title": "사랑은 봄비처럼...이별은 겨울비처럼...",
    "artist": "임현정",
    "album": "All That Love",
@@ -490,33 +464,20 @@
    "ytSeconds": 340
   },
   {
-   "rank": 38,
-   "title": "거리에서",
-   "artist": "성시경",
-   "album": "The Ballads",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/28/396/328396_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "1467722",
+   "rank": 36,
+   "title": "겨울 고백",
+   "artist": "성시경, 박효신, 서인국, VIXX (빅스), 여동생",
+   "album": "Jelly Christmas 2013",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/20/514/2220514_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "4354180",
    "genre": "발라드",
-   "videoId": "v_K4tnMYsn4",
-   "ytTitle": "[성시경 노래] 37. 거리에서 l Sung Si Kyung Music",
-   "ytChannel": "성시경 SUNG SI KYUNG",
-   "ytSeconds": 380
+   "videoId": "jwS_UbJ2Geg",
+   "ytTitle": "성시경, 박효신, 서인국, 빅스(VIXX), 여동생-겨울고백(Winter Propose) Official M/V",
+   "ytChannel": "Jellyfishenter",
+   "ytSeconds": 251
   },
   {
-   "rank": 39,
-   "title": "달리 표현할 수 없어요",
-   "artist": "로이킴",
-   "album": "달리 표현할 수 없어요",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/76/812/12176812_20251024184132_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "600359330",
-   "genre": "발라드",
-   "videoId": "mR-kkHE0-tU",
-   "ytTitle": "로이킴 (Roy Kim) - 달리 표현할 수 없어요 (No Words Can Say) Music Video",
-   "ytChannel": "로이킴 Roy Kim",
-   "ytSeconds": 238
-  },
-  {
-   "rank": 40,
+   "rank": 37,
    "title": "첫눈처럼 너에게 가겠다",
    "artist": "에일리(Ailee)",
    "album": "도깨비 OST Part.9",
@@ -529,17 +490,56 @@
    "ytSeconds": 231
   },
   {
-   "rank": 41,
-   "title": "12월의 기적 (Miracles In December)",
-   "artist": "EXO",
-   "album": "겨울 스페셜 앨범 '12월의 기적 (Miracles In December)'",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/19/671/2219671_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "4347674",
+   "rank": 38,
+   "title": "달리 표현할 수 없어요",
+   "artist": "로이킴",
+   "album": "달리 표현할 수 없어요",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/76/812/12176812_20251024184132_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "600359330",
    "genre": "발라드",
-   "videoId": "yVLxRXoLaas",
-   "ytTitle": "EXO 엑소 '12월의 기적 (Miracles in December)' MV (Korean Ver.)",
-   "ytChannel": "SMTOWN",
-   "ytSeconds": 274
+   "videoId": "mR-kkHE0-tU",
+   "ytTitle": "로이킴 (Roy Kim) - 달리 표현할 수 없어요 (No Words Can Say) Music Video",
+   "ytChannel": "로이킴 Roy Kim",
+   "ytSeconds": 238
+  },
+  {
+   "rank": 39,
+   "title": "거리에서",
+   "artist": "성시경",
+   "album": "The Ballads",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/28/396/328396_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "1467722",
+   "genre": "발라드",
+   "videoId": "v_K4tnMYsn4",
+   "ytTitle": "[성시경 노래] 37. 거리에서 l Sung Si Kyung Music",
+   "ytChannel": "성시경 SUNG SI KYUNG",
+   "ytSeconds": 380
+  },
+  {
+   "rank": 40,
+   "title": "Merry & Happy",
+   "artist": "TWICE (트와이스)",
+   "album": "Merry & Happy",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/18/955/10118955_20260306153044_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30781482",
+   "genre": "발라드",
+   "videoId": "gfKPzQN_9ng",
+   "ytTitle": "TWICE \"Merry & Happy\" 2022ver. - Mini M/V",
+   "ytChannel": "TWICE",
+   "ytSeconds": 213
+  },
+  {
+   "rank": 41,
+   "title": "사랑한 만큼",
+   "artist": "팀(Tim)",
+   "album": "Love Is...",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/59/860/359860_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "1753876",
+   "genre": "발라드",
+   "videoId": "CgmGJZjLmes",
+   "ytTitle": "사랑한 만큼",
+   "ytChannel": "Tim - Topic",
+   "ytSeconds": 282
   },
   {
    "rank": 42,
@@ -556,19 +556,6 @@
   },
   {
    "rank": 43,
-   "title": "사랑한 만큼",
-   "artist": "팀(Tim)",
-   "album": "Love Is...",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/59/860/359860_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "1753876",
-   "genre": "발라드",
-   "videoId": "CgmGJZjLmes",
-   "ytTitle": "사랑한 만큼",
-   "ytChannel": "Tim - Topic",
-   "ytSeconds": 282
-  },
-  {
-   "rank": 44,
    "title": "응급실",
    "artist": "izi",
    "album": "쾌걸춘향 OST",
@@ -581,7 +568,33 @@
    "ytSeconds": 227
   },
   {
+   "rank": 44,
+   "title": "비 오는 새벽 소리",
+   "artist": "민희",
+   "album": "천천히 강렬하게 (Soundtrack from Netflix Series)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/159/48/943/15948943_20261222112258_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "604409157",
+   "genre": "발라드",
+   "videoId": "WMREP5MKKvU",
+   "ytTitle": "비 오는 새벽 소리, 네가 더 그리워져… 🌧️ | Shilla - 비 오는 새벽 소리 (Full ver.)",
+   "ytChannel": "ALPHON (알퐁)",
+   "ytSeconds": 243
+  },
+  {
    "rank": 45,
+   "title": "눈 (Feat. 이문세)",
+   "artist": "Zion.T",
+   "album": "눈",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/14/798/10114798_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30753021",
+   "genre": "발라드",
+   "videoId": "fiGSDywrX1Y",
+   "ytTitle": "Zion.T – '눈(SNOW) (feat.이문세)' M/V",
+   "ytChannel": "YG ENTERTAINMENT",
+   "ytSeconds": 434
+  },
+  {
+   "rank": 46,
    "title": "인사",
    "artist": "범진",
    "album": "인사",
@@ -594,33 +607,7 @@
    "ytSeconds": 231
   },
   {
-   "rank": 46,
-   "title": "This Christmas",
-   "artist": "태연 (TAEYEON)",
-   "album": "This Christmas - Winter is Coming",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/19/324/10119324_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30784187",
-   "genre": "발라드",
-   "videoId": "19M7FIx3BOE",
-   "ytTitle": "Kim Taeyeon - This Christmas (Official Audio)",
-   "ytChannel": "KimTaeyeonVEVO",
-   "ytSeconds": 278
-  },
-  {
    "rank": 47,
-   "title": "참다행이야",
-   "artist": "에스파파(S.Papa.)",
-   "album": "Rebegining Story 2004",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/12/193/312193_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "1085869",
-   "genre": "발라드",
-   "videoId": "B2_B6p6-Rs4",
-   "ytTitle": "[MV] 에스파파(S.Papa.) - 참다행이야 (That's a relief) | Official Music Video",
-   "ytChannel": "VOSTOK_MUSIC / 보스토크뮤직",
-   "ytSeconds": 307
-  },
-  {
-   "rank": 48,
    "title": "사랑할 수밖에",
    "artist": "볼빨간사춘기",
    "album": "Merry Go Round",
@@ -631,6 +618,19 @@
    "ytTitle": "[MV] BOL4(볼빨간사춘기) - Eternal love(사랑할 수밖에)",
    "ytChannel": "SUPER SOUND Bugs!",
    "ytSeconds": 232
+  },
+  {
+   "rank": 48,
+   "title": "12월의 기적 (Miracles In December)",
+   "artist": "EXO",
+   "album": "겨울 스페셜 앨범 '12월의 기적 (Miracles In December)'",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/19/671/2219671_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "4347674",
+   "genre": "발라드",
+   "videoId": "yVLxRXoLaas",
+   "ytTitle": "EXO 엑소 '12월의 기적 (Miracles in December)' MV (Korean Ver.)",
+   "ytChannel": "SMTOWN",
+   "ytSeconds": 274
   },
   {
    "rank": 49,
@@ -660,6 +660,19 @@
   },
   {
    "rank": 51,
+   "title": "참다행이야",
+   "artist": "에스파파(S.Papa.)",
+   "album": "Rebegining Story 2004",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/12/193/312193_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "1085869",
+   "genre": "발라드",
+   "videoId": "B2_B6p6-Rs4",
+   "ytTitle": "[MV] 에스파파(S.Papa.) - 참다행이야 (That's a relief) | Official Music Video",
+   "ytChannel": "VOSTOK_MUSIC / 보스토크뮤직",
+   "ytSeconds": 307
+  },
+  {
+   "rank": 52,
    "title": "부디 행복해질 것",
    "artist": "임영웅",
    "album": "IM HERO 10",
@@ -672,7 +685,7 @@
    "ytSeconds": 285
   },
   {
-   "rank": 52,
+   "rank": 53,
    "title": "가까운 듯 먼 그대여",
    "artist": "카더가든",
    "album": "가까운 듯 먼 그대여",
@@ -685,72 +698,7 @@
    "ytSeconds": 195
   },
   {
-   "rank": 53,
-   "title": "Never Ending Story",
-   "artist": "아이유",
-   "album": "꽃갈피 셋",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/31/781/11831781_20250526162725_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "39051429",
-   "genre": "발라드",
-   "videoId": "VcyZ4WcfsZ4",
-   "ytTitle": "IU 아이유 'Never Ending Story' Official Audio",
-   "ytChannel": "JXS_BP Official",
-   "ytSeconds": 225
-  },
-  {
    "rank": 54,
-   "title": "눈을 감아도(2026)",
-   "artist": "순순희(지환)",
-   "album": "눈을 감아도(2026)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/79/655/12879655_20260224184739_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "601379618",
-   "genre": "발라드",
-   "videoId": "lju9zsUAHTs",
-   "ytTitle": "[풀버전M/V] 순순희(지환) - 눈을 감아도(2026)",
-   "ytChannel": "순순희",
-   "ytSeconds": 258
-  },
-  {
-   "rank": 55,
-   "title": "슬픈 초대장",
-   "artist": "순순희(지환)",
-   "album": "슬픈 초대장",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/86/568/11386568_20231218192452_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "37069064",
-   "genre": "발라드",
-   "videoId": "_-hYncIyKPo",
-   "ytTitle": "🔥[풀영상] 슬픈초대장 - 순순희(지환) OFFICIAL",
-   "ytChannel": "순순희",
-   "ytSeconds": 249
-  },
-  {
-   "rank": 56,
-   "title": "미안해 미워해 사랑해",
-   "artist": "Crush",
-   "album": "눈물의 여왕 OST Part.4",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/49/278/11449278_20240322170237_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "37344905",
-   "genre": "발라드",
-   "videoId": "Z4qVfCi_lUI",
-   "ytTitle": "[MV] Crush - Love You With All My Heart(미안해 미워해 사랑해)",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 245
-  },
-  {
-   "rank": 57,
-   "title": "눈 (Feat. 이문세)",
-   "artist": "Zion.T",
-   "album": "눈",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/14/798/10114798_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30753021",
-   "genre": "발라드",
-   "videoId": "fiGSDywrX1Y",
-   "ytTitle": "Zion.T – '눈(SNOW) (feat.이문세)' M/V",
-   "ytChannel": "YG ENTERTAINMENT",
-   "ytSeconds": 434
-  },
-  {
-   "rank": 58,
    "title": "나무",
    "artist": "카더가든",
    "album": "나무",
@@ -763,20 +711,33 @@
    "ytSeconds": 233
   },
   {
-   "rank": 59,
-   "title": "이 사랑",
-   "artist": "다비치",
-   "album": "태양의 후예 OST Part.3",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/69/778/2669778_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "8071102",
+   "rank": 55,
+   "title": "Never Ending Story",
+   "artist": "아이유",
+   "album": "꽃갈피 셋",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/31/781/11831781_20250526162725_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "39051429",
    "genre": "발라드",
-   "videoId": "XyzaMpAVm3s",
-   "ytTitle": "[MV] DAVICHI(다비치) - This Love(이 사랑) l Descendants of the Sun 태양의 후예 OST",
-   "ytChannel": "MUSIC&NEW 뮤직앤뉴",
-   "ytSeconds": 230
+   "videoId": "VcyZ4WcfsZ4",
+   "ytTitle": "IU 아이유 'Never Ending Story' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 225
   },
   {
-   "rank": 60,
+   "rank": 56,
+   "title": "눈을 감아도(2026)",
+   "artist": "순순희(지환)",
+   "album": "눈을 감아도(2026)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/79/655/12879655_20260224184739_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "601379618",
+   "genre": "발라드",
+   "videoId": "lju9zsUAHTs",
+   "ytTitle": "[풀버전M/V] 순순희(지환) - 눈을 감아도(2026)",
+   "ytChannel": "순순희",
+   "ytSeconds": 258
+  },
+  {
+   "rank": 57,
    "title": "날 위한 이별",
    "artist": "미나미 of RESCENE",
    "album": "'95 MBC 서울가요제 본선 Side B",
@@ -789,20 +750,46 @@
    "ytSeconds": 320
   },
   {
-   "rank": 61,
-   "title": "Christmas Tree",
-   "artist": "V",
-   "album": "그 해 우리는 OST Part.5",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/23/566/10823566_20211224141829_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "34461065",
+   "rank": 58,
+   "title": "미안해 미워해 사랑해",
+   "artist": "Crush",
+   "album": "눈물의 여왕 OST Part.4",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/49/278/11449278_20240322170237_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "37344905",
    "genre": "발라드",
-   "videoId": "lj8TV9q59P4",
-   "ytTitle": "[M/V] V - Christmas Tree :: Our Beloved Summer OST Part.5",
-   "ytChannel": "모스트콘텐츠 MOSTCONTENTS",
-   "ytSeconds": 222
+   "videoId": "Z4qVfCi_lUI",
+   "ytTitle": "[MV] Crush - Love You With All My Heart(미안해 미워해 사랑해)",
+   "ytChannel": "SUPER SOUND Bugs!",
+   "ytSeconds": 245
   },
   {
-   "rank": 62,
+   "rank": 59,
+   "title": "슬픈 초대장",
+   "artist": "순순희(지환)",
+   "album": "슬픈 초대장",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/86/568/11386568_20231218192452_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "37069064",
+   "genre": "발라드",
+   "videoId": "_-hYncIyKPo",
+   "ytTitle": "🔥[풀영상] 슬픈초대장 - 순순희(지환) OFFICIAL",
+   "ytChannel": "순순희",
+   "ytSeconds": 249
+  },
+  {
+   "rank": 60,
+   "title": "이 사랑",
+   "artist": "다비치",
+   "album": "태양의 후예 OST Part.3",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/69/778/2669778_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "8071102",
+   "genre": "발라드",
+   "videoId": "XyzaMpAVm3s",
+   "ytTitle": "[MV] DAVICHI(다비치) - This Love(이 사랑) l Descendants of the Sun 태양의 후예 OST",
+   "ytChannel": "MUSIC&NEW 뮤직앤뉴",
+   "ytSeconds": 230
+  },
+  {
+   "rank": 61,
    "title": "너였다면",
    "artist": "정승환",
    "album": "또 오해영 OST Part.5",
@@ -815,20 +802,7 @@
    "ytSeconds": 273
   },
   {
-   "rank": 63,
-   "title": "떠나가요, 떠나지마요 : 시대를 초월한 마음",
-   "artist": "순순희(기태), 백예슬",
-   "album": "떠나가요, 떠나지마요 : 시대를 초월한 마음",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/45/046/13345046_20260422163949_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "601831572",
-   "genre": "발라드",
-   "videoId": "FRB9DFA2Log",
-   "ytTitle": "이누야샤 매드무비 - 떠나가요, 떠나지마요 : 시대를 초월한 마음 - 순순희(기태), 백예슬 Inuyasha MV",
-   "ytChannel": "기태 (순순희) GITAE OFFICIAL",
-   "ytSeconds": 269
-  },
-  {
-   "rank": 64,
+   "rank": 62,
    "title": "널",
    "artist": "이소라",
    "album": "100일의 거짓말 OST Part 2",
@@ -841,20 +815,7 @@
    "ytSeconds": 225
   },
   {
-   "rank": 65,
-   "title": "늦은 밤 너의 집 앞 골목길에서",
-   "artist": "노을",
-   "album": "늦은 밤 너의 집 앞 골목길에서",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/48/811/10348811_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "32156286",
-   "genre": "발라드",
-   "videoId": "kFhf7pjRRjA",
-   "ytTitle": "[MV] Noel(노을) _ Late Night(늦은 밤 너의 집 앞 골목길에서)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 216
-  },
-  {
-   "rank": 66,
+   "rank": 63,
    "title": "어른",
    "artist": "Sondia",
    "album": "나의 아저씨 OST Part.2",
@@ -867,33 +828,20 @@
    "ytSeconds": 284
   },
   {
-   "rank": 67,
-   "title": "미인 (美人)",
-   "artist": "이기찬",
-   "album": "Para Ti",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/43/998/343998_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "1563237",
+   "rank": 64,
+   "title": "떠나가요, 떠나지마요 : 시대를 초월한 마음",
+   "artist": "순순희(기태), 백예슬",
+   "album": "떠나가요, 떠나지마요 : 시대를 초월한 마음",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/45/046/13345046_20260422163949_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "601831572",
    "genre": "발라드",
-   "videoId": "9Zrz0pEsVAE",
-   "ytTitle": "Lee Ki Chan ( 이기찬 ) - Beautiful Woman ( 미인 ) 美人 (Korean)",
-   "ytChannel": "dscAlex",
-   "ytSeconds": 277
+   "videoId": "FRB9DFA2Log",
+   "ytTitle": "이누야샤 매드무비 - 떠나가요, 떠나지마요 : 시대를 초월한 마음 - 순순희(기태), 백예슬 Inuyasha MV",
+   "ytChannel": "기태 (순순희) GITAE OFFICIAL",
+   "ytSeconds": 269
   },
   {
-   "rank": 68,
-   "title": "그리워하다",
-   "artist": "비투비",
-   "album": "Brother Act.",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/02/658/10102658_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30672529",
-   "genre": "발라드",
-   "videoId": "wDkjWSt3HOM",
-   "ytTitle": "BTOB(비투비) - '그리워하다' Official Music Video",
-   "ytChannel": "BTOB 비투비 (Official YouTube Channel)",
-   "ytSeconds": 295
-  },
-  {
-   "rank": 69,
+   "rank": 65,
    "title": "사랑합니다...",
    "artist": "팀(Tim)",
    "album": "Tim 영민",
@@ -906,7 +854,7 @@
    "ytSeconds": 229
   },
   {
-   "rank": 70,
+   "rank": 66,
    "title": "운명 (2025)",
    "artist": "먼데이 키즈, 이이경",
    "album": "먼키의 발자국 Vol.1 With 이이경",
@@ -919,7 +867,33 @@
    "ytSeconds": 289
   },
   {
-   "rank": 71,
+   "rank": 67,
+   "title": "늦은 밤 너의 집 앞 골목길에서",
+   "artist": "노을",
+   "album": "늦은 밤 너의 집 앞 골목길에서",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/48/811/10348811_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "32156286",
+   "genre": "발라드",
+   "videoId": "kFhf7pjRRjA",
+   "ytTitle": "[MV] Noel(노을) _ Late Night(늦은 밤 너의 집 앞 골목길에서)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 216
+  },
+  {
+   "rank": 68,
+   "title": "미인 (美人)",
+   "artist": "이기찬",
+   "album": "Para Ti",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/43/998/343998_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "1563237",
+   "genre": "발라드",
+   "videoId": "9Zrz0pEsVAE",
+   "ytTitle": "Lee Ki Chan ( 이기찬 ) - Beautiful Woman ( 미인 ) 美人 (Korean)",
+   "ytChannel": "dscAlex",
+   "ytSeconds": 277
+  },
+  {
+   "rank": 69,
    "title": "나였으면",
    "artist": "나윤권",
    "album": "중독(中毒)",
@@ -932,7 +906,7 @@
    "ytSeconds": 339
   },
   {
-   "rank": 72,
+   "rank": 70,
    "title": "Timeless",
    "artist": "SG 워너비",
    "album": "Sg Wanna Be+",
@@ -945,20 +919,7 @@
    "ytSeconds": 238
   },
   {
-   "rank": 73,
-   "title": "술 한잔 해요",
-   "artist": "지아",
-   "album": "술 한잔 해요",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/007/41/758/741758_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "2425149",
-   "genre": "발라드",
-   "videoId": "j2t_VmzuZSc",
-   "ytTitle": "[MV] ZIA(지아) _ Have a drink(술 한잔 해요)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 219
-  },
-  {
-   "rank": 74,
+   "rank": 71,
    "title": "yours",
    "artist": "데이먼스 이어 (Damons year)",
    "album": "yours",
@@ -971,17 +932,56 @@
    "ytSeconds": 166
   },
   {
-   "rank": 75,
-   "title": "광화문에서 (At Gwanghwamun)",
-   "artist": "규현 (KYUHYUN)",
-   "album": "The 1st Mini Album '광화문에서 (At Gwanghwamun)'",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/90/324/2290324_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "5458267",
+   "rank": 72,
+   "title": "마치 오늘처럼",
+   "artist": "정승환",
+   "album": "마치 오늘처럼",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/136/25/673/13625673_20260522162442_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "602070767",
    "genre": "발라드",
-   "videoId": "rUbq_IXBaYg",
-   "ytTitle": "KYUHYUN 규현 '광화문에서 (At Gwanghwamun)' MV",
-   "ytChannel": "SMTOWN",
-   "ytSeconds": 286
+   "videoId": "31WRfvgl_f4",
+   "ytTitle": "정승환 '마치 오늘처럼' × 영화 '이프 온리' Official Mood Video",
+   "ytChannel": "정승환 Jung Seung Hwan",
+   "ytSeconds": 275
+  },
+  {
+   "rank": 73,
+   "title": "그리워하다",
+   "artist": "비투비",
+   "album": "Brother Act.",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/02/658/10102658_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30672529",
+   "genre": "발라드",
+   "videoId": "wDkjWSt3HOM",
+   "ytTitle": "BTOB(비투비) - '그리워하다' Official Music Video",
+   "ytChannel": "BTOB 비투비 (Official YouTube Channel)",
+   "ytSeconds": 295
+  },
+  {
+   "rank": 74,
+   "title": "기억해줘요 내 모든 날과 그때를",
+   "artist": "거미 (GUMMY)",
+   "album": "호텔 델루나 OST Part.7",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/103/14/289/10314289_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "31967064",
+   "genre": "발라드",
+   "videoId": "thxedKhIOUk",
+   "ytTitle": "[MV] (GUMMY)거미- Remember Me (기억해줘요 내 모든 날과 그때를) 호텔 델루나 Hotel Del Luna OST Part 7",
+   "ytChannel": "Windz Oz",
+   "ytSeconds": 229
+  },
+  {
+   "rank": 75,
+   "title": "술 한잔 해요",
+   "artist": "지아",
+   "album": "술 한잔 해요",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/007/41/758/741758_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "2425149",
+   "genre": "발라드",
+   "videoId": "j2t_VmzuZSc",
+   "ytTitle": "[MV] ZIA(지아) _ Have a drink(술 한잔 해요)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 219
   },
   {
    "rank": 76,
@@ -998,19 +998,6 @@
   },
   {
    "rank": 77,
-   "title": "White Love (스키장에서)",
-   "artist": "터보",
-   "album": "하얀 겨울 2005",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/11/252/311252_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "1032761",
-   "genre": "발라드",
-   "videoId": "JBKoqaLo5KA",
-   "ytTitle": "White Love `스키장에서... `",
-   "ytChannel": "터보 (TURBO) - Topic",
-   "ytSeconds": 205
-  },
-  {
-   "rank": 78,
    "title": "밤편지",
    "artist": "아이유",
    "album": "밤편지",
@@ -1021,6 +1008,19 @@
    "ytTitle": "[MV] IU(아이유) _ Through the Night(밤편지)",
    "ytChannel": "1theK (원더케이)",
    "ytSeconds": 283
+  },
+  {
+   "rank": 78,
+   "title": "This Christmas",
+   "artist": "태연 (TAEYEON)",
+   "album": "This Christmas - Winter is Coming",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/19/324/10119324_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30784187",
+   "genre": "발라드",
+   "videoId": "19M7FIx3BOE",
+   "ytTitle": "Kim Taeyeon - This Christmas (Official Audio)",
+   "ytChannel": "KimTaeyeonVEVO",
+   "ytSeconds": 278
   },
   {
    "rank": 79,
@@ -1037,32 +1037,19 @@
   },
   {
    "rank": 80,
-   "title": "선물",
-   "artist": "멜로망스",
-   "album": "Moonlight",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/78/176/10078176_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30514366",
+   "title": "광화문에서 (At Gwanghwamun)",
+   "artist": "규현 (KYUHYUN)",
+   "album": "The 1st Mini Album '광화문에서 (At Gwanghwamun)'",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/90/324/2290324_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "5458267",
    "genre": "발라드",
-   "videoId": "qYYJqWsBb1U",
-   "ytTitle": "[MV] MeloMance(멜로망스) _ Gift(선물)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 259
+   "videoId": "rUbq_IXBaYg",
+   "ytTitle": "KYUHYUN 규현 '광화문에서 (At Gwanghwamun)' MV",
+   "ytChannel": "SMTOWN",
+   "ytSeconds": 286
   },
   {
    "rank": 81,
-   "title": "마치 오늘처럼",
-   "artist": "정승환",
-   "album": "마치 오늘처럼",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/136/25/673/13625673_20260522162442_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "602070767",
-   "genre": "발라드",
-   "videoId": "31WRfvgl_f4",
-   "ytTitle": "정승환 '마치 오늘처럼' × 영화 '이프 온리' Official Mood Video",
-   "ytChannel": "정승환 Jung Seung Hwan",
-   "ytSeconds": 275
-  },
-  {
-   "rank": 82,
    "title": "다시 사랑한다면 (니글니글 버터플라이)",
    "artist": "김필",
    "album": "복면가왕 47회",
@@ -1075,43 +1062,56 @@
    "ytSeconds": 243
   },
   {
-   "rank": 83,
-   "title": "기억해줘요 내 모든 날과 그때를",
-   "artist": "거미 (GUMMY)",
-   "album": "호텔 델루나 OST Part.7",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/103/14/289/10314289_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "31967064",
+   "rank": 82,
+   "title": "눈물이 나",
+   "artist": "민희",
+   "album": "천천히 강렬하게 (Soundtrack from Netflix Series)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/159/48/943/15948943_20261222112258_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "604409158",
    "genre": "발라드",
-   "videoId": "thxedKhIOUk",
-   "ytTitle": "[MV] (GUMMY)거미- Remember Me (기억해줘요 내 모든 날과 그때를) 호텔 델루나 Hotel Del Luna OST Part 7",
-   "ytChannel": "Windz Oz",
-   "ytSeconds": 229
+   "videoId": "MnuRqoSeEOg",
+   "ytTitle": "민희 - 눈물이 나 | 천천히 강렬하게 OST 가사 뮤직비디오 (김설현)",
+   "ytChannel": "울컥극장",
+   "ytSeconds": 244
+  },
+  {
+   "rank": 83,
+   "title": "내게 오는 길",
+   "artist": "성시경",
+   "album": "처음처럼",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/000/02/138/2138_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "8302",
+   "genre": "발라드",
+   "videoId": "NmEUdrIjhWs",
+   "ytTitle": "[성시경 노래] 30. 내게 오는 길 l Sung Si Kyung Music",
+   "ytChannel": "성시경 SUNG SI KYUNG",
+   "ytSeconds": 345
   },
   {
    "rank": 84,
-   "title": "이별하러 가는 길",
-   "artist": "임한별",
-   "album": "이별하러 가는 길",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/03/965/10203965_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "31304766",
+   "title": "Christmas Tree",
+   "artist": "V",
+   "album": "그 해 우리는 OST Part.5",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/23/566/10823566_20211224141829_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "34461065",
    "genre": "발라드",
-   "videoId": "jT27daayn_k",
-   "ytTitle": "이별하러 가는 길 (임한별) - 임한별",
-   "ytChannel": "임한별",
-   "ytSeconds": 306
+   "videoId": "lj8TV9q59P4",
+   "ytTitle": "[M/V] V - Christmas Tree :: Our Beloved Summer OST Part.5",
+   "ytChannel": "모스트콘텐츠 MOSTCONTENTS",
+   "ytSeconds": 222
   },
   {
    "rank": 85,
-   "title": "어디에도",
-   "artist": "엠씨더맥스 (M.C the MAX)",
-   "album": "pathos",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/64/299/2664299_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "8033528",
+   "title": "선물",
+   "artist": "멜로망스",
+   "album": "Moonlight",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/78/176/10078176_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30514366",
    "genre": "발라드",
-   "videoId": "va5rf20Un24",
-   "ytTitle": "[MV] M.C THE MAX(엠씨더맥스) - No matter where(어디에도)",
-   "ytChannel": "MUSIC&NEW 뮤직앤뉴",
-   "ytSeconds": 346
+   "videoId": "qYYJqWsBb1U",
+   "ytTitle": "[MV] MeloMance(멜로망스) _ Gift(선물)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 259
   },
   {
    "rank": 86,
@@ -1128,55 +1128,55 @@
   },
   {
    "rank": 87,
-   "title": "LAST DANCE",
-   "artist": "BIGBANG (빅뱅)",
-   "album": "MADE",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/22/709/10022709_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30147446",
+   "title": "크게 울어라",
+   "artist": "로이킴",
+   "album": "크게 울어라",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/146/09/391/14609391_20261001093048_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "603282037",
    "genre": "발라드",
-   "videoId": "--zku6TB5NY",
-   "ytTitle": "BIGBANG - ‘LAST DANCE’ M/V",
-   "ytChannel": "BIGBANG",
-   "ytSeconds": 297
+   "videoId": "8la3SuNxpPQ",
+   "ytTitle": "로이킴 (Roy Kim) - 크게 울어라 (CRY OUT LOUD) MUSIC VIDEO",
+   "ytChannel": "로이킴 Roy Kim",
+   "ytSeconds": 246
   },
   {
    "rank": 88,
-   "title": "삭제",
-   "artist": "이승기",
-   "album": "나방의 꿈",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/000/34/984/34984_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "530124",
+   "title": "한번 더 이별",
+   "artist": "이창섭",
+   "album": "한번 더 이별 (첫사랑 엔딩 X 이창섭)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/120/75/661/12075661_20250826180135_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "39721328",
    "genre": "발라드",
-   "videoId": "VS4Fp2VzobE",
-   "ytTitle": "Delete (삭제)",
-   "ytChannel": "이승기 Lee Seung Gi",
-   "ytSeconds": 253
+   "videoId": "bfrdTUMms8s",
+   "ytTitle": "[영화 '첫사랑 엔딩'] 이창섭 - 한번 더 이별 Special Clip",
+   "ytChannel": "TOON STUDIO",
+   "ytSeconds": 271
   },
   {
    "rank": 89,
-   "title": "내게 오는 길",
-   "artist": "성시경",
-   "album": "처음처럼",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/000/02/138/2138_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "8302",
+   "title": "이별하러 가는 길",
+   "artist": "임한별",
+   "album": "이별하러 가는 길",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/03/965/10203965_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "31304766",
    "genre": "발라드",
-   "videoId": "NmEUdrIjhWs",
-   "ytTitle": "[성시경 노래] 30. 내게 오는 길 l Sung Si Kyung Music",
-   "ytChannel": "성시경 SUNG SI KYUNG",
-   "ytSeconds": 345
+   "videoId": "jT27daayn_k",
+   "ytTitle": "이별하러 가는 길 (임한별) - 임한별",
+   "ytChannel": "임한별",
+   "ytSeconds": 306
   },
   {
    "rank": 90,
-   "title": "가을 안부",
-   "artist": "먼데이 키즈",
-   "album": "가을 안부",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/02/177/10102177_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30669593",
+   "title": "어디에도",
+   "artist": "엠씨더맥스 (M.C the MAX)",
+   "album": "pathos",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/64/299/2664299_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "8033528",
    "genre": "발라드",
-   "videoId": "U7EMw5ulPZ4",
-   "ytTitle": "[Official Audio] 먼데이 키즈 - 가을 안부 (Monday Kiz - When Autumn Comes)",
-   "ytChannel": "먼데이 키즈 Monday Kiz",
-   "ytSeconds": 301
+   "videoId": "va5rf20Un24",
+   "ytTitle": "[MV] M.C THE MAX(엠씨더맥스) - No matter where(어디에도)",
+   "ytChannel": "MUSIC&NEW 뮤직앤뉴",
+   "ytSeconds": 346
   },
   {
    "rank": 91,
@@ -1206,71 +1206,19 @@
   },
   {
    "rank": 93,
-   "title": "한번 더 이별",
-   "artist": "이창섭",
-   "album": "한번 더 이별 (첫사랑 엔딩 X 이창섭)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/120/75/661/12075661_20250826180135_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "39721328",
+   "title": "삭제",
+   "artist": "이승기",
+   "album": "나방의 꿈",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/000/34/984/34984_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "530124",
    "genre": "발라드",
-   "videoId": "bfrdTUMms8s",
-   "ytTitle": "[영화 '첫사랑 엔딩'] 이창섭 - 한번 더 이별 Special Clip",
-   "ytChannel": "TOON STUDIO",
-   "ytSeconds": 271
+   "videoId": "VS4Fp2VzobE",
+   "ytTitle": "Delete (삭제)",
+   "ytChannel": "이승기 Lee Seung Gi",
+   "ytSeconds": 253
   },
   {
    "rank": 94,
-   "title": "크게 울어라",
-   "artist": "로이킴",
-   "album": "크게 울어라",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/146/09/391/14609391_20261001093048_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "603282037",
-   "genre": "발라드",
-   "videoId": "8la3SuNxpPQ",
-   "ytTitle": "로이킴 (Roy Kim) - 크게 울어라 (CRY OUT LOUD) MUSIC VIDEO",
-   "ytChannel": "로이킴 Roy Kim",
-   "ytSeconds": 246
-  },
-  {
-   "rank": 95,
-   "title": "좋니",
-   "artist": "윤종신",
-   "album": "LISTEN 010 좋니",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/73/513/10073513_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "30486509",
-   "genre": "발라드",
-   "videoId": "b1kQvZhQ6_M",
-   "ytTitle": "[MV] Jong Shin Yoon(윤종신) _ Like it(좋니)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 329
-  },
-  {
-   "rank": 96,
-   "title": "소녀",
-   "artist": "오혁",
-   "album": "응답하라 1988 OST Part.3",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/52/150/2652150_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "7942948",
-   "genre": "발라드",
-   "videoId": "bLoO0FSXncg",
-   "ytTitle": "[응답하라 1988 Part 3] 오혁 (OH HYUK) - 소녀 (A Little Girl) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 214
-  },
-  {
-   "rank": 97,
-   "title": "사랑하지 않아서 그랬어",
-   "artist": "임한별",
-   "album": "사랑하지 않아서 그랬어",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/15/072/11215072_20230331123824_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "36334401",
-   "genre": "발라드",
-   "videoId": "ve7vLxUVFpE",
-   "ytTitle": "[MV] Onestar(임한별) _ Because I Don't Love You(사랑하지 않아서 그랬어)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 229
-  },
-  {
-   "rank": 98,
    "title": "흰눈",
    "artist": "이루",
    "album": "이루 LEVEL II",
@@ -1283,7 +1231,72 @@
    "ytSeconds": 273
   },
   {
+   "rank": 95,
+   "title": "가을 안부",
+   "artist": "먼데이 키즈",
+   "album": "가을 안부",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/02/177/10102177_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30669593",
+   "genre": "발라드",
+   "videoId": "U7EMw5ulPZ4",
+   "ytTitle": "[Official Audio] 먼데이 키즈 - 가을 안부 (Monday Kiz - When Autumn Comes)",
+   "ytChannel": "먼데이 키즈 Monday Kiz",
+   "ytSeconds": 301
+  },
+  {
+   "rank": 96,
+   "title": "Darling",
+   "artist": "도경수(D.O.)",
+   "album": "Darling",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/43/073/15143073_20261109173434_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "603882945",
+   "genre": "발라드",
+   "videoId": "KSeciQOgsWM",
+   "ytTitle": "도경수(D.O.) l 'Darling' MV",
+   "ytChannel": "도경수(DOH KYUNG SOO)",
+   "ytSeconds": 254
+  },
+  {
+   "rank": 97,
+   "title": "LAST DANCE",
+   "artist": "BIGBANG (빅뱅)",
+   "album": "MADE",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/22/709/10022709_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "30147446",
+   "genre": "발라드",
+   "videoId": "--zku6TB5NY",
+   "ytTitle": "BIGBANG - ‘LAST DANCE’ M/V",
+   "ytChannel": "BIGBANG",
+   "ytSeconds": 297
+  },
+  {
+   "rank": 98,
+   "title": "소녀",
+   "artist": "오혁",
+   "album": "응답하라 1988 OST Part.3",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/52/150/2652150_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "7942948",
+   "genre": "발라드",
+   "videoId": "bLoO0FSXncg",
+   "ytTitle": "[응답하라 1988 Part 3] 오혁 (OH HYUK) - 소녀 (A Little Girl) MV",
+   "ytChannel": "STONE MUSIC",
+   "ytSeconds": 214
+  },
+  {
    "rank": 99,
+   "title": "서툰 이별을 하려해",
+   "artist": "전상근, 신예영",
+   "album": "서툰 이별을 하려해",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/159/49/858/15949858_20261222154241_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "604411724",
+   "genre": "발라드",
+   "videoId": "She28RXWJMQ",
+   "ytTitle": "서툰 이별을 하려해 (feat. 전상근)",
+   "ytChannel": "윤토벤(Yountoven)",
+   "ytSeconds": 242
+  },
+  {
+   "rank": 100,
    "title": "봄이 와도",
    "artist": "로이킴",
    "album": "봄이 와도",
@@ -1294,19 +1307,6 @@
    "ytTitle": "로이킴 (Roy Kim) - 봄이 와도 (When Spring Comes) Official Video",
    "ytChannel": "로이킴 Roy Kim",
    "ytSeconds": 243
-  },
-  {
-   "rank": 100,
-   "title": "기다리다",
-   "artist": "윤하 (YOUNHA)",
-   "album": "Audition",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/33/687/333687_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "1509829",
-   "genre": "발라드",
-   "videoId": "qDMa-jSouLU",
-   "ytTitle": "[MV] YOUNHA(윤하) _ Waiting(기다리다) (20th Anniversary Edition) Special Clip",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 314
   }
  ]
 }
