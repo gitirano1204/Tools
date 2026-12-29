@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T06:15:40+09:00",
+ "updatedAt": "2026-12-29T18:15:27+09:00",
  "source": "멜론 전체·장르별 TOP100 차트 기반 큐레이션",
  "note": "공식 추천 차트가 아니라, 멜론 차트에 실제로 있는 곡들을 날씨·상황·나이대 기준으로 골라 묶은 플레이리스트입니다.",
  "sections": [
@@ -21,7 +21,7 @@
        "title": "체포하겠어",
        "artist": "아일릿(ILLIT)",
        "album": "BREAK EVEN",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/81/373/15081373_20261026102240_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/81/373/15081373_20261026102240_500.jpg?c2037cc63d2cc1198702f35bef7d5285/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "V2V9-9VhYJo",
        "chart": "전체",
@@ -32,7 +32,7 @@
        "title": "NEON",
        "artist": "A2O, A2O LITE",
        "album": "NEON",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/146/44/795/14644795_20261012141441_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/146/44/795/14644795_20261012141441_500.jpg?b2378de7d6a8cf13812161ba8229172d/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "D968qfUZMUE",
        "chart": "전체",
@@ -43,18 +43,18 @@
        "title": "Dynamite",
        "artist": "방탄소년단",
        "album": "Dynamite (DayTime Version)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/79/150/10479150_20200918102847_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/79/150/10479150_20200918102847_500.jpg?45d847d7dc536eecebd648786c2ea37c/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "gdZLi9oWNZg",
        "chart": "전체",
-       "rank": 82
+       "rank": 75
       },
       {
        "songId": "35454426",
        "title": "Hype Boy",
        "artist": "NewJeans",
        "album": "NewJeans 1st EP 'New Jeans'",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/11/565/11011565_20220801102637_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/11/565/11011565_20220801102637_500.jpg?1d674a44faffa0ebd34d86c182463171/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "11cta61wi0g",
        "chart": "댄스",
@@ -65,55 +65,55 @@
        "title": "Ditto",
        "artist": "NewJeans",
        "album": "NewJeans 'OMG'",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/27/145/11127145_20231213133532_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/27/145/11127145_20231213133532_500.jpg?42f8389c13de0f5f8e4c722bbb0d4bd7/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "Km71Rr9K-Bw",
        "chart": "댄스",
-       "rank": 44
+       "rank": 45
       },
       {
        "songId": "36356993",
        "title": "I AM",
        "artist": "IVE (아이브)",
        "album": "I've IVE",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/11/297/11211297_20230410151046_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/11/297/11211297_20230410151046_500.jpg?1af1b1d675154cbc4d581f9b36c75ebf/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "6ZUIwj3FgUY",
        "chart": "댄스",
-       "rank": 53
+       "rank": 52
       },
       {
        "songId": "603959665",
        "title": "사쿠란보",
        "artist": "YENA (최예나)",
        "album": "J-POP REMAKE Vol.5",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/66/859/15166859_20261116151739_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/66/859/15166859_20261116151739_500.jpg?YUV444/melon/resize/120",
        "genre": "댄스",
        "videoId": "S5dTQf2y3iA",
        "chart": "댄스",
-       "rank": 41
+       "rank": 44
       },
       {
        "songId": "37563682",
        "title": "How Sweet",
        "artist": "NewJeans",
        "album": "How Sweet",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/75/749/11475749_20240524105642_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/75/749/11475749_20240524105642_500.jpg?47e687cfd75faa4adfe7b2c11f0e2eef/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "Q3K0TOvTOno",
        "chart": "댄스",
-       "rank": 64
+       "rank": 61
       },
       {
        "songId": "37524037",
        "title": "Supernova",
        "artist": "aespa",
        "album": "Armageddon - The 1st Album",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/87/023/11487023_20240527154018_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/87/023/11487023_20240527154018_500.jpg?1592e95ebf259717f07c393e684b7395/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "phuiiNCxRMg",
        "chart": "댄스",
-       "rank": 61
+       "rank": 60
       },
       {
        "songId": "2511561",
@@ -131,55 +131,55 @@
        "title": "여행",
        "artist": "볼빨간사춘기",
        "album": "Red Diary Page.2",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/70/069/10170069_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/70/069/10170069_500.jpg?107db514a95bc76cca29db1d2678921b/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "xRbPAVnqtcs",
        "chart": "인디음악",
-       "rank": 39
+       "rank": 37
       },
       {
        "songId": "31029291",
        "title": "2002",
        "artist": "Anne-Marie",
        "album": "Speak Your Mind (Deluxe)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/37/250/10137250_20250819002633_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/37/250/10137250_20250819002633_500.jpg?17c767e175018c0d8f23676730e48f10/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "Il-an3K9pjg",
        "chart": "POP",
-       "rank": 14
+       "rank": 11
       },
       {
        "songId": "30188113",
        "title": "Shape of You",
        "artist": "Ed Sheeran",
        "album": "÷ (Deluxe)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/28/835/10028835_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/28/835/10028835_500.jpg?04c512789afde51c5356d672f1991a6d/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "JGwWNGJdvx8",
        "chart": "POP",
-       "rank": 17
+       "rank": 15
       },
       {
        "songId": "32006701",
        "title": "Cruel Summer",
        "artist": "Taylor Swift",
        "album": "Lover",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/21/126/10321126_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/21/126/10321126_500.jpg?64a5c1bb335553ce00a97ada410766f7/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "ic8j13piAhQ",
        "chart": "POP",
-       "rank": 18
+       "rank": 16
       },
       {
        "songId": "31341509",
        "title": "I Like Me Better",
        "artist": "LAUV",
        "album": "I met you when I was 18. (the playlist)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/09/752/10209752_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/09/752/10209752_500.jpg?cd233777e5c3a5549f555bdf544b5a30/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "a7fzkqLozwA",
        "chart": "POP",
-       "rank": 54
+       "rank": 42
       },
       {
        "songId": "4091105",
@@ -190,40 +190,40 @@
        "genre": "포크/블루스",
        "videoId": "k3-BDy55tq4",
        "chart": "포크/블루스",
-       "rank": 37
+       "rank": 36
       },
       {
        "songId": "30163110",
        "title": "좋다고 말해",
        "artist": "볼빨간사춘기",
        "album": "Full Album RED PLANET 'Hidden Track'",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/24/816/10024816_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/24/816/10024816_500.jpg?842e4108606415dae60b5ff6aa64ad76/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "y5MAgMVwfFs",
        "chart": "인디음악",
-       "rank": 75
+       "rank": 76
       },
       {
        "songId": "31496476",
        "title": "Sunflower (Spider-Man: Into the Spider-Verse)",
        "artist": "Post Malone, Swae Lee",
        "album": "Spider-Man: Into the Spider-Verse (Soundtrack From & Inspired by the Motion Picture)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/33/384/10233384_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/33/384/10233384_500.jpg?9a443b95ca66088115f5e74ff3e1ed58/melon/resize/120/quality/80/optimize",
        "genre": "OST",
        "videoId": "ApXoWvfEYVU",
        "chart": "OST",
-       "rank": 50
+       "rank": 59
       },
       {
        "songId": "602683997",
        "title": "Surfin' Boy",
        "artist": "Red Velvet (레드벨벳)",
        "album": "Velvet Summer - Summer Mini Album",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/143/29/378/14329378_20260731120101_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/143/29/378/14329378_20260731120101_500.jpg?ff7b1c351f1d69e178d827ba7e9b47dc/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "NZP153MUpHY",
        "chart": "댄스",
-       "rank": 97
+       "rank": 87
       }
      ]
     },
@@ -240,22 +240,22 @@
        "title": "비의 랩소디",
        "artist": "임재현",
        "album": "비의 랩소디",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/76/816/11376816_20231201120653_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/76/816/11376816_20231201120653_500.jpg?54e243dd4f188d67c0742fa334acb512/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "xU6FRGi4lHw",
        "chart": "발라드",
-       "rank": 50
+       "rank": 51
       },
       {
        "songId": "30492279",
        "title": "비도 오고 그래서 (Feat. 신용재)",
        "artist": "헤이즈 (Heize)",
        "album": "/// (너 먹구름 비)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/74/454/10074454_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/74/454/10074454_500.jpg?9f3f84a18af60eba11828afcf1ffd1fd/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "afxLaQiLu-o",
        "chart": "R&B/Soul",
-       "rank": 26
+       "rank": 25
       },
       {
        "songId": "33632153",
@@ -277,18 +277,18 @@
        "genre": "랩/힙합",
        "videoId": "kEx_nHjS_Ro",
        "chart": "랩/힙합",
-       "rank": 22
+       "rank": 23
       },
       {
        "songId": "32790874",
        "title": "Rainy day (Feat. ASH ISLAND, Skinny Brown)",
        "artist": "PATEKO (파테코)",
        "album": "Rainy day",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/62/855/10462855_20200717153814_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/62/855/10462855_20200717153814_500.jpg?b60a1bb7415e6c9213648f3e19acfdcb/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "b5WR3RJRcI4",
        "chart": "랩/힙합",
-       "rank": 68
+       "rank": 72
       },
       {
        "songId": "8235260",
@@ -299,40 +299,40 @@
        "genre": "R&B/Soul",
        "videoId": "Cm08bRic7Jk",
        "chart": "R&B/Soul",
-       "rank": 86
+       "rank": 87
       },
       {
        "songId": "37390939",
        "title": "소나기",
        "artist": "이클립스 (ECLIPSE)",
        "album": "선재 업고 튀어 OST Part 1",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/59/325/11459325_20240405171054_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/59/325/11459325_20240405171054_500.jpg?d0a5cf78d5ff0fd792ede55996016f66/melon/resize/120/quality/80/optimize",
        "genre": "발라드, 국내드라마",
        "videoId": "DpKI0zDPqRQ",
        "chart": "전체",
-       "rank": 46
+       "rank": 50
       },
       {
        "songId": "34514465",
        "title": "여름비",
        "artist": "샘킴 (SAM KIM)",
        "album": "그 해 우리는 OST Part.8",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/36/345/10836345_20220107162848_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/36/345/10836345_20220107162848_500.jpg?9686f1c76cebf7a35b9705486114f8cf/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "hegic-8ClKA",
        "chart": "포크/블루스",
-       "rank": 70
+       "rank": 71
       },
       {
        "songId": "33589488",
        "title": "비와 당신",
        "artist": "이무진",
        "album": "슬기로운 의사생활 시즌2 OST Part 1",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/31/122/10631122_20210617142653_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/31/122/10631122_20210617142653_500.jpg?7260f9688f6bf5c4840b0ce0caa66e8f/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "sCmcSBsTxQc",
        "chart": "록/메탈",
-       "rank": 78
+       "rank": 77
       },
       {
        "songId": "1121123",
@@ -343,29 +343,29 @@
        "genre": "발라드",
        "videoId": "-tZLeo-TWEk",
        "chart": "발라드",
-       "rank": 35
+       "rank": 36
       },
       {
        "songId": "602834369",
        "title": "Sad Rain",
        "artist": "성리",
        "album": "Sad Rain [무명전설 우승 특전곡]",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/61/286/14461286_20260818183349_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/61/286/14461286_20260818183349_500.jpg?f05538f6bcd61204ace29e4600642c46/melon/resize/120/quality/80/optimize",
        "genre": "트로트",
        "videoId": "JaghYK19vwI",
        "chart": "트로트",
-       "rank": 23
+       "rank": 24
       },
       {
        "songId": "30260502",
        "title": "니가 보고싶은 밤",
        "artist": "윤딴딴",
        "album": "니가 보고싶은 밤",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/39/982/10039982_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/39/982/10039982_500.jpg?bbd661d81c752901e26c900b91474686/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "N1tREreVqyo",
        "chart": "포크/블루스",
-       "rank": 58
+       "rank": 59
       },
       {
        "songId": "3849486",
@@ -376,40 +376,40 @@
        "genre": "포크/블루스",
        "videoId": "Fy9SW-cf-74",
        "chart": "포크/블루스",
-       "rank": 43
+       "rank": 44
       },
       {
        "songId": "38733032",
        "title": "어제보다 슬픈 오늘",
        "artist": "우디 (Woody)",
        "album": "어제보다 슬픈 오늘",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/56/010/11756010_20250331135525_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/56/010/11756010_20250331135525_500.jpg?1253aed12fbd252ff6263490542c2739/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "SpslBEO5PdU",
        "chart": "전체",
-       "rank": 31
+       "rank": 34
       },
       {
        "songId": "36382580",
        "title": "헤어지자 말해요",
        "artist": "박재정",
        "album": "1집 Alone",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/27/533/11227533_20230419162238_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/27/533/11227533_20230419162238_500.jpg?f2aaefe2470b9694d40b0ad16df118a6/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "yFlxYHjHYAw",
        "chart": "전체",
-       "rank": 62
+       "rank": 63
       },
       {
        "songId": "8086947",
        "title": "한숨",
        "artist": "이하이",
        "album": "SEOULITE",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/71/866/2671866_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/71/866/2671866_500.jpg?c6f2f398a7308f9819417c4c67ffc2f2/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "5iSlfF8TQ9k",
        "chart": "R&B/Soul",
-       "rank": 23
+       "rank": 20
       }
      ]
     },
@@ -430,18 +430,18 @@
        "genre": "발라드",
        "videoId": "qxrpa1mKpAk",
        "chart": "전체",
-       "rank": 11
+       "rank": 20
       },
       {
        "songId": "14776",
        "title": "All I Want for Christmas Is You",
        "artist": "Mariah Carey",
        "album": "Merry Christmas (Deluxe Anniversary Edition)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/000/00/829/829_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/000/00/829/829_500.jpg?927c4ba7632b5ec0f624f52ba9b926eb/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "yXQViqx6GMY",
        "chart": "전체",
-       "rank": 58
+       "rank": 81
       },
       {
        "songId": "5475060",
@@ -451,8 +451,8 @@
        "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/92/117/2292117_500.jpg/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "nlR0MkrRklg",
-       "chart": "전체",
-       "rank": 98
+       "chart": "POP",
+       "rank": 1
       },
       {
        "songId": "3973781",
@@ -463,7 +463,7 @@
        "genre": "발라드",
        "videoId": "JkRKxxLiDNI",
        "chart": "전체",
-       "rank": 75
+       "rank": 94
       },
       {
        "songId": "3053259",
@@ -473,15 +473,15 @@
        "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/010/93/562/1093562_500.jpg/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "isiS2tA76E0",
-       "chart": "전체",
-       "rank": 91
+       "chart": "댄스",
+       "rank": 36
       },
       {
        "songId": "32156032",
        "title": "Last Christmas",
        "artist": "WHAM!",
        "album": "George Michael & Wham! Last Christmas: The Original Motion Picture Soundtrack (영화 '라스트 크리스마스' OST)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/48/764/10348764_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/48/764/10348764_500.jpg?fdac1953383daa1ed98d57bceab84ffa/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "E8gmARGvPlI",
        "chart": "POP",
@@ -492,22 +492,22 @@
        "title": "Snowman",
        "artist": "Sia",
        "album": "Everyday Is Christmas (Snowman Deluxe Edition)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/07/511/10107511_20230102164649_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/07/511/10107511_20230102164649_500.jpg?dac4f08160a7df0809fd9624e96085dd/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "gset79KMmt0",
-       "chart": "전체",
-       "rank": 100
+       "chart": "POP",
+       "rank": 3
       },
       {
        "songId": "34360855",
        "title": "눈이 오잖아(Feat.헤이즈)",
        "artist": "이무진",
        "album": "눈이 오잖아(Feat.헤이즈)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/01/677/10801677_20211202181813_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/01/677/10801677_20211202181813_500.jpg?0dbebfc379c6b9edd29b9db943c32308/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "9MJsZUCfuwM",
        "chart": "전체",
-       "rank": 24
+       "rank": 31
       },
       {
        "songId": "4347674",
@@ -518,14 +518,14 @@
        "genre": "발라드",
        "videoId": "yVLxRXoLaas",
        "chart": "발라드",
-       "rank": 48
+       "rank": 65
       },
       {
        "songId": "30190630",
        "title": "첫눈처럼 너에게 가겠다",
        "artist": "에일리(Ailee)",
        "album": "도깨비 OST Part.9",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/29/181/10029181_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/29/181/10029181_500.jpg?324c27faf754d7935be2679540233df6/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "gWZos5_TgVI",
        "chart": "발라드",
@@ -536,11 +536,11 @@
        "title": "눈사람",
        "artist": "정승환",
        "album": "그리고 봄",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/36/251/10136251_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/36/251/10136251_500.jpg?ee6449dbf9f72573726a8f0b7ca56651/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "gPNu9OIj4Zo",
        "chart": "전체",
-       "rank": 54
+       "rank": 70
       },
       {
        "songId": "4354180",
@@ -551,29 +551,29 @@
        "genre": "발라드",
        "videoId": "jwS_UbJ2Geg",
        "chart": "발라드",
-       "rank": 36
+       "rank": 41
       },
       {
        "songId": "600607173",
        "title": "하얀 그리움",
        "artist": "프로미스나인",
        "album": "하얀 그리움",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/16/920/12416920_20251201175734_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/16/920/12416920_20251201175734_500.jpg?7b5fea8d8c51b7e7953b950d403a8e9f/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "5ZB9JLfIw_Q",
-       "chart": "전체",
-       "rank": 97
+       "chart": "댄스",
+       "rank": 37
       },
       {
        "songId": "7979764",
        "title": "화이트(WHITE) (Feat. 박재범)",
        "artist": "다비치",
        "album": "D-MAKE",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/57/061/2657061_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/57/061/2657061_500.jpg?e76b022933142fb7a1c4674ed06a20e5/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "K2vJpemBKA0",
        "chart": "댄스",
-       "rank": 51
+       "rank": 59
       },
       {
        "songId": "4451155",
@@ -584,14 +584,14 @@
        "genre": "인디음악",
        "videoId": "RBZHUz6rZfg",
        "chart": "인디음악",
-       "rank": 69
+       "rank": 68
       },
       {
        "songId": "30383766",
        "title": "따뜻한 겨울 (Our Season)",
        "artist": "종현 (JONGHYUN)",
        "album": "종현 소품집 '이야기 Op.2'",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/57/543/10057543_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/57/543/10057543_500.jpg?98508314a09aa3596b3d9e5915c9550b/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "7U4XmzwS4sc",
        "chart": "R&B/Soul",
@@ -634,18 +634,18 @@
        "title": "생각을 멈추다 보면",
        "artist": "최유리",
        "album": "생각을 멈추다 보면",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/69/106/11369106_20231120180538_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/69/106/11369106_20231120180538_500.jpg?d99779a400d19b413c8bdc068b9fb743/melon/resize/120/quality/80/optimize",
        "genre": "인디음악, 포크/블루스",
        "videoId": "35w8SrlepLc",
        "chart": "전체",
-       "rank": 6
+       "rank": 7
       },
       {
        "songId": "35553933",
        "title": "숲",
        "artist": "최유리",
        "album": "유영",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/36/283/11036283_20220823181214_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/36/283/11036283_20220823181214_500.jpg?f48b6b6e3177a27e9b05ba2ad56d7799/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "GE7OhixuAr8",
        "chart": "인디음악",
@@ -656,11 +656,11 @@
        "title": "그라데이션",
        "artist": "10CM",
        "album": "5.3",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/95/477/10995477_20220701165440_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/95/477/10995477_20220701165440_500.jpg?efdbc59fa40108e58ae72d3747be01ba/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "VQZXXciZb_c",
        "chart": "인디음악",
-       "rank": 29
+       "rank": 27
       },
       {
        "songId": "3894276",
@@ -671,14 +671,14 @@
        "genre": "인디음악",
        "videoId": "JzIT15DkZyI",
        "chart": "인디음악",
-       "rank": 30
+       "rank": 29
       },
       {
        "songId": "32476250",
        "title": "좋은 밤 좋은 꿈",
        "artist": "너드커넥션 (Nerd Connection)",
        "album": "좋은 밤 좋은 꿈",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/06/229/10406229_20200320173757_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/06/229/10406229_20200320173757_500.jpg?fd8d12afec35e2d1f310288e5bf81fa1/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "g-rZeTNIw7E",
        "chart": "인디음악",
@@ -689,51 +689,51 @@
        "title": "조용히 완전히 영원히",
        "artist": "너드커넥션 (Nerd Connection)",
        "album": "New Century Masterpiece Cinema",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/52/875/10752875_20211026145746_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/52/875/10752875_20211026145746_500.jpg?1d892aab8500eebef9b7e025348189b1/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "vA-AgMYYoSw",
        "chart": "인디음악",
-       "rank": 58
+       "rank": 56
       },
       {
        "songId": "33043504",
        "title": "가을밤에 든 생각",
        "artist": "잔나비",
        "album": "잔나비 소곡집 l",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/14/407/10514407_20201105153840_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/14/407/10514407_20201105153840_500.jpg?edd1e1d7425c561082141ef3b32b7de5/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "9T_uq_HpfyQ",
        "chart": "인디음악",
-       "rank": 26
+       "rank": 24
       },
       {
        "songId": "31666417",
        "title": "주저하는 연인들을 위해",
        "artist": "잔나비",
        "album": "전설",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/60/858/10260858_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/60/858/10260858_500.jpg?02df39ed806cd5e224ae1be4ab9417dd/melon/resize/120/quality/80/optimize",
        "genre": "인디음악, 록/메탈",
        "videoId": "GpQ222I1ULc",
        "chart": "전체",
-       "rank": 49
+       "rank": 53
       },
       {
        "songId": "38695607",
        "title": "밤 산책",
        "artist": "아이유",
        "album": "폭싹 속았수다 OST from the Netflix Series - 3막",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/46/813/11746813_20250321135438_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/46/813/11746813_20250321135438_500.jpg?b8b3b6861c72409d5d8a3cf4d8638d21/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "3cXHMgSekaU",
        "chart": "포크/블루스",
-       "rank": 95
+       "rank": 90
       },
       {
        "songId": "36730261",
        "title": "사랑하게 될 거야",
        "artist": "한로로",
        "album": "이상비행",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/12/872/11312872_20230823162414_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/12/872/11312872_20230823162414_500.jpg?c6eca6aca9a6de40b17f1f03028892bc/melon/resize/120/quality/80/optimize",
        "genre": "인디음악, 록/메탈",
        "videoId": "h0KIWaUEIgQ",
        "chart": "전체",
@@ -744,22 +744,22 @@
        "title": "0+0",
        "artist": "한로로",
        "album": "자몽살구클럽",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/119/82/233/11982233_20250801150859_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/119/82/233/11982233_20250801150859_500.jpg?d6a94600cb22c36878cae0223dc86292/melon/resize/120/quality/80/optimize",
        "genre": "인디음악, 록/메탈",
        "videoId": "_Ngk-DCHfD0",
        "chart": "전체",
-       "rank": 38
+       "rank": 40
       },
       {
        "songId": "38184346",
        "title": "우리 사랑은 필름 같았으면 해요",
        "artist": "그_냥",
        "album": "우리 사랑은 필름 같았으면 해요",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/34/546/11634546_20241106152741_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/34/546/11634546_20241106152741_500.jpg?6f0cb9317bafa7540e0445ca79625d0e/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "jogNnkbjPMs",
        "chart": "인디음악",
-       "rank": 57
+       "rank": 55
       },
       {
        "songId": "5466962",
@@ -770,14 +770,14 @@
        "genre": "인디음악",
        "videoId": "Iu-NVopNDKU",
        "chart": "인디음악",
-       "rank": 46
+       "rank": 47
       },
       {
        "songId": "33680289",
        "title": "잘 지내자, 우리",
        "artist": "최유리",
        "album": "잘 지내자, 우리",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/51/215/10651215_20210713174204_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/51/215/10651215_20210713174204_500.jpg?3c6f1cc0a242446fc9bb803b3cf6f5a5/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "Z2tv0GyQdL8",
        "chart": "인디음악",
@@ -788,33 +788,33 @@
        "title": "가을 아침",
        "artist": "아이유",
        "album": "꽃갈피 둘",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/96/855/10096855_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/96/855/10096855_500.jpg?143adaa26f0aeb5c274cb302ddac684f/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "fmM-BU_iUzI",
        "chart": "포크/블루스",
-       "rank": 28
+       "rank": 30
       },
       {
        "songId": "35553934",
        "title": "바다",
        "artist": "최유리",
        "album": "유영",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/36/283/11036283_20220823181214_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/36/283/11036283_20220823181214_500.jpg?f48b6b6e3177a27e9b05ba2ad56d7799/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "rKUmYKHu-FI",
        "chart": "포크/블루스",
-       "rank": 49
+       "rank": 51
       },
       {
        "songId": "34087224",
        "title": "L’Amour, Les Baguettes, Paris",
        "artist": "스텔라장 (Stella Jang)",
        "album": "Stairs",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/40/744/10740744_20211014151807_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/40/744/10740744_20211014151807_500.jpg?d192fc1f0945c9dfaa6db06a0b874177/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "XtYGk-kvWP0",
        "chart": "포크/블루스",
-       "rank": 62
+       "rank": 63
       }
      ]
     }
@@ -838,11 +838,11 @@
        "title": "그라데이션",
        "artist": "10CM",
        "album": "5.3",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/95/477/10995477_20220701165440_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/95/477/10995477_20220701165440_500.jpg?efdbc59fa40108e58ae72d3747be01ba/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "VQZXXciZb_c",
        "chart": "인디음악",
-       "rank": 29
+       "rank": 27
       },
       {
        "songId": "3894276",
@@ -853,7 +853,7 @@
        "genre": "인디음악",
        "videoId": "JzIT15DkZyI",
        "chart": "인디음악",
-       "rank": 30
+       "rank": 29
       },
       {
        "songId": "4091105",
@@ -864,18 +864,18 @@
        "genre": "포크/블루스",
        "videoId": "k3-BDy55tq4",
        "chart": "포크/블루스",
-       "rank": 37
+       "rank": 36
       },
       {
        "songId": "30163110",
        "title": "좋다고 말해",
        "artist": "볼빨간사춘기",
        "album": "Full Album RED PLANET 'Hidden Track'",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/24/816/10024816_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/24/816/10024816_500.jpg?842e4108606415dae60b5ff6aa64ad76/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "y5MAgMVwfFs",
        "chart": "인디음악",
-       "rank": 75
+       "rank": 76
       },
       {
        "songId": "3136472",
@@ -886,25 +886,25 @@
        "genre": "포크/블루스",
        "videoId": "f06dSoQPX2U",
        "chart": "포크/블루스",
-       "rank": 41
+       "rank": 40
       },
       {
        "songId": "36713850",
        "title": "후라이의 꿈",
        "artist": "AKMU (악뮤)",
        "album": "Love Lee",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/09/190/11309190_20230818161008_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/09/190/11309190_20230818161008_500.jpg?93148adc9d3b5622f4c4dca1e429650e/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "3kGAlp_PNUg",
        "chart": "포크/블루스",
-       "rank": 13
+       "rank": 11
       },
       {
        "songId": "30181278",
        "title": "오랜 날 오랜 밤",
        "artist": "AKMU (악뮤)",
        "album": "사춘기 하 (思春記 下)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/27/786/10027786_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/27/786/10027786_500.jpg?922b7b248cc34ce59184278b317d5f0d/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "wEQpfil0IYA",
        "chart": "포크/블루스",
@@ -919,7 +919,7 @@
        "genre": "포크/블루스",
        "videoId": "0Oi8jDMvd_w",
        "chart": "포크/블루스",
-       "rank": 29
+       "rank": 28
       },
       {
        "songId": "4583481",
@@ -930,18 +930,18 @@
        "genre": "포크/블루스",
        "videoId": "x2XX3cNW4K0",
        "chart": "포크/블루스",
-       "rank": 20
+       "rank": 23
       },
       {
        "songId": "32404626",
        "title": "동그라미",
        "artist": "최유리",
        "album": "동그라미",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/93/226/10393226_20200224153824_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/93/226/10393226_20200224153824_500.jpg?ccc4e97156fc247a22cf687f8d4b9b47/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "bCYLmGSQs0Q",
        "chart": "인디음악",
-       "rank": 88
+       "rank": 83
       },
       {
        "songId": "8194007",
@@ -952,47 +952,47 @@
        "genre": "인디음악",
        "videoId": "_AWDWdtaqKY",
        "chart": "인디음악",
-       "rank": 79
+       "rank": 78
       },
       {
        "songId": "35910458",
        "title": "Love Again",
        "artist": "존박",
        "album": "Love Again",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/18/918/11118918_20221208103033_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/18/918/11118918_20221208103033_500.jpg?0323bd52c8dcdcd85c4613b07d7f0d9e/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "jnhXpZ8IZK8",
        "chart": "R&B/Soul",
-       "rank": 73
+       "rank": 86
       },
       {
        "songId": "35127354",
        "title": "Happy Song",
        "artist": "멜로망스",
        "album": "우리들의 블루스 OST Part 7",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/54/285/10954285_20220513162844_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/54/285/10954285_20220513162844_500.jpg?2512512812e957feaadf17dd5f923454/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "DFW81w7aRo0",
        "chart": "포크/블루스",
-       "rank": 100
+       "rank": 91
       },
       {
        "songId": "34431086",
        "title": "취중고백",
        "artist": "김민석 (멜로망스)",
        "album": "취중고백",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/16/959/10816959_20211217144957_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/16/959/10816959_20211217144957_500.jpg?c1818ddc493cb2bbb4d268431e6de7b5/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "c9wAt6Im_1I",
        "chart": "발라드",
-       "rank": 49
+       "rank": 47
       },
       {
        "songId": "30514366",
        "title": "선물",
        "artist": "멜로망스",
        "album": "Moonlight",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/78/176/10078176_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/78/176/10078176_500.jpg?fc3fe8c6bd74c16bce7ffd971a930ffa/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "qYYJqWsBb1U",
        "chart": "발라드",
@@ -1003,18 +1003,18 @@
        "title": "첫사랑",
        "artist": "백아",
        "album": "첫사랑",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/10/149/10210149_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/10/149/10210149_500.jpg?070403fcabbb604154547191e4453568/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "vVrFyMDMrlM",
        "chart": "인디음악",
-       "rank": 35
+       "rank": 36
       },
       {
        "songId": "8124417",
        "title": "봄이 좋냐??",
        "artist": "10CM",
        "album": "3.2",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/76/884/2676884_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/76/884/2676884_500.jpg?367ec29568659368b35de3e1cf009598/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "cIGgSI1uhKI",
        "chart": "포크/블루스",
@@ -1029,7 +1029,7 @@
        "genre": "포크/블루스",
        "videoId": "Yfkolh96-rc",
        "chart": "포크/블루스",
-       "rank": 83
+       "rank": 81
       }
      ]
     },
@@ -1046,88 +1046,88 @@
        "title": "뛰어(JUMP)",
        "artist": "BLACKPINK",
        "album": "뛰어(JUMP)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/90/480/11890480_20250711095238_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/90/480/11890480_20250711095238_500.jpg?e691ff82bc6e1a6da8f4c5ec7c4b07cf/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "RUKqwwyAiEU",
        "chart": "전체",
-       "rank": 77
+       "rank": 78
       },
       {
        "songId": "38120327",
        "title": "APT.",
        "artist": "로제 (ROSÉ), Bruno Mars",
        "album": "APT.",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/19/809/11619809_20241018103507_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/19/809/11619809_20241018103507_500.jpg?6bf26e2f623ff5208bebf9c51f9e2fcf/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "ekr2nIex040",
        "chart": "전체",
-       "rank": 89
+       "rank": 90
       },
       {
        "songId": "36617841",
        "title": "Seven (feat. Latto) - Clean Ver.",
        "artist": "정국",
        "album": "Seven (feat. Latto) - Clean Ver.",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/86/070/11286070_20230713181059_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/86/070/11286070_20230713181059_500.jpg?0b3a98d363e31435d805d60e3041a54b/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "Vs64cZbeY88",
        "chart": "전체",
-       "rank": 76
+       "rank": 62
       },
       {
        "songId": "38629386",
        "title": "like JENNIE",
        "artist": "제니 (JENNIE)",
        "album": "Ruby",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/30/946/11730946_20250307173452_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/30/946/11730946_20250307173452_500.jpg?4bb4ad8df2c3d590e5b8445c1e81c9a3/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "JSFG-IE8n_c",
        "chart": "전체",
-       "rank": 95
+       "rank": 98
       },
       {
        "songId": "31029291",
        "title": "2002",
        "artist": "Anne-Marie",
        "album": "Speak Your Mind (Deluxe)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/37/250/10137250_20250819002633_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/37/250/10137250_20250819002633_500.jpg?17c767e175018c0d8f23676730e48f10/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "Il-an3K9pjg",
        "chart": "POP",
-       "rank": 14
+       "rank": 11
       },
       {
        "songId": "30188113",
        "title": "Shape of You",
        "artist": "Ed Sheeran",
        "album": "÷ (Deluxe)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/28/835/10028835_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/28/835/10028835_500.jpg?04c512789afde51c5356d672f1991a6d/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "JGwWNGJdvx8",
        "chart": "POP",
-       "rank": 17
+       "rank": 15
       },
       {
        "songId": "32006701",
        "title": "Cruel Summer",
        "artist": "Taylor Swift",
        "album": "Lover",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/21/126/10321126_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/21/126/10321126_500.jpg?64a5c1bb335553ce00a97ada410766f7/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "ic8j13piAhQ",
        "chart": "POP",
-       "rank": 18
+       "rank": 16
       },
       {
        "songId": "30380953",
        "title": "There's Nothing Holdin' Me Back",
        "artist": "Shawn Mendes",
        "album": "Illuminate (Deluxe)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/89/280/2689280_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/89/280/2689280_500.jpg?fff13e4beee4e999242426c90869d339/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "dT2owtxkU8k",
        "chart": "POP",
-       "rank": 46
+       "rank": 39
       },
       {
        "songId": "4857981",
@@ -1138,18 +1138,18 @@
        "genre": "POP",
        "videoId": "09R8_2nJtjg",
        "chart": "POP",
-       "rank": 34
+       "rank": 29
       },
       {
        "songId": "32055419",
        "title": "Memories",
        "artist": "Maroon 5",
        "album": "JORDI (Deluxe)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/30/593/10330593_20210611111519_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/30/593/10330593_20210611111519_500.jpg?2a5aa2470586b5849817ea5edece7dbf/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "SlPhMPnQ58k",
        "chart": "POP",
-       "rank": 26
+       "rank": 24
       },
       {
        "songId": "1698598",
@@ -1160,7 +1160,7 @@
        "genre": "댄스",
        "videoId": "NeDeZUqNiVo",
        "chart": "댄스",
-       "rank": 63
+       "rank": 65
       },
       {
        "songId": "1913501",
@@ -1171,7 +1171,7 @@
        "genre": "랩/힙합",
        "videoId": "8OAQ6RuYFGE",
        "chart": "랩/힙합",
-       "rank": 9
+       "rank": 8
       },
       {
        "songId": "5719286",
@@ -1193,18 +1193,18 @@
        "genre": "댄스",
        "videoId": "q3outEcc-HE",
        "chart": "댄스",
-       "rank": 86
+       "rank": 82
       },
       {
        "songId": "30481578",
        "title": "마지막처럼",
        "artist": "BLACKPINK",
        "album": "마지막처럼",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/72/696/10072696_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/72/696/10072696_500.jpg?e3b6d8be8521a03a836ee4d760c34b61/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "Amq-qlqbjYA",
        "chart": "댄스",
-       "rank": 87
+       "rank": 80
       },
       {
        "songId": "30781481",
@@ -1226,18 +1226,18 @@
        "genre": "댄스",
        "videoId": "oJIWY9W5WAM",
        "chart": "댄스",
-       "rank": 77
+       "rank": 76
       },
       {
        "songId": "602939768",
        "title": "노스탈지아",
        "artist": "BIG Naughty (서동현)",
        "album": "노스탈지아",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/94/275/14494275_20260828144050_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/94/275/14494275_20260828144050_500.jpg?448015bc30ebae9b8e7d66a175999177/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "IbYTmiZw0R4",
        "chart": "전체",
-       "rank": 70
+       "rank": 74
       },
       {
        "songId": "4681146",
@@ -1248,7 +1248,7 @@
        "genre": "랩/힙합",
        "videoId": "myxdukZHJ9E",
        "chart": "랩/힙합",
-       "rank": 74
+       "rank": 78
       }
      ]
     },
@@ -1265,18 +1265,18 @@
        "title": "BAD",
        "artist": "ATEEZ(에이티즈)",
        "album": "GOLDEN HOUR : Part.5",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/52/815/13752815_20260622141535_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/52/815/13752815_20260622141535_500.jpg?YUV444/melon/resize/120",
        "genre": "댄스",
        "videoId": "-q_S27LbNKU",
        "chart": "전체",
-       "rank": 16
+       "rank": 17
       },
       {
        "songId": "601807965",
        "title": "REDRED",
        "artist": "CORTIS (코르티스)",
        "album": "GREENGREEN",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/38/387/13338387_20260504133459_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/38/387/13338387_20260504133459_500.jpg?6c945aff0ea5b1384bd88ff103dd8d82/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "U6BDbXIah-Y",
        "chart": "전체",
@@ -1287,40 +1287,40 @@
        "title": "GO!",
        "artist": "CORTIS (코르티스)",
        "album": "COLOR OUTSIDE THE LINES",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/120/18/296/12018296_20250908155548_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/120/18/296/12018296_20250908155548_500.jpg?36857a5952817b52cf1a5ce58684cd20/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "WXS-o57VJ5w",
        "chart": "랩/힙합",
-       "rank": 78
+       "rank": 77
       },
       {
        "songId": "38123332",
        "title": "Whiplash",
        "artist": "aespa",
        "album": "Whiplash - The 5th Mini Album",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/20/540/11620540_20241018183208_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/20/540/11620540_20241018183208_500.jpg?e88933ef18e678ee69ac497989368c77/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "jWQx2f-CErU",
        "chart": "전체",
-       "rank": 69
+       "rank": 68
       },
       {
        "songId": "601237102",
        "title": "BANG BANG",
        "artist": "IVE (아이브)",
        "album": "REVIVE+",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/45/274/12845274_20260223113048_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/45/274/12845274_20260223113048_500.jpg?72cb1aa9aeb78dfbb6b09bdf93941b14/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "uVpGElT--E8",
        "chart": "전체",
-       "rank": 64
+       "rank": 60
       },
       {
        "songId": "601013499",
        "title": "404 (New Era)",
        "artist": "KiiiKiii (키키)",
        "album": "Delulu Pack",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/06/237/12806237_20260126145002_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/06/237/12806237_20260126145002_500.jpg?9981476cbda7245a4ef7c7cc466350b7/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "zhHB4dZTChw",
        "chart": "전체",
@@ -1331,22 +1331,22 @@
        "title": "SPAGHETTI (feat. j-hope of BTS)",
        "artist": "LE SSERAFIM (르세라핌), j-hope",
        "album": "SPAGHETTI",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/75/901/12175901_20251024094040_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/75/901/12175901_20251024094040_500.jpg?e80b3bd5fb6b185b673ae827beb0151c/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "TvVtYaqCni8",
        "chart": "댄스",
-       "rank": 57
+       "rank": 55
       },
       {
        "songId": "38161297",
        "title": "DRIP",
        "artist": "BABYMONSTER",
        "album": "DRIP",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/29/208/11629208_20241101103249_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/29/208/11629208_20241101103249_500.jpg?f159abd9425d0ecc502f31263d1b25ee/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "Zp-Jhuhq0bQ",
        "chart": "댄스",
-       "rank": 71
+       "rank": 66
       },
       {
        "songId": "8024110",
@@ -1357,128 +1357,128 @@
        "genre": "POP",
        "videoId": "cxjvTXo9WWM",
        "chart": "POP",
-       "rank": 24
+       "rank": 23
       },
       {
        "songId": "30227238",
        "title": "Believer",
        "artist": "Imagine Dragons",
        "album": "Evolve",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/35/055/10035055_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/35/055/10035055_500.jpg?70e8cf6aff6e5a431669c64feba86561/melon/resize/120/quality/80/optimize",
        "genre": "POP",
        "videoId": "7wtfhZwyrcc",
        "chart": "POP",
-       "rank": 39
+       "rank": 32
       },
       {
        "songId": "601968268",
        "title": "WDA (Whole Different Animal) (Feat. G-DRAGON)",
        "artist": "aespa",
        "album": "LEMONADE - The 2nd Album",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/84/085/13384085_20260528181046_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/84/085/13384085_20260528181046_500.jpg?YUV444/melon/resize/120",
        "genre": "랩/힙합",
        "videoId": "iTJSbJtS8MU",
        "chart": "랩/힙합",
-       "rank": 36
+       "rank": 31
       },
       {
        "songId": "601555637",
        "title": "Hooligan",
        "artist": "방탄소년단",
        "album": "ARIRANG",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/129/27/820/12927820_20260320091310_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/129/27/820/12927820_20260320091310_500.jpg?8c6afc236e001953b193762fdf912f90/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "diBO0gMuTXo",
        "chart": "랩/힙합",
-       "rank": 54
+       "rank": 51
       },
       {
        "songId": "601555640",
        "title": "2.0",
        "artist": "방탄소년단",
        "album": "ARIRANG",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/129/27/820/12927820_20260320091310_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/129/27/820/12927820_20260320091310_500.jpg?8c6afc236e001953b193762fdf912f90/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "_gyultVTesk",
        "chart": "랩/힙합",
-       "rank": 61
+       "rank": 55
       },
       {
        "songId": "38164895",
        "title": "PO￦ER",
        "artist": "G-DRAGON",
        "album": "PO￦ER",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/30/124/11630124_20241031100530_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/30/124/11630124_20241031100530_500.jpg?680e3a04f6944db156115bd564a69729/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "rLWWel_fxv8",
        "chart": "랩/힙합",
-       "rank": 33
+       "rank": 30
       },
       {
        "songId": "4232200",
        "title": "삐딱하게 (Crooked)",
        "artist": "G-DRAGON",
        "album": "쿠데타 (COUP D'ETAT)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/99/192/2199192_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/99/192/2199192_500.jpg?17fbe1b676c1bd763ded307189132fb6/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "RKhsHGfrFmY",
        "chart": "랩/힙합",
-       "rank": 35
+       "rank": 32
       },
       {
        "songId": "38229421",
        "title": "Skrr (feat. 지젤 of aespa)",
        "artist": "김하온 (HAON)",
        "album": "Skrr (feat. 지젤 of aespa)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/44/819/11644819_20241119121510_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/44/819/11644819_20241119121510_500.jpg?40ea5f0d62a1e46a2e5719c23005f6cd/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "w0pTX6XvjVo",
        "chart": "랩/힙합",
-       "rank": 64
+       "rank": 66
       },
       {
        "songId": "600280518",
        "title": "OVERDRIVE",
        "artist": "TWS (투어스)",
        "album": "play hard",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/28/505/12128505_20251013154004_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/28/505/12128505_20251013154004_500.jpg?77770a83689280f556b16df024400443/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "TzbGBkEh9ms",
        "chart": "댄스",
-       "rank": 59
+       "rank": 56
       },
       {
        "songId": "602066108",
        "title": "BOOMPALA",
        "artist": "LE SSERAFIM (르세라핌)",
        "album": "'PUREFLOW' pt.1",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/49/271/13349271_20260522105159_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/49/271/13349271_20260522105159_500.jpg?130983e78595207abbdb38ce70143e43/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "Gnn4GRSzRXI",
        "chart": "댄스",
-       "rank": 89
+       "rank": 81
       },
       {
        "songId": "38077932",
        "title": "UP (KARINA Solo)",
        "artist": "aespa",
        "album": "SYNK : PARALLEL LINE - Special Digital Single",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/10/170/11610170_20241008143002_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/10/170/11610170_20241008143002_500.jpg?0cdf873f233a93b55ac580e686f7cace/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "U1_0Vc-9mNw",
        "chart": "댄스",
-       "rank": 91
+       "rank": 84
       },
       {
        "songId": "602839323",
        "title": "BiiiG",
        "artist": "BIGBANG (빅뱅)",
        "album": "BiiiG",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/63/127/14463127_20260819092848_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/63/127/14463127_20260819092848_500.jpg?c4f29d951c41970cde93c9ca539ea488/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "L8ZnXgbyUuc",
        "chart": "전체",
-       "rank": 65
+       "rank": 56
       }
      ]
     },
@@ -1495,7 +1495,7 @@
        "title": "Drowning",
        "artist": "WOODZ",
        "album": "OO-LI",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/83/506/11183506_20230426141236_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/83/506/11183506_20230426141236_500.jpg?ed1baf91f606271d73e02b62b18d8333/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "tiKFuzpX-NA",
        "chart": "전체",
@@ -1506,77 +1506,77 @@
        "title": "toxic till the end",
        "artist": "로제 (ROSÉ)",
        "album": "rosie",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/59/696/11659696_20241205141243_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/59/696/11659696_20241205141243_500.jpg?b3d60f3009c2f1cb8ec15eddfe68c134/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "eA0lHNZ1KCA",
        "chart": "전체",
-       "rank": 52
+       "rank": 54
       },
       {
        "songId": "604129581",
        "title": "손님",
        "artist": "AKMU (악뮤)",
        "album": "손님",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/152/21/051/15221051_20261130115210_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/152/21/051/15221051_20261130115210_500.jpg?YUV444/melon/resize/120",
        "genre": "록/메탈",
        "videoId": "UiUPgx8MmG0",
        "chart": "록/메탈",
-       "rank": 25
+       "rank": 29
       },
       {
        "songId": "37194943",
        "title": "밤양갱",
        "artist": "비비 (BIBI)",
        "album": "밤양갱",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/15/997/11415997_20240226162412_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/15/997/11415997_20240226162412_500.jpg?YUV444-90/melon/resize/120",
        "genre": "R&B/Soul",
        "videoId": "smdmEhkIRVc",
        "chart": "R&B/Soul",
-       "rank": 70
+       "rank": 69
       },
       {
        "songId": "30659630",
        "title": "밤이 되니까",
        "artist": "펀치 (Punch)",
        "album": "밤이 되니까",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/00/577/10100577_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/00/577/10100577_500.jpg?5cea44763a6ec6efd08cbcf3235822d3/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "pRdsnhBUwlw",
        "chart": "R&B/Soul",
-       "rank": 74
+       "rank": 73
       },
       {
        "songId": "32156286",
        "title": "늦은 밤 너의 집 앞 골목길에서",
        "artist": "노을",
        "album": "늦은 밤 너의 집 앞 골목길에서",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/48/811/10348811_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/48/811/10348811_500.jpg?ad8ce3088dc2586de4e6b13900b80b44/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "kFhf7pjRRjA",
        "chart": "발라드",
-       "rank": 67
+       "rank": 64
       },
       {
        "songId": "30314784",
        "title": "밤편지",
        "artist": "아이유",
        "album": "밤편지",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/47/890/10047890_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/47/890/10047890_500.jpg?fe3170fcb1ac397fc072be5877d5f1b9/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "BzYnNdJhZQw",
        "chart": "발라드",
-       "rank": 77
+       "rank": 78
       },
       {
        "songId": "31344113",
        "title": "시간이 들겠지 (Feat. Colde)",
        "artist": "로꼬",
        "album": "시간이 들겠지",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/10/198/10210198_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/10/198/10210198_500.jpg?41917aa2d91356175c3db1907d19bac0/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "YfQzz00Oc_M",
        "chart": "랩/힙합",
-       "rank": 55
+       "rank": 58
       },
       {
        "songId": "8271355",
@@ -1594,22 +1594,22 @@
        "title": "시차 (We Are) (Feat. 로꼬 & GRAY)",
        "artist": "우원재",
        "album": "시차 (We Are)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/93/389/10093389_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/93/389/10093389_500.jpg?2850f31c924cff30df757230bb71de13/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "RsHq6Q-7NsU",
        "chart": "랩/힙합",
-       "rank": 17
+       "rank": 18
       },
       {
        "songId": "30806580",
        "title": "instagram",
        "artist": "DEAN",
        "album": "instagram",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/22/929/10122929_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/22/929/10122929_500.jpg?2f92b35e3c800d13f48b3e602db2915d/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "wKyMIrBClYw",
        "chart": "R&B/Soul",
-       "rank": 44
+       "rank": 46
       },
       {
        "songId": "8109412",
@@ -1620,58 +1620,58 @@
        "genre": "R&B/Soul",
        "videoId": "26almXt6RjA",
        "chart": "R&B/Soul",
-       "rank": 58
+       "rank": 52
       },
       {
        "songId": "35018129",
        "title": "Vancouver",
        "artist": "BIG Naughty (서동현)",
        "album": "Lovey Dovey",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/41/011/10941011_20220503153950_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/41/011/10941011_20220503153950_500.jpg?b70aa8e5d54f0203e0a9429cd2d4a8ce/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "WxM0qO29RM8",
        "chart": "R&B/Soul",
-       "rank": 22
+       "rank": 26
       },
       {
        "songId": "33596736",
        "title": "사계",
        "artist": "양홍원",
        "album": "오보에",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/32/296/10632296_20210618143929_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/32/296/10632296_20210618143929_500.jpg?56d00e5e764eae025c963369d5f95ecf/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "AzS4LokpHmg",
        "chart": "랩/힙합",
-       "rank": 89
+       "rank": 90
       },
       {
        "songId": "34687593",
        "title": "last day",
        "artist": "Royal 44",
        "album": "Unwanted Life",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/78/327/10878327_20220223164736_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/78/327/10878327_20220223164736_500.jpg?8c4990f460480f0c6e67a3a4fc1560bf/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "btLRj_ueSeA",
        "chart": "랩/힙합",
-       "rank": 90
+       "rank": 95
       },
       {
        "songId": "35337708",
        "title": "Alone (Feat. 이하이)",
        "artist": "쿠기 (Coogie)",
        "album": "ALONE",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/91/051/10991051_20220627102528_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/91/051/10991051_20220627102528_500.jpg?a7f5e04b76ef1d424285536becfd1526/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "V9G32deO0bk",
        "chart": "랩/힙합",
-       "rank": 83
+       "rank": 82
       },
       {
        "songId": "604322643",
        "title": "잘자 (Feat. ASH ISLAND)",
        "artist": "BE'O (비오)",
        "album": "잘자",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/156/28/234/15628234_20261215153525_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/156/28/234/15628234_20261215153525_500.jpg?c9695a1a62a035495b88ac18ea8e5a9b/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "R7cHKQ2rw7w",
        "chart": "R&B/Soul",
@@ -1682,7 +1682,7 @@
        "title": "문득",
        "artist": "BE'O (비오)",
        "album": "Bipolar",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/01/149/10601149_20210430171555_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/01/149/10601149_20210430171555_500.jpg?2d3609447c17e3234bff1f043c963b77/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "ujLxG17Pxx4",
        "chart": "랩/힙합",
@@ -1697,7 +1697,7 @@
        "genre": "인디음악",
        "videoId": "rqFEad5EgSo",
        "chart": "인디음악",
-       "rank": 55
+       "rank": 52
       },
       {
        "songId": "5385974",
@@ -1708,7 +1708,7 @@
        "genre": "인디음악",
        "videoId": "D6dqkvR4F9g",
        "chart": "인디음악",
-       "rank": 67
+       "rank": 66
       }
      ]
     },
@@ -1725,18 +1725,18 @@
        "title": "생각을 멈추다 보면",
        "artist": "최유리",
        "album": "생각을 멈추다 보면",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/69/106/11369106_20231120180538_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/69/106/11369106_20231120180538_500.jpg?d99779a400d19b413c8bdc068b9fb743/melon/resize/120/quality/80/optimize",
        "genre": "인디음악, 포크/블루스",
        "videoId": "35w8SrlepLc",
        "chart": "전체",
-       "rank": 6
+       "rank": 7
       },
       {
        "songId": "35553933",
        "title": "숲",
        "artist": "최유리",
        "album": "유영",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/36/283/11036283_20220823181214_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/36/283/11036283_20220823181214_500.jpg?f48b6b6e3177a27e9b05ba2ad56d7799/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "GE7OhixuAr8",
        "chart": "인디음악",
@@ -1747,7 +1747,7 @@
        "title": "좋은 밤 좋은 꿈",
        "artist": "너드커넥션 (Nerd Connection)",
        "album": "좋은 밤 좋은 꿈",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/06/229/10406229_20200320173757_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/06/229/10406229_20200320173757_500.jpg?fd8d12afec35e2d1f310288e5bf81fa1/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "g-rZeTNIw7E",
        "chart": "인디음악",
@@ -1758,11 +1758,11 @@
        "title": "조용히 완전히 영원히",
        "artist": "너드커넥션 (Nerd Connection)",
        "album": "New Century Masterpiece Cinema",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/52/875/10752875_20211026145746_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/52/875/10752875_20211026145746_500.jpg?1d892aab8500eebef9b7e025348189b1/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "vA-AgMYYoSw",
        "chart": "인디음악",
-       "rank": 58
+       "rank": 56
       },
       {
        "songId": "8194007",
@@ -1773,7 +1773,7 @@
        "genre": "인디음악",
        "videoId": "_AWDWdtaqKY",
        "chart": "인디음악",
-       "rank": 79
+       "rank": 78
       },
       {
        "songId": "3894276",
@@ -1784,18 +1784,18 @@
        "genre": "인디음악",
        "videoId": "JzIT15DkZyI",
        "chart": "인디음악",
-       "rank": 30
+       "rank": 29
       },
       {
        "songId": "32584915",
        "title": "개화 (Flowering)",
        "artist": "LUCY",
        "album": "DEAR.",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/28/038/10428038_20200508161504_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/28/038/10428038_20200508161504_500.jpg?649155371b3049eb7a23f8b03e054387/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "2-P-NIiLiQc",
        "chart": "록/메탈",
-       "rank": 66
+       "rank": 65
       },
       {
        "songId": "1883446",
@@ -1806,29 +1806,29 @@
        "genre": "록/메탈",
        "videoId": "8vL_nWjFTPk",
        "chart": "록/메탈",
-       "rank": 39
+       "rank": 38
       },
       {
        "songId": "39566906",
        "title": "시작의 아이 ❍",
        "artist": "박다혜, 마크툽 (MAKTUB)",
        "album": "시작의 아이 ❍ ハジマリのコ Starting With You : ♡",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/120/12/550/12012550_20250807172740_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/120/12/550/12012550_20250807172740_500.jpg?fd6521ede04b8c8b3a36a57161e28cb4/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "dAcDmbKXw_0",
        "chart": "R&B/Soul",
-       "rank": 7
+       "rank": 6
       },
       {
        "songId": "31853557",
        "title": "오늘도 빛나는 너에게 (To You My Light) (Feat.이라온)",
        "artist": "마크툽 (MAKTUB)",
        "album": "Red Moon : To You My Light",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/94/603/10294603_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/94/603/10294603_500.jpg?0c56b81bdfc97f7c568a95aad6a7614a/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "-jWTHSa6LBs",
        "chart": "R&B/Soul",
-       "rank": 18
+       "rank": 17
       },
       {
        "songId": "3910821",
@@ -1839,7 +1839,7 @@
        "genre": "R&B/Soul",
        "videoId": "f5ShDNOqq1E",
        "chart": "R&B/Soul",
-       "rank": 30
+       "rank": 29
       },
       {
        "songId": "5576417",
@@ -1850,18 +1850,18 @@
        "genre": "R&B/Soul",
        "videoId": "UDeFnFGie-8",
        "chart": "R&B/Soul",
-       "rank": 36
+       "rank": 33
       },
       {
        "songId": "32243273",
        "title": "Square (2017)",
        "artist": "백예린 (Yerin Baek)",
        "album": "Every letter I sent you.",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/62/776/10362776_20191210144641_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/62/776/10362776_20191210144641_500.jpg?72384ea6f2169ad829dd9450d2382fe3/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "4iFP_wd6QU8",
        "chart": "R&B/Soul",
-       "rank": 43
+       "rank": 37
       },
       {
        "songId": "8233373",
@@ -1872,47 +1872,47 @@
        "genre": "R&B/Soul",
        "videoId": "WbhK3wMXluE",
        "chart": "R&B/Soul",
-       "rank": 45
+       "rank": 42
       },
       {
        "songId": "31726704",
        "title": "yours",
        "artist": "데이먼스 이어 (Damons year)",
        "album": "yours",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/71/978/10271978_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/71/978/10271978_500.jpg?827fbea6014ef9ea68b87b3abd0f7f10/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "VHj6IYA-Dxs",
        "chart": "발라드",
-       "rank": 71
+       "rank": 79
       },
       {
        "songId": "31249401",
        "title": "josee!",
        "artist": "데이먼스 이어 (Damons year)",
        "album": "josee!",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/94/744/10194744_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/94/744/10194744_500.jpg?9d69b87a4c55630f9226d5ed4a947583/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "qcUqqXqerp4",
        "chart": "R&B/Soul",
-       "rank": 48
+       "rank": 54
       },
       {
        "songId": "34087224",
        "title": "L’Amour, Les Baguettes, Paris",
        "artist": "스텔라장 (Stella Jang)",
        "album": "Stairs",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/40/744/10740744_20211014151807_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/40/744/10740744_20211014151807_500.jpg?d192fc1f0945c9dfaa6db06a0b874177/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "XtYGk-kvWP0",
        "chart": "포크/블루스",
-       "rank": 62
+       "rank": 63
       },
       {
        "songId": "33406560",
        "title": "사랑",
        "artist": "최유리",
        "album": "둘이",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/91/098/10591098_20210412160016_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/91/098/10591098_20210412160016_500.jpg?9c614e077f31df4aff962883d43688ca/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "r3MVdGLkJFw",
        "chart": "포크/블루스",
@@ -1923,7 +1923,7 @@
        "title": "보고 싶어질 때면",
        "artist": "PATEKO (파테코), Kid Wine",
        "album": "Patek on Wine",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/50/289/11250289_20230523175654_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/50/289/11250289_20230523175654_500.jpg?712cf82de8c88110afd783ec13cfd7c5/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "hK6oID-OvAY",
        "chart": "인디음악",
@@ -1934,11 +1934,11 @@
        "title": "은방울",
        "artist": "DANIEL",
        "album": "꽃",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/87/882/10387882_20200213140941_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/87/882/10387882_20200213140941_500.jpg?8603d136f4b5df7d2981049bfcd4695e/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "muTUmQnqGDY",
        "chart": "인디음악",
-       "rank": 66
+       "rank": 71
       }
      ]
     }
@@ -1962,7 +1962,7 @@
        "title": "체포하겠어",
        "artist": "아일릿(ILLIT)",
        "album": "BREAK EVEN",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/81/373/15081373_20261026102240_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/81/373/15081373_20261026102240_500.jpg?c2037cc63d2cc1198702f35bef7d5285/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "V2V9-9VhYJo",
        "chart": "전체",
@@ -1973,18 +1973,18 @@
        "title": "It′s Me",
        "artist": "아일릿(ILLIT)",
        "album": "MAMIHLAPINATAPAI",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/62/401/13362401_20260430094059_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/62/401/13362401_20260430094059_500.jpg?55f79d81921bc12a94b513909300f415/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "bMhDJ0S0OBA",
        "chart": "전체",
-       "rank": 27
+       "rank": 25
       },
       {
        "songId": "37347911",
        "title": "Magnetic",
        "artist": "아일릿(ILLIT)",
        "album": "SUPER REAL ME",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/50/069/11450069_20240325110702_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/50/069/11450069_20240325110702_500.jpg?96139e1442ce3ea2eafc2742733b3bb2/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "Vk5-c_v4gMU",
        "chart": "댄스",
@@ -1995,18 +1995,18 @@
        "title": "NOT CUTE ANYMORE",
        "artist": "아일릿(ILLIT)",
        "album": "NOT CUTE ANYMORE",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/02/595/12402595_20251121154956_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/02/595/12402595_20251121154956_500.jpg?4dfce9df1f0761eb689cb1e82a2e01df/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "x_RYZsOfpKY",
        "chart": "댄스",
-       "rank": 75
+       "rank": 73
       },
       {
        "songId": "603712834",
        "title": "With",
        "artist": "RESCENE (리센느)",
        "album": "PULSE",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "IFQYgQ6LEh4",
        "chart": "전체",
@@ -2017,29 +2017,29 @@
        "title": "LOVE ATTACK",
        "artist": "RESCENE (리센느)",
        "album": "SCENEDROME",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg?da43be78cb2cc67e9ee423c739bc09b6/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "9XttLI0oH0I",
        "chart": "전체",
-       "rank": 7
+       "rank": 6
       },
       {
        "songId": "603712835",
        "title": "백화요란 (Inside Out)",
        "artist": "RESCENE (리센느)",
        "album": "PULSE",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "n-rmTxbsjq0",
        "chart": "전체",
-       "rank": 12
+       "rank": 10
       },
       {
        "songId": "603382333",
        "title": "NEON",
        "artist": "A2O, A2O LITE",
        "album": "NEON",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/146/44/795/14644795_20261012141441_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/146/44/795/14644795_20261012141441_500.jpg?b2378de7d6a8cf13812161ba8229172d/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "D968qfUZMUE",
        "chart": "전체",
@@ -2050,7 +2050,7 @@
        "title": "REDRED",
        "artist": "CORTIS (코르티스)",
        "album": "GREENGREEN",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/38/387/13338387_20260504133459_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/38/387/13338387_20260504133459_500.jpg?6c945aff0ea5b1384bd88ff103dd8d82/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "U6BDbXIah-Y",
        "chart": "전체",
@@ -2061,84 +2061,84 @@
        "title": "BAD",
        "artist": "ATEEZ(에이티즈)",
        "album": "GOLDEN HOUR : Part.5",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/52/815/13752815_20260622141535_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/52/815/13752815_20260622141535_500.jpg?YUV444/melon/resize/120",
        "genre": "댄스",
        "videoId": "-q_S27LbNKU",
        "chart": "전체",
-       "rank": 16
+       "rank": 17
       },
       {
        "songId": "603448999",
        "title": "Looks Can Kill",
        "artist": "IVE (아이브)",
        "album": "Looks Can Kill",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/148/09/931/14809931_20261026105712_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/148/09/931/14809931_20261026105712_500.jpg?eb803dafbc4348dcc96be0453434342b/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "rsNhWkC4neE",
        "chart": "전체",
-       "rank": 17
+       "rank": 16
       },
       {
        "songId": "601237102",
        "title": "BANG BANG",
        "artist": "IVE (아이브)",
        "album": "REVIVE+",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/45/274/12845274_20260223113048_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/45/274/12845274_20260223113048_500.jpg?72cb1aa9aeb78dfbb6b09bdf93941b14/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "uVpGElT--E8",
        "chart": "전체",
-       "rank": 64
+       "rank": 60
       },
       {
        "songId": "601879407",
        "title": "Heavy Serenade",
        "artist": "NMIXX",
        "album": "Heavy Serenade",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/57/541/13357541_20260511133217_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/57/541/13357541_20260511133217_500.jpg?acef6fef7d975effef4694c7da744d64/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "6Ycn9qZK09I",
        "chart": "전체",
-       "rank": 22
+       "rank": 21
       },
       {
        "songId": "600243411",
        "title": "Blue Valentine",
        "artist": "NMIXX",
        "album": "Blue Valentine",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/49/391/12149391_20251013150421_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/49/391/12149391_20251013150421_500.jpg?ca06d790a1f14c4a81957e158c8ef39a/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "HQZvZdiaY60",
        "chart": "전체",
-       "rank": 42
+       "rank": 43
       },
       {
        "songId": "601479669",
        "title": "캐치 캐치",
        "artist": "YENA (최예나)",
        "album": "LOVE CATCHER",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/129/08/035/12908035_20260309142026_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/129/08/035/12908035_20260309142026_500.jpg?d1d343a42d4b599a46fbf3283d6301e2/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "ItSKahBISg0",
        "chart": "전체",
-       "rank": 33
+       "rank": 32
       },
       {
        "songId": "601332163",
        "title": "RUDE!",
        "artist": "Hearts2Hearts (하츠투하츠)",
        "album": "RUDE!",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/69/629/12869629_20260219143819_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/69/629/12869629_20260219143819_500.jpg?87c9804de11c3f88a1aa6194e1291395/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "F7sGJVUrkjQ",
        "chart": "전체",
-       "rank": 37
+       "rank": 36
       },
       {
        "songId": "601013499",
        "title": "404 (New Era)",
        "artist": "KiiiKiii (키키)",
        "album": "Delulu Pack",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/06/237/12806237_20260126145002_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/06/237/12806237_20260126145002_500.jpg?9981476cbda7245a4ef7c7cc466350b7/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "zhHB4dZTChw",
        "chart": "전체",
@@ -2149,18 +2149,18 @@
        "title": "첫 만남은 계획대로 되지 않아",
        "artist": "TWS (투어스)",
        "album": "Sparkling Blue",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/91/902/11391902_20250922111638_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/91/902/11391902_20250922111638_500.jpg?YUV444/melon/resize/120",
        "genre": "댄스",
        "videoId": "hVAc1Vf2ITU",
        "chart": "전체",
-       "rank": 68
+       "rank": 65
       },
       {
        "songId": "38426197",
        "title": "오늘만 I LOVE YOU",
        "artist": "BOYNEXTDOOR",
        "album": "오늘만 I LOVE YOU",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/85/070/11685070_20250106111631_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/85/070/11685070_20250106111631_500.jpg?YUV444/melon/resize/120",
        "genre": "댄스",
        "videoId": "B4mLKcVIERs",
        "chart": "전체",
@@ -2171,11 +2171,11 @@
        "title": "FAMOUS",
        "artist": "ALLDAY PROJECT",
        "album": "FAMOUS",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/57/160/11857160_20250623154620_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/57/160/11857160_20250623154620_500.jpg?cdbf0f179659bc6c897f8ca4f3592a6a/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "VjvzYjU1mY0",
        "chart": "댄스",
-       "rank": 52
+       "rank": 51
       }
      ]
     },
@@ -2192,29 +2192,29 @@
        "title": "기립 (GiiiRIP)",
        "artist": "BIGBANG (빅뱅)",
        "album": "기립 (GiiiRIP)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/85/441/15185441_20261120095643_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/85/441/15185441_20261120095643_500.jpg?161ba16721be55a3fa866051d843f8c0/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "4EFxXjiWDOM",
        "chart": "전체",
-       "rank": 25
+       "rank": 22
       },
       {
        "songId": "38242510",
        "title": "HOME SWEET HOME (feat. 태양, 대성)",
        "artist": "G-DRAGON",
        "album": "HOME SWEET HOME (feat. 태양, 대성)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/47/670/11647670_20241121150855_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/47/670/11647670_20241121150855_500.jpg?ca3667d3396803e3f6b227e77440b735/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "9kpJNfjrk2E",
        "chart": "전체",
-       "rank": 45
+       "rank": 47
       },
       {
        "songId": "38589554",
        "title": "TOO BAD (feat. Anderson .Paak)",
        "artist": "G-DRAGON",
        "album": "Übermensch",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/22/169/11722169_20250224160403_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/22/169/11722169_20250224160403_500.jpg?df31ad712fff6724758b97cff3094bc2/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "o9DhvbqYzns",
        "chart": "랩/힙합",
@@ -2236,7 +2236,7 @@
        "title": "미장센",
        "artist": "에픽하이 (EPIK HIGH), 다비치",
        "album": "미장센",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/146/44/789/14644789_20261012141149_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/146/44/789/14644789_20261012141149_500.jpg?d4666c45646258d434b2833c4a5ee739/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "j0uebNanbq4",
        "chart": "랩/힙합",
@@ -2247,29 +2247,29 @@
        "title": "노스탈지아",
        "artist": "BIG Naughty (서동현)",
        "album": "노스탈지아",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/94/275/14494275_20260828144050_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/94/275/14494275_20260828144050_500.jpg?448015bc30ebae9b8e7d66a175999177/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "IbYTmiZw0R4",
        "chart": "전체",
-       "rank": 70
+       "rank": 74
       },
       {
        "songId": "35018129",
        "title": "Vancouver",
        "artist": "BIG Naughty (서동현)",
        "album": "Lovey Dovey",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/41/011/10941011_20220503153950_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/41/011/10941011_20220503153950_500.jpg?b70aa8e5d54f0203e0a9429cd2d4a8ce/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "WxM0qO29RM8",
        "chart": "R&B/Soul",
-       "rank": 22
+       "rank": 26
       },
       {
        "songId": "604165914",
        "title": "Love is Blind (Feat. Jung Kook of BTS)",
        "artist": "코드 쿤스트 (CODE KUNST), 정국",
        "album": "Prankstar",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/152/33/079/15233079_20261202161743_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/152/33/079/15233079_20261202161743_500.jpg?7d2bc97ee4e49d67dff524ff49c677ea/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "VkpkUWj_hgQ",
        "chart": "전체",
@@ -2280,7 +2280,7 @@
        "title": "Sink! (Feat. WOODZ)",
        "artist": "코드 쿤스트 (CODE KUNST), WOODZ",
        "album": "Prankstar",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/152/33/079/15233079_20261202161743_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/152/33/079/15233079_20261202161743_500.jpg?7d2bc97ee4e49d67dff524ff49c677ea/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "jW2a1JbwRpo",
        "chart": "R&B/Soul",
@@ -2291,18 +2291,18 @@
        "title": "삐그덕 (Feat. 아이유)",
        "artist": "Crush",
        "album": "삐그덕 (Feat. 아이유)",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/149/55/418/14955418_20261019111743_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/149/55/418/14955418_20261019111743_500.jpg?YUV444/melon/resize/120",
        "genre": "R&B/Soul",
        "videoId": "bSs1gepe_cY",
        "chart": "전체",
-       "rank": 28
+       "rank": 27
       },
       {
        "songId": "602584682",
        "title": "Less than a Lover",
        "artist": "제니 (JENNIE)",
        "album": "Less than a Lover",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/139/67/276/13967276_20260723112744_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/139/67/276/13967276_20260723112744_500.jpg?e4ef60578f295abf37bb8f9624590bac/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "_IT83Y_HcAw",
        "chart": "R&B/Soul",
@@ -2313,7 +2313,7 @@
        "title": "Insomnia",
        "artist": "RIIZE",
        "album": "Insomnia",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/74/721/15074721_20261023150339_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/74/721/15074721_20261023150339_500.jpg?79e715503506a7e24d420ba8b5fc0589/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "RgkoXU4BlOE",
        "chart": "R&B/Soul",
@@ -2324,7 +2324,7 @@
        "title": "만찬가",
        "artist": "태연 (TAEYEON)",
        "album": "J-POP REMAKE Vol.1",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/65/551/13765551_20260626112146_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/65/551/13765551_20260626112146_500.jpg?e5fd209ff686e3e356061d7b0f671916/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "H0GbvPY_Yl8",
        "chart": "전체",
@@ -2335,18 +2335,18 @@
        "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
        "artist": "AKMU (악뮤)",
        "album": "항해",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/31/947/10331947_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/31/947/10331947_500.jpg?c6e307f67cf7124ec13127cd60ab569f/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "m3DZsBw5bnE",
        "chart": "전체",
-       "rank": 23
+       "rank": 24
       },
       {
        "songId": "37145732",
        "title": "Love wins all",
        "artist": "아이유",
        "album": "The Winning",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/04/142/11404142_20240220141548_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/04/142/11404142_20240220141548_500.jpg?70df4fcc0f7fdcbc8ccbaf7e8965a913/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "M2MXbUwq5Fs",
        "chart": "전체",
@@ -2357,18 +2357,18 @@
        "title": "Dear my crazy soulmate",
        "artist": "아이유",
        "album": "이 별로부터",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/145/35/765/14535765_20260909154035_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/145/35/765/14535765_20260909154035_500.jpg?0b64762c3d99481dd8244f57cf5baa06/melon/resize/120/quality/80/optimize",
        "genre": "R&B/Soul",
        "videoId": "RdUV9Ms5GM4",
        "chart": "전체",
-       "rank": 90
+       "rank": 93
       },
       {
        "songId": "600287375",
        "title": "Good Goodbye",
        "artist": "화사 (HWASA)",
        "album": "Good Goodbye",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/60/000/12160000_20251014164646_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/60/000/12160000_20251014164646_500.jpg?131bde718bd1578a1b34b12adabfa153/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "Qe8fa4b5xNU",
        "chart": "전체",
@@ -2379,33 +2379,33 @@
        "title": "멸종위기사랑",
        "artist": "이찬혁",
        "album": "EROS",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/91/198/11891198_20250714145747_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/91/198/11891198_20250714145747_500.jpg?ad52c64e28297826012030d7ddef1382/melon/resize/120/quality/80/optimize",
        "genre": "댄스",
        "videoId": "19oT04OuBhg",
        "chart": "전체",
-       "rank": 51
+       "rank": 49
       },
       {
        "songId": "31927275",
        "title": "한 페이지가 될 수 있게",
        "artist": "DAY6 (데이식스)",
        "album": "The Book of Us : Gravity",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/103/07/346/10307346_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/103/07/346/10307346_500.jpg?84c9c2f6f52301ab6327b78cf41efe82/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "M-I7eu1VsrU",
        "chart": "전체",
-       "rank": 61
+       "rank": 58
       },
       {
        "songId": "38626852",
        "title": "너에게 닿기를",
        "artist": "10CM",
        "album": "너에게 닿기를",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/30/411/11730411_20250306095101_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/30/411/11730411_20250306095101_500.jpg?9a9df029f2c7e80c12b37dd6811868e9/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "Ry1RrIVyl1M",
        "chart": "전체",
-       "rank": 60
+       "rank": 64
       }
      ]
     },
@@ -2437,7 +2437,7 @@
        "genre": "포크/블루스",
        "videoId": "Fy9SW-cf-74",
        "chart": "포크/블루스",
-       "rank": 43
+       "rank": 44
       },
       {
        "songId": "3849500",
@@ -2448,29 +2448,29 @@
        "genre": "포크/블루스",
        "videoId": "oy9BSiKIY4E",
        "chart": "포크/블루스",
-       "rank": 72
+       "rank": 74
       },
       {
        "songId": "732519",
        "title": "가시",
        "artist": "버즈",
        "album": "Buzz Effect",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/003/00/646/300646_20230306155609_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/003/00/646/300646_20230306155609_500.jpg?fd4a2cf833b8c2db3192613021e50adb/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "Omv4bjbpK04",
        "chart": "록/메탈",
-       "rank": 41
+       "rank": 39
       },
       {
        "songId": "732512",
        "title": "겁쟁이",
        "artist": "버즈",
        "album": "Buzz Effect",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/003/00/646/300646_20230306155609_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/003/00/646/300646_20230306155609_500.jpg?fd4a2cf833b8c2db3192613021e50adb/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "NKguIJQP8x4",
        "chart": "록/메탈",
-       "rank": 67
+       "rank": 64
       },
       {
        "songId": "837567",
@@ -2481,7 +2481,7 @@
        "genre": "록/메탈",
        "videoId": "VwuP95CES70",
        "chart": "록/메탈",
-       "rank": 38
+       "rank": 37
       },
       {
        "songId": "1883446",
@@ -2492,36 +2492,36 @@
        "genre": "록/메탈",
        "videoId": "8vL_nWjFTPk",
        "chart": "록/메탈",
-       "rank": 39
+       "rank": 38
       },
       {
        "songId": "31532656",
        "title": "옥탑방 (Rooftop)",
        "artist": "엔플라잉 (N.Flying)",
        "album": "FLY HIGH PROJECT #2 '옥탑방'",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/38/711/10238711_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/38/711/10238711_500.jpg?7cbf13fddf277329634c9a42af6e85ce/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "VpaUh_BGqE0",
        "chart": "록/메탈",
-       "rank": 52
+       "rank": 55
       },
       {
        "songId": "30232719",
        "title": "예뻤어",
        "artist": "DAY6 (데이식스)",
        "album": "Every DAY6 February",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/36/099/10036099_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/36/099/10036099_500.jpg?7374810860bfc17f2a70dc7a39124ead/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "BS7tz2rAOSA",
        "chart": "전체",
-       "rank": 71
+       "rank": 73
       },
       {
        "songId": "30444665",
        "title": "한시 오분 (1:05)",
        "artist": "검정치마",
        "album": "TEAM BABY",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/66/921/10066921_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/66/921/10066921_500.jpg?d681ad3ffefc92590ccb8cd33d55b4ee/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "XJqnuMGupOU",
        "chart": "인디음악",
@@ -2532,11 +2532,11 @@
        "title": "봄날",
        "artist": "방탄소년단",
        "album": "YOU NEVER WALK ALONE",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/37/969/10037969_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/37/969/10037969_500.jpg?df3750c6152ad5e19ea6773a5faf71ba/melon/resize/120/quality/80/optimize",
        "genre": "랩/힙합",
        "videoId": "xEeFrLSkMm8",
        "chart": "전체",
-       "rank": 79
+       "rank": 71
       },
       {
        "songId": "5760115",
@@ -2554,7 +2554,7 @@
        "title": "우주를 줄게",
        "artist": "볼빨간사춘기",
        "album": "Full Album RED PLANET",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/027/07/131/2707131_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/027/07/131/2707131_500.jpg?d12844bf96d3e276ece24c1a2a50fd68/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "9U8uA702xrE",
        "chart": "인디음악",
@@ -2565,11 +2565,11 @@
        "title": "폰서트",
        "artist": "10CM",
        "album": "4.0",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/93/077/10093077_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/93/077/10093077_500.jpg?fcb28b71418e5c405c72ccfcaacc6fe8/melon/resize/120/quality/80/optimize",
        "genre": "인디음악",
        "videoId": "qJQA2ZIFKig",
        "chart": "인디음악",
-       "rank": 85
+       "rank": 80
       },
       {
        "songId": "19807",
@@ -2580,7 +2580,7 @@
        "genre": "R&B/Soul",
        "videoId": "LZlIqfMn4cc",
        "chart": "R&B/Soul",
-       "rank": 15
+       "rank": 14
       },
       {
        "songId": "1489805",
@@ -2591,7 +2591,7 @@
        "genre": "R&B/Soul",
        "videoId": "X_XAuG8d1_c",
        "chart": "전체",
-       "rank": 63
+       "rank": 84
       },
       {
        "songId": "1944399",
@@ -2609,22 +2609,22 @@
        "title": "타임캡슐",
        "artist": "다비치",
        "album": "타임캡슐",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/63/032/12163032_20251015164500_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/63/032/12163032_20251015164500_500.jpg?e7ae633046a20aa52afd5ff1fb86e847/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "qE35JN1ogeI",
        "chart": "전체",
-       "rank": 34
+       "rank": 35
       },
       {
        "songId": "7942948",
        "title": "소녀",
        "artist": "오혁",
        "album": "응답하라 1988 OST Part.3",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/52/150/2652150_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/52/150/2652150_500.jpg?32fc4fdfb07373ab9de088397fdc1f4e/melon/resize/120/quality/80/optimize",
        "genre": "발라드",
        "videoId": "bLoO0FSXncg",
        "chart": "발라드",
-       "rank": 98
+       "rank": 94
       },
       {
        "songId": "686651",
@@ -2635,18 +2635,18 @@
        "genre": "발라드",
        "videoId": "E-BvyQb7mWE",
        "chart": "발라드",
-       "rank": 43
+       "rank": 44
       },
       {
        "songId": "30962526",
        "title": "모든 날, 모든 순간 (Every day, Every Moment)",
        "artist": "폴킴",
        "album": "'키스 먼저 할까요?' OST Part.3",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/49/492/10149492_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/49/492/10149492_500.jpg?fa24fa8eabdd1e9e13759225831e2eec/melon/resize/120/quality/80/optimize",
        "genre": "발라드, 국내드라마",
        "videoId": "__42NedgjrQ",
        "chart": "전체",
-       "rank": 40
+       "rank": 42
       },
       {
        "songId": "4446485",
@@ -2657,18 +2657,18 @@
        "genre": "발라드, 국내드라마",
        "videoId": "1P3jzu6Mt6w",
        "chart": "전체",
-       "rank": 21
+       "rank": 23
       },
       {
        "songId": "32003395",
        "title": "흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야",
        "artist": "장범준",
        "album": "멜로가 체질 OST Part 3",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/20/500/10320500_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/20/500/10320500_500.jpg?415f9d7d32c2914d632a56cd402ccd62/melon/resize/120/quality/80/optimize",
        "genre": "록/메탈",
        "videoId": "MZusXE5XJoM",
        "chart": "록/메탈",
-       "rank": 63
+       "rank": 62
       }
      ]
     },
@@ -2685,7 +2685,7 @@
        "title": "이제 나만 믿어요",
        "artist": "임영웅",
        "album": "내일은 미스터트롯 우승자 특전곡",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/12/319/10412319_20200403103006_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/12/319/10412319_20200403103006_500.jpg?1a1ff62cf6843868fc53b9eaf4c28f86/melon/resize/120/quality/80/optimize",
        "genre": "트로트",
        "videoId": "U3Sgf0iYIow",
        "chart": "트로트",
@@ -2707,7 +2707,7 @@
        "title": "별빛 같은 나의 사랑아",
        "artist": "임영웅",
        "album": "별빛 같은 나의 사랑아",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/75/005/10575005_20210309113840_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/75/005/10575005_20210309113840_500.jpg?f0f49a58686c83ae826c3ebd0adcd0cb/melon/resize/120/quality/80/optimize",
        "genre": "트로트",
        "videoId": "oQW9lY1ZAJA",
        "chart": "트로트",
@@ -2718,22 +2718,22 @@
        "title": "고맙소",
        "artist": "조항조",
        "album": "고맙소",
-       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/92/319/10092319_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/92/319/10092319_500.jpg?26b5dc2a46a8ab43cfd493676ec9786a/melon/resize/120/quality/80/optimize",
        "genre": "트로트",
        "videoId": "_X82dSOV0TQ",
        "chart": "트로트",
-       "rank": 8
+       "rank": 7
       },
       {
        "songId": "32397381",
        "title": "어느 60대 노부부이야기",
        "artist": "임영웅",
        "album": "내일은 미스터트롯 트롯 에이드 베스트",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/91/899/10391899_20200221103027_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/91/899/10391899_20200221103027_500.jpg?73e57f74429327540e5b25361696dd03/melon/resize/120/quality/80/optimize",
        "genre": "트로트",
        "videoId": "tNjByNBwfKM",
        "chart": "트로트",
-       "rank": 11
+       "rank": 9
       },
       {
        "songId": "4182990",
@@ -2744,7 +2744,7 @@
        "genre": "트로트",
        "videoId": "c_50MnyEDvk",
        "chart": "트로트",
-       "rank": 24
+       "rank": 21
       },
       {
        "songId": "3896698",
@@ -2762,7 +2762,7 @@
        "title": "테스형!",
        "artist": "나훈아",
        "album": "아홉 이야기",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/77/865/10477865_20200819145718_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/77/865/10477865_20200819145718_500.jpg?cd8a5af0bb31e109527ab7c6409abad3/melon/resize/120/quality/80/optimize",
        "genre": "트로트",
        "videoId": "MRrXRlVd0P0",
        "chart": "트로트",
@@ -2777,7 +2777,7 @@
        "genre": "트로트",
        "videoId": "JFdypbZRTGQ",
        "chart": "트로트",
-       "rank": 16
+       "rank": 26
       },
       {
        "songId": "30876516",
@@ -2788,7 +2788,7 @@
        "genre": "트로트",
        "videoId": "qHO_gvdq7vs",
        "chart": "트로트",
-       "rank": 43
+       "rank": 42
       },
       {
        "songId": "1726823",
@@ -2799,14 +2799,14 @@
        "genre": "트로트",
        "videoId": "WvP1g7eic0U",
        "chart": "트로트",
-       "rank": 72
+       "rank": 78
       },
       {
        "songId": "531316",
        "title": "잊혀진 사랑",
        "artist": "조용필",
        "album": "30주년 기념 음반 Part 1",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/000/35/067/35067_20260601133748_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/000/35/067/35067_20260601133748_500.jpg?694446dcece192d337a5f58801605090/melon/resize/120/quality/80/optimize",
        "genre": "트로트",
        "videoId": "-Oy77Fdy9bc",
        "chart": "트로트",
@@ -2821,18 +2821,18 @@
        "genre": "트로트",
        "videoId": "1FaA5j8DCqw",
        "chart": "트로트",
-       "rank": 56
+       "rank": 54
       },
       {
        "songId": "32341095",
        "title": "막걸리 한잔",
        "artist": "영탁",
        "album": "내일은 미스터트롯 데스매치 PART1",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/80/994/10380994_20200130104559_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/80/994/10380994_20200130104559_500.jpg?b37d00696df14c7587af15dee817e465/melon/resize/120/quality/80/optimize",
        "genre": "트로트",
        "videoId": "QOlIpphN_XQ",
        "chart": "트로트",
-       "rank": 19
+       "rank": 17
       },
       {
        "songId": "2202565",
@@ -2843,7 +2843,7 @@
        "genre": "트로트",
        "videoId": "DbLpG9x_dho",
        "chart": "트로트",
-       "rank": 44
+       "rank": 41
       },
       {
        "songId": "5450271",
@@ -2854,7 +2854,7 @@
        "genre": "트로트",
        "videoId": "8OxZ4a4mEOo",
        "chart": "트로트",
-       "rank": 27
+       "rank": 30
       },
       {
        "songId": "3328252",
@@ -2865,7 +2865,7 @@
        "genre": "트로트",
        "videoId": "c3doU7eKHsM",
        "chart": "트로트",
-       "rank": 49
+       "rank": 43
       },
       {
        "songId": "3969914",
@@ -2876,7 +2876,7 @@
        "genre": "트로트",
        "videoId": "zP3T_p0a5Zk",
        "chart": "트로트",
-       "rank": 52
+       "rank": 45
       },
       {
        "songId": "3849496",
@@ -2898,7 +2898,7 @@
        "genre": "포크/블루스",
        "videoId": "V20kfzhjVw8",
        "chart": "포크/블루스",
-       "rank": 84
+       "rank": 89
       },
       {
        "songId": "1719746",
@@ -2909,7 +2909,7 @@
        "genre": "포크/블루스",
        "videoId": "-zfpzH-74K0",
        "chart": "포크/블루스",
-       "rank": 87
+       "rank": 85
       },
       {
        "songId": "33206",
@@ -2920,18 +2920,18 @@
        "genre": "포크/블루스",
        "videoId": "o17xReISXI0",
        "chart": "포크/블루스",
-       "rank": 82
+       "rank": 79
       },
       {
        "songId": "604299278",
        "title": "솔파미레도시라솔",
        "artist": "김건모",
        "album": "솔파미레도시라솔",
-       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/155/66/764/15566764_20261214141229_500.jpg/melon/resize/120/quality/80/optimize",
+       "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/155/66/764/15566764_20261214141229_500.jpg?17e1c9a03ee57cb6823092340416a03f/melon/resize/120/quality/80/optimize",
        "genre": "포크/블루스",
        "videoId": "0mCX7p2emXA",
        "chart": "포크/블루스",
-       "rank": 35
+       "rank": 37
       },
       {
        "songId": "3849522",
@@ -2942,7 +2942,7 @@
        "genre": "포크/블루스",
        "videoId": "gye-F_c4HBY",
        "chart": "포크/블루스",
-       "rank": 89
+       "rank": 87
       }
      ]
     }
