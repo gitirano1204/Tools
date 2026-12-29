@@ -201,7 +201,6 @@
     if (!connected) {
       if (this.phase === 'm52' && this.g52 && !this.g52.done) this.checkAllG52();
       if (this.phase === 'c31' && this.g31 && !this.g31.done) this.c31CheckTurn();
-      if (this.phase === 'sn' && this.sn && !this.sn.done) this.snCheckAll();
     }
   };
 
@@ -264,34 +263,30 @@
     return { ok: true, score: score };
   };
 
-  // ================= 3) 틀린그림찾기 60초 시간제 =================
+  // ================= 3) 숨은 그림 찾기 60초 시간제 (v5.4: 배경 3장 · 그림마다 숨은 물건 5개) =================
   QE.oddPayload = function () {
     var mm = this.miniMeta();
     return {
       t: 'oddStart', ms: this.odd.ms, graceMs: this.odd.graceMs, bannerMs: this.odd.bannerMs || 0, startAt: this.odd.startAt, endAt: this.odd.endAt, sentAt: this.odd.sentAt || Date.now(),
-      seeds: this.odd.seeds.slice(), bonusTable: QS.ODD_BONUS.slice(), addMs: QS.ODD_ADD_MS, wrongMs: QS.ODD_WRONG_MS,
+      boards: this.odd.boards.slice(), foundPer: QS.HID_FOUND_PER, bonusTable: QS.ODD_BONUS.slice(),
       round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList(),
-      rules: { boards: QS.ODD_BOARDS, addMs: QS.ODD_ADD_MS, wrongMs: QS.ODD_WRONG_MS }
+      rules: { boards: this.odd.boards.length, foundPer: QS.HID_FOUND_PER }
     };
   };
   QE.startOddGame = function (ctx) {
     this.clearTimers();
     this.miniCtx = ctx || { round: 1, test: false };
     this.phase = 'odd';
-    var now = Date.now(), grace = QS.M52_GRACE_MS;
-    var seedBase = (Math.floor(Math.random() * 1e9) + 1) % 2147483647;
-    var seeds = [];
-    for (var i = 0; i < QS.ODD_BOARDS; i++) seeds.push((seedBase + i * 7919) % 2147483647);
-    var banner = QS.M52_BANNER_MS;
+    var now = Date.now(), grace = QS.M52_GRACE_MS, banner = QS.M52_BANNER_MS;
     this.odd = {
-      ms: QS.ODD_MS, graceMs: grace, bannerMs: banner, sentAt: now, startAt: now + banner + grace, endAt: now + banner + grace + QS.ODD_MS,
-      seeds: seeds, results: {}, progress: {}, done: false, timers: [], nextTimer: 0
+      ms: QS.HID_MS, graceMs: grace, bannerMs: banner, sentAt: now, startAt: now + banner + grace, endAt: now + banner + grace + QS.HID_MS,
+      boards: QS.hiddenOrder(), results: {}, progress: {}, done: false, timers: [], nextTimer: 0
     };
     var self = this;
     this.emit('oddStart', this.oddPayload());
     this.odd.timers.push(setTimeout(function () {
       if (self.phase === 'odd' && self.odd && !self.odd.done) self.finishOddGame();
-    }, banner + grace + QS.ODD_MS + 1400));
+    }, banner + grace + QS.HID_MS + 1400));
   };
   QE.submitOdd = function (pid, msg) {
     msg = msg || {};
@@ -302,7 +297,7 @@
     var found = Math.max(0, Math.min(200, Math.round(Number(msg.found) || 0)));
     var wrongs = Math.max(0, Math.min(999, Math.round(Number(msg.wrongs) || 0)));
     var score = Math.max(0, Math.min(9999, Math.round(Number(msg.score) || 0)));
-    var boards = Math.max(0, Math.min(QS.ODD_BOARDS, Math.round(Number(msg.boards) || 0)));
+    var boards = Math.max(0, Math.min(QS.HID_BOARDS_N, Math.round(Number(msg.boards) || 0)));
     this.odd.results[pid] = { found: found, wrongs: wrongs, score: score, boards: boards };
     var active = this.activePlayers(), done = 0;
     for (var i = 0; i < active.length; i++) if (this.odd.results[active[i].pid]) done++;
@@ -314,8 +309,12 @@
     if (this.phase !== 'odd' || !this.odd || this.odd.done) return;
     var p = this.players.get(pid);
     if (!p) return;
-    this.odd.progress[pid] = { found: Math.max(0, Math.round(Number(msg.found) || 0)), score: Math.max(0, Math.round(Number(msg.score) || 0)) };
-    this.emit('oddProg', { t: 'oddProg', pid: pid, found: this.odd.progress[pid].found, score: this.odd.progress[pid].score });
+    msg = msg || {};
+    var board = Math.max(0, Math.min(QS.HID_BOARDS_N - 1, Math.round(Number(msg.board) || 0)));
+    var item = (msg.item == null) ? -1 : Math.max(0, Math.min(QS.HID_FOUND_PER - 1, Math.round(Number(msg.item) || 0)));
+    this.odd.progress[pid] = { found: Math.max(0, Math.round(Number(msg.found) || 0)), score: Math.max(0, Math.round(Number(msg.score) || 0)), board: board, item: item };
+    var pr = this.odd.progress[pid];
+    this.emit('oddProg', { t: 'oddProg', pid: pid, found: pr.found, score: pr.score, board: pr.board, item: pr.item });
   };
   QE.checkAllOdd = function () {
     if (this.phase !== 'odd' || !this.odd || this.odd.done) return;
@@ -359,14 +358,14 @@
     this.phase = 'oddResult';
     var mm = this.miniMeta();
     this.emit('oddResult', {
-      t: 'oddResult', gid: 'odd', title: '틀린그림찾기 60초', results: list, bonusTable: QS.ODD_BONUS.slice(),
-      seeds: this.odd.seeds.slice(), autoNextMs: QS.ODD_RESULT_MS, round: mm.round, test: mm.test, nextRound: mm.nextRound,
+      t: 'oddResult', gid: 'odd', title: '숨은 그림 찾기', results: list, bonusTable: QS.ODD_BONUS.slice(),
+      boards: this.odd.boards.slice(), autoNextMs: QS.HID_RESULT_MS, round: mm.round, test: mm.test, nextRound: mm.nextRound,
       players: this.playerList()
     });
     this.odd.nextTimer = setTimeout(function () {
       if (self.odd) self.odd.nextTimer = 0;
       if (self.phase === 'oddResult') self.afterOddResult();
-    }, QS.ODD_RESULT_MS);
+    }, QS.HID_RESULT_MS);
   };
   QE.afterOddResult = function () {
     if (this.phase !== 'oddResult') return;
@@ -405,14 +404,18 @@
   };
   QS.MINI58 = function (gid) { return QS.MINIGAME_MAP[gid]; };
 
-  // ================= 5) 자체 완결형 M52 (dice·blockpull·burger·mugunghwa·mash·zoomout) =================
+  // ================= 5) 자체 완결형 M52 (dice·blockpull·mash·zoomout + v5.4 신규 stroop·hilow·numtouch·compare·pairmatch) =================
   QE.g52Data = function (id) {
     var seed = (Math.floor(Math.random() * 1e9) + 1) % 2147483647;
     if (id === 'dice') return { seed: seed, data: QS.m52DiceData(seed), durMs: 12000 };
     if (id === 'blockpull') return { seed: seed, data: QS.m52BlockData(seed), durMs: 15000 };
-    if (id === 'burger') return { seed: seed, data: QS.m52BurgerData(seed), durMs: 25000 };
-    if (id === 'mugunghwa') return { seed: seed, data: QS.m52MugunghwaData(seed), durMs: 18200 };
     if (id === 'mash') return { seed: seed, data: { durMs: 10000 }, durMs: 10000 };
+    // v5.4 신규 5종 (폰 완결형 · 지연 영향 최소화)
+    if (id === 'stroop') { var sd = QS.m52StroopData(seed); return { seed: seed, data: sd, durMs: sd.durMs }; }
+    if (id === 'hilow') { var hd = QS.m52HilowData(seed); return { seed: seed, data: hd, durMs: hd.durMs }; }
+    if (id === 'numtouch') { var nd = QS.m52NumtouchData(); return { seed: seed, data: nd, durMs: nd.durMs }; }
+    if (id === 'compare') { var cd = QS.m52CompareData(seed); return { seed: seed, data: cd, durMs: cd.durMs }; }
+    if (id === 'pairmatch') { var pd = QS.m52PairmatchData(); return { seed: seed, data: pd, durMs: pd.durMs }; }
     if (id === 'zoomout') {
       // v5.3: 포켓몬 사진 + 사물·음식·동물 이미지(assets/zoomout)를 섞어 4지선다 5문항
       var rounds = [];
@@ -698,150 +701,13 @@
     this.afterMiniResult('count31');
   };
 
-  // ================= 9) 1초 소리 퀴즈 =================
-  QE.startSnGame = function (ctx) {
-    this.clearTimers();
-    this.miniCtx = ctx || { round: 1, test: false };
-    this.phase = 'sn';
-    var now = Date.now();
-    var items = shuffle(QS.SNDQ.slice()).slice(0, 6).map(function (it) {
-      var opts = shuffle(it.opts.slice());
-      var ai = opts.indexOf(it.name); if (ai < 0) ai = 0;
-      return { id: it.id, name: it.name, options: opts, ans: ai };
-    });
-    this.sn = {
-      r: -1, total: items.length, items: items, answers: {}, scores: {}, done: false, stage: 'grace',
-      deadline: 0, timer: 0, nextTimer: 0, graceUntil: now + QS.M52_GRACE_MS
-    };
-    var self = this;
-    this.sn.graceTimer = setTimeout(function () {
-      if (self.phase !== 'sn' || !self.sn || self.sn.done) return;
-      self.snNextRound();
-    }, QS.M52_GRACE_MS);
-    var mm = this.miniMeta();
-    this.emit('snGrace', { t: 'snGrace', graceUntil: this.sn.graceUntil, graceMs: QS.M52_GRACE_MS, bannerMs: 0, total: items.length, ctxRound: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList() });
-  };
-  QE.snNextRound = function () {
-    var s = this.sn;
-    if (!s || s.done) return;
-    s.r++;
-    if (s.r >= s.total) { this.finishSn(); return; }
-    var it = s.items[s.r];
-    s.stage = 'play';
-    s.deadline = Date.now() + 4200;
-    var self = this, lv = s.r;
-    if (s.timer) clearTimeout(s.timer);
-    s.timer = setTimeout(function () {
-      if (self.phase !== 'sn' || !self.sn || self.sn.r !== lv || self.sn.stage !== 'play') return;
-      self.snReveal();
-    }, 4200);
-    var mm = this.miniMeta();
-    this.emit('snRound', {
-      t: 'snRound', round: s.r + 1, total: s.total, sound: it.id, options: it.options.slice(), ms: 4200, deadline: s.deadline,
-      ctxRound: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
-    });
-  };
-  QE.submitSn = function (pid, msg) {
-    var s = this.sn;
-    if (this.phase !== 'sn' || !s || s.done || s.stage !== 'play') return { ok: false, reason: '지금은 답할 수 없어요.' };
-    if (Number(msg.round) !== s.r + 1) return { ok: false, reason: 'stale' };
-    var p = this.players.get(pid);
-    if (!p || !p.connected) return { ok: false, reason: 'noplayer' };
-    if (s.answers[pid]) return { ok: false, reason: 'dup' };
-    var choice = Math.round(Number(msg.choice));
-    if (!(choice >= 0 && choice <= 3)) return { ok: false, reason: 'bad' };
-    var it = s.items[s.r];
-    var correct = (choice === it.ans);
-    var pts = 0;
-    if (correct) {
-      var before = 0;
-      this.players.forEach(function (pl) { var a = s.answers[pl.pid]; if (a && a.correct) before++; });
-      pts = [100, 80, 60, 50][Math.min(before, 3)];
-      s.scores[pid] = (s.scores[pid] || 0) + pts;
-    }
-    s.answers[pid] = { choice: choice, correct: correct, pts: pts, ms: Math.max(0, Math.round(Number(msg.ms) || 0)) };
-    var active = this.activePlayers(), done = 0;
-    for (var i = 0; i < active.length; i++) if (s.answers[active[i].pid]) done++;
-    this.emit('snAnswered', { t: 'snAnswered', round: s.r + 1, count: done, total: active.length, pid: pid });
-    if (active.length > 0 && done >= active.length) this.snEndSoon(250);
-    return { ok: true, correct: correct, pts: pts };
-  };
-  QE.snCheckAll = function () {
-    var s = this.sn;
-    if (this.phase !== 'sn' || !s || s.done || s.stage !== 'play') return;
-    var active = this.activePlayers(), done = 0;
-    for (var i = 0; i < active.length; i++) if (s.answers[active[i].pid]) done++;
-    if (active.length > 0 && done >= active.length) this.snEndSoon(250);
-  };
-  QE.snEndSoon = function (delay) {
-    var s = this.sn;
-    if (!s || s.nextTimer || s.stage !== 'play') return;
-    var self = this;
-    if (s.timer) { clearTimeout(s.timer); s.timer = 0; }
-    s.nextTimer = setTimeout(function () {
-      if (self.sn) self.sn.nextTimer = 0;
-      if (self.phase === 'sn' && self.sn === s && s.stage === 'play') self.snReveal();
-    }, delay || 250);
-  };
-  QE.snReveal = function () {
-    var s = this.sn;
-    if (!s || s.done || s.stage === 'reveal') return;
-    if (s.timer) { clearTimeout(s.timer); s.timer = 0; }
-    if (s.nextTimer) { clearTimeout(s.nextTimer); s.nextTimer = 0; }
-    s.stage = 'reveal';
-    var it = s.items[s.r];
-    var self = this;
-    var picks = [];
-    this.players.forEach(function (p) {
-      var a = s.answers[p.pid];
-      picks.push({ pid: p.pid, nick: p.nick, avatar: p.avatar, choice: a ? a.choice : null, correct: !!(a && a.correct), pts: a ? a.pts : 0 });
-    });
-    picks.sort(function (a, b) { return b.pts - a.pts; });
-    this.emit('snReveal', {
-      t: 'snReveal', round: s.r + 1, total: s.total, ans: it.ans, name: it.name, sound: it.id,
-      options: it.options.slice(), picks: picks, scores: s.scores, isLast: s.r + 1 >= s.total,
-      ctxRound: this.miniMeta().round, test: this.miniMeta().test, nextRound: this.miniMeta().nextRound, players: this.playerList()
-    });
-    s.timer = setTimeout(function () {
-      if (self.phase !== 'sn' || !self.sn || self.sn !== s) return;
-      s.stage = 'between'; s.answers = {};
-      self.snNextRound();
-    }, 1700);
-  };
-  QE.finishSn = function () {
-    var s = this.sn;
-    if (!s || s.done) return;
-    s.done = true;
-    if (s.timer) { clearTimeout(s.timer); s.timer = 0; }
-    if (s.graceTimer) { clearTimeout(s.graceTimer); s.graceTimer = 0; }
-    var self = this;
-    var entries = [];
-    this.players.forEach(function (p) {
-      var sc = s.scores[p.pid] || 0;
-      entries.push({ pid: p.pid, nick: p.nick, avatar: p.avatar, score: sc, tie: -sc, detail: sc + '점' });
-    });
-    this.phase = 'm52Result';
-    var payload = this.emitM52Result('sound1s', entries, {});
-    this.emit('m52Result', payload);
-    s.nextTimer = setTimeout(function () {
-      if (self.sn) self.sn.nextTimer = 0;
-      if (self.phase === 'm52Result') { self.afterSnResult(); }
-    }, 5600);
-  };
-  QE.afterSnResult = function () {
-    if (this.phase !== 'm52Result') return;
-    if (this.sn && this.sn.nextTimer) clearTimeout(this.sn.nextTimer);
-    this.sn = null;
-    this.afterMiniResult('sound1s');
-  };
-
   // ================= 10) 라우팅 · 아케이드(미니게임 천국) =================
   QE.startMinigame = function (id, ctx) {
     switch (id) {
-      case 'dice': case 'blockpull': case 'burger': case 'mugunghwa': case 'mash': case 'zoomout':
+      case 'dice': case 'blockpull': case 'mash': case 'zoomout':
+      case 'stroop': case 'hilow': case 'numtouch': case 'compare': case 'pairmatch':
         this.startG52(id, ctx); break;
       case 'count31': this.startC31Game(ctx); break;
-      case 'sound1s': this.startSnGame(ctx); break;
       case 'mole': this.startMoleGame(ctx); break;
       case 'stop': this.startStopGame(ctx); break;
       case 'odd': this.startOddGame(ctx); break;
@@ -879,7 +745,7 @@
   // v5.3: 미니게임 진행 중 '← 나가기 / 목록으로' — 엔진 상태를 즉시 정리하고 대기실·천국 메뉴·다음 단계로 복귀
   QE.abortMinigame = function () {
     var p = this.phase;
-    var inMini = ['m52', 'm52Result', 'c31', 'c31Result', 'sn', 'snResult', 'cup', 'cupPick', 'cupResult', 'mole', 'moleResult',
+    var inMini = ['m52', 'm52Result', 'c31', 'c31Result', 'cup', 'cupPick', 'cupResult', 'mole', 'moleResult',
       'odd', 'oddResult', 'traffic', 'trafficResult', 'simon', 'simonResult', 'stop', 'stopResult', 'miniRoulette'];
     if (inMini.indexOf(p) < 0) return false;
     var ctx = this.miniCtx || {};
@@ -890,7 +756,7 @@
     this.clearAllTimers();   // g52·g31·sn·cup·mole·odd·traffic·simon·stop·miniRoul + miniCtx 정리
     this.miniCtx = null;
     this.miniRoul = null;
-    this.g52 = null; this.g31 = null; this.sn = null; this.g52Live = {};
+    this.g52 = null; this.g31 = null; this.g52Live = {};
     this.arcade = this.arcade || { played: [] };
     if (wasArcade) {
       this.phase = 'arcade';
@@ -961,7 +827,7 @@
   QE.clearAllTimers = function () {
     origClearAllTimers.call(this);
     var self = this;
-    ['g52', 'g31', 'sn'].forEach(function (k) {
+    ['g52', 'g31'].forEach(function (k) {
       var st = self[k];
       if (!st) return;
       if (st.timer) clearTimeout(st.timer);
@@ -980,14 +846,13 @@
   };
   QE.restart = function () {
     origRestart.call(this);
-    this.g52 = null; this.g31 = null; this.sn = null; this.arcade = null; this.miniRoul = null; this.forcedMini = null; this.g52Live = {};
+    this.g52 = null; this.g31 = null; this.arcade = null; this.miniRoul = null; this.forcedMini = null; this.g52Live = {};
   };
 
   // goNext 확장(결과 화면에서 수동 '다음' 클릭)
   QE.goNext = function () {
     if (this.phase === 'm52Result') {
       if (this.g52) { this.afterG52Result(); return; }
-      if (this.sn) { this.afterSnResult(); return; }
     }
     if (this.phase === 'c31Result') { this.afterC31Result(); return; }
     origGoNext.call(this);
@@ -1007,19 +872,25 @@
     try { localStorage.setItem(QS.MINI_RECENT_KEY, JSON.stringify(arr.slice(-QS.MINI_RECENT_MAX))); } catch (e) {}
   };
   QE.pickMiniRoulette = function () {
-    var all = QS.MINIGAME_IDS.slice();
+    var all = QS.MINIGAME_IDS.slice();   // v5.4: 16종 풀
     var recent = this.loadMiniRecent();
-    var pool = all.filter(function (id) { return recent.indexOf(id) < 0; });
-    if (!pool.length) { recent = []; pool = all.slice(); }
+    // 최근에 안 나온 게임을 앞으로, 최근에 나온 게임을 뒤로 → 셔플 후 앞 12칸 = 12칸 무중복
+    var fresh = [], stale = [];
+    for (var a = 0; a < all.length; a++) (recent.indexOf(all[a]) < 0 ? fresh : stale).push(all[a]);
+    fresh = shuffle(fresh); stale = shuffle(stale);
+    var ordered = fresh.concat(stale);
+    var n = Math.min(12, ordered.length);
+    var slots = ordered.slice(0, n);                    // 서로 다른 게임 n개 (중복 0)
     var picked;
     if (this.forcedMini && all.indexOf(this.forcedMini) >= 0) { picked = this.forcedMini; this.forcedMini = null; }
-    else picked = pool[Math.floor(Math.random() * pool.length)];
-    // 룰렛 칸 12개: 최근에 안 나온 게임들 위주로 채우고 최종 칸에 picked
-    var n = 12;
-    var slots = [];
-    for (var i = 0; i < n; i++) slots.push(pool[Math.floor(Math.random() * pool.length)]);
+    else {
+      var pickPool = fresh.length ? fresh : ordered;    // 최근 안 나온 게임 우선
+      picked = pickPool[Math.floor(Math.random() * pickPool.length)];
+    }
     var finalIdx = Math.floor(Math.random() * n);
-    slots[finalIdx] = picked;
+    var at = slots.indexOf(picked);
+    if (at < 0) slots[finalIdx] = picked;               // 12칸 밖이면 최종 칸을 picked 로 교체(여전히 무중복)
+    else if (at !== finalIdx) { var tmp = slots[finalIdx]; slots[finalIdx] = picked; slots[at] = tmp; }
     // 최근 목록 갱신(picked 맨 뒤로)
     recent = recent.filter(function (x) { return x !== picked; });
     recent.push(picked);

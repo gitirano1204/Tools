@@ -1,8 +1,9 @@
-/* 신영네 파티 v5.3 — 미니게임 공용 데이터·헬퍼 (host / player / engine 공통, ES5)
- *  - QS.M52 : 미니게임 10종 메타 + 라운드 데이터 빌더
+/* 신영네 파티 v5.4 — 미니게임 공용 데이터·헬퍼 (host / player / engine 공통, ES5)
+ *  - QS.M52 : 자체 완결형(G52) 미니게임 메타 + 라운드 데이터 빌더 (주사위·블럭·샤프심·줌아웃·스트룹·하이로우·숫자터치·대소비교·짝맞추기)
  *  - QS.CTRL : 폰 리모컨 ▲ 삼각형 3색 버튼 (위 초록 · 아래왼쪽 빨강 · 아래오른쪽 파랑)
- *  - QS.FD : 틀린그림찾기(SVG 장면 생성기 · 60초 시간제)
- *  - QS.SNDQ : 1초 소리 퀴즈 문항
+ *  - QS.HIDDEN_BOARDS : 숨은 그림 찾기 배경 3장 + 숨은 물건 좌표(x%, y%, r%)
+ *  - QS.PAIR_CARDS : 짝 맞추기 카드 앞면 3D 일러스트 6종
+ *  - v5.4: 1초 소리 퀴즈(SNDQ)·틀린그림찾기 SVG(FD) 삭제
  */
 (function () {
   'use strict';
@@ -73,21 +74,7 @@
     return '<svg viewBox="0 0 100 100" class="dface-svg">' + inner + '</svg>';
   };
 
-  // ---------------- 1초 소리 퀴즈 ----------------
-  QS.SNDQ = [
-    { id: 'phone', name: '전화벨', opts: ['전화벨', '초인종', '자명종', '경적'] },
-    { id: 'siren', name: '사이렌', opts: ['사이렌', '경적', '기차', '폭죽'] },
-    { id: 'horn', name: '경적', opts: ['경적', '사이렌', '트럼펫', '오토바이'] },
-    { id: 'heartbeat', name: '심장박동', opts: ['심장박동', '드럼', '노크', '발소리'] },
-    { id: 'thunder', name: '천둥', opts: ['천둥', '폭죽', '드럼', '폭발'] },
-    { id: 'rain', name: '빗소리', opts: ['빗소리', '바람', '지지직', '박수'] },
-    { id: 'bell', name: '종소리', opts: ['종소리', '전화벨', '풍경', '실로폰'] },
-    { id: 'alarm', name: '자명종', opts: ['자명종', '전화벨', '사이렌', '초인종'] },
-    { id: 'robot', name: '로봇 소리', opts: ['로봇 소리', '레이저', '게임기', '라디오'] },
-    { id: 'beep', name: '삐삐', opts: ['삐삐', '전화벨', '경적', '자명종'] },
-    { id: 'drop', name: '물방울', opts: ['물방울', '노크', '딸깍', '북'] },
-    { id: 'firework', name: '폭죽', opts: ['폭죽', '천둥', '박수', '총소리'] }
-  ];
+  // ---------------- (구 v5.2) 1초 소리 퀴즈 문항 — v5.4 미니게임 삭제로 제거 ----------------
 
   // ---------------- v5.3: 초고속 줌아웃 — 사물·음식·동물 이미지 24종 (assets/zoomout/) ----------------
   //  v5.3 (#92095): 포켓몬 비율은 20% 이하로 낮추고 사물·음식·동물 위주(80%+)로 출제. name 은 4지선다 정답명.
@@ -118,8 +105,10 @@
     { id: 'panda',      name: '판다',     src: 'assets/zoomout/panda.jpg' }
   ];
 
-  // ---------------- 미니게임 8종 메타 (v5.3: 텔레파시 눈금 · 금기어 힌트 삭제) ----------------
-  QS.M52_IDS = ['dice', 'blockpull', 'burger', 'mugunghwa', 'count31', 'mash', 'zoomout', 'sound1s'];
+  // ---------------- 자체 완결형(G52) 미니게임 메타 (v5.4: 10종) ----------------
+  //  dice · blockpull · mash · zoomout + 신규 5종(stroop·hilow·numtouch·compare·pairmatch)
+  //  (v5.4 삭제: burger · mugunghwa · sound1s)
+  QS.M52_IDS = ['dice', 'blockpull', 'mash', 'zoomout', 'stroop', 'hilow', 'numtouch', 'compare', 'pairmatch'];
   QS.M52 = {
     dice: {
       id: 'dice', icon: '🎲', name: '주사위 놀이', img: 'assets/v52/icon_dice.png', imgKey: 'icon_dice.png',
@@ -130,18 +119,6 @@
       id: 'blockpull', icon: '🧱', name: '블럭 빼내기', img: 'assets/v52/icon_block.png', imgKey: 'icon_block.png',
       sub: '맨 아래 블럭 색과 같은 버튼을 연타! (달마치기)', tvSub: '15초 동안 맨 아래 블럭과 같은 색 버튼 연타!', durMs: 15000, data: 'blockpull'
     },
-    burger: {
-      id: 'burger', icon: '🍔', name: '햄버거 쌓기', img: 'assets/v52/icon_burger.png', imgKey: 'icon_burger.png',
-      sub: '견본 햄버거 재료 순서대로 3색 버튼 입력!', tvSub: '견본 햄버거를 기억하고 재료 순서대로 3색 버튼!', durMs: 25000, data: 'burger'
-    },
-    mugunghwa: {
-      id: 'mugunghwa', icon: '🌺', name: '무궁화 탈출', img: 'assets/v52/icon_guard.png', imgKey: 'icon_guard.png',
-      sub: '보초가 등 돌렸을 때 연타! 돌아보면 누르지 마라!', tvSub: '보초가 등 돌렸을 때만 연타! 돌아섰을 때 누르면 원점!', durMs: 18000, data: 'mugunghwa'
-    },
-    count31: {
-      id: 'count31', icon: '💣', name: '대폭발 31', img: 'assets/v52/icon_bomb.png', imgKey: 'icon_bomb.png',
-      sub: '차례에 1~3 감소 후 패스! 0에 걸리면 폭발!', tvSub: '돌아가며 1~3 감소! 0에 걸리면 펑💥', durMs: 0, data: 'custom'
-    },
     mash: {
       id: 'mash', icon: '✏️', name: '샤프심 연타', img: 'assets/v52/icon_pencil.png', imgKey: 'icon_pencil.png',
       sub: '10초 동안 3색 버튼 광클 연타! 색 바꿔 치면 보너스', tvSub: '10초 동안 3색 버튼을 최대한 빨리! 다른 색 연속이면 +2', durMs: 10000, data: 'mash'
@@ -150,9 +127,25 @@
       id: 'zoomout', icon: '🔍', name: '초고속 줌아웃', img: 'assets/v52/icon_zoom.png', imgKey: 'icon_zoom.png',
       sub: '극단 확대에서 점점 줌아웃! 사물·음식·동물·포켓몬이 점점 멀어져요!', tvSub: '극단 확대로 시작해 점점 줌아웃! 무엇일까요?', durMs: 39500, data: 'zoomout'
     },
-    sound1s: {
-      id: 'sound1s', icon: '🔊', name: '1초 소리 퀴즈', img: 'assets/v52/icon_sound.png', imgKey: 'icon_sound.png',
-      sub: '1초 소리를 듣고 즉시 4지선다 터치!', tvSub: '1초 소리를 듣고 가장 빨리 맞혀라!', durMs: 0, data: 'custom'
+    stroop: {
+      id: 'stroop', icon: '🎨', name: '스트룹 색깔 속이기', img: 'assets/v52/icon_simon.png', imgKey: 'icon_simon.png',
+      sub: '글자 뜻 말고 잉크 색! 3색 버튼으로 연속 정답·콤보!', tvSub: '글자가 무슨 색으로 칠해졌는지 보고 그 색 버튼을 눌러라!', durMs: 17600, data: 'stroop'
+    },
+    hilow: {
+      id: 'hilow', icon: '🃏', name: '하이로우 UP/DOWN', img: 'assets/v52/icon_dial.png', imgKey: 'icon_dial.png',
+      sub: '1~13 카드! 다음 카드가 높을까 UP, 낮을까 DOWN?', tvSub: '다음 카드가 더 높으면 UP, 더 낮으면 DOWN! 연속 성공 콤보!', durMs: 15600, data: 'hilow'
+    },
+    numtouch: {
+      id: 'numtouch', icon: '🔢', name: '1→12 숫자 터치', img: 'assets/v52/icon_stop.png', imgKey: 'icon_stop.png',
+      sub: '4×3 격자에 섞인 1~12를 순서대로 가장 빨리 터치!', tvSub: '폰에서 1부터 12까지 순서대로! 완료 시간으로 순위를 가려요', durMs: 45000, data: 'numtouch'
+    },
+    compare: {
+      id: 'compare', icon: '⚖️', name: '초고속 대소 비교', img: 'assets/v52/icon_guard.png', imgKey: 'icon_guard.png',
+      sub: '15초! 두 수식 중 더 큰 쪽을 골라라 (콤보 보너스)', tvSub: '두 수식 중 더 큰 쪽을 폰에서! 맞히면 콤보 보너스!', durMs: 15000, data: 'compare'
+    },
+    pairmatch: {
+      id: 'pairmatch', icon: '🎴', name: '짝 맞추기 카드', img: 'assets/v52/icon_cup.png', imgKey: 'icon_cup.png',
+      sub: '4×3 카드를 뒤집어 같은 짝 6쌍을 가장 빨리 찾기!', tvSub: '카드를 뒤집어 같은 그림 6쌍을 가장 빨리!', durMs: 60000, data: 'pairmatch'
     }
   };
 
@@ -184,155 +177,128 @@
     return { seq: seq, durMs: 15000, blockMs: 500 };
   };
 
-  QS.m52BurgerData = function (seed) {
-    var re = rng(seed), lens = [4, 5, 6], rounds = [];
-    for (var r = 0; r < lens.length; r++) {
-      var seq = [];
-      for (var i = 0; i < lens[r]; i++) {
-        var c = Math.floor(re() * 3);
-        if (i >= 1 && seq[i - 1] === c) c = (c + 1 + Math.floor(re() * 2)) % 3;
-        seq.push(c);
+  // ---------------- v5.4: 신규 5종 데이터 빌더 ----------------
+  // ① 스트룹 색깔 속이기 — 글자 뜻(단어)과 잉크 색이 다른 색. 잉크 색 버튼(0=초록·1=빨강·2=파랑)을 누른다.
+  QS.STROOP_ITEM_MS = 1100;
+  QS.STROOP_COUNT = 16;          // 16 × 1.1초 = 17.6초 (15~20초)
+  QS.m52StroopData = function (seed) {
+    var re = rng(seed), items = [];
+    for (var i = 0; i < QS.STROOP_COUNT; i++) {
+      var w = Math.floor(re() * 3);            // 단어(뜻) 색 이름 인덱스
+      var c = Math.floor(re() * 3);            // 잉크 색 인덱스
+      if (re() < 0.82 && c === w) c = (w + 1 + Math.floor(re() * 2)) % 3;   // 82% 는 불일치(진짜 스트룹)
+      if (i > 0 && items[i - 1].w === w && items[i - 1].c === c) {
+        w = (w + 1) % 3; c = (w + 1 + Math.floor(re() * 2)) % 3;
       }
-      rounds.push({ seq: seq });
+      items.push({ w: w, c: c });
     }
-    return { rounds: rounds, showMs: 2600, perMs: 950 };
+    return { items: items, itemMs: QS.STROOP_ITEM_MS, durMs: QS.STROOP_ITEM_MS * QS.STROOP_COUNT };
   };
 
-  QS.m52MugunghwaData = function (seed) {
-    var re = rng(seed), segs = [], t = 0, away = true;
-    var first = 1300;
-    segs.push({ away: true, ms: first }); t += first; away = false;
-    while (t < 17600) {
-      var ms = away ? Math.round(700 + re() * 600) : Math.round(1300 + re() * 1300);
-      if (t + ms > 18200) ms = 18200 - t;
-      segs.push({ away: away, ms: ms }); t += ms; away = !away;
+  // ② 하이로우 UP/DOWN — 1~13 카드 7장(현재 + 다음 6번). 앞 카드와 같은 수는 나오지 않는다.
+  QS.HILOW_ROUNDS = 6;
+  QS.HILOW_ROUND_MS = 2600;   // 라운드 길이 (앞 1700ms 추측, 뒤 900ms 공개)
+  QS.HILOW_GUESS_MS = 1700;
+  QS.m52HilowData = function (seed) {
+    var re = rng(seed), cards = [1 + Math.floor(re() * 13)];
+    for (var i = 0; i < QS.HILOW_ROUNDS; i++) {
+      var prev = cards[cards.length - 1], nx = prev, g = 0;
+      while (nx === prev && g < 40) { nx = 1 + Math.floor(re() * 13); g++; }
+      if (nx === prev) nx = prev < 13 ? prev + 1 : prev - 1;
+      cards.push(nx);
     }
-    return { segs: segs, durMs: 18200 };
+    return { cards: cards, roundMs: QS.HILOW_ROUND_MS, guessMs: QS.HILOW_GUESS_MS, durMs: QS.HILOW_ROUND_MS * QS.HILOW_ROUNDS };
   };
 
-  // ---------------- 틀린그림찾기(FD) — SVG 장면 + 6종 변화 ----------------
-  // 변화 종류: face(표정) · prop(소품 추가/제거) · bg(배경색) · count(개수) · pos(위치) · flip(좌우반전)
-  QS.FD_DIFF_TYPES = ['face', 'prop', 'bg', 'count', 'pos', 'flip'];
-  QS.FD_BOARD_MS = 60000;
-  QS.FD_ADD_MS = 3000;    // 정답 +3초
-  QS.FD_WRONG_MS = -2000; // 오답 -2초
+  // ③ 1→12 숫자 터치 — 4×3 격자에 섞인 1~12 (폰 단독 완결형). 완료 시간으로 순위.
+  QS.NUMTOUCH_CAP_MS = 45000;
+  QS.m52NumtouchData = function () {
+    var a = [];
+    for (var i = 1; i <= 12; i++) a.push(i);
+    return { nums: QS.shuffle(a), durMs: QS.NUMTOUCH_CAP_MS };
+  };
 
-  function fdScene(opts) {
-    // 장면 부품을 SVG 문자열로 조립. opts.flip=true 면 한 부품을 좌우 반전
-    var sky = opts.sky, ground = opts.ground;
-    var s = '';
-    s += '<rect x="0" y="0" width="400" height="300" fill="' + sky + '"/>';
-    // 해
-    s += '<circle cx="' + opts.sunX + '" cy="56" r="30" fill="#ffd84d"/><circle cx="' + opts.sunX + '" cy="56" r="40" fill="#ffd84d" opacity=".25"/>';
-    // 구름
-    for (var c = 0; c < opts.clouds; c++) {
-      var cx = 60 + c * 95 + (opts.cloudShift || 0), cy = 44 + (c % 2) * 26;
-      s += '<g opacity=".92"><ellipse cx="' + cx + '" cy="' + cy + '" rx="30" ry="15" fill="#fff"/><ellipse cx="' + (cx + 22) + '" cy="' + (cy - 6) + '" rx="20" ry="13" fill="#fff"/><ellipse cx="' + (cx - 22) + '" cy="' + (cy + 3) + '" rx="17" ry="10" fill="#fff"/></g>';
-    }
-    // 언덕 + 땅
-    s += '<ellipse cx="110" cy="238" rx="170" ry="62" fill="' + opts.hill + '"/>';
-    s += '<rect x="0" y="252" width="400" height="48" fill="' + ground + '"/>';
-    // 나무 (flip 이면 좌우반전)
-    var tree = '<g><rect x="62" y="164" width="18" height="82" rx="6" fill="#8b5a2b"/>' +
-      '<circle cx="71" cy="150" r="38" fill="#2fa84f"/><circle cx="45" cy="172" r="26" fill="#37b95b"/><circle cx="97" cy="170" r="24" fill="#278f44"/>' +
-      '<circle cx="58" cy="140" r="6" fill="#ff6b6b"/><circle cx="88" cy="156" r="6" fill="#ff6b6b"/></g>';
-    s += '<g transform="translate(' + (opts.treeFlip ? 142 : 0) + ',0) scale(' + (opts.treeFlip ? -1 : 1) + ',1)">' + tree + '</g>';
-    // 집
-    s += '<g><rect x="236" y="150" width="110" height="96" rx="6" fill="' + opts.house + '"/>' +
-      '<polygon points="226,152 291,98 356,152" fill="' + opts.roof + '"/>' +
-      '<rect x="252" y="176" width="30" height="30" rx="4" fill="#bfe9ff" stroke="#3c5a7a" stroke-width="4"/>' +
-      '<rect x="304" y="182" width="28" height="64" rx="4" fill="#8a5a3a"/>' +
-      '<circle cx="326" cy="216" r="3.5" fill="#ffe066"/>' +
-      '<rect x="296" y="114" width="16" height="34" rx="3" fill="#9b6a4a"/></g>';
-    // 꽃 (개수)
-    for (var f = 0; f < opts.flowers; f++) {
-      var fx = 176 + f * 22, fy = 268 - (f % 2) * 8;
-      s += '<g><rect x="' + (fx - 1.5) + '" y="' + (fy - 14) + '" width="3" height="16" fill="#2f8f4a"/>' +
-        '<circle cx="' + (fx - 6) + '" cy="' + (fy - 16) + '" r="5.5" fill="' + opts.flowerCol + '"/><circle cx="' + (fx + 6) + '" cy="' + (fy - 16) + '" r="5.5" fill="' + opts.flowerCol + '"/>' +
-        '<circle cx="' + fx + '" cy="' + (fy - 22) + '" r="5.5" fill="' + opts.flowerCol + '"/><circle cx="' + fx + '" cy="' + (fy - 12) + '" r="5" fill="' + opts.flowerCol + '"/>' +
-        '<circle cx="' + fx + '" cy="' + (fy - 17) + '" r="3.4" fill="#ffd84d"/></g>';
-    }
-    // 사람 (face 표정 변화 / pos 이동)
-    var px = opts.personX, py = 196;
-    var mouth = opts.mood === 0 ? '<path d="M-11 0 Q0 11 11 0" stroke="#7a2b2b" stroke-width="4" fill="none" stroke-linecap="round"/>'
-      : opts.mood === 1 ? '<ellipse cx="0" cy="3" rx="8" ry="9" fill="#7a2b2b"/><ellipse cx="0" cy="6" rx="4" ry="3.4" fill="#ff8fa3"/>'
-        : '<path d="M-10 4 Q0 -6 10 4" stroke="#7a2b2b" stroke-width="4" fill="none" stroke-linecap="round"/>';
-    var eyes = opts.mood === 2
-      ? '<path d="M-18 -12 Q-12 -18 -6 -12" stroke="#333" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M6 -12 Q12 -18 18 -12" stroke="#333" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
-      : '<ellipse cx="-12" cy="-12" rx="4.6" ry="5.6" fill="#333"/><ellipse cx="12" cy="-12" rx="4.6" ry="5.6" fill="#333"/><circle cx="-10.6" cy="-14" r="1.6" fill="#fff"/><circle cx="13.4" cy="-14" r="1.6" fill="#fff"/>';
-    s += '<g transform="translate(' + px + ',' + py + ')">' +
-      '<ellipse cx="0" cy="72" rx="30" ry="7" fill="rgba(0,0,0,.18)"/>' +
-      '<rect x="-20" y="20" width="40" height="50" rx="14" fill="' + opts.shirt + '"/>' +
-      '<circle cx="0" cy="-4" r="30" fill="#ffd9b3"/>' +
-      '<path d="M-30 -10 Q0 -48 30 -10 Q22 -30 0 -34 Q-22 -30 -30 -10 Z" fill="' + opts.hair + '"/>' +
-      eyes + mouth +
-      (opts.hat ? '<path d="M-32 -30 Q0 -52 32 -30 L32 -24 L-32 -24 Z" fill="#ef4444"/><rect x="-14" y="-54" width="28" height="22" rx="8" fill="#ef4444"/>' : '') +
-      '</g>';
-    // 풍선 (소품) — pos 변화 대상
-    if (opts.balloon) {
-      var bx = opts.balloonX, by = opts.balloonY;
-      s += '<g><line x1="' + bx + '" y1="' + by + '" x2="' + (bx + 4) + '" y2="' + (by + 44) + '" stroke="#555" stroke-width="2"/>' +
-        '<ellipse cx="' + bx + '" cy="' + by + '" rx="18" ry="23" fill="#ff4d8d"/><ellipse cx="' + (bx - 6) + '" cy="' + (by - 8) + '" rx="5" ry="8" fill="rgba(255,255,255,.5)"/></g>';
-    }
-    // 새 (count)
-    for (var b = 0; b < opts.birds; b++) {
-      var bx2 = 150 + b * 46, by2 = 34 + (b % 2) * 22;
-      s += '<path d="M' + (bx2 - 13) + ' ' + by2 + ' Q' + (bx2 - 5) + ' ' + (by2 - 9) + ' ' + bx2 + ' ' + by2 + ' Q' + (bx2 + 5) + ' ' + (by2 - 9) + ' ' + (bx2 + 13) + ' ' + by2 + '" stroke="#2b2b3a" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
-    }
-    return s;
+  // ④ 초고속 대소 비교 — 두 수식 중 더 큰 쪽(0=왼쪽, 1=오른쪽). 15초 동안 맞힐 때마다 다음 수식.
+  QS.COMPARE_DUR_MS = 15000;
+  QS.COMPARE_ITEMS = 48;
+  function cmpExpr(re) {
+    var k = Math.floor(re() * 5), a, b, q;
+    if (k === 0) { a = 2 + Math.floor(re() * 8); b = 2 + Math.floor(re() * 9); return { text: a + '×' + b, val: a * b }; }
+    if (k === 1) { a = 11 + Math.floor(re() * 40); b = 11 + Math.floor(re() * 40); return { text: a + '+' + b, val: a + b }; }
+    if (k === 2) { a = 30 + Math.floor(re() * 66); b = 3 + Math.floor(re() * 24); return { text: a + '−' + b, val: a - b }; }
+    if (k === 3) { b = 2 + Math.floor(re() * 8); q = 2 + Math.floor(re() * 9); return { text: (b * q) + '÷' + b, val: q }; }
+    a = 12 + Math.floor(re() * 88); return { text: String(a), val: a };
   }
+  QS.m52CompareData = function (seed) {
+    var re = rng(seed), items = [];
+    for (var i = 0; i < QS.COMPARE_ITEMS; i++) {
+      var L, R, g = 0;
+      do { L = cmpExpr(re); R = cmpExpr(re); g++; } while (L.val === R.val && g < 30);
+      if (L.val === R.val) R = { text: String(L.val + 3), val: L.val + 3 };
+      items.push({ l: L.text, r: R.text, a: L.val > R.val ? 0 : 1 });
+    }
+    return { items: items, durMs: QS.COMPARE_DUR_MS };
+  };
 
-  // 시드로 장면·차이 5곳을 결정적으로 생성
-  QS.fdBuildBoard = function (seed) {
-    var re = rng(seed);
-    var base = {
-      sky: 'hsl(' + (198 + Math.floor(re() * 14)) + ',86%,72%)',
-      ground: 'hsl(' + (100 + Math.floor(re() * 24)) + ',52%,48%)',
-      hill: 'hsl(' + (112 + Math.floor(re() * 20)) + ',46%,58%)',
-      house: ['#f6c86a', '#f49b8f', '#b9a2f5', '#8fd3c7', '#f2a65a'][Math.floor(re() * 5)],
-      roof: ['#c0392b', '#2d6cdf', '#7b3fa0', '#247a5a'][Math.floor(re() * 4)],
-      sunX: 36 + Math.floor(re() * 40),
-      clouds: 2 + Math.floor(re() * 2),
-      flowers: 3 + Math.floor(re() * 2),
-      flowerCol: ['#ff6b9d', '#ffd84d', '#c084fc', '#ff8a4c'][Math.floor(re() * 4)],
-      mood: Math.floor(re() * 3),
-      personX: 172 + Math.floor(re() * 60),
-      shirt: ['#3b82f6', '#ef4444', '#22c55e', '#a855f7'][Math.floor(re() * 4)],
-      hair: ['#3b2a1a', '#1f2937', '#6b3f1d'][Math.floor(re() * 3)],
-      hat: false, balloon: true, balloonX: 330, balloonY: 92,
-      birds: 2, treeFlip: false, cloudShift: 0, hatOnMod: false
-    };
-    // 6종 중 서로 다른 4~5종을 골라 변화 적용
-    var types = QS.shuffle(QS.FD_DIFF_TYPES.slice()).slice(0, 5);
-    var mod = {};
-    for (var k in base) mod[k] = base[k];
-    var diffs = [];
-    types.forEach(function (t) {
-      if (t === 'face') {
-        mod.mood = (base.mood + 1 + Math.floor(re() * 2)) % 3;
-        diffs.push({ type: t, x: base.personX, y: 196, r: 34, label: '표정' });
-      } else if (t === 'prop') {
-        if (re() < 0.5) { mod.hat = true; diffs.push({ type: t, x: base.personX, y: 158, r: 30, label: '모자' }); }
-        else { mod.balloon = false; diffs.push({ type: t, x: base.balloonX, y: base.balloonY + 6, r: 30, label: '풍선' }); }
-      } else if (t === 'bg') {
-        mod.sky = 'hsl(' + ((198 + 40 + Math.floor(re() * 60)) % 360) + ',80%,74%)';
-        diffs.push({ type: t, x: 210, y: 24, r: 30, label: '하늘색' });
-      } else if (t === 'count') {
-        if (re() < 0.5) { mod.birds = base.birds + 1; diffs.push({ type: t, x: 150 + base.birds * 46, y: 34 + (base.birds % 2) * 22, r: 26, label: '새 개수' }); }
-        else { mod.flowers = base.flowers + 1; diffs.push({ type: t, x: 176 + base.flowers * 22, y: 252, r: 26, label: '꽃 개수' }); }
-      } else if (t === 'pos') {
-        mod.balloonX = 300 + Math.floor(re() * 46); mod.balloonY = 64 + Math.floor(re() * 30);
-        diffs.push({ type: t, x: mod.balloonX, y: mod.balloonY + 4, r: 30, label: '풍선 위치' });
-      } else if (t === 'flip') {
-        mod.treeFlip = true;
-        diffs.push({ type: t, x: 71, y: 168, r: 42, label: '나무 좌우반전' });
-      }
-    });
-    return {
-      w: 400, h: 300,
-      baseSvg: fdScene(base), modSvg: fdScene(mod),
-      diffs: diffs, seed: seed
-    };
+  // ⑤ 짝 맞추기 카드 — 4×3(6쌍). 앞면 3D 일러스트 6종
+  //  [임시] 크레딧 소진으로 assets/v54/pair_*.png 생성 전 → 기존 v52 3D 에셋 참조 중 (교체 목록: ASSETS_TODO_V54.md)
+  QS.PAIR_CARDS = [
+    { id: 'tomato', name: '토마토', em: '🍅', src: 'assets/v52/tomato.png' },
+    { id: 'coin',   name: '금화',   em: '🪙', src: 'assets/v52/coin.png' },
+    { id: 'trophy', name: '트로피', em: '🏆', src: 'assets/v52/trophy.png' },
+    { id: 'pencil', name: '연필',   em: '✏️', src: 'assets/v52/pencil.png' },
+    { id: 'die',    name: '주사위', em: '🎲', src: 'assets/v52/die_red.png' },
+    { id: 'bomb',   name: '폭탄',   em: '💣', src: 'assets/v52/bomb.png' }
+  ];
+  QS.PAIRMATCH_CAP_MS = 60000;
+  QS.m52PairmatchData = function () {
+    var deck = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
+    return { deck: QS.shuffle(deck), pairs: 6, durMs: QS.PAIRMATCH_CAP_MS };
+  };
+
+  // ---------------- v5.4: 숨은 그림 찾기 — 배경 3장 + 그림마다 숨은 물건 5개 ----------------
+  //  좌표는 이미지 기준 백분율: x%·y% = 물건 중심, r% = 히트 반경(이미지 가로폭 기준).
+  //  [임시] 크레딧 소진으로 v5.4 3D 배경 3장 생성 전이라, 지금은 기존 고퀄 3D 장면 3장을 사용한다.
+  //         → 크레딧 리셋 후 assets/v54/hidden_living.jpg · hidden_camp.jpg · hidden_kitchen.jpg + 좌표로 교체 (ASSETS_TODO_V54.md)
+  QS.HIDDEN_BOARDS = [
+    {
+      id: 'board1', name: '신영네 파티 무대', src: 'assets/v52/keyart_banner.jpg',
+      items: [
+        { name: '분홍 풍선', x: 22.6, y: 10.5, r: 3.8 },
+        { name: '노란 풍선', x: 75.6, y: 13.0, r: 3.8 },
+        { name: '노란 별', x: 37.0, y: 68.0, r: 8.0 },
+        { name: '보라 고양이', x: 50.3, y: 66.5, r: 7.0 },
+        { name: '초록 젤리', x: 63.0, y: 68.0, r: 8.0 }
+      ]
+    },
+    {
+      id: 'board2', name: '신나는 오락실', src: 'assets/v52/arcade_banner.jpg',
+      items: [
+        { name: '핑크 별 네온', x: 44.0, y: 5.7, r: 4.2 },
+        { name: '초승달 네온', x: 50.5, y: 18.0, r: 4.2 },
+        { name: '번개 네온', x: 71.0, y: 15.5, r: 4.2 },
+        { name: '인형뽑기 집게', x: 30.0, y: 43.5, r: 3.0 },
+        { name: '하늘색 곰인형', x: 90.0, y: 50.0, r: 3.0 }
+      ]
+    },
+    {
+      id: 'board3', name: '게임쇼 무대', src: 'assets/v52/stage_bg.jpg',
+      items: [
+        { name: '위쪽 하늘색 조명', x: 21.3, y: 6.5, r: 2.6 },
+        { name: '위쪽 분홍 조명', x: 67.3, y: 10.5, r: 2.8 },
+        { name: '가운데 보라 조명', x: 44.0, y: 24.5, r: 2.4 },
+        { name: '왼쪽 노란 바닥 조명', x: 26.5, y: 69.0, r: 2.8 },
+        { name: '오른쪽 분홍 바닥 조명', x: 74.3, y: 71.0, r: 2.8 }
+      ]
+    }
+  ];
+  QS.hiddenBoard = function (id) {
+    for (var i = 0; i < QS.HIDDEN_BOARDS.length; i++) if (QS.HIDDEN_BOARDS[i].id === id) return QS.HIDDEN_BOARDS[i];
+    return QS.HIDDEN_BOARDS[0];
+  };
+  // 이번 판 숨은 그림 순서(3장 셔플)
+  QS.hiddenOrder = function () {
+    return QS.shuffle(QS.HIDDEN_BOARDS.map(function (b) { return b.id; }));
   };
 
   // ---------------- 공용 랭킹: 점수 내림차순 + 동점 기준 ----------------

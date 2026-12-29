@@ -937,7 +937,7 @@
     }
     var act = String(msg.action || '');
     if (act === 'cfg') {
-      applyCfgPatch(msg.cfg || {});
+      applyCfgPatch(msg.cfg || msg.patch || {});   // v5.4: 라운드 선택 버그 수정 — 구버전 폰(patch)도 함께 호환
       broadcastLobbyCfg();
       sendLobbyCfgTo(pid);
       sfx('select');
@@ -1836,7 +1836,7 @@
     for (var c = 0; c < cupSlots.length; c++) if (cupSlots[c] === slot) return c;
     return -1;
   }
-  function animateCupSwap(slotA, slotB, swapMs) {
+  function animateCupSwap(slotA, slotB, swapMs, ord) {
     var items = capItems(), n = cupSlots.length;
     var ca = cupAtSlot(slotA), cb = cupAtSlot(slotB);
     if (ca < 0 || cb < 0) return;
@@ -1870,6 +1870,8 @@
       var its = capItems();
       for (var k = 0; k < its.length; k++) if (its[k].style.zIndex !== '5') its[k].style.zIndex = '2';
     }, dur + 40));
+    // v5.4: 컵 섞기 효과음 — audio.js 쿨다운 가드(170ms)로 겹쳐 재생되지 않는다
+    sfx('cupShuffle', { d: ord || 0 });
   }
   function miniChipText(prefix, p) {
     if (p && p.test) return prefix + ' 대기실 체험';
@@ -1909,22 +1911,34 @@
       positionCups();
       var items = capItems();
       var ballCup = items[p.ballStart];
-      if (ballCup) ballCup.classList.add('lift', 'show-ball');
+      if (ballCup) ballCup.classList.add('lift');
       placeCupBall(p.ballStart);
       ballEl.classList.add('show');
+      sfx('cupReveal');
       cupTimers.push(setTimeout(function () { spawnCupSparkles(); }, 120));
       var revealMs = p.revealMs || QS.CUP_REVEAL_MS, swapMs = p.swapMs || QS.CUP_SWAP_MS;
+      var coverMs = 360;
+      // v5.4: 공개 끝 → 모든 컵이 제자리에서 뒤집혀(rotateX 180°) 공을 덮는다. 공은 컵이 반쯤 덮는 순간 사라진다.
       cupTimers.push(setTimeout(function () {
         var its = capItems();
-        for (var q = 0; q < its.length; q++) its[q].classList.remove('lift', 'show-ball');
-        ballEl.classList.remove('show');
-        el.cupHint.textContent = '컵이 섞이고 있어요! 잘 따라오세요…';
+        for (var q = 0; q < its.length; q++) {
+          its[q].classList.remove('lift');
+          its[q].classList.add('cover-anim');
+        }
+        el.cupHint.textContent = '컵이 뒤집혀 공을 덮었어요! 잘 따라오세요…';
       }, revealMs));
+      cupTimers.push(setTimeout(function () { ballEl.classList.remove('show'); }, revealMs + 190));
+      cupTimers.push(setTimeout(function () {
+        var its2 = capItems();
+        for (var q2 = 0; q2 < its2.length; q2++) {
+          its2[q2].classList.remove('cover-anim');
+          its2[q2].classList.add('flipped');
+        }
+      }, revealMs + coverMs + 10));
       (p.swaps || []).forEach(function (sw, idx) {
         cupTimers.push(setTimeout(function () {
-          animateCupSwap(sw[0], sw[1], swapMs);
-          sfx('select');
-        }, revealMs + 380 + idx * swapMs));
+          animateCupSwap(sw[0], sw[1], swapMs, idx);
+        }, revealMs + coverMs + 20 + idx * swapMs));
       });
     } catch (err) { reportRenderError('cupStart', err); }
     broadcast(p);
@@ -1970,8 +1984,10 @@
       var ballEl = document.getElementById('cupBall');
       placeCupBall(d.answer);
       if (ballEl) ballEl.classList.add('show');
-      if (ballCup) ballCup.classList.add('lift', 'show-ball');
+      // v5.4: 정답 컵이 뒤집힘(180°)에서 제자리로 돌아오며 위로 들려 공을 드러낸다
+      if (ballCup) { ballCup.classList.remove('flipped'); ballCup.classList.add('lift'); }
       spawnCupSparkles();
+      sfx('cupWin');
       el.cupHint.textContent = '정답은 ' + (d.answer + 1) + '번 컵!';
       var chips = (d.results || []).map(function (r) {
         var cls = r.correct ? ' correct' : (r.pick == null ? ' none' : ' wrong');

@@ -56,9 +56,9 @@
   }
   // 미니게임별 MC 멘트 (TV 주시 + 폰 컨트롤러 게임들)
   var GAME_VOICE = {
-    dice: ['game_dice'], blockpull: ['game_block'], burger: ['game_burger'], mugunghwa: ['game_mugunghwa', 'mug1'],
-    count31: ['game_bomb', 'bomb1'], mash: ['game_pencil'], zoomout: ['game_zoomout'], sound1s: ['game_sound'],
-    cup: ['game_cup'], mole: ['game_mole'], odd: ['game_odd'], traffic: ['game_traffic'], simon: ['game_simon'], stop: ['game_stop']
+    dice: ['game_dice'], blockpull: ['game_block'],
+    count31: ['game_bomb', 'bomb1'], mash: ['game_pencil'], zoomout: ['game_zoomout'],
+    cup: ['game_cup'], mole: ['game_mole'], odd: ['mini_start'], traffic: ['game_traffic'], simon: ['game_simon'], stop: ['game_stop']
   };
   function unlockAll() {
     try { if (QS.Audio && QS.Audio.unlock) QS.Audio.unlock(); } catch (e) {}
@@ -469,88 +469,6 @@
     }
   };
 
-  TVG.burger = {
-    start: function (p) {
-      var d = p.data, g = st.g52;
-      var names = ['패티', '양상추', '치즈'];
-      var imgs = ['patty.png', 'lettuce.png', 'cheese.png'];
-      function stackHtml(seq, hide) {
-        var h = '<div class="tbu-bun"><img src="assets/v52/bun_top.png" alt=""></div>';
-        for (var i = 0; i < seq.length; i++) {
-          h += '<div class="tbu-ing tbu-' + seq[i] + '" style="animation-delay:' + (i * 110) + 'ms">' +
-            (hide ? '?' : '<img src="assets/v52/' + imgs[seq[i]] + '" alt="">') + '</div>';
-        }
-        h += '<div class="tbu-bun tbu-bottom"></div>';
-        return h;
-      }
-      H.el.g52Stage.innerHTML =
-        '<div class="tv-burger"><div class="tv-bu-title">🍔 견본 햄버거를 기억하고 <b>TV를 보며</b> 폰으로 순서대로! <span id="tbuState"></span></div>' +
-        '<div class="tbu-board" id="tbuBoard"></div>' +
-        '<div class="tbu-legend"><span>🔴 빨강 = 패티</span><span>🟢 초록 = 양상추</span><span>🔵 파랑 = 치즈</span></div>' +
-        '</div><div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div>';
-      clearInterval(g.tick);
-      g.tick = setInterval(function () {
-        if (!st.g52 || st.g52.gid !== 'burger') return;
-        var e = now() - g.startAt;
-        if (e < 0) return;
-        var acc = 0, r = -1, inR = 0;
-        for (var i = 0; i < d.rounds.length; i++) {
-          var rlen = d.showMs + d.rounds[i].seq.length * d.perMs + 500;
-          if (e < acc + rlen) { r = i; inR = e - acc; break; }
-          acc += rlen;
-        }
-        var board = $('#tbuBoard'), stt = $('#tbuState');
-        if (!board) return;
-        if (r < 0) { board.innerHTML = ''; if (stt) stt.textContent = '끝!'; return; }
-        var seq = d.rounds[r].seq;
-        var show = inR < d.showMs;
-        var key = r + (show ? 's' : 'i');
-        if (board.getAttribute('data-key') !== key) {
-          board.setAttribute('data-key', key);
-          board.innerHTML = stackHtml(seq, !show);
-          if (stt) stt.textContent = show ? ('라운드 ' + (r + 1) + ' · 견본 보기!') : ('라운드 ' + (r + 1) + ' · 폰으로 입력!');
-          sfx(show ? 'whoosh' : 'select');
-        }
-      }, 120);
-    }
-  };
-
-  TVG.mugunghwa = {
-    start: function (p) {
-      var d = p.data, g = st.g52;
-      H.el.g52Stage.innerHTML =
-        '<div class="tv-mug"><div class="tm-stage"><img id="tmGuard" class="tm-guard" src="assets/v52/guard_away.png" alt="">' +
-        '<div class="tm-status" id="tmStatus">🌺 보초가 등 돌렸어요! 달려!!</div></div>' +
-        '<div class="tm-side"><img class="tm-flower" src="assets/v52/mugunghwa.png" alt="">' +
-        '<div class="tm-rule"><b>초록 진행도 100%</b>면 탈출!<br>보초가 돌아섰을 때 누르면 <b>원점!</b></div>' +
-        '<div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div></div></div>';
-      clearInterval(g.tick);
-      g.tick = setInterval(function () {
-        if (!st.g52 || st.g52.gid !== 'mugunghwa') return;
-        var e = now() - g.startAt;
-        if (e < 0) return;
-        var acc = 0, away = false;
-        for (var i = 0; i < d.segs.length; i++) {
-          if (e < acc + d.segs[i].ms) { away = d.segs[i].away; break; }
-          acc += d.segs[i].ms;
-        }
-        var gd = $('#tmGuard'), stt = $('#tmStatus');
-        if (gd) {
-          var want = away ? 'assets/v52/guard_away.png' : 'assets/v52/guard_turn.png';
-          if (gd.getAttribute('src') !== want) {
-            gd.setAttribute('src', want);
-            gd.classList.remove('flip'); void gd.offsetWidth; gd.classList.add('flip');
-            sfx(away ? 'pop' : 'buzz');
-          }
-        }
-        if (stt) {
-          stt.textContent = away ? '🌺 보초가 등 돌렸어요! 지금 달려!!' : '👀 보초가 돌아봤다! 멈춰!!';
-          stt.className = 'tm-status' + (away ? ' go' : ' stop');
-        }
-      }, 100);
-    }
-  };
-
   TVG.mash = {
     start: function (p) {
       H.el.g52Stage.innerHTML =
@@ -603,6 +521,111 @@
     }
   };
 
+  // ================= v5.4 신규 5종 TV 무대 =================
+  TVG.stroop = {
+    start: function (p) {
+      var d = p.data, g = st.g52;
+      var COL = ['#22c55e', '#ef4444', '#3b82f6'];
+      var NAME = ['초록', '빨강', '파랑'];
+      H.el.g52Stage.innerHTML =
+        '<div class="tv-stroop"><div class="tv-st-title">🎨 글자 <b>뜻</b> 말고 <b>칠해진 색</b>을 눌러라!</div>' +
+        '<div class="tv-st-word" id="tvStWord">준비</div>' +
+        '<div class="tv-st-colors"><span class="stc stc-g">🟢 초록</span><span class="stc stc-r">🔴 빨강</span><span class="stc stc-b">🔵 파랑</span></div>' +
+        '<div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div></div>';
+      var lastI = -1;
+      clearInterval(g.tick);
+      g.tick = setInterval(function () {
+        if (!st.g52 || st.g52.gid !== 'stroop') return;
+        var e = now() - g.startAt;
+        if (e < 0) return;
+        var i = Math.floor(e / d.itemMs);
+        if (i !== lastI && i < d.items.length) {
+          lastI = i;
+          var it = d.items[i], w = $('#tvStWord');
+          if (w) { w.textContent = NAME[it.w]; w.style.color = COL[it.c]; w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); }
+        }
+      }, 60);
+    }
+  };
+  TVG.hilow = {
+    start: function (p) {
+      var d = p.data, g = st.g52;
+      var rounds = d.cards.length - 1;
+      H.el.g52Stage.innerHTML =
+        '<div class="tv-hilow"><div class="tv-hl-title">🃏 다음 카드가 <b>높으면 UP</b>, <b>낮으면 DOWN</b>!</div>' +
+        '<div class="tv-hl-row"><div class="tv-hl-card" id="tvHlCur"><small>지금 카드</small><b id="tvHlNum">7</b></div>' +
+        '<div class="tv-hl-arrow" id="tvHlArrow">?</div>' +
+        '<div class="tv-hl-card next" id="tvHlNext"><small>다음 카드</small><b id="tvHlNextNum">?</b></div></div>' +
+        '<div class="tv-hl-round" id="tvHlRound">1 / ' + rounds + '</div>' +
+        '<div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div></div>';
+      var lastR = -1, lastRev = -1;
+      clearInterval(g.tick);
+      g.tick = setInterval(function () {
+        if (!st.g52 || st.g52.gid !== 'hilow') return;
+        var e = now() - g.startAt;
+        if (e < 0) return;
+        var r = Math.floor(e / d.roundMs);
+        if (r >= rounds) return;
+        var inR = e - r * d.roundMs;
+        if (r !== lastR) {
+          lastR = r; lastRev = -1;
+          var n = $('#tvHlNum'); if (n) n.textContent = d.cards[r];
+          var nx = $('#tvHlNextNum'); if (nx) nx.textContent = '?';
+          var ar = $('#tvHlArrow'); if (ar) { ar.textContent = '?'; ar.className = 'tv-hl-arrow'; }
+          var rd = $('#tvHlRound'); if (rd) rd.textContent = (r + 1) + ' / ' + rounds;
+        }
+        if (inR >= d.guessMs && lastRev !== r) {
+          lastRev = r;
+          var next = d.cards[r + 1], up = next > d.cards[r];
+          var nx2 = $('#tvHlNextNum'); if (nx2) nx2.textContent = next;
+          var ar2 = $('#tvHlArrow'); if (ar2) { ar2.textContent = up ? '▲ UP' : '▼ DOWN'; ar2.className = 'tv-hl-arrow show ' + (up ? 'up' : 'down'); }
+        }
+      }, 80);
+    }
+  };
+  TVG.numtouch = {
+    start: function (p) {
+      var cells = '';
+      for (var i = 1; i <= 12; i++) cells += '<span>' + i + '</span>';
+      H.el.g52Stage.innerHTML =
+        '<div class="tv-numt"><div class="tv-nt-title">🔢 1 → 12 숫자 터치!</div>' +
+        '<div class="tv-nt-sub">폰에서 <b>1부터 12까지 순서대로</b> 가장 빨리! 완료 시간으로 순위를 가려요</div>' +
+        '<div class="tv-nt-grid">' + cells + '</div>' +
+        '<div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div></div>';
+    }
+  };
+  TVG.compare = {
+    start: function (p) {
+      var d = p.data, g = st.g52;
+      H.el.g52Stage.innerHTML =
+        '<div class="tv-cmp"><div class="tv-cmp-title">⚖️ 두 수식 중 <b>더 큰 쪽</b>을 골라라!</div>' +
+        '<div class="tv-cmp-row"><span class="tv-cmp-box" id="tvCmpL"></span><b class="tv-cmp-vs">VS</b><span class="tv-cmp-box" id="tvCmpR"></span></div>' +
+        '<div class="tv-cmp-sub">맞히면 콤보 보너스! <b>15초</b> 동안 최대한 많이!</div>' +
+        '<div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div></div>';
+      var idx = 0;
+      var show = function () {
+        var it = d.items[idx % d.items.length];
+        var L = $('#tvCmpL'), R = $('#tvCmpR');
+        if (L) L.textContent = it.l;
+        if (R) R.textContent = it.r;
+      };
+      show();
+      clearInterval(g.tick);
+      g.tick = setInterval(function () { if (!st.g52 || st.g52.gid !== 'compare') return; idx++; show(); }, 1600);
+    }
+  };
+  TVG.pairmatch = {
+    start: function (p) {
+      var cards = QS.PAIR_CARDS.map(function (c) {
+        return '<div class="tv-pm-card"><img src="' + esc(c.src) + '" alt="" onerror="this.style.display=&quot;none&quot;;this.parentNode.className+=\' noimg\'"><b>' + esc(c.name) + '</b></div>';
+      }).join('');
+      H.el.g52Stage.innerHTML =
+        '<div class="tv-pairm"><div class="tv-pm-title">🎴 같은 그림 <b>6쌍</b>을 가장 빨리 찾아라!</div>' +
+        '<div class="tv-pm-cards">' + cards + '</div>' +
+        '<div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div></div>';
+    }
+  };
+
   function renderM52Result(d) {
     var el = H.el;
     clearInterval(st.tick);
@@ -629,55 +652,54 @@
     if (top && top.bonus > 0) sayOne(['mini_win', 'corr1', 'corr2']); else say('correct');
   }
 
-  // ----- 틀린그림찾기 60초 TV -----
-  function fdBoardHtml(board, reveal, found) {
-    var circles = '';
-    (board.diffs || []).forEach(function (df, i) {
-      if (reveal || found) circles += '<circle cx="' + df.x + '" cy="' + df.y + '" r="' + df.r + '" fill="none" stroke="#ffe066" stroke-width="5" stroke-dasharray="8 6"/>';
-    });
-    return '<div class="fd-pair"><figure class="fd-fig"><figcaption>원본</figcaption><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" class="fd-svg">' + board.baseSvg + circles + '</svg></figure>' +
-      '<figure class="fd-fig mod"><figcaption>바뀐 그림</figcaption><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" class="fd-svg">' + board.modSvg + circles + '</svg></figure></div>';
+  // ----- 숨은 그림 찾기 60초 TV (v5.4: 배경 3장 · 그림마다 숨은 물건 5개) -----
+  function hidBoardHtml(board) {
+    return '<div class="tv-hid-canvas"><img class="tv-hid-img" src="' + esc(board.src) + '" alt="' + esc(board.name) + '" onerror="this.style.display=&quot;none&quot;;this.parentNode.classList.add(\'noimg\')"></div>';
+  }
+  function hidItemsHtml(board) {
+    var out = [];
+    for (var i = 0; i < board.items.length; i++) out.push('<span class="tv-hid-item">' + esc(board.items[i].name) + '</span>');
+    return '<span class="tv-hid-items-t">찾을 물건</span> ' + out.join('');
+  }
+  function switchHidBoard(bi) {
+    var ids = (st.lastOdd && st.lastOdd.boards) || [];
+    if (!ids.length) return;
+    var b2 = QS.hiddenBoard(ids[bi % ids.length]);
+    var box = $('#tvHidBoard'); if (box) box.innerHTML = hidBoardHtml(b2);
+    var its = $('#tvHidItems'); if (its) its.innerHTML = hidItemsHtml(b2);
   }
   function renderOddStart(p) {
     var el = H.el;
-    st.lastOdd = p; st.lastOddResult = null; st.oddProg = {};
-    H.beginState('odd', 'ODD52');
+    st.lastOdd = p; st.lastOddResult = null; st.oddProg = {}; st.oddB = 0;
+    var ids = p.boards || [];
+    var first = QS.hiddenBoard(ids[0] || 'board1');
+    H.beginState('odd', 'HID52');
     H.showScene('g52');
     el.g52Chip.textContent = p.test ? '🎮 대기실 체험' : (p.round ? ('🎁 R' + p.round + ' 보너스 미니게임') : '🎮 미니게임');
-    el.g52Cat.textContent = '🔎 틀린그림찾기 60초';
+    el.g52Cat.textContent = '🔎 숨은 그림 찾기';
     if (el.g52Timer) el.g52Timer.textContent = '';
-    var boards = p.seeds.map(function (s) { return QS.fdBuildBoard(s); });
     el.g52Stage.innerHTML =
-      '<div class="tv-fd"><div class="fd-head"><b>🔎 바뀐 그림에서 다른 곳 <i>5곳</i>을 찾아라!</b>' +
-      '<span class="fd-rule">정답 <b>+3초</b>·콤보 보너스 / 오답 <b>−2초</b> · <b>60초</b> 시간제</span>' +
-      '<span class="fd-timer"><i id="fdTime">60</i>초</span></div>' +
-      '<div class="fd-board" id="fdBoard">' + fdBoardHtml(boards[0], false, false) + '</div>' +
+      '<div class="tv-hid"><div class="tv-hid-head"><b>🔎 그림 속에 숨은 물건 <i>5개</i>를 찾아라!</b>' +
+      '<span class="tv-hid-rule">그림 <b>' + ids.length + '장</b> · <b>60초</b> 시간제 · 다 찾으면 다음 그림!</span>' +
+      '<span class="tv-hid-timer"><i id="hidTime">60</i>초</span></div>' +
+      '<div class="tv-hid-board" id="tvHidBoard">' + hidBoardHtml(first) + '</div>' +
+      '<div class="tv-hid-items" id="tvHidItems">' + hidItemsHtml(first) + '</div>' +
       '<div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div></div>';
-    var startAt = p.startAt, endAt = p.endAt;
-    var lastB = -1;
+    var endAt = p.endAt;
     clearInterval(st.tick);
     st.tick = setInterval(function () {
       if (!st.lastOdd) return;
       var rem = Math.max(0, endAt - now());
-      var tEl = $('#fdTime'); if (tEl) tEl.textContent = String(Math.ceil(rem / 1000));
-      var e = now() - startAt;
-      if (e < 0) return;
-      var idx = Math.floor(e / 7000) % boards.length;
-      if (idx !== lastB) {
-        lastB = idx; st.oddBoardIdx = idx;
-        var bd = $('#fdBoard');
-        if (bd) bd.innerHTML = fdBoardHtml(boards[idx], false, false);
-      }
+      var tEl = $('#hidTime'); if (tEl) tEl.textContent = String(Math.ceil(rem / 1000));
     }, 120);
     sfx('start'); bgm('mini');
-    tvGrace(p.startAt, '틀린그림찾기 60초!', function () { }, GAME_VOICE.odd);
+    tvGrace(p.startAt, '숨은 그림 찾기 60초!', function () { }, GAME_VOICE.odd);
   }
   function renderOddResult(d) {
     st.lastOddResult = d;
     clearInterval(st.tick); st.tick = 0;
-    clearInterval(st.oddCycle); st.oddCycle = 0;
     H.showScene('g52');
-    H.el.g52Cat.textContent = '🔎 틀린그림찾기 60초 · 결과';
+    H.el.g52Cat.textContent = '🔎 숨은 그림 찾기 · 결과';
     var rows = (d.results || []).map(function (r) {
       var medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : (r.rank + '등');
       return '<div class="g52-res-row r' + r.rank + (r.bonus > 0 ? ' on' : '') + '"><span class="g52r-rank">' + medal + '</span>' +
@@ -686,9 +708,7 @@
         '<b class="g52r-bonus">' + (r.bonus > 0 ? ('+' + QS.fmt(r.bonus)) : '+0') + '</b>' +
         '<span class="g52r-total">' + QS.fmt(r.total) + '</span></div>';
     }).join('');
-    var b0 = QS.fdBuildBoard((d.seeds || [1])[0]);
-    H.el.g52Stage.innerHTML = '<div class="g52-res fd-res"><div class="g52-res-head">🔎 틀린그림찾기 60초 결과</div><div class="g52-res-list">' + rows + '</div>' +
-      '<div class="fd-res-board">' + fdBoardHtml(b0, true) + '</div></div>';
+    H.el.g52Stage.innerHTML = '<div class="g52-res"><div class="g52-res-head">🔎 숨은 그림 찾기 결과</div><div class="g52-res-list">' + rows + '</div></div>';
     sfx('fanfare'); sfx('applause');
     H.renderScorebar(eng().playerList());
   }
@@ -782,6 +802,7 @@
       case 'oddProg':
         st.oddProg[data.pid] = data;
         setProg(data.pid, data.score, ('찾음 ' + data.found));
+        if (data.board != null && data.board !== st.oddB) { st.oddB = data.board; switchHidBoard(data.board); }
         return true;
       case 'oddResult':
         H.beginState('oddResult', 'ODDRES');
@@ -820,7 +841,7 @@
           e.noteG52Progress(pid, msg);
           if (e.phase === 'm52' && st.g52) {
             var sc = Math.max(0, Math.round(Number(msg.score) || 0));
-            setProg(pid, sc, msg.extra ? String(msg.extra).slice(0, 16) : '');
+            setProg(pid, sc, msg.detail ? String(msg.detail).slice(0, 22) : '');
           }
         }
         break;
@@ -830,18 +851,12 @@
         break;
       }
       case 'oddProgress': {
-        e.oddProgress(pid, { found: msg.found, score: msg.score });
+        e.oddProgress(pid, { found: msg.found, score: msg.score, board: msg.board, item: msg.item });
         break;
       }
       case 'c31take': {
         var cr = e.c31Take(pid, msg.take);
         if (!cr.ok) sendTo(pid, { t: 'c31Reject', reason: cr.reason || '지금은 누를 수 없어요.' });
-        break;
-      }
-      case 'snAnswer': {
-        var sr = e.submitSn(pid, msg);
-        if (!sr.ok && sr.reason !== 'dup') sendTo(pid, { t: 'snAck', ok: false, reason: sr.reason || '' });
-        else if (sr.ok) sendTo(pid, { t: 'snAck', ok: true, correct: sr.correct, pts: sr.pts, round: msg.round });
         break;
       }
       default: return false;
@@ -890,7 +905,6 @@
     if (e.phase === 'oddResult' && st.lastOddResult) { sendTo(pid, st.lastOddResult); return true; }
     if (e.phase === 'mole' && st.lastMole) { sendTo(pid, st.lastMole); return true; }
     if (e.phase === 'c31' && e.g31) { sendTo(pid, e.c31Payload()); return true; }
-    if (e.phase === 'sn' && e.sn && e.snPayload) { sendTo(pid, e.snPayload()); return true; }
     return false;
   }
 
@@ -926,39 +940,12 @@
     el.g52Stage.innerHTML = '<div class="tv-c31 intro"><div class="c31-bomb big"><img src="assets/v52/bomb.png" alt=""></div>' +
       '<div class="c31-intro-t">31에서 시작! 차례마다 <b>1~3</b>을 빼고 패스!<br><b>0에 걸리면 폭발💥</b></div></div>';
   }
-  function tvSnRound(d) {
-    st.sn = d;
-    H.showScene('g52');
-    H.el.g52Chip.textContent = '🔊 1초 소리 퀴즈 ' + d.round + '/' + d.total;
-    H.el.g52Cat.textContent = '🔊 1초 소리 퀴즈';
-    H.el.g52Stage.innerHTML = '<div class="tv-sn"><div class="sn-speaker"><img src="assets/v52/icon_sound.png" alt=""></div>' +
-      '<div class="sn-opts">' + d.options.map(function (o, i) { return '<div class="sn-opt" data-i="' + i + '"><span>' + QS.LETTERS[i] + '</span>' + esc(o) + '</div>'; }).join('') + '</div>' +
-      '<div class="sn-timer"><i id="snTime">4</i>초</div>' +
-      '<div class="g52-prog" id="g52ProgBox">' + progHtml(d.players) + '</div></div>';
-    try { QS.Audio.playSfx('sound_' + d.sound); } catch (e) {}
-    if (st.tick) clearInterval(st.tick);
-    st.tick = setInterval(function () {
-      var rem = Math.max(0, d.deadline - now());
-      var t = $('#snTime'); if (t) t.textContent = Math.ceil(rem / 1000);
-    }, 120);
-  }
-  function tvSnReveal(d) {
-    var opts = document.querySelectorAll('.tv-sn .sn-opt');
-    for (var i = 0; i < opts.length; i++) opts[i].classList.toggle('ok', i === d.ans);
-    var t = $('#snTime'); if (t) t.parentNode.innerHTML = '정답: <b>' + esc(d.name) + '</b>';
-    sfx('correct');
-  }
-
   // 훅: 엔진 이벤트 중 위 TV 미니게임용 이벤트를 여기서 처리
   function handleExtraEngineEvent(type, data) {
     switch (type) {
       case 'c31State':
         if (data.grace) { tvC31StartGrace(); tvGrace(data.graceUntil, '💣 대폭발 31 — 1~3씩 빼고 0에 걸리면 폭발!', function () { var e = eng(); if (e && e.g31 && e.c31Payload) tvC31(e.c31Payload()); }); bc(data); return true; }
         tvC31(data); bc(data); return true;
-      case 'snGrace': bc(data); return true;
-      case 'snRound': tvSnRound(data); bc(data); return true;
-      case 'snAnswered': bc({ t: 'snAnswered', count: data.count, total: data.total }); return true;
-      case 'snReveal': tvSnReveal(data); bc(data); return true;
       default: return false;
     }
   }

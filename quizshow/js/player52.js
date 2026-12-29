@@ -252,139 +252,6 @@
     graceOverlay(tm.startAt, '블럭 빼내기!', playFrom);
   };
 
-  // 3) 🍔 햄버거 쌓기 — TV: 견본 햄버거 / 폰: ▲ 3색 버튼만 (초록=양상추 · 빨강=패티 · 파랑=치즈)
-  G.burger = function (p) {
-    var d = p.data, tm = timing(p);
-    var CTL2COL = [1, 0, 2];
-    var s = { round: -1, ptr: 0, score: 0, phase: '', rEnd: 0, done: false, locked: false, doneCount: 0 };
-    waitScreen('🍔', '햄버거를 준비하는 중…', 'TV의 견본 햄버거 순서를 기억하세요!');
-    cur = {
-      onCtl: function (idx) {
-        if (s.done || s.locked || s.phase !== 'input' || s.round < 0) return;
-        var seq = d.rounds[s.round].seq;
-        var ci = CTL2COL[idx];
-        var slot = $('#buSlot' + s.ptr);
-        if (ci === seq[s.ptr]) {
-          s.ptr++; sfx('burgerPick'); QS.vib(12);
-          if (slot) { slot.className = 'bu-slot ok bu-' + ci; slot.textContent = (ci === 0 ? '패티' : ci === 1 ? '양상추' : '치즈'); }
-          var nx = $('#buSlot' + s.ptr); if (nx) nx.classList.add('cur');
-          if (s.ptr >= seq.length) {
-            var rem = Math.max(0, s.rEnd - now());
-            var gain = seq.length * 10 + Math.ceil(rem / 1000) * 2;
-            s.score += gain; s.locked = true; s.doneCount++;
-            sfx('burgerDone'); QS.vib(40);
-            var fb = $('#buFb'); if (fb) { fb.textContent = '🎉 완성! +' + gain; fb.className = 'bu-fb good'; }
-            sendProg('burger', s.score, -s.score, s.doneCount + '개 완성', true);
-          }
-        } else {
-          s.locked = true; sfx('burgerFail'); QS.vib([40, 30, 40]);
-          if (slot) { slot.className = 'bu-slot bad'; slot.textContent = '✕'; }
-          var fb2 = $('#buFb'); if (fb2) { fb2.textContent = '❌ 순서가 달라요! 다음 라운드에 도전!'; fb2.className = 'bu-fb bad'; }
-        }
-      }
-    };
-    function padHtml() {
-      return QS.ctlPadHtml({ 0: '양상추', 1: '패티', 2: '치즈' });
-    }
-    function renderShell(r, seqLen) {
-      var slots = '';
-      for (var j = 0; j < seqLen; j++) slots += '<div class="bu-slot' + (j === 0 ? ' cur' : '') + '" id="buSlot' + j + '">' + (j + 1) + '</div>';
-      stage().innerHTML = '<div class="ctl-wrap bu-wrap"><div class="ctl-head"><b class="ctl-score" id="buScore">' + s.score + '</b><span id="buState">라운드 ' + (r + 1) + ' / ' + d.rounds.length + '</span></div>' +
-        '<div class="bu-slots">' + slots + '</div><div class="bu-fb" id="buFb"></div>' + padHtml() + '</div>';
-    }
-    function playFrom() {
-      addInt(function () {
-        if (s.done) return;
-        var e = now() - tm.startAt;
-        if (e < 0) return;
-        var acc = 0, r = -1, inR = 0;
-        for (var i = 0; i < d.rounds.length; i++) {
-          var rlen = d.showMs + d.rounds[i].seq.length * d.perMs + 500;
-          if (e < acc + rlen) { r = i; inR = e - acc; break; }
-          acc += rlen;
-        }
-        if (r < 0) {
-          s.done = true; clearGame();
-          submitScore('burger', s.score, -s.score, s.doneCount + '/' + d.rounds.length + ' 완성');
-          waitScreen('🍔', '제출 완료! 결과를 기다려요…', '점수 <b>' + s.score + '</b>');
-          return;
-        }
-        var seq = d.rounds[r].seq;
-        var show = inR < d.showMs;
-        if (r !== s.round) {
-          s.round = r; s.ptr = 0; s.locked = false; s.phase = show ? 'show' : 'input';
-          s.rEnd = tm.startAt + acc + d.showMs + seq.length * d.perMs;
-          renderShell(r, seq.length);
-        }
-        if (s.phase === 'show' && !show) {
-          s.phase = 'input';
-          var stt = $('#buState'); if (stt) stt.textContent = '라운드 ' + (r + 1) + ' / ' + d.rounds.length + ' · 폰으로 입력!';
-          sfx('burgerShow');
-        }
-        if (s.phase === 'show') {
-          var stt2 = $('#buState'); if (stt2) stt2.textContent = '라운드 ' + (r + 1) + ' / ' + d.rounds.length + ' · 👀 TV 견본을 기억!';
-        }
-        var rl = Math.max(0, s.rEnd - now());
-        setTimerTxt('⏱ ' + Math.ceil(rl / 1000) + '초');
-        var sc = $('#buScore'); if (sc) sc.textContent = s.score;
-      }, 80);
-    }
-    graceOverlay(tm.startAt, '햄버거 쌓기!', playFrom);
-  };
-
-  // 4) 🌺 무궁화 탈출 — TV: 보초 / 폰: ▲ 3색 버튼 (보초가 등 돌렸을 때 연타)
-  G.mugunghwa = function (p) {
-    var d = p.data, tm = timing(p);
-    var s = { progress: 0, wrongs: 0, freeze: 0, done: false, taps: 0 };
-    function segAt(e) { var acc = 0; for (var i = 0; i < d.segs.length; i++) { if (e < acc + d.segs[i].ms) return d.segs[i].away; acc += d.segs[i].ms; } return false; }
-    waitScreen('🌺', '보초가 보는 중…', 'TV의 보초를 보고, 등 돌렸을 때 버튼을 누르세요!');
-    cur = {
-      onCtl: function () {
-        if (s.done) return;
-        var e = now() - tm.startAt;
-        if (e < 0) return;
-        if (now() < s.freeze) return;
-        if (segAt(e)) {
-          s.progress = Math.min(100, s.progress + 2); s.taps++;
-          sfx('blockHit', { c: 1 }); QS.vib(8);
-          if (s.progress >= 100) { finish(true); return; }
-        } else {
-          s.progress = 0; s.wrongs++; s.freeze = now() + 1200;
-          sfx('mugCatch'); QS.vib([60, 40, 60]);
-          var st = $('#mgStatus'); if (st) { st.textContent = '🚨 잡혔다! 원점!'; st.className = 'mg-status caught'; }
-        }
-        var bar = $('#mgBar'); if (bar) bar.style.width = s.progress + '%';
-        var pct = $('#mgPct'); if (pct) pct.textContent = s.progress + '%';
-        sendProg('mugunghwa', s.progress >= 100 ? 100 : s.progress, s.wrongs, s.progress + '%', s.progress === 0);
-      }
-    };
-    var finished = false;
-    function finish(escaped) {
-      if (finished) return; finished = true; s.done = true;
-      var rem = Math.max(0, tm.endAt - now());
-      var score = (escaped || s.progress >= 100) ? (100 + Math.ceil(rem / 1000) * 4) : s.progress;
-      clearGame();
-      submitScore('mugunghwa', score, s.wrongs, (s.progress >= 100 ? '🎉 탈출!' : s.progress + '%') + (s.wrongs ? (' · 잡힘 ' + s.wrongs) : ''));
-      waitScreen('🌺', (s.progress >= 100 ? '🎉 무궁화 탈출 성공!' : '시간 종료!'), '점수 <b>' + score + '</b>');
-    }
-    function playFrom() {
-      showM52(null, '<div class="ctl-wrap mg-wrap" id="mgWrap"><div class="ctl-head"><b class="ctl-score" id="mgPct">0%</b><span id="mgStatus" class="mg-status">TV를 보세요!</span></div>' +
-        '<div class="mg-bar"><i id="mgBar" style="width:0%"></i></div>' +
-        tvHint('보초가 <b>등 돌렸을 때만</b> 연타! 돌아보면 멈춰!') +
-        QS.ctlPadHtml({ 0: '달려!', 1: '달려!', 2: '달려!' }) + '</div>');
-      addInt(function () {
-        if (s.done) return;
-        var e = now() - tm.startAt;
-        if (e < 0) return;
-        if (e >= d.durMs) { finish(false); return; }
-        if (now() < s.freeze) { var st2 = $('#mgStatus'); if (st2) st2.textContent = '🧊 얼었어요… (' + Math.ceil((s.freeze - now()) / 1000) + ')'; }
-        setTimerTxt('⏱ ' + Math.max(0, Math.ceil((tm.endAt - now()) / 1000)) + '초');
-        var bar = $('#mgBar'); if (bar) bar.style.width = s.progress + '%';
-      }, 80);
-    }
-    graceOverlay(tm.startAt, '무궁화 탈출!', playFrom);
-  };
-
   // 5) ✏️ 샤프심 연타 — TV: 연필·실시간 점수 / 폰: ▲ 3색 버튼 + 내 점수
   G.mash = function (p) {
     var tm = timing(p);
@@ -511,139 +378,495 @@
     }
   }
 
-  // ================= 10) 1초 소리 퀴즈 =================
-  function showSnGrace(d) {
-    clearGame();
-    showM52((d.ctxRound ? ('🎁 R' + d.ctxRound + ' 보너스 미니게임') : '🎮 미니게임') + ' · 🔊 1초 소리 퀴즈', '<div class="g52-wait"><div class="gw-ico">🔊</div><div class="gw-t">1초 소리 퀴즈!</div><div class="gw-s">소리를 듣고 가장 빨리 4지선다 터치!</div></div>');
-    graceOverlay(localStartFrom(d), '1초 소리 퀴즈!', function () { });
+  // v5.4: 미니게임 칩 문구 (천국·보너스 라운드·일반 공통)
+  function m52ChipText(p, name) {
+    return (p.arcade ? '🎮 천국 · ' : (p.round ? ('🎁 R' + p.round + ' 보너스 미니게임') : '🎮 미니게임')) + ' · ' + name;
   }
-  function showSnRound(d) {
-    // v5.3: TV 주시 — 소리와 보기 글자는 TV에만, 폰은 A·B·C·D 버튼만
-    clearGame();
-    showM52('🔊 1초 소리 퀴즈 ' + d.round + ' / ' + d.total, '<div class="ctl-wrap sn-wrap"><div class="ctl-head"><b class="ctl-score">' + d.round + ' / ' + d.total + '</b><span id="snTime">4초</span></div>' +
-      tvHint('TV에서 소리를 듣고 보기를 확인한 뒤 <b>A·B·C·D</b> 버튼을 누르세요!') +
-      '<div class="dc-fb" id="snFb"></div>' + choicePadHtml(['A', 'B', 'C', 'D']) + '</div>');
-    var answered = false, started = now();
-    try { QS.Audio.playSfx('sound_' + d.sound); } catch (e) {}
-    QS.vib(30);
+  function setChip(txt) { var c = $('#m52Chip'); if (c) c.textContent = txt; }
+
+  // ================= v5.4 신규 5종 (폰 완결형 · 지연 영향 최소화) =================
+
+  // 7) 🎨 스트룹 색깔 속이기 — 글자가 칠해진 '잉크 색' 버튼(▲ 3색)을 누른다
+  G.stroop = function (p) {
+    var d = p.data, tm = timing(p);
+    var s = { score: 0, ok: 0, combo: 0, best: 0, lastIdx: -1, lock: 0, done: false };
+    var COL = ['#22c55e', '#ef4444', '#3b82f6'];
+    var NAME = ['초록', '빨강', '파랑'];
+    waitScreen('🎨', '색깔 속이기 준비…', '글자의 뜻이 아니라 글자에 칠해진 색을 누르세요!');
     cur = {
       onCtl: function (idx) {
-        if (answered) return;
-        answered = true;
-        send({ t: 'snAnswer', round: d.round, choice: idx, ms: now() - started });
-        var fb = $('#snFb'); if (fb) { fb.textContent = QS.LETTERS[idx] + ' 선택!'; fb.className = 'dc-fb show'; }
+        if (s.done) return;
+        var e = now() - tm.startAt;
+        if (e < 0 || e >= d.items.length * d.itemMs) return;
+        if (now() < s.lock) return;
+        var i = Math.floor(e / d.itemMs);
+        if (i === s.lastIdx) return;
+        s.lastIdx = i;
+        var it = d.items[i], fb = $('#stFb');
+        if (idx === it.c) {
+          s.ok++; s.combo++; if (s.combo > s.best) s.best = s.combo;
+          var gain = 10 + Math.min(10, (s.combo - 1) * 2);
+          s.score += gain;
+          sfx(s.combo >= 3 ? 'comboUp' : 'stroopTap', { n: s.combo }); QS.vib(10);
+          if (fb) { fb.textContent = '+' + gain + (s.combo >= 2 ? (' 🔥' + s.combo) : ''); fb.className = 'dc-fb show good'; }
+          if (s.combo >= 3 && s.combo % 3 === 0) sfx('comboFanfare', { n: s.combo });
+        } else {
+          s.combo = 0; s.lock = now() + 160;
+          sfx('stroopWrong'); QS.vib(25);
+          if (fb) { fb.textContent = '땡! 그건 ' + NAME[it.c] + '!'; fb.className = 'dc-fb show bad'; }
+        }
+        var sc = $('#stScore'); if (sc) sc.textContent = s.score;
+        var cb = $('#stCombo'); if (cb) cb.textContent = s.combo >= 2 ? ('🔥 ' + s.combo + '콤보') : '';
+        sendProg('stroop', s.score, -s.ok, s.ok + '정답 · 최고 ' + s.best + '콤보');
       }
     };
-    addInt(function () {
-      var rem = Math.max(0, d.deadline - now());
-      var t = $('#snTime'); if (t) t.textContent = Math.ceil(rem / 1000) + '초';
-    }, 120);
-  }
-  function onSnAck(m) {
-    var fb = $('#snFb');
-    if (fb) { fb.textContent = m.ok ? (m.correct ? ('🎉 정답! +' + m.pts) : '땡! 오답이에요') : (m.reason || ''); fb.className = 'sn-fb ' + (m.ok ? (m.correct ? 'good' : 'bad') : ''); }
-    if (m.ok) { sfx(m.correct ? 'correct' : 'wrong'); QS.vib(m.correct ? 40 : 25); }
-  }
-  function showSnReveal(d) {
-    var opts = document.querySelectorAll('.sn-wrap .c4-btn');
-    for (var i = 0; i < opts.length; i++) { opts[i].classList.add(i === d.ans ? 'ok' : 'dim'); opts[i].disabled = true; }
-    var fb = $('#snFb'); if (fb) { fb.textContent = '정답: ' + d.name; fb.className = 'dc-fb show good'; }
-  }
+    var shown = -1;
+    function setWord(i) {
+      if (i === shown) return;
+      shown = i;
+      if (i < 0 || i >= d.items.length) return;
+      var it = d.items[i], w = $('#stWord');
+      if (w) { w.textContent = NAME[it.w]; w.style.color = COL[it.c]; w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); }
+    }
+    function playFrom() {
+      setChip(m52ChipText(p, '🎨 스트룹 색깔 속이기'));
+      showM52(null, '<div class="ctl-wrap st-wrap"><div class="ctl-head"><b class="ctl-score" id="stScore">0</b><span id="stCombo"></span></div>' +
+        tvHint('글자 <b>뜻</b> 말고 <b>칠해진 색</b> 버튼을 누르세요! 🟢초록 · 🔴빨강 · 🔵파랑') +
+        '<div class="st-board"><div class="st-word" id="stWord">준비</div></div>' +
+        '<div class="dc-fb" id="stFb"></div>' +
+        QS.ctlPadHtml({ 0: '초록', 1: '빨강', 2: '파랑' }) + '</div>');
+      addInt(function () {
+        if (s.done) return;
+        var e = now() - tm.startAt;
+        if (e < 0) return;
+        setWord(Math.floor(e / d.itemMs));
+      }, 40);
+      addInt(function () {
+        if (s.done) return;
+        var rem = Math.max(0, tm.endAt - now());
+        setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
+        if (rem <= 0) {
+          s.done = true; clearGame();
+          var det = s.ok + '정답 · 최고 ' + s.best + '콤보';
+          submitScore('stroop', s.score, -s.ok, det);
+          sendProg('stroop', s.score, -s.ok, det, true);
+          waitScreen('🎨', '제출 완료! 결과를 기다려요…', '점수 <b>' + s.score + '</b> · ' + s.ok + '정답');
+        }
+      }, 100);
+    }
+    graceOverlay(tm.startAt, '스트룹 색깔 속이기!', playFrom);
+  };
 
-  // ================= 틀린그림찾기 60초 (폰) =================
+  // 8) 🃏 하이로우 UP/DOWN — 1~13 카드, 다음 카드가 높을까(UP) 낮을까(DOWN)
+  G.hilow = function (p) {
+    var d = p.data, tm = timing(p);
+    var rounds = d.cards.length - 1;
+    var s = { score: 0, ok: 0, combo: 0, best: 0, answered: -1, round: -1, done: false };
+    waitScreen('🃏', '카드를 섞는 중…', '다음 카드가 더 높으면 UP, 더 낮으면 DOWN!');
+    cur = {
+      onCtl: function (idx) {
+        if (s.done || idx > 1) return;
+        var e = now() - tm.startAt;
+        if (e < 0 || e >= d.roundMs * rounds) return;
+        var r = Math.floor(e / d.roundMs), inR = e - r * d.roundMs;
+        if (inR >= d.guessMs) return;              // 공개 구간엔 입력 무시
+        if (s.answered === r) return;
+        s.answered = r;
+        var prev = d.cards[r], next = d.cards[r + 1];
+        var ans = next > prev ? 0 : 1;
+        var fb = $('#hlFb');
+        sfx(idx === 0 ? 'hilowUp' : 'hilowDown');
+        if (idx === ans) {
+          s.ok++; s.combo++; if (s.combo > s.best) s.best = s.combo;
+          var gain = 10 + Math.min(10, (s.combo - 1) * 2);
+          s.score += gain;
+          sfx('hilowGood', { n: s.combo }); QS.vib(12);
+          if (fb) { fb.textContent = '+' + gain + (s.combo >= 2 ? (' 🔥' + s.combo) : ''); fb.className = 'dc-fb show good'; }
+        } else {
+          s.combo = 0;
+          sfx('hilowBad'); QS.vib(25);
+          if (fb) { fb.textContent = '땡!'; fb.className = 'dc-fb show bad'; }
+        }
+        var sc = $('#hlScore'); if (sc) sc.textContent = s.score;
+        var cb = $('#hlCombo'); if (cb) cb.textContent = s.combo >= 2 ? ('🔥 ' + s.combo + '콤보') : '';
+        sendProg('hilow', s.score, -s.ok, s.ok + '/' + rounds + ' 정답 · 최고 ' + s.best);
+      }
+    };
+    function playFrom() {
+      setChip(m52ChipText(p, '🃏 하이로우 UP/DOWN'));
+      showM52(null, '<div class="ctl-wrap hl-wrap"><div class="ctl-head"><b class="ctl-score" id="hlScore">0</b><span id="hlCombo"></span></div>' +
+        tvHint('<b>지금 카드</b>보다 다음 카드가 높으면 <b>▲ UP</b>, 낮으면 <b>▼ DOWN</b>!') +
+        '<div class="hl-stage"><div class="hl-card" id="hlCard"><small>지금 카드</small><b id="hlNum">7</b></div><div class="hl-arrow" id="hlArrow">?</div></div>' +
+        '<div class="dc-fb" id="hlFb"></div>' +
+        '<div class="hl-btns"><button type="button" class="hl-btn hl-up" data-ctl="0"><b>▲ UP</b><small>더 높다</small></button>' +
+        '<button type="button" class="hl-btn hl-down" data-ctl="1"><b>▼ DOWN</b><small>더 낮다</small></button></div></div>');
+      addInt(function () {
+        if (s.done) return;
+        var e = now() - tm.startAt;
+        if (e < 0) return;
+        var r = Math.floor(e / d.roundMs);
+        if (r >= rounds) return;
+        var inR = e - r * d.roundMs;
+        if (r !== s.round) {
+          s.round = r;
+          var n = $('#hlNum'); if (n) n.textContent = d.cards[r];
+          var card = $('#hlCard'); if (card) { card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
+          var ar = $('#hlArrow'); if (ar) { ar.textContent = '?'; ar.className = 'hl-arrow'; ar.removeAttribute('data-rev'); }
+          var fb = $('#hlFb'); if (fb) fb.className = 'dc-fb';
+        }
+        var ar2 = $('#hlArrow');
+        if (inR >= d.guessMs) {
+          var nx = d.cards[r + 1], up = nx > d.cards[r];
+          if (ar2 && ar2.getAttribute('data-rev') !== String(r)) {
+            ar2.setAttribute('data-rev', String(r));
+            ar2.textContent = '→ ' + nx + (up ? ' ▲' : ' ▼');
+            ar2.className = 'hl-arrow show ' + (up ? 'up' : 'down');
+            sfx(up ? 'hilowUp' : 'hilowDown');
+          }
+        }
+      }, 80);
+      addInt(function () {
+        if (s.done) return;
+        var rem = Math.max(0, tm.endAt - now());
+        setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
+        if (rem <= 0) {
+          s.done = true; clearGame();
+          var det = s.ok + '/' + rounds + ' 정답 · 최고 ' + s.best + '콤보';
+          submitScore('hilow', s.score, -s.ok, det);
+          sendProg('hilow', s.score, -s.ok, det, true);
+          waitScreen('🃏', '제출 완료! 결과를 기다려요…', '점수 <b>' + s.score + '</b>');
+        }
+      }, 100);
+    }
+    graceOverlay(tm.startAt, '하이로우 UP/DOWN!', playFrom);
+  };
+
+  // 9) 🔢 1→12 숫자 터치 — 4×3 격자에 섞인 1~12를 순서대로 가장 빨리 (폰 단독 완결형)
+  G.numtouch = function (p) {
+    var d = p.data, tm = timing(p);
+    var s = { next: 1, wrongs: 0, t0: 0, done: false };
+    waitScreen('🔢', '숫자를 섞는 중…', '1부터 12까지 순서대로 가장 빨리 터치하세요!');
+    function finish(allDone) {
+      if (s.done) return; s.done = true;
+      var ms = s.t0 ? (now() - s.t0) : (d.durMs || 45000);
+      clearGame();
+      var score, det, tie;
+      if (allDone) {
+        score = Math.max(10, Math.round(200 - ms / 100 - s.wrongs * 5));
+        tie = ms;
+        det = '완료 ' + (ms / 1000).toFixed(1) + '초' + (s.wrongs ? (' · 실수 ' + s.wrongs) : '');
+      } else {
+        score = Math.max(0, (s.next - 1) * 8);
+        tie = 1e9;
+        det = '시간 종료 · ' + (s.next - 1) + '/12';
+      }
+      submitScore('numtouch', score, tie, det);
+      sendProg('numtouch', score, tie, det, true);
+      waitScreen('🔢', allDone ? '🎉 완료!' : '시간 종료!', det + ' · 점수 <b>' + score + '</b>');
+    }
+    function playFrom() {
+      var cells = '';
+      for (var i = 0; i < 12; i++) cells += '<button type="button" class="nt-cell" data-nt="' + d.nums[i] + '">' + d.nums[i] + '</button>';
+      setChip(m52ChipText(p, '1→12 숫자 터치'));
+      showM52(null, '<div class="ctl-wrap nt-wrap"><div class="ctl-head"><b class="ctl-score" id="ntNext">1</b><span id="ntInfo">다음 숫자를 터치!</span></div>' +
+        tvHint('1 → 12 순서대로! 잘못 누르면 실수 <b>+1</b> · 완료 시간으로 순위!') +
+        '<div class="dc-fb" id="ntFb"></div>' +
+        '<div class="nt-grid" id="ntGrid">' + cells + '</div></div>');
+      var root = $('#ntGrid');
+      if (root) root.addEventListener('pointerdown', function (ev) {
+        var t = ev.target;
+        while (t && t !== root && !(t.getAttribute && t.getAttribute('data-nt') != null)) t = t.parentNode;
+        if (!t || t === root || s.done) return;
+        ev.preventDefault();
+        var v = Number(t.getAttribute('data-nt'));
+        var fb = $('#ntFb');
+        if (!s.t0) s.t0 = now();
+        if (v === s.next) {
+          t.classList.add('ok');
+          s.next++;
+          sfx('numTap', { n: s.next - 1 }); QS.vib(8);
+          if (fb) { fb.textContent = s.next <= 12 ? ('다음: ' + s.next) : '🎉 완료!'; fb.className = 'dc-fb show good'; }
+          var nx = $('#ntNext'); if (nx) nx.textContent = s.next <= 12 ? String(s.next) : '✓';
+          var el = now() - s.t0;
+          sendProg('numtouch', Math.max(0, Math.round(200 - el / 100)), el, (s.next - 1) + '/12');
+          if (s.next > 12) { sfx('numDone'); QS.vib([30, 30, 50]); finish(true); }
+        } else {
+          s.wrongs++;
+          t.classList.remove('bad'); void t.offsetWidth; t.classList.add('bad');
+          sfx('numBad'); QS.vib(20);
+          if (fb) { fb.textContent = '❌ 순서는 ' + s.next + '!'; fb.className = 'dc-fb show bad'; }
+        }
+      });
+      addInt(function () {
+        if (s.done) return;
+        var rem = Math.max(0, tm.endAt - now());
+        setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
+        if (rem <= 0) finish(false);
+      }, 100);
+    }
+    graceOverlay(tm.startAt, '1→12 숫자 터치!', playFrom);
+  };
+
+  // 10) ⚖️ 초고속 대소 비교 — 두 수식 중 더 큰 쪽(왼쪽 data-ctl=0 · 오른쪽 data-ctl=1)
+  G.compare = function (p) {
+    var d = p.data, tm = timing(p);
+    var s = { idx: 0, score: 0, ok: 0, combo: 0, best: 0, done: false };
+    waitScreen('⚖️', '수식을 준비하는 중…', '두 수식 중 더 큰 쪽을 빠르게 누르세요!');
+    cur = {
+      onCtl: function (idx) {
+        if (s.done || idx > 1) return;
+        var it = d.items[s.idx % d.items.length];
+        var fb = $('#cmpFb');
+        if (idx === it.a) {
+          s.ok++; s.combo++; if (s.combo > s.best) s.best = s.combo;
+          var gain = 10 + Math.min(10, (s.combo - 1) * 2);
+          s.score += gain;
+          sfx('cmpGood', { n: s.combo }); QS.vib(8);
+          if (fb) { fb.textContent = '+' + gain + (s.combo >= 2 ? (' 🔥' + s.combo) : ''); fb.className = 'dc-fb show good'; }
+          if (s.combo >= 3 && s.combo % 3 === 0) sfx('comboFanfare', { n: s.combo });
+        } else {
+          s.combo = 0;
+          sfx('cmpBad'); QS.vib(20);
+          if (fb) { fb.textContent = '땡!'; fb.className = 'dc-fb show bad'; }
+        }
+        s.idx++;
+        var nx = d.items[s.idx % d.items.length];
+        var L = $('#cmpL'), R = $('#cmpR');
+        if (L) L.textContent = nx.l;
+        if (R) R.textContent = nx.r;
+        var sc = $('#cmpScore'); if (sc) sc.textContent = s.score;
+        var cb = $('#cmpCombo'); if (cb) cb.textContent = s.combo >= 2 ? ('🔥 ' + s.combo + '콤보') : '';
+        sendProg('compare', s.score, -s.ok, s.ok + '정답 · 최고 ' + s.best + '콤보');
+      }
+    };
+    function playFrom() {
+      var first = d.items[0];
+      setChip(m52ChipText(p, '⚖️ 초고속 대소 비교'));
+      showM52(null, '<div class="ctl-wrap cmp-wrap"><div class="ctl-head"><b class="ctl-score" id="cmpScore">0</b><span id="cmpCombo"></span></div>' +
+        tvHint('두 수식 중 <b>더 큰 쪽</b>을 누르세요! 맞히면 콤보 보너스!') +
+        '<div class="dc-fb" id="cmpFb"></div>' +
+        '<div class="cmp-items"><button type="button" class="cmp-side cmp-l" data-ctl="0" id="cmpL">' + esc(first.l) + '</button>' +
+        '<span class="cmp-vs">VS</span>' +
+        '<button type="button" class="cmp-side cmp-r" data-ctl="1" id="cmpR">' + esc(first.r) + '</button></div></div>');
+      addInt(function () {
+        if (s.done) return;
+        var rem = Math.max(0, tm.endAt - now());
+        setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
+        if (rem <= 0) {
+          s.done = true; clearGame();
+          var det = s.ok + '정답 · 최고 ' + s.best + '콤보';
+          submitScore('compare', s.score, -s.ok, det);
+          sendProg('compare', s.score, -s.ok, det, true);
+          waitScreen('⚖️', '제출 완료! 결과를 기다려요…', '점수 <b>' + s.score + '</b>');
+        }
+      }, 100);
+    }
+    graceOverlay(tm.startAt, '초고속 대소 비교!', playFrom);
+  };
+
+  // 11) 🎴 짝 맞추기 카드 — 4×3(6쌍) 카드를 뒤집어 같은 그림 짝 찾기 (폰 단독 완결형)
+  G.pairmatch = function (p) {
+    var d = p.data, tm = timing(p);
+    var s = { open: [], matched: {}, flips: 0, pairs: 0, t0: 0, lock: 0, done: false };
+    waitScreen('🎴', '카드를 섞는 중…', '카드를 뒤집어 같은 그림 6쌍을 가장 빨리 찾으세요!');
+    function finish(allDone) {
+      if (s.done) return; s.done = true;
+      var ms = s.t0 ? (now() - s.t0) : (d.durMs || 60000);
+      clearGame();
+      var score, tie, det;
+      if (allDone) {
+        score = Math.max(10, Math.round(200 - ms / 150 - Math.max(0, s.flips - 12) * 2));
+        tie = ms;
+        det = '완료 ' + (ms / 1000).toFixed(1) + '초 · ' + s.flips + '번 뒤집기';
+      } else {
+        score = s.pairs * 10; tie = 1e9;
+        det = '시간 종료 · ' + s.pairs + '/6쌍';
+      }
+      submitScore('pairmatch', score, tie, det);
+      sendProg('pairmatch', score, tie, det, true);
+      waitScreen('🎴', allDone ? '🎉 6쌍 완성!' : '시간 종료!', det + ' · 점수 <b>' + score + '</b>');
+    }
+    function faceHtml(ci) {
+      var c = QS.PAIR_CARDS[ci] || { em: '❓', src: '' };
+      return '<img class="pm-img" src="' + esc(c.src) + '" alt="" draggable="false" onerror="this.style.display=&quot;none&quot;;this.parentNode.className+=\' noimg\'"><span class="pm-em">' + (c.em || '❓') + '</span>';
+    }
+    function playFrom() {
+      var cells = '';
+      for (var i = 0; i < 12; i++) {
+        cells += '<button type="button" class="pm-card p' + d.deck[i] + '" data-pm="' + i + '"><span class="pm-inner"><span class="pm-back">?</span><span class="pm-face">' + faceHtml(d.deck[i]) + '</span></span></button>';
+      }
+      setChip(m52ChipText(p, '🎴 짝 맞추기 카드'));
+      showM52(null, '<div class="ctl-wrap pm-wrap"><div class="ctl-head"><b class="ctl-score" id="pmPairs">0/6</b><span id="pmInfo">짝을 찾아라!</span></div>' +
+        tvHint('카드 2장을 뒤집어 <b>같은 그림</b>이면 짝! 6쌍을 모두 찾으면 완료!') +
+        '<div class="dc-fb" id="pmFb"></div>' +
+        '<div class="pm-grid" id="pmGrid">' + cells + '</div></div>');
+      var root = $('#pmGrid');
+      if (root) root.addEventListener('pointerdown', function (ev) {
+        var t = ev.target;
+        while (t && t !== root && !(t.getAttribute && t.getAttribute('data-pm') != null)) t = t.parentNode;
+        if (!t || t === root || s.done || now() < s.lock) return;
+        ev.preventDefault();
+        var i = Number(t.getAttribute('data-pm'));
+        if (s.matched[i] || s.open.indexOf(i) >= 0) return;
+        if (!s.t0) s.t0 = now();
+        s.flips++;
+        if (s.open.length === 0) {
+          s.open = [i]; t.classList.add('open'); sfx('cardFlip'); QS.vib(8);
+          return;
+        }
+        var a = s.open[0];
+        s.open.push(i); t.classList.add('open'); sfx('cardFlip'); QS.vib(8);
+        var fb = $('#pmFb');
+        if (d.deck[a] === d.deck[i]) {
+          s.matched[a] = true; s.matched[i] = true; s.pairs++; s.open = [];
+          var ca = root.querySelector('[data-pm="' + a + '"]'), cb = root.querySelector('[data-pm="' + i + '"]');
+          if (ca) ca.classList.add('matched'); if (cb) cb.classList.add('matched');
+          sfx('cardMatch', { n: s.pairs }); QS.vib(20);
+          var pp = $('#pmPairs'); if (pp) pp.textContent = s.pairs + '/6';
+          if (fb) { fb.textContent = '짝! ' + s.pairs + '/6'; fb.className = 'dc-fb show good'; }
+          sendProg('pairmatch', s.pairs * 10, s.flips, s.pairs + '/6쌍');
+          if (s.pairs >= 6) { sfx('numDone'); QS.vib([30, 30, 50]); finish(true); }
+        } else {
+          s.lock = now() + 700;
+          sfx('cardMiss');
+          if (fb) { fb.textContent = '다른 그림!'; fb.className = 'dc-fb show bad'; }
+          var x = s.open.slice();
+          addTimer(function () {
+            if (s.done) return;
+            for (var k = 0; k < x.length; k++) { var el = root.querySelector('[data-pm="' + x[k] + '"]'); if (el) el.classList.remove('open'); }
+            s.open = []; s.lock = 0;
+            var fb2 = $('#pmFb'); if (fb2) fb2.className = 'dc-fb';
+          }, 700);
+        }
+      });
+      addInt(function () {
+        if (s.done) return;
+        var rem = Math.max(0, tm.endAt - now());
+        setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
+        if (rem <= 0) finish(false);
+      }, 100);
+    }
+    graceOverlay(tm.startAt, '짝 맞추기 카드!', playFrom);
+  };
+
+  // ================= 숨은 그림 찾기 60초 (폰) — v5.4: 배경 3장 · 그림마다 숨은 물건 5개 =================
   function showOdd52Start(p) {
     clearGame();
-    var boards = (p.seeds || []).map(function (s) { return QS.fdBuildBoard(s); });
-    var s = { idx: 0, found: [], score: 0, combo: 0, bestCombo: 0, wrongs: 0, totalFound: 0, boardsDone: 0, deadline: p.endAt, done: false, lock: 0 };
-    var timerId = 0;
-    function boardNow() { return boards[s.idx % boards.length]; }
-    function renderBoard() {
-      var b = boardNow();
-      var foundCircles = s.found.map(function (i) { var d = b.diffs[i]; return '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + d.r + '" fill="rgba(255,224,102,.25)" stroke="#ffe066" stroke-width="5"/>'; }).join('');
-      stage().innerHTML = '<div class="fd-wrap"><div class="fd-head"><b>🔎 다른 곳 5곳!</b><span class="fd-boardno">그림 ' + (s.boardsDone + 1) + '</span></div>' +
-        '<div class="fd-pair-p"><figure class="fd-mini-fig"><figcaption>원본</figcaption><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" class="fd-mini">' + b.baseSvg + '</svg></figure>' +
-        '<div class="fd-main-wrap"><figcaption>바뀐 그림 — 다른 곳을 탭!</figcaption><svg id="fdMain" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" class="fd-main">' + b.modSvg + '<g id="fdMarks">' + foundCircles + '</g></svg>' +
-        '<span class="fd-pop" id="fdPop"></span></div></div>' +
-        '<div class="fd-status"><span id="fdFound">0/5</span><span id="fdCombo"></span><span id="fdScore">0점</span></div>' +
-        '<div class="fd-hint">정답 <b>+3초</b> · 오답 <b>−2초</b></div></div>';
-      var svg = $('#fdMain');
-      svg.addEventListener('pointerdown', onTap);
-      $('#m52Chip').textContent = (p.arcade ? '🎮 천국 · ' : (p.round ? ('🎁 R' + p.round + ' 보너스 미니게임') : '🎮 미니게임')) + ' · 🔎 틀린그림찾기 60초';
-      renderStatus();
+    var ids = p.boards || [];
+    var boards = [];
+    for (var bi = 0; bi < ids.length; bi++) boards.push(QS.hiddenBoard(ids[bi]));
+    if (!boards.length) boards.push(QS.hiddenBoard('board1'));
+    var recv = now();
+    var localStart = (p.sentAt && p.startAt) ? (recv + (p.startAt - p.sentAt)) : (recv + (p.bannerMs || 0) + (p.graceMs == null ? QS.M52_GRACE_MS : p.graceMs));
+    if (localStart < recv - 400) localStart = recv;
+    var ms = p.ms || QS.HID_MS;
+    var localEnd = localStart + ms;
+    var s = { bi: 0, found: [], score: 0, combo: 0, best: 0, wrongs: 0, totalFound: 0, boardsDone: 0, done: false, lock: 0 };
+    function boardNow() { return boards[s.bi % boards.length]; }
+    function markerHtml(it, isNew) {
+      return '<span class="hid-mark' + (isNew ? ' pop' : '') + '" style="left:' + it.x + '%;top:' + it.y + '%;width:' + (it.r * 2) + '%;"><i>✓</i><em>' + esc(it.name) + '</em></span>';
+    }
+    function namesList() {
+      var b = boardNow(), out = [];
+      for (var i = 0; i < b.items.length; i++) out.push(s.found.indexOf(i) >= 0 ? ('✅' + esc(b.items[i].name)) : esc(b.items[i].name));
+      return out.join(' · ');
     }
     function renderStatus() {
-      var f = $('#fdFound'); if (f) f.textContent = s.found.length + '/5';
-      var c = $('#fdCombo'); if (c) c.textContent = s.combo >= 2 ? ('🔥 ' + s.combo + '콤보') : '';
-      var sc = $('#fdScore'); if (sc) sc.textContent = s.score + '점';
+      var f = $('#hidFound'); if (f) f.textContent = s.found.length + '/' + boardNow().items.length;
+      var sc = $('#hidScore'); if (sc) sc.textContent = s.score + '점';
+      var bn = $('#hidBoardNo'); if (bn) bn.textContent = '그림 ' + (s.bi + 1) + ' / ' + boards.length;
+      var h = $('#hidHint'); if (h) h.innerHTML = esc(boardNow().name) + ' — 찾을 물건: ' + namesList();
     }
     function onTap(ev) {
       if (s.done) return;
-      if (now() - p.startAt < 0) return;
+      if (now() < localStart || now() > localEnd) return;
       if (now() < s.lock) return;
-      var svg = $('#fdMain');
-      var rect = svg.getBoundingClientRect();
-      var x = (ev.clientX - rect.left) / rect.width * 400;
-      var y = (ev.clientY - rect.top) / rect.height * 300;
+      var canvas = $('#hidCanvas'); if (!canvas) return;
+      var rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var px = (ev.clientX - rect.left) / rect.width * 100;   // 가로 %
+      var py = (ev.clientY - rect.top) / rect.height * 100;   // 세로 %
       var b = boardNow();
-      for (var i = 0; i < b.diffs.length; i++) {
+      for (var i = 0; i < b.items.length; i++) {
         if (s.found.indexOf(i) >= 0) continue;
-        var d = b.diffs[i];
-        var dx = x - d.x, dy = y - d.y;
-        if (dx * dx + dy * dy <= d.r * d.r) {
+        var it = b.items[i];
+        var dx = (px - it.x) * rect.width / 100, dy = (py - it.y) * rect.height / 100;
+        var rr = it.r * rect.width / 100;
+        if (dx * dx + dy * dy <= rr * rr) {
           s.found.push(i); s.combo++; s.totalFound++;
-          if (s.combo > s.bestCombo) s.bestCombo = s.combo;
-          var gain = 10 + Math.min(5, s.combo) * 5;
+          if (s.combo > s.best) s.best = s.combo;
+          var gain = QS.HID_FOUND_GAIN + Math.min(10, (s.combo - 1) * 2);
           s.score += gain;
-          s.deadline += QS.ODD_ADD_MS;
-          var marks = $('#fdMarks');
-          if (marks) marks.innerHTML += '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + d.r + '" fill="rgba(255,224,102,.25)" stroke="#ffe066" stroke-width="5"/>';
-          var pop = $('#fdPop'); if (pop) { pop.textContent = '+' + gain + ' · +3초' + (d.label ? (' ' + d.label) : ''); pop.className = 'fd-pop show good'; }
-          sfx(s.combo >= 2 ? 'comboUp' : 'oddRight', { n: s.combo }); QS.vib(25);
-          send({ t: 'oddProgress', found: s.totalFound, score: s.score });
+          var marks = $('#hidMarks');
+          if (marks) marks.innerHTML += markerHtml(it, true);
+          sfx(s.combo >= 3 ? 'comboFanfare' : 'hiddenFound', { n: s.combo }); QS.vib(25);
+          send({ t: 'oddProgress', found: s.totalFound, score: s.score, board: s.bi, item: i });
           renderStatus();
-          if (s.found.length >= 5) {
-            s.score += 30; s.boardsDone++; s.found = []; s.combo = 0;
-            s.lock = now() + 450;
-            var pop2 = $('#fdPop'); if (pop2) { pop2.textContent = '🎉 5곳 완성! 보너스 +30'; pop2.className = 'fd-pop show good'; }
-            sfx('bonus');
+          if (s.found.length >= b.items.length) {
+            s.score += QS.HID_BOARD_BONUS; s.boardsDone++; s.found = []; s.combo = 0;
+            s.lock = now() + 900;
+            sfx('bonus'); QS.vib([20, 30, 40]);
+            var h = $('#hidHint'); if (h) h.innerHTML = '🎉 <b>' + esc(b.name) + '</b> 완성! +' + QS.HID_BOARD_BONUS + '점';
+            send({ t: 'oddProgress', found: s.totalFound, score: s.score, board: s.bi, item: null });
             if (s.boardsDone >= boards.length) { finish(true); return; }
-            addTimer(function () { if (!s.done) { s.idx++; renderBoard(); } }, 450);
+            addTimer(function () { if (!s.done) { s.bi++; s.found = []; renderBoard(); } }, 900);
           }
           return;
         }
       }
-      // 오답
-      s.wrongs++; s.combo = 0; s.deadline -= QS.ODD_WRONG_MS; s.lock = now() + 220;
-      var pop3 = $('#fdPop'); if (pop3) { pop3.textContent = '❌ −2초'; pop3.className = 'fd-pop show bad'; }
-      sfx('wrong'); QS.vib([30, 30, 30]);
-      var mw = $('.fd-main-wrap'); if (mw) { mw.classList.remove('shake'); void mw.offsetWidth; mw.classList.add('shake'); }
+      // 오답 — 흔들림 + 오답 SFX
+      s.wrongs++; s.combo = 0; s.lock = now() + 240;
+      sfx('hiddenMiss'); QS.vib([25, 25]);
+      var cv = $('#hidCanvas'); if (cv) { cv.classList.remove('shake'); void cv.offsetWidth; cv.classList.add('shake'); }
+      var hh = $('#hidHint'); if (hh) hh.innerHTML = '❌ 거기엔 없어요! 다시 찾아보세요';
+      send({ t: 'oddProgress', found: s.totalFound, score: s.score, board: s.bi, item: null });
+    }
+    function renderBoard() {
+      var b = boardNow();
+      var marks = '';
+      for (var i = 0; i < s.found.length; i++) marks += markerHtml(b.items[s.found[i]], false);
+      stage().innerHTML = '<div class="hid-wrap">' +
+        '<div class="hid-head"><b>🔎 숨은 그림 찾기</b><span class="hid-boardno" id="hidBoardNo">그림 ' + (s.bi + 1) + ' / ' + boards.length + '</span>' +
+        '<span class="hid-found" id="hidFound">' + s.found.length + '/' + b.items.length + '</span><span class="hid-score" id="hidScore">' + s.score + '점</span></div>' +
+        '<div class="hid-canvas" id="hidCanvas"><img class="hid-img" id="hidImg" src="' + esc(b.src) + '" alt="' + esc(b.name) + '" draggable="false">' +
+        '<div class="hid-marks" id="hidMarks">' + marks + '</div></div>' +
+        '<div class="hid-hint" id="hidHint">' + esc(b.name) + ' — 찾을 물건: ' + namesList() + '</div></div>';
+      var canvas = $('#hidCanvas');
+      var img = $('#hidImg');
+      if (img) {
+        var applyAR = function () { if (canvas && img.naturalWidth) canvas.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight; };
+        img.addEventListener('load', applyAR);
+        if (img.complete && img.naturalWidth) applyAR();
+      }
+      if (canvas) canvas.addEventListener('pointerdown', onTap);
+      setChip(m52ChipText(p, '🔎 숨은 그림 찾기'));
       renderStatus();
     }
     var finished = false;
-    function finish(timedOut) {
+    function finish(allDone) {
       if (finished) return; finished = true; s.done = true;
       clearGame();
       send({ t: 'odd', score: s.score, found: s.totalFound, wrongs: s.wrongs, boards: s.boardsDone });
-      stage().innerHTML = '<div class="g52-wait"><div class="gw-ico">🔎</div><div class="gw-t">' + (timedOut ? '🎉 그림 완주!' : '시간 종료!') + '</div>' +
-        '<div class="gw-s">찾은 곳 <b>' + s.totalFound + '</b> · 점수 <b>' + s.score + '</b></div></div>';
+      stage().innerHTML = '<div class="g52-wait"><div class="gw-ico">🔎</div><div class="gw-t">' + (allDone ? '🎉 그림 모두 완주!' : '시간 종료!') + '</div>' +
+        '<div class="gw-s">찾은 물건 <b>' + s.totalFound + '</b> · 점수 <b>' + s.score + '</b></div></div>';
       setTimerTxt('');
     }
     function playFrom() {
       renderBoard();
-      timerId = addInt(function () {
+      addInt(function () {
         if (s.done) return;
-        var rem = Math.max(0, s.deadline - now());
+        var rem = Math.max(0, localEnd - now());
         setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
         if (rem <= 0) finish(false);
       }, 100);
-      addTimer(function () { if (!s.done) finish(false); }, QS.ODD_MS + 2000);
+      addTimer(function () { if (!s.done) finish(false); }, ms + 2500);
     }
     PH().showScreen('m52');
-    graceOverlay(p.startAt, '틀린그림찾기 60초!', playFrom);
+    graceOverlay(localStart, '숨은 그림 찾기 60초!', playFrom);
   }
   function showOdd52Result(d) {
     clearGame();
-    showM52Result({ gid: 'odd', icon: '🔎', title: '틀린그림찾기 60초', results: d.results, round: d.round, test: d.test, nextRound: d.nextRound, bonusTable: d.bonusTable });
+    showM52Result({ gid: 'odd', icon: '🔎', title: '숨은 그림 찾기', results: d.results, round: d.round, test: d.test, nextRound: d.nextRound, bonusTable: d.bonusTable });
   }
 
   // ================= 공용 결과 화면 =================
@@ -770,11 +993,6 @@
       case 'arcade': showArcade(msg); return true;
       case 'c31State': showC31(msg); return true;
       case 'c31Reject': toast(msg.reason || '지금은 누를 수 없어요.'); return true;
-      case 'snGrace': showSnGrace(msg); return true;
-      case 'snRound': showSnRound(msg); return true;
-      case 'snAnswered': return true;
-      case 'snReveal': showSnReveal(msg); return true;
-      case 'snAck': onSnAck(msg); return true;
       default: return false;
     }
   }

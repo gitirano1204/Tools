@@ -752,8 +752,81 @@
       noise({ t: t + 0.42, dur: 0.6, freq: 6500, vol: 0.06, filter: 'highpass' });
     },
     roundStart: function () { var t = nowSec(); [76, 79, 84].forEach(function (m, i) { tone({ m: m, t: t + i * 0.07, dur: 0.14, type: 'triangle', vol: 0.2 }); }); },
-    timeUp: function () { var t = nowSec(); tone({ f: 330, t: t, dur: 0.2, type: 'square', vol: 0.24 }); tone({ f: 247, t: t + 0.22, dur: 0.34, type: 'square', vol: 0.24 }); }
+    timeUp: function () { var t = nowSec(); tone({ f: 330, t: t, dur: 0.2, type: 'square', vol: 0.24 }); tone({ f: 247, t: t + 0.22, dur: 0.34, type: 'square', vol: 0.24 }); },
+    // ================= v5.4: 신규 5종 · 숨은 그림 찾기 전용 효과음 =================
+    // 🎨 스트룹 색깔 속이기 — 콤보마다 피치가 올라가는 톡 · 오답 부저
+    stroopTap: function (opt) {
+      var t = nowSec(); var n = Math.min(12, (opt && opt.n) || 1);
+      var f = 460 * Math.pow(1.06, n);
+      tone({ f: f, to: f * 1.25, t: t, dur: 0.055, type: 'triangle', vol: 0.2 });
+      tone({ f: f * 2, t: t, dur: 0.04, type: 'square', vol: 0.06 });
+    },
+    stroopWrong: function () { var t = nowSec(); tone({ f: 200, to: 95, t: t, dur: 0.22, type: 'sawtooth', vol: 0.18 }); },
+    // 🃏 하이로우 — UP(상승) / DOWN(하강) 선택음 · 정답 · 오답
+    hilowUp: function () { var t = nowSec(); tone({ m: 72, t: t, dur: 0.06, type: 'square', vol: 0.16 }); tone({ m: 79, t: t + 0.05, dur: 0.09, type: 'square', vol: 0.16 }); },
+    hilowDown: function () { var t = nowSec(); tone({ m: 79, t: t, dur: 0.06, type: 'square', vol: 0.16 }); tone({ m: 72, t: t + 0.05, dur: 0.09, type: 'square', vol: 0.16 }); },
+    hilowGood: function (opt) {
+      var t = nowSec(); var n = Math.min(10, (opt && opt.n) || 1);
+      var base = 72 + Math.min(12, (n - 1) * 2);
+      tone({ m: base, t: t, dur: 0.08, type: 'triangle', vol: 0.22 });
+      tone({ m: base + 7, t: t + 0.06, dur: 0.14, type: 'sine', vol: 0.2 });
+    },
+    hilowBad: function () { var t = nowSec(); tone({ f: 240, to: 130, t: t, dur: 0.16, type: 'square', vol: 0.15 }); },
+    // 🔢 1→12 숫자 터치 — 순서마다 상승 피치 · 완료 팡
+    numTap: function (opt) {
+      var t = nowSec(); var n = Math.min(12, (opt && opt.n) || 1);
+      var f = 380 + n * 38;
+      tone({ f: f, to: f * 1.2, t: t, dur: 0.045, type: 'triangle', vol: 0.2 });
+      noise({ t: t, dur: 0.02, freq: 3600, vol: 0.05, filter: 'highpass' });
+    },
+    numBad: function () { var t = nowSec(); tone({ f: 150, to: 110, t: t, dur: 0.13, type: 'square', vol: 0.16 }); },
+    numDone: function () { var t = nowSec(); [72, 76, 79, 84, 88].forEach(function (m, i) { tone({ m: m, t: t + i * 0.055, dur: 0.15, type: 'triangle', vol: 0.24 }); }); noise({ t: t + 0.2, dur: 0.25, freq: 6500, vol: 0.05, filter: 'highpass' }); },
+    // ⚖️ 초고속 대소 비교
+    cmpGood: function (opt) {
+      var t = nowSec(); var n = Math.min(10, (opt && opt.n) || 1);
+      var base = 74 + Math.min(12, (n - 1) * 2);
+      tone({ m: base, t: t, dur: 0.06, type: 'square', vol: 0.15 });
+      tone({ m: base + 5, t: t + 0.045, dur: 0.12, type: 'triangle', vol: 0.2 });
+    },
+    cmpBad: function () { var t = nowSec(); tone({ f: 210, to: 120, t: t, dur: 0.18, type: 'sawtooth', vol: 0.16 }); },
+    // 🎴 짝 맞추기 — 카드 뒤집기 / 짝 성공 / 짝 실패
+    cardFlip: function () { var t = nowSec(); noise({ t: t, dur: 0.06, freq: 2400, to: 5200, vol: 0.14, filter: 'bandpass', Q: 1.2 }); tone({ f: 620, to: 380, t: t, dur: 0.05, type: 'triangle', vol: 0.16 }); },
+    cardMatch: function (opt) {
+      var t = nowSec(); var n = Math.min(6, (opt && opt.n) || 1);
+      var base = 84 + (n - 1) * 2;
+      tone({ m: base, t: t, dur: 0.1, type: 'triangle', vol: 0.24 });
+      tone({ m: base + 5, t: t + 0.09, dur: 0.22, type: 'sine', vol: 0.22 });
+    },
+    cardMiss: function () { var t = nowSec(); tone({ f: 300, to: 200, t: t, dur: 0.09, type: 'square', vol: 0.14 }); tone({ f: 240, to: 170, t: t + 0.11, dur: 0.1, type: 'square', vol: 0.13 }); },
+    // 🔎 숨은 그림 찾기 — 발견 반짝임(콤보 피치 상승) · 오답
+    hiddenFound: function (opt) {
+      var t = nowSec(); var n = Math.min(8, (opt && opt.n) || 1);
+      var k = Math.min(8, (n - 1) * 2);
+      var notes = [96 + k, 100 + k, 103 + k];
+      notes.forEach(function (m, i) { tone({ m: m, t: t + i * 0.05, dur: 0.12, type: 'sine', vol: 0.22 }); });
+      noise({ t: t, dur: 0.28, freq: 7000, vol: 0.06, filter: 'highpass' });
+      tone({ m: notes[0] - 12, t: t, dur: 0.16, type: 'triangle', vol: 0.14 });
+    },
+    hiddenMiss: function () { var t = nowSec(); tone({ f: 230, to: 140, t: t, dur: 0.2, type: 'square', vol: 0.16 }); noise({ t: t, dur: 0.08, freq: 900, vol: 0.08, filter: 'lowpass' }); },
+    // 🎉 콤보 팡파레 (3콤보 이상 강조)
+    comboFanfare: function (opt) {
+      var t = nowSec(); var n = Math.min(12, (opt && opt.n) || 3);
+      var base = 76 + Math.min(6, n);
+      [base, base + 4, base + 7, base + 12].forEach(function (m, i) { tone({ m: m, t: t + i * 0.05, dur: 0.14, type: 'triangle', vol: 0.22 }); });
+      kick(t + 0.16, 0.18);
+    }
   };
+  // v5.4: 짧은 간격으로 겹쳐 재생되면 깨지는 효과음은 최소 간격(ms)을 둔다 — 예: 야바위 컵 섞기
+  var SFX_COOLDOWN = { cupShuffle: 170 };
+  var sfxLastAt = {};
+  function sfxThrottled(name) {
+    var cd = SFX_COOLDOWN[name] || 0;
+    if (!cd) return false;
+    var tn = Date.now();
+    if (sfxLastAt[name] && tn - sfxLastAt[name] < cd) return true;
+    sfxLastAt[name] = tn;
+    return false;
+  }
   // v5.1: 사이먼 4음계 도움 함수 (midi → 주파수, 살짝 긴 여운)
   function tone2(midi, type) {
     if (!A.ctx) return;
@@ -1132,6 +1205,7 @@
   A.init = function () { bindUnlock(); ensureAudioEl(); };
   A.sfx = function (name, opt) {
     if (!A.supported || !A.sfxOn || !A.unlocked || !A.ctx) return;
+    if (sfxThrottled(name)) return;
     if (playSfxBuffer(name)) return;
     var fn = SFX[name];
     if (typeof fn !== 'function') return;
@@ -1139,6 +1213,7 @@
   };
   A.playSfx = function (name, opt) { // 토글과 무관한 내부용
     if (!A.supported || !A.unlocked || !A.ctx) return;
+    if (sfxThrottled(name)) return;
     if (playSfxBuffer(name)) return;
     var fn = SFX[name];
     if (typeof fn !== 'function') return;

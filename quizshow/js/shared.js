@@ -3,7 +3,7 @@
   'use strict';
   var QS = {};
 
-  QS.VERSION = 'v5.3';
+  QS.VERSION = 'v5.4';
   QS.TITLE = '신영네 파티';
   QS.KEYART = 'assets/v52/keyart_banner.jpg';
   QS.STAGE_BG = 'assets/v52/stage_bg.jpg';
@@ -139,23 +139,27 @@
   QS.MOLE_BONUS = [150, 100, 50, 0];  // 등수별 보너스
   QS.MOLE_SCORES = { normal: 10, golden: 20, bomb: -10 };  // v5.1: 두더지 3종 점수
 
-  // ---------------- v5.3: 미니게임 14종 풀 ----------------
-  //  v5.3: '가족 텔레파시 눈금' · '나만 아는 금기어 힌트' 삭제 → 14종 (신규 8종 + 기존 6종)
+  // ---------------- v5.4: 미니게임 16종 풀 ----------------
+  //  [임시 에셋] 신규 5종 아이콘은 v5.4 3D PNG 생성 전까지 기존 v52 아이콘을 임시 참조 (교체 목록: ASSETS_TODO_V54.md)
+  //  v5.4: '1초 소리 퀴즈' · '무궁화 탈출' · '햄버거 쌓기' 삭제, '틀린그림찾기' → '숨은 그림 찾기' 전면 전환,
+  //        신규 5종(스트룹·하이로우·1→12 숫자 터치·초고속 대소 비교·짝 맞추기) 추가 → 유지 11 + 신규 5 = 16종
   QS.MINIGAMES = [
     { id: 'dice',       icon: '🎲', name: '주사위 놀이',        sub: '3개 주사위! 가장 큰 눈의 위치 버튼 (7·8·9 특수 눈)',   bonus: '150/100/50', img: 'assets/v52/icon_dice.png',     grp: 'arcade' },
     { id: 'blockpull',  icon: '🧱', name: '블럭 빼내기',        sub: '맨 아래 블럭 색과 같은 3색 버튼 연타! (달마치기)',      bonus: '150/100/50', img: 'assets/v52/icon_block.png',    grp: 'arcade' },
-    { id: 'burger',     icon: '🍔', name: '햄버거 쌓기',        sub: '견본 햄버거 재료 순서대로 3색 버튼 입력!',            bonus: '150/100/50', img: 'assets/v52/icon_burger.png',   grp: 'arcade' },
-    { id: 'mugunghwa',  icon: '🌺', name: '무궁화 탈출',        sub: '보초가 등 돌렸을 때 연타! 돌아보면 누르지 마라!',        bonus: '150/100/50', img: 'assets/v52/icon_guard.png',    grp: 'arcade' },
     { id: 'count31',    icon: '💣', name: '대폭발 31',          sub: '차례에 1~3 감소 후 패스! 0에 걸리면 폭발!',           bonus: '150/100/50', img: 'assets/v52/icon_bomb.png',     grp: 'party' },
     { id: 'mash',       icon: '✏️', name: '샤프심 연타',        sub: '10초 동안 3색 버튼 광클 연타! 색 바꿔 치면 보너스',      bonus: '150/100/50', img: 'assets/v52/icon_pencil.png',   grp: 'arcade' },
     { id: 'zoomout',    icon: '🔍', name: '초고속 줌아웃',      sub: '극단 확대에서 점점 줌아웃! 빨리 맞힐수록 점수↑',       bonus: '150/100/50', img: 'assets/v52/icon_zoom.png',     grp: 'arcade' },
-    { id: 'sound1s',    icon: '🔊', name: '1초 소리 퀴즈',      sub: '1초 소리를 듣고 즉시 4지선다 터치!',                 bonus: '150/100/50', img: 'assets/v52/icon_sound.png',    grp: 'arcade' },
     { id: 'cup',        icon: '🥤', name: '야바위 컵 섞기',      sub: '컵 3~4개를 섞어요 · 공이 든 컵 찾기',                bonus: '100',         img: 'assets/v52/icon_cup.png',      grp: 'classic' },
     { id: 'mole',       icon: '🐹', name: '폰 두더지 잡기',      sub: '10초 터치! 일반 +10 · 황금 +20 · 폭탄 −10',         bonus: '150/100/50', img: 'assets/v52/icon_mole.png',     grp: 'classic' },
     { id: 'stop',       icon: '⏱', name: '눈치 7.00초 스톱',    sub: '정확히 7.00초에 STOP! 가까운 순서',                  bonus: '150/100/50', img: 'assets/v52/icon_stop.png',     grp: 'classic' },
-    { id: 'odd',        icon: '🔎', name: '틀린그림찾기 60초',   sub: '60초 시간제! 정답 +3초·콤보 보너스 / 오답 −2초',       bonus: '150/100/50', img: 'assets/v52/icon_odd.png',      grp: 'classic' },
+    { id: 'odd',        icon: '🔎', name: '숨은 그림 찾기',      sub: '60초! 그림 속에 숨은 물건 5개를 순서대로 찾아라!',        bonus: '150/100/50', img: 'assets/v52/icon_odd.png',      grp: 'classic' },
     { id: 'traffic',    icon: '⚡', name: '신호등 반응속도',     sub: '빨간불 → 랜덤 2~5초 뒤 초록불! 가장 빨리',            bonus: '150/100/50', img: 'assets/v52/icon_traffic.png',  grp: 'classic' },
-    { id: 'simon',      icon: '🎵', name: '순서 기억 (사이먼)',  sub: '빛·소리(도·미·솔·도↑) 순서 따라 누르기! 3칸부터',       bonus: '150/100/50', img: 'assets/v52/icon_simon.png',    grp: 'classic' }
+    { id: 'simon',      icon: '🎵', name: '순서 기억 (사이먼)',  sub: '빛·소리(도·미·솔·도↑) 순서 따라 누르기! 3칸부터',       bonus: '150/100/50', img: 'assets/v52/icon_simon.png',    grp: 'classic' },
+    { id: 'stroop',     icon: '🎨', name: '스트룹 색깔 속이기',   sub: '글자 뜻 말고 잉크 색! 3색 버튼으로 18초 연속 정답·콤보!',   bonus: '150/100/50', img: 'assets/v52/icon_simon.png',    grp: 'new54' },
+    { id: 'hilow',      icon: '🃏', name: '하이로우 UP/DOWN',   sub: '1~13 카드! 다음 카드가 높을까 낮을까? 연속 콤보!',       bonus: '150/100/50', img: 'assets/v52/icon_dial.png',     grp: 'new54' },
+    { id: 'numtouch',   icon: '🔢', name: '1→12 숫자 터치',     sub: '4×3 격자에 섞인 1~12를 순서대로 가장 빨리 터치!',       bonus: '150/100/50', img: 'assets/v52/icon_stop.png',     grp: 'new54' },
+    { id: 'compare',    icon: '⚖️', name: '초고속 대소 비교',    sub: '15초! 두 수식 중 더 큰 쪽을 골라라 (콤보 보너스)',        bonus: '150/100/50', img: 'assets/v52/icon_guard.png',    grp: 'new54' },
+    { id: 'pairmatch',  icon: '🎴', name: '짝 맞추기 카드',      sub: '4×3 카드를 뒤집어 같은 짝 6쌍을 가장 빨리 찾기!',        bonus: '150/100/50', img: 'assets/v52/icon_cup.png',      grp: 'new54' }
   ];
   QS.MINIGAME_IDS = QS.MINIGAMES.map(function (m) { return m.id; });
   QS.MINIGAME_MAP = {};
@@ -164,8 +168,16 @@
   QS.miniImg = function (id) { var m = QS.miniInfo(id); return m && m.img ? m.img : ''; };
   QS.MINI_BONUS = [150, 100, 50, 0];
   QS.MINI_ROT_KEY = 'qs-mini-rot-v1';
-  // 보드 로테이션은 남은 14종 전체에서 (라운드 수 - 1)종
+  // 보드 로테이션은 남은 16종 전체에서 (라운드 수 - 1)종
   QS.MINI_ROT_IDS = QS.MINIGAME_IDS.slice();
+
+  // v5.4: 숨은 그림 찾기 60초 시간제 (그림 3장 · 그림당 숨은 물건 5개 · 다 찾으면 다음 그림)
+  QS.HID_MS = 60000;
+  QS.HID_BOARDS_N = 3;
+  QS.HID_FOUND_PER = 5;
+  QS.HID_FOUND_GAIN = 10;    // 기본 발견 점수 (콤보 보너스 별도)
+  QS.HID_BOARD_BONUS = 30;   // 한 그림 5개 완성 보너스
+  QS.HID_RESULT_MS = 6000;
 
   // v5.2: 틀린그림찾기 60초 시간제 (정답 +3초 · 오답 −2초 · 콤보 보너스)
   QS.ODD_MS = 60000;          // 60초 시간제
@@ -224,8 +236,8 @@
   // v3 커스텀 모드 프리셋 (v5.2 분야 정리 반영)
   QS.PRESETS = [
     { id: 'all', name: '온가족 전체', icon: '👨‍👩‍👧‍👦', cats: null },
-    { id: 'kids', name: '어린이·학생 픽', icon: '🧒', cats: ['포켓몬', '넌센스', 'TV 프로그램', '스포츠', '수학', '영어', '크레스티드 게코', '인물 맞추기'] },
-    { id: 'adult', name: '어른 픽', icon: '🧑', cats: ['역사', '위인', '인물 맞추기', '상식', '청주 로컬', '동짓날', '가짜를 찾아라', '세대 차이 번역소', '연예·영화·캐릭터', '크레스티드 게코'] }
+    { id: 'kids', name: '어린이·학생 픽', icon: '🧒', cats: ['포켓몬', '넌센스', 'TV 프로그램', '스포츠', '수학', '영어', '크레스티드 게코', '인물 맞추기', '사자성어'] },
+    { id: 'adult', name: '어른 픽', icon: '🧑', cats: ['역사', '위인', '인물 맞추기', '상식', '청주 로컬', '동짓날', '가짜를 찾아라', '세대 차이 번역소', '연예·영화·캐릭터', '크레스티드 게코', '사자성어'] }
   ];
 
   // v4.1: 맞춘 순서 order(1=가장 먼저 맞힘)별 기본 점수. 4등 이상은 50점.
