@@ -26,6 +26,34 @@
     final: 'assets/audio/v52/bgm_final.mp3',
     result: 'assets/audio/v52/bgm_result.mp3'
   };
+  // v5.4: Pixabay 실효과음 MP3 (assets/audio/sfx) — unlock 때 AudioBuffer 로 프리로드,
+  //       아직 로드 전이거나 실패하면 아래 SFX{} 합성음으로 자동 폴백(무음 없음).
+  var SFX_FILES = {
+    correct: 'assets/audio/sfx/correct.mp3',
+    wrong: 'assets/audio/sfx/wrong.mp3',
+    win: 'assets/audio/sfx/win.mp3',
+    fanfare: 'assets/audio/sfx/win.mp3',
+    applause: 'assets/audio/sfx/applause.mp3',
+    countdown: 'assets/audio/sfx/countdown.mp3',
+    go: 'assets/audio/sfx/go.mp3',
+    rouletteStep: 'assets/audio/sfx/roulette_step.mp3',
+    rouletteWin: 'assets/audio/sfx/roulette_win.mp3',
+    bomb: 'assets/audio/sfx/bomb.mp3',
+    explosion: 'assets/audio/sfx/bomb.mp3',
+    hammer: 'assets/audio/sfx/hammer.mp3',
+    coin: 'assets/audio/sfx/coin.mp3',
+    goldMole: 'assets/audio/sfx/coin.mp3',
+    diceRoll: 'assets/audio/sfx/dice_roll.mp3',
+    blockHit: 'assets/audio/sfx/block_hit.mp3',
+    blockMiss: 'assets/audio/sfx/wrong.mp3',
+    burgerPick: 'assets/audio/sfx/burger_pick.mp3',
+    pop: 'assets/audio/sfx/burger_pick.mp3',
+    burgerDone: 'assets/audio/sfx/burger_done.mp3',
+    cupShuffle: 'assets/audio/sfx/cup_shuffle.mp3',
+    pencilBreak: 'assets/audio/sfx/pencil_break.mp3',
+    trafficGo: 'assets/audio/sfx/traffic_go.mp3',
+    trafficFalse: 'assets/audio/sfx/wrong.mp3'
+  };
   var BASE_VOL = 0.72;
   // v5.3: MC 멘트 70종 (tts CLI 생성 · assets/audio/v53) — @보라 대본 30줄 + 게임별 멘트 + 블럭 3색 음성
   var MC_V53 = {
@@ -91,6 +119,9 @@
     sfxVol: 1.0,         // v5.3: 효과음 볼륨(0~1)
     voiceBus: null,      // v5.3: AudioBuffer 음성 버스
     bufCache: {},        // v5.3: 즉시 재생용 AudioBuffer 캐시 (블럭 3색 음성 등)
+    sfxBufCache: {},     // v5.4: Pixabay 효과음 MP3 AudioBuffer 캐시 (url -> AudioBuffer)
+    sfxBufBad: {},       // v5.4: 효과음 MP3 로드 실패 표시
+    sfxPreloaded: false,
     vel: null,           // MC 멘트 재생용 <audio>
     voiceCustom: {},     // key -> blob
     voiceLoading: false,
@@ -151,9 +182,56 @@
     return A.el;
   }
 
+  // ---------- v5.4: Pixabay 실효과음 MP3 프리로드/재생 (실패 시 기존 합성음 SFX 로 자동 폴백) ----------
+  function preloadSfx() {
+    if (!A.supported || !A.ctx || A.sfxPreloaded) return;
+    A.sfxPreloaded = true;
+    var seen = {};
+    for (var k in SFX_FILES) if (Object.prototype.hasOwnProperty.call(SFX_FILES, k)) {
+      var u = SFX_FILES[k];
+      if (seen[u]) continue;
+      seen[u] = true;
+      (function (url) {
+        try {
+          if (typeof fetch !== 'function') { A.sfxBufBad[url] = true; return; }
+          fetch(url).then(function (r) {
+            if (!r || r.ok === false) throw new Error('http');
+            return r.arrayBuffer();
+          }).then(function (ab) {
+            return new Promise(function (res, rej) {
+              try { A.ctx.decodeAudioData(ab, function (buf) { res(buf); }, function (e) { rej(e); }); }
+              catch (e) { rej(e); }
+            });
+          }).then(function (buf) {
+            if (buf) A.sfxBufCache[url] = buf;
+          }).catch(function () { A.sfxBufBad[url] = true; });
+        } catch (e) { A.sfxBufBad[url] = true; }
+      })(u);
+    }
+  }
+  function playSfxBuffer(name) {
+    var url = SFX_FILES[name];
+    if (!url || !A.ctx) return false;
+    var buf = A.sfxBufCache[url];
+    if (!buf) return false;
+    try {
+      var src = A.ctx.createBufferSource();
+      src.buffer = buf;
+      // 볼륨은 sfxBus(1.15 × sfxVol)에서 조절 · 재생 속도는 1.0 고정
+      var g = A.ctx.createGain();
+      g.gain.value = 1.0;
+      src.connect(g);
+      g.connect(A.sfxBus || A.master || A.ctx.destination);
+      src.onended = function () { try { src.disconnect(); g.disconnect(); } catch (e) {} };
+      src.start(0);
+      return true;
+    } catch (e) { return false; }
+  }
+
   function unlock() {
     if (!ensureCtx()) return;
     A.unlocked = true;
+    preloadSfx();
     try {
       if (A.ctx.state === 'suspended' && A.ctx.resume) {
         var pr = A.ctx.resume();
@@ -1054,12 +1132,14 @@
   A.init = function () { bindUnlock(); ensureAudioEl(); };
   A.sfx = function (name, opt) {
     if (!A.supported || !A.sfxOn || !A.unlocked || !A.ctx) return;
+    if (playSfxBuffer(name)) return;
     var fn = SFX[name];
     if (typeof fn !== 'function') return;
     try { fn(opt || {}); } catch (e) {}
   };
   A.playSfx = function (name, opt) { // 토글과 무관한 내부용
     if (!A.supported || !A.unlocked || !A.ctx) return;
+    if (playSfxBuffer(name)) return;
     var fn = SFX[name];
     if (typeof fn !== 'function') return;
     try { fn(opt || {}); } catch (e) {}
@@ -1099,7 +1179,8 @@
       ctxState: A.ctx ? A.ctx.state : 'none', songs: Object.keys(SONGS),
       elPaused: A.el ? A.el.paused : null, elTime: A.el ? A.el.currentTime : 0,
       elSrc: A.elSrc, voiceOn: !!A.voiceOn, voiceVol: A.voiceVol, sfxVol: A.sfxVol,
-      settings: A.settings(), bufCache: Object.keys(A.bufCache || {})
+      settings: A.settings(), bufCache: Object.keys(A.bufCache || {}),
+      sfxBufCache: Object.keys(A.sfxBufCache || {}).length
     };
   };
 
@@ -1234,7 +1315,7 @@
     unlock();
     try { if (A.ctx && A.ctx.state === 'suspended' && A.ctx.resume) A.ctx.resume(); } catch (e) {}
     if (A.bgmOn && A.bgmName && A.playing !== A.bgmName) { try { startBgm(A.bgmName); } catch (e2) {} }
-    try { SFX.fanfare(); } catch (e3) {}
+    try { if (!playSfxBuffer('fanfare')) SFX.fanfare(); } catch (e3) {}
     var played = A.voice('start');
     return { unlocked: A.unlocked, ctx: A.ctx ? A.ctx.state : 'none', mode: A.mode, playing: A.playing, voice: played };
   };
