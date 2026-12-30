@@ -562,8 +562,26 @@
     });
   }
 
+  /**
+   * 2026-12-31 무음 버그 수정: 연속 재생(loadVideoById) 중 YouTube IFrame이 PLAYING 상태지만
+   * 음소거/볼륨 0으로 시작하면 시간만 흐르고 소리가 안 난다. 재생 관련 시점마다 강제로 해제한다.
+   */
+  function ensureAudioOn() {
+    const p = state.player;
+    if (!p || !state.playerReady) return;
+    try {
+      const muted = typeof p.isMuted === 'function' ? p.isMuted() : true;
+      if (muted) p.unMute();
+    } catch (e) { /* noop */ }
+    try {
+      const vol = typeof p.getVolume === 'function' ? p.getVolume() : 0;
+      if (vol < 100) p.setVolume(100);
+    } catch (e) { /* noop */ }
+  }
+
   function handlePlayerReady() {
     state.playerReady = true;
+    ensureAudioOn();
     const fn = state.pendingPlay;
     state.pendingPlay = null;
     if (fn) fn();
@@ -577,6 +595,7 @@
       case YT.PlayerState.PLAYING:
         state.playing = true;
         state.errorStreak = 0;
+        ensureAudioOn();
         updatePlayButtons();
         updatePlayingHighlights();
         break;
@@ -627,6 +646,7 @@
     const doPlay = () => {
       try {
         state.player.loadVideoById({ videoId });
+        ensureAudioOn();
       } catch (err) {
         toast('재생을 시작하지 못했어요: ' + (err && err.message ? err.message : err));
       }
@@ -663,6 +683,20 @@
     updatePlayButtons();
     renderQueue();
     startPlayWhenReady(t.videoId);
+    // 곡 로드 ~0.8초 뒤 무음·미시작 상태면 한 번 더 깨운다(연속 재생 중 간헐적 무음 대비).
+    const tok = state.playToken;
+    setTimeout(() => {
+      if (state.playToken !== tok || !state.playing || !state.player || !state.playerReady) return;
+      ensureAudioOn();
+      const YT = window.YT;
+      if (!YT) return;
+      let st = -1;
+      try { st = state.player.getPlayerState(); } catch (e) { st = -1; }
+      if (st === YT.PlayerState.UNSTARTED || st === YT.PlayerState.CUED) {
+        try { state.player.playVideo(); } catch (e) { /* noop */ }
+        ensureAudioOn();
+      }
+    }, 800);
   }
 
   function advance(dir, auto) {
@@ -703,7 +737,7 @@
     if (!state.current || !state.current.videoId) return;
     state.playToken++;
     if (state.player && state.playerReady) {
-      try { state.player.seekTo(0, true); state.player.playVideo(); } catch (e) { /* noop */ }
+      try { state.player.seekTo(0, true); state.player.playVideo(); ensureAudioOn(); } catch (e) { /* noop */ }
       state.playing = true;
       updatePlayButtons();
       updatePlayingHighlights();
@@ -751,6 +785,7 @@
         } else {
           state.player.playVideo();
         }
+        ensureAudioOn();
       } catch (e) { /* noop */ }
       state.playing = true;
     }
