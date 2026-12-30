@@ -3,8 +3,8 @@
  "chart": "인디음악",
  "chartId": "GN0500",
  "code": "GN0500",
- "date": "2026-12-28",
- "updatedAt": "2026-12-30T06:11:40+09:00",
+ "date": "2026-12-29",
+ "updatedAt": "2026-12-30T18:15:55+09:00",
  "count": 100,
  "matched": 100,
  "songs": [
@@ -101,19 +101,6 @@
   },
   {
    "rank": 8,
-   "title": "사랑할 수밖에",
-   "artist": "볼빨간사춘기",
-   "album": "Merry Go Round",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/82/496/11382496_20231211180054_500.jpg?01af96989937f238bce45b0e4f00b68f/melon/resize/120/quality/80/optimize",
-   "songId": "37051616",
-   "genre": "인디음악",
-   "videoId": "cMB4cQHJt6Y",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) - Eternal love(사랑할 수밖에)",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 232
-  },
-  {
-   "rank": 9,
    "title": "시작의 아이 ❍",
    "artist": "박다혜, 마크툽 (MAKTUB)",
    "album": "시작의 아이 ❍ ハジマリのコ Starting With You : ♡",
@@ -126,7 +113,7 @@
    "ytSeconds": 257
   },
   {
-   "rank": 10,
+   "rank": 9,
    "title": "인사",
    "artist": "범진",
    "album": "인사",
@@ -137,6 +124,19 @@
    "ytTitle": "[MV] 범진(BUMJIN) - 인사 (A Letter)",
    "ytChannel": " 더블엑스엔터테인먼트 xxentertainment",
    "ytSeconds": 231
+  },
+  {
+   "rank": 10,
+   "title": "사랑할 수밖에",
+   "artist": "볼빨간사춘기",
+   "album": "Merry Go Round",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/82/496/11382496_20231211180054_500.jpg?01af96989937f238bce45b0e4f00b68f/melon/resize/120/quality/80/optimize",
+   "songId": "37051616",
+   "genre": "인디음악",
+   "videoId": "cMB4cQHJt6Y",
+   "ytTitle": "[MV] BOL4(볼빨간사춘기) - Eternal love(사랑할 수밖에)",
+   "ytChannel": "SUPER SOUND Bugs!",
+   "ytSeconds": 232
   },
   {
    "rank": 11,
@@ -283,19 +283,6 @@
   },
   {
    "rank": 22,
-   "title": "한시 오분 (1:05)",
-   "artist": "검정치마",
-   "album": "TEAM BABY",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/66/921/10066921_500.jpg?d681ad3ffefc92590ccb8cd33d55b4ee/melon/resize/120/quality/80/optimize",
-   "songId": "30444665",
-   "genre": "인디음악",
-   "videoId": "XJqnuMGupOU",
-   "ytTitle": "[RAON]검정치마-1:05(한시 오분)",
-   "ytChannel": "Claude Debussy",
-   "ytSeconds": 239
-  },
-  {
-   "rank": 23,
    "title": "오늘도 빛나는 너에게 (To You My Light) (Feat.이라온)",
    "artist": "마크툽 (MAKTUB)",
    "album": "Red Moon : To You My Light",
@@ -308,7 +295,7 @@
    "ytSeconds": 272
   },
   {
-   "rank": 24,
+   "rank": 23,
    "title": "가을밤에 든 생각",
    "artist": "잔나비",
    "album": "잔나비 소곡집 l",
@@ -321,17 +308,30 @@
    "ytSeconds": 216
   },
   {
-   "rank": 25,
-   "title": "바라봐줘요",
-   "artist": "죠지",
-   "album": "바라봐줘요",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/53/396/10253396_500.jpg?854e7da83f092070565bc6fb3a3660f5/melon/resize/120/quality/80/optimize",
-   "songId": "31624517",
+   "rank": 24,
+   "title": "한시 오분 (1:05)",
+   "artist": "검정치마",
+   "album": "TEAM BABY",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/66/921/10066921_500.jpg?d681ad3ffefc92590ccb8cd33d55b4ee/melon/resize/120/quality/80/optimize",
+   "songId": "30444665",
    "genre": "인디음악",
-   "videoId": "U8XHwiMOyWQ",
-   "ytTitle": "죠지 (george) - 바라봐줘요 look at me [Lyric Video]",
-   "ytChannel": "워너뮤직코리아 (Warner Music Korea)",
-   "ytSeconds": 252
+   "videoId": "XJqnuMGupOU",
+   "ytTitle": "[RAON]검정치마-1:05(한시 오분)",
+   "ytChannel": "Claude Debussy",
+   "ytSeconds": 239
+  },
+  {
+   "rank": 25,
+   "title": "그라데이션",
+   "artist": "10CM",
+   "album": "5.3",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/95/477/10995477_20220701165440_500.jpg?efdbc59fa40108e58ae72d3747be01ba/melon/resize/120/quality/80/optimize",
+   "songId": "35361345",
+   "genre": "인디음악",
+   "videoId": "VQZXXciZb_c",
+   "ytTitle": "[MV] 10CM _ Gradation(그라데이션)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 218
   },
   {
    "rank": 26,
@@ -348,32 +348,6 @@
   },
   {
    "rank": 27,
-   "title": "그라데이션",
-   "artist": "10CM",
-   "album": "5.3",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/95/477/10995477_20220701165440_500.jpg?efdbc59fa40108e58ae72d3747be01ba/melon/resize/120/quality/80/optimize",
-   "songId": "35361345",
-   "genre": "인디음악",
-   "videoId": "VQZXXciZb_c",
-   "ytTitle": "[MV] 10CM _ Gradation(그라데이션)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 218
-  },
-  {
-   "rank": 28,
-   "title": "고백",
-   "artist": "멜로망스",
-   "album": "세 번째 '고백'",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/95/590/10695590_20210827162225_500.jpg?dcfb56aca4a0dbfa8bd50fc0b97d9078/melon/resize/120/quality/80/optimize",
-   "songId": "33868791",
-   "genre": "인디음악",
-   "videoId": "IgPcbE--mMA",
-   "ytTitle": "[MV] MeloMance(멜로망스) _ Go Back(고백)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 241
-  },
-  {
-   "rank": 29,
    "title": "오래된 노래",
    "artist": "스탠딩 에그",
    "album": "오래된 노래",
@@ -384,6 +358,32 @@
    "ytTitle": "[MV] 허각 임한별 이무진 이진성(먼데이 키즈)  김희재 #안녕 '오래된 노래' | SBS '더 리슨: 너와 함께한 시간'",
    "ytChannel": "SBS 한밤 HANBAM",
    "ytSeconds": 264
+  },
+  {
+   "rank": 28,
+   "title": "바라봐줘요",
+   "artist": "죠지",
+   "album": "바라봐줘요",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/53/396/10253396_500.jpg?854e7da83f092070565bc6fb3a3660f5/melon/resize/120/quality/80/optimize",
+   "songId": "31624517",
+   "genre": "인디음악",
+   "videoId": "U8XHwiMOyWQ",
+   "ytTitle": "죠지 (george) - 바라봐줘요 look at me [Lyric Video]",
+   "ytChannel": "워너뮤직코리아 (Warner Music Korea)",
+   "ytSeconds": 252
+  },
+  {
+   "rank": 29,
+   "title": "고백",
+   "artist": "멜로망스",
+   "album": "세 번째 '고백'",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/95/590/10695590_20210827162225_500.jpg?dcfb56aca4a0dbfa8bd50fc0b97d9078/melon/resize/120/quality/80/optimize",
+   "songId": "33868791",
+   "genre": "인디음악",
+   "videoId": "IgPcbE--mMA",
+   "ytTitle": "[MV] MeloMance(멜로망스) _ Go Back(고백)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 241
   },
   {
    "rank": 30,
@@ -400,45 +400,6 @@
   },
   {
    "rank": 31,
-   "title": "고백",
-   "artist": "델리스파이스",
-   "album": "Espresso",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/000/29/678/29678_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "420424",
-   "genre": "인디음악",
-   "videoId": "Wlps3G2RYIU",
-   "ytTitle": "[Official Audio] 델리스파이스 - 고백",
-   "ytChannel": "OGAM Entertainment",
-   "ytSeconds": 324
-  },
-  {
-   "rank": 32,
-   "title": "너의 번호를 누르고 (Prod. 영화처럼)",
-   "artist": "#안녕",
-   "album": "너의 번호를 누르고",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/59/126/10359126_500.jpg?893bf3ed5678b90b4896e9f0c8f2535a/melon/resize/120/quality/80/optimize",
-   "songId": "32224166",
-   "genre": "인디음악",
-   "videoId": "UYAzTxwqV9I",
-   "ytTitle": "#안녕 - 너의 번호를 누르고 (Prod. 영화처럼)(20241012)",
-   "ytChannel": "대게왕자",
-   "ytSeconds": 237
-  },
-  {
-   "rank": 33,
-   "title": "나의 사춘기에게",
-   "artist": "볼빨간사춘기",
-   "album": "Red Diary Page.1",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/00/191/10100191_500.jpg?0e733ba07eeb0fd8a39f04a8eb6291fd/melon/resize/120/quality/80/optimize",
-   "songId": "30657311",
-   "genre": "인디음악",
-   "videoId": "VSyFil7PYZE",
-   "ytTitle": "[MV] 볼빨간사춘기(BOL4)-나의 사춘기에게(To My Youth) FanMV | 여중생",
-   "ytChannel": "방과 후 TV",
-   "ytSeconds": 268
-  },
-  {
-   "rank": 34,
    "title": "Antifreeze",
    "artist": "검정치마",
    "album": "201 (Special Edition)",
@@ -451,7 +412,59 @@
    "ytSeconds": 293
   },
   {
+   "rank": 32,
+   "title": "나의 사춘기에게",
+   "artist": "볼빨간사춘기",
+   "album": "Red Diary Page.1",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/00/191/10100191_500.jpg?0e733ba07eeb0fd8a39f04a8eb6291fd/melon/resize/120/quality/80/optimize",
+   "songId": "30657311",
+   "genre": "인디음악",
+   "videoId": "VSyFil7PYZE",
+   "ytTitle": "[MV] 볼빨간사춘기(BOL4)-나의 사춘기에게(To My Youth) FanMV | 여중생",
+   "ytChannel": "방과 후 TV",
+   "ytSeconds": 268
+  },
+  {
+   "rank": 33,
+   "title": "고백",
+   "artist": "델리스파이스",
+   "album": "Espresso",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/000/29/678/29678_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "420424",
+   "genre": "인디음악",
+   "videoId": "Wlps3G2RYIU",
+   "ytTitle": "[Official Audio] 델리스파이스 - 고백",
+   "ytChannel": "OGAM Entertainment",
+   "ytSeconds": 324
+  },
+  {
+   "rank": 34,
+   "title": "너의 번호를 누르고 (Prod. 영화처럼)",
+   "artist": "#안녕",
+   "album": "너의 번호를 누르고",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/59/126/10359126_500.jpg?893bf3ed5678b90b4896e9f0c8f2535a/melon/resize/120/quality/80/optimize",
+   "songId": "32224166",
+   "genre": "인디음악",
+   "videoId": "UYAzTxwqV9I",
+   "ytTitle": "#안녕 - 너의 번호를 누르고 (Prod. 영화처럼)(20241012)",
+   "ytChannel": "대게왕자",
+   "ytSeconds": 237
+  },
+  {
    "rank": 35,
+   "title": "여행",
+   "artist": "볼빨간사춘기",
+   "album": "Red Diary Page.2",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/70/069/10170069_500.jpg?107db514a95bc76cca29db1d2678921b/melon/resize/120/quality/80/optimize",
+   "songId": "31093710",
+   "genre": "인디음악",
+   "videoId": "xRbPAVnqtcs",
+   "ytTitle": "[MV] BOL4(볼빨간사춘기) _ Travel(여행)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 258
+  },
+  {
+   "rank": 36,
    "title": "TOMBOY",
    "artist": "혁오 (HYUKOH)",
    "album": "23",
@@ -464,7 +477,7 @@
    "ytSeconds": 249
   },
   {
-   "rank": 36,
+   "rank": 37,
    "title": "첫사랑",
    "artist": "백아",
    "album": "첫사랑",
@@ -475,19 +488,6 @@
    "ytTitle": "백아 - 첫사랑",
    "ytChannel": "백아",
    "ytSeconds": 189
-  },
-  {
-   "rank": 37,
-   "title": "여행",
-   "artist": "볼빨간사춘기",
-   "album": "Red Diary Page.2",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/70/069/10170069_500.jpg?107db514a95bc76cca29db1d2678921b/melon/resize/120/quality/80/optimize",
-   "songId": "31093710",
-   "genre": "인디음악",
-   "videoId": "xRbPAVnqtcs",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) _ Travel(여행)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 258
   },
   {
    "rank": 38,
@@ -504,19 +504,6 @@
   },
   {
    "rank": 39,
-   "title": "스노우볼",
-   "artist": "볼빨간사춘기",
-   "album": "Merry Go Round",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/82/496/11382496_20231211180054_500.jpg?01af96989937f238bce45b0e4f00b68f/melon/resize/120/quality/80/optimize",
-   "songId": "37051615",
-   "genre": "인디음악",
-   "videoId": "bV4YFddpGUE",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) - Snowball(스노우볼)",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 224
-  },
-  {
-   "rank": 40,
    "title": "사랑으로",
    "artist": "wave to earth",
    "album": "0.1 flaws and all.",
@@ -529,20 +516,20 @@
    "ytSeconds": 312
   },
   {
-   "rank": 41,
-   "title": "너는 내 세상이었어",
-   "artist": "볼빨간사춘기",
-   "album": "Butterfly Effect",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/51/242/10751242_20211025165940_500.jpg?f72195762516d9b7fecf17025ba54e11/melon/resize/120/quality/80/optimize",
-   "songId": "34153819",
+   "rank": 40,
+   "title": "EVERYTHING",
+   "artist": "검정치마",
+   "album": "EVERYTHING",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/64/662/2664662_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "8036156",
    "genre": "인디음악",
-   "videoId": "mo9zv9P-anI",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) - Space(너는 내 세상이었어)",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 276
+   "videoId": "Aq_gsctWHtQ",
+   "ytTitle": "[MV] 검정치마(The Black Skirts) - 'EVERYTHING'",
+   "ytChannel": "SEOUL MUSIC / 서울뮤직",
+   "ytSeconds": 304
   },
   {
-   "rank": 42,
+   "rank": 41,
    "title": "사랑하긴 했었나요 스쳐가는 인연이었나요 짧지않은 우리 함께했던 시간들이 자꾸 내 마음을 가둬두네",
    "artist": "잔나비",
    "album": "봉춤을 추네",
@@ -553,6 +540,19 @@
    "ytTitle": "잔나비 (JANNABI)  - 사랑하긴 했었나요 스쳐가는 인연이었나요 짧지않은 우리 함께했던 시간들이 자꾸 내 마음을 가둬두네 ㅣ𝗚𝗿𝗮𝗻𝗱 𝗠𝗶𝗻𝘁 𝗙𝗲𝘀𝘁𝗶𝘃𝗮𝗹 𝟮𝟬𝟭𝟵",
    "ytChannel": "그랜드 민트 페스티벌 GMF",
    "ytSeconds": 313
+  },
+  {
+   "rank": 42,
+   "title": "너는 내 세상이었어",
+   "artist": "볼빨간사춘기",
+   "album": "Butterfly Effect",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/51/242/10751242_20211025165940_500.jpg?f72195762516d9b7fecf17025ba54e11/melon/resize/120/quality/80/optimize",
+   "songId": "34153819",
+   "genre": "인디음악",
+   "videoId": "mo9zv9P-anI",
+   "ytTitle": "[MV] BOL4(볼빨간사춘기) - Space(너는 내 세상이었어)",
+   "ytChannel": "SUPER SOUND Bugs!",
+   "ytSeconds": 276
   },
   {
    "rank": 43,
@@ -569,19 +569,6 @@
   },
   {
    "rank": 44,
-   "title": "EVERYTHING",
-   "artist": "검정치마",
-   "album": "EVERYTHING",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/64/662/2664662_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "8036156",
-   "genre": "인디음악",
-   "videoId": "Aq_gsctWHtQ",
-   "ytTitle": "[MV] 검정치마(The Black Skirts) - 'EVERYTHING'",
-   "ytChannel": "SEOUL MUSIC / 서울뮤직",
-   "ytSeconds": 304
-  },
-  {
-   "rank": 45,
    "title": "그대가 내 안에 박혔다(그내박)",
    "artist": "순순희(기태)",
    "album": "그대가 내 안에 박혔다(그내박)",
@@ -592,6 +579,19 @@
    "ytTitle": "그대가 내 안에 박혔다(그내박) - 순순희(기태)｜작업실 full ver.",
    "ytChannel": "순순희",
    "ytSeconds": 214
+  },
+  {
+   "rank": 45,
+   "title": "스노우볼",
+   "artist": "볼빨간사춘기",
+   "album": "Merry Go Round",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/82/496/11382496_20231211180054_500.jpg?01af96989937f238bce45b0e4f00b68f/melon/resize/120/quality/80/optimize",
+   "songId": "37051615",
+   "genre": "인디음악",
+   "videoId": "bV4YFddpGUE",
+   "ytTitle": "[MV] BOL4(볼빨간사춘기) - Snowball(스노우볼)",
+   "ytChannel": "SUPER SOUND Bugs!",
+   "ytSeconds": 224
   },
   {
    "rank": 46,
@@ -634,19 +634,6 @@
   },
   {
    "rank": 49,
-   "title": "서툰 이별을 하려해 (Feat.전상근)",
-   "artist": "윤토벤",
-   "album": "서툰 이별을 하려해",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/103/13/133/10313133_500.jpg?7aee43f6c24b32e34745f55bfb9f4fcb/melon/resize/120/quality/80/optimize",
-   "songId": "31960759",
-   "genre": "인디음악",
-   "videoId": "uf6cl9BUO60",
-   "ytTitle": "윤토벤 - 서툰 이별을 하려해 (feat. 전상근) [Official Video]",
-   "ytChannel": "Sound Republica",
-   "ytSeconds": 243
-  },
-  {
-   "rank": 50,
    "title": "너를 생각해",
    "artist": "주시크 (Joosiq)",
    "album": "너를 생각해",
@@ -659,7 +646,7 @@
    "ytSeconds": 231
   },
   {
-   "rank": 51,
+   "rank": 50,
    "title": "뜨거운 여름밤은 가고 남은 건 볼품없지만",
    "artist": "잔나비",
    "album": "MONKEY HOTEL",
@@ -672,20 +659,7 @@
    "ytSeconds": 326
   },
   {
-   "rank": 52,
-   "title": "꿈속에 너 (Feat. 전상근)",
-   "artist": "에이치코드 (H:CODE)",
-   "album": "두 번째 이야기",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/76/167/2676167_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "8119658",
-   "genre": "인디음악",
-   "videoId": "rqFEad5EgSo",
-   "ytTitle": "에이치코드(H:CODE)-꿈속에 너(Feat.전상근) MV",
-   "ytChannel": "에이치코드 한희준",
-   "ytSeconds": 267
-  },
-  {
-   "rank": 53,
+   "rank": 51,
    "title": "우주를 줄게",
    "artist": "볼빨간사춘기",
    "album": "Full Album RED PLANET",
@@ -696,6 +670,32 @@
    "ytTitle": "[M/V] 우주를 줄게  - 볼빨간사춘기",
    "ytChannel": "SUPER SOUND Bugs!",
    "ytSeconds": 217
+  },
+  {
+   "rank": 52,
+   "title": "서툰 이별을 하려해 (Feat.전상근)",
+   "artist": "윤토벤",
+   "album": "서툰 이별을 하려해",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/103/13/133/10313133_500.jpg?7aee43f6c24b32e34745f55bfb9f4fcb/melon/resize/120/quality/80/optimize",
+   "songId": "31960759",
+   "genre": "인디음악",
+   "videoId": "uf6cl9BUO60",
+   "ytTitle": "윤토벤 - 서툰 이별을 하려해 (feat. 전상근) [Official Video]",
+   "ytChannel": "Sound Republica",
+   "ytSeconds": 243
+  },
+  {
+   "rank": 53,
+   "title": "꿈속에 너 (Feat. 전상근)",
+   "artist": "에이치코드 (H:CODE)",
+   "album": "두 번째 이야기",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/76/167/2676167_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "8119658",
+   "genre": "인디음악",
+   "videoId": "rqFEad5EgSo",
+   "ytTitle": "에이치코드(H:CODE)-꿈속에 너(Feat.전상근) MV",
+   "ytChannel": "에이치코드 한희준",
+   "ytSeconds": 267
   },
   {
    "rank": 54,
@@ -712,19 +712,6 @@
   },
   {
    "rank": 55,
-   "title": "우리 사랑은 필름 같았으면 해요",
-   "artist": "그_냥",
-   "album": "우리 사랑은 필름 같았으면 해요",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/34/546/11634546_20241106152741_500.jpg?6f0cb9317bafa7540e0445ca79625d0e/melon/resize/120/quality/80/optimize",
-   "songId": "38184346",
-   "genre": "인디음악",
-   "videoId": "jogNnkbjPMs",
-   "ytTitle": "[Special clip] 그_냥(J_ust) - 우리 사랑은 필름 같았으면 해요 (Film Love)",
-   "ytChannel": "그_냥 ( J_ust )",
-   "ytSeconds": 246
-  },
-  {
-   "rank": 56,
    "title": "조용히 완전히 영원히",
    "artist": "너드커넥션 (Nerd Connection)",
    "album": "New Century Masterpiece Cinema",
@@ -737,20 +724,20 @@
    "ytSeconds": 178
   },
   {
-   "rank": 57,
-   "title": "Made In Christmas (feat. 이수현 of 악동뮤지션)",
-   "artist": "잔나비",
-   "album": "Made In Christmas (feat. 이수현 of 악동뮤지션)",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/35/861/10235861_500.jpg?c1e883dc3ae1ae040e7d579dfeb0e92f/melon/resize/120/quality/80/optimize",
-   "songId": "31513458",
+   "rank": 56,
+   "title": "우리 사랑은 필름 같았으면 해요",
+   "artist": "그_냥",
+   "album": "우리 사랑은 필름 같았으면 해요",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/34/546/11634546_20241106152741_500.jpg?6f0cb9317bafa7540e0445ca79625d0e/melon/resize/120/quality/80/optimize",
+   "songId": "38184346",
    "genre": "인디음악",
-   "videoId": "WvgNHLD7BAk",
-   "ytTitle": "[MV] JANNABI(잔나비) _ Made In Christmas (Feat. SUHYUN(이수현) of AKMU(악동뮤지션))",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 236
+   "videoId": "jogNnkbjPMs",
+   "ytTitle": "[Special clip] 그_냥(J_ust) - 우리 사랑은 필름 같았으면 해요 (Film Love)",
+   "ytChannel": "그_냥 ( J_ust )",
+   "ytSeconds": 246
   },
   {
-   "rank": 58,
+   "rank": 57,
    "title": "살기 위해서",
    "artist": "순순희",
    "album": "살기 위해서",
@@ -763,7 +750,7 @@
    "ytSeconds": 233
   },
   {
-   "rank": 59,
+   "rank": 58,
    "title": "찰나가 영원이 될 때 (The Eternal Moment)",
    "artist": "마크툽 (MAKTUB)",
    "album": "Red Moon : Beyond The Light",
@@ -776,20 +763,20 @@
    "ytSeconds": 247
   },
   {
-   "rank": 60,
-   "title": "Mondegreen",
-   "artist": "데이먼스 이어 (Damons year)",
-   "album": "Mondegreen",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/81/172/11081172_20221019190751_500.jpg?2ed60a08608d01e340c1a4704c3c5248/melon/resize/120/quality/80/optimize",
-   "songId": "35739509",
+   "rank": 59,
+   "title": "조금 취했어 (Prod. 2soo)",
+   "artist": "임재현",
+   "album": "조금 취했어",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/31/499/10331499_500.jpg?a147e1e367c8cc0d6c02ca8ccd97a47a/melon/resize/120/quality/80/optimize",
+   "songId": "32059630",
    "genre": "인디음악",
-   "videoId": "7pGQq3Uppe8",
-   "ytTitle": "Mondegreen",
-   "ytChannel": "데이먼스 이어 DAMONS YEAR",
-   "ytSeconds": 194
+   "videoId": "1KFQdzSbbKA",
+   "ytTitle": "[MV] Lim Jae Hyun(임재현) _ I'm a little drunk(조금 취했어) (Prod. 2soo)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 261
   },
   {
-   "rank": 61,
+   "rank": 60,
    "title": "시간을 달리네",
    "artist": "한로로",
    "album": "자몽살구클럽",
@@ -802,17 +789,30 @@
    "ytSeconds": 249
   },
   {
-   "rank": 62,
-   "title": "조금 취했어 (Prod. 2soo)",
-   "artist": "임재현",
-   "album": "조금 취했어",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/31/499/10331499_500.jpg?a147e1e367c8cc0d6c02ca8ccd97a47a/melon/resize/120/quality/80/optimize",
-   "songId": "32059630",
+   "rank": 61,
+   "title": "Mondegreen",
+   "artist": "데이먼스 이어 (Damons year)",
+   "album": "Mondegreen",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/81/172/11081172_20221019190751_500.jpg?2ed60a08608d01e340c1a4704c3c5248/melon/resize/120/quality/80/optimize",
+   "songId": "35739509",
    "genre": "인디음악",
-   "videoId": "1KFQdzSbbKA",
-   "ytTitle": "[MV] Lim Jae Hyun(임재현) _ I'm a little drunk(조금 취했어) (Prod. 2soo)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 261
+   "videoId": "7pGQq3Uppe8",
+   "ytTitle": "Mondegreen",
+   "ytChannel": "데이먼스 이어 DAMONS YEAR",
+   "ytSeconds": 194
+  },
+  {
+   "rank": 62,
+   "title": "정류장",
+   "artist": "한로로",
+   "album": "정류장",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/37/688/11137688_20230103143619_500.jpg?2d46d5a37138f1650588e5fd4e7137ac/melon/resize/120/quality/80/optimize",
+   "songId": "35990667",
+   "genre": "인디음악",
+   "videoId": "4SrrieLwsOI",
+   "ytTitle": "[MV] 한로로 (HANRORO) - 정류장 (The last stop of our pain)",
+   "ytChannel": "한로로 HANRORO",
+   "ytSeconds": 257
   },
   {
    "rank": 63,
@@ -855,32 +855,6 @@
   },
   {
    "rank": 66,
-   "title": "위잉위잉",
-   "artist": "혁오 (HYUKOH)",
-   "album": "20",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/82/505/2282505_500.jpg/melon/resize/120/quality/80/optimize",
-   "songId": "5385974",
-   "genre": "인디음악",
-   "videoId": "D6dqkvR4F9g",
-   "ytTitle": "[Official Audio] HYUKOH(혁오) - 위잉위잉 (Wi Ing Wi Ing)",
-   "ytChannel": "HYUKOH",
-   "ytSeconds": 194
-  },
-  {
-   "rank": 67,
-   "title": "썸 탈꺼야",
-   "artist": "볼빨간사춘기",
-   "album": "Red Diary Page.1",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/00/191/10100191_500.jpg?0e733ba07eeb0fd8a39f04a8eb6291fd/melon/resize/120/quality/80/optimize",
-   "songId": "30657307",
-   "genre": "인디음악",
-   "videoId": "hZmoMyFXDoI",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) _ Some(썸 탈꺼야)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 187
-  },
-  {
-   "rank": 68,
    "title": "겨울을 걷는다",
    "artist": "윤딴딴",
    "album": "반오십",
@@ -893,17 +867,43 @@
    "ytSeconds": 315
   },
   {
-   "rank": 69,
-   "title": "정류장",
-   "artist": "한로로",
-   "album": "정류장",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/37/688/11137688_20230103143619_500.jpg?2d46d5a37138f1650588e5fd4e7137ac/melon/resize/120/quality/80/optimize",
-   "songId": "35990667",
+   "rank": 67,
+   "title": "위잉위잉",
+   "artist": "혁오 (HYUKOH)",
+   "album": "20",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/82/505/2282505_500.jpg/melon/resize/120/quality/80/optimize",
+   "songId": "5385974",
    "genre": "인디음악",
-   "videoId": "4SrrieLwsOI",
-   "ytTitle": "[MV] 한로로 (HANRORO) - 정류장 (The last stop of our pain)",
-   "ytChannel": "한로로 HANRORO",
-   "ytSeconds": 257
+   "videoId": "D6dqkvR4F9g",
+   "ytTitle": "[Official Audio] HYUKOH(혁오) - 위잉위잉 (Wi Ing Wi Ing)",
+   "ytChannel": "HYUKOH",
+   "ytSeconds": 194
+  },
+  {
+   "rank": 68,
+   "title": "썸 탈꺼야",
+   "artist": "볼빨간사춘기",
+   "album": "Red Diary Page.1",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/00/191/10100191_500.jpg?0e733ba07eeb0fd8a39f04a8eb6291fd/melon/resize/120/quality/80/optimize",
+   "songId": "30657307",
+   "genre": "인디음악",
+   "videoId": "hZmoMyFXDoI",
+   "ytTitle": "[MV] BOL4(볼빨간사춘기) _ Some(썸 탈꺼야)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 187
+  },
+  {
+   "rank": 69,
+   "title": "Made In Christmas (feat. 이수현 of 악동뮤지션)",
+   "artist": "잔나비",
+   "album": "Made In Christmas (feat. 이수현 of 악동뮤지션)",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/35/861/10235861_500.jpg?c1e883dc3ae1ae040e7d579dfeb0e92f/melon/resize/120/quality/80/optimize",
+   "songId": "31513458",
+   "genre": "인디음악",
+   "videoId": "WvgNHLD7BAk",
+   "ytTitle": "[MV] JANNABI(잔나비) _ Made In Christmas (Feat. SUHYUN(이수현) of AKMU(악동뮤지션))",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 236
   },
   {
    "rank": 70,
@@ -933,58 +933,6 @@
   },
   {
    "rank": 72,
-   "title": "보고 싶어질 때면",
-   "artist": "PATEKO (파테코), Kid Wine",
-   "album": "Patek on Wine",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/50/289/11250289_20230523175654_500.jpg?712cf82de8c88110afd783ec13cfd7c5/melon/resize/120/quality/80/optimize",
-   "songId": "36470970",
-   "genre": "인디음악",
-   "videoId": "hK6oID-OvAY",
-   "ytTitle": "[뮤직비디오] 보고 싶어질 때면 - PATEKO (feat. Kid Wine)",
-   "ytChannel": "순간",
-   "ytSeconds": 241
-  },
-  {
-   "rank": 73,
-   "title": "Love story",
-   "artist": "볼빨간사춘기",
-   "album": "Seoul",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/26/502/10926502_20220420071020_500.jpg?8c6377ae72a311f6c1d593c757d1361b/melon/resize/120/quality/80/optimize",
-   "songId": "34930368",
-   "genre": "인디음악",
-   "videoId": "hciM9EyDSOE",
-   "ytTitle": "[FMV] BOL4(볼빨간사춘기) - Love story",
-   "ytChannel": "러볼리실험실",
-   "ytSeconds": 201
-  },
-  {
-   "rank": 74,
-   "title": "아크라포빅",
-   "artist": "하모 (hamo)",
-   "album": "아크라포빅",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/34/750/12434750_20251211184601_500.jpg?172cfd08beec985c3d4ff5324f5af02b/melon/resize/120/quality/80/optimize",
-   "songId": "600676382",
-   "genre": "인디음악",
-   "videoId": "sLMK_GYLLE4",
-   "ytTitle": "하모 (hamo) - 아크라포빅 [Official MUSIC VIDEO]",
-   "ytChannel": "NEVER THE LESS seoul_네버더레스 서울",
-   "ytSeconds": 136
-  },
-  {
-   "rank": 75,
-   "title": "나만, 봄",
-   "artist": "볼빨간사춘기",
-   "album": "사춘기집Ⅰ 꽃기운",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/68/898/10268898_500.jpg?7c9e3cfcf193fc9ec4b6bd6a2b3ec24c/melon/resize/120/quality/80/optimize",
-   "songId": "31709523",
-   "genre": "인디음악",
-   "videoId": "AsXxuIdpkWM",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) _ Bom(나만, 봄)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 223
-  },
-  {
-   "rank": 76,
    "title": "좋다고 말해",
    "artist": "볼빨간사춘기",
    "album": "Full Album RED PLANET 'Hidden Track'",
@@ -997,7 +945,46 @@
    "ytSeconds": 208
   },
   {
-   "rank": 77,
+   "rank": 73,
+   "title": "나만, 봄",
+   "artist": "볼빨간사춘기",
+   "album": "사춘기집Ⅰ 꽃기운",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/68/898/10268898_500.jpg?7c9e3cfcf193fc9ec4b6bd6a2b3ec24c/melon/resize/120/quality/80/optimize",
+   "songId": "31709523",
+   "genre": "인디음악",
+   "videoId": "AsXxuIdpkWM",
+   "ytTitle": "[MV] BOL4(볼빨간사춘기) _ Bom(나만, 봄)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 223
+  },
+  {
+   "rank": 74,
+   "title": "보고 싶어질 때면",
+   "artist": "PATEKO (파테코), Kid Wine",
+   "album": "Patek on Wine",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/50/289/11250289_20230523175654_500.jpg?712cf82de8c88110afd783ec13cfd7c5/melon/resize/120/quality/80/optimize",
+   "songId": "36470970",
+   "genre": "인디음악",
+   "videoId": "hK6oID-OvAY",
+   "ytTitle": "[뮤직비디오] 보고 싶어질 때면 - PATEKO (feat. Kid Wine)",
+   "ytChannel": "순간",
+   "ytSeconds": 241
+  },
+  {
+   "rank": 75,
+   "title": "아크라포빅",
+   "artist": "하모 (hamo)",
+   "album": "아크라포빅",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/34/750/12434750_20251211184601_500.jpg?172cfd08beec985c3d4ff5324f5af02b/melon/resize/120/quality/80/optimize",
+   "songId": "600676382",
+   "genre": "인디음악",
+   "videoId": "sLMK_GYLLE4",
+   "ytTitle": "하모 (hamo) - 아크라포빅 [Official MUSIC VIDEO]",
+   "ytChannel": "NEVER THE LESS seoul_네버더레스 서울",
+   "ytSeconds": 136
+  },
+  {
+   "rank": 76,
    "title": "같애 (Feat. SHIRT)",
    "artist": "g0nny (거니)",
    "album": "같애 (Feat. SHIRT)",
@@ -1008,6 +995,19 @@
    "ytTitle": "g0nny (거니) - 같애 (Feat. SHIRT) MV",
    "ytChannel": "STONE MUSIC",
    "ytSeconds": 188
+  },
+  {
+   "rank": 77,
+   "title": "Love story",
+   "artist": "볼빨간사춘기",
+   "album": "Seoul",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/26/502/10926502_20220420071020_500.jpg?8c6377ae72a311f6c1d593c757d1361b/melon/resize/120/quality/80/optimize",
+   "songId": "34930368",
+   "genre": "인디음악",
+   "videoId": "hciM9EyDSOE",
+   "ytTitle": "[FMV] BOL4(볼빨간사춘기) - Love story",
+   "ytChannel": "러볼리실험실",
+   "ytSeconds": 201
   },
   {
    "rank": 78,
@@ -1024,19 +1024,6 @@
   },
   {
    "rank": 79,
-   "title": "안았어야해 (Feat. Futuristic Swaver)",
-   "artist": "JAEHA (재하)",
-   "album": "Life Like 18",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/12/552/10412552_20200403152200_500.jpg?bb4f56dacea2f9e1888fb18da2c377ec/melon/resize/120/quality/80/optimize",
-   "songId": "32509043",
-   "genre": "인디음악",
-   "videoId": "Peb2noIJN28",
-   "ytTitle": "JAEHA(재하) - 안았어야해 (feat.FUTURISTIC SWAVER) [Official Video]",
-   "ytChannel": "JAEHA",
-   "ytSeconds": 167
-  },
-  {
-   "rank": 80,
    "title": "폰서트",
    "artist": "10CM",
    "album": "4.0",
@@ -1047,6 +1034,19 @@
    "ytTitle": "10cm / 십센치 - [4.0] 03. 폰서트 (Official Audio)",
    "ytChannel": "MAGIC STRAWBERRY SOUND",
    "ytSeconds": 198
+  },
+  {
+   "rank": 80,
+   "title": "안았어야해 (Feat. Futuristic Swaver)",
+   "artist": "JAEHA (재하)",
+   "album": "Life Like 18",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/12/552/10412552_20200403152200_500.jpg?bb4f56dacea2f9e1888fb18da2c377ec/melon/resize/120/quality/80/optimize",
+   "songId": "32509043",
+   "genre": "인디음악",
+   "videoId": "Peb2noIJN28",
+   "ytTitle": "JAEHA(재하) - 안았어야해 (feat.FUTURISTIC SWAVER) [Official Video]",
+   "ytChannel": "JAEHA",
+   "ytSeconds": 167
   },
   {
    "rank": 81,
@@ -1063,32 +1063,6 @@
   },
   {
    "rank": 82,
-   "title": "bad",
-   "artist": "wave to earth",
-   "album": "0.1 flaws and all.",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/28/432/11228432_20230420112158_500.jpg?0b1f36e6b7f0a44e03998a829130d601/melon/resize/120/quality/80/optimize",
-   "songId": "36386443",
-   "genre": "인디음악",
-   "videoId": "6Q5xqNkCk7w",
-   "ytTitle": "wave to earth - bad (Official Lyric Video)",
-   "ytChannel": "wave to earth",
-   "ytSeconds": 264
-  },
-  {
-   "rank": 83,
-   "title": "동그라미",
-   "artist": "최유리",
-   "album": "동그라미",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/93/226/10393226_20200224153824_500.jpg?ccc4e97156fc247a22cf687f8d4b9b47/melon/resize/120/quality/80/optimize",
-   "songId": "32404626",
-   "genre": "인디음악",
-   "videoId": "bCYLmGSQs0Q",
-   "ytTitle": "최유리 - 동그라미 (Live from 'One Day')",
-   "ytChannel": "최유리 Choi Yu Ree",
-   "ytSeconds": 328
-  },
-  {
-   "rank": 84,
    "title": "꿈과 책과 힘과 벽",
    "artist": "잔나비",
    "album": "전설",
@@ -1101,20 +1075,7 @@
    "ytSeconds": 297
   },
   {
-   "rank": 85,
-   "title": "이렇게 좋아해 본 적이 없어요",
-   "artist": "CHEEZE (치즈)",
-   "album": "이렇게 좋아해 본 적이 없어요 (소녀의 세계 X CHEEZE(치즈))",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/77/197/10577197_20210312160109_500.jpg?97f7f80a72c1cace11eca3dd8a2ecf5b/melon/resize/120/quality/80/optimize",
-   "songId": "33347390",
-   "genre": "인디음악",
-   "videoId": "wfezuI-l7hc",
-   "ytTitle": "치즈 (CHEEZE) - 이렇게 좋아해 본 적이 없어요 [Mood Film Ep.01] [ENG]",
-   "ytChannel": "치즈 / CHEEZE",
-   "ytSeconds": 288
-  },
-  {
-   "rank": 86,
+   "rank": 83,
    "title": "고백",
    "artist": "뜨거운 감자",
    "album": "시소",
@@ -1127,30 +1088,69 @@
    "ytSeconds": 235
   },
   {
-   "rank": 87,
-   "title": "You(=I)",
-   "artist": "볼빨간사춘기",
-   "album": "Full Album RED PLANET",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/027/07/131/2707131_500.jpg?d12844bf96d3e276ece24c1a2a50fd68/melon/resize/120/quality/80/optimize",
-   "songId": "9620471",
+   "rank": 84,
+   "title": "bad",
+   "artist": "wave to earth",
+   "album": "0.1 flaws and all.",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/28/432/11228432_20230420112158_500.jpg?0b1f36e6b7f0a44e03998a829130d601/melon/resize/120/quality/80/optimize",
+   "songId": "36386443",
    "genre": "인디음악",
-   "videoId": "6zqC-LUO3Ew",
-   "ytTitle": "You (=I)",
-   "ytChannel": "볼빨간사춘기 BOL4",
-   "ytSeconds": 173
+   "videoId": "6Q5xqNkCk7w",
+   "ytTitle": "wave to earth - bad (Official Lyric Video)",
+   "ytChannel": "wave to earth",
+   "ytSeconds": 264
+  },
+  {
+   "rank": 85,
+   "title": "동그라미",
+   "artist": "최유리",
+   "album": "동그라미",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/93/226/10393226_20200224153824_500.jpg?ccc4e97156fc247a22cf687f8d4b9b47/melon/resize/120/quality/80/optimize",
+   "songId": "32404626",
+   "genre": "인디음악",
+   "videoId": "bCYLmGSQs0Q",
+   "ytTitle": "최유리 - 동그라미 (Live from 'One Day')",
+   "ytChannel": "최유리 Choi Yu Ree",
+   "ytSeconds": 328
+  },
+  {
+   "rank": 86,
+   "title": "이렇게 좋아해 본 적이 없어요",
+   "artist": "CHEEZE (치즈)",
+   "album": "이렇게 좋아해 본 적이 없어요 (소녀의 세계 X CHEEZE(치즈))",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/77/197/10577197_20210312160109_500.jpg?97f7f80a72c1cace11eca3dd8a2ecf5b/melon/resize/120/quality/80/optimize",
+   "songId": "33347390",
+   "genre": "인디음악",
+   "videoId": "wfezuI-l7hc",
+   "ytTitle": "치즈 (CHEEZE) - 이렇게 좋아해 본 적이 없어요 [Mood Film Ep.01] [ENG]",
+   "ytChannel": "치즈 / CHEEZE",
+   "ytSeconds": 288
+  },
+  {
+   "rank": 87,
+   "title": "초록을거머쥔우리는",
+   "artist": "잔나비",
+   "album": "잔나비 소곡집 ll : 초록을거머쥔우리는",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/47/409/10947409_20220510101604_500.jpg?8f28f0d9e3c456d1357bdfe9807b6ddf/melon/resize/120/quality/80/optimize",
+   "songId": "35060827",
+   "genre": "인디음악",
+   "videoId": "tKt0yuPcqKk",
+   "ytTitle": "[MV] JANNABI(잔나비) _ GRIPPIN’THEGREEN(초록을거머쥔우리는)",
+   "ytChannel": "1theK (원더케이)",
+   "ytSeconds": 228
   },
   {
    "rank": 88,
-   "title": "F.U.Y",
-   "artist": "데이먼스 이어 (Damons year)",
-   "album": "Mondegreen",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/81/172/11081172_20221019190751_500.jpg?2ed60a08608d01e340c1a4704c3c5248/melon/resize/120/quality/80/optimize",
-   "songId": "35739508",
+   "title": "She (Hidden Track No.V 1월 선정곡)",
+   "artist": "잔나비",
+   "album": "She",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/93/774/10093774_500.jpg?649104333a56369e139e1486e97fbade/melon/resize/120/quality/80/optimize",
+   "songId": "30616707",
    "genre": "인디음악",
-   "videoId": "K8C4v8pgmdw",
-   "ytTitle": "F.U.Y",
-   "ytChannel": "데이먼스 이어 DAMONS YEAR",
-   "ytSeconds": 191
+   "videoId": "Vig50-BjjVA",
+   "ytTitle": "[MV] JANNABI(잔나비)_She (Hidden Track No.V 1월 선정곡)",
+   "ytChannel": "잔나비 JANNABI",
+   "ytSeconds": 225
   },
   {
    "rank": 89,
@@ -1167,32 +1167,6 @@
   },
   {
    "rank": 90,
-   "title": "She (Hidden Track No.V 1월 선정곡)",
-   "artist": "잔나비",
-   "album": "She",
-   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/93/774/10093774_500.jpg?649104333a56369e139e1486e97fbade/melon/resize/120/quality/80/optimize",
-   "songId": "30616707",
-   "genre": "인디음악",
-   "videoId": "Vig50-BjjVA",
-   "ytTitle": "[MV] JANNABI(잔나비)_She (Hidden Track No.V 1월 선정곡)",
-   "ytChannel": "잔나비 JANNABI",
-   "ytSeconds": 225
-  },
-  {
-   "rank": 91,
-   "title": "초록을거머쥔우리는",
-   "artist": "잔나비",
-   "album": "잔나비 소곡집 ll : 초록을거머쥔우리는",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/47/409/10947409_20220510101604_500.jpg?8f28f0d9e3c456d1357bdfe9807b6ddf/melon/resize/120/quality/80/optimize",
-   "songId": "35060827",
-   "genre": "인디음악",
-   "videoId": "tKt0yuPcqKk",
-   "ytTitle": "[MV] JANNABI(잔나비) _ GRIPPIN’THEGREEN(초록을거머쥔우리는)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 228
-  },
-  {
-   "rank": 92,
    "title": "나만 안되는 연애",
    "artist": "볼빨간사춘기",
    "album": "Full Album RED PLANET",
@@ -1203,6 +1177,32 @@
    "ytTitle": "[M/V] 나만 안되는 연애(Hard To Love) - 볼빨간사춘기(Bolbbalgan4)",
    "ytChannel": "SUPER SOUND Bugs!",
    "ytSeconds": 226
+  },
+  {
+   "rank": 91,
+   "title": "You(=I)",
+   "artist": "볼빨간사춘기",
+   "album": "Full Album RED PLANET",
+   "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/027/07/131/2707131_500.jpg?d12844bf96d3e276ece24c1a2a50fd68/melon/resize/120/quality/80/optimize",
+   "songId": "9620471",
+   "genre": "인디음악",
+   "videoId": "6zqC-LUO3Ew",
+   "ytTitle": "You (=I)",
+   "ytChannel": "볼빨간사춘기 BOL4",
+   "ytSeconds": 173
+  },
+  {
+   "rank": 92,
+   "title": "F.U.Y",
+   "artist": "데이먼스 이어 (Damons year)",
+   "album": "Mondegreen",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/81/172/11081172_20221019190751_500.jpg?2ed60a08608d01e340c1a4704c3c5248/melon/resize/120/quality/80/optimize",
+   "songId": "35739508",
+   "genre": "인디음악",
+   "videoId": "K8C4v8pgmdw",
+   "ytTitle": "F.U.Y",
+   "ytChannel": "데이먼스 이어 DAMONS YEAR",
+   "ytSeconds": 191
   },
   {
    "rank": 93,
@@ -1245,19 +1245,6 @@
   },
   {
    "rank": 96,
-   "title": "ed",
-   "artist": "Kaution",
-   "album": "ed",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/85/831/11285831_20230713155704_500.jpg?fa14ec43d27cef4650013108a5a96479/melon/resize/120/quality/80/optimize",
-   "songId": "36616271",
-   "genre": "인디음악",
-   "videoId": "eIZAy1ytZ2Q",
-   "ytTitle": "ed",
-   "ytChannel": "Kaution - Topic",
-   "ytSeconds": 204
-  },
-  {
-   "rank": 97,
    "title": "사랑이라 했던 말 속에서",
    "artist": "can’t be blue",
    "album": "사랑이라 했던 말 속에서",
@@ -1270,20 +1257,20 @@
    "ytSeconds": 240
   },
   {
-   "rank": 98,
-   "title": "김철수 씨 이야기",
-   "artist": "허회경",
-   "album": "김철수 씨 이야기",
-   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/34/371/10734371_20211007150652_500.jpg?7414b266bb7dd8b3723d2398daedb9c7/melon/resize/120/quality/80/optimize",
-   "songId": "34055256",
+   "rank": 97,
+   "title": "ed",
+   "artist": "Kaution",
+   "album": "ed",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/85/831/11285831_20230713155704_500.jpg?fa14ec43d27cef4650013108a5a96479/melon/resize/120/quality/80/optimize",
+   "songId": "36616271",
    "genre": "인디음악",
-   "videoId": "vmtZB8LJHaI",
-   "ytTitle": "허회경 - 김철수 씨 이야기 [Official Audio]",
-   "ytChannel": "문화인 - MUN HWA IN",
-   "ytSeconds": 249
+   "videoId": "eIZAy1ytZ2Q",
+   "ytTitle": "ed",
+   "ytChannel": "Kaution - Topic",
+   "ytSeconds": 204
   },
   {
-   "rank": 99,
+   "rank": 98,
    "title": "Downtown Baby",
    "artist": "블루 (BLOO)",
    "album": "Downtown Baby",
@@ -1294,6 +1281,19 @@
    "ytTitle": "BLOO - Downtown Baby [Official Music Video]",
    "ytChannel": "UNCUTPOINT",
    "ytSeconds": 212
+  },
+  {
+   "rank": 99,
+   "title": "김철수 씨 이야기",
+   "artist": "허회경",
+   "album": "김철수 씨 이야기",
+   "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/34/371/10734371_20211007150652_500.jpg?7414b266bb7dd8b3723d2398daedb9c7/melon/resize/120/quality/80/optimize",
+   "songId": "34055256",
+   "genre": "인디음악",
+   "videoId": "vmtZB8LJHaI",
+   "ytTitle": "허회경 - 김철수 씨 이야기 [Official Audio]",
+   "ytChannel": "문화인 - MUN HWA IN",
+   "ytSeconds": 249
   },
   {
    "rank": 100,
