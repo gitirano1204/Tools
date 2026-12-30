@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T18:15:55+09:00",
+ "updatedAt": "2026-12-31T06:11:25+09:00",
  "source": "멜론 전체·장르별 TOP100 차트 기반 큐레이션",
  "note": "공식 추천 차트가 아니라, 멜론 차트에 실제로 있는 곡들을 날씨·상황·나이대 기준으로 골라 묶은 플레이리스트입니다.",
  "sections": [
@@ -47,7 +47,7 @@
        "genre": "댄스",
        "videoId": "gdZLi9oWNZg",
        "chart": "전체",
-       "rank": 77
+       "rank": 81
       },
       {
        "songId": "35454426",
@@ -310,7 +310,7 @@
        "genre": "발라드, 국내드라마",
        "videoId": "DpKI0zDPqRQ",
        "chart": "전체",
-       "rank": 51
+       "rank": 47
       },
       {
        "songId": "34514465",
@@ -387,7 +387,7 @@
        "genre": "발라드",
        "videoId": "SpslBEO5PdU",
        "chart": "전체",
-       "rank": 34
+       "rank": 32
       },
       {
        "songId": "36382580",
@@ -398,7 +398,7 @@
        "genre": "발라드",
        "videoId": "yFlxYHjHYAw",
        "chart": "전체",
-       "rank": 62
+       "rank": 59
       },
       {
        "songId": "8086947",
@@ -441,7 +441,7 @@
        "genre": "R&B/Soul",
        "videoId": "yXQViqx6GMY",
        "chart": "전체",
-       "rank": 90
+       "rank": 88
       },
       {
        "songId": "5475060",
@@ -463,7 +463,7 @@
        "genre": "발라드",
        "videoId": "JkRKxxLiDNI",
        "chart": "전체",
-       "rank": 100
+       "rank": 95
       },
       {
        "songId": "3053259",
@@ -507,7 +507,7 @@
        "genre": "발라드",
        "videoId": "9MJsZUCfuwM",
        "chart": "전체",
-       "rank": 32
+       "rank": 33
       },
       {
        "songId": "4347674",
@@ -540,7 +540,7 @@
        "genre": "발라드",
        "videoId": "gPNu9OIj4Zo",
        "chart": "전체",
-       "rank": 70
+       "rank": 68
       },
       {
        "songId": "4354180",
@@ -638,7 +638,7 @@
        "genre": "인디음악, 포크/블루스",
        "videoId": "35w8SrlepLc",
        "chart": "전체",
-       "rank": 7
+       "rank": 6
       },
       {
        "songId": "35553933",
@@ -715,7 +715,7 @@
        "genre": "인디음악, 록/메탈",
        "videoId": "GpQ222I1ULc",
        "chart": "전체",
-       "rank": 54
+       "rank": 51
       },
       {
        "songId": "38695607",
@@ -1050,7 +1050,7 @@
        "genre": "댄스",
        "videoId": "RUKqwwyAiEU",
        "chart": "전체",
-       "rank": 79
+       "rank": 73
       },
       {
        "songId": "38120327",
@@ -1061,7 +1061,7 @@
        "genre": "댄스",
        "videoId": "ekr2nIex040",
        "chart": "전체",
-       "rank": 89
+       "rank": 84
       },
       {
        "songId": "36617841",
@@ -1072,7 +1072,7 @@
        "genre": "댄스",
        "videoId": "Vs64cZbeY88",
        "chart": "전체",
-       "rank": 65
+       "rank": 74
       },
       {
        "songId": "38629386",
@@ -1083,7 +1083,7 @@
        "genre": "댄스",
        "videoId": "JSFG-IE8n_c",
        "chart": "전체",
-       "rank": 98
+       "rank": 91
       },
       {
        "songId": "31029291",
@@ -1237,7 +1237,7 @@
        "genre": "랩/힙합",
        "videoId": "IbYTmiZw0R4",
        "chart": "전체",
-       "rank": 74
+       "rank": 71
       },
       {
        "songId": "4681146",
@@ -1280,7 +1280,7 @@
        "genre": "댄스",
        "videoId": "U6BDbXIah-Y",
        "chart": "전체",
-       "rank": 15
+       "rank": 13
       },
       {
        "songId": "39577662",
@@ -1302,7 +1302,7 @@
        "genre": "댄스",
        "videoId": "jWQx2f-CErU",
        "chart": "전체",
-       "rank": 66
+       "rank": 63
       },
       {
        "songId": "601237102",
@@ -1313,7 +1313,7 @@
        "genre": "댄스",
        "videoId": "uVpGElT--E8",
        "chart": "전체",
-       "rank": 63
+       "rank": 60
       },
       {
        "songId": "601013499",
@@ -1324,7 +1324,7 @@
        "genre": "댄스",
        "videoId": "zhHB4dZTChw",
        "chart": "전체",
-       "rank": 57
+       "rank": 56
       },
       {
        "songId": "600354699",
@@ -1478,7 +1478,7 @@
        "genre": "랩/힙합",
        "videoId": "L8ZnXgbyUuc",
        "chart": "전체",
-       "rank": 58
+       "rank": 64
       }
      ]
     },
@@ -1499,7 +1499,7 @@
        "genre": "록/메탈",
        "videoId": "tiKFuzpX-NA",
        "chart": "전체",
-       "rank": 14
+       "rank": 12
       },
       {
        "songId": "38300904",
@@ -1729,7 +1729,7 @@
        "genre": "인디음악, 포크/블루스",
        "videoId": "35w8SrlepLc",
        "chart": "전체",
-       "rank": 7
+       "rank": 6
       },
       {
        "songId": "35553933",
@@ -2021,7 +2021,7 @@
        "genre": "댄스",
        "videoId": "9XttLI0oH0I",
        "chart": "전체",
-       "rank": 6
+       "rank": 7
       },
       {
        "songId": "603712835",
@@ -2032,7 +2032,7 @@
        "genre": "댄스",
        "videoId": "n-rmTxbsjq0",
        "chart": "전체",
-       "rank": 10
+       "rank": 11
       },
       {
        "songId": "603382333",
@@ -2054,7 +2054,7 @@
        "genre": "댄스",
        "videoId": "U6BDbXIah-Y",
        "chart": "전체",
-       "rank": 15
+       "rank": 13
       },
       {
        "songId": "602322595",
@@ -2076,7 +2076,7 @@
        "genre": "댄스",
        "videoId": "rsNhWkC4neE",
        "chart": "전체",
-       "rank": 18
+       "rank": 17
       },
       {
        "songId": "601237102",
@@ -2087,7 +2087,7 @@
        "genre": "댄스",
        "videoId": "uVpGElT--E8",
        "chart": "전체",
-       "rank": 63
+       "rank": 60
       },
       {
        "songId": "601879407",
@@ -2098,7 +2098,7 @@
        "genre": "댄스",
        "videoId": "6Ycn9qZK09I",
        "chart": "전체",
-       "rank": 21
+       "rank": 22
       },
       {
        "songId": "600243411",
@@ -2109,7 +2109,7 @@
        "genre": "댄스",
        "videoId": "HQZvZdiaY60",
        "chart": "전체",
-       "rank": 42
+       "rank": 44
       },
       {
        "songId": "601479669",
@@ -2120,7 +2120,7 @@
        "genre": "댄스",
        "videoId": "ItSKahBISg0",
        "chart": "전체",
-       "rank": 33
+       "rank": 34
       },
       {
        "songId": "601332163",
@@ -2131,7 +2131,7 @@
        "genre": "댄스",
        "videoId": "F7sGJVUrkjQ",
        "chart": "전체",
-       "rank": 36
+       "rank": 38
       },
       {
        "songId": "601013499",
@@ -2142,7 +2142,7 @@
        "genre": "댄스",
        "videoId": "zhHB4dZTChw",
        "chart": "전체",
-       "rank": 57
+       "rank": 56
       },
       {
        "songId": "37140709",
@@ -2153,7 +2153,7 @@
        "genre": "댄스",
        "videoId": "hVAc1Vf2ITU",
        "chart": "전체",
-       "rank": 64
+       "rank": 65
       },
       {
        "songId": "38426197",
@@ -2164,7 +2164,7 @@
        "genre": "댄스",
        "videoId": "B4mLKcVIERs",
        "chart": "전체",
-       "rank": 85
+       "rank": 82
       },
       {
        "songId": "39156202",
@@ -2196,7 +2196,7 @@
        "genre": "랩/힙합",
        "videoId": "4EFxXjiWDOM",
        "chart": "전체",
-       "rank": 22
+       "rank": 25
       },
       {
        "songId": "38242510",
@@ -2251,7 +2251,7 @@
        "genre": "랩/힙합",
        "videoId": "IbYTmiZw0R4",
        "chart": "전체",
-       "rank": 74
+       "rank": 71
       },
       {
        "songId": "35018129",
@@ -2295,7 +2295,7 @@
        "genre": "R&B/Soul",
        "videoId": "bSs1gepe_cY",
        "chart": "전체",
-       "rank": 28
+       "rank": 29
       },
       {
        "songId": "602584682",
@@ -2328,7 +2328,7 @@
        "genre": "발라드",
        "videoId": "H0GbvPY_Yl8",
        "chart": "전체",
-       "rank": 20
+       "rank": 19
       },
       {
        "songId": "32061975",
@@ -2339,7 +2339,7 @@
        "genre": "발라드",
        "videoId": "m3DZsBw5bnE",
        "chart": "전체",
-       "rank": 24
+       "rank": 23
       },
       {
        "songId": "37145732",
@@ -2350,7 +2350,7 @@
        "genre": "발라드",
        "videoId": "M2MXbUwq5Fs",
        "chart": "전체",
-       "rank": 71
+       "rank": 66
       },
       {
        "songId": "603052340",
@@ -2361,7 +2361,7 @@
        "genre": "R&B/Soul",
        "videoId": "RdUV9Ms5GM4",
        "chart": "전체",
-       "rank": 93
+       "rank": 85
       },
       {
        "songId": "600287375",
@@ -2372,7 +2372,7 @@
        "genre": "발라드",
        "videoId": "Qe8fa4b5xNU",
        "chart": "전체",
-       "rank": 25
+       "rank": 24
       },
       {
        "songId": "39307948",
@@ -2383,7 +2383,7 @@
        "genre": "댄스",
        "videoId": "19oT04OuBhg",
        "chart": "전체",
-       "rank": 49
+       "rank": 48
       },
       {
        "songId": "31927275",
@@ -2394,7 +2394,7 @@
        "genre": "록/메탈",
        "videoId": "M-I7eu1VsrU",
        "chart": "전체",
-       "rank": 56
+       "rank": 54
       },
       {
        "songId": "38626852",
@@ -2405,7 +2405,7 @@
        "genre": "록/메탈",
        "videoId": "Ry1RrIVyl1M",
        "chart": "전체",
-       "rank": 59
+       "rank": 57
       }
      ]
     },
@@ -2514,7 +2514,7 @@
        "genre": "록/메탈",
        "videoId": "BS7tz2rAOSA",
        "chart": "전체",
-       "rank": 73
+       "rank": 69
       },
       {
        "songId": "30444665",
@@ -2536,7 +2536,7 @@
        "genre": "랩/힙합",
        "videoId": "xEeFrLSkMm8",
        "chart": "전체",
-       "rank": 72
+       "rank": 78
       },
       {
        "songId": "5760115",
@@ -2591,7 +2591,7 @@
        "genre": "R&B/Soul",
        "videoId": "X_XAuG8d1_c",
        "chart": "전체",
-       "rank": 92
+       "rank": 87
       },
       {
        "songId": "1944399",
@@ -2657,7 +2657,7 @@
        "genre": "발라드, 국내드라마",
        "videoId": "1P3jzu6Mt6w",
        "chart": "전체",
-       "rank": 23
+       "rank": 21
       },
       {
        "songId": "32003395",
