@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T06:11:25+09:00",
+ "updatedAt": "2026-12-31T18:11:27+09:00",
  "source": "멜론 멜론차트(전체) + 장르별 일간 차트 TOP100",
  "note": "전체는 멜론차트, 장르별은 멜론 일간 장르차트(classCd) 100곡입니다.",
  "genres": [
@@ -18,7 +18,7 @@
    "code": "GN0100",
    "file": "melon-GN0100.json",
    "count": 100,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "matched": 100
   },
   {
@@ -27,7 +27,7 @@
    "code": "GN0200",
    "file": "melon-GN0200.json",
    "count": 100,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "matched": 100
   },
   {
@@ -36,7 +36,7 @@
    "code": "GN0300",
    "file": "melon-GN0300.json",
    "count": 100,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "matched": 100
   },
   {
@@ -45,7 +45,7 @@
    "code": "GN0400",
    "file": "melon-GN0400.json",
    "count": 100,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "matched": 100
   },
   {
@@ -54,7 +54,7 @@
    "code": "GN0500",
    "file": "melon-GN0500.json",
    "count": 100,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "matched": 100
   },
   {
@@ -63,7 +63,7 @@
    "code": "GN0600",
    "file": "melon-GN0600.json",
    "count": 100,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "matched": 100
   },
   {
@@ -72,7 +72,7 @@
    "code": "GN0700",
    "file": "melon-GN0700.json",
    "count": 100,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "matched": 100
   },
   {
@@ -81,7 +81,7 @@
    "code": "GN0800",
    "file": "melon-GN0800.json",
    "count": 100,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "matched": 100
   },
   {
@@ -90,7 +90,7 @@
    "code": "GN0900",
    "file": "melon-GN0900.json",
    "count": 100,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "matched": 100
   },
   {
@@ -99,7 +99,7 @@
    "code": "GN1500",
    "file": "melon-GN1500.json",
    "count": 100,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "matched": 100
   }
  ]
