@@ -1,10 +1,18 @@
-# 🎉 신영네 파티 v5.5 (마리오 파티 아니고 신영네 파티다!)
+# 🎉 신영네 파티 v5.6 (마리오 파티 아니고 신영네 파티다!)
 
 거실 TV(노트북·태블릿 OK)는 **사회자 겸 무대**, 가족 폰은 **오락실 ▲ 3색 리모컨**으로 쓰는 가족용 파티 게임입니다.
 별도 가입·설치·API 키 없이 브라우저만으로 동작하며, TV와 폰은 **WSS 중계(공개 MQTT 브로커 pub/sub)** 로 연결됩니다. 가족 전용 비공개용.
 
 - 주소: https://gitirano1204.github.io/Tools/quizshow/
 - 데모(혼자 연습): https://gitirano1204.github.io/Tools/quizshow/host.html?demo=1
+
+---
+
+## v5.6 업데이트 (2026-12-31) — 버그 3건 수정
+- **대폭발 31 연타 차단**: `player52.js` `showC31`의 `onCtl`에 1회 전송 플래그(`sent`)를 두고, 전송 즉시 `−1/−2/−3` 버튼을 `disabled` 처리 — 연타로 두 번째 `c31take`(→ `c31Reject`)가 나가지 않음.
+- **대폭발 31 유예 종료 이중 렌더 제거**: `host52.js` `tvGrace` 콜백의 `tvC31` 호출을 제거하고, `engine52.js` `graceTimer`가 보내는 `c31State(grace=false)` 단일 경로로만 렌더. `tvC31StartGrace()`·`arcade` 씬 전환 시 `st.tick` 명시 정리(`c31Result`는 엔진이 `m52Result`로 보내 기존 정리 경로를 탐).
+- **두더지 재접속 남은 시간 정렬**: `host52.js` `onSendState`의 `mole` 분기가 `sentAt`/`startAt`/`endAt`/`remainingMs`를 지금 기준으로 갱신해 재전송, `player.js` `showMoleStart`가 `remainingMs`를 우선 사용 — 재접속 폰이 유예·본게임을 처음부터 다시 돌리지 않고 TV와 같은 시점에 종료.
+- 캐시 버스팅 `?v=5.6`.
 
 ---
 

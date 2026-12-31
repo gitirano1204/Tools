@@ -744,6 +744,7 @@
     switch (type) {
       case 'arcade':
         st.lastArcade = data;
+        if (st.tick) { clearInterval(st.tick); st.tick = 0; }   // v5.6: 씬 전환 시 진행 타이머 정리
         H.beginState('arcade', 'ARCADE');
         H.showScene('arcade');
         renderArcade(data);
@@ -919,7 +920,23 @@
     if (e.phase === 'm52Result' && st.lastM52Result) { sendTo(pid, st.lastM52Result); return true; }
     if (e.phase === 'odd' && e.oddPayload) { sendTo(pid, e.oddPayload()); return true; }
     if (e.phase === 'oddResult' && st.lastOddResult) { sendTo(pid, st.lastOddResult); return true; }
-    if (e.phase === 'mole' && st.lastMole) { sendTo(pid, st.lastMole); return true; }
+    if (e.phase === 'mole' && st.lastMole) {
+      // v5.6: 재접속 폰에도 '지금 기준' 남은 시간으로 다시 내려준다 — 유예·본게임을 처음부터 재실행하지 않게
+      var mtn = now();
+      var mo = e.mole || {};
+      var mEnd = Number(mo.endAt || st.lastMole.endAt) || 0;
+      var mStart = Number(mo.startAt || st.lastMole.startAt) || 0;
+      var mLeft = Math.max(0, mEnd - mtn);
+      var mGraceLeft = Math.max(0, mStart - mtn);
+      var mRef = {};
+      for (var mk2 in st.lastMole) if (Object.prototype.hasOwnProperty.call(st.lastMole, mk2)) mRef[mk2] = st.lastMole[mk2];
+      mRef.sentAt = mtn;
+      mRef.startAt = mtn + mGraceLeft;
+      mRef.endAt = mtn + mLeft;
+      mRef.remainingMs = mLeft;
+      sendTo(pid, mRef);
+      return true;
+    }
     if (e.phase === 'c31' && e.g31) { sendTo(pid, e.c31Payload()); return true; }
     return false;
   }
@@ -957,6 +974,7 @@
   }
   function tvC31StartGrace() {
     var el = H.el;
+    if (st.tick) { clearInterval(st.tick); st.tick = 0; }   // v5.6: 유예 진입 시 이전 타이머 정리
     H.showScene('g52');
     el.g52Chip.textContent = '💣 대폭발 31';
     el.g52Cat.textContent = '💣 대폭발 31';
@@ -967,7 +985,8 @@
   function handleExtraEngineEvent(type, data) {
     switch (type) {
       case 'c31State':
-        if (data.grace) { tvC31StartGrace(); tvGrace(data.graceUntil, '💣 대폭발 31 — 1~3씩 빼고 0에 걸리면 폭발!', function () { var e = eng(); if (e && e.g31 && e.c31Payload) tvC31(e.c31Payload()); }); bc(data); return true; }
+        // v5.6: 유예 종료 뒤 tvC31 렌더는 engine52 graceTimer의 c31State(grace=false) 단일 경로로만 — tvGrace 콜백과의 이중 렌더/타이머 중첩 제거
+        if (data.grace) { tvC31StartGrace(); tvGrace(data.graceUntil, '💣 대폭발 31 — 1~3씩 빼고 0에 걸리면 폭발!', function () { }); bc(data); return true; }
         tvC31(data); bc(data); return true;
       default: return false;
     }

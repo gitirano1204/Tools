@@ -385,10 +385,15 @@
       '<div class="c31p-wrap' + (myTurn ? ' myturn' : ' waiting') + '"><div class="c31p-num">' + d.n + '</div>' +
       '<div class="c31p-turn">' + (myTurn ? '🔥 <b>내 차례!</b> 1~3을 빼세요!' : '<b>' + esc(d.turnNick) + '</b>님 차례… 기다리는 중') + '</div>' +
       '<div class="c31p-moves">' + moves + '</div>' + pad + '</div>');
+    var sent = false;   // v5.6: 연타로 두 번째 c31take(→ c31Reject)가 나가지 않게 1회만 전송
     cur = {
       onCtl: function (idx) {
-        if (!myTurn) return;
+        if (!myTurn || sent) return;
+        sent = true;
         send({ t: 'c31take', take: idx + 1 });
+        // v5.6: 버튼을 즉시 비활성해 연타를 막는다
+        var btns = document.querySelectorAll('#m52Stage .ctl-btn');
+        for (var bi = 0; bi < btns.length; bi++) { btns[bi].disabled = true; btns[bi].setAttribute('aria-disabled', 'true'); }
       }
     };
     // v5.5: 호스트가 내려준 남은 시간(remainingMs) 기준 — 기기 시계 오차 제거 + 3초 이하 빨간 강조

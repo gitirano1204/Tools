@@ -1966,10 +1966,22 @@
     showScreen('mole');
     stopMoleLocal();
     moleScoreVals = p.scores || QS.MOLE_SCORES || { normal: 10, golden: 20, bomb: -10 };
-    // v5.3: 폰 로컬 기준 유예(배너 + 3-2-1) — 기기 시계 오차와 무관하게 항상 카운트다운이 돈다
-    var graceEnd = Date.now() + (p.bannerMs || 0) + (p.graceMs == null ? QS.M52_GRACE_MS : p.graceMs);
+    var recv = Date.now();
     var ms = p.ms || QS.MOLE_MS;
-    moleEndAt = graceEnd + ms;
+    var graceEnd, moleEndLocal;
+    var mRem = Number(p.remainingMs);
+    if (p.remainingMs != null && isFinite(mRem)) {
+      // v5.6: 재접속 폰은 호스트가 내려준 남은 시간 기준 — TV와 같은 시점에 끝난다
+      mRem = Math.max(0, mRem);
+      moleEndLocal = recv + mRem;
+      graceEnd = moleEndLocal - ms;
+      if (graceEnd < recv) graceEnd = recv;
+    } else {
+      // v5.3: 폰 로컬 기준 유예(배너 + 3-2-1) — 기기 시계 오차와 무관하게 항상 카운트다운이 돈다
+      graceEnd = recv + (p.bannerMs || 0) + (p.graceMs == null ? QS.M52_GRACE_MS : p.graceMs);
+      moleEndLocal = graceEnd + ms;
+    }
+    moleEndAt = moleEndLocal;
     var token = ++moleRunToken;
     buildMoleGrid();
     if (el.moleBoard) el.moleBoard.classList.add('hidden');
