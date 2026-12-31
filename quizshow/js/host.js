@@ -1207,7 +1207,11 @@
     if (engine.phase === 'traffic' && lastTrafficData) {
       var td = {};
       for (var tk in lastTrafficData) if (Object.prototype.hasOwnProperty.call(lastTrafficData, tk)) td[tk] = lastTrafficData[tk];
-      td.delayMs = Math.max(0, lastTrafficData._greenAt - Date.now());
+      var tNow = Date.now();
+      td.delayMs = Math.max(0, lastTrafficData._greenAt - tNow);
+      // v5.5: 재접속 폰이 남은 유예만 카운트하도록 sentAt/startAt을 지금 기준으로 갱신
+      td.sentAt = tNow;
+      td.startAt = tNow + Math.max(0, (Number(lastTrafficData.startAt) || 0) - tNow);
       delete td._greenAt;
       sendTo(pid, td);
       return;
@@ -1217,7 +1221,14 @@
       return;
     }
     if (engine.phase === 'simon' && lastSimonStartData) {
-      sendTo(pid, lastSimonStartData);
+      var snNow = Date.now();
+      var snd = {};
+      for (var sk0 in lastSimonStartData) if (Object.prototype.hasOwnProperty.call(lastSimonStartData, sk0)) snd[sk0] = lastSimonStartData[sk0];
+      // v5.5: 재접속 폰이 남은 유예만 카운트하도록 sentAt/startAt을 지금 기준으로 갱신
+      snd.sentAt = snNow;
+      snd.startAt = snNow + Math.max(0, (Number(lastSimonStartData.startAt) || 0) - snNow);
+      snd.graceUntil = snd.startAt;
+      sendTo(pid, snd);
       if (lastSimonLevelData) sendTo(pid, lastSimonLevelData);
       return;
     }

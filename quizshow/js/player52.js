@@ -34,7 +34,8 @@
     PH().showScreen('m52');
     if (chip != null) $('#m52Chip').textContent = chip;
     var s = stage(); s.innerHTML = html;
-    $('#m52Timer').textContent = '';
+    var tm = $('#m52Timer');
+    if (tm) { tm.textContent = ''; tm.classList.remove('urgent'); }
   }
   function setTimerTxt(t) { var e = $('#m52Timer'); if (e) e.textContent = t; }
 
@@ -117,16 +118,34 @@
     return h;
   }
   // 폰 로컬 기준 시작/종료 시각 — 기기 시계 오차와 네트워크 지연에 영향받지 않는다
+  // v5.5: 호스트가 내려준 remainingMs(남은 시간)를 우선 사용 — 기기 시계가 달라도 TV와 같은 시점에 끝난다
   function timing(p) {
     var recv = now();
     var sent = Number(p.sentAt) || 0;
     var lead = (p.bannerMs || 0) + (p.graceMs == null ? QS.M52_GRACE_MS : p.graceMs);
+    var dur = Number(p.durMs) || 0;
+    var rem = Number(p.remainingMs);
+    if (p.remainingMs != null && isFinite(rem) && dur > 0) {
+      rem = Math.max(0, rem);
+      var elapsed = dur - rem;          // 아직 유예·배너 중이면 음수
+      return { startAt: recv - elapsed, endAt: recv + rem };
+    }
     var localStart = (sent && p.startAt) ? (recv + (p.startAt - sent)) : (recv + lead);
     if (localStart < recv - 400) localStart = recv;   // 이미 시작된 뒤 받은 경우(재접속) 즉시 시작
-    return { startAt: localStart, endAt: localStart + (p.durMs || 0) };
+    return { startAt: localStart, endAt: localStart + dur };
   }
+  // v5.5: 유예 시작 시각 — sentAt/startAt(호스트 기준 쌍)이 있으면 남은 유예만 반영하고, 없으면 배너+유예를 그대로
   function localStartFrom(msg) {
     var recv = now();
+    var sent = Number(msg.sentAt) || 0;
+    if (sent) {
+      var stAt = Number(msg.startAt) || Number(msg.graceUntil) || 0;
+      if (stAt) {
+        var ls = recv + (stAt - sent);
+        if (ls < recv - 400) ls = recv;   // 이미 유예가 끝난 뒤(재접속) 즉시 시작
+        return ls;
+      }
+    }
     var lead = (msg.bannerMs || 0) + (msg.graceMs == null ? QS.M52_GRACE_MS : msg.graceMs);
     return recv + lead;
   }
@@ -359,21 +378,28 @@
       var p = null; (d.order || []).forEach(function (x) { if (x.pid === m.pid) p = x; });
       return '<span class="c31-mv">' + esc(p ? p.nick : '?') + ' −' + m.take + '</span>';
     }).join('');
+    // v5.5: −1/−2/−3 버튼은 차례가 아니어도 자리를 고정하고 비활성으로만 표시
+    var pad = QS.ctlPadHtml({ 0: '−1', 1: '−2', 2: '−3' });
+    if (!myTurn) pad = pad.replace(/<button /g, '<button disabled aria-disabled="true" ');
     showM52((d.ctxRound ? ('🎁 R' + d.ctxRound + ' 보너스 미니게임') : '🎮 미니게임') + ' · 💣 대폭발 31',
-      '<div class="c31p-wrap' + (myTurn ? ' myturn' : '') + '"><div class="c31p-num">' + d.n + '</div>' +
+      '<div class="c31p-wrap' + (myTurn ? ' myturn' : ' waiting') + '"><div class="c31p-num">' + d.n + '</div>' +
       '<div class="c31p-turn">' + (myTurn ? '🔥 <b>내 차례!</b> 1~3을 빼세요!' : '<b>' + esc(d.turnNick) + '</b>님 차례… 기다리는 중') + '</div>' +
-      '<div class="c31p-moves">' + moves + '</div>' +
-      (myTurn ? QS.ctlPadHtml({ 0: '−1', 1: '−2', 2: '−3' }) : '<div class="c31p-wait"><img src="assets/v52/bomb.png" alt=""></div>') + '</div>');
+      '<div class="c31p-moves">' + moves + '</div>' + pad + '</div>');
     cur = {
       onCtl: function (idx) {
         if (!myTurn) return;
         send({ t: 'c31take', take: idx + 1 });
       }
     };
-    if (d.deadline) {
+    // v5.5: 호스트가 내려준 남은 시간(remainingMs) 기준 — 기기 시계 오차 제거 + 3초 이하 빨간 강조
+    var recv = now();
+    var turnEnd = (d.remainingMs != null) ? (recv + Math.max(0, Number(d.remainingMs) || 0)) : (Number(d.deadline) || 0);
+    if (turnEnd) {
       addInt(function () {
-        var rem = Math.max(0, d.deadline - now());
+        var rem = Math.max(0, turnEnd - now());
         setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
+        var tEl = $('#m52Timer');
+        if (tEl) tEl.classList.toggle('urgent', rem > 0 && rem <= 3000);
       }, 150);
     }
   }
@@ -757,10 +783,19 @@
     for (var bi = 0; bi < ids.length; bi++) boards.push(QS.hiddenBoard(ids[bi]));
     if (!boards.length) boards.push(QS.hiddenBoard('board1'));
     var recv = now();
-    var localStart = (p.sentAt && p.startAt) ? (recv + (p.startAt - p.sentAt)) : (recv + (p.bannerMs || 0) + (p.graceMs == null ? QS.M52_GRACE_MS : p.graceMs));
-    if (localStart < recv - 400) localStart = recv;
     var ms = p.ms || QS.HID_MS;
-    var localEnd = localStart + ms;
+    var localStart, localEnd;
+    var prem = Number(p.remainingMs);
+    if (p.remainingMs != null && isFinite(prem)) {
+      // v5.5: 남은 시간 기준 — 재접속 후에도 TV와 같은 시점에 끝난다
+      prem = Math.max(0, prem);
+      localEnd = recv + prem;
+      localStart = recv + prem - ms;   // 아직 배너·유예 중이면 미래 시각
+    } else {
+      localStart = (p.sentAt && p.startAt) ? (recv + (p.startAt - p.sentAt)) : (recv + (p.bannerMs || 0) + (p.graceMs == null ? QS.M52_GRACE_MS : p.graceMs));
+      if (localStart < recv - 400) localStart = recv;
+      localEnd = localStart + ms;
+    }
     var s = { bi: 0, found: [], score: 0, combo: 0, best: 0, wrongs: 0, totalFound: 0, boardsDone: 0, done: false, lock: 0 };
     function boardNow() { return boards[s.bi % boards.length]; }
     function markerHtml(it, isNew) {
@@ -859,7 +894,7 @@
         setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
         if (rem <= 0) finish(false);
       }, 100);
-      addTimer(function () { if (!s.done) finish(false); }, ms + 2500);
+      addTimer(function () { if (!s.done) finish(false); }, Math.max(0, localEnd - now()) + 2500);
     }
     PH().showScreen('m52');
     graceOverlay(localStart, '숨은 그림 찾기 60초!', playFrom);
@@ -877,7 +912,7 @@
     (d.results || []).forEach(function (x) { if (x.pid === me().pid) mine = x; });
     var rows = (d.results || []).map(function (x) {
       var medal = x.rank === 1 ? '🥇' : x.rank === 2 ? '🥈' : x.rank === 3 ? '🥉' : (x.rank + '등');
-      return '<div class="mpr-row' + (x.pid === me().pid ? ' me' : '') + (x.bonus > 0 ? ' on' : '') + '">' +
+      return '<div class="mpr-row' + (x.pid === me().pid ? ' me' : '') + (x.bonus > 0 ? ' on' : '') + (x.connected === false ? ' off' : '') + '">' +
         '<span class="mpr-rank">' + medal + '</span><span class="mpr-av">' + QS.avatarHtml(x.avatar) + '</span>' +
         '<span class="mpr-nick">' + esc(x.nick) + '</span><span class="mpr-score">' + esc(x.detail || (x.score + '점')) + '</span>' +
         '<b class="mpr-bonus">' + (x.bonus > 0 ? ('+' + QS.fmt(x.bonus)) : '+0') + '</b></div>';
@@ -993,6 +1028,18 @@
       case 'arcade': showArcade(msg); return true;
       case 'c31State': showC31(msg); return true;
       case 'c31Reject': toast(msg.reason || '지금은 누를 수 없어요.'); return true;
+      case 'm52Ack': {
+        // v5.5: 제출이 거절된 이유를 폰에 보여준다 (host52 onGuest m52sub 응답 짝)
+        if (msg.ok === false) {
+          var rsn = msg.reason || 'late';
+          var atxt = rsn === 'dup' ? '이미 제출했어요!'
+            : (rsn === 'late' || rsn === 'stale') ? '제출이 조금 늦었어요 — 실시간 점수로 결과에 반영돼요!'
+            : rsn === 'noplayer' ? '연결이 끊겨 제출을 받지 못했어요. 다시 입장해 주세요.'
+            : '제출을 받지 못했어요.';
+          toast('⚠️ ' + atxt, 2400);
+        }
+        return true;
+      }
       default: return false;
     }
   }

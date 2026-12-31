@@ -266,8 +266,10 @@
   // ================= 3) 숨은 그림 찾기 60초 시간제 (v5.4: 배경 3장 · 그림마다 숨은 물건 5개) =================
   QE.oddPayload = function () {
     var mm = this.miniMeta();
+    var tn = Date.now();
     return {
-      t: 'oddStart', ms: this.odd.ms, graceMs: this.odd.graceMs, bannerMs: this.odd.bannerMs || 0, startAt: this.odd.startAt, endAt: this.odd.endAt, sentAt: this.odd.sentAt || Date.now(),
+      t: 'oddStart', ms: this.odd.ms, graceMs: this.odd.graceMs, bannerMs: this.odd.bannerMs || 0, startAt: this.odd.startAt, endAt: this.odd.endAt,
+      sentAt: tn, remainingMs: Math.max(0, this.odd.endAt - tn),   // v5.5: 재접속 폰도 남은 시간만 받아 로컬 시계로 정렬
       boards: this.odd.boards.slice(), foundPer: QS.HID_FOUND_PER, bonusTable: QS.ODD_BONUS.slice(),
       round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList(),
       rules: { boards: this.odd.boards.length, foundPer: QS.HID_FOUND_PER }
@@ -472,10 +474,12 @@
 
   QE.g52Payload = function () {
     var g = this.g52, mm = this.miniMeta();
+    var tn = Date.now();
     return {
       t: 'm52Start', gid: g.id, icon: (QS.M52[g.id] || {}).icon || '', name: (QS.M52[g.id] || {}).name || g.id,
       sub: (QS.M52[g.id] || {}).sub || '', seed: g.seed, data: g.data,
-      graceMs: g.graceMs, bannerMs: g.bannerMs || 0, startAt: g.startAt, endAt: g.endAt, durMs: g.durMs, sentAt: g.sentAt || Date.now(),
+      graceMs: g.graceMs, bannerMs: g.bannerMs || 0, startAt: g.startAt, endAt: g.endAt, durMs: g.durMs,
+      sentAt: tn, remainingMs: Math.max(0, g.endAt - tn),   // v5.5: 기기 시계 오차 제거 — 남은 시간만 내려 로컬 기준으로 정렬
       bonusTable: QS.MINI_BONUS.slice(), round: mm.round, test: mm.test, nextRound: mm.nextRound,
       arcade: !!g.arcade, players: this.playerList()
     };
@@ -567,9 +571,10 @@
     var live = this.g52Live || {};
     this.players.forEach(function (p) {
       var s = g.subs[p.pid] || live[p.pid];
+      var off = (p.connected === false);   // v5.5: 접속이 끊긴 플레이어는 '연결 끊김'으로 구분 표시
       entries.push({
         pid: p.pid, nick: p.nick, avatar: p.avatar, score: s ? s.score : 0, tie: s ? s.tie : 1e9,
-        submitted: !!s, detail: s && s.detail ? s.detail : '미제출'
+        connected: !off, submitted: !!s, detail: s && s.detail ? s.detail : (off ? '연결 끊김' : '미제출')
       });
     });
     this.phase = 'm52Result';
@@ -620,18 +625,31 @@
     }
     var turnPid = g.grace ? null : g.order[g.turn % Math.max(1, g.order.length)];
     var turnP = turnPid ? this.players.get(turnPid) : null;
+    var tn = Date.now();
     return {
       t: 'c31State', n: g.n, order: players, turnPid: turnPid,
-      turnNick: turnP ? turnP.nick : '', turnNo: g.turn, deadline: g.deadline, grace: g.grace,
+      turnNick: turnP ? turnP.nick : '', turnNo: g.turn, deadline: g.deadline,
+      turnMs: g.grace ? 0 : (g.turnMs || 7000), remainingMs: g.grace ? 0 : Math.max(0, g.deadline - tn),
+      sentAt: tn, startAt: g.grace ? g.graceUntil : tn,   // v5.5: 상대 남은 시간 기준 — 기기 시계 오차 제거
+      grace: g.grace,
       graceUntil: g.graceUntil, graceMs: QS.M52_GRACE_MS, bannerMs: 0, moves: g.moves.slice(-10), exploded: g.exploded,
       round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
     };
+  };
+  // v5.5: 대폭발 31 가변 턴 타이머 — 초반 5초, 폭탄이 가까워질수록(n<=10) 7~8초로 여유를 준다
+  QE.c31TurnMs = function (n) {
+    if (n <= 3) return 8000;
+    if (n <= 6) return 7500;
+    if (n <= 10) return 7000;
+    return 5000;
   };
   QE.c31EmitState = function () {
     var g = this.g31;
     if (!g || g.done) return;
     if (!g.grace) {
-      g.deadline = Date.now() + 7000;
+      var turnMs = this.c31TurnMs(g.n);
+      g.turnMs = turnMs;
+      g.deadline = Date.now() + turnMs;
       var self = this;
       if (g.timer) clearTimeout(g.timer);
       var turnNo = g.turn;
@@ -639,7 +657,7 @@
         if (self.phase !== 'c31' || !self.g31 || self.g31.done || self.g31.grace || self.g31.turn !== turnNo) return;
         var pid = self.g31.order[self.g31.turn % self.g31.order.length];
         self.c31Take(pid, 1, true);
-      }, 7000);
+      }, turnMs);
     }
     this.emit('c31State', this.c31Payload());
   };
@@ -974,6 +992,7 @@
     var mm = this.miniMeta();
     this.emit('trafficStart', {
       t: 'trafficStart', delayMs: delay, graceMs: grace, bannerMs: banner, waitMs: QS.TRAFFIC_WAIT_MS, minMs: QS.TRAFFIC_MIN_MS, maxMs: QS.TRAFFIC_MAX_MS,
+      sentAt: now, startAt: now + banner + grace,   // v5.5: 폰 로컬 시계 기준 정렬용
       round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
     });
     this.traffic.timers.push(setTimeout(function () {
@@ -994,7 +1013,8 @@
     };
     var self = this;
     var mm = this.miniMeta();
-    this.emit('simonStart', { t: 'simonStart', graceMs: QS.M52_GRACE_MS, bannerMs: QS.M52_BANNER_MS, graceUntil: Date.now() + QS.M52_BANNER_MS + QS.M52_GRACE_MS, round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList() });
+    var snNow = Date.now();
+    this.emit('simonStart', { t: 'simonStart', graceMs: QS.M52_GRACE_MS, bannerMs: QS.M52_BANNER_MS, sentAt: snNow, startAt: snNow + QS.M52_BANNER_MS + QS.M52_GRACE_MS, graceUntil: snNow + QS.M52_BANNER_MS + QS.M52_GRACE_MS, round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList() });
     this.simon.showTimer = setTimeout(function () {
       if (self.simon) self.simon.showTimer = 0;
       if (self.phase === 'simon' && self.simon && !self.simon.done) {

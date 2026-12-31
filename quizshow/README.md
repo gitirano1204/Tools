@@ -1,10 +1,31 @@
-# 🎉 신영네 파티 v5.4 (마리오 파티 아니고 신영네 파티다!)
+# 🎉 신영네 파티 v5.5 (마리오 파티 아니고 신영네 파티다!)
 
 거실 TV(노트북·태블릿 OK)는 **사회자 겸 무대**, 가족 폰은 **오락실 ▲ 3색 리모컨**으로 쓰는 가족용 파티 게임입니다.
 별도 가입·설치·API 키 없이 브라우저만으로 동작하며, TV와 폰은 **WSS 중계(공개 MQTT 브로커 pub/sub)** 로 연결됩니다. 가족 전용 비공개용.
 
 - 주소: https://gitirano1204.github.io/Tools/quizshow/
 - 데모(혼자 연습): https://gitirano1204.github.io/Tools/quizshow/host.html?demo=1
+
+---
+
+## v5.5 업데이트 (2026-12-31) — 타이머·재접속 정렬 · 마무리 정리 · UX/템포
+
+### 1. 타이머·재접속 기준 시각 통일
+- **`m52Start`·`c31State`·`oddStart`에 `remainingMs`(남은 시간) 추가** — 폰은 호스트의 절대 `deadline`/`Date.now()` 대신 받은 순간부터 남은 시간만 로컬로 세어 **기기 시계 오차(±분·시간 단위)** 를 제거. `player52.js` `timing()`·`showOdd52Start()`·`showC31()` 모두 `remainingMs` 우선(없으면 기존 `sentAt/startAt` 폴백).
+- **`host52.js` `onSendState(pid)` 재접속 재전송 시 `sentAt`/`startAt`/`remainingMs`를 지금 기준으로 갱신** — 끊겼다 돌아온 폰이 3-2-1 유예를 처음부터 다시 replay하지 않고 남은 유예·남은 게임 시간으로 이어서 진행.
+- **`player52.js` `localStartFrom()`이 `sentAt`/`startAt`(또는 `graceUntil`)을 반영** — `trafficStart`·`simonStart`·`c31State(grace)` 유예가 호스트가 알려준 남은 유예만큼만 돈다. `engine52.js` `trafficStart`/`simonStart` 페이로드에 `sentAt`/`startAt` 추가, `host.js` 재전송 시 이 값 갱신.
+
+### 2. `m52Ack` 수신 + 타이머 정리 + 이탈자 분리
+- **`m52Ack` 토스트**: 제출이 거절(`late`/`stale`/`dup`/`noplayer`)되면 폰에 이유를 보여줌(`⚠️ 제출이 조금 늦었어요 — 실시간 점수로 결과에 반영돼요!` 등).
+- **타이머 정리**: TV `m52Result` 진입 시 `clearInterval(st.tick)`, `Host52.reset()`에 `clearTimeout(st.graceTimer)` 추가.
+- **`finishG52()` 이탈자 구분**: 접속이 끊긴 플레이어(`connected === false`)는 결과표에서 **`연결 끊김`**(흐리게 `off`)으로 표시하고, 진행 중 미제출자는 `미제출`로 구분.
+
+### 3. UX·템포
+- **랜딩 화면**: 배너 아래 6~7줄 설명을 핵심 2줄로 축소 → 모바일 360×800·데스크톱 1280×720 모두 2줄, TV/폰 버튼이 바로 보임.
+- **대폭발 31 버튼 고정**: 차례가 아니어도 `−1/−2/−3` 버튼 자리를 그대로 두고 비활성(흐리게) 표시 — 폭탄 이미지로 영역을 바꾸지 않음.
+- **대폭발 31 가변 턴 타이머**: 초반 `n > 10` **5초**, `n ≤ 10` **7초**, `n ≤ 6` **7.5초**, `n ≤ 3` **8초** (`c31TurnMs`) + **3초 이하 빨간 긴박 강조**(TV 타이머 pill·폰 타이머 펄스).
+- **TV 대기 화면 QR 아래 1줄 안내**: `와이파이 켜고 찍어 주세요!`
+- 캐시 버스팅 `?v=5.5`, 새 스타일 `css/v55.css`.
 
 ---
 

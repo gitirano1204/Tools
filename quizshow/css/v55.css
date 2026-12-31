@@ -1,0 +1,32 @@
+/* 신영네 파티 v5.5 — 타이머·재접속 정렬 · 대폭발 31 긴박 강조 · 이탈자 표시 · 랜딩 2줄 요약 */
+
+/* 1. 랜딩: 배너 아래 설명을 핵심 2줄로 줄여 TV/폰 버튼이 바로 보이게 */
+.landing52 .l52-sub { padding: 10px 14px 0; line-height: 1.55; }
+@media (max-width: 420px) {
+  .landing52 .l52-sub { font-size: 12.5px; padding: 9px 12px 0; }
+}
+
+/* 2. 대폭발 31 — 3초 이하 빨간 긴박 강조 (TV) */
+.c31-timer { display: inline-block; font-variant-numeric: tabular-nums; }
+@keyframes c31Urgent {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(255, 59, 48, 0); background: #e11d48; }
+  50% { transform: scale(1.14); box-shadow: 0 0 1.4vw rgba(255, 59, 48, .9); background: #ff3b30; }
+}
+.c31-timer.urgent { background: #ff3b30 !important; animation: c31Urgent .5s infinite; }
+
+/* 3. 대폭발 31 — 폰 타이머 3초 이하 빨간 강조 */
+@keyframes m52Urgent { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+#m52Timer.urgent { color: #ff4d4d !important; animation: m52Urgent .5s infinite; text-shadow: 0 0 10px rgba(255, 59, 48, .8); }
+
+/* 4. 대폭발 31 — −1/−2/−3 버튼은 차례가 아니어도 자리 고정(비활성 표시만) */
+.c31p-wrap { flex: 1; }
+.c31p-wrap .ctl-pad { margin-top: auto; }
+.c31p-wrap.waiting .ctl-btn { filter: grayscale(.75) brightness(.62); opacity: .5; cursor: default; }
+.c31p-wrap.waiting .ctl-btn .ctl-img { opacity: .6; }
+
+/* 5. 접속이 끊긴 플레이어를 결과에서 구분 표시 */
+.g52-res-row.off, .mpr-row.off { opacity: .5; }
+.g52-res-row.off .g52r-det, .mpr-row.off .mpr-score { color: #b45309; font-weight: 900; }
+
+/* 6. TV 대기 화면 QR 아래 1줄 안내 */
+.qr-wifi { margin: 0; font-size: clamp(11px, .95vw, 19px); font-weight: 900; color: #1d4ed8; white-space: nowrap; }

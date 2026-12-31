@@ -636,7 +636,7 @@
     if (el.g52Timer) el.g52Timer.textContent = '';
     var rows = (d.results || []).map(function (r) {
       var medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : (r.rank + '등');
-      return '<div class="g52-res-row r' + r.rank + (r.bonus > 0 ? ' on' : '') + '">' +
+      return '<div class="g52-res-row r' + r.rank + (r.bonus > 0 ? ' on' : '') + (r.connected === false ? ' off' : '') + '">' +
         '<span class="g52r-rank">' + medal + '</span><span class="g52r-av">' + QS.avatarHtml(r.avatar) + '</span>' +
         '<span class="g52r-nick">' + esc(r.nick) + '</span><span class="g52r-det">' + esc(r.detail || '') + '</span>' +
         '<b class="g52r-bonus">' + (r.bonus > 0 ? ('+' + QS.fmt(r.bonus)) : '+0') + '</b>' +
@@ -788,6 +788,8 @@
         return true;
       case 'm52Result':
         st.lastM52Result = data;
+        if (st.tick) clearInterval(st.tick);   // v5.5: 결과 화면 전환 시 진행 타이머 정리
+        st.tick = 0;
         H.beginState('m52Result', 'M52RES-' + data.gid);
         renderM52Result(data);
         bc(data);
@@ -899,7 +901,21 @@
     var e = eng();
     if (!e) return false;
     if (e.phase === 'arcade' && st.lastArcade) { sendTo(pid, e.arcadePayload(null)); return true; }
-    if (e.phase === 'm52' && st.lastM52) { sendTo(pid, st.lastM52); return true; }
+    if (e.phase === 'm52' && st.lastM52) {
+      // v5.5: 재접속 폰에도 '지금 기준' 남은 시간으로 다시 내려준다 — 3-2-1 유예를 처음부터 재실행하지 않게
+      var tn = now();
+      var g52 = e.g52 || {};
+      var endAt = Number(g52.endAt || st.g52 && st.g52.endAt || st.lastM52.endAt) || 0;
+      var startAt = Number(g52.startAt || st.lastM52.startAt) || 0;
+      var graceLeft = Math.max(0, startAt - tn);
+      var refreshed = {};
+      for (var mk in st.lastM52) if (Object.prototype.hasOwnProperty.call(st.lastM52, mk)) refreshed[mk] = st.lastM52[mk];
+      refreshed.sentAt = tn;
+      refreshed.startAt = tn + graceLeft;
+      refreshed.remainingMs = Math.max(0, endAt - tn);
+      sendTo(pid, refreshed);
+      return true;
+    }
     if (e.phase === 'm52Result' && st.lastM52Result) { sendTo(pid, st.lastM52Result); return true; }
     if (e.phase === 'odd' && e.oddPayload) { sendTo(pid, e.oddPayload()); return true; }
     if (e.phase === 'oddResult' && st.lastOddResult) { sendTo(pid, st.lastOddResult); return true; }
@@ -929,7 +945,14 @@
     if (st.tick) clearInterval(st.tick);
     st.tick = setInterval(function () {
       var rem = Math.max(0, d.deadline - now());
-      var t = $('#c31Timer'); if (t) t.textContent = Math.ceil(rem / 1000) + '초';
+      var t = $('#c31Timer');
+      if (t) {
+        var txt = Math.ceil(rem / 1000) + '초';
+        if (t.textContent !== txt) t.textContent = txt;
+        // v5.5: 3초 이하 빨간 긴박 강조
+        var urgent = rem > 0 && rem <= 3000;
+        if (t.classList.contains('urgent') !== urgent) t.classList.toggle('urgent', urgent);
+      }
     }, 150);
   }
   function tvC31StartGrace() {
@@ -973,6 +996,7 @@
     st.mRoulTick = [];
     clearInterval(st.tick); st.tick = 0;
     clearInterval(st.graceTick); st.graceTick = 0;
+    clearTimeout(st.graceTimer); st.graceTimer = 0;
     if (H && H.el && H.el.tvGrace) H.el.tvGrace.classList.add('hidden');
   }
 

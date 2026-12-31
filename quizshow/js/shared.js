@@ -3,7 +3,7 @@
   'use strict';
   var QS = {};
 
-  QS.VERSION = 'v5.4';
+  QS.VERSION = 'v5.5';
   QS.TITLE = '신영네 파티';
   QS.KEYART = 'assets/v52/keyart_banner.jpg';
   QS.STAGE_BG = 'assets/v52/stage_bg.jpg';
