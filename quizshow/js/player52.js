@@ -639,15 +639,22 @@
   };
 
   // 10) ⚖️ 초고속 대소 비교 — 두 수식 중 더 큰 쪽(왼쪽 data-ctl=0 · 오른쪽 data-ctl=1)
+  //  v5.8: 오답이면 −10점(0 아래로는 안 내려감) · 콤보 초기화 · 빨간 흔들림 · 300ms 잠금(막누르기 방지)
   G.compare = function (p) {
     var d = p.data, tm = timing(p);
-    var s = { idx: 0, score: 0, ok: 0, combo: 0, best: 0, done: false };
+    var PEN = QS.COMPARE_PENALTY || 10, LOCK = QS.COMPARE_LOCK_MS || 300;
+    var s = { idx: 0, score: 0, ok: 0, wrongs: 0, combo: 0, best: 0, done: false, lockUntil: 0, penT: 0 };
     waitScreen('⚖️', '수식을 준비하는 중…', '두 수식 중 더 큰 쪽을 빠르게 누르세요!');
+    function detailTxt() { return s.ok + '정답 · 실수 ' + s.wrongs + ' · 최고 ' + s.best + '콤보'; }
     cur = {
       onCtl: function (idx) {
         if (s.done || idx > 1) return;
+        var tn = now();
+        if (tn < s.lockUntil) return;          // v5.8: 오답 잠금 중에는 입력 무시
         var it = d.items[s.idx % d.items.length];
         var fb = $('#cmpFb');
+        var L = $('#cmpL'), R = $('#cmpR'), box = $('#cmpItems');
+        var isWrong = false;
         if (idx === it.a) {
           s.ok++; s.combo++; if (s.combo > s.best) s.best = s.combo;
           var gain = 10 + Math.min(10, (s.combo - 1) * 2);
@@ -656,27 +663,39 @@
           if (fb) { fb.textContent = '+' + gain + (s.combo >= 2 ? (' 🔥' + s.combo) : ''); fb.className = 'dc-fb show good'; }
           if (s.combo >= 3 && s.combo % 3 === 0) sfx('comboFanfare', { n: s.combo });
         } else {
-          s.combo = 0;
-          sfx('cmpBad'); QS.vib(20);
-          if (fb) { fb.textContent = '땡!'; fb.className = 'dc-fb show bad'; }
+          isWrong = true;
+          s.wrongs++; s.combo = 0;
+          var pen = Math.min(s.score, PEN);
+          s.score -= pen;
+          s.lockUntil = tn + LOCK;
+          sfx('cmpBad'); QS.vib([30, 30]);
+          if (fb) { fb.textContent = pen > 0 ? ('땡! −' + pen) : '땡!'; fb.className = 'dc-fb show bad'; }
+          var missBtn = (idx === 0 ? L : R);
+          if (missBtn) missBtn.classList.add('cmp-miss');
+          if (box) { box.classList.remove('cmp-pen'); void box.offsetWidth; box.classList.add('cmp-pen'); }
+          clearTimeout(s.penT);
+          s.penT = setTimeout(function () {
+            if (missBtn) missBtn.classList.remove('cmp-miss');
+            if (box) box.classList.remove('cmp-pen');
+          }, LOCK);
         }
         s.idx++;
         var nx = d.items[s.idx % d.items.length];
-        var L = $('#cmpL'), R = $('#cmpR');
         if (L) L.textContent = nx.l;
         if (R) R.textContent = nx.r;
         var sc = $('#cmpScore'); if (sc) sc.textContent = s.score;
         var cb = $('#cmpCombo'); if (cb) cb.textContent = s.combo >= 2 ? ('🔥 ' + s.combo + '콤보') : '';
-        sendProg('compare', s.score, -s.ok, s.ok + '정답 · 최고 ' + s.best + '콤보');
+        // v5.8: 오답 감점은 TV 점수판에 즉시 반영(스로틀 무시) — 막누르면 TV 점수가 바로 깎여 보인다
+        sendProg('compare', s.score, -s.ok, detailTxt(), isWrong);
       }
     };
     function playFrom() {
       var first = d.items[0];
       setChip(m52ChipText(p, '⚖️ 초고속 대소 비교'));
       showM52(null, '<div class="ctl-wrap cmp-wrap"><div class="ctl-head"><b class="ctl-score" id="cmpScore">0</b><span id="cmpCombo"></span></div>' +
-        tvHint('두 수식 중 <b>더 큰 쪽</b>을 누르세요! 맞히면 콤보 보너스!') +
+        tvHint('두 수식 중 <b>더 큰 쪽</b>을 누르세요! 맞히면 콤보 보너스 · 틀리면 <b>−' + PEN + '점</b>!') +
         '<div class="dc-fb" id="cmpFb"></div>' +
-        '<div class="cmp-items"><button type="button" class="cmp-side cmp-l" data-ctl="0" id="cmpL">' + esc(first.l) + '</button>' +
+        '<div class="cmp-items" id="cmpItems"><button type="button" class="cmp-side cmp-l" data-ctl="0" id="cmpL">' + esc(first.l) + '</button>' +
         '<span class="cmp-vs">VS</span>' +
         '<button type="button" class="cmp-side cmp-r" data-ctl="1" id="cmpR">' + esc(first.r) + '</button></div></div>');
       addInt(function () {
@@ -685,7 +704,7 @@
         setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
         if (rem <= 0) {
           s.done = true; clearGame();
-          var det = s.ok + '정답 · 최고 ' + s.best + '콤보';
+          var det = detailTxt();
           submitScore('compare', s.score, -s.ok, det);
           sendProg('compare', s.score, -s.ok, det, true);
           waitScreen('⚖️', '제출 완료! 결과를 기다려요…', '점수 <b>' + s.score + '</b>');
@@ -963,52 +982,6 @@
     graceOverlay(tm.startAt, '가짜 영수증 잡아라!', playFrom);
   };
 
-  // 14) 💣 폭탄 단어 토스 (턴제 · 랜덤 타이머) — 주제에 맞는 단어를 입으로 외치고 '패스!' 버튼으로 넘기기
-  function showBtState(d) {
-    clearGame();
-    var chipBase = (d.round ? ('🎁 R' + d.round + ' 보너스 미니게임') : (d.arcade ? '🎮 천국' : '🎮 미니게임'));
-    if (d.grace) {
-      showM52(chipBase + ' · 💣 폭탄 단어 토스',
-        '<div class="g52-wait"><div class="gw-ico">💣</div><div class="gw-t">폭탄 단어 토스!</div>' +
-        '<div class="gw-s">주제에 맞는 단어를 입으로 외치고,<br>폰의 <b>패스!</b> 버튼으로 다음 사람에게 넘기세요!</div></div>');
-      graceOverlay(localStartFrom(d), '폭탄 단어 토스!', function () { });
-      return;
-    }
-    var myPid = me().pid;
-    var isHost = PH().hostPid() === myPid;
-    var myTurn = d.holderPid === myPid;
-    var topic = d.topic || { t: '', e: '💣' };
-    var order = d.order || [];
-    var orderHtml = order.map(function (o) {
-      var on = o.pid === d.holderPid;
-      return '<span class="bt-od' + (on ? ' on' : '') + (o.pid === myPid ? ' me' : '') + '">' + QS.avatarHtml(o.avatar) + '<b>' + esc(o.nick) + '</b></span>';
-    }).join('');
-    var html = '<div class="bt-wrap' + (myTurn ? ' myturn' : ' waiting') + '">' +
-      '<div class="bt-topic"><span class="bt-topic-e">' + esc(topic.e) + '</span><b class="bt-topic-t">' + esc(topic.t) + '</b></div>' +
-      '<div class="bt-order">' + orderHtml + '</div>' +
-      '<div class="bt-holder">' + (myTurn ? '🔥 <b>내가 폭탄을 들고 있어요!</b><br>단어를 외쳤으면 <b>패스!</b> 를 누르세요!' : '<b>' + esc(d.holderNick) + '</b>님이 폭탄을 들고 있어요…</div>') +
-      '<div class="bt-bomb"><img src="assets/v52/bomb.png" alt=""></div>' +
-      '<button type="button" class="bt-pass" id="btPass"' + (myTurn ? '' : ' disabled aria-disabled="true"') + '><b>패스!</b><small>다음 사람에게 넘기기 ➡️</small></button>' +
-      (isHost ? '<button type="button" class="bt-force" id="btForce">👑 방장: 다음 사람으로</button>' : '') +
-      '</div>';
-    showM52(chipBase + ' · 💣 폭탄 단어 토스', html);
-    var passed = false;
-    var pb = $('#btPass');
-    if (pb) pb.addEventListener('pointerdown', function (ev) {
-      ev.preventDefault();
-      if (!myTurn || passed || pb.disabled) return;
-      passed = true; pb.disabled = true; pb.classList.add('pressed');
-      QS.vib(25); sfx('c31Pass');
-      send({ t: 'btPass' });
-    });
-    var fbtn = $('#btForce');
-    if (fbtn) fbtn.addEventListener('pointerdown', function (ev) {
-      ev.preventDefault();
-      sfx('select'); PH().sendHostCtl({ action: 'btForce' });
-    });
-    if (myTurn) { QS.vib([50, 40, 50]); sfx('bombTick', { n: 6 }); }
-  }
-
   // ================= 숨은 그림 찾기 60초 (폰) — v5.4: 배경 3장 · 그림마다 숨은 물건 5개 =================
   function showOdd52Start(p) {
     clearGame();
@@ -1262,8 +1235,6 @@
       case 'arcade': showArcade(msg); return true;
       case 'c31State': showC31(msg); return true;
       case 'c31Reject': toast(msg.reason || '지금은 누를 수 없어요.'); return true;
-      case 'btState': showBtState(msg); return true;
-      case 'btReject': toast(msg.reason || '지금은 넘길 수 없어요.'); return true;
       case 'm52Ack': {
         // v5.5: 제출이 거절된 이유를 폰에 보여준다 (host52 onGuest m52sub 응답 짝)
         if (msg.ok === false) {

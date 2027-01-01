@@ -1,9 +1,9 @@
-/* 신영네 파티 v5.7 — 미니게임 공용 데이터·헬퍼 (host / player / engine 공통, ES5)
+/* 신영네 파티 v5.8 — 미니게임 공용 데이터·헬퍼 (host / player / engine 공통, ES5)
  *  - QS.M52 : 자체 완결형(G52) 미니게임 메타 + 라운드 데이터 빌더 (주사위·블럭·샤프심·줌아웃·스트룹·하이로우·숫자터치·대소비교·짝맞추기·몽타주·영수증)
  *  - QS.CTRL : 폰 리모컨 ▲ 삼각형 3색 버튼 (위 초록 · 아래왼쪽 빨강 · 아래오른쪽 파랑)
  *  - QS.HIDDEN_BOARDS : 숨은 그림 찾기 배경 3장 + 숨은 물건 좌표(x%, y%, r%)
  *  - QS.PAIR_CARDS : 짝 맞추기 카드 앞면 3D 일러스트 6종
- *  - v5.7: 도둑 잡아라! 몽타주 수배(MONTAGE) · 가짜 영수증 잡아라!(RECEIPT) · 폭탄 단어 토스(BOMB_TOPICS)
+ *  - v5.7: 도둑 잡아라! 몽타주 수배(MONTAGE) · 가짜 영수증 잡아라!(RECEIPT)   (v5.8: 폭탄 단어 토스 BOMB_TOPICS 삭제)
  *  - v5.4: 1초 소리 퀴즈(SNDQ)·틀린그림찾기 SVG(FD) 삭제
  */
 (function () {
@@ -79,6 +79,10 @@
 
   // ---------------- v5.3: 초고속 줌아웃 — 사물·음식·동물 이미지 24종 (assets/zoomout/) ----------------
   //  v5.3 (#92095): 포켓몬 비율은 20% 이하로 낮추고 사물·음식·동물 위주(80%+)로 출제. name 은 4지선다 정답명.
+  //  v5.8: TV 라운드 문구는 라운드 종류(kind)에 맞춰 그때그때 바꿔 단다
+  QS.zoomPrompt = function (kind) {
+    return kind === 'pokemon' ? '이 포켓몬은 누구일까요?' : '점점 멀어지는 사진은 무엇일까요?';
+  };
   QS.ZOOM_ITEMS = [
     { id: 'apple',      name: '사과',     src: 'assets/zoomout/apple.jpg' },
     { id: 'bicycle',    name: '자전거',   src: 'assets/zoomout/bicycle.jpg' },
@@ -142,7 +146,7 @@
     },
     compare: {
       id: 'compare', icon: '⚖️', name: '초고속 대소 비교', img: 'assets/v52/icon_guard.png', imgKey: 'icon_guard.png',
-      sub: '15초! 두 수식 중 더 큰 쪽을 골라라 (콤보 보너스)', tvSub: '두 수식 중 더 큰 쪽을 폰에서! 맞히면 콤보 보너스!', durMs: 15000, data: 'compare'
+      sub: '15초! 두 수식 중 더 큰 쪽을 골라라 · 틀리면 −10점!', tvSub: '두 수식 중 더 큰 쪽을 폰에서! 맞히면 콤보 보너스 · 틀리면 −10점!', durMs: 15000, data: 'compare'
     },
     pairmatch: {
       id: 'pairmatch', icon: '🎴', name: '짝 맞추기 카드', img: 'assets/v52/icon_cup.png', imgKey: 'icon_cup.png',
@@ -222,6 +226,8 @@
   // ④ 초고속 대소 비교 — 두 수식 중 더 큰 쪽(0=왼쪽, 1=오른쪽). 15초 동안 맞힐 때마다 다음 수식.
   QS.COMPARE_DUR_MS = 15000;
   QS.COMPARE_ITEMS = 48;
+  QS.COMPARE_PENALTY = 10;   // v5.8: 오답 감점 (점수는 0 아래로 내려가지 않음)
+  QS.COMPARE_LOCK_MS = 300;  // v5.8: 오답 뒤 짧은 잠금(ms) — 막누르기 방지
   function cmpExpr(re) {
     var k = Math.floor(re() * 5), a, b, q;
     if (k === 0) { a = 2 + Math.floor(re() * 8); b = 2 + Math.floor(re() * 9); return { text: a + '×' + b, val: a * b }; }
@@ -445,30 +451,6 @@
     }
     if (rd.total !== sum) bad.push(4);
     return bad;
-  };
-
-  // ③ 💣 폭탄 단어 토스 — TV 주제 + 랜덤 타이머 폭발. 한국 가족 친화 주제 45개
-  QS.BOMB_TOPICS = [
-    { t: '과일', e: '🍎' }, { t: '채소', e: '🥕' }, { t: '동물', e: '🐶' }, { t: '바다 동물', e: '🐳' },
-    { t: '새', e: '🐦' }, { t: '곤충', e: '🐜' }, { t: '음식', e: '🍚' }, { t: '간식', e: '🍪' },
-    { t: '음료수', e: '🥤' }, { t: '빵', e: '🥐' }, { t: '아이스크림', e: '🍦' }, { t: '과자 이름', e: '🍬' },
-    { t: '청주 동네 이름', e: '🏘️' }, { t: '청주 가볼 만한 곳', e: '🗺️' }, { t: '연예인', e: '⭐' }, { t: '가수', e: '🎤' },
-    { t: '나라 이름', e: '🌍' }, { t: '도시 이름', e: '🏙️' }, { t: '학용품', e: '✏️' }, { t: '스포츠', e: '⚽' },
-    { t: '계절', e: '🌸' }, { t: '탈것', e: '🚗' }, { t: '악기', e: '🎸' }, { t: '직업', e: '👮' },
-    { t: '가전제품', e: '📺' }, { t: '옷', e: '👕' }, { t: '꽃', e: '🌷' }, { t: '색깔', e: '🌈' },
-    { t: '가족 호칭', e: '👨‍👩‍👧' }, { t: '포켓몬', e: '⚡' }, { t: '만화·애니 캐릭터', e: '🦸' }, { t: '영화 제목', e: '🎬' },
-    { t: '드라마 제목', e: '📺' }, { t: 'TV 프로그램', e: '🎥' }, { t: '급식 메뉴', e: '🍱' }, { t: '욕실에 있는 물건', e: '🧴' },
-    { t: '주방에 있는 물건', e: '🍳' }, { t: '책상 위에 있는 물건', e: '📚' }, { t: '놀이터에 있는 것', e: '🛝' }, { t: '동물원에 있는 동물', e: '🦁' },
-    { t: '신발 종류', e: '👟' }, { t: '방학에 하는 일', e: '🏖️' }, { t: '생일 파티에 필요한 것', e: '🎂' }, { t: '우리 집에 있는 물건', e: '🏠' },
-    { t: '노래 제목', e: '🎵' }
-  ];
-  // 폭탄 심지 시간(랜덤) — 인원이 많을수록 한 바퀴 도는 시간만큼 조금 더 길게. 2명 11~19초 … 6명 21~33초
-  QS.bombFuseMs = function (nPlayers, rnd) {
-    var f = (typeof rnd === 'function') ? Math.max(0, Math.min(0.9999, Number(rnd()) || 0)) : Math.random();
-    var n = Math.max(1, Math.round(Number(nPlayers) || 2));
-    var min = Math.min(24000, 6000 + n * 2500);
-    var span = Math.min(12000, 5000 + n * 1500);
-    return Math.round(min + f * span);
   };
 
   // ---------------- v5.4: 숨은 그림 찾기 — 배경 3장 + 그림마다 숨은 물건 5개 ----------------

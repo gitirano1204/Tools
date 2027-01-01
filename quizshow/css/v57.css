@@ -1,7 +1,7 @@
-/* 신영네 파티 v5.7 — 신규 미니게임 3종 (🕵️ 도둑 잡아라! 몽타주 수배 · 🧾 가짜 영수증 잡아라! · 💣 폭탄 단어 토스) + 미니게임 천국 19종 */
+/* 신영네 파티 v5.7 — 신규 미니게임 2종 (🕵️ 도둑 잡아라! 몽타주 수배 · 🧾 가짜 영수증 잡아라!)  (v5.8: 💣 폭탄 단어 토스 삭제 → 미니게임 18종) */
 
-/* ================= 0. 🎮 미니게임 천국 19종 그리드 (8×2 → 7×3) ================= */
-.arc-grid { grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(3, 1fr); }
+/* ================= 0. 🎮 미니게임 천국 그리드 — v5.8: 18종 6×3 ================= */
+.arc-grid { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, 1fr); }
 
 /* ================= 1. 폰: 🕵️ 도둑 잡아라! 몽타주 수배 ================= */
 .mg-wrap { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -68,59 +68,6 @@
 .tv-rc-row.q { color: #b91c1c; }
 .tv-rc-row.q em { color: #b91c1c; }
 
-/* ================= 4. TV: 💣 폭탄 단어 토스 ================= */
-.tv-bt { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7vw; }
-.tv-bt-topic { display: flex; align-items: center; gap: .9vw; background: linear-gradient(135deg, #7c3aed, #db2777); border-radius: 2vw; padding: .5vw 2.4vw; box-shadow: 0 .7vw 0 rgba(0, 0, 0, .35); }
-.tv-bt-e { font-size: clamp(30px, 3.6vw, 76px); }
-.tv-bt-topic b { font-size: clamp(46px, 6.2vw, 128px); font-weight: 900; color: #fff; text-shadow: 0 .3vw 0 rgba(0, 0, 0, .35); line-height: 1.05; }
-.tv-bt-topic-l { font-size: clamp(14px, 1.3vw, 26px); font-weight: 900; color: #ffe066; align-self: flex-end; padding-bottom: 1vw; }
-.tv-bt-mid { display: flex; align-items: center; gap: 2.4vw; }
-.tv-bt-bomb img { height: 22vh; max-height: 15vw; width: auto; filter: drop-shadow(0 .8vw 1.2vw rgba(0, 0, 0, .5)); animation: tvBtShake .5s infinite; }
-.tv-bt-holder { display: flex; flex-direction: column; align-items: center; gap: .2vw; background: rgba(255, 255, 255, .12); border-radius: 1.6vw; padding: .8vw 1.8vw; box-shadow: inset 0 0 0 .2vw rgba(255, 224, 102, .55); }
-.tv-bt-av img { width: 7.4vw; height: 7.4vw; border-radius: 50%; background: #fff; box-shadow: 0 .4vw 0 rgba(0, 0, 0, .35); }
-.tv-bt-name { font-size: clamp(26px, 3vw, 64px); font-weight: 900; color: #ffe066; text-shadow: 0 .2vw 0 #b45309; }
-.tv-bt-say { font-size: clamp(13px, 1.2vw, 24px); font-weight: 800; color: #fff; }
-.tv-bt-rule { font-size: clamp(13px, 1.2vw, 25px); font-weight: 800; color: #fff; text-align: center; line-height: 1.45; background: rgba(0, 0, 0, .3); border-radius: 1vw; padding: .5vw 1.4vw; word-break: keep-all; }
-.tv-bt-rule b { color: #fde047; }
-.tv-bt-bar { font-size: clamp(13px, 1.2vw, 24px); font-weight: 900; color: #e9d5ff; }
-.tv-bt-bar b { color: #ffe066; font-size: 1.3em; }
-.tv-bt.lv1 .tv-bt-bomb img { animation-duration: .36s; }
-.tv-bt.lv2 .tv-bt-bomb img { animation-duration: .26s; filter: drop-shadow(0 0 1.4vw rgba(255, 80, 40, .85)); }
-.tv-bt.lv3 .tv-bt-bomb img { animation-duration: .17s; filter: drop-shadow(0 0 2.2vw rgba(255, 60, 20, 1)); }
-.tv-bt.lv2 .tv-bt-holder { animation: tvBtHolder .34s infinite; }
-.tv-bt.lv3 .tv-bt-holder { animation: tvBtHolder .2s infinite; }
-@keyframes tvBtShake { 0%, 100% { transform: rotate(-7deg) scale(1); } 50% { transform: rotate(7deg) scale(1.06); } }
-@keyframes tvBtHolder { 0%, 100% { transform: translateX(-.3vw); } 50% { transform: translateX(.3vw); } }
 .g52-boom { font-size: clamp(28px, 3.2vw, 66px); font-weight: 900; color: #ffe066; text-shadow: 0 .3vw 0 #b91c1c, 0 0 1.8vw rgba(255, 90, 40, .9); animation: g52Boom .5s cubic-bezier(.2, 1.6, .4, 1); }
 .g52-boom b { color: #fff; }
 @keyframes g52Boom { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-
-/* ================= 5. 폰: 💣 폭탄 단어 토스 ================= */
-.bt-wrap { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.bt-topic { flex: none; display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #7c3aed, #db2777); border-radius: 18px; padding: 6px 20px; box-shadow: 0 6px 0 rgba(0, 0, 0, .35); }
-.bt-topic-e { font-size: 34px; }
-.bt-topic-t { font-size: clamp(40px, 13vw, 64px); font-weight: 900; color: #fff; text-shadow: 0 3px 0 rgba(0, 0, 0, .3); line-height: 1.05; }
-.bt-order { flex: none; display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
-.bt-od { display: flex; align-items: center; gap: 3px; background: rgba(255, 255, 255, .1); border-radius: 999px; padding: 2px 8px 2px 3px; font-size: 12px; font-weight: 800; opacity: .7; }
-.bt-od img, .bt-od .pk-fallback { width: 22px; height: 22px; border-radius: 50%; background: #fff; }
-.bt-od.on { opacity: 1; background: #ffe066; color: #3b1d6e; box-shadow: 0 0 12px rgba(255, 224, 102, .8); }
-.bt-od.me b { text-decoration: underline; }
-.bt-holder { flex: none; font-size: 16px; font-weight: 800; color: #e9d5ff; text-align: center; line-height: 1.35; word-break: keep-all; }
-.bt-wrap.myturn .bt-holder { color: #7dffb0; font-size: 17px; }
-.bt-holder b { color: #ffe066; }
-.bt-bomb { flex: 0 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
-.bt-bomb img { height: 18vh; max-height: 130px; width: auto; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); }
-.bt-wrap.myturn .bt-bomb img { animation: btShake .22s infinite; filter: drop-shadow(0 0 18px rgba(255, 80, 40, .9)); }
-@keyframes btShake { 0%, 100% { transform: rotate(-8deg) scale(1.04); } 50% { transform: rotate(8deg) scale(1.1); } }
-.bt-pass {
-  flex: none; width: 100%; min-height: 96px; border: none; border-radius: 24px; background: linear-gradient(160deg, #f87171, #dc2626);
-  color: #fff; font-family: inherit; cursor: pointer; box-shadow: 0 8px 0 rgba(0, 0, 0, .35);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .05s, filter .08s;
-}
-.bt-pass b { font-size: 44px; font-weight: 900; line-height: 1; text-shadow: 0 3px 4px rgba(0, 0, 0, .3); }
-.bt-pass small { font-size: 14px; font-weight: 800; opacity: .95; }
-.bt-pass:active, .bt-pass.pressed { transform: translateY(6px); box-shadow: 0 2px 0 rgba(0, 0, 0, .35); filter: brightness(1.12); }
-.bt-pass[disabled] { background: linear-gradient(160deg, #64748b, #475569); opacity: .55; box-shadow: 0 8px 0 rgba(0, 0, 0, .3); cursor: default; }
-.bt-force { flex: none; border: none; border-radius: 999px; background: #ffe066; color: #3b1d6e; font-family: inherit; font-size: 15px; font-weight: 900; padding: 10px 18px; cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, .3); }
-.bt-force:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }

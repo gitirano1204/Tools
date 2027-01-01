@@ -553,6 +553,13 @@
         else if (typeof q.image !== 'string' || !q.image.trim()) delete q.image;
         else q.silhouette = !!q.silhouette;
       });
+      // v5.8: '가짜를 찾아라' 분야는 사진 O/X 전용 — 사진(image)이 붙은 O/X 문제만 출제한다
+      //       (글 O/X·4지선다는 v5.8에서 '상식' 분야로 옮겼고, 혹시 섞여 들어와도 여기서 걸러 낸다)
+      var fakeDrop = [];
+      for (var fq = 0; fq < qs.length; fq++) {
+        if (qs[fq].category === '가짜를 찾아라' && !(qs[fq].type === 'ox' && qs[fq].image)) fakeDrop.push(fq);
+      }
+      for (var fd = fakeDrop.length - 1; fd >= 0; fd--) qs.splice(fakeDrop[fd], 1);
       // v4.1: ⚡ 스피드 OX 20 문제 뱅크
       var oxBank = [];
       if (Array.isArray(data.oxBank)) {

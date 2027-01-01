@@ -1,0 +1,33 @@
+/* 신영네 파티 v5.8 — 실기기 플레이테스트 수정 5건
+ *  1) 폴더블(폴드) 접기/펼치기·회전 뒤에도 '입장하기' 버튼이 항상 보이게 — JS 가 박은 보이는 높이(--app-h) 사용
+ *  2) 초고속 대소 비교 — 오답 감점(−10)·콤보 초기화·빨간 흔들림·짧은 잠금(300ms)
+ *  3) 💣 폭탄 단어 토스 삭제 → 미니게임 18종 (천국 그리드 6×3)
+ */
+
+/* ================= 0. 🎮 미니게임 천국 18종 그리드 (7×3 → 6×3) ================= */
+.arc-grid { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, 1fr); }
+
+/* ================= 1. 보이는 화면 높이 = --app-h (JS 가 실제 px 로 박는다) ================= */
+.phone-body { height: var(--app-h, 100dvh); }
+#app { height: var(--app-h, 100dvh); }
+/* 입장 화면: 자체 높이(100dvh)를 버리고 .screen 의 inset:0 으로 #app 높이를 그대로 따른다 */
+#screen-join { height: auto; max-height: none; }
+#screen-question,
+#screen-m52,
+#screen-arc { height: var(--app-h, 100dvh); max-height: var(--app-h, 100dvh); }
+
+/* ================= 2. 폰: ⚖️ 초고속 대소 비교 — 오답 감점 피드백 ================= */
+.cmp-wrap .cmp-pen .cmp-side { filter: saturate(.45) brightness(.82); box-shadow: 0 7px 0 #7f1d1d, inset 0 0 0 4px #ef4444; }
+.cmp-wrap .cmp-pen .cmp-items { animation: cmpPenShake .3s ease; }
+.cmp-side.cmp-miss {
+  background: linear-gradient(160deg, #fca5a5, #dc2626) !important; color: #fff !important;
+  box-shadow: 0 7px 0 #7f1d1d, inset 0 0 0 4px #fee2e2 !important;
+  text-decoration: line-through;
+}
+@keyframes cmpPenShake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  35% { transform: translateX(9px); }
+  55% { transform: translateX(-6px); }
+  75% { transform: translateX(4px); }
+}

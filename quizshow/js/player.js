@@ -130,13 +130,58 @@
   // v4: TV 상태 동기화 (stateSeq·phase·qKey)
   var curState = { seq: 0, phase: '', qKey: '' };
   var lastSyncReq = 0;
-  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1, cupStart: 1, cupPick: 1, cupResult: 1, moleStart: 1, moleResult: 1, oddStart: 1, oddResult: 1, trafficStart: 1, trafficResult: 1, simonStart: 1, simonLevel: 1, simonInput: 1, simonResult: 1, m52Start: 1, m52Result: 1, c31State: 1, btState: 1, arcade: 1 };
+  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1, cupStart: 1, cupPick: 1, cupResult: 1, moleStart: 1, moleResult: 1, oddStart: 1, oddResult: 1, trafficStart: 1, trafficResult: 1, simonStart: 1, simonLevel: 1, simonInput: 1, simonResult: 1, m52Start: 1, m52Result: 1, c31State: 1, arcade: 1 };
 
   // v4: 내 문제 추가 화면 (QR addq=1 모드 또는 방장 폰 패널)
   var ADDQ_MODE = params.get('addq') === '1';
   var addq = { qr: false, pid: '', open: false, item: null, imageData: '', lists: [] };
 
   function sfx(name, opt) { try { if (QS.Audio) QS.Audio.sfx(name, opt); } catch (e) {} }
+
+  // ================= v5.8: 보이는 화면 높이 동기화 (--app-h) =================
+  //  갤럭시 Z 폴드 같은 폴더블은 접기/펼치기·회전 직후 100dvh 가 실제 화면과 어긋난 채 남는 경우가 있다.
+  //  → 그 순간 입장 화면의 '입장하기' 버튼(하단 고정 바)이 화면 밖으로 밀려 안 보임(화면을 접었다 펴면 그제서야 보임).
+  //  그래서 CSS 높이(dvh)에 기대지 않고, 지금 보이는 뷰포트 높이를 px 로 직접 박아 둔다.
+  var appH = (function () {
+    var last = 0;
+    function readH() {
+      var vv = window.visualViewport;
+      var h = window.innerHeight || document.documentElement.clientHeight || 0;
+      // innerHeight 가 이상하게 작거나 0 이면 visualViewport 값으로 대체
+      if ((!h || h < 80) && vv && vv.height) h = vv.height;
+      return Math.round(h);
+    }
+    function apply(force) {
+      var h = readH();
+      if (!h || h < 80) return;
+      if (!force && Math.abs(h - last) < 1) return;
+      last = h;
+      document.documentElement.style.setProperty('--app-h', h + 'px');
+    }
+    var t1 = 0, t2 = 0;
+    function soon() {
+      apply(false);
+      clearTimeout(t1); clearTimeout(t2);
+      t1 = setTimeout(function () { apply(false); }, 120);
+      t2 = setTimeout(function () { apply(false); }, 420);
+    }
+    function bind() {
+      apply(true);
+      window.addEventListener('resize', soon);
+      window.addEventListener('orientationchange', function () { setTimeout(function () { apply(true); }, 80); soon(); });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', soon);
+        window.visualViewport.addEventListener('scroll', soon);
+      }
+      try {
+        if (window.ResizeObserver) new ResizeObserver(function () { apply(false); }).observe(document.documentElement);
+      } catch (e) {}
+      // 접기/펼치기 전환 중 놓친 변화도 결국 따라잡는다(값이 같으면 아무 일도 하지 않는다)
+      setInterval(function () { apply(false); }, 600);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
+    return { apply: apply, read: readH };
+  })();
 
   // ---------------- 화면 전환 ----------------
   function showScreen(name) {
@@ -924,7 +969,7 @@
         el.hpRoundInc.disabled = rounds >= QS.MAX_ROUNDS;
       }
     }
-    if (m === 'board') el.hpDesc.textContent = rounds + '라운드 보드 ' + (rounds * QS.BOARD_Q_PER_ROUND) + '문제 · 라운드마다 끝나면 🎰 미니게임 룰렛(19종 랜덤) · 마지막 라운드 🔥 2배 역전 찬스 · ' + QS.estText(rounds);
+    if (m === 'board') el.hpDesc.textContent = rounds + '라운드 보드 ' + (rounds * QS.BOARD_Q_PER_ROUND) + '문제 · 라운드마다 끝나면 🎰 미니게임 룰렛(' + QS.MINIGAME_IDS.length + '종 랜덤) · 마지막 라운드 🔥 2배 역전 찬스 · ' + QS.estText(rounds);
     // v5.1: 방장 폰 미니게임 선택 칩
     if (el.hpMiniRow) {
       var curMini = cfg.miniPick || null;

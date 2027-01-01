@@ -201,7 +201,6 @@
     if (!connected) {
       if (this.phase === 'm52' && this.g52 && !this.g52.done) this.checkAllG52();
       if (this.phase === 'c31' && this.g31 && !this.g31.done) this.c31CheckTurn();
-      if (this.phase === 'bombtoss' && this.gbt && !this.gbt.done) this.btCheckTurn();
     }
   };
 
@@ -725,153 +724,6 @@
     this.afterMiniResult('count31');
   };
 
-  // ================= 9.5) v5.7 💣 폭탄 단어 토스 (턴제 · 랜덤 타이머) =================
-  //  TV에 주제만 크게 띄우고, 보유자는 단어를 '입으로' 외친 뒤 폰의 [패스!] 버튼으로 다음 사람에게 넘긴다.
-  //  · 턴 순서(order)는 시작할 때 랜덤, 보유자(turn)도 랜덤 — 넘길 때마다 turn++
-  //  · 랜덤 심지 시간(fuseMs) 뒤 폭발 → 그 순간 보유자가 폭발(점수 0 · 보너스 없음)
-  //  · 중복·오답 판정은 가족끼리 구두 — 방장 폰의 '다음 사람으로'(force) 안전장치만 둔다
-  QE.startBombToss = function (ctx) {
-    this.clearTimers();
-    this.miniCtx = ctx || { round: 1, test: false };
-    this.phase = 'bombtoss';
-    var now = Date.now();
-    var ord = shuffle(this.activePlayers().slice());
-    var fuseMs = (ctx && ctx.fuseMs) ? Math.max(200, Math.round(ctx.fuseMs)) : QS.bombFuseMs(ord.length, Math.random);
-    var startAt = now + QS.M52_GRACE_MS;
-    var topic = QS.BOMB_TOPICS[Math.floor(Math.random() * QS.BOMB_TOPICS.length)];
-    this.gbt = {
-      topic: topic, fuseMs: fuseMs, startAt: startAt, deathAt: startAt + fuseMs,
-      order: ord.map(function (p) { return p.pid; }), turn: ord.length ? Math.floor(Math.random() * ord.length) : 0,
-      passes: {}, totalPasses: 0, moves: [], exploded: null,
-      grace: true, graceUntil: startAt, graceTimer: 0, deathTimer: 0, nextTimer: 0, done: false
-    };
-    var self = this;
-    this.gbt.graceTimer = setTimeout(function () {
-      if (self.phase !== 'bombtoss' || !self.gbt || self.gbt.done) return;
-      self.gbt.grace = false;
-      self.gbt.graceTimer = 0;
-      self.btCheckTurn();
-      self.btStartFuse();
-    }, QS.M52_GRACE_MS);
-    this.btEmitState();
-  };
-  QE.btHolder = function () {
-    var g = this.gbt;
-    if (!g || !g.order.length) return null;
-    return g.order[g.turn % g.order.length];
-  };
-  QE.btPayload = function () {
-    var g = this.gbt, mm = this.miniMeta();
-    var tn = Date.now();
-    var order = [];
-    for (var i = 0; i < g.order.length; i++) {
-      var p = this.players.get(g.order[i]);
-      if (p) order.push({ pid: p.pid, nick: p.nick, avatar: p.avatar });
-    }
-    var holderPid = this.btHolder();
-    var hp = holderPid ? this.players.get(holderPid) : null;
-    return {
-      t: 'btState', topic: { t: g.topic.t, e: g.topic.e }, order: order, turnNo: g.turn,
-      holderPid: holderPid, holderNick: hp ? hp.nick : '', holderAvatar: hp ? hp.avatar : '',
-      passes: g.passes, totalPasses: g.totalPasses, fuseMs: g.fuseMs,
-      grace: g.grace, graceUntil: g.graceUntil, graceMs: QS.M52_GRACE_MS, bannerMs: 0,
-      deathAt: g.deathAt, remainingMs: g.grace ? 0 : Math.max(0, g.deathAt - tn), sentAt: tn,
-      startAt: g.grace ? g.graceUntil : tn,
-      exploded: g.exploded,
-      round: mm.round, test: mm.test, nextRound: mm.nextRound, players: this.playerList()
-    };
-  };
-  QE.btEmitState = function () {
-    if (!this.gbt || this.gbt.done) return;
-    this.emit('btState', this.btPayload());
-  };
-  QE.btStartFuse = function () {
-    var g = this.gbt;
-    if (!g || g.done) return;
-    var self = this;
-    if (g.deathTimer) clearTimeout(g.deathTimer);
-    g.deathTimer = setTimeout(function () {
-      g.deathTimer = 0;
-      if (self.phase !== 'bombtoss' || !self.gbt || self.gbt.done) return;
-      self.btExplode();
-    }, Math.max(0, g.deathAt - Date.now()));
-    this.btEmitState();
-  };
-  // 폰의 [패스!] (force=false, 현재 보유자만) · 방장 폰의 '다음 사람으로' (force=true, 방장만)
-  QE.btPass = function (pid, force) {
-    var g = this.gbt;
-    if (this.phase !== 'bombtoss' || !g || g.done) return { ok: false, reason: '지금은 넘길 수 없어요.' };
-    if (g.grace) return { ok: false, reason: '곧 시작해요! 3·2·1 뒤에 누르세요.' };
-    if (!g.order.length) return { ok: false, reason: '참가자가 없어요.' };
-    var holder = this.btHolder();
-    if (force) {
-      if (pid !== this.hostPid) return { ok: false, reason: '방장만 다음 사람으로 넘길 수 있어요.' };
-    } else if (pid !== holder) {
-      return { ok: false, reason: '네 차례가 아니에요.' };
-    }
-    if (Date.now() >= g.deathAt) { this.btExplode(); return { ok: false, reason: '펑! 이미 터졌어요.' }; }
-    g.passes[holder] = (g.passes[holder] || 0) + 1;
-    g.totalPasses++;
-    g.turn++;
-    g.moves.push({ from: holder, to: this.btHolder(), forced: !!force });
-    if (g.moves.length > 40) g.moves.shift();
-    this.btEmitState();
-    return { ok: true, holderPid: this.btHolder() };
-  };
-  // 보유자가 접속을 끊었으면 자동으로 다음 사람에게 넘긴다
-  QE.btCheckTurn = function () {
-    var g = this.gbt;
-    if (this.phase !== 'bombtoss' || !g || g.done || g.grace) return;
-    var holder = this.btHolder();
-    if (!holder) return;
-    var p = this.players.get(holder);
-    if (!p || !p.connected) {
-      g.turn++;
-      g.moves.push({ from: holder, to: this.btHolder(), forced: true });
-      if (g.moves.length > 40) g.moves.shift();
-      this.btEmitState();
-    }
-  };
-  QE.btExplode = function () {
-    var g = this.gbt;
-    if (!g || g.done) return;
-    g.exploded = this.btHolder();
-    this.finishBombToss();
-  };
-  QE.finishBombToss = function () {
-    var g = this.gbt;
-    if (!g || g.done) return;
-    g.done = true;
-    if (g.graceTimer) { clearTimeout(g.graceTimer); g.graceTimer = 0; }
-    if (g.deathTimer) { clearTimeout(g.deathTimer); g.deathTimer = 0; }
-    var self = this;
-    var entries = [];
-    this.players.forEach(function (p) {
-      var exploded = (g.exploded === p.pid);
-      var mc = g.passes[p.pid] || 0;
-      entries.push({
-        pid: p.pid, nick: p.nick, avatar: p.avatar,
-        score: exploded ? 0 : mc, tie: exploded ? 1e9 : -mc,
-        detail: exploded ? '💥 폭발!' : (mc + '번 넘김'), meta: { exploded: exploded, passes: mc }
-      });
-    });
-    // 폭발한 사람은 탈락(점수 0 · 보너스 제외)
-    entries.forEach(function (e) { e.submitted = !e.meta.exploded; });
-    this.phase = 'btResult';
-    var payload = this.emitM52Result('bombtoss', entries, { explodedPid: g.exploded, topic: g.topic, totalPasses: g.totalPasses });
-    this.emit('m52Result', payload);
-    g.nextTimer = setTimeout(function () {
-      if (self.gbt) self.gbt.nextTimer = 0;
-      if (self.phase === 'btResult') self.afterBombTossResult();
-    }, 6000);
-  };
-  QE.afterBombTossResult = function () {
-    if (this.phase !== 'btResult') return;
-    if (this.gbt && this.gbt.nextTimer) clearTimeout(this.gbt.nextTimer);
-    this.gbt = null;
-    this.afterMiniResult('bombtoss');
-  };
-
   // ================= 10) 라우팅 · 아케이드(미니게임 천국) =================
   QE.startMinigame = function (id, ctx) {
     switch (id) {
@@ -880,7 +732,6 @@
       case 'montage': case 'receipt':
         this.startG52(id, ctx); break;
       case 'count31': this.startC31Game(ctx); break;
-      case 'bombtoss': this.startBombToss(ctx); break;
       case 'mole': this.startMoleGame(ctx); break;
       case 'stop': this.startStopGame(ctx); break;
       case 'odd': this.startOddGame(ctx); break;
@@ -918,7 +769,7 @@
   // v5.3: 미니게임 진행 중 '← 나가기 / 목록으로' — 엔진 상태를 즉시 정리하고 대기실·천국 메뉴·다음 단계로 복귀
   QE.abortMinigame = function () {
     var p = this.phase;
-    var inMini = ['m52', 'm52Result', 'c31', 'c31Result', 'bombtoss', 'btResult', 'cup', 'cupPick', 'cupResult', 'mole', 'moleResult',
+    var inMini = ['m52', 'm52Result', 'c31', 'c31Result', 'cup', 'cupPick', 'cupResult', 'mole', 'moleResult',
       'odd', 'oddResult', 'traffic', 'trafficResult', 'simon', 'simonResult', 'stop', 'stopResult', 'miniRoulette'];
     if (inMini.indexOf(p) < 0) return false;
     var ctx = this.miniCtx || {};
@@ -929,7 +780,7 @@
     this.clearAllTimers();   // g52·g31·sn·cup·mole·odd·traffic·simon·stop·miniRoul + miniCtx 정리
     this.miniCtx = null;
     this.miniRoul = null;
-    this.g52 = null; this.g31 = null; this.gbt = null; this.g52Live = {};
+    this.g52 = null; this.g31 = null; this.g52Live = {};
     this.arcade = this.arcade || { played: [] };
     if (wasArcade) {
       this.phase = 'arcade';
@@ -1000,7 +851,7 @@
   QE.clearAllTimers = function () {
     origClearAllTimers.call(this);
     var self = this;
-    ['g52', 'g31', 'gbt'].forEach(function (k) {
+    ['g52', 'g31'].forEach(function (k) {
       var st = self[k];
       if (!st) return;
       if (st.timer) clearTimeout(st.timer);
@@ -1019,7 +870,7 @@
   };
   QE.restart = function () {
     origRestart.call(this);
-    this.g52 = null; this.g31 = null; this.gbt = null; this.arcade = null; this.miniRoul = null; this.forcedMini = null; this.g52Live = {};
+    this.g52 = null; this.g31 = null; this.arcade = null; this.miniRoul = null; this.forcedMini = null; this.g52Live = {};
   };
 
   // goNext 확장(결과 화면에서 수동 '다음' 클릭)
@@ -1028,7 +879,6 @@
       if (this.g52) { this.afterG52Result(); return; }
     }
     if (this.phase === 'c31Result') { this.afterC31Result(); return; }
-    if (this.phase === 'btResult') { this.afterBombTossResult(); return; }
     origGoNext.call(this);
   };
 
@@ -1046,7 +896,7 @@
     try { localStorage.setItem(QS.MINI_RECENT_KEY, JSON.stringify(arr.slice(-QS.MINI_RECENT_MAX))); } catch (e) {}
   };
   QE.pickMiniRoulette = function () {
-    var all = QS.MINIGAME_IDS.slice();   // v5.7: 19종 풀
+    var all = QS.MINIGAME_IDS.slice();   // v5.8: 18종 풀
     var recent = this.loadMiniRecent();
     // 최근에 안 나온 게임을 앞으로, 최근에 나온 게임을 뒤로 → 셔플 후 앞 12칸 = 12칸 무중복
     var fresh = [], stale = [];

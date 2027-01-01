@@ -1,14 +1,14 @@
-/* 신영네 파티 v5.7 — 신규 3종 순수 로직 단위 테스트 (미니게임 추가 검증)
+/* 신영네 파티 v5.7 — 신규 미니게임 순수 로직 단위 테스트 (v5.8 갱신: 폭탄 단어 토스 삭제 · 18종)
  *
  *  실행 방법
  *   1) 브라우저(Playwright 등): shared.js · game52.js 를 로드한 페이지에서 runV57LogicTests() 호출
  *   2) node:  node tests/v57_logic.js   (shared.js · game52.js 를 먼저 require)
  *
  *  검증 항목
- *   A. 레지스트리 — 미니게임 19종 · 신규 3종 등록 · QS.VERSION v5.7
+ *   A. 레지스트리 — 미니게임 18종 · v5.7 신규 2종(몽타주·영수증) 등록 · QS.VERSION v5.8
  *   B. 🧾 가짜 영수증 — 1000회 랜덤 시드: 모든 영수증이 "정확히 1줄만 오답"(나머지 4줄 100% 정답)
  *   C. 🕵️ 몽타주 수배 — 1000회 랜덤 시드: 6명 중 정답 용의자가 정확히 1명 · 6명 조합 모두 다름
- *   D. 💣 폭탄 단어 토스 — 주제 30개 이상 · 랜덤 심지 시간 범위/변동성
+ *   D. 💣 폭탄 단어 토스 삭제 확인 — 미니게임 목록·데이터·헬퍼 어디에도 남아 있지 않음
  */
 (function (root) {
   function run() {
@@ -18,9 +18,9 @@
     if (!QS || !QS.MINIGAME_IDS || !QS.m52ReceiptData) { return { pass: 0, fail: 1, failures: ['QS/game52.js 가 로드되지 않았어요'] }; }
 
     // ---------- A. 레지스트리 ----------
-    ok(QS.VERSION === 'v5.7', 'QS.VERSION === v5.7 (실제 ' + QS.VERSION + ')');
-    ok(QS.MINIGAME_IDS.length === 19, '미니게임 19종 (실제 ' + QS.MINIGAME_IDS.length + ')');
-    ['montage', 'receipt', 'bombtoss'].forEach(function (id) {
+    ok(QS.VERSION === 'v5.8', 'QS.VERSION === v5.8 (실제 ' + QS.VERSION + ')');
+    ok(QS.MINIGAME_IDS.length === 18, '미니게임 18종 (실제 ' + QS.MINIGAME_IDS.length + ')');
+    ['montage', 'receipt'].forEach(function (id) {
       ok(QS.MINIGAME_IDS.indexOf(id) >= 0, '신규 미니게임 등록: ' + id);
       var m = QS.MINIGAME_MAP[id] || {};
       ok(!!m.name && !!m.sub && !!m.icon && !!m.img, '[' + id + '] 메타(name·sub·icon·img) 존재');
@@ -118,35 +118,13 @@
     }
     ok(svgBad === 0, '[montage] 48개 특징 조합 모두 유효한 SVG 생성 (' + svgBad + ')');
 
-    // ---------- D. 💣 폭탄 단어 토스 ----------
-    ok(QS.BOMB_TOPICS.length >= 30, '폭탄 단어 토스 주제 30개 이상 (실제 ' + QS.BOMB_TOPICS.length + ')');
-    var tt = {}, topicBad = 0;
-    QS.BOMB_TOPICS.forEach(function (x) { if (!x.t || !x.e || tt[x.t]) topicBad++; tt[x.t] = 1; });
-    ok(topicBad === 0, '주제 문구·이모지 존재 및 중복 없음 (' + topicBad + ')');
-    var mustHave = ['과일', '동물', '음식', '학용품', '스포츠', '연예인'];
-    var missing = mustHave.filter(function (k) { return !tt[k]; });
-    ok(missing.length === 0, '필수 주제 포함(과일·동물·음식·학용품·스포츠·연예인) — 누락 ' + JSON.stringify(missing));
-    var hasLocal = QS.BOMB_TOPICS.some(function (x) { return x.t.indexOf('청주') >= 0; });
-    ok(hasLocal, '청주/동네 주제 포함');
-    var fuseBad = 0, lo = 1e9, hi = 0, uniqF = {};
-    for (var n = 1; n <= 8; n++) {
-      for (var t = 0; t < 300; t++) {
-        var f = QS.bombFuseMs(n, Math.random);
-        if (!(f >= 8000 && f <= 36000)) fuseBad++;
-        if (f < lo) lo = f; if (f > hi) hi = f;
-        uniqF[f] = 1;
-      }
-    }
-    ok(fuseBad === 0, '심지 시간 8~36초 범위 (' + fuseBad + ')');
-    ok(Object.keys(uniqF).length > 50, '심지 시간 랜덤 변동 (' + Object.keys(uniqF).length + '종, ' + lo + '~' + hi + 'ms)');
-    var lo6 = 1e9, hi6 = 0, lo2 = 1e9, hi2 = 0;
-    for (var q = 0; q < 500; q++) {
-      var f6 = QS.bombFuseMs(6, Math.random); if (f6 < lo6) lo6 = f6; if (f6 > hi6) hi6 = f6;
-      var f2 = QS.bombFuseMs(2, Math.random); if (f2 < lo2) lo2 = f2; if (f2 > hi2) hi2 = f2;
-    }
-    ok(lo6 >= 21000 && hi6 <= 33000, '6명 심지 21~33초 (' + lo6 + '~' + hi6 + ')');
-    ok(lo2 >= 11000 && hi2 <= 19000, '2명 심지 11~19초 (' + lo2 + '~' + hi2 + ')');
-    ok(QS.bombFuseMs(4, function () { return 0; }) === 16000 && QS.bombFuseMs(4, function () { return 1; }) === 26999, 'bombFuseMs 결정적 경계값 (4명 16000~26999)');
+    // ---------- D. 💣 폭탄 단어 토스 삭제 확인 (v5.8) ----------
+    ok(QS.MINIGAME_IDS.indexOf('bombtoss') < 0, '미니게임 목록에 bombtoss 없음');
+    ok(!QS.MINIGAME_MAP.bombtoss, 'MINIGAME_MAP 에 bombtoss 없음');
+    ok((QS.MINI_ROT_IDS || []).indexOf('bombtoss') < 0, '로테이션 풀에 bombtoss 없음');
+    ok(typeof QS.BOMB_TOPICS === 'undefined', 'BOMB_TOPICS 삭제됨');
+    ok(typeof QS.bombFuseMs === 'undefined', 'bombFuseMs 삭제됨');
+    ok(QS.MINIGAME_IDS.every(function (id) { var m = QS.MINIGAME_MAP[id] || {}; return !/폭탄 단어/.test((m.name || '') + (m.sub || '')); }), '미니게임 메타 어디에도 "폭탄 단어" 없음');
 
     return { pass: pass, fail: fails.length, failures: fails };
   }
@@ -158,7 +136,7 @@
     require('../js/shared.js');
     require('../js/game52.js');
     var r = run();
-    console.log('v5.7 logic tests: ' + r.pass + ' pass, ' + r.fail + ' fail');
+    console.log('v5.7/v5.8 logic tests: ' + r.pass + ' pass, ' + r.fail + ' fail');
     r.failures.forEach(function (f) { console.log('  FAIL ' + f); });
     process.exit(r.fail ? 1 : 0);
   }

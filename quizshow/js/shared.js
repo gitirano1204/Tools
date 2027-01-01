@@ -1,9 +1,9 @@
-/* 신영네 파티 v5.7 - 공용 유틸 (host / player / landing 공통, ES5) */
+/* 신영네 파티 v5.8 - 공용 유틸 (host / player / landing 공통, ES5) */
 (function () {
   'use strict';
   var QS = {};
 
-  QS.VERSION = 'v5.7';
+  QS.VERSION = 'v5.8';
   QS.TITLE = '신영네 파티';
   QS.KEYART = 'assets/v52/keyart_banner.jpg';
   QS.STAGE_BG = 'assets/v52/stage_bg.jpg';
@@ -139,9 +139,10 @@
   QS.MOLE_BONUS = [150, 100, 50, 0];  // 등수별 보너스
   QS.MOLE_SCORES = { normal: 10, golden: 20, bomb: -10 };  // v5.1: 두더지 3종 점수
 
-  // ---------------- v5.7: 미니게임 19종 풀 (v5.4의 16종 + 신규 3종) ----------------
-  //  · 신규 3종은 v5.4 신규 5종과 같이 기존 v52 3D 아이콘을 임시 참조한다(신규 아트 생성 전).
-  //  · [임시 아이콘] montage=icon_odd · receipt=icon_burger · bombtoss=icon_bomb
+  // ---------------- v5.8: 미니게임 18종 풀 (v5.4의 16종 + v5.7 신규 2종) ----------------
+  //  · v5.8: 💣 폭탄 단어 토스(bombtoss) 삭제 → 19종 → 18종
+  //  · 신규 2종은 v5.4 신규 5종과 같이 기존 v52 3D 아이콘을 임시 참조한다(신규 아트 생성 전).
+  //  · [임시 아이콘] montage=icon_odd · receipt=icon_burger
   // ---------------- v5.4: 미니게임 16종 풀 ----------------
   //  [임시 에셋] 신규 5종 아이콘은 v5.4 3D PNG 생성 전까지 기존 v52 아이콘을 임시 참조 (교체 목록: ASSETS_TODO_V54.md)
   //  v5.4: '1초 소리 퀴즈' · '무궁화 탈출' · '햄버거 쌓기' 삭제, '틀린그림찾기' → '숨은 그림 찾기' 전면 전환,
@@ -161,12 +162,11 @@
     { id: 'stroop',     icon: '🎨', name: '스트룹 색깔 속이기',   sub: '글자 뜻 말고 잉크 색! 3색 버튼으로 18초 연속 정답·콤보!',   bonus: '150/100/50', img: 'assets/v52/icon_simon.png',    grp: 'new54' },
     { id: 'hilow',      icon: '🃏', name: '하이로우 UP/DOWN',   sub: '1~13 카드! 다음 카드가 높을까 낮을까? 연속 콤보!',       bonus: '150/100/50', img: 'assets/v52/icon_dial.png',     grp: 'new54' },
     { id: 'numtouch',   icon: '🔢', name: '1→12 숫자 터치',     sub: '4×3 격자에 섞인 1~12를 순서대로 가장 빨리 터치!',       bonus: '150/100/50', img: 'assets/v52/icon_stop.png',     grp: 'new54' },
-    { id: 'compare',    icon: '⚖️', name: '초고속 대소 비교',    sub: '15초! 두 수식 중 더 큰 쪽을 골라라 (콤보 보너스)',        bonus: '150/100/50', img: 'assets/v52/icon_guard.png',    grp: 'new54' },
+    { id: 'compare',    icon: '⚖️', name: '초고속 대소 비교',    sub: '15초! 두 수식 중 더 큰 쪽을 골라라 · 틀리면 −10점!',      bonus: '150/100/50', img: 'assets/v52/icon_guard.png',    grp: 'new54' },
     { id: 'pairmatch',  icon: '🎴', name: '짝 맞추기 카드',      sub: '4×3 카드를 뒤집어 같은 짝 6쌍을 가장 빨리 찾기!',        bonus: '150/100/50', img: 'assets/v52/icon_cup.png',      grp: 'new54' },
-    // ---------------- v5.7 신규 3종 ----------------
+    // ---------------- v5.7 신규 2종 (v5.8: 폭탄 단어 토스 삭제) ----------------
     { id: 'montage',    icon: '🕵️', name: '도둑 잡아라!',       sub: '몽타주 수배 — 수배 특징 3가지! 용의자 6명 중 진짜 도둑을 잡아라 (30초)', bonus: '150/100/50', img: 'assets/v52/icon_odd.png',   grp: 'new57' },
-    { id: 'receipt',    icon: '🧾', name: '가짜 영수증!',       sub: '영수증 5줄 중 계산이 틀린 딱 1줄을 가장 빨리 찾아라! (40초 · 오답 2초 잠김)', bonus: '150/100/50', img: 'assets/v52/icon_burger.png', grp: 'new57' },
-    { id: 'bombtoss',   icon: '💣', name: '폭탄 단어 토스',      sub: 'TV 주제에 맞는 단어를 외치고 폰의 패스! 버튼으로 넘겨라! 랜덤 타이머 폭발!', bonus: '150/100/50', img: 'assets/v52/icon_bomb.png',  grp: 'new57' }
+    { id: 'receipt',    icon: '🧾', name: '가짜 영수증!',       sub: '영수증 5줄 중 계산이 틀린 딱 1줄을 가장 빨리 찾아라! (40초 · 오답 2초 잠김)', bonus: '150/100/50', img: 'assets/v52/icon_burger.png', grp: 'new57' }
   ];
   QS.MINIGAME_IDS = QS.MINIGAMES.map(function (m) { return m.id; });
   QS.MINIGAME_MAP = {};
@@ -175,7 +175,7 @@
   QS.miniImg = function (id) { var m = QS.miniInfo(id); return m && m.img ? m.img : ''; };
   QS.MINI_BONUS = [150, 100, 50, 0];
   QS.MINI_ROT_KEY = 'qs-mini-rot-v1';
-  // 보드 로테이션은 남은 19종 전체에서 (라운드 수 - 1)종
+  // 보드 로테이션은 남은 18종 전체에서 (라운드 수 - 1)종
   QS.MINI_ROT_IDS = QS.MINIGAME_IDS.slice();
 
   // v5.4: 숨은 그림 찾기 60초 시간제 (그림 3장 · 그림당 숨은 물건 5개 · 다 찾으면 다음 그림)
