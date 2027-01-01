@@ -1,0 +1,15 @@
+영어 퀘스트(영단어 탐험대) · 일본어 킹덤 효과음 — OpenGameArt CC0 (저작자 표기 의무 없음, 출처 기록용)
+원본은 전부 CC0 라이선스로 공개된 팩에서 7개 클립만 골라 트림·페이드·피크 정규화 후
+모노 44.1kHz 96kbps MP3 로 변환했습니다.
+
+click.mp3    : click3.wav    — "51 UI sound effects (buttons, switches and clicks)" / Kenney
+               https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks
+correct.mp3  : positive.wav  — "GUI Sound Effects" / Lokif
+wrong.mp3    : negative_2.wav — "GUI Sound Effects" / Lokif
+               https://opengameart.org/content/gui-sound-effects
+coin.mp3     : Coin01.aif    — "Level up, power up, Coin get (13 Sounds)" / wobbleboxx
+levelup.mp3  : Rise02.aif    — "Level up, power up, Coin get (13 Sounds)" / wobbleboxx
+summon.mp3   : Upper01.aif   — "Level up, power up, Coin get (13 Sounds)" / wobbleboxx
+               https://opengameart.org/content/level-up-power-up-coin-get-13-sounds
+clear.mp3    : completetask_0.mp3 — "Completion sound." / HaelDB (Brandon Morris) — CC0 · OGA-BY 3.0 병기(CC0 로 이용)
+               https://opengameart.org/content/completion-sound
