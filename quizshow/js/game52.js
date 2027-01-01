@@ -1,8 +1,9 @@
-/* 신영네 파티 v5.4 — 미니게임 공용 데이터·헬퍼 (host / player / engine 공통, ES5)
- *  - QS.M52 : 자체 완결형(G52) 미니게임 메타 + 라운드 데이터 빌더 (주사위·블럭·샤프심·줌아웃·스트룹·하이로우·숫자터치·대소비교·짝맞추기)
+/* 신영네 파티 v5.7 — 미니게임 공용 데이터·헬퍼 (host / player / engine 공통, ES5)
+ *  - QS.M52 : 자체 완결형(G52) 미니게임 메타 + 라운드 데이터 빌더 (주사위·블럭·샤프심·줌아웃·스트룹·하이로우·숫자터치·대소비교·짝맞추기·몽타주·영수증)
  *  - QS.CTRL : 폰 리모컨 ▲ 삼각형 3색 버튼 (위 초록 · 아래왼쪽 빨강 · 아래오른쪽 파랑)
  *  - QS.HIDDEN_BOARDS : 숨은 그림 찾기 배경 3장 + 숨은 물건 좌표(x%, y%, r%)
  *  - QS.PAIR_CARDS : 짝 맞추기 카드 앞면 3D 일러스트 6종
+ *  - v5.7: 도둑 잡아라! 몽타주 수배(MONTAGE) · 가짜 영수증 잡아라!(RECEIPT) · 폭탄 단어 토스(BOMB_TOPICS)
  *  - v5.4: 1초 소리 퀴즈(SNDQ)·틀린그림찾기 SVG(FD) 삭제
  */
 (function () {
@@ -254,6 +255,220 @@
   QS.m52PairmatchData = function () {
     var deck = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
     return { deck: QS.shuffle(deck), pairs: 6, durMs: QS.PAIRMATCH_CAP_MS };
+  };
+
+  // ================= v5.7: 신규 3종 데이터 빌더 =================
+  // 시드 셔플(테스트 재현용)
+  function shuffleRe(a, re) {
+    var arr = a.slice();
+    for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(re() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+    return arr;
+  }
+  // 0..n-1 중 cur 가 아닌 값 하나
+  function pickOther(re, n, cur) {
+    var v = Math.floor(re() * (n - 1));
+    return v >= cur ? v + 1 : v;
+  }
+
+  // ① 🕵️ 도둑 잡아라! 몽타주 수배 — 모자·안경·가방 3가지 특징 조합.
+  //    수배 특징(thief)과 3가지가 모두 같은 용의자는 6명 중 딱 1명! (나머지 5명은 최소 1가지가 다르다)
+  QS.MONTAGE_MS = 30000;
+  QS.MONTAGE_ROUNDS = 8;
+  QS.MONTAGE_SUSPECTS = 6;
+  QS.MONTAGE_HATS = [
+    { id: 0, name: '모자 없음', color: '#94a3b8', dark: '#64748b' },
+    { id: 1, name: '빨간 모자', color: '#ef4444', dark: '#b91c1c' },
+    { id: 2, name: '파란 모자', color: '#3b82f6', dark: '#1d4ed8' },
+    { id: 3, name: '노란 모자', color: '#facc15', dark: '#ca8a04' }
+  ];
+  QS.MONTAGE_GLASSES = [
+    { id: 0, name: '안경 없음' },
+    { id: 1, name: '동그란 안경' },
+    { id: 2, name: '선글라스' }
+  ];
+  QS.MONTAGE_BAGS = [
+    { id: 0, name: '가방 없음', color: '#94a3b8', dark: '#64748b' },
+    { id: 1, name: '빨간 가방', color: '#ef4444', dark: '#b91c1c' },
+    { id: 2, name: '파란 가방', color: '#3b82f6', dark: '#1d4ed8' },
+    { id: 3, name: '초록 가방', color: '#22c55e', dark: '#15803d' }
+  ];
+  QS.montageKey = function (s) { return s.h + '-' + s.g + '-' + s.b; };
+  QS.montageWords = function (s) {
+    return [QS.MONTAGE_HATS[s.h].name, QS.MONTAGE_GLASSES[s.g].name, QS.MONTAGE_BAGS[s.b].name];
+  };
+  QS.montageMatches = function (sus, thief) {
+    return sus.h === thief.h && sus.g === thief.g && sus.b === thief.b;
+  };
+  QS.montageRound = function (re) {
+    var thief = { h: 1 + Math.floor(re() * 3), g: 1 + Math.floor(re() * 2), b: 1 + Math.floor(re() * 3) };   // 수배 용의자는 모자·안경·가방을 모두 착용
+    var list = [thief], used = {};
+    used[QS.montageKey(thief)] = true;
+    // 1) 많이 닮은 용의자 2명 — 딱 한 가지만 다르다
+    for (var k = 0; k < 2; k++) {
+      for (var t = 0; t < 40; t++) {
+        var d = { h: thief.h, g: thief.g, b: thief.b };
+        var which = (k + Math.floor(re() * 3)) % 3;
+        if (which === 0) d.h = pickOther(re, 4, thief.h);
+        else if (which === 1) d.g = pickOther(re, 3, thief.g);
+        else d.b = pickOther(re, 4, thief.b);
+        var key = QS.montageKey(d);
+        if (used[key]) continue;
+        used[key] = true; list.push(d); break;
+      }
+    }
+    // 2) 나머지는 무작위 용의자 (정답·이미 나온 조합 제외)
+    var guard = 0;
+    while (list.length < QS.MONTAGE_SUSPECTS && guard < 500) {
+      guard++;
+      var c = { h: Math.floor(re() * 4), g: Math.floor(re() * 3), b: Math.floor(re() * 4) };
+      var ck = QS.montageKey(c);
+      if (used[ck]) continue;
+      used[ck] = true; list.push(c);
+    }
+    // 3) 섞어서 2×3 카드 순서로 → 정답 위치
+    var mixed = shuffleRe(list, re);
+    var ans = -1;
+    for (var i = 0; i < mixed.length; i++) if (QS.montageMatches(mixed[i], thief)) ans = i;
+    return { thief: thief, suspects: mixed, ans: ans };
+  };
+  QS.m52MontageData = function (seed) {
+    var re = rng(seed), rounds = [];
+    for (var r = 0; r < QS.MONTAGE_ROUNDS; r++) rounds.push(QS.montageRound(re));
+    return { rounds: rounds, durMs: QS.MONTAGE_MS };
+  };
+  // 몽타주 용의자 얼굴 SVG (viewBox 0 0 100 116) — 모자·안경·가방을 뚜렷한 색·깔끔한 도형으로 단순화
+  QS.montageSvg = function (sus) {
+    sus = sus || { h: 0, g: 0, b: 0 };
+    var hat = QS.MONTAGE_HATS[sus.h] || QS.MONTAGE_HATS[0];
+    var bag = QS.MONTAGE_BAGS[sus.b] || QS.MONTAGE_BAGS[0];
+    var o = [];
+    o.push('<svg class="mg-svg" viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">');
+    // 가방 (몸 뒤 오른쪽 어깨)
+    if (sus.b) {
+      o.push('<path d="M70 78 Q77 64 85 76" fill="none" stroke="' + bag.dark + '" stroke-width="4" stroke-linecap="round"/>');
+      o.push('<rect x="65" y="72" width="26" height="30" rx="8" fill="' + bag.color + '" stroke="' + bag.dark + '" stroke-width="3"/>');
+      o.push('<path d="M65 85 Q78 92 91 85" fill="none" stroke="' + bag.dark + '" stroke-width="3" stroke-linecap="round"/>');
+      o.push('<circle cx="78" cy="87" r="2.8" fill="#fff"/>');
+    }
+    // 몸통(셔츠) + 깃
+    o.push('<path d="M14 116 Q16 85 50 83 Q84 85 86 116 Z" fill="#6d28d9" stroke="#4c1d95" stroke-width="3"/>');
+    o.push('<path d="M40 83 L50 95 L60 83 Z" fill="#ede9fe"/>');
+    // 목
+    o.push('<rect x="43" y="73" width="14" height="13" rx="5" fill="#f2c49b"/>');
+    // 귀 · 얼굴
+    o.push('<ellipse cx="21" cy="58" rx="4.6" ry="5.8" fill="#ffd9b3" stroke="#e8b98f" stroke-width="1.5"/>');
+    o.push('<ellipse cx="79" cy="58" rx="4.6" ry="5.8" fill="#ffd9b3" stroke="#e8b98f" stroke-width="1.5"/>');
+    o.push('<ellipse cx="50" cy="56" rx="28" ry="29" fill="#ffd9b3" stroke="#e8b98f" stroke-width="2"/>');
+    // 머리카락
+    o.push('<path d="M22 55 Q22 22 50 22 Q78 22 78 55 Q75 39 63 34 Q50 42 33 35 Q25 41 22 55 Z" fill="#3b2a20"/>');
+    // 볼 · 눈썹 · 눈 · 입
+    o.push('<circle cx="33" cy="67" r="4.4" fill="#fda4af" opacity=".55"/><circle cx="67" cy="67" r="4.4" fill="#fda4af" opacity=".55"/>');
+    o.push('<path d="M34 48 Q40 44.5 46 48" fill="none" stroke="#3b2a20" stroke-width="2.4" stroke-linecap="round"/>');
+    o.push('<path d="M54 48 Q60 44.5 66 48" fill="none" stroke="#3b2a20" stroke-width="2.4" stroke-linecap="round"/>');
+    o.push('<circle cx="40" cy="58" r="3.4" fill="#1f2937"/><circle cx="60" cy="58" r="3.4" fill="#1f2937"/>');
+    o.push('<circle cx="41.2" cy="56.8" r="1.1" fill="#fff"/><circle cx="61.2" cy="56.8" r="1.1" fill="#fff"/>');
+    o.push('<path d="M43 71 Q50 78 57 71" fill="none" stroke="#7c2d12" stroke-width="2.8" stroke-linecap="round"/>');
+    // 안경 — 1: 동그란 안경 / 2: 선글라스
+    if (sus.g === 1) {
+      o.push('<circle cx="40" cy="58" r="9" fill="rgba(219,234,254,.4)" stroke="#111827" stroke-width="2.8"/>');
+      o.push('<circle cx="60" cy="58" r="9" fill="rgba(219,234,254,.4)" stroke="#111827" stroke-width="2.8"/>');
+      o.push('<path d="M49 58 L51 58 M31 56 L22 53 M69 56 L78 53" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>');
+    } else if (sus.g === 2) {
+      o.push('<rect x="29" y="50" width="20" height="15" rx="5.5" fill="#111827"/>');
+      o.push('<rect x="51" y="50" width="20" height="15" rx="5.5" fill="#111827"/>');
+      o.push('<rect x="47" y="54.5" width="6" height="3.6" rx="1.5" fill="#111827"/>');
+      o.push('<path d="M33 53.5 L41 53.5 M55 53.5 L63 53.5" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>');
+      o.push('<path d="M29 55 L22 53 M71 55 L78 53" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>');
+    }
+    // 모자 — 1: 빨강 / 2: 파랑 / 3: 노랑
+    if (sus.h) {
+      o.push('<path d="M25 34 Q25 12 50 12 Q75 12 75 34 Z" fill="' + hat.color + '" stroke="' + hat.dark + '" stroke-width="3"/>');
+      o.push('<path d="M20 33 Q50 43 80 33 Q81 41 50 45 Q19 41 20 33 Z" fill="' + hat.dark + '"/>');
+      o.push('<circle cx="50" cy="12" r="3.2" fill="' + hat.dark + '"/>');
+      o.push('<path d="M31 27 Q50 33 69 27" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>');
+    }
+    o.push('</svg>');
+    return o.join('');
+  };
+
+  // ② 🧾 가짜 영수증 잡아라! — 품목 줄 4개 + 합계 줄 1개 = 5줄. 계산이 틀린 줄은 딱 1줄!
+  //    · 품목 줄: "사과 3개 × 1,000원 = 3,000원" (수량 × 단가 = 금액)
+  //    · 합계 줄: "3,000 + 3,000 + 4,800 + 1,500 = 12,300원" (적힌 금액들의 합)
+  //    · 틀린 줄이 품목 줄이면 합계는 적힌 금액들의 합으로 맞춰 두고, 틀린 줄이 합계 줄이면 품목 줄 4개는 모두 맞다.
+  QS.RECEIPT_MS = 40000;
+  QS.RECEIPT_ROUNDS = 10;
+  QS.RECEIPT_ITEMS = ['사과', '우유', '빵', '사탕', '콜라', '과자', '초콜릿', '아이스크림', '바나나', '딸기', '김밥', '라면', '계란', '두부', '요구르트', '주스', '피자', '치킨', '떡볶이', '포도', '수박', '오렌지', '쿠키', '젤리'];
+  QS.RECEIPT_UNITS = [100, 200, 300, 500, 800, 1000, 1500, 2000, 2500, 3000];
+  function receiptBadAmt(re, correct, unit) {
+    var cands = [];
+    function add(v) { v = Math.round(v); if (v > 0 && v !== correct && cands.indexOf(v) < 0) cands.push(v); }
+    add(correct + unit); add(correct - unit);
+    add(correct + 1000); add(correct - 1000);
+    add(correct + 2000);
+    return cands[Math.floor(re() * cands.length)];
+  }
+  QS.m52ReceiptData = function (seed) {
+    var re = rng(seed), rounds = [];
+    for (var r = 0; r < QS.RECEIPT_ROUNDS; r++) {
+      var names = shuffleRe(QS.RECEIPT_ITEMS, re).slice(0, 4);
+      var lines = [], sum = 0;
+      for (var i = 0; i < 4; i++) {
+        var unit = QS.RECEIPT_UNITS[Math.floor(re() * QS.RECEIPT_UNITS.length)];
+        var qty = 2 + Math.floor(re() * 4);            // 2~5개
+        var amt = qty * unit;
+        lines.push({ name: names[i], qty: qty, unit: unit, amt: amt });
+        sum += amt;
+      }
+      var wrong = (re() < 0.3) ? 4 : Math.floor(re() * 4);   // 30%는 합계 줄
+      var total = sum;
+      if (wrong === 4) {
+        var tDeltas = [100, 200, 500, 1000, 1500, 2000];
+        var dv = tDeltas[Math.floor(re() * tDeltas.length)] * (re() < 0.5 ? 1 : -1);
+        if (sum + dv <= 0) dv = Math.abs(dv);
+        total = sum + dv;
+      } else {
+        lines[wrong].amt = receiptBadAmt(re, lines[wrong].amt, lines[wrong].unit);
+        total = 0;
+        for (var j = 0; j < 4; j++) total += lines[j].amt;     // 합계 줄 자체는 적힌 금액의 합으로 항상 맞다
+      }
+      rounds.push({ lines: lines, total: total, wrong: wrong });
+    }
+    return { rounds: rounds, durMs: QS.RECEIPT_MS };
+  };
+  // 검증용: 계산이 틀린 줄 index 목록 (0~3 = 품목 줄, 4 = 합계 줄) — 정상 영수증은 딱 1개
+  QS.receiptBadLines = function (rd) {
+    var bad = [], sum = 0;
+    for (var i = 0; i < rd.lines.length; i++) {
+      var l = rd.lines[i];
+      sum += l.amt;
+      if (l.amt !== l.qty * l.unit) bad.push(i);
+    }
+    if (rd.total !== sum) bad.push(4);
+    return bad;
+  };
+
+  // ③ 💣 폭탄 단어 토스 — TV 주제 + 랜덤 타이머 폭발. 한국 가족 친화 주제 45개
+  QS.BOMB_TOPICS = [
+    { t: '과일', e: '🍎' }, { t: '채소', e: '🥕' }, { t: '동물', e: '🐶' }, { t: '바다 동물', e: '🐳' },
+    { t: '새', e: '🐦' }, { t: '곤충', e: '🐜' }, { t: '음식', e: '🍚' }, { t: '간식', e: '🍪' },
+    { t: '음료수', e: '🥤' }, { t: '빵', e: '🥐' }, { t: '아이스크림', e: '🍦' }, { t: '과자 이름', e: '🍬' },
+    { t: '청주 동네 이름', e: '🏘️' }, { t: '청주 가볼 만한 곳', e: '🗺️' }, { t: '연예인', e: '⭐' }, { t: '가수', e: '🎤' },
+    { t: '나라 이름', e: '🌍' }, { t: '도시 이름', e: '🏙️' }, { t: '학용품', e: '✏️' }, { t: '스포츠', e: '⚽' },
+    { t: '계절', e: '🌸' }, { t: '탈것', e: '🚗' }, { t: '악기', e: '🎸' }, { t: '직업', e: '👮' },
+    { t: '가전제품', e: '📺' }, { t: '옷', e: '👕' }, { t: '꽃', e: '🌷' }, { t: '색깔', e: '🌈' },
+    { t: '가족 호칭', e: '👨‍👩‍👧' }, { t: '포켓몬', e: '⚡' }, { t: '만화·애니 캐릭터', e: '🦸' }, { t: '영화 제목', e: '🎬' },
+    { t: '드라마 제목', e: '📺' }, { t: 'TV 프로그램', e: '🎥' }, { t: '급식 메뉴', e: '🍱' }, { t: '욕실에 있는 물건', e: '🧴' },
+    { t: '주방에 있는 물건', e: '🍳' }, { t: '책상 위에 있는 물건', e: '📚' }, { t: '놀이터에 있는 것', e: '🛝' }, { t: '동물원에 있는 동물', e: '🦁' },
+    { t: '신발 종류', e: '👟' }, { t: '방학에 하는 일', e: '🏖️' }, { t: '생일 파티에 필요한 것', e: '🎂' }, { t: '우리 집에 있는 물건', e: '🏠' },
+    { t: '노래 제목', e: '🎵' }
+  ];
+  // 폭탄 심지 시간(랜덤) — 인원이 많을수록 한 바퀴 도는 시간만큼 조금 더 길게. 2명 11~19초 … 6명 21~33초
+  QS.bombFuseMs = function (nPlayers, rnd) {
+    var f = (typeof rnd === 'function') ? Math.max(0, Math.min(0.9999, Number(rnd()) || 0)) : Math.random();
+    var n = Math.max(1, Math.round(Number(nPlayers) || 2));
+    var min = Math.min(24000, 6000 + n * 2500);
+    var span = Math.min(12000, 5000 + n * 1500);
+    return Math.round(min + f * span);
   };
 
   // ---------------- v5.4: 숨은 그림 찾기 — 배경 3장 + 그림마다 숨은 물건 5개 ----------------

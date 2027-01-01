@@ -780,6 +780,235 @@
     graceOverlay(tm.startAt, '짝 맞추기 카드!', playFrom);
   };
 
+  // ================= v5.7 신규 3종 (폰) =================
+  function numFmt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+
+  // 12) 🕵️ 도둑 잡아라! 몽타주 수배 — 폰 완결형 · 30초 (2×3 카드 6명 중 수배 특징 3가지와 똑같은 진짜 도둑 검거)
+  G.montage = function (p) {
+    var d = p.data, tm = timing(p);
+    var rounds = d.rounds || [];
+    var s = { ri: 0, score: 0, caught: 0, wrongs: 0, combo: 0, best: 0, lock: 0, t0: 0, done: false };
+    waitScreen('🕵️', '몽타주 수배 전단을 붙이는 중…', '수배 특징 3가지와 똑같은 용의자를 6명 중에서 찾으세요!');
+    function finish(allDone) {
+      if (s.done) return; s.done = true;
+      var ms = s.t0 ? (now() - s.t0) : d.durMs;
+      clearGame();
+      var score = s.score;
+      if (allDone) score += Math.max(0, Math.ceil((tm.endAt - now()) / 1000)) * 5;
+      var tie = allDone ? ms : 1e9;
+      var det = allDone ? ('전원 검거 ' + (ms / 1000).toFixed(1) + '초') : ('검거 ' + s.caught + '/' + rounds.length);
+      if (s.wrongs) det += ' · 오인 ' + s.wrongs;
+      submitScore('montage', score, tie, det);
+      sendProg('montage', score, tie, det, true);
+      waitScreen('🕵️', allDone ? '🎉 전원 검거!' : '⏰ 시간 종료!', det + ' · 점수 <b>' + score + '</b>');
+    }
+    function clueHtml(rd) {
+      var w = QS.montageWords(rd.thief);
+      return '<span class="mg-chip mg-chip-h">' + esc(w[0]) + '</span>' +
+        '<span class="mg-chip mg-chip-g">' + esc(w[1]) + '</span>' +
+        '<span class="mg-chip mg-chip-b">' + esc(w[2]) + '</span>';
+    }
+    function renderRound() {
+      var rd = rounds[s.ri];
+      if (!rd) { finish(true); return; }
+      var cards = '';
+      for (var i = 0; i < rd.suspects.length; i++) {
+        cards += '<button type="button" class="mg-card" data-mg="' + i + '">' + QS.montageSvg(rd.suspects[i]) + '</button>';
+      }
+      stage().innerHTML = '<div class="mg-wrap">' +
+        '<div class="mg-clue"><span class="mg-clue-l">🕵️ 수배 특징</span><div class="mg-clue-row" id="mgClue">' + clueHtml(rd) + '</div></div>' +
+        '<div class="mg-head"><span class="mg-ri" id="mgRi">' + (s.ri + 1) + ' / ' + rounds.length + '</span><b class="ctl-score" id="mgScore">' + s.score + '</b></div>' +
+        '<div class="dc-fb" id="mgFb"></div>' +
+        '<div class="mg-grid" id="mgGrid">' + cards + '</div></div>';
+      var root = $('#mgGrid');
+      if (root) root.addEventListener('pointerdown', function (ev) {
+        if (s.done || now() < s.lock) return;
+        var t = ev.target;
+        while (t && t !== root && !(t.getAttribute && t.getAttribute('data-mg') != null)) t = t.parentNode;
+        if (!t || t === root) return;
+        ev.preventDefault();
+        var idx = Number(t.getAttribute('data-mg'));
+        var cur = rounds[s.ri];
+        if (!cur) return;
+        var fb = $('#mgFb');
+        if (!s.t0) s.t0 = now();
+        if (idx === cur.ans) {
+          // 진짜 도둑 검거!
+          s.caught++; s.combo++; if (s.combo > s.best) s.best = s.combo;
+          var gain = 20 + Math.min(10, (s.combo - 1) * 2);
+          s.score += gain;
+          t.classList.add('ok');
+          sfx(s.combo >= 3 ? 'comboFanfare' : 'hiddenFound', { n: s.combo }); QS.vib(20);
+          if (fb) { fb.textContent = '✅ 검거! +' + gain + (s.combo >= 2 ? (' 🔥' + s.combo) : ''); fb.className = 'dc-fb show good'; }
+          var scOk = $('#mgScore'); if (scOk) scOk.textContent = s.score;
+          sendProg('montage', s.score, -s.caught, s.caught + '명 검거', true);
+          s.ri++;
+          addTimer(function () {
+            if (s.done) return;
+            if (s.ri >= rounds.length) { finish(true); return; }
+            renderRound();
+          }, 320);
+        } else {
+          // 시민 오인 체포 — 감점 + 짧은 잠김(1.5초)
+          s.wrongs++; s.combo = 0; s.score = Math.max(0, s.score - 10); s.lock = now() + 1500;
+          t.classList.remove('bad'); void t.offsetWidth; t.classList.add('bad');
+          sfx('wrong'); QS.vib([30, 30, 30]);
+          if (fb) { fb.textContent = '❌ 시민이에요! −10 · 잠깐 잠김'; fb.className = 'dc-fb show bad'; }
+          var sc = $('#mgScore'); if (sc) sc.textContent = s.score;
+          sendProg('montage', s.score, 1e9, '오인 ' + s.wrongs, true);
+        }
+      });
+    }
+    function playFrom() {
+      setChip(m52ChipText(p, '🕵️ 도둑 잡아라! 몽타주 수배'));
+      renderRound();
+      addInt(function () {
+        if (s.done) return;
+        var rem = Math.max(0, tm.endAt - now());
+        setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
+        if (rem <= 0) finish(false);
+      }, 100);
+    }
+    graceOverlay(tm.startAt, '도둑 잡아라! 몽타주 수배', playFrom);
+  };
+
+  // 13) 🧾 가짜 영수증 잡아라! — 폰 완결형 · 40초 (영수증 5줄 중 계산이 틀린 딱 1줄 찾기 · 오답 2초 잠김)
+  G.receipt = function (p) {
+    var d = p.data, tm = timing(p);
+    var rounds = d.rounds || [];
+    var s = { ri: 0, score: 0, caught: 0, wrongs: 0, combo: 0, best: 0, lock: 0, t0: 0, done: false };
+    waitScreen('🧾', '영수증을 뽑는 중…', '5줄 중 계산이 틀린 딱 1줄을 가장 빨리 찾으세요!');
+    function finish(allDone) {
+      if (s.done) return; s.done = true;
+      var ms = s.t0 ? (now() - s.t0) : d.durMs;
+      clearGame();
+      var score = s.score;
+      if (allDone) score += Math.max(0, Math.ceil((tm.endAt - now()) / 1000)) * 8;
+      var tie = allDone ? ms : 1e9;
+      var det = allDone ? ('전부 찾음 ' + (ms / 1000).toFixed(1) + '초') : ('정답 ' + s.caught + '/' + rounds.length);
+      if (s.wrongs) det += ' · 오답 ' + s.wrongs;
+      submitScore('receipt', score, tie, det);
+      sendProg('receipt', score, tie, det, true);
+      waitScreen('🧾', allDone ? '🎉 가짜 영수증 전부 검거!' : '⏰ 시간 종료!', det + ' · 점수 <b>' + score + '</b>');
+    }
+    function lineHtml(l, i) {
+      return '<button type="button" class="rc-line" data-rc="' + i + '">' +
+        '<span class="rc-name">' + esc(l.name) + '</span>' +
+        '<span class="rc-calc">' + l.qty + '개 × ' + numFmt(l.unit) + '원 = <b>' + numFmt(l.amt) + '원</b></span></button>';
+    }
+    function totalHtml(rd) {
+      var parts = [];
+      for (var i = 0; i < rd.lines.length; i++) parts.push(numFmt(rd.lines[i].amt));
+      return '<button type="button" class="rc-line rc-total" data-rc="4">' +
+        '<span class="rc-name">합계</span>' +
+        '<span class="rc-calc">' + parts.join(' + ') + ' = <b>' + numFmt(rd.total) + '원</b></span></button>';
+    }
+    function renderRound() {
+      var rd = rounds[s.ri];
+      if (!rd) { finish(true); return; }
+      var lines = '';
+      for (var i = 0; i < rd.lines.length; i++) lines += lineHtml(rd.lines[i], i);
+      stage().innerHTML = '<div class="rc-wrap">' +
+        '<div class="ctl-head"><b class="ctl-score" id="rcScore">' + s.score + '</b><span id="rcInfo">' + (s.ri + 1) + ' / ' + rounds.length + ' · 틀린 1줄을 찾아라!</span></div>' +
+        '<div class="dc-fb" id="rcFb"></div>' +
+        '<div class="rc-paper" id="rcPaper"><div class="rc-title">🧾 영수증 — 계산이 틀린 딱 1줄!</div>' + lines + totalHtml(rd) + '</div></div>';
+      var root = $('#rcPaper');
+      if (root) root.addEventListener('pointerdown', function (ev) {
+        if (s.done || now() < s.lock) return;
+        var t = ev.target;
+        while (t && t !== root && !(t.getAttribute && t.getAttribute('data-rc') != null)) t = t.parentNode;
+        if (!t || t === root) return;
+        ev.preventDefault();
+        var idx = Number(t.getAttribute('data-rc'));
+        var cur = rounds[s.ri];
+        if (!cur) return;
+        var fb = $('#rcFb');
+        if (!s.t0) s.t0 = now();
+        if (idx === cur.wrong) {
+          // 가짜 영수증 찾음!
+          s.caught++; s.combo++; if (s.combo > s.best) s.best = s.combo;
+          var gain = 20 + Math.min(10, (s.combo - 1) * 2);
+          s.score += gain;
+          t.classList.add('ok');
+          sfx(s.combo >= 3 ? 'comboFanfare' : 'correct', { n: s.combo }); QS.vib(20);
+          if (fb) { fb.textContent = '✅ 정답! +' + gain + (s.combo >= 2 ? (' 🔥' + s.combo) : ''); fb.className = 'dc-fb show good'; }
+          var scOkR = $('#rcScore'); if (scOkR) scOkR.textContent = s.score;
+          sendProg('receipt', s.score, -s.caught, s.caught + '개 정답', true);
+          s.ri++;
+          addTimer(function () {
+            if (s.done) return;
+            if (s.ri >= rounds.length) { finish(true); return; }
+            renderRound();
+          }, 360);
+        } else {
+          // 오답 — 2초 잠김
+          s.wrongs++; s.combo = 0; s.lock = now() + 2000;
+          t.classList.remove('bad'); void t.offsetWidth; t.classList.add('bad');
+          sfx('wrong'); QS.vib([30, 30, 30]);
+          if (fb) { fb.textContent = '❌ 그 줄은 계산이 맞아요! 2초 잠김'; fb.className = 'dc-fb show bad'; }
+          sendProg('receipt', s.score, 1e9, '오답 ' + s.wrongs, true);
+        }
+      });
+    }
+    function playFrom() {
+      setChip(m52ChipText(p, '🧾 가짜 영수증 잡아라!'));
+      renderRound();
+      addInt(function () {
+        if (s.done) return;
+        var rem = Math.max(0, tm.endAt - now());
+        setTimerTxt('⏱ ' + Math.ceil(rem / 1000) + '초');
+        if (rem <= 0) finish(false);
+      }, 100);
+    }
+    graceOverlay(tm.startAt, '가짜 영수증 잡아라!', playFrom);
+  };
+
+  // 14) 💣 폭탄 단어 토스 (턴제 · 랜덤 타이머) — 주제에 맞는 단어를 입으로 외치고 '패스!' 버튼으로 넘기기
+  function showBtState(d) {
+    clearGame();
+    var chipBase = (d.round ? ('🎁 R' + d.round + ' 보너스 미니게임') : (d.arcade ? '🎮 천국' : '🎮 미니게임'));
+    if (d.grace) {
+      showM52(chipBase + ' · 💣 폭탄 단어 토스',
+        '<div class="g52-wait"><div class="gw-ico">💣</div><div class="gw-t">폭탄 단어 토스!</div>' +
+        '<div class="gw-s">주제에 맞는 단어를 입으로 외치고,<br>폰의 <b>패스!</b> 버튼으로 다음 사람에게 넘기세요!</div></div>');
+      graceOverlay(localStartFrom(d), '폭탄 단어 토스!', function () { });
+      return;
+    }
+    var myPid = me().pid;
+    var isHost = PH().hostPid() === myPid;
+    var myTurn = d.holderPid === myPid;
+    var topic = d.topic || { t: '', e: '💣' };
+    var order = d.order || [];
+    var orderHtml = order.map(function (o) {
+      var on = o.pid === d.holderPid;
+      return '<span class="bt-od' + (on ? ' on' : '') + (o.pid === myPid ? ' me' : '') + '">' + QS.avatarHtml(o.avatar) + '<b>' + esc(o.nick) + '</b></span>';
+    }).join('');
+    var html = '<div class="bt-wrap' + (myTurn ? ' myturn' : ' waiting') + '">' +
+      '<div class="bt-topic"><span class="bt-topic-e">' + esc(topic.e) + '</span><b class="bt-topic-t">' + esc(topic.t) + '</b></div>' +
+      '<div class="bt-order">' + orderHtml + '</div>' +
+      '<div class="bt-holder">' + (myTurn ? '🔥 <b>내가 폭탄을 들고 있어요!</b><br>단어를 외쳤으면 <b>패스!</b> 를 누르세요!' : '<b>' + esc(d.holderNick) + '</b>님이 폭탄을 들고 있어요…</div>') +
+      '<div class="bt-bomb"><img src="assets/v52/bomb.png" alt=""></div>' +
+      '<button type="button" class="bt-pass" id="btPass"' + (myTurn ? '' : ' disabled aria-disabled="true"') + '><b>패스!</b><small>다음 사람에게 넘기기 ➡️</small></button>' +
+      (isHost ? '<button type="button" class="bt-force" id="btForce">👑 방장: 다음 사람으로</button>' : '') +
+      '</div>';
+    showM52(chipBase + ' · 💣 폭탄 단어 토스', html);
+    var passed = false;
+    var pb = $('#btPass');
+    if (pb) pb.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault();
+      if (!myTurn || passed || pb.disabled) return;
+      passed = true; pb.disabled = true; pb.classList.add('pressed');
+      QS.vib(25); sfx('c31Pass');
+      send({ t: 'btPass' });
+    });
+    var fbtn = $('#btForce');
+    if (fbtn) fbtn.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault();
+      sfx('select'); PH().sendHostCtl({ action: 'btForce' });
+    });
+    if (myTurn) { QS.vib([50, 40, 50]); sfx('bombTick', { n: 6 }); }
+  }
+
   // ================= 숨은 그림 찾기 60초 (폰) — v5.4: 배경 3장 · 그림마다 숨은 물건 5개 =================
   function showOdd52Start(p) {
     clearGame();
@@ -1033,6 +1262,8 @@
       case 'arcade': showArcade(msg); return true;
       case 'c31State': showC31(msg); return true;
       case 'c31Reject': toast(msg.reason || '지금은 누를 수 없어요.'); return true;
+      case 'btState': showBtState(msg); return true;
+      case 'btReject': toast(msg.reason || '지금은 넘길 수 없어요.'); return true;
       case 'm52Ack': {
         // v5.5: 제출이 거절된 이유를 폰에 보여준다 (host52 onGuest m52sub 응답 짝)
         if (msg.ok === false) {

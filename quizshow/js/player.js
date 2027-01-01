@@ -130,7 +130,7 @@
   // v4: TV 상태 동기화 (stateSeq·phase·qKey)
   var curState = { seq: 0, phase: '', qKey: '' };
   var lastSyncReq = 0;
-  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1, cupStart: 1, cupPick: 1, cupResult: 1, moleStart: 1, moleResult: 1, oddStart: 1, oddResult: 1, trafficStart: 1, trafficResult: 1, simonStart: 1, simonLevel: 1, simonInput: 1, simonResult: 1, m52Start: 1, m52Result: 1, c31State: 1, arcade: 1 };
+  var STATE_TYPES = { lobby: 1, pick: 1, board: 1, question: 1, reveal: 1, stopStart: 1, stopResult: 1, roulette: 1, rouletteResult: 1, final: 1, cupStart: 1, cupPick: 1, cupResult: 1, moleStart: 1, moleResult: 1, oddStart: 1, oddResult: 1, trafficStart: 1, trafficResult: 1, simonStart: 1, simonLevel: 1, simonInput: 1, simonResult: 1, m52Start: 1, m52Result: 1, c31State: 1, btState: 1, arcade: 1 };
 
   // v4: 내 문제 추가 화면 (QR addq=1 모드 또는 방장 폰 패널)
   var ADDQ_MODE = params.get('addq') === '1';
@@ -924,7 +924,7 @@
         el.hpRoundInc.disabled = rounds >= QS.MAX_ROUNDS;
       }
     }
-    if (m === 'board') el.hpDesc.textContent = rounds + '라운드 보드 ' + (rounds * QS.BOARD_Q_PER_ROUND) + '문제 · 라운드마다 끝나면 🎰 미니게임 룰렛(16종 랜덤) · 마지막 라운드 🔥 2배 역전 찬스 · ' + QS.estText(rounds);
+    if (m === 'board') el.hpDesc.textContent = rounds + '라운드 보드 ' + (rounds * QS.BOARD_Q_PER_ROUND) + '문제 · 라운드마다 끝나면 🎰 미니게임 룰렛(19종 랜덤) · 마지막 라운드 🔥 2배 역전 찬스 · ' + QS.estText(rounds);
     // v5.1: 방장 폰 미니게임 선택 칩
     if (el.hpMiniRow) {
       var curMini = cfg.miniPick || null;

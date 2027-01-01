@@ -58,7 +58,8 @@
   var GAME_VOICE = {
     dice: ['game_dice'], blockpull: ['game_block'],
     count31: ['game_bomb', 'bomb1'], mash: ['game_pencil'], zoomout: ['game_zoomout'],
-    cup: ['game_cup'], mole: ['game_mole'], odd: ['mini_start'], traffic: ['game_traffic'], simon: ['game_simon'], stop: ['game_stop']
+    cup: ['game_cup'], mole: ['game_mole'], odd: ['mini_start'], traffic: ['game_traffic'], simon: ['game_simon'], stop: ['game_stop'],
+    montage: ['mini_start', 'mstart1'], receipt: ['mini_start', 'mstart1'], bombtoss: ['bomb1', 'bomb2']
   };
   function unlockAll() {
     try { if (QS.Audio && QS.Audio.unlock) QS.Audio.unlock(); } catch (e) {}
@@ -626,6 +627,30 @@
     }
   };
 
+  // ================= v5.7 신규 3종 TV 무대 (몽타주 · 영수증 · 폭탄 단어 토스) =================
+  TVG.montage = {
+    start: function (p) {
+      H.el.g52Stage.innerHTML =
+        '<div class="tv-mg"><div class="tv-mg-title">🕵️ 도둑 잡아라! <b>몽타주 수배</b></div>' +
+        '<div class="tv-mg-sub">📱 <b>폰 화면</b>에 뜬 <b>수배 특징 3가지</b>와 똑같은 용의자를 <b>6명</b> 중에서 찾아 터치!<br>오인 체포하면 <b>−10점</b>·잠깐 잠김 · <b>30초</b> 동안 최대한 많이 검거!</div>' +
+        '<div class="tv-mg-feats"><div class="tv-mg-feat"><span>🧢</span>모자</div><div class="tv-mg-feat"><span>👓</span>안경</div><div class="tv-mg-feat"><span>👜</span>가방</div></div>' +
+        '<div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div></div>';
+    }
+  };
+  TVG.receipt = {
+    start: function (p) {
+      H.el.g52Stage.innerHTML =
+        '<div class="tv-rc"><div class="tv-rc-title">🧾 가짜 영수증 <b>잡아라!</b></div>' +
+        '<div class="tv-rc-paper"><b>🧾 영수증 예시 — 계산이 틀린 줄이 가짜!</b>' +
+        '<div class="tv-rc-row"><em>사과</em><span>3개 × 1,000원 = 3,000원</span></div>' +
+        '<div class="tv-rc-row q"><em>빵</em><span>4개 × 1,200원 = 5,800원 ❌</span></div>' +
+        '<div class="tv-rc-row"><em>우유</em><span>2개 × 1,500원 = 3,000원</span></div>' +
+        '</div>' +
+        '<div class="tv-rc-sub">📱 <b>폰</b>의 영수증 <b>5줄</b> 중 <b>계산이 틀린 딱 1줄</b>을 가장 빨리 터치!<br>맞히면 다음 영수증 · 오답이면 <b>2초 잠김</b> · <b>40초</b>!</div>' +
+        '<div class="g52-prog" id="g52ProgBox">' + progHtml(p.players) + '</div></div>';
+    }
+  };
+
   function renderM52Result(d) {
     var el = H.el;
     clearInterval(st.tick);
@@ -642,12 +667,18 @@
         '<b class="g52r-bonus">' + (r.bonus > 0 ? ('+' + QS.fmt(r.bonus)) : '+0') + '</b>' +
         '<span class="g52r-total">' + QS.fmt(r.total) + '</span></div>';
     }).join('');
+    var boom = '';
+    if (d.explodedPid) {
+      var bnick = ''; (d.results || []).forEach(function (r) { if (r.pid === d.explodedPid) bnick = r.nick; });
+      boom = '<div class="g52-boom">💥 펑! <b>' + esc(bnick) + '</b> 폭발!</div>';
+    }
     el.g52Stage.innerHTML = '<div class="g52-res"><div class="g52-res-head"><span class="g52-res-icon">' + (d.icon || '🏆') + '</span> ' +
-      esc(d.title || '') + ' 결과 <small>1등 +150 · 2등 +100 · 3등 +50</small></div><div class="g52-res-list">' + rows + '</div>' +
+      esc(d.title || '') + ' 결과 <small>1등 +150 · 2등 +100 · 3등 +50</small></div>' + boom + '<div class="g52-res-list">' + rows + '</div>' +
       '<p class="g52-res-next">' + (d.test ? '잠시 후 대기실로 돌아가요' : (d.arcade ? '잠시 후 미니게임 천국으로 돌아가요!' : '잠시 후 다음 단계로 이어져요')) + '… <button type="button" class="pill-btn" id="g52NextBtn">다음 ▶</button></p></div>';
     var nb = $('#g52NextBtn'); if (nb) nb.addEventListener('click', function () { var e = eng(); if (e) e.goNext(); });
     var top = (d.results || [])[0];
-    sfx('fanfare'); sfx('applause');
+    if (d.explodedPid) { sfx('explosion'); sfx('applause'); }
+    else { sfx('fanfare'); sfx('applause'); }
     H.renderScorebar(eng().playerList());
     if (top && top.bonus > 0) sayOne(['mini_win', 'corr1', 'corr2']); else say('correct');
   }
@@ -862,6 +893,11 @@
         if (!cr.ok) sendTo(pid, { t: 'c31Reject', reason: cr.reason || '지금은 누를 수 없어요.' });
         break;
       }
+      case 'btPass': {
+        var br = e.btPass(pid, false);
+        if (!br.ok) sendTo(pid, { t: 'btReject', reason: br.reason || '지금은 넘길 수 없어요.' });
+        break;
+      }
       default: return false;
     }
     return true;
@@ -886,6 +922,12 @@
     }
     if (act === 'arcadeRandom') { unlockAll(); e.arcadeRandom(); return true; }
     if (act === 'exitArcade') { if (e.mode === 'arcade') e.exitArcade(); return true; }
+    if (act === 'btForce') {
+      // v5.7: 폭탄 단어 토스 — 방장 안전장치. 보유자가 버티면 방장이 대신 다음 사람으로 넘긴다
+      var fr = e.btPass(pid, true);
+      if (!fr.ok) sendTo(pid, { t: 'btReject', reason: fr.reason || '지금은 넘길 수 없어요.' });
+      return true;
+    }
     if (act === 'miniExit') {
       // v5.3: 폰 방장의 '↩ 나가기' — 천국 메뉴/대기실/다음 단계로
       if (e.mode === 'arcade' && e.phase === 'arcade') { e.exitArcade(); return true; }
@@ -938,7 +980,69 @@
       return true;
     }
     if (e.phase === 'c31' && e.g31) { sendTo(pid, e.c31Payload()); return true; }
+    if (e.phase === 'bombtoss' && e.gbt) { sendTo(pid, e.btPayload()); return true; }
     return false;
+  }
+
+  // ================= v5.7 💣 폭탄 단어 토스 (TV) =================
+  //  유예: 주제 + 규칙 + 3-2-1 → 본 게임: TV에 주제만 크게, 폭탄·보유자 프로필 떨림(남은 시간은 숫자로 숨김)
+  function tvBombTossIntro(d) {
+    var el = H.el;
+    if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+    H.beginState('bombtoss', 'BT');
+    H.showScene('g52');
+    el.g52Chip.textContent = d.test ? '🎮 대기실 체험' : (d.round ? ('🎁 R' + d.round + ' 보너스 미니게임') : '🎮 미니게임');
+    el.g52Cat.textContent = '💣 폭탄 단어 토스';
+    if (el.g52Timer) el.g52Timer.textContent = '';
+    var tp = d.topic || { t: '', e: '💣' };
+    el.g52Stage.innerHTML = '<div class="tv-bt intro"><div class="tv-bt-topic"><span class="tv-bt-e">' + esc(tp.e) + '</span><b>' + esc(tp.t) + '</b><span class="tv-bt-topic-l">주제</span></div>' +
+      '<div class="tv-bt-bomb"><img src="assets/v52/bomb.png" alt=""></div>' +
+      '<div class="tv-bt-rule">💣 <b>폭탄 단어 토스</b> — 주제에 맞는 단어를 <b>입으로</b> 외치고, 폰의 <b>패스!</b> 버튼으로 다음 사람에게 넘기세요!<br>새는 랜덤! 💥 <b>터지는 순간 폭탄을 들고 있던 사람이 탈락!</b></div></div>';
+    tvGrace(d.graceUntil, '💣 폭탄 단어 토스 — 주제에 맞는 단어를 외치고 폰의 패스! 로 넘기세요!', function () { }, GAME_VOICE.bombtoss);
+  }
+  function tvBombToss(d) {
+    var el = H.el;
+    if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+    H.showScene('g52');
+    el.g52Chip.textContent = d.test ? '🎮 대기실 체험' : (d.round ? ('🎁 R' + d.round + ' 보너스 미니게임') : '🎮 미니게임');
+    el.g52Cat.textContent = '💣 폭탄 단어 토스';
+    if (el.g52Timer) el.g52Timer.textContent = '';
+    var tp = d.topic || { t: '', e: '💣' };
+    var prog = {};
+    (d.players || []).forEach(function (p) { prog[p.pid] = { score: (d.passes && d.passes[p.pid]) || 0 }; });
+    el.g52Stage.innerHTML =
+      '<div class="tv-bt" id="tvBt">' +
+        '<div class="tv-bt-topic"><span class="tv-bt-e">' + esc(tp.e) + '</span><b>' + esc(tp.t) + '</b><span class="tv-bt-topic-l">주제</span></div>' +
+        '<div class="tv-bt-mid">' +
+          '<div class="tv-bt-bomb"><img src="assets/v52/bomb.png" alt=""></div>' +
+          '<div class="tv-bt-holder"><div class="tv-bt-av">' + QS.avatarHtml(d.holderAvatar) + '</div>' +
+          '<div class="tv-bt-name">' + esc(d.holderNick || '') + '</div><div class="tv-bt-say">단어를 외쳐라! 🗣️</div></div>' +
+        '</div>' +
+        '<div class="tv-bt-rule">💬 주제에 맞는 단어를 <b>입으로</b> 외치고 → 폰의 <b>패스!</b> 로 다음 사람에게!<br>같은 단어·틀린 단어는 <b>가족끼리 구두로</b> 판정 · 💥 <b>터지면 폭탄을 든 사람이 탈락!</b></div>' +
+        '<div class="tv-bt-bar">📦 지금까지 넘긴 횟수 <b>' + (d.totalPasses || 0) + '</b>번</div>' +
+        '<div class="g52-prog" id="g52ProgBox">' + progHtml(d.players || [], prog) + '</div>' +
+      '</div>';
+    // 긴장 연출: 남은 심지 시간(비공개)에 따라 폭탄·보유자 떨림과 심장 소리를 점점 빠르게
+    var endLocal = now() + Math.max(0, Number(d.remainingMs) || 0);
+    var fuse = Math.max(1000, Number(d.fuseMs) || 10000);
+    var nextBeat = 0, beats = 0;
+    st.tick = setInterval(function () {
+      var box = $('#tvBt');
+      if (!box) return;
+      var rem = Math.max(0, endLocal - now());
+      var p = Math.max(0, Math.min(1, 1 - rem / fuse));
+      var lv = p < 0.4 ? '' : (p < 0.7 ? 'lv1' : (p < 0.88 ? 'lv2' : 'lv3'));
+      var cls = 'tv-bt' + (lv ? ' ' + lv : '');
+      if (box.className !== cls) box.className = cls;
+      var tn = now();
+      if (tn >= nextBeat) {
+        nextBeat = tn + Math.max(170, 820 - 640 * p);
+        beats++;
+        sfx(beats % 2 === 0 ? 'heartbeat' : 'bombTick', { n: beats });
+      }
+    }, 100);
+    sfx('bomb');
+    bgm('mini');
   }
 
   // ----- 31게임 / 텔레파시 눈금 / 금기어 힌트 / 1초 소리 퀴즈 : TV 렌더 -----
@@ -988,6 +1092,10 @@
         // v5.6: 유예 종료 뒤 tvC31 렌더는 engine52 graceTimer의 c31State(grace=false) 단일 경로로만 — tvGrace 콜백과의 이중 렌더/타이머 중첩 제거
         if (data.grace) { tvC31StartGrace(); tvGrace(data.graceUntil, '💣 대폭발 31 — 1~3씩 빼고 0에 걸리면 폭발!', function () { }); bc(data); return true; }
         tvC31(data); bc(data); return true;
+      case 'btState':
+        // v5.7: 폭탄 단어 토스 — 유예(주제 공개+3·2·1) 뒤 본 게임은 btState(grace=false) 단일 경로로 렌더
+        if (data.grace) { tvBombTossIntro(data); bc(data); return true; }
+        tvBombToss(data); bc(data); return true;
       default: return false;
     }
   }
@@ -1006,7 +1114,7 @@
     var e = eng();
     if (!e) return;
     var p = e.phase;
-    if (p === 'm52Result' || p === 'c31Result') e.goNext();
+    if (p === 'm52Result' || p === 'c31Result' || p === 'btResult') e.goNext();
   }
   function reset() {
     st.lastM52 = null; st.lastM52Result = null; st.lastArcade = null; st.lastOdd = null; st.lastOddResult = null; st.lastMole = null;

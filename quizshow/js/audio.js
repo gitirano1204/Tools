@@ -28,31 +28,45 @@
   };
   // v5.4: Pixabay 실효과음 MP3 (assets/audio/sfx) — unlock 때 AudioBuffer 로 프리로드,
   //       아직 로드 전이거나 실패하면 아래 SFX{} 합성음으로 자동 폴백(무음 없음).
+  // v5.7: 기본 전자음 10종을 OpenGameArt CC0 효과음으로 교체 (assets/audio/v57/ — 출처·라이선스: assets/audio/v57/CREDITS.md)
+  //       click·select / pick·pop / correct / wrong / coin·goldMole / bonus·gold / fanfare(라운드 클리어) / start·roundStart / bombTick / bomb·explosion
+  //       · 파일이 없거나 프리로드 전이라도 SFX{} 합성음 / 기존 Pixabay 파일로 그대로 동작
+  var SFX_V57 = 'assets/audio/v57/';
   var SFX_FILES = {
-    correct: 'assets/audio/sfx/correct.mp3',
-    wrong: 'assets/audio/sfx/wrong.mp3',
+    // --- v5.7 CC0 기본 전자음 10종 ---
+    click: SFX_V57 + 'cc0_click.mp3',
+    select: SFX_V57 + 'cc0_click.mp3',
+    pick: SFX_V57 + 'cc0_pick.mp3',
+    pop: SFX_V57 + 'cc0_pick.mp3',
+    correct: SFX_V57 + 'cc0_correct.mp3',
+    wrong: SFX_V57 + 'cc0_wrong.mp3',
+    blockMiss: SFX_V57 + 'cc0_wrong.mp3',
+    trafficFalse: SFX_V57 + 'cc0_wrong.mp3',
+    coin: SFX_V57 + 'cc0_coin.mp3',
+    goldMole: SFX_V57 + 'cc0_coin.mp3',
+    bonus: SFX_V57 + 'cc0_bonus.mp3',
+    gold: SFX_V57 + 'cc0_bonus.mp3',
+    fanfare: SFX_V57 + 'cc0_roundclear.mp3',
+    start: SFX_V57 + 'cc0_start.mp3',
+    roundStart: SFX_V57 + 'cc0_start.mp3',
+    bombTick: SFX_V57 + 'cc0_bombtick.mp3',
+    bomb: SFX_V57 + 'cc0_explode.mp3',
+    explosion: SFX_V57 + 'cc0_explode.mp3',
+    // --- v5.4 Pixabay 실효과음 (유지) ---
     win: 'assets/audio/sfx/win.mp3',
-    fanfare: 'assets/audio/sfx/win.mp3',
     applause: 'assets/audio/sfx/applause.mp3',
     countdown: 'assets/audio/sfx/countdown.mp3',
     go: 'assets/audio/sfx/go.mp3',
     rouletteStep: 'assets/audio/sfx/roulette_step.mp3',
     rouletteWin: 'assets/audio/sfx/roulette_win.mp3',
-    bomb: 'assets/audio/sfx/bomb.mp3',
-    explosion: 'assets/audio/sfx/bomb.mp3',
     hammer: 'assets/audio/sfx/hammer.mp3',
-    coin: 'assets/audio/sfx/coin.mp3',
-    goldMole: 'assets/audio/sfx/coin.mp3',
     diceRoll: 'assets/audio/sfx/dice_roll.mp3',
     blockHit: 'assets/audio/sfx/block_hit.mp3',
-    blockMiss: 'assets/audio/sfx/wrong.mp3',
     burgerPick: 'assets/audio/sfx/burger_pick.mp3',
-    pop: 'assets/audio/sfx/burger_pick.mp3',
     burgerDone: 'assets/audio/sfx/burger_done.mp3',
     cupShuffle: 'assets/audio/sfx/cup_shuffle.mp3',
     pencilBreak: 'assets/audio/sfx/pencil_break.mp3',
-    trafficGo: 'assets/audio/sfx/traffic_go.mp3',
-    trafficFalse: 'assets/audio/sfx/wrong.mp3'
+    trafficGo: 'assets/audio/sfx/traffic_go.mp3'
   };
   var BASE_VOL = 0.72;
   // v5.3: MC 멘트 70종 (tts CLI 생성 · assets/audio/v53) — @보라 대본 30줄 + 게임별 멘트 + 블럭 3색 음성
