@@ -4,7 +4,7 @@
  "chartId": "GN0200",
  "code": "GN0200",
  "date": "2027-01-01",
- "updatedAt": "2027-01-02T18:20:16+09:00",
+ "updatedAt": "2027-01-02T23:52:53+09:00",
  "count": 100,
  "matched": 100,
  "songs": [
@@ -16,10 +16,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/10/766/2210766_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4277838",
    "genre": "댄스",
-   "videoId": "NPqtL1dtrlA",
-   "ytTitle": "[MV] BESTie(베스티) _ Love Options(연애의 조건)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 196
+   "videoId": "Dc8ayp23oxg",
+   "ytTitle": "BESTie (베스티) - 연애의 조건 (Love Options) (Full Audio)",
+   "ytChannel": "Tricks and Bigs",
+   "ytSeconds": 195
   },
   {
    "rank": 2,
@@ -29,10 +29,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/81/373/15081373_20261026102240_500.jpg?c2037cc63d2cc1198702f35bef7d5285/melon/resize/120/quality/80/optimize",
    "songId": "603709840",
    "genre": "댄스",
-   "videoId": "V2V9-9VhYJo",
-   "ytTitle": "ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)’ Official MV",
-   "ytChannel": "HYBE LABELS 및 ILLIT",
-   "ytSeconds": 190
+   "videoId": "WrYS7l5TVQ4",
+   "ytTitle": "ILLIT (아일릿) - \"체포하겠어 (You're Under Arrest)\" Audio | K.A.C",
+   "ytChannel": "K A C",
+   "ytSeconds": 181
   },
   {
    "rank": 3,
@@ -42,10 +42,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/146/44/795/14644795_20261012141441_500.jpg?b2378de7d6a8cf13812161ba8229172d/melon/resize/120/quality/80/optimize",
    "songId": "603382333",
    "genre": "댄스",
-   "videoId": "D968qfUZMUE",
-   "ytTitle": "A2O LITE 'NEON' Official Video",
-   "ytChannel": "A2O WORLD",
-   "ytSeconds": 223
+   "videoId": "uSQD0SdxvE4",
+   "ytTitle": "A20 LITE - 'NEON' Official Audio",
+   "ytChannel": "A2O FAMILY",
+   "ytSeconds": 209
   },
   {
    "rank": 4,
@@ -55,10 +55,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/120/quality/80/optimize",
    "songId": "603712834",
    "genre": "댄스",
-   "videoId": "IFQYgQ6LEh4",
-   "ytTitle": "RESCENE(리센느) 'With' (4K) | STUDIO CHOOM ORIGINAL",
-   "ytChannel": "STUDIO CHOOM [스튜디오 춤]",
-   "ytSeconds": 227
+   "videoId": "MIuaJqZEoMk",
+   "ytTitle": "RESCENE (리센느) - \"With\" Audio | K.A.C",
+   "ytChannel": "K A C",
+   "ytSeconds": 191
   },
   {
    "rank": 5,
@@ -68,10 +68,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg?da43be78cb2cc67e9ee423c739bc09b6/melon/resize/120/quality/80/optimize",
    "songId": "37928381",
    "genre": "댄스",
-   "videoId": "9XttLI0oH0I",
-   "ytTitle": "RESCENE (리센느) ‘LOVE ATTACK’ Official MV",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 198
+   "videoId": "_IZiw5uqFz8",
+   "ytTitle": "RESCENE (리센느) 'LOVE ATTACK' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 182
   },
   {
    "rank": 6,
@@ -94,10 +94,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/99/673/13399673_20260518151131_500.jpg?87de97fb7105b703fcaf0b07a9190ed0/melon/resize/120/quality/80/optimize",
    "songId": "602024048",
    "genre": "댄스",
-   "videoId": "Jxgbfc89hNI",
-   "ytTitle": "아이오아이 (I.O.I) - 갑자기 (Suddenly) MV",
-   "ytChannel": "STONE MUSIC 및 SWING ENTERTAINMENT",
-   "ytSeconds": 210
+   "videoId": "AXwNSibyzOg",
+   "ytTitle": "I.O.I (아이오아이) - \"갑자기 (Suddenly)\" Audio | K.A.C",
+   "ytChannel": "K A C",
+   "ytSeconds": 195
   },
   {
    "rank": 8,
@@ -120,10 +120,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/38/387/13338387_20260504133459_500.jpg?6c945aff0ea5b1384bd88ff103dd8d82/melon/resize/120/quality/80/optimize",
    "songId": "601807965",
    "genre": "댄스",
-   "videoId": "U6BDbXIah-Y",
-   "ytTitle": "CORTIS (코르티스) 'REDRED' Official MV",
-   "ytChannel": "HYBE LABELS 및 CORTIS",
-   "ytSeconds": 209
+   "videoId": "tSSI7ntBKIs",
+   "ytTitle": "CORTIS 코르티스 'REDRED' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 164
   },
   {
    "rank": 10,
@@ -133,10 +133,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/75/116/11875116_20250701165641_500.jpg?86da3088c776a346e926b1b4052f227c/melon/resize/120/quality/80/optimize",
    "songId": "39231685",
    "genre": "댄스",
-   "videoId": "ZbO9PBdFRdc",
-   "ytTitle": "RESCENE (리센느) 'Deja Vu' Official MV",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 207
+   "videoId": "6gkpqbiGfYk",
+   "ytTitle": "RESCENE 리센느 'Deja Vu' Official Audio",
+   "ytChannel": "korzou",
+   "ytSeconds": 185
   },
   {
    "rank": 11,
@@ -146,10 +146,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/88/545/13788545_20260707111659_500.jpg?3ef0f9e6af1ea09e3f919c7cb69065ed/melon/resize/120/quality/80/optimize",
    "songId": "602450078",
    "genre": "댄스",
-   "videoId": "qZlu2j2SiBA",
-   "ytTitle": "RESCENE (리센느) 'Pretty Girl' Special Video",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 214
+   "videoId": "EuHvt17Mi1U",
+   "ytTitle": "RESCENE (리센느) - Pretty Girl [Audio]",
+   "ytChannel": "HanHaGi Channel",
+   "ytSeconds": 211
   },
   {
    "rank": 12,
@@ -159,10 +159,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/52/815/13752815_20260622141535_500.jpg?YUV444/melon/resize/120",
    "songId": "602322595",
    "genre": "댄스",
-   "videoId": "-q_S27LbNKU",
-   "ytTitle": "ATEEZ(에이티즈) - 'BAD' Official MV",
-   "ytChannel": "KQ ENTERTAINMENT 및 ATEEZ",
-   "ytSeconds": 225
+   "videoId": "OHxYsZgq_6U",
+   "ytTitle": "ATEEZ 에이티즈 'BAD' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 157
   },
   {
    "rank": 13,
@@ -172,10 +172,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/148/09/931/14809931_20261026105712_500.jpg?eb803dafbc4348dcc96be0453434342b/melon/resize/120/quality/80/optimize",
    "songId": "603448999",
    "genre": "댄스",
-   "videoId": "rsNhWkC4neE",
-   "ytTitle": "IVE 아이브 'Looks Can Kill' MV",
-   "ytChannel": "STARSHIP 및 IVE",
-   "ytSeconds": 243
+   "videoId": "V-RU9wxCyhU",
+   "ytTitle": "IVE (아이브) - LOOKS CAN KILL [OFFICIAL AUDIO]",
+   "ytChannel": "DIVE_STARSHIP",
+   "ytSeconds": 183
   },
   {
    "rank": 14,
@@ -185,10 +185,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/57/541/13357541_20260511133217_500.jpg?acef6fef7d975effef4694c7da744d64/melon/resize/120/quality/80/optimize",
    "songId": "601879407",
    "genre": "댄스",
-   "videoId": "6Ycn9qZK09I",
-   "ytTitle": "NMIXX(엔믹스) “Heavy Serenade” M/V",
-   "ytChannel": "JYP Entertainment",
-   "ytSeconds": 212
+   "videoId": "xED4wo87QFE",
+   "ytTitle": "NMIXX(엔믹스) “Heavy Serenade” (Official Audio)",
+   "ytChannel": "NMIXX",
+   "ytSeconds": 181
   },
   {
    "rank": 15,
@@ -198,10 +198,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/62/401/13362401_20260430094059_500.jpg?55f79d81921bc12a94b513909300f415/melon/resize/120/quality/80/optimize",
    "songId": "601899271",
    "genre": "댄스",
-   "videoId": "bMhDJ0S0OBA",
-   "ytTitle": "ILLIT (아일릿) ‘It’s Me’ Official MV",
-   "ytChannel": "HYBE LABELS 및 ILLIT",
-   "ytSeconds": 147
+   "videoId": "_qzyZG6A7RA",
+   "ytTitle": "ILLIT 아일릿 'It's Me' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 139
   },
   {
    "rank": 16,
@@ -224,10 +224,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/69/629/12869629_20260219143819_500.jpg?87c9804de11c3f88a1aa6194e1291395/melon/resize/120/quality/80/optimize",
    "songId": "601332163",
    "genre": "댄스",
-   "videoId": "F7sGJVUrkjQ",
-   "ytTitle": "Hearts2Hearts 하츠투하츠 'RUDE!' MV",
-   "ytChannel": "SMTOWN 및 Hearts2Hearts",
-   "ytSeconds": 216
+   "videoId": "7d6-16Q7PUs",
+   "ytTitle": "Hearts2Hearts 하츠투하츠 'RUDE!' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 201
   },
   {
    "rank": 18,
@@ -237,10 +237,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/49/391/12149391_20251013150421_500.jpg?ca06d790a1f14c4a81957e158c8ef39a/melon/resize/120/quality/80/optimize",
    "songId": "600243411",
    "genre": "댄스",
-   "videoId": "HQZvZdiaY60",
-   "ytTitle": "NMIXX(엔믹스) “Blue Valentine” Performance Video",
+   "videoId": "k1WbiVmq3-U",
+   "ytTitle": "NMIXX(엔믹스) “Blue Valentine” (Official Audio)",
    "ytChannel": "NMIXX",
-   "ytSeconds": 192
+   "ytSeconds": 187
   },
   {
    "rank": 19,
@@ -250,10 +250,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/91/198/11891198_20250714145747_500.jpg?ad52c64e28297826012030d7ddef1382/melon/resize/120/quality/80/optimize",
    "songId": "39307948",
    "genre": "댄스",
-   "videoId": "19oT04OuBhg",
-   "ytTitle": "이찬혁 (LEE CHANHYUK) - '멸종위기사랑' M/V",
-   "ytChannel": "AKMU",
-   "ytSeconds": 230
+   "videoId": "_FRB3rRQlEk",
+   "ytTitle": "LEE CHANHYUK 이찬혁 '멸종위기사랑 (Endangered Love)' Official Audio",
+   "ytChannel": "korzou",
+   "ytSeconds": 221
   },
   {
    "rank": 20,
@@ -263,10 +263,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/12/413/13312413_20260406143448_500.jpg?0d1b1aec895dbf60aa601748ddf64dd9/melon/resize/120/quality/80/optimize",
    "songId": "601719493",
    "genre": "댄스",
-   "videoId": "rsZwrTNklos",
-   "ytTitle": "RESCENE (리센느) 'Runaway' Official MV",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 196
+   "videoId": "5uubX_W3YFk",
+   "ytTitle": "RESCENE 리센느 'Runaway' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 183
   },
   {
    "rank": 21,
@@ -276,10 +276,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/06/237/12806237_20260126145002_500.jpg?9981476cbda7245a4ef7c7cc466350b7/melon/resize/120/quality/80/optimize",
    "songId": "601013499",
    "genre": "댄스",
-   "videoId": "zhHB4dZTChw",
-   "ytTitle": "KiiiKiii 키키 '404 (New Era)' MV",
-   "ytChannel": "STARSHIP 및 KiiiKiii",
-   "ytSeconds": 207
+   "videoId": "_jS53ceFeMo",
+   "ytTitle": "KiiiKiii 키키 '404 (New Era)' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 180
   },
   {
    "rank": 22,
@@ -289,10 +289,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/45/274/12845274_20260223113048_500.jpg?72cb1aa9aeb78dfbb6b09bdf93941b14/melon/resize/120/quality/80/optimize",
    "songId": "601237102",
    "genre": "댄스",
-   "videoId": "uVpGElT--E8",
-   "ytTitle": "IVE 아이브 'BANG BANG' PERFORMANCE VIDEO",
-   "ytChannel": "IVE",
-   "ytSeconds": 180
+   "videoId": "WEYLrdf9DE0",
+   "ytTitle": "IVE 아이브 'BANG BANG' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 179
   },
   {
    "rank": 23,
@@ -302,10 +302,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/91/902/11391902_20250922111638_500.jpg?YUV444/melon/resize/120",
    "songId": "37140709",
    "genre": "댄스",
-   "videoId": "hVAc1Vf2ITU",
-   "ytTitle": "TWS (투어스) '첫 만남은 계획대로 되지 않아' Official MV",
-   "ytChannel": "HYBE LABELS 및 TWS",
-   "ytSeconds": 215
+   "videoId": "eBc5raE5UDM",
+   "ytTitle": "TWS (투어스) '첫 만남은 계획대로 되지 않아' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 153
   },
   {
    "rank": 24,
@@ -315,10 +315,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/20/540/11620540_20241018183208_500.jpg?e88933ef18e678ee69ac497989368c77/melon/resize/120/quality/80/optimize",
    "songId": "38123332",
    "genre": "댄스",
-   "videoId": "jWQx2f-CErU",
-   "ytTitle": "aespa 에스파 'Whiplash' MV",
-   "ytChannel": "SMTOWN",
-   "ytSeconds": 191
+   "videoId": "kngr_3FvB-M",
+   "ytTitle": "aespa (에스파) 'Whiplash' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 184
   },
   {
    "rank": 25,
@@ -328,10 +328,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg?da43be78cb2cc67e9ee423c739bc09b6/melon/resize/120/quality/80/optimize",
    "songId": "37928383",
    "genre": "댄스",
-   "videoId": "B8JJ8RNM-60",
-   "ytTitle": "RESCENE (리센느) ‘Pinball’ Official MV",
-   "ytChannel": "RESCENE",
-   "ytSeconds": 198
+   "videoId": "8nOu_8l49ck",
+   "ytTitle": "RESCENE (리센느) 'Pinball' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 194
   },
   {
    "rank": 26,
@@ -367,10 +367,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/145/75/403/14575403_20260922162806_500.jpg?ad8d69cd32425d7a170a062409f335c0/melon/resize/120/quality/80/optimize",
    "songId": "603175883",
    "genre": "댄스",
-   "videoId": "lQ-w9M447w0",
-   "ytTitle": "ALLDAY PROJECT - ‘CRASH’ M/V",
-   "ytChannel": "THEBLACKLABEL 및 ALLDAY PROJECT",
-   "ytSeconds": 185
+   "videoId": "UeLTBByOC0k",
+   "ytTitle": "ALLDAY PROJECT - ‘CRASH’ (Official Audio)",
+   "ytChannel": "ALLDAY PROJECT",
+   "ytSeconds": 174
   },
   {
    "rank": 29,
@@ -380,10 +380,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/79/150/10479150_20200918102847_500.jpg?45d847d7dc536eecebd648786c2ea37c/melon/resize/120/quality/80/optimize",
    "songId": "32872978",
    "genre": "댄스",
-   "videoId": "gdZLi9oWNZg",
-   "ytTitle": "BTS (방탄소년단) 'Dynamite' Official MV",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 224
+   "videoId": "OiMWFojB9Ok",
+   "ytTitle": "BTS (방탄소년단) - DYNAMITE (Official Audio)",
+   "ytChannel": "Nightly",
+   "ytSeconds": 201
   },
   {
    "rank": 30,
@@ -406,10 +406,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/19/809/11619809_20241018103507_500.jpg?6bf26e2f623ff5208bebf9c51f9e2fcf/melon/resize/120/quality/80/optimize",
    "songId": "38120327",
    "genre": "댄스",
-   "videoId": "ekr2nIex040",
-   "ytTitle": "ROSÉ & Bruno Mars - APT. (Official Music Video)",
-   "ytChannel": "ROSÉ 및 Bruno Mars",
-   "ytSeconds": 174
+   "videoId": "qzDJnlrqNyo",
+   "ytTitle": "ROSÈ & Bruno Mars - APT. (Official Audio)",
+   "ytChannel": "ROSÈ",
+   "ytSeconds": 176
   },
   {
    "rank": 32,
@@ -419,10 +419,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/137/50/428/13750428_20260619162731_500.jpg?96a08bb11a530e8d933f621cc380e56c/melon/resize/120/quality/80/optimize",
    "songId": "602313594",
    "genre": "댄스",
-   "videoId": "1VqxWNwgf5Q",
-   "ytTitle": "Hearts2Hearts 하츠투하츠 'Lemon Tang' MV",
-   "ytChannel": "SMTOWN 및 Hearts2Hearts",
-   "ytSeconds": 201
+   "videoId": "ZFVzteG8CBI",
+   "ytTitle": "Hearts2Hearts 하츠투하츠 'Lemon Tang' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 164
   },
   {
    "rank": 33,
@@ -458,10 +458,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/30/946/11730946_20250307173452_500.jpg?4bb4ad8df2c3d590e5b8445c1e81c9a3/melon/resize/120/quality/80/optimize",
    "songId": "38629386",
    "genre": "댄스",
-   "videoId": "JSFG-IE8n_c",
-   "ytTitle": "JENNIE - like JENNIE (Official Video)",
-   "ytChannel": "JENNIE",
-   "ytSeconds": 183
+   "videoId": "5GsfoETVdJY",
+   "ytTitle": "JENNIE 제니 'like JENNIE' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 124
   },
   {
    "rank": 36,
@@ -484,10 +484,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/53/510/10353510_500.jpg?bf9a247a11c8e991727b0d225107f099/melon/resize/120/quality/80/optimize",
    "songId": "32185128",
    "genre": "댄스",
-   "videoId": "2Q9G6R2hKIQ",
-   "ytTitle": "[MV] 우주소녀 (WJSN) - 이루리 (As You Wish)",
-   "ytChannel": "STARSHIP 및 우주소녀 WJSN",
-   "ytSeconds": 214
+   "videoId": "ARYPMXC2di0",
+   "ytTitle": "[Audio] 우주소녀 - 이루리, WJSN - As You Wish",
+   "ytChannel": "fmuzi",
+   "ytSeconds": 196
   },
   {
    "rank": 38,
@@ -510,10 +510,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/29/080/14429080_20260806154450_500.jpg?0f9c3f6d4c08f8b63d12bb9d1eca5f7d/melon/resize/120/quality/80/optimize",
    "songId": "602732384",
    "genre": "댄스",
-   "videoId": "UsbRoaH6y-Q",
-   "ytTitle": "KiiiKiii 키키 'Pop Off Pop Off' MV",
-   "ytChannel": "STARSHIP 및 KiiiKiii",
-   "ytSeconds": 143
+   "videoId": "LkSb6hI3Wzo",
+   "ytTitle": "KiiiKiii 키키 'Pop Off Pop Off' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 142
   },
   {
    "rank": 40,
@@ -523,10 +523,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/146/29/242/14629242_20261007150642_500.jpg?YUV444/melon/resize/120",
    "songId": "603339939",
    "genre": "댄스",
-   "videoId": "TBmE7m0yEwY",
-   "ytTitle": "PLAVE 'Star Trace' M/V",
-   "ytChannel": "PLAVE 플레이브",
-   "ytSeconds": 219
+   "videoId": "_pB5IOGXgf8",
+   "ytTitle": "Star Trace || NewTop || Plave || Official Audio",
+   "ytChannel": "Otter Pop Entertainment",
+   "ytSeconds": 179
   },
   {
    "rank": 41,
@@ -536,10 +536,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/50/069/11450069_20240325110702_500.jpg?96139e1442ce3ea2eafc2742733b3bb2/melon/resize/120/quality/80/optimize",
    "songId": "37347913",
    "genre": "댄스",
-   "videoId": "UCmgGZbfjmk",
-   "ytTitle": "ILLIT (아일릿) 'Lucky Girl Syndrome' Official MV",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 146
+   "videoId": "4lbf1OyboBc",
+   "ytTitle": "ILLIT (아일릿) 'Lucky Girl Syndrome' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 140
   },
   {
    "rank": 42,
@@ -562,10 +562,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/89/783/11689783_20250203110601_500.jpg?YUV444/melon/resize/120",
    "songId": "38444825",
    "genre": "댄스",
-   "videoId": "g36q0ZLvygQ",
-   "ytTitle": "IVE 아이브 'REBEL HEART' MV",
-   "ytChannel": "STARSHIP 및 IVE",
-   "ytSeconds": 193
+   "videoId": "Y6UpxaiZn9A",
+   "ytTitle": "IVE 아이브 'REBEL HEART' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 189
   },
   {
    "rank": 44,
@@ -575,10 +575,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/15/131/15115131_20261102175232_500.jpg?8bab7bb269dc3769e329fb7df245cec8/melon/resize/120/quality/80/optimize",
    "songId": "603801191",
    "genre": "댄스",
-   "videoId": "M9G4guYg-i8",
-   "ytTitle": "TXT (투모로우바이투게더) 'Angel Bite' Official MV",
-   "ytChannel": "HYBE LABELS 및 TOMORROW X TOGETHER OFFICIAL",
-   "ytSeconds": 174
+   "videoId": "DtrG3IyS8zU",
+   "ytTitle": "TXT 투모로우바이투게더 'Angel Bite' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 154
   },
   {
    "rank": 45,
@@ -588,10 +588,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/16/920/12416920_20251201175734_500.jpg?7b5fea8d8c51b7e7953b950d403a8e9f/melon/resize/120/quality/80/optimize",
    "songId": "600607173",
    "genre": "댄스",
-   "videoId": "5ZB9JLfIw_Q",
-   "ytTitle": "fromis_9 (프로미스나인) '하얀 그리움' MV",
-   "ytChannel": "fromis_9",
-   "ytSeconds": 254
+   "videoId": "OuPWdy_6N0M",
+   "ytTitle": "fromis_9 프로미스나인 '하얀 그리움 Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 182
   },
   {
    "rank": 46,
@@ -601,10 +601,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/11/297/11211297_20230410151046_500.jpg?1af1b1d675154cbc4d581f9b36c75ebf/melon/resize/120/quality/80/optimize",
    "songId": "36356993",
    "genre": "댄스",
-   "videoId": "6ZUIwj3FgUY",
-   "ytTitle": "IVE 아이브 'I AM' MV",
-   "ytChannel": "STARSHIP 및 IVE",
-   "ytSeconds": 185
+   "videoId": "D9cI72cjAbY",
+   "ytTitle": "IVE (아이브) 'I AM' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 184
   },
   {
    "rank": 47,
@@ -614,10 +614,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/50/069/11450069_20240325110702_500.jpg?96139e1442ce3ea2eafc2742733b3bb2/melon/resize/120/quality/80/optimize",
    "songId": "37347911",
    "genre": "댄스",
-   "videoId": "Vk5-c_v4gMU",
-   "ytTitle": "ILLIT (아일릿) ‘Magnetic’ Official MV",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 189
+   "videoId": "YVMUjAE-0SM",
+   "ytTitle": "ILLIT (아일릿) 'Magnetic' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 161
   },
   {
    "rank": 48,
@@ -640,10 +640,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/128/45/274/12845274_20260223113048_500.jpg?72cb1aa9aeb78dfbb6b09bdf93941b14/melon/resize/120/quality/80/optimize",
    "songId": "601356371",
    "genre": "댄스",
-   "videoId": "1Lmy7qwmSMc",
-   "ytTitle": "IVE 아이브 'BLACKHOLE' MV",
-   "ytChannel": "STARSHIP 및 IVE",
-   "ytSeconds": 204
+   "videoId": "GErr3gVvQLE",
+   "ytTitle": "IVE 아이브 'BLACKHOLE' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 195
   },
   {
    "rank": 50,
@@ -653,10 +653,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/11/565/11011565_20220801102637_500.jpg?1d674a44faffa0ebd34d86c182463171/melon/resize/120/quality/80/optimize",
    "songId": "35454426",
    "genre": "댄스",
-   "videoId": "11cta61wi0g",
-   "ytTitle": "NewJeans (뉴진스) 'Hype Boy' Official MV (Performance ver.1)",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 178
+   "videoId": "T--6HBX2K4g",
+   "ytTitle": "NewJeans (뉴진스) - Hype Boy 「Official Audio」",
+   "ytChannel": "K MUSIC",
+   "ytSeconds": 180
   },
   {
    "rank": 51,
@@ -666,10 +666,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/58/555/11858555_20250618105530_500.jpg?905acb4ec715d19a3e3c4b52525e28a7/melon/resize/120/quality/80/optimize",
    "songId": "39161085",
    "genre": "댄스",
-   "videoId": "qrXX2eS3IBE",
-   "ytTitle": "[Teenieping X Hearts2Hearts] 'STYLE’ MV @hearts2hearts.official",
-   "ytChannel": "티니핑TV",
-   "ytSeconds": 234
+   "videoId": "CGR47u4i7bQ",
+   "ytTitle": "Hearts2Hearts 하츠투하츠 'STYLE' Official Audio",
+   "ytChannel": "korzou",
+   "ytSeconds": 210
   },
   {
    "rank": 52,
@@ -679,10 +679,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/27/145/11127145_20231213133532_500.jpg?42f8389c13de0f5f8e4c722bbb0d4bd7/melon/resize/120/quality/80/optimize",
    "songId": "35945927",
    "genre": "댄스",
-   "videoId": "Km71Rr9K-Bw",
-   "ytTitle": "NewJeans (뉴진스) 'Ditto' Performance Video",
-   "ytChannel": "NewJeans",
-   "ytSeconds": 190
+   "videoId": "6Q2UITMeKpM",
+   "ytTitle": "NewJeans (뉴진스) 'Ditto' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 186
   },
   {
    "rank": 53,
@@ -705,10 +705,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/148/06/281/14806281_20261016140546_500.jpg?7b028bbf26aa30e450d1d7b03e30cfca/melon/resize/120/quality/80/optimize",
    "songId": "603445702",
    "genre": "댄스",
-   "videoId": "iqQWCYMlMw0",
-   "ytTitle": "ATEEZ(에이티즈) - 'Drip' Official MV",
-   "ytChannel": "KQ ENTERTAINMENT 및 ATEEZ",
-   "ytSeconds": 191
+   "videoId": "Pr_KXG-BoH0",
+   "ytTitle": "ATEEZ 에이티즈 'Drip' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 182
   },
   {
    "rank": 55,
@@ -718,10 +718,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/148/01/628/14801628_20261016112418_500.jpg?2152f7c1d77486bc676aaca64ce386bf/melon/resize/120/quality/80/optimize",
    "songId": "603442244",
    "genre": "댄스",
-   "videoId": "roHWN9fL2SM",
-   "ytTitle": "NMIXX(엔믹스) “긴 소원 (Birthday Wish)” M/V",
-   "ytChannel": "JYP Entertainment 및 NMIXX",
-   "ytSeconds": 211
+   "videoId": "LxLCHFeAgEo",
+   "ytTitle": "NMIXX(엔믹스) “긴 소원 (Birthday Wish)” (Official Audio)",
+   "ytChannel": "NMIXX",
+   "ytSeconds": 201
   },
   {
    "rank": 56,
@@ -731,10 +731,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/57/160/11857160_20250623154620_500.jpg?cdbf0f179659bc6c897f8ca4f3592a6a/melon/resize/120/quality/80/optimize",
    "songId": "39156202",
    "genre": "댄스",
-   "videoId": "VjvzYjU1mY0",
-   "ytTitle": "ALLDAY PROJECT - ‘FAMOUS’ M/V",
-   "ytChannel": "THEBLACKLABEL 및 ALLDAY PROJECT",
-   "ytSeconds": 189
+   "videoId": "XYepTo2hnBQ",
+   "ytTitle": "ALLDAY PROJECT - “Famous” (Official Audio)",
+   "ytChannel": "ALLDAY PROJECT",
+   "ytSeconds": 180
   },
   {
    "rank": 57,
@@ -744,10 +744,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/123/92/184/12392184_20251208133705_500.jpg?b2d3cecf1dde20dd9d3727f64303c9a4/melon/resize/120/quality/80/optimize",
    "songId": "600513208",
    "genre": "댄스",
-   "videoId": "OgEwJ8a1OoY",
-   "ytTitle": "ALLDAY PROJECT - ‘ONE MORE TIME’ M/V",
-   "ytChannel": "THEBLACKLABEL 및 ALLDAY PROJECT",
-   "ytSeconds": 203
+   "videoId": "XUNvU0Fy3ZI",
+   "ytTitle": "ALLDAY PROJECT - ‘ONE MORE TIME’ (Official Audio)",
+   "ytChannel": "ALLDAY PROJECT",
+   "ytSeconds": 196
   },
   {
    "rank": 58,
@@ -757,10 +757,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/75/901/12175901_20251024094040_500.jpg?e80b3bd5fb6b185b673ae827beb0151c/melon/resize/120/quality/80/optimize",
    "songId": "600354699",
    "genre": "댄스",
-   "videoId": "TvVtYaqCni8",
-   "ytTitle": "LE SSERAFIM (르세라핌) 'SPAGHETTI (feat. j-hope of BTS)' OFFICIAL MV",
-   "ytChannel": "HYBE LABELS 및 LE SSERAFIM",
-   "ytSeconds": 199
+   "videoId": "pHkLpHayna0",
+   "ytTitle": "LE SSERAFIM 르세라핌 'SPAGHETTI (feat. j-hope of BTS)' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 173
   },
   {
    "rank": 59,
@@ -770,10 +770,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/28/505/12128505_20251013154004_500.jpg?77770a83689280f556b16df024400443/melon/resize/120/quality/80/optimize",
    "songId": "600280518",
    "genre": "댄스",
-   "videoId": "TzbGBkEh9ms",
-   "ytTitle": "TWS (투어스) 'OVERDRIVE' Official MV",
-   "ytChannel": "HYBE LABELS 및 TWS",
-   "ytSeconds": 209
+   "videoId": "ZA7ft3Jynog",
+   "ytTitle": "TWS 투어스 'OVERDRIVE' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 161
   },
   {
    "rank": 60,
@@ -783,10 +783,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/87/023/11487023_20240527154018_500.jpg?1592e95ebf259717f07c393e684b7395/melon/resize/120/quality/80/optimize",
    "songId": "37524037",
    "genre": "댄스",
-   "videoId": "phuiiNCxRMg",
-   "ytTitle": "aespa 에스파 'Supernova' MV",
-   "ytChannel": "SMTOWN",
-   "ytSeconds": 194
+   "videoId": "ePFc3Hjb3V0",
+   "ytTitle": "aespa (에스파) 'Supernova' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 179
   },
   {
    "rank": 61,
@@ -796,10 +796,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/31/538/12131538_20251020145034_500.jpg?700b919a49520c13784b37bf08a01991/melon/resize/120/quality/80/optimize",
    "songId": "600320356",
    "genre": "댄스",
-   "videoId": "Ur7aK4FvK-U",
-   "ytTitle": "Hearts2Hearts 하츠투하츠 'FOCUS' MV",
-   "ytChannel": "SMTOWN 및 Hearts2Hearts",
-   "ytSeconds": 190
+   "videoId": "evphLSxCO2k",
+   "ytTitle": "Hearts2Hearts 하츠투하츠 'FOCUS' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 178
   },
   {
    "rank": 62,
@@ -809,10 +809,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/145/26/395/14526395_20260907104149_500.jpg?YUV444/melon/resize/120",
    "songId": "603019497",
    "genre": "댄스",
-   "videoId": "V3b1JrAl_1Q",
-   "ytTitle": "도경수(D.O.) l 'Guitarist' MV",
-   "ytChannel": "도경수(DOH KYUNG SOO)",
-   "ytSeconds": 164
+   "videoId": "-eFX4iqewrw",
+   "ytTitle": "D.O. (도경수) — 'Guitarist' || Official Audio ",
+   "ytChannel": "Rayn",
+   "ytSeconds": 165
   },
   {
    "rank": 63,
@@ -822,10 +822,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/55/853/355853_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "1698598",
    "genre": "댄스",
-   "videoId": "NeDeZUqNiVo",
-   "ytTitle": "BIGBANG - 거짓말(LIE) M/V",
-   "ytChannel": "BIGBANG",
-   "ytSeconds": 295
+   "videoId": "uYkPG_tTcK0",
+   "ytTitle": "BIGBANG - 거짓말 (Lies) [Audio]",
+   "ytChannel": "T.O.P",
+   "ytSeconds": 230
   },
   {
    "rank": 64,
@@ -835,10 +835,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/138/16/948/13816948_20260720140607_500.jpg?be2989f0ba3ded124d5ff35e47fb563b/melon/resize/120/quality/80/optimize",
    "songId": "602540014",
    "genre": "댄스",
-   "videoId": "sLk8zWUuYTA",
-   "ytTitle": "fromis_9 (프로미스나인) 'Vitamin ME' MV",
-   "ytChannel": "fromis_9",
-   "ytSeconds": 213
+   "videoId": "cgdJnYd9_dg",
+   "ytTitle": "fromis_9 프로미스나인 'Vitamin ME' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 191
   },
   {
    "rank": 65,
@@ -848,10 +848,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/75/749/11475749_20240524105642_500.jpg?47e687cfd75faa4adfe7b2c11f0e2eef/melon/resize/120/quality/80/optimize",
    "songId": "37563682",
    "genre": "댄스",
-   "videoId": "Q3K0TOvTOno",
-   "ytTitle": "NewJeans (뉴진스) 'How Sweet' Official MV",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 243
+   "videoId": "9vdRy95ab1E",
+   "ytTitle": "NewJeans (뉴진스) 'How Sweet' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 220
   },
   {
    "rank": 66,
@@ -861,10 +861,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/013/15/551/1315551_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3452769",
    "genre": "댄스",
-   "videoId": "j7_lSP8Vc3o",
-   "ytTitle": "2NE1 - 내가 제일 잘 나가(I AM THE BEST) M/V",
-   "ytChannel": "2NE1",
-   "ytSeconds": 215
+   "videoId": "tCZGc5AkYPE",
+   "ytTitle": "[AUDIO] 2NE1 \"I AM THE BEST\" (내가제일잘나가)",
+   "ytChannel": "Amirul R.",
+   "ytSeconds": 211
   },
   {
    "rank": 67,
@@ -874,10 +874,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/115/64/698/11564698_20240812100922_500.jpg?YUV444/melon/resize/120",
    "songId": "37884934",
    "genre": "댄스",
-   "videoId": "0LiQp7y8Wwc",
-   "ytTitle": "fromis_9 (프로미스나인) 'Supersonic' Official MV",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 182
+   "videoId": "nF5A1FOuHkQ",
+   "ytTitle": "fromis_9 (프로미스나인) 'Supersonic' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 175
   },
   {
    "rank": 68,
@@ -900,10 +900,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/150/54/654/15054654_20261021173012_500.jpg?85d6b325112aba6a873d937b50b0bb1f/melon/resize/120/quality/80/optimize",
    "songId": "603648403",
    "genre": "댄스",
-   "videoId": "3MPUCncZBR0",
-   "ytTitle": "TWS (투어스) '내 이름을 불러줘' Official MV",
-   "ytChannel": "HYBE LABELS 및 TWS",
-   "ytSeconds": 197
+   "videoId": "4opVUo0kpxU",
+   "ytTitle": "TWS (투어스) - \"내 이름을 불러줘\" Audio | K.A.C",
+   "ytChannel": "K A C",
+   "ytSeconds": 159
   },
   {
    "rank": 70,
@@ -939,10 +939,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/29/208/11629208_20241101103249_500.jpg?f159abd9425d0ecc502f31263d1b25ee/melon/resize/120/quality/80/optimize",
    "songId": "38161297",
    "genre": "댄스",
-   "videoId": "Zp-Jhuhq0bQ",
-   "ytTitle": "BABYMONSTER - 'DRIP' M/V",
+   "videoId": "YVbwMufQCYA",
+   "ytTitle": "BABYMONSTER - ‘DRIP’ (Official Audio)",
    "ytChannel": "BABYMONSTER",
-   "ytSeconds": 187
+   "ytSeconds": 186
   },
   {
    "rank": 73,
@@ -952,10 +952,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/124/02/595/12402595_20251121154956_500.jpg?4dfce9df1f0761eb689cb1e82a2e01df/melon/resize/120/quality/80/optimize",
    "songId": "600551548",
    "genre": "댄스",
-   "videoId": "x_RYZsOfpKY",
-   "ytTitle": "ILLIT (아일릿) 'NOT CUTE ANYMORE’ Official MV",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 147
+   "videoId": "h4yUIffE1po",
+   "ytTitle": "ILLIT 아일릿 'NOT CUTE ANYMORE' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 133
   },
   {
    "rank": 74,
@@ -965,10 +965,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/66/539/11166539_20230207143921_500.jpg?YUV444-90/melon/resize/120",
    "songId": "36110996",
    "genre": "댄스",
-   "videoId": "mBXBOLG06Wc",
-   "ytTitle": "부석순 (SEVENTEEN) '파이팅 해야지 (Feat. 이영지)' Official MV",
-   "ytChannel": "HYBE LABELS 및 SEVENTEEN",
-   "ytSeconds": 210
+   "videoId": "Es7Av22i3og",
+   "ytTitle": "BSS (부석순) '파이팅 해야지 (feat. 이영지)' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 205
   },
   {
    "rank": 75,
@@ -978,10 +978,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/145/82/521/14582521_20261002114945_500.jpg?YUV444/melon/resize/120",
    "songId": "603196851",
    "genre": "댄스",
-   "videoId": "xIlFjHHUfI0",
-   "ytTitle": "NCT WISH 엔시티 위시 'I SPY' MV",
-   "ytChannel": "SMTOWN 및 NCT WISH",
-   "ytSeconds": 196
+   "videoId": "opmxTnJ5kTA",
+   "ytTitle": "NCT WISH 엔시티 위시 'I SPY' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 186
   },
   {
    "rank": 76,
@@ -1004,10 +1004,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/47/505/11847505_20250616145148_500.jpg?22d51bebcead638000841b4450c14fbd/melon/resize/120/quality/80/optimize",
    "songId": "39116012",
    "genre": "댄스",
-   "videoId": "negtrQu5mTA",
-   "ytTitle": "ILLIT (아일릿) '빌려온 고양이 (Do the Dance)' Official MV",
-   "ytChannel": "HYBE LABELS",
-   "ytSeconds": 202
+   "videoId": "mXUeulskMuY",
+   "ytTitle": "ILLIT 아일릿 'Do the Dance (빌려온 고양이)' Official Audio",
+   "ytChannel": "korzou",
+   "ytSeconds": 189
   },
   {
    "rank": 78,
@@ -1017,10 +1017,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/34/344/15134344_20261106104804_500.jpg?65785740d385204e7628eb10f1c1699a/melon/resize/120/quality/80/optimize",
    "songId": "603858068",
    "genre": "댄스",
-   "videoId": "pe-rk1ekb4w",
-   "ytTitle": "CHAERYEONG(채령) “Lovesick” M/V",
-   "ytChannel": "JYP Entertainment 및 ITZY",
-   "ytSeconds": 213
+   "videoId": "gFKV6EjK_dA",
+   "ytTitle": "Lovesick (English Ver.)",
+   "ytChannel": "CHAERYEONG (ITZY) - Topic",
+   "ytSeconds": 184
   },
   {
    "rank": 79,
@@ -1030,10 +1030,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/72/696/10072696_500.jpg?e3b6d8be8521a03a836ee4d760c34b61/melon/resize/120/quality/80/optimize",
    "songId": "30481578",
    "genre": "댄스",
-   "videoId": "Amq-qlqbjYA",
-   "ytTitle": "BLACKPINK - '마지막처럼 (AS IF IT'S YOUR LAST)' M/V",
-   "ytChannel": "BLACKPINK",
-   "ytSeconds": 217
+   "videoId": "vYqhn2WkZd4",
+   "ytTitle": "BLACKPINK - '마지막처럼' (As If It's Your Last) Demo Official Audio ",
+   "ytChannel": "zendux7",
+   "ytSeconds": 141
   },
   {
    "rank": 80,
@@ -1043,10 +1043,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/152/14/057/15214057_20261127143130_500.jpg?4244476b04dd5d8eadb8190e5bbed19b/melon/resize/120/quality/80/optimize",
    "songId": "604110811",
    "genre": "댄스",
-   "videoId": "e5CWgZVzsvQ",
-   "ytTitle": "PLAVE X RIIZE 'Lowkey' MV",
-   "ytChannel": "SMTOWN",
-   "ytSeconds": 226
+   "videoId": "aic44PbEiu0",
+   "ytTitle": "PLAVE & RIIZE 'Lowkey' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 189
   },
   {
    "rank": 81,
@@ -1056,10 +1056,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/005/98/055/598055_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "2212365",
    "genre": "댄스",
-   "videoId": "zdZya6yATn0",
-   "ytTitle": "2NE1 - I DON'T CARE M/V",
-   "ytChannel": "2NE1",
-   "ytSeconds": 295
+   "videoId": "770L_KKuUAI",
+   "ytTitle": "2NE1 'I DON'T CARE' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 239
   },
   {
    "rank": 82,
@@ -1069,10 +1069,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/116/37/218/11637218_20241108150236_500.jpg?f23eb5b4bf9b11cb0249d05b7e753b38/melon/resize/120/quality/80/optimize",
    "songId": "38195515",
    "genre": "댄스",
-   "videoId": "XV0lSvr0huU",
-   "ytTitle": "재쓰비 (JAESSBEE) - ‘너와의 모든 지금’ Official MV",
-   "ytChannel": "MMTG 문명특급",
-   "ytSeconds": 211
+   "videoId": "YLxEK0ZKx9A",
+   "ytTitle": "Every Moment With You (너와의 모든 지금)",
+   "ytChannel": "JAESSBEE - Topic",
+   "ytSeconds": 173
   },
   {
    "rank": 83,
@@ -1082,10 +1082,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/54/301/11754301_20250327171747_500.jpg?YUV444/melon/resize/120",
    "songId": "38726089",
    "genre": "댄스",
-   "videoId": "88GkYKvnvvI",
-   "ytTitle": "izna 'SIGN' MV",
-   "ytChannel": "izna (이즈나)",
-   "ytSeconds": 190
+   "videoId": "OnaPhfrIMbk",
+   "ytTitle": "izna 'SIGN' (Audio)",
+   "ytChannel": "Road to Ruby",
+   "ytSeconds": 167
   },
   {
    "rank": 84,
@@ -1095,10 +1095,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/15/826/11715826_20250324115745_500.jpg?63f6f37172e4269657420c4ea7b8b8be/melon/resize/120/quality/80/optimize",
    "songId": "38560939",
    "genre": "댄스",
-   "videoId": "hAEfi_SKTEU",
-   "ytTitle": "KiiiKiii 키키 'I DO ME' MV",
-   "ytChannel": "STARSHIP 및 KiiiKiii",
-   "ytSeconds": 200
+   "videoId": "S4aQ7ITEj6k",
+   "ytTitle": "KiiiKiii 키키 'I DO ME' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 191
   },
   {
    "rank": 85,
@@ -1108,10 +1108,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/20/981/11720981_20250221140928_500.jpg?aa22a041d4a5f06c4097a6a89629dd43/melon/resize/120/quality/80/optimize",
    "songId": "38583704",
    "genre": "댄스",
-   "videoId": "GtPPT-qSXj8",
-   "ytTitle": "Hearts2Hearts 하츠투하츠 'The Chase' Performance Video",
-   "ytChannel": "Hearts2Hearts",
-   "ytSeconds": 189
+   "videoId": "0RPKlFkx82w",
+   "ytTitle": "[FULL ALBUM] Hearts2Hearts (하츠투하츠) - 1st Single Album \"The Chase\" [Audio]",
+   "ytChannel": "HanHaGi Channel",
+   "ytSeconds": 360
   },
   {
    "rank": 86,
@@ -1147,10 +1147,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/60/994/360994_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "1765767",
    "genre": "댄스",
-   "videoId": "ScorpVvqLwo",
-   "ytTitle": "BIGBANG - 마지막 인사(LAST FAREWELL) M/V",
-   "ytChannel": "BIGBANG",
-   "ytSeconds": 350
+   "videoId": "DIPHLjUJyF0",
+   "ytTitle": "(AUDIO) (MP3) Last Farewall (마지막인사)  BIGBANG",
+   "ytChannel": "miyu misaki hamada",
+   "ytSeconds": 234
   },
   {
    "rank": 89,
@@ -1160,10 +1160,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/006/63/552/663552_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "2289852",
    "genre": "댄스",
-   "videoId": "NFFgRRLInD4",
-   "ytTitle": "T-ara & Supernova(티아라 & 초신성) _ TTL (TIME TO LOVE) MV",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 209
+   "videoId": "Wt-U2dO_1DQ",
+   "ytTitle": "T.T.L Time To Love",
+   "ytChannel": "T-ara - Topic",
+   "ytSeconds": 219
   },
   {
    "rank": 90,
@@ -1199,10 +1199,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/55/128/355128_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "1683050",
    "genre": "댄스",
-   "videoId": "0k2Zzkw_-0I",
-   "ytTitle": "Girls' Generation 소녀시대 '다시 만난 세계 (Into The New World)' MV",
-   "ytChannel": "SMTOWN",
-   "ytSeconds": 298
+   "videoId": "70gkm9H2yA4",
+   "ytTitle": "Girls Generation / SNSD (소녀시대) - 다시 만난 세계 (Into The New World) (Full Audio) [Into The New World]",
+   "ytChannel": "OMOKPOPMUSIC",
+   "ytSeconds": 267
   },
   {
    "rank": 93,
@@ -1225,10 +1225,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/89/552/11789552_20250512154752_500.jpg?3a3c5f844bf23cb416470da2f1aff625/melon/resize/120/quality/80/optimize",
    "songId": "38865745",
    "genre": "댄스",
-   "videoId": "sL0pCS6K9bc",
-   "ytTitle": "MEOVV(미야오) - ‘HANDS UP’ M/V",
-   "ytChannel": "THEBLACKLABEL",
-   "ytSeconds": 205
+   "videoId": "lRETqod3SxY",
+   "ytTitle": "MEOVV(미야오) - ‘HANDS UP’ (Official Audio)",
+   "ytChannel": "MEOVV",
+   "ytSeconds": 193
   },
   {
    "rank": 95,
@@ -1238,10 +1238,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/120/69/062/12069062_20250822173822_500.jpg?YUV444/melon/resize/120",
    "songId": "39693013",
    "genre": "댄스",
-   "videoId": "B1ShLiq3EVc",
-   "ytTitle": "IVE 아이브 ‘XOXZ’ MV",
-   "ytChannel": "STARSHIP 및 IVE",
-   "ytSeconds": 158
+   "videoId": "5OmXDF4YYIc",
+   "ytTitle": "IVE 아이브 'XOXZ' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 155
   },
   {
    "rank": 96,
@@ -1251,10 +1251,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/40/232/11240232_20230509151820_500.jpg?33713173eb47f6371b513e171f80e2c9/melon/resize/120/quality/80/optimize",
    "songId": "36430773",
    "genre": "댄스",
-   "videoId": "7HDeem-JaSY",
-   "ytTitle": "(여자)아이들((G)I-DLE) - '퀸카 (Queencard)' Official Music Video",
-   "ytChannel": "i-dle (아이들)",
-   "ytSeconds": 211
+   "videoId": "JuJBr9v6BGA",
+   "ytTitle": "(G)I-DLE - '퀸카 (Queencard)' Official Audio",
+   "ytChannel": "DONGHYUN",
+   "ytSeconds": 162
   },
   {
    "rank": 97,
@@ -1264,10 +1264,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/143/29/378/14329378_20260731120101_500.jpg?ff7b1c351f1d69e178d827ba7e9b47dc/melon/resize/120/quality/80/optimize",
    "songId": "602683997",
    "genre": "댄스",
-   "videoId": "NZP153MUpHY",
-   "ytTitle": "Red Velvet 레드벨벳 'Surfin' Boy' MV",
-   "ytChannel": "SMTOWN 및 Red Velvet",
-   "ytSeconds": 173
+   "videoId": "KZeN3USb_YM",
+   "ytTitle": "Red Velvet 레드벨벳 'Surfin' Boy' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 169
   },
   {
    "rank": 98,
@@ -1303,10 +1303,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/35/469/15135469_20261106183141_500.jpg?a3ce9666d25ca2efb6dd191d63bab57d/melon/resize/120/quality/80/optimize",
    "songId": "603862285",
    "genre": "댄스",
-   "videoId": "SGovymtCzvA",
-   "ytTitle": "ATEEZ(에이티즈) - 'UP' Official MV",
-   "ytChannel": "KQ ENTERTAINMENT 및 ATEEZ",
-   "ytSeconds": 243
+   "videoId": "aKB9tkHVJAI",
+   "ytTitle": "ATEEZ 에이티즈 'UP' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 207
   }
  ]
 }

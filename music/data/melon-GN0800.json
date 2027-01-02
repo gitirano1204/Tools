@@ -4,7 +4,7 @@
  "chartId": "GN0800",
  "code": "GN0800",
  "date": "2027-01-01",
- "updatedAt": "2027-01-02T18:20:16+09:00",
+ "updatedAt": "2027-01-02T23:52:53+09:00",
  "count": 100,
  "matched": 100,
  "songs": [
@@ -42,10 +42,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/27/786/10027786_500.jpg?922b7b248cc34ce59184278b317d5f0d/melon/resize/120/quality/80/optimize",
    "songId": "30181278",
    "genre": "포크/블루스",
-   "videoId": "wEQpfil0IYA",
-   "ytTitle": "AKMU - '오랜 날 오랜 밤 (LAST GOODBYE)' M/V",
-   "ytChannel": "AKMU",
-   "ytSeconds": 288
+   "videoId": "5nUGQk6gk20",
+   "ytTitle": "[AUDIO] Akdong Musician (악동뮤지션) - LAST GOODBYE (오랜 날 오랜 밤 )",
+   "ytChannel": "FilipinaTV",
+   "ytSeconds": 284
   },
   {
    "rank": 4,
@@ -55,10 +55,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/09/190/11309190_20230818161008_500.jpg?93148adc9d3b5622f4c4dca1e429650e/melon/resize/120/quality/80/optimize",
    "songId": "36713850",
    "genre": "포크/블루스",
-   "videoId": "3kGAlp_PNUg",
-   "ytTitle": "AKMU - ‘후라이의 꿈’ SPECIAL LYRIC VIDEO",
-   "ytChannel": "AKMU",
-   "ytSeconds": 207
+   "videoId": "kdOzRLaUTGs",
+   "ytTitle": "AKMU (악뮤) '후라이의 꿈 (Fry’s Dream)' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 205
   },
   {
    "rank": 5,
@@ -68,10 +68,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/95/477/10995477_20220701165440_500.jpg?efdbc59fa40108e58ae72d3747be01ba/melon/resize/120/quality/80/optimize",
    "songId": "35361345",
    "genre": "포크/블루스",
-   "videoId": "VQZXXciZb_c",
-   "ytTitle": "[MV] 10CM _ Gradation(그라데이션)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 218
+   "videoId": "LBy9v79M3SA",
+   "ytTitle": "[Full Audio] 10CM - 그라데이션",
+   "ytChannel": "10CM_Stalker",
+   "ytSeconds": 219
   },
   {
    "rank": 6,
@@ -81,10 +81,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/48/596/2148596_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3894276",
    "genre": "포크/블루스",
-   "videoId": "JzIT15DkZyI",
-   "ytTitle": "[MV] 허각 임한별 이무진 이진성(먼데이 키즈)  김희재 #안녕 '오래된 노래' | SBS '더 리슨: 너와 함께한 시간'",
-   "ytChannel": "SBS 한밤 HANBAM",
-   "ytSeconds": 264
+   "videoId": "QRcrs7dyCxg",
+   "ytTitle": "Standing EGG - 오래된 노래 (3D Audio ver.)",
+   "ytChannel": "SIDE 바로옆",
+   "ytSeconds": 273
   },
   {
    "rank": 7,
@@ -94,10 +94,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/00/191/10100191_500.jpg?0e733ba07eeb0fd8a39f04a8eb6291fd/melon/resize/120/quality/80/optimize",
    "songId": "30657311",
    "genre": "포크/블루스",
-   "videoId": "VSyFil7PYZE",
-   "ytTitle": "[MV] 볼빨간사춘기(BOL4)-나의 사춘기에게(To My Youth) FanMV | 여중생",
-   "ytChannel": "방과 후 TV",
-   "ytSeconds": 268
+   "videoId": "Nmwb0xP889c",
+   "ytTitle": "[Audio] Bolbbalgan4 (볼빨간사춘기) - 나의 사춘기에게 (To My Youth)",
+   "ytChannel": "진한초록Deep Green",
+   "ytSeconds": 225
   },
   {
    "rank": 8,
@@ -146,10 +146,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/90/452/2290452_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "5466962",
    "genre": "포크/블루스",
-   "videoId": "Iu-NVopNDKU",
-   "ytTitle": "십센치 / 10cm - '스토커 (Stalker)' Official Music Video",
-   "ytChannel": "MAGIC STRAWBERRY SOUND",
-   "ytSeconds": 252
+   "videoId": "vL3PRqKtVTw",
+   "ytTitle": "10cm (십센치) - 스토커 (Stalker) (Full Audio)",
+   "ytChannel": "HUL KPOP",
+   "ytSeconds": 251
   },
   {
    "rank": 12,
@@ -159,10 +159,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/027/07/131/2707131_500.jpg?d12844bf96d3e276ece24c1a2a50fd68/melon/resize/120/quality/80/optimize",
    "songId": "9620469",
    "genre": "포크/블루스",
-   "videoId": "9U8uA702xrE",
-   "ytTitle": "[M/V] 우주를 줄게  - 볼빨간사춘기",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 217
+   "videoId": "ww9iuC2wXJM",
+   "ytTitle": "볼빨간사춘기 (Bolbbalgan4) - 우주를 줄게 (Galaxy) [MP3 Audio]",
+   "ytChannel": "MelOn Music Channel",
+   "ytSeconds": 214
   },
   {
    "rank": 13,
@@ -185,10 +185,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/35/186/15135186_20261106162156_500.jpg?44e706979385919346be046958156d67/melon/resize/120/quality/80/optimize",
    "songId": "603860968",
    "genre": "포크/블루스",
-   "videoId": "xoDJBPbPENQ",
-   "ytTitle": "이무진 (LEE MU JIN) - ‘밤무대’ Official Lyric Video",
-   "ytChannel": "LEE MU JIN 이무진",
-   "ytSeconds": 220
+   "videoId": "wVDUeDGj4YE",
+   "ytTitle": "[Official Audio] 이무진(LEE MU JIN) - 밤무대(Night Stage)",
+   "ytChannel": "POCLANOS",
+   "ytSeconds": 221
   },
   {
    "rank": 15,
@@ -211,10 +211,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/00/191/10100191_500.jpg?0e733ba07eeb0fd8a39f04a8eb6291fd/melon/resize/120/quality/80/optimize",
    "songId": "30657307",
    "genre": "포크/블루스",
-   "videoId": "hZmoMyFXDoI",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) _ Some(썸 탈꺼야)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 187
+   "videoId": "ceSyGrMB1uQ",
+   "ytTitle": "BOL4(볼빨간사춘기) - Some(썸 탈꺼야) (Audio)",
+   "ytChannel": "Rubik Music",
+   "ytSeconds": 182
   },
   {
    "rank": 17,
@@ -224,10 +224,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/49/127/2249127_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4583481",
    "genre": "포크/블루스",
-   "videoId": "x2XX3cNW4K0",
-   "ytTitle": "Akdong Musician(AKMU) - GIVE LOVE M/V",
-   "ytChannel": "AKMU",
-   "ytSeconds": 230
+   "videoId": "2GreCt14M5w",
+   "ytTitle": "Akdong Musician (AKMU) - Give Love [Audio]",
+   "ytChannel": "KMusic House",
+   "ytSeconds": 181
   },
   {
    "rank": 18,
@@ -250,10 +250,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/24/816/10024816_500.jpg?842e4108606415dae60b5ff6aa64ad76/melon/resize/120/quality/80/optimize",
    "songId": "30163110",
    "genre": "포크/블루스",
-   "videoId": "y5MAgMVwfFs",
-   "ytTitle": "[M/V] 좋다고 말해 - 볼빨간사춘기",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 208
+   "videoId": "4o8dq0v_XDg",
+   "ytTitle": "[AUDIO] BOLBBALGAN4 (볼빨간사춘기) _ TELL ME YOU LOVE ME (좋다고 말해) (\"RED PLANET\" Full Album Hidden Track)",
+   "ytChannel": "Huy Nguyen Duc",
+   "ytSeconds": 203
   },
   {
    "rank": 20,
@@ -263,10 +263,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/68/898/10268898_500.jpg?7c9e3cfcf193fc9ec4b6bd6a2b3ec24c/melon/resize/120/quality/80/optimize",
    "songId": "31709523",
    "genre": "포크/블루스",
-   "videoId": "AsXxuIdpkWM",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) _ Bom(나만, 봄)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 223
+   "videoId": "kJhqJTNoA2E",
+   "ytTitle": "[Audio] 볼빨간 사춘기 - 나만, 봄, BOL4 - Bom",
+   "ytChannel": "fmuzi",
+   "ytSeconds": 219
   },
   {
    "rank": 21,
@@ -289,10 +289,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/82/496/11382496_20231211180054_500.jpg?01af96989937f238bce45b0e4f00b68f/melon/resize/120/quality/80/optimize",
    "songId": "37051615",
    "genre": "포크/블루스",
-   "videoId": "bV4YFddpGUE",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) - Snowball(스노우볼)",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 224
+   "videoId": "XjwFy9ZbTUA",
+   "ytTitle": "BOL4 (볼빨간사춘기) '스노우볼' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 213
   },
   {
    "rank": 23,
@@ -302,10 +302,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/11/491/10011491_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "30069774",
    "genre": "포크/블루스",
-   "videoId": "FzVR_fymZw4",
-   "ytTitle": "BLACKPINK - 'STAY' M/V",
-   "ytChannel": "BLACKPINK",
-   "ytSeconds": 241
+   "videoId": "11aBgrbzork",
+   "ytTitle": "STAY",
+   "ytChannel": "BLACKPINK - Topic",
+   "ytSeconds": 231
   },
   {
    "rank": 24,
@@ -341,10 +341,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/83/581/2683581_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "8194007",
    "genre": "포크/블루스",
-   "videoId": "_AWDWdtaqKY",
-   "ytTitle": "[MV] O.WHEN(오왠) _ Today(오늘)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 239
+   "videoId": "hBYu6GubZIw",
+   "ytTitle": "[Audio] 오늘 | Today (오왠 | O.WHEN) - 제이디원 | JD1 [리무진서비스]",
+   "ytChannel": "주아의 음악 | JuA's Music 🎵",
+   "ytSeconds": 246
   },
   {
    "rank": 27,
@@ -367,10 +367,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/49/127/2249127_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4583482",
    "genre": "포크/블루스",
-   "videoId": "0Oi8jDMvd_w",
-   "ytTitle": "Akdong Musician(AKMU) - 200% M/V",
-   "ytChannel": "AKMU",
-   "ytSeconds": 211
+   "videoId": "uH1OthDFWZM",
+   "ytTitle": "Akdong Musician (AKMU) - 200% [Audio]",
+   "ytChannel": "KMusic House",
+   "ytSeconds": 195
   },
   {
    "rank": 29,
@@ -380,9 +380,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/96/855/10096855_500.jpg?143adaa26f0aeb5c274cb302ddac684f/melon/resize/120/quality/80/optimize",
    "songId": "30636089",
    "genre": "포크/블루스",
-   "videoId": "fmM-BU_iUzI",
-   "ytTitle": "아이유(IU)-가을아침 뮤직비디오",
-   "ytChannel": "쌤",
+   "videoId": "LxcvSoDZBGk",
+   "ytTitle": "[Audio] 아이유 - 가을 아침, IU - Autumn Morning",
+   "ytChannel": "양재성",
    "ytSeconds": 220
   },
   {
@@ -406,10 +406,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/027/07/131/2707131_500.jpg?d12844bf96d3e276ece24c1a2a50fd68/melon/resize/120/quality/80/optimize",
    "songId": "9620473",
    "genre": "포크/블루스",
-   "videoId": "iLlLLBuuvVU",
-   "ytTitle": "[M/V] 나만 안되는 연애(Hard To Love) - 볼빨간사춘기(Bolbbalgan4)",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 226
+   "videoId": "e6wfOq-hY4w",
+   "ytTitle": "볼빨간사춘기 (Bolbbalgan4) 나만 안되는 연애 (Hard To Love) [MP3 Audio]",
+   "ytChannel": "Pipi Janef",
+   "ytSeconds": 419
   },
   {
    "rank": 32,
@@ -445,10 +445,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/82/026/2182026_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4091105",
    "genre": "포크/블루스",
-   "videoId": "k3-BDy55tq4",
-   "ytTitle": "로이킴 (Roy Kim) - 봄봄봄 (BOM BOM BOM) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 216
+   "videoId": "aihTSlEKOvk",
+   "ytTitle": "[AUDIO] 로이킴 (Roy Kim) - 봄봄봄 (BOM BOM BOM) | 발매일: 2013년",
+   "ytChannel": "필스토리",
+   "ytSeconds": 220
   },
   {
    "rank": 35,
@@ -471,10 +471,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/70/846/10070846_500.jpg?7a3a2e2d20fadfd654bc8564f2454c27/melon/resize/120/quality/80/optimize",
    "songId": "30468654",
    "genre": "포크/블루스",
-   "videoId": "Z1pGxkXyDvc",
-   "ytTitle": "[MV] BOL4, 20 Years Of Age(볼빨간사춘기, 스무살) _ We Loved(남이 될 수 있을까)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 229
+   "videoId": "-pK6S7uOpCQ",
+   "ytTitle": "볼빨간사춘기 X 스무살 - 남이 될 수 있을까 (Audio) [Digital Single]",
+   "ytChannel": "Pineapple K-Music For You",
+   "ytSeconds": 195
   },
   {
    "rank": 37,
@@ -484,10 +484,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/48/091/2648091_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "7909196",
    "genre": "포크/블루스",
-   "videoId": "jqZ2Ie4pd30",
-   "ytTitle": "[응답하라 1988 Part 1] 김필 (Feel Kim) - 청춘 (Feat. 김창완) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 220
+   "videoId": "wX8higriXiI",
+   "ytTitle": "[AUDIO] 청춘 (feat. 김창완)  - 김필(Kim Feel) | 응답하라 1988 (tvN 드라마) OST",
+   "ytChannel": "필스토리",
+   "ytSeconds": 251
   },
   {
    "rank": 38,
@@ -549,10 +549,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/155/66/764/15566764_20261214141229_500.jpg?17e1c9a03ee57cb6823092340416a03f/melon/resize/120/quality/80/optimize",
    "songId": "604299278",
    "genre": "포크/블루스",
-   "videoId": "0mCX7p2emXA",
-   "ytTitle": "[MV] Kim Gun Mo(김건모) - Sol Fa Mi Re Do Si La Sol(솔파미레도시라솔)",
-   "ytChannel": "MUSIC&NEW 뮤직앤뉴",
-   "ytSeconds": 196
+   "videoId": "_2lcTv4vIWY",
+   "ytTitle": "Kim Gun Mo(김건모) - Sol Fa Mi Re Do Si La Sol(솔파미레도시라솔) (Official Audio)",
+   "ytChannel": "Ordinary Sounds",
+   "ytSeconds": 197
   },
   {
    "rank": 43,
@@ -575,10 +575,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/32/623/10832623_20220105113756_500.jpg?39706ab99713f08d96769a1da24654bf/melon/resize/120/quality/80/optimize",
    "songId": "34500931",
    "genre": "포크/블루스",
-   "videoId": "4QPE6jrKVWg",
-   "ytTitle": "허회경 - 그렇게 살아가는 것 [MV]",
+   "videoId": "FixBOLU6hZk",
+   "ytTitle": "허회경 - 그렇게 살아가는 것 [Official Audio]",
    "ytChannel": "문화인 - MUN HWA IN",
-   "ytSeconds": 224
+   "ytSeconds": 195
   },
   {
    "rank": 45,
@@ -601,10 +601,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/68/898/10268898_500.jpg?7c9e3cfcf193fc9ec4b6bd6a2b3ec24c/melon/resize/120/quality/80/optimize",
    "songId": "31709524",
    "genre": "포크/블루스",
-   "videoId": "kBSomI6Gjkc",
-   "ytTitle": "[MV] 볼빨간사춘기(BOL4) - 별 보러 갈래? Official M/V",
-   "ytChannel": "볼빨간사춘기 BOL4",
-   "ytSeconds": 205
+   "videoId": "wHkuhzGH0rQ",
+   "ytTitle": "Stars Over Me (별 보러 갈래?) (By Bolbbalgan4(볼빨간사춘기))",
+   "ytChannel": "Release - Topic",
+   "ytSeconds": 202
   },
   {
    "rank": 47,
@@ -640,9 +640,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/17/091/10817091_20211217153352_500.jpg?57d6ec5277270484dc71e98fce980ed1/melon/resize/120/quality/80/optimize",
    "songId": "34431322",
    "genre": "포크/블루스",
-   "videoId": "PSN0l8wu1GE",
-   "ytTitle": "이희상 (LEEHEESANG) - 애열 (Love Shine) [lyric Video]",
-   "ytChannel": "이희상(LEEHEESANG)",
+   "videoId": "Jr6PB7eJ6zY",
+   "ytTitle": "[Official Audio] 이희상 (LEEHEESANG) - 애열 (Love Shine)",
+   "ytChannel": "POCLANOS",
    "ytSeconds": 267
   },
   {
@@ -666,10 +666,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/12/767/10712767_20210913165623_500.jpg?9567dba5d06068cb4192016105daef8c/melon/resize/120/quality/80/optimize",
    "songId": "33955533",
    "genre": "포크/블루스",
-   "videoId": "VynO-3JW5Yw",
-   "ytTitle": "[MAJOR9 / REVIBE Vol.4 ] 이무진(Lee Mujin) '가을 타나 봐 (Fall in Fall)' OFFICIAL MV",
-   "ytChannel": "MAJOR9 메이저나인",
-   "ytSeconds": 217
+   "videoId": "K4gAZmebYzI",
+   "ytTitle": "Fall in Fall (가을 타나 봐)",
+   "ytChannel": "VIBE - Topic",
+   "ytSeconds": 232
   },
   {
    "rank": 52,
@@ -679,10 +679,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/43/537/11243537_20230512161747_500.jpg?2104f13ed40d7e622bb90deb587ab165/melon/resize/120/quality/80/optimize",
    "songId": "36444534",
    "genre": "포크/블루스",
-   "videoId": "6iZyquKcpzg",
-   "ytTitle": "[MV] 10CM / 십센치 - 부동의 첫사랑 (My Ultimate First Love)",
-   "ytChannel": "10CM_Official",
-   "ytSeconds": 347
+   "videoId": "q-FgvtEibKI",
+   "ytTitle": "[Full Audio] 10CM / 십센치 - 부동의 첫사랑 (1hr)",
+   "ytChannel": "MAGIC STRAWBERRY SOUND",
+   "ytSeconds": 3726
   },
   {
    "rank": 53,
@@ -718,10 +718,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/27/559/10427559_20200513160836_500.jpg?d1cde84eb4af4387a7888148f8cd1b25/melon/resize/120/quality/80/optimize",
    "songId": "32583036",
    "genre": "포크/블루스",
-   "videoId": "x61_GFOKVq0",
-   "ytTitle": "[M/V] BOL4(볼빨간사춘기) - Leo(나비와 고양이) (feat.백현 (BAEKHYUN))",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 204
+   "videoId": "7_qtHoIivIY",
+   "ytTitle": "BOLBBALGAN4 (볼빨간사춘기) - LEO (나비와 고양이) [Feat. Baekhyun (백현)] OFFICIAL AUDIO",
+   "ytChannel": "sehun's omaya",
+   "ytSeconds": 190
   },
   {
    "rank": 56,
@@ -796,9 +796,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/27/486/10127486_500.jpg?a0d6dd9762b80524e838c162d466369f/melon/resize/120/quality/80/optimize",
    "songId": "30829858",
    "genre": "포크/블루스",
-   "videoId": "S3a2MFaQKBI",
-   "ytTitle": "[MV] 볼빨간사춘기(Bolbbalgan4) _#첫사랑(#First Love)",
-   "ytChannel": "조우현",
+   "videoId": "IbyNfIk0PgQ",
+   "ytTitle": "볼빨간사춘기 (Bolbbalgan4) – #첫사랑 (#First Love) [Official Audio]",
+   "ytChannel": "MIXCLUSIVE",
    "ytSeconds": 208
   },
   {
@@ -822,10 +822,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/24/405/11224405_20230414143309_500.jpg?ea0739c649affa777fe6d3df5d08ef6c/melon/resize/120/quality/80/optimize",
    "songId": "36371558",
    "genre": "포크/블루스",
-   "videoId": "haceXrrm-LU",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) - FRIEND THE END",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 218
+   "videoId": "h22VBuZdMrY",
+   "ytTitle": "BOL4 (볼빨간사춘기) 'FRIEND THE END' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 188
   },
   {
    "rank": 64,
@@ -939,10 +939,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/23/044/11323044_20230918120653_500.jpg?96485815b31c83574ba34db820882316/melon/resize/120/quality/80/optimize",
    "songId": "36778867",
    "genre": "포크/블루스",
-   "videoId": "jNYVbmVIP4A",
-   "ytTitle": "D.O. 디오 'Somebody' MV",
-   "ytChannel": "SMTOWN",
-   "ytSeconds": 271
+   "videoId": "PswokugnVeE",
+   "ytTitle": "D.O. (디오) 'Somebody' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 159
   },
   {
    "rank": 73,
@@ -952,10 +952,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/26/502/10926502_20220420071020_500.jpg?8c6377ae72a311f6c1d593c757d1361b/melon/resize/120/quality/80/optimize",
    "songId": "34930369",
    "genre": "포크/블루스",
-   "videoId": "r_ALdsMbwqI",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) - Seoul",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 212
+   "videoId": "_JLlSnH6oq4",
+   "ytTitle": "BOL4 (볼빨간사춘기) - Seoul [Audio]",
+   "ytChannel": "HanHaGi Channel",
+   "ytSeconds": 205
   },
   {
    "rank": 74,
@@ -978,10 +978,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/76/966/10576966_20210312112253_500.jpg?427bc53a1ea3a27c298212194fc3f2c3/melon/resize/120/quality/80/optimize",
    "songId": "33346447",
    "genre": "포크/블루스",
-   "videoId": "K9_VFxzCuQ0",
-   "ytTitle": "ROSÉ - 'Gone' M/V",
-   "ytChannel": "BLACKPINK",
-   "ytSeconds": 221
+   "videoId": "7-TIUeFQcek",
+   "ytTitle": "ROSÉ - 'Gone' Official Audio",
+   "ytChannel": "BP Crush",
+   "ytSeconds": 191
   },
   {
    "rank": 76,
@@ -991,10 +991,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/000/03/256/3256_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "33206",
    "genre": "포크/블루스",
-   "videoId": "o17xReISXI0",
-   "ytTitle": "동물원 - 널 사랑하겠어 MV",
-   "ytChannel": "日常茶飯事",
-   "ytSeconds": 232
+   "videoId": "O2ZQWA2Xt0w",
+   "ytTitle": "널 사랑하겠어",
+   "ytChannel": "The Zoo - Topic",
+   "ytSeconds": 234
   },
   {
    "rank": 77,
@@ -1004,10 +1004,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/80/986/2680986_500.jpg?51d984e7762108e5894eb1e871befb28/melon/resize/120/quality/80/optimize",
    "songId": "8155476",
    "genre": "포크/블루스",
-   "videoId": "1ri7I32Auhg",
-   "ytTitle": "[M/V] 싸운날 - 볼빨간 사춘기",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 195
+   "videoId": "3WOpE0WmTiU",
+   "ytTitle": "볼빨간 사춘기 Bolbbalgan4  -  싸운날 (audio)",
+   "ytChannel": "ambiguous !!!",
+   "ytSeconds": 190
   },
   {
    "rank": 78,
@@ -1017,10 +1017,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/06/170/2306170_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "5605860",
    "genre": "포크/블루스",
-   "videoId": "OmjN_b07syo",
-   "ytTitle": "[M/V] 신현희와김루트 (SEENROOT) - 오빠야 (Sweet Heart)",
-   "ytChannel": "미러볼 뮤직 - Mirrorball Music",
-   "ytSeconds": 217
+   "videoId": "9eI2yCdInTQ",
+   "ytTitle": "오빠야",
+   "ytChannel": "Seen Root - Topic",
+   "ytSeconds": 215
   },
   {
    "rank": 79,
@@ -1082,10 +1082,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/90/230/2190230_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4153481",
    "genre": "포크/블루스",
-   "videoId": "Yfkolh96-rc",
-   "ytTitle": "로이킴 (Roy Kim) - Love Love Love [OFFICIAL MUSIC VIDEO]",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 237
+   "videoId": "toEjRP1h6RI",
+   "ytTitle": "Roy Kim (로이킴) - Love, Love, Love (Full Audio) [Love Love Love]",
+   "ytChannel": "BubbleFeetMusic Beat Channel 1 (Archive)",
+   "ytSeconds": 220
   },
   {
    "rank": 84,
@@ -1186,10 +1186,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/83/952/11183952_20230222113641_500.jpg?e2afc5063f580d980d00d45d497fad2c/melon/resize/120/quality/80/optimize",
    "songId": "36192745",
    "genre": "포크/블루스",
-   "videoId": "XoKidx5kGoE",
-   "ytTitle": "알레프 (ALEPH) - 첫사랑은 기준이 되는 걸 너는 알까 (MV)",
-   "ytChannel": "ALEPH",
-   "ytSeconds": 237
+   "videoId": "6sfb2omJTEI",
+   "ytTitle": "[Official Audio] 알레프 (ALEPH) - 첫사랑은 기준이 되는 걸 너는 알까 (I can't get over you)",
+   "ytChannel": "POCLANOS",
+   "ytSeconds": 217
   },
   {
    "rank": 92,
@@ -1199,10 +1199,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/46/813/11746813_20250321135438_500.jpg?b8b3b6861c72409d5d8a3cf4d8638d21/melon/resize/120/quality/80/optimize",
    "songId": "38695607",
    "genre": "포크/블루스",
-   "videoId": "3cXHMgSekaU",
-   "ytTitle": "[스페셜 MV] 아이유(IU) - 밤 산책 | 폭싹 속았수다 | 넷플릭스",
-   "ytChannel": "Netflix Korea 넷플릭스 코리아",
-   "ytSeconds": 209
+   "videoId": "nsj3SfK6L98",
+   "ytTitle": "Midnight Walk (밤 산책)",
+   "ytChannel": "d.ear - Topic",
+   "ytSeconds": 193
   },
   {
    "rank": 93,
@@ -1225,10 +1225,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/54/285/10954285_20220513162844_500.jpg?2512512812e957feaadf17dd5f923454/melon/resize/120/quality/80/optimize",
    "songId": "35127354",
    "genre": "포크/블루스",
-   "videoId": "DFW81w7aRo0",
-   "ytTitle": "[MV] 멜로망스(MeloMance) - Happy Song | 우리들의 블루스(Our Blues) OST Part 7",
-   "ytChannel": "냠냠엔터테인먼트 YAMYAM ENTERTAINMENT",
-   "ytSeconds": 236
+   "videoId": "_K13b2F4Z5M",
+   "ytTitle": "Happy Song (From \"우리들의 블루스\") (Originally Perfomed By MeloMance(멜로망스))...",
+   "ytChannel": "Release - Topic",
+   "ytSeconds": 235
   },
   {
    "rank": 95,
@@ -1238,10 +1238,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/15/043/10915043_20220408152640_500.jpg?a9c573a24c7642fad8871404a8ceb0aa/melon/resize/120/quality/80/optimize",
    "songId": "34869928",
    "genre": "포크/블루스",
-   "videoId": "7h3ndp05JN0",
-   "ytTitle": "[MV] 김연지(Kim Yeon-Ji) - Whisky on the Rock | 우리들의 블루스(Our Blues) OST Part 1",
+   "videoId": "3uucUCJPWfs",
+   "ytTitle": "[OFFICIAL Audio] 김연지(Kim Yeon-Ji) - Whisky on the Rock | 우리들의 블루스(Our Blues) OST Part 1",
    "ytChannel": "냠냠엔터테인먼트 YAMYAM ENTERTAINMENT",
-   "ytSeconds": 307
+   "ytSeconds": 308
   },
   {
    "rank": 96,
@@ -1264,9 +1264,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/31/947/10331947_500.jpg?c6e307f67cf7124ec13127cd60ab569f/melon/resize/120/quality/80/optimize",
    "songId": "32061974",
    "genre": "포크/블루스",
-   "videoId": "YMgFEl5h8nI",
-   "ytTitle": "AKMU - '물 만난 물고기(Fish in the water)' Lyric Video",
-   "ytChannel": "AKMU",
+   "videoId": "JOwD5RtLbIg",
+   "ytTitle": "AKMU (악동뮤지션) '물 만난 물고기 (Fish in the water)' [Audio]",
+   "ytChannel": "Tiara",
    "ytSeconds": 217
   },
   {
@@ -1290,10 +1290,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/93/077/10093077_500.jpg?fcb28b71418e5c405c72ccfcaacc6fe8/melon/resize/120/quality/80/optimize",
    "songId": "30611679",
    "genre": "포크/블루스",
-   "videoId": "F4K1mMDlsj0",
-   "ytTitle": "[MV] 10cm _ pet",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 244
+   "videoId": "e5wdVzbJoWg",
+   "ytTitle": "10cm / 십센치 - [4.0] 02. pet (Official Audio)",
+   "ytChannel": "MAGIC STRAWBERRY SOUND",
+   "ytSeconds": 191
   },
   {
    "rank": 100,

@@ -4,7 +4,7 @@
  "chartId": "GN1500",
  "code": "GN1500",
  "date": "2027-01-01",
- "updatedAt": "2027-01-02T18:20:16+09:00",
+ "updatedAt": "2027-01-02T23:52:53+09:00",
  "count": 100,
  "matched": 100,
  "songs": [
@@ -42,10 +42,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/49/492/10149492_500.jpg?fa24fa8eabdd1e9e13759225831e2eec/melon/resize/120/quality/80/optimize",
    "songId": "30962526",
    "genre": "OST",
-   "videoId": "__42NedgjrQ",
-   "ytTitle": "[MV] 폴 킴(Paul Kim) - 모든 날 모든 순간(Every Day, Every Moment)[UNOFFICIAL]",
-   "ytChannel": "달보드레 프로덕션",
-   "ytSeconds": 234
+   "videoId": "cUlXONiRMmA",
+   "ytTitle": "[AUDIO] PAUL KIM (폴킴) - EVERY DAY, EVERY MOMENT (모든 날, 모든 순간)",
+   "ytChannel": "Teh Botol Sosro",
+   "ytSeconds": 213
   },
   {
    "rank": 4,
@@ -55,10 +55,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/35/654/10735654_20211008114339_500.jpg?7eeae0e5c1f24c5ae9fa04f626e74c34/melon/resize/120/quality/80/optimize",
    "songId": "34061322",
    "genre": "OST",
-   "videoId": "LKQ-18LoFQk",
-   "ytTitle": "[M/V] 임영웅 - 사랑은 늘 도망가 :: 신사와 아가씨(Young Lady and Gentleman) OST Part.2",
+   "videoId": "0ccff10h7y4",
+   "ytTitle": "[OFFICIAL AUDIO] 임영웅 - 사랑은 늘 도망가 :: 신사와 아가씨(Young Lady and Gentleman) OST Part.2",
    "ytChannel": "모스트콘텐츠 MOSTCONTENTS",
-   "ytSeconds": 243
+   "ytSeconds": 244
   },
   {
    "rank": 5,
@@ -107,10 +107,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/59/863/11859863_20250620104512_500.jpg?YUV444/melon/resize/120",
    "songId": "39166708",
    "genre": "OST",
-   "videoId": "yebNIHKAC4A",
-   "ytTitle": "“Golden” Official Lyric Video | KPop Demon Hunters | Sony Animation",
-   "ytChannel": "Sony Pictures Animation",
-   "ytSeconds": 199
+   "videoId": "0Y__u3Y6KcI",
+   "ytTitle": "GOLDEN - HUNTR/X, EJAE, AUDREY NUNA, REI AMI, KPop Demon Hunters Cast (audio song )",
+   "ytChannel": "Zara",
+   "ytSeconds": 192
   },
   {
    "rank": 9,
@@ -172,10 +172,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/81/712/10381712_20200131110358_500.jpg?336dfd739d81da76bc98410f2ddc1069/melon/resize/120/quality/80/optimize",
    "songId": "32345931",
    "genre": "OST",
-   "videoId": "O0StKlRHVeE",
-   "ytTitle": "[MV] 가호 - 시작 [이태원클라쓰 OST Part.2 (ITAEWON CLASS OST Part.2)]",
-   "ytChannel": "VLENDING 블렌딩",
-   "ytSeconds": 201
+   "videoId": "QcMhbtyORYY",
+   "ytTitle": "가호 (Gaho) '시작' (Start Over) 이태원 클라쓰 OST Band Live Audio",
+   "ytChannel": "Sasha Ivashkevich ",
+   "ytSeconds": 199
   },
   {
    "rank": 14,
@@ -198,10 +198,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/69/778/2669778_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "8071102",
    "genre": "OST",
-   "videoId": "XyzaMpAVm3s",
-   "ytTitle": "[MV] DAVICHI(다비치) - This Love(이 사랑) l Descendants of the Sun 태양의 후예 OST",
-   "ytChannel": "MUSIC&NEW 뮤직앤뉴",
-   "ytSeconds": 230
+   "videoId": "j2nXpnXMQGw",
+   "ytTitle": "다비치 (Davichi) - 이 사랑 (This Love) 태양의 후예 OST [MP3 Audio]",
+   "ytChannel": "jiny__ lim",
+   "ytSeconds": 227
   },
   {
    "rank": 16,
@@ -211,10 +211,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/87/963/2687963_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "8203900",
    "genre": "OST",
-   "videoId": "D0_9KxhyJns",
-   "ytTitle": "[또 오해영 (Another Miss Oh) OST Part 5] 정승환 (Jung Seung-Hwan) 너였다면 (If It Is You) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 273
+   "videoId": "eHypVFg22VU",
+   "ytTitle": "[HQ] [AUDIO] 정승환 (Jung Seung Hwan) - 너였다면 @ Oh Hae Young Again OST Part.5 (또 오해영 OST Part.5)",
+   "ytChannel": "kpop music",
+   "ytSeconds": 278
   },
   {
    "rank": 17,
@@ -224,9 +224,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/49/278/11449278_20240322170237_500.jpg?4419129e6b95fac2cb5bf541b8528a78/melon/resize/120/quality/80/optimize",
    "songId": "37344905",
    "genre": "OST",
-   "videoId": "Z4qVfCi_lUI",
-   "ytTitle": "[MV] Crush - Love You With All My Heart(미안해 미워해 사랑해)",
-   "ytChannel": "SUPER SOUND Bugs!",
+   "videoId": "fpgOOFMSXZE",
+   "ytTitle": "미안해 미워해 사랑해 - Crush",
+   "ytChannel": "오디오 적당히 하자",
    "ytSeconds": 245
   },
   {
@@ -263,10 +263,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/52/984/10152984_500.jpg?abf44dc79206b79a48080a7538b0cc9b/melon/resize/120/quality/80/optimize",
    "songId": "30985406",
    "genre": "OST",
-   "videoId": "5a-tqIQc8RM",
-   "ytTitle": "[나의 아저씨 OST] Sondia - 어른 (Grown Ups) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 284
+   "videoId": "9u8zZmRvwvI",
+   "ytTitle": "(ONLY AUDIO) 나의 아저씨 ost / 어른 - Sondia",
+   "ytChannel": "fourelli 포렐리",
+   "ytSeconds": 246
   },
   {
    "rank": 21,
@@ -276,9 +276,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/103/14/289/10314289_500.jpg?a1e0354088a2d1f4dba6cc9cc82f2c52/melon/resize/120/quality/80/optimize",
    "songId": "31967064",
    "genre": "OST",
-   "videoId": "thxedKhIOUk",
-   "ytTitle": "[MV] (GUMMY)거미- Remember Me (기억해줘요 내 모든 날과 그때를) 호텔 델루나 Hotel Del Luna OST Part 7",
-   "ytChannel": "Windz Oz",
+   "videoId": "V2-jOtonYy0",
+   "ytTitle": "[Audio] 거미(Gummy) - 기억해줘요 내 모든 날과 그때를",
+   "ytChannel": "fmuzi",
    "ytSeconds": 229
   },
   {
@@ -289,10 +289,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/118/59/863/11859863_20250620104512_500.jpg?YUV444/melon/resize/120",
    "songId": "39166705",
    "genre": "OST",
-   "videoId": "hAyPTJFgFEs",
-   "ytTitle": "Saja Boys - Soda Pop (Official Lyric Video) | K-Pop Demon Hunters | Netflix",
-   "ytChannel": "Netflix K-Content",
-   "ytSeconds": 181
+   "videoId": "zQZZmd--_KM",
+   "ytTitle": "Soda Pop (Kpop Demon Hunters) (By Saja Boys , Andrew Choi , Neckwav , Danny Chung , Kevin Woo ,...",
+   "ytChannel": "Release - Topic",
+   "ytSeconds": 150
   },
   {
    "rank": 23,
@@ -302,10 +302,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/52/150/2652150_500.jpg?32fc4fdfb07373ab9de088397fdc1f4e/melon/resize/120/quality/80/optimize",
    "songId": "7942948",
    "genre": "OST",
-   "videoId": "bLoO0FSXncg",
-   "ytTitle": "[응답하라 1988 Part 3] 오혁 (OH HYUK) - 소녀 (A Little Girl) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 214
+   "videoId": "ur7WWVw3HZY",
+   "ytTitle": "[AUDIO] A Little Girl (소녀) - Oh Hyuk (오혁)",
+   "ytChannel": "MusicForYou Asia",
+   "ytSeconds": 227
   },
   {
    "rank": 24,
@@ -315,10 +315,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/103/09/213/10309213_500.jpg?587fb02d93ee12ac9d0e2d25fdb82575/melon/resize/120/quality/80/optimize",
    "songId": "31938460",
    "genre": "OST",
-   "videoId": "XyuXkbM3oL4",
-   "ytTitle": "[MV] TAEYEON (태연) - 그대라는 시 (All About You) (호텔 델루나 OST Part. 3)",
-   "ytChannel": "Changie's World",
-   "ytSeconds": 211
+   "videoId": "o3XK28nY6es",
+   "ytTitle": "[Audio] 태연 (TAEYEON) - 그대라는 시",
+   "ytChannel": "fmuzi",
+   "ytSeconds": 210
   },
   {
    "rank": 25,
@@ -328,10 +328,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/48/764/10348764_500.jpg?fdac1953383daa1ed98d57bceab84ffa/melon/resize/120/quality/80/optimize",
    "songId": "32156032",
    "genre": "OST",
-   "videoId": "E8gmARGvPlI",
-   "ytTitle": "Wham! - Last Christmas (Official Video)",
-   "ytChannel": "WHAM!",
-   "ytSeconds": 279
+   "videoId": "ELG1faxK2D0",
+   "ytTitle": "Wham! - Last Christmas (Audio)",
+   "ytChannel": "Party Music",
+   "ytSeconds": 268
   },
   {
    "rank": 26,
@@ -341,10 +341,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/90/838/2690838_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "8224585",
    "genre": "OST",
-   "videoId": "BCWBK4N7nlQ",
-   "ytTitle": "검정 치마 - 기다린 만큼, 더 (또 오해영 ost) MV",
-   "ytChannel": "DDGG",
-   "ytSeconds": 273
+   "videoId": "tC1Avt1bp9k",
+   "ytTitle": "기다린만큼, 더 (백발백중 명사수)",
+   "ytChannel": "Tei - Topic",
+   "ytSeconds": 317
   },
   {
    "rank": 27,
@@ -367,10 +367,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/24/106/10024106_500.jpg?6f4b385fcc9c20f1bba3f78ce2909d59/melon/resize/120/quality/80/optimize",
    "songId": "30157753",
    "genre": "OST",
-   "videoId": "HIFxLSCFJL8",
-   "ytTitle": "Guardian : The Lonely and Great God [MV] 도깨비 OST Part 4 'Beautiful - Crush' 뮤직비디오 공개 161217 EP.6",
-   "ytChannel": "tvN DRAMA",
-   "ytSeconds": 234
+   "videoId": "b2tN5M2v-Kw",
+   "ytTitle": "[ost goblin pt 4] Crush - Beautiful (audio)",
+   "ytChannel": "By Ninie",
+   "ytSeconds": 231
   },
   {
    "rank": 29,
@@ -380,10 +380,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/09/054/10409054_20200326163459_500.jpg?bd91fef6249cc3926545d7d163e35325/melon/resize/120/quality/80/optimize",
    "songId": "32491274",
    "genre": "OST",
-   "videoId": "3DOkxQ3HDXE",
-   "ytTitle": "[슬기로운 의사생활 OST Part 3] 조정석 (CHO JUNG SEOK) - 아로하 (Aloha) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 251
+   "videoId": "sAgKBy8PET8",
+   "ytTitle": "아로하 Aroha (2016 Remastered Version)",
+   "ytChannel": "COOL - Topic",
+   "ytSeconds": 218
   },
   {
    "rank": 30,
@@ -406,10 +406,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/004/63/151/463151_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "2017349",
    "genre": "OST",
-   "videoId": "kcKHzns0L5s",
-   "ytTitle": "추억의 뮤직비디오 - SS501   내 머리가 나빠서( 꽃보다 남자 중에서)",
-   "ytChannel": "Lee Jong Sun",
-   "ytSeconds": 264
+   "videoId": "-Mk04i-PXY8",
+   "ytTitle": "SS501 - 'Because I'm Stupid (내 머리가 나빠서)' Official Audio",
+   "ytChannel": "Samuel Seminario (de KERIGMA PLAY)",
+   "ytSeconds": 258
   },
   {
    "rank": 32,
@@ -419,10 +419,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/126/01/479/12601479_20260114163702_500.jpg?3f1174a8c8000f6e4005b15f6d4695aa/melon/resize/120/quality/80/optimize",
    "songId": "600906246",
    "genre": "OST",
-   "videoId": "ty_3ox-peHg",
-   "ytTitle": "[스페셜 MV] 웬디(WENDY) - Daydream | 이 사랑 통역 되나요? | 넷플릭스",
-   "ytChannel": "Netflix Korea 넷플릭스 코리아",
-   "ytSeconds": 273
+   "videoId": "Ui2JGrFK550",
+   "ytTitle": "[MaumC Official Audio] 웬디 (WENDY) | Daydream",
+   "ytChannel": "스튜디오 마음C ",
+   "ytSeconds": 275
   },
   {
    "rank": 33,
@@ -432,10 +432,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/23/566/10823566_20211224141829_500.jpg?e5f99b6106102087f868a1a2f44f7b91/melon/resize/120/quality/80/optimize",
    "songId": "34461065",
    "genre": "OST",
-   "videoId": "lj8TV9q59P4",
-   "ytTitle": "[M/V] V - Christmas Tree :: Our Beloved Summer OST Part.5",
+   "videoId": "1oq8Iesr1AU",
+   "ytTitle": "[OFFICIAL AUDIO] V - Christmas Tree :: Our Beloved Summer OST Part.5",
    "ytChannel": "모스트콘텐츠 MOSTCONTENTS",
-   "ytSeconds": 222
+   "ytSeconds": 210
   },
   {
    "rank": 34,
@@ -458,10 +458,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/012/86/252/1286252_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3414749",
    "genre": "OST",
-   "videoId": "BYQBs_4-MOo",
-   "ytTitle": "IU(아이유) _ Hold My Hand(내 손을 잡아) _ MV",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 199
+   "videoId": "4WJSZn3-Bik",
+   "ytTitle": "내 손을 잡아",
+   "ytChannel": "Release - Topic",
+   "ytSeconds": 218
   },
   {
    "rank": 36,
@@ -510,10 +510,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/72/163/2672163_500.jpg?3e9a582d6b9f960b81055b020fe35495/melon/resize/120/quality/80/optimize",
    "songId": "8089568",
    "genre": "OST",
-   "videoId": "ToASX6axGuw",
-   "ytTitle": "[MV] Gummy(거미) - You Are My Everything l Descendants of the Sun 태양의 후예 OST",
-   "ytChannel": "MUSIC&NEW 뮤직앤뉴",
-   "ytSeconds": 251
+   "videoId": "ulYNNPip4oA",
+   "ytTitle": "거미 - You Are My Everything",
+   "ytChannel": "에디카(Audio)",
+   "ytSeconds": 240
   },
   {
    "rank": 40,
@@ -562,9 +562,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/17/137/10317137_500.jpg?04379f77042df907730f26c136957d65/melon/resize/120/quality/80/optimize",
    "songId": "31984204",
    "genre": "OST",
-   "videoId": "_niSIiVMEos",
-   "ytTitle": "[MV] 폴킴(Paul Kim) - 안녕 (So long) (호텔 델루나 OST) Hotel Del Luna OST Part 10",
-   "ytChannel": "youngJU_the muze",
+   "videoId": "OyTow-XCi8k",
+   "ytTitle": "[Audio] 폴킴 - 안녕, Paul Kim - Hello",
+   "ytChannel": "fmuzi",
    "ytSeconds": 226
   },
   {
@@ -601,10 +601,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/006/11/652/611652_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "2228949",
    "genre": "OST",
-   "videoId": "WCH8lSKBCm0",
-   "ytTitle": "[MV] 러브홀릭스(Loveholics) 1st Single 'Butterfly'(영화 '국가대표' 삽입곡)",
-   "ytChannel": "Bit More Than K-Pop  |  FLUXUS INC.",
-   "ytSeconds": 249
+   "videoId": "wuGa5JjL5gY",
+   "ytTitle": "Butterfly (Butterfly (영화 ′국가대표′ OST))",
+   "ytChannel": "Loveholic - Topic",
+   "ytSeconds": 231
   },
   {
    "rank": 47,
@@ -627,10 +627,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/51/384/2151384_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3914860",
    "genre": "OST",
-   "videoId": "jFJbCZOQ-oo",
-   "ytTitle": "XIA (준수) 사랑은 눈꽃처럼 MV (착한남자)",
-   "ytChannel": "Min",
-   "ytSeconds": 228
+   "videoId": "1xUnJL4du7g",
+   "ytTitle": "Love as snowfloric (사랑은 눈꽃처럼)",
+   "ytChannel": "Release - Topic",
+   "ytSeconds": 251
   },
   {
    "rank": 49,
@@ -666,10 +666,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/12/287/2312287_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "5650996",
    "genre": "OST",
-   "videoId": "LCZrhy6PbmY",
-   "ytTitle": "[MV] Loco, YUJU(로꼬, 유주) - Spring Is Gone by chance(우연히 봄)",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 146
+   "videoId": "h877vuJnej0",
+   "ytTitle": "Loco (로꼬), Yuju (GFRIEND) 유주(여자친구) - 우연히 봄 (Spring Is Gone by chance) (Audio) [냄새를 보는 소녀 OST Part.2]",
+   "ytChannel": "Bugs Music Channel",
+   "ytSeconds": 202
   },
   {
    "rank": 52,
@@ -679,10 +679,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/20/500/10320500_500.jpg?415f9d7d32c2914d632a56cd402ccd62/melon/resize/120/quality/80/optimize",
    "songId": "32003395",
    "genre": "OST",
-   "videoId": "MZusXE5XJoM",
-   "ytTitle": "[MV] 장범준 - 흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야 뮤직비디오(unoffical)",
-   "ytChannel": "청이크루 Chung2 Crew",
-   "ytSeconds": 191
+   "videoId": "94fGd6QrYcI",
+   "ytTitle": "흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야 Your Shampoo Scent In The Flowers...",
+   "ytChannel": "Release - Topic",
+   "ytSeconds": 202
   },
   {
    "rank": 53,
@@ -692,9 +692,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/27/253/10027253_500.jpg?1bd74312733e332ff217649d2fd83d22/melon/resize/120/quality/80/optimize",
    "songId": "30177818",
    "genre": "OST",
-   "videoId": "U6c5um5_6qA",
-   "ytTitle": "[MV] I Miss You - 소유 SOYOU - 도깨비 Goblin OST",
-   "ytChannel": "Bravo My Life",
+   "videoId": "t9KpdoSxVZU",
+   "ytTitle": "[도깨비 OST Part 7] 소유 (Soyou) - I Miss You (Official Audio)",
+   "ytChannel": "STONE MUSIC",
    "ytSeconds": 171
   },
   {
@@ -718,10 +718,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/020/31/026/2031026_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3602098",
    "genre": "OST",
-   "videoId": "rtOvBOTyX00",
-   "ytTitle": "Christina Perri - A Thousand Years [Official Music Video]",
+   "videoId": "Bxdx9Exb3xk",
+   "ytTitle": "christina perri - a thousand years (christina's version) [official audio]",
    "ytChannel": "Christina Perri",
-   "ytSeconds": 288
+   "ytSeconds": 286
   },
   {
    "rank": 56,
@@ -731,10 +731,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/09/384/10209384_500.jpg?4620fa0d701db971868ce1ca03e65359/melon/resize/120/quality/80/optimize",
    "songId": "31338899",
    "genre": "OST",
-   "videoId": "5vheNbQlsyU",
-   "ytTitle": "Lady Gaga - Always Remember Us This Way (from A Star Is Born) (Official Music Video)",
-   "ytChannel": "Lady Gaga",
-   "ytSeconds": 242
+   "videoId": "gznOdBl25FA",
+   "ytTitle": "Lady Gaga - Always Remember Us This Way (Official Audio)",
+   "ytChannel": "Lady Gaga TV",
+   "ytSeconds": 211
   },
   {
    "rank": 57,
@@ -796,10 +796,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/88/908/11788908_20250425144129_500.jpg?a68ede87ce3572ecb64cb8bb5fae3b20/melon/resize/120/quality/80/optimize",
    "songId": "38862952",
    "genre": "OST",
-   "videoId": "ge711BCafyM",
-   "ytTitle": "[언젠가는 슬기로울 전공의생활 OST Part 6] 도경수 - 영원해 M/V",
+   "videoId": "f_ug74DiGQ8",
+   "ytTitle": "[MaumC Official Audio] 도경수｜영원해",
    "ytChannel": "스튜디오 마음C ",
-   "ytSeconds": 247
+   "ytSeconds": 244
   },
   {
    "rank": 62,
@@ -848,10 +848,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/09/376/2309376_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "5629279",
    "genre": "OST",
-   "videoId": "RgKAFK5djSk",
-   "ytTitle": "Wiz Khalifa - See You Again ft. Charlie Puth [Official Video] Furious 7 Soundtrack",
-   "ytChannel": "Wiz Khalifa",
-   "ytSeconds": 238
+   "videoId": "Jh-uBm_4yuA",
+   "ytTitle": "Wiz Khalifa ft Charlie Puth-See you Again[Official audio]",
+   "ytChannel": "Official Audio",
+   "ytSeconds": 230
   },
   {
    "rank": 66,
@@ -926,10 +926,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/80/569/10880569_20220225143552_500.jpg?a876d91af80072d733c258b48d4778c2/melon/resize/120/quality/80/optimize",
    "songId": "34701816",
    "genre": "OST",
-   "videoId": "DErnASu9U2Q",
-   "ytTitle": "[스물다섯 스물하나 OST Part 4] 원슈타인 - 존재만으로 M/V #스물다섯스물하나 EP.7",
-   "ytChannel": "tvN DRAMA",
-   "ytSeconds": 218
+   "videoId": "sx5Q5Oq088E",
+   "ytTitle": "원슈타인(Wonstein) - 존재만으로 (Your Existence) [스물다섯 스물하나 Twenty-Five Twenty-One OST] (Audio)",
+   "ytChannel": "Rubik Music",
+   "ytSeconds": 205
   },
   {
    "rank": 72,
@@ -952,10 +952,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/20/654/10020654_500.jpg?3a9c04c968eb0ff8a9b1437d24abb8dd/melon/resize/120/quality/80/optimize",
    "songId": "30132687",
    "genre": "OST",
-   "videoId": "pcKR0LPwoYs",
-   "ytTitle": "[도깨비 OST Part 1] 찬열, 펀치 (CHANYEOL, PUNCH) - Stay With Me MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 192
+   "videoId": "WRhnzfVKGEk",
+   "ytTitle": "CHANYEOL, Punch ‐ Stay with me (Official Audio)",
+   "ytChannel": "Banieverything vibe",
+   "ytSeconds": 193
   },
   {
    "rank": 74,
@@ -978,10 +978,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/10/396/10110396_500.jpg?b2b050bf8a1044b53854281a74014562/melon/resize/120/quality/80/optimize",
    "songId": "30721801",
    "genre": "OST",
-   "videoId": "yuoQecUYfsA",
-   "ytTitle": "[M/V] 이수 (엠씨더맥스) - My Way",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 277
+   "videoId": "FA3A7TQJRbo",
+   "ytTitle": "[Official Audio] M.C THE MAX(엠씨더맥스) - On my way home(퇴근길)",
+   "ytChannel": "MUSIC&NEW 뮤직앤뉴",
+   "ytSeconds": 244
   },
   {
    "rank": 76,
@@ -1043,10 +1043,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/67/181/2667181_500.jpg?88bb4ac09ea7f5d92e5fe7d52bde9cf6/melon/resize/120/quality/80/optimize",
    "songId": "8053157",
    "genre": "OST",
-   "videoId": "dTqBQWW6HqA",
-   "ytTitle": "[FMV] t Yoonmirae(t 윤미래) - ALWAYS (Descendants of The Sun OST Part.1)",
-   "ytChannel": "Blackwings MV",
-   "ytSeconds": 220
+   "videoId": "r3zigi2Se4k",
+   "ytTitle": "[AUDIO] t Yoonmirae (t 윤미래) – Always (Descendants of the Sun OST Part 1)",
+   "ytChannel": "Doubleryt",
+   "ytSeconds": 204
   },
   {
    "rank": 81,
@@ -1056,10 +1056,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/027/05/644/2705644_500.jpg?7d76265082bd9e0097c5ab48757f6ed6/melon/resize/120/quality/80/optimize",
    "songId": "9611490",
    "genre": "OST",
-   "videoId": "JvjWy4saR08",
-   "ytTitle": "[달의 연인 - 보보경심 려 OST Part 1] 첸, 백현, 시우민 (EXO) - 너를 위해 MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 198
+   "videoId": "9ungMikXw_o",
+   "ytTitle": "첸, 백현, 시우민 (EXO) - 너를 위해 (For You) (Audio) [Moon Lovers OST Part.1]",
+   "ytChannel": "Daum Music Channel",
+   "ytSeconds": 197
   },
   {
    "rank": 82,
@@ -1082,10 +1082,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/14/874/10214874_500.jpg?e91db41f32ff36b02eb32e44803fea76/melon/resize/120/quality/80/optimize",
    "songId": "31373277",
    "genre": "OST",
-   "videoId": "YCK43fkuIz4",
-   "ytTitle": "[MV] 케이윌 - '내 생에 아름다운' 〈뷰티 인사이드〉 OST Part. 4 ♪",
-   "ytChannel": "JTBC Drama",
-   "ytSeconds": 239
+   "videoId": "C4MMvrMLIo8",
+   "ytTitle": "[AUDIO] K.Will (케이윌) - Beautiful Moment (내 생에 아름다운) (The Beauty Inside OST)",
+   "ytChannel": "Teh Botol Sosro",
+   "ytSeconds": 241
   },
   {
    "rank": 84,
@@ -1108,8 +1108,8 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/04/190/10804190_20211210110205_500.jpg?5cac714b7f8c7b3671d41ce492f297dc/melon/resize/120/quality/80/optimize",
    "songId": "34373632",
    "genre": "OST",
-   "videoId": "gNP-IqAn1wU",
-   "ytTitle": "[M/V] 10CM - 서랍 :: 그 해 우리는(Our Beloved Summer) OST Part.1",
+   "videoId": "oMx2WSimeQU",
+   "ytTitle": "[OFFICIAL AUDIO] 10CM - 서랍 :: 그 해 우리는(Our Beloved Summer) OST Part.1",
    "ytChannel": "모스트콘텐츠 MOSTCONTENTS",
    "ytSeconds": 238
   },
@@ -1160,10 +1160,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/67/172/10967172_20220525095420_500.jpg?67c81d7aec499da83deafe4502562edb/melon/resize/120/quality/80/optimize",
    "songId": "35215215",
    "genre": "OST",
-   "videoId": "mNEUkkoUoIA",
-   "ytTitle": "OneRepublic - I Ain’t Worried (From “Top Gun: Maverick”) [Official Music Video]",
+   "videoId": "61Aypdtakss",
+   "ytTitle": "OneRepublic - I Ain’t Worried (Acoustic) [Official Audio]",
    "ytChannel": "OneRepublic",
-   "ytSeconds": 155
+   "ytSeconds": 150
   },
   {
    "rank": 90,
@@ -1186,10 +1186,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/33/754/10433754_20200521162928_500.jpg?45ece6917ce7b9bac7e3ed65cd2a69e9/melon/resize/120/quality/80/optimize",
    "songId": "32614125",
    "genre": "OST",
-   "videoId": "rOCymN-Rwiw",
-   "ytTitle": "[슬기로운 의사생활 OST Part 11] 전미도 (JEON MI DO) - 사랑하게 될 줄 알았어 (I Knew I Love) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 267
+   "videoId": "ghndEDEeGOQ",
+   "ytTitle": "사랑하게 될 줄 알았어 (사랑하게 될 줄 알았어)",
+   "ytChannel": "SOYOU - Topic",
+   "ytSeconds": 266
   },
   {
    "rank": 92,
@@ -1199,10 +1199,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/62/351/10062351_500.jpg?cabfb041c8485f2aa80cd95b5992ac53/melon/resize/120/quality/80/optimize",
    "songId": "30414090",
    "genre": "OST",
-   "videoId": "jYcGHGiFkMo",
-   "ytTitle": "MVㅣ볼빨간사춘기 - 처음부터 너와 나ㅣ군주 - 가면의 주인 OST Part.2",
-   "ytChannel": "DanalEntertainment",
-   "ytSeconds": 206
+   "videoId": "4VVdfr7KCG8",
+   "ytTitle": "(Audio) 01. 처음부터 너와 나  - 볼빨간사춘기",
+   "ytChannel": "JuNi Music & Audio",
+   "ytSeconds": 205
   },
   {
    "rank": 93,
@@ -1212,10 +1212,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/020/06/804/2006804_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3520616",
    "genre": "OST",
-   "videoId": "koUn3jErgPk",
-   "ytTitle": "[MV] 공주의 남자 OST  - 기다릴게 (하동균, 이정)",
-   "ytChannel": "B cat Pls",
-   "ytSeconds": 248
+   "videoId": "azcLlheR294",
+   "ytTitle": "I will be waiting (기다릴게)",
+   "ytChannel": "Ha Dong Qn - Topic",
+   "ytSeconds": 249
   },
   {
    "rank": 94,
@@ -1225,9 +1225,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/95/051/11795051_20250430175106_500.jpg?e6f47310ccc2211d0322a8709cbc5521/melon/resize/120/quality/80/optimize",
    "songId": "38887291",
    "genre": "OST",
-   "videoId": "WWEs82u37Mw",
-   "ytTitle": "Don Toliver - Lose My Mind (feat. Doja Cat) [From F1® The Movie] [Official Music Video]",
-   "ytChannel": "Don Toliver",
+   "videoId": "VJxppgsHjF8",
+   "ytTitle": "Don Toliver - Lose My Mind (feat. Doja Cat) [From F1® The Movie] [Official Audio]",
+   "ytChannel": "F1 The Album",
    "ytSeconds": 210
   },
   {
@@ -1277,10 +1277,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/80/570/10880570_20220225144002_500.jpg?8734b67b78b20a97b764f378943ea131/melon/resize/120/quality/80/optimize",
    "songId": "34701818",
    "genre": "OST",
-   "videoId": "7spgeIXYabg",
-   "ytTitle": "[스물다섯 스물하나 OST Part 5] 도겸 - Go M/V #스물다섯스물하나 EP.7",
-   "ytChannel": "tvN DRAMA",
-   "ytSeconds": 212
+   "videoId": "E0mzJACEzRA",
+   "ytTitle": "도겸 (DK) - Go! [스물다섯 스물하나 Twenty-Five Twenty-One OST] (Audio)",
+   "ytChannel": "Rubik Music",
+   "ytSeconds": 210
   },
   {
    "rank": 99,
@@ -1290,10 +1290,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/13/824/2213824_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4300699",
    "genre": "OST",
-   "videoId": "96iYELf_Vy8",
-   "ytTitle": "[응답하라 1994] OST 성시경 '너에게' M/V",
-   "ytChannel": "tvN Joy",
-   "ytSeconds": 236
+   "videoId": "UrN2dLQk3qk",
+   "ytTitle": "[AUDIO] To You (너에게) - Sung Shi Kyung (성시경)",
+   "ytChannel": "MusicForYou Asia",
+   "ytSeconds": 232
   },
   {
    "rank": 100,
@@ -1303,10 +1303,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/70/618/10670618_20210804111639_500.jpg?0858fb8be52a07d4fad68de29a711aeb/melon/resize/120/quality/80/optimize",
    "songId": "33759183",
    "genre": "OST",
-   "videoId": "fOdML_XhHvQ",
-   "ytTitle": "헤이즈 (Heize) - 비가 오는 날엔 (2021)(On Rainy Day) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 164
+   "videoId": "NY47mqz4yCg",
+   "ytTitle": "On Rainy Days (비가 오는 날엔)",
+   "ytChannel": "Beast - Topic",
+   "ytSeconds": 226
   }
  ]
 }

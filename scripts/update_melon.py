@@ -147,9 +147,97 @@ _BAD_WORDS = (
 # 살짝만 감점(공식 라이브 클립이 정본인 곡도 있음)
 _SOFT_BAD = ("live", "라이브", "stage", "무대", "concert", "콘서트", "음방", "음악방송", "방송")
 _BAD_CHANNEL = ("lyrics", "가사", "music", "뮤직", "노래", "kpop", "케이팝", "playlist", "플레이리스트")
+
+# --- 공식 음원 우선 매칭 규칙 -------------------------------------------------
+# 티끌튜브는 음악을 듣는 앱이라 뮤직비디오(MV)·퍼포먼스 영상보다 스튜디오 음원이 정답이다.
+# 1) Topic 채널: 유튜브 뮤직이 제공하는 자동 생성 아트 트랙(예: "ILLIT - Topic")  → 강한 가점
+# 2) "Official Audio" / "Official Sound" / "Official Track" 표기                → 강한 가점
+# 3) 제목에 "Audio"만 있는 트랙                                                → 중간 가점
+# 4) MV·뮤직비디오·티저·퍼포먼스·직캠성 영상은 감점(음원 후보가 없을 때만 폴백)
+# ---------------------------------------------------------------------------
 _GOOD_WORDS = (
-    "official", "mv", "m/v", "뮤직비디오", "official video", "official audio", "오피셜",
+    "official audio", "official sound", "official track", "오피셜 오디오", "공식 음원", "official audio only",
 )
+_AUDIO_WORDS = ("audio", "오디오")
+_MV_WORDS = (
+    "official mv", "official music video", "music video", "official video", "m/v", "m.v", "mv",
+    "뮤직비디오", "뮤비", "performance video", "performance ver", "choreography", "dance practice",
+    "teaser", "티저", "visualizer", "visual artwork", "special video", "lyric video",
+    "studio choom", "스튜디오 춤", "릴레이댄스",
+)
+
+
+def _has_token(text: str, word: str) -> bool:
+    """영문 단어는 토큰 경계로(예: 'improve' 안의 'mv' 오탐 방지), 한글은 부분 문자열로 검사."""
+    if re.search(r"[a-z]", word):
+        return re.search(r"(?<![a-z0-9])" + re.escape(word) + r"(?![a-z0-9])", text) is not None
+    return word in text
+
+
+def _core_title(title: str) -> str:
+    """괄호 부제(Feat.·OST 등)를 뗀 핵심 곡명."""
+    t = re.sub(r"\(.*?\)|\[.*?\]|（.*?）", " ", title)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t or title.strip()
+
+
+def _title_present(needle: str, cand_title: str, ntt: str) -> bool:
+    """곡명(조각)이 후보 제목에 있는지 — 짧은 곡명이 다른 단어 안에 우연히 들어가는 오탐 방지.
+
+    예: '고백'이 '취중고백' 안에서, '자니'가 다른 곡 제목 안에서 걸리는 것을 막는다.
+    원문 경계 일치를 먼저 보고, 4자 이상으로 긴 곡명만 정규화 부분 일치를 허용.
+    """
+    needle = (needle or "").strip()
+    if not needle:
+        return False
+    nl = cand_title.lower()
+    words = [re.sub(r"^[\W_]+|[\W_]+$", "", w) for w in re.split(r"\s+", needle.lower())]
+    words = [w for w in words if w]
+    if not words:
+        return False
+    pat = r"(?<![가-힣a-z0-9])" + r"\s*".join(re.escape(w) for w in words) + r"(?![가-힣a-z0-9])"
+    if re.search(pat, nl):
+        return True
+    nt = norm(needle)
+    return len(nt) >= 4 and nt in ntt
+
+
+_MR_RE = re.compile(r"[\(\[\{]\s*mr\.?\s*[\)\]\}]|(?<![가-힣a-z0-9])mr\s*$", re.I)
+# 원곡이 아닌 다른 버전(어쿠스틱·리메이크 등) — 원곡 음원이 있으면 그쪽을 우선
+_VERSION_WORDS = ("acoustic", "instrumental", "orchestral", "cassette", "remake", "version", "ver")
+
+
+def is_mr_track(cand: dict) -> bool:
+    """반주(MR)·노래방 트랙인지."""
+    t = (cand.get("title") or "").strip()
+    ch = (cand.get("channel") or "").lower()
+    if _MR_RE.search(t):
+        return True
+    return any(w in ch for w in ("노래방", "noraebang", "karaoke"))
+
+
+def is_topic_channel(channel: str) -> bool:
+    """유튜브 뮤직 자동 생성 아트 트랙 채널('아티스트 - Topic')인지."""
+    raw = (channel or "").lower()
+    return norm(raw).endswith("topic") or " - topic" in raw or raw.endswith("- topic")
+
+
+def is_audio_title(cand: dict) -> bool:
+    """뮤직비디오·티저·퍼포먼스·가사영상·반주가 아닌 음원 트랙 후보인지."""
+    t = (cand.get("title") or "").lower()
+    ch = (cand.get("channel") or "").lower()
+    if is_mr_track(cand):
+        return False
+    if any(w in t for w in _BAD_WORDS):  # 커버·가사·리액션·노래방 등은 음원 우선 후보에서 제외
+        return False
+    if is_topic_channel(ch):
+        return True
+    text = t + " " + ch
+    if any(_has_token(text, w) for w in _MV_WORDS):
+        return False
+    if any(_has_token(text, w) for w in _GOOD_WORDS):
+        return True
+    return any(_has_token(text, w) for w in _AUDIO_WORDS)
 
 
 def norm(s: str) -> str:
@@ -245,9 +333,8 @@ def search_youtube(query: str) -> list[dict]:
 def score_candidate(cand: dict, title: str, artist: str) -> float:
     import math
 
-    t = norm(title)
-    parts = artist_parts(artist)
     nt = cand["title"].lower()
+    parts = artist_parts(artist)
     ntt = norm(cand["title"])
     nch = norm(cand["channel"])
     nch_raw = cand["channel"].lower()
@@ -264,18 +351,23 @@ def score_candidate(cand: dict, title: str, artist: str) -> float:
     else:
         score -= 6.0  # 1시간 혼합본 등
 
-    if t and t in ntt:
+    if _title_present(title, cand["title"], ntt):
         score += 4.0
     else:
-        # 곡명 단어 일부라도 (괄호 부제 등)
-        words = [w for w in re.split(r"[\s()\[\]'\"’‘“”]+", title.lower()) if len(w) >= 2]
-        ratio = 0.0
-        if words:
-            hit = sum(1 for w in words if norm(w) and norm(w) in ntt)
-            ratio = hit / len(words)
-            score += 3.0 * ratio
+        # 핵심 곡명(괄호 부제 제외) 기준으로 먼저 보고, 안 되면 전체 곡명 기준(부제만 있는 영상 등)
+        def _ratio(src: str) -> float:
+            ws = [w for w in re.split(r"[\s()\[\]'\"’‘“”]+", src.lower()) if norm(w)]
+            if not ws:
+                return 0.0
+            return sum(1 for w in ws if _title_present(w, cand["title"], ntt)) / len(ws)
+
+        ratio = max(_ratio(_core_title(title)), _ratio(title))
+        score += 3.0 * ratio
         if ratio < 0.7:
-            score -= 9.0  # 곡명이 사실상 없는 영상(같은 가수 다른 곡 M/V 등)
+            # 곡명이 사실상 없는 영상(같은 가수 다른 곡 M/V 등) — 공식 음원 가점이 있어도 못 이기게 강하게 배제
+            score -= 20.0
+    if is_mr_track(cand):
+        score -= 12.0  # 반주(MR)·노래방 트랙은 음원이 아니다
 
     # 가수: 표기(한글/영문) 중 하나라도 제목·채널에 있으면
     in_title = any(norm(p) in ntt for p in parts)
@@ -284,8 +376,6 @@ def score_candidate(cand: dict, title: str, artist: str) -> float:
         score += 2.5
     if in_chan:
         score += 3.0
-    if nch.endswith("topic"):
-        score += 2.0
 
     for w in _BAD_WORDS:
         if w in nt:
@@ -298,11 +388,21 @@ def score_candidate(cand: dict, title: str, artist: str) -> float:
         if w in nch_raw and not in_chan:
             score -= 1.5
             break
-    for w in _GOOD_WORDS:
-        if w in nt:
-            score += 2.5
-            break
-    if "official" in nch_raw or "official" in nt:
+
+    # 공식 음원 우선: Topic 아트 트랙 > Official Audio > Audio > (폴백) MV·영상
+    mv_text = nt + " " + nch_raw
+    topic = is_topic_channel(cand["channel"])
+    if topic:
+        score += 6.0  # 유튜브 뮤직 자동 생성 공식 음원
+    if any(_has_token(mv_text, w) for w in _GOOD_WORDS):
+        score += 5.0  # "Official Audio" 등 공식 음원 표기
+    elif any(_has_token(mv_text, w) for w in _AUDIO_WORDS):
+        score += 2.5  # "Audio"만 있는 음원 트랙
+    if any(_has_token(mv_text, w) for w in _MV_WORDS):
+        score -= 5.0  # MV·뮤직비디오·티저·퍼포먼스 영상은 감점(음원이 없을 때만 폴백)
+    if any(_has_token(mv_text, w) for w in _VERSION_WORDS):
+        score -= 1.5  # 어쿠스틱·리메이크 등 다른 버전은 원곡보다 뒤로
+    if "official" in nch_raw or "official" in nt or "오피셜" in nt:
         score += 0.5
 
     # 조회수: 로그 스케일 미세 가중 (1만=0, 100만≈0.6, 1억≈1.2)
@@ -323,9 +423,26 @@ def oembed_ok(video_id: str) -> bool:
         return False
 
 
+def _hit_of(cand: dict) -> dict:
+    return {
+        "videoId": cand["videoId"],
+        "ytTitle": cand["title"],
+        "ytChannel": cand["channel"],
+        "ytSeconds": cand["seconds"],
+    }
+
+
 def find_video(song: dict) -> dict | None:
+    """공식 음원(Topic/Official Audio)을 먼저 찾고, 없을 때만 MV·영상으로 폴백."""
     title, artist = song["title"], song["artist"]
-    queries = [f"{artist} {title}", f"{title} {artist} official"]
+    queries = [
+        f"{artist} {title} official audio",
+        f"{artist} {title} audio",
+        f"{artist} {title}",
+    ]
+    min_score = 2.0
+    fallback: dict | None = None
+    fallback_score = -1e9
     for q in queries:
         try:
             cands = search_youtube(q)
@@ -334,23 +451,25 @@ def find_video(song: dict) -> dict | None:
         if not cands:
             time.sleep(1.0)
             continue
-        ranked = sorted(cands[:12], key=lambda c: score_candidate(c, title, artist), reverse=True)
+        ranked = sorted(cands[:20], key=lambda c: score_candidate(c, title, artist), reverse=True)
         checked = 0
         for c in ranked:
-            if score_candidate(c, title, artist) < 2.0:
+            sc = score_candidate(c, title, artist)
+            if sc < min_score:
                 break
-            checked += 1
-            if oembed_ok(c["videoId"]):
-                return {
-                    "videoId": c["videoId"],
-                    "ytTitle": c["title"],
-                    "ytChannel": c["channel"],
-                    "ytSeconds": c["seconds"],
-                }
-            time.sleep(0.15)
-            if checked >= 4:
-                break
+            if is_audio_title(c):  # 음원 후보를 최우선으로
+                checked += 1
+                if oembed_ok(c["videoId"]):
+                    return _hit_of(c)
+                time.sleep(0.15)
+                if checked >= 3:
+                    break
+            elif sc > fallback_score:  # MV 등은 폴백 후보로만 보관
+                fallback, fallback_score = c, sc
         time.sleep(0.6)
+    # 음원 후보가 하나도 없었을 때만 영상으로 폴백
+    if fallback is not None and oembed_ok(fallback["videoId"]):
+        return _hit_of(fallback)
     return None
 
 

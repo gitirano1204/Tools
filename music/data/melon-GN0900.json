@@ -4,7 +4,7 @@
  "chartId": "GN0900",
  "code": "GN0900",
  "date": "2027-01-01",
- "updatedAt": "2027-01-02T18:20:16+09:00",
+ "updatedAt": "2027-01-02T23:52:53+09:00",
  "count": 100,
  "matched": 100,
  "songs": [
@@ -16,10 +16,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/115/68/901/11568901_20240816130602_500.jpg?YUV444/melon/resize/120",
    "songId": "37901626",
    "genre": "POP",
-   "videoId": "kPa7bsKwL-c",
-   "ytTitle": "Lady Gaga, Bruno Mars - Die With A Smile (Official Music Video)",
+   "videoId": "PfH7jq_uSCM",
+   "ytTitle": "Lady Gaga, Bruno Mars - Die With A Smile (Audio)",
    "ytChannel": "Lady Gaga",
-   "ytSeconds": 253
+   "ytSeconds": 252
   },
   {
    "rank": 2,
@@ -29,10 +29,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/07/511/10107511_20230102164649_500.jpg?dac4f08160a7df0809fd9624e96085dd/melon/resize/120/quality/80/optimize",
    "songId": "30717645",
    "genre": "POP",
-   "videoId": "gset79KMmt0",
-   "ytTitle": "Sia - Snowman [Official Video]",
-   "ytChannel": "Sia",
-   "ytSeconds": 173
+   "videoId": "baJcICvs6xY",
+   "ytTitle": "Sia - Snowman (HQ Audio)",
+   "ytChannel": "SiaOnYouTube",
+   "ytSeconds": 166
   },
   {
    "rank": 3,
@@ -42,10 +42,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/92/117/2292117_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "5475060",
    "genre": "POP",
-   "videoId": "nlR0MkrRklg",
-   "ytTitle": "Ariana Grande - Santa Tell Me (Official Video)",
-   "ytChannel": "Ariana Grande",
-   "ytSeconds": 340
+   "videoId": "FkZVcXyUSpw",
+   "ytTitle": "Ariana Grande - Santa Tell Me",
+   "ytChannel": "Ariana Grande Topic",
+   "ytSeconds": 204
   },
   {
    "rank": 4,
@@ -68,10 +68,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/46/395/10646395_20210707141710_500.jpg?9e8cfc795c83ac2ab6b4f79f967a2a2e/melon/resize/120/quality/80/optimize",
    "songId": "33658563",
    "genre": "POP",
-   "videoId": "kTJczUoc26U",
-   "ytTitle": "The Kid LAROI, Justin Bieber - STAY (Official Video)",
-   "ytChannel": "The Kid LAROI.",
-   "ytSeconds": 158
+   "videoId": "Qb8q4ijHk_M",
+   "ytTitle": "The Kid LAROI, Justin Bieber - Stay (Official Audio)",
+   "ytChannel": "Ace Khalifa Music",
+   "ytSeconds": 142
   },
   {
    "rank": 6,
@@ -81,10 +81,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/16/493/2216493_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4322520",
    "genre": "POP",
-   "videoId": "EM2Fnp_qnE8",
-   "ytTitle": "Kelly Clarkson - Underneath the Tree (Official Video)",
+   "videoId": "YfF10ow4YEo",
+   "ytTitle": "Kelly Clarkson - Underneath the Tree (Official Audio)",
    "ytChannel": "Kelly Clarkson",
-   "ytSeconds": 240
+   "ytSeconds": 231
   },
   {
    "rank": 7,
@@ -94,10 +94,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/48/764/10348764_500.jpg?fdac1953383daa1ed98d57bceab84ffa/melon/resize/120/quality/80/optimize",
    "songId": "32156032",
    "genre": "POP",
-   "videoId": "E8gmARGvPlI",
-   "ytTitle": "Wham! - Last Christmas (Official Video)",
-   "ytChannel": "WHAM!",
-   "ytSeconds": 279
+   "videoId": "ELG1faxK2D0",
+   "ytTitle": "Wham! - Last Christmas (Audio)",
+   "ytChannel": "Party Music",
+   "ytSeconds": 268
   },
   {
    "rank": 8,
@@ -107,10 +107,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/101/37/250/10137250_20250819002633_500.jpg?17c767e175018c0d8f23676730e48f10/melon/resize/120/quality/80/optimize",
    "songId": "31029291",
    "genre": "POP",
-   "videoId": "Il-an3K9pjg",
-   "ytTitle": "Anne-Marie - 2002 [Official Video]",
-   "ytChannel": "Anne-Marie",
-   "ytSeconds": 195
+   "videoId": "ZfgAPZV8fS8",
+   "ytTitle": "Anne-Marie - 2002 [Official Audio]",
+   "ytChannel": "Audio - Topic",
+   "ytSeconds": 188
   },
   {
    "rank": 9,
@@ -120,9 +120,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/80/103/10580103_20211008114642_500.jpg?6cff30b5cf3143912f7a5650f0e133f2/melon/resize/120/quality/80/optimize",
    "songId": "33359309",
    "genre": "POP",
-   "videoId": "AeZxDcjXbzE",
-   "ytTitle": "Justin Bieber - Off My Face (Visualizer)",
-   "ytChannel": "Justin Bieber",
+   "videoId": "8t-1Yb_jDW4",
+   "ytTitle": "Justin Bieber - Off my Face (Audio)",
+   "ytChannel": "Zayn Tanjeeb",
    "ytSeconds": 157
   },
   {
@@ -133,10 +133,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/28/835/10028835_500.jpg?04c512789afde51c5356d672f1991a6d/melon/resize/120/quality/80/optimize",
    "songId": "30188113",
    "genre": "POP",
-   "videoId": "JGwWNGJdvx8",
-   "ytTitle": "Ed Sheeran - Shape of You (Official Music Video)",
-   "ytChannel": "Ed Sheeran",
-   "ytSeconds": 264
+   "videoId": "nQrwTHTfhto",
+   "ytTitle": "Ed Sheeran - Shape Of You (Audio)",
+   "ytChannel": "Phantom Lyrics",
+   "ytSeconds": 261
   },
   {
    "rank": 11,
@@ -172,10 +172,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/36/926/2336926_500.jpg?0509b02cc286b04df67d2ba6b477256f/melon/resize/120/quality/80/optimize",
    "songId": "8037843",
    "genre": "POP",
-   "videoId": "TBXQu8ORnBQ",
-   "ytTitle": "Charlie Puth - Dangerously [Official Video]",
+   "videoId": "Xc695u4RFeI",
+   "ytTitle": "Charlie Puth - Dangerously [Official Audio]",
    "ytChannel": "Charlie Puth",
-   "ytSeconds": 203
+   "ytSeconds": 200
   },
   {
    "rank": 14,
@@ -198,10 +198,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/52/534/10152534_500.jpg?a5acd44970b177985c0f48d00572034a/melon/resize/120/quality/80/optimize",
    "songId": "31090508",
    "genre": "POP",
-   "videoId": "IPXIgEAGe4U",
-   "ytTitle": "Panic! At The Disco - High Hopes (Official Video)",
-   "ytChannel": "Panic! At The Disco",
-   "ytSeconds": 197
+   "videoId": "n3kDc9M2kqE",
+   "ytTitle": "Panic! At the Disco - High Hopes (Audio)",
+   "ytChannel": "Music - Topic",
+   "ytSeconds": 191
   },
   {
    "rank": 16,
@@ -211,10 +211,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/37/419/2337419_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "7931286",
    "genre": "POP",
-   "videoId": "pb4hWWMlFYg",
-   "ytTitle": "Justin Bieber - Love Yourself (Official Video)",
-   "ytChannel": "JUSTIN BIEBER CREW",
-   "ytSeconds": 234
+   "videoId": "VTf7zKbZ4Sw",
+   "ytTitle": "Justin Bieber - Love Yourself",
+   "ytChannel": "Justin Bieber Topic",
+   "ytSeconds": 233
   },
   {
    "rank": 17,
@@ -237,10 +237,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/30/593/10330593_20210611111519_500.jpg?2a5aa2470586b5849817ea5edece7dbf/melon/resize/120/quality/80/optimize",
    "songId": "32055419",
    "genre": "POP",
-   "videoId": "SlPhMPnQ58k",
-   "ytTitle": "Maroon 5 - Memories (Official Video)",
+   "videoId": "qZjYggYSzc8",
+   "ytTitle": "Maroon 5 - Memories (Audio)",
    "ytChannel": "Maroon 5",
-   "ytSeconds": 196
+   "ytSeconds": 191
   },
   {
    "rank": 19,
@@ -302,10 +302,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/58/028/2258028_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4660794",
    "genre": "POP",
-   "videoId": "nCkpzqqog4k",
-   "ytTitle": "Sam Smith - I'm Not The Only One (Official Music Video)",
+   "videoId": "luODrlELINE",
+   "ytTitle": "Sam Smith - I'm Not The Only One ft. A$AP Rocky (Official Audio)",
    "ytChannel": "SAM SMITH",
-   "ytSeconds": 280
+   "ytSeconds": 224
   },
   {
    "rank": 24,
@@ -315,10 +315,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/79/275/2279275_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4857981",
    "genre": "POP",
-   "videoId": "09R8_2nJtjg",
-   "ytTitle": "Maroon 5 - Sugar (Official Music Video)",
-   "ytChannel": "Maroon 5",
-   "ytSeconds": 302
+   "videoId": "7vw84EkHOlY",
+   "ytTitle": "Maroon 5 - Sugar (Audio)",
+   "ytChannel": "Rainbow Hero",
+   "ytSeconds": 239
   },
   {
    "rank": 25,
@@ -328,10 +328,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/32/254/12132254_20250923204111_500.jpg?37777453636aeca85540f677f9f9b669/melon/resize/120/quality/80/optimize",
    "songId": "600164319",
    "genre": "POP",
-   "videoId": "IpFX2vq8HKw",
-   "ytTitle": "yung kai - blue (official music video)",
+   "videoId": "98zHKN-xSHk",
+   "ytTitle": "yung kai - blue (official audio)",
    "ytChannel": "yung kai",
-   "ytSeconds": 222
+   "ytSeconds": 215
   },
   {
    "rank": 26,
@@ -341,10 +341,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/35/055/10035055_500.jpg?70e8cf6aff6e5a431669c64feba86561/melon/resize/120/quality/80/optimize",
    "songId": "30227238",
    "genre": "POP",
-   "videoId": "7wtfhZwyrcc",
-   "ytTitle": "Imagine Dragons - Believer (Official Music Video)",
+   "videoId": "IhP3J0j9JmY",
+   "ytTitle": "Imagine Dragons - Believer (Audio)",
    "ytChannel": "ImagineDragons",
-   "ytSeconds": 217
+   "ytSeconds": 203
   },
   {
    "rank": 27,
@@ -367,10 +367,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/111/45/486/11145486_20230111151548_500.jpg?5bac403120fb027b49fa91fa50944bae/melon/resize/120/quality/80/optimize",
    "songId": "36028588",
    "genre": "POP",
-   "videoId": "c3qO96QK3QE",
-   "ytTitle": "Andy Grammer - These Tears (Official Music Video)",
-   "ytChannel": "Andy Grammer",
-   "ytSeconds": 176
+   "videoId": "2CMexrW333k",
+   "ytTitle": "These Tears (By Andy Grammer)",
+   "ytChannel": "Release - Topic",
+   "ytSeconds": 171
   },
   {
    "rank": 29,
@@ -380,10 +380,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/020/31/026/2031026_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3602098",
    "genre": "POP",
-   "videoId": "rtOvBOTyX00",
-   "ytTitle": "Christina Perri - A Thousand Years [Official Music Video]",
+   "videoId": "Bxdx9Exb3xk",
+   "ytTitle": "christina perri - a thousand years (christina's version) [official audio]",
    "ytChannel": "Christina Perri",
-   "ytSeconds": 288
+   "ytSeconds": 286
   },
   {
    "rank": 30,
@@ -393,10 +393,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/09/384/10209384_500.jpg?4620fa0d701db971868ce1ca03e65359/melon/resize/120/quality/80/optimize",
    "songId": "31338899",
    "genre": "POP",
-   "videoId": "5vheNbQlsyU",
-   "ytTitle": "Lady Gaga - Always Remember Us This Way (from A Star Is Born) (Official Music Video)",
-   "ytChannel": "Lady Gaga",
-   "ytSeconds": 242
+   "videoId": "gznOdBl25FA",
+   "ytTitle": "Lady Gaga - Always Remember Us This Way (Official Audio)",
+   "ytChannel": "Lady Gaga TV",
+   "ytSeconds": 211
   },
   {
    "rank": 31,
@@ -432,10 +432,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/57/093/10157093_500.jpg?e3cd40441f2cae545ecbae508ea93e46/melon/resize/120/quality/80/optimize",
    "songId": "31012145",
    "genre": "POP",
-   "videoId": "ACiyYOz0wsQ",
-   "ytTitle": "Christopher - Bad (Official Music Video)",
+   "videoId": "T6tTohWiu5A",
+   "ytTitle": "Christopher - Bad (Official Audio)",
    "ytChannel": "CHRISTOPHER",
-   "ytSeconds": 224
+   "ytSeconds": 191
   },
   {
    "rank": 34,
@@ -445,10 +445,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/89/280/2689280_500.jpg?fff13e4beee4e999242426c90869d339/melon/resize/120/quality/80/optimize",
    "songId": "30380953",
    "genre": "POP",
-   "videoId": "dT2owtxkU8k",
-   "ytTitle": "Shawn Mendes - There's Nothing Holdin' Me Back (Official Music Video)",
-   "ytChannel": "Shawn Mendes",
-   "ytSeconds": 238
+   "videoId": "SwLGyPL40NI",
+   "ytTitle": "Shawn Mendes - There's Nothing Holdin' Me Back",
+   "ytChannel": "Shawn Mendes Topic",
+   "ytSeconds": 200
   },
   {
    "rank": 35,
@@ -510,9 +510,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/20/418/10220418_500.jpg?09315af2946f09f931f881314d9e439d/melon/resize/120/quality/80/optimize",
    "songId": "31411041",
    "genre": "POP",
-   "videoId": "Rb_tqxQKSPM",
-   "ytTitle": "Sasha Sloan - Older (Official Video)",
-   "ytChannel": "Sasha Alex Sloan",
+   "videoId": "VSGNn0R4Qj8",
+   "ytTitle": "Sasha Alex Sloan - Older (Audio)",
+   "ytChannel": "Minimal Sounds",
    "ytSeconds": 192
   },
   {
@@ -523,10 +523,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/79/656/10279656_500.jpg?ec975f8e802ccbb675b3e278abd76385/melon/resize/120/quality/80/optimize",
    "songId": "31768993",
    "genre": "POP",
-   "videoId": "dTwj7PhpY9M",
-   "ytTitle": "Ruel - Painkiller (Official Video)",
+   "videoId": "1NFIUym9BV8",
+   "ytTitle": "Ruel - Painkiller (Audio) ft. Denzel Curry",
    "ytChannel": "RUEL",
-   "ytSeconds": 216
+   "ytSeconds": 230
   },
   {
    "rank": 41,
@@ -536,10 +536,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/01/422/11401422_20240930152842_500.jpg?9b425eda5c787024d19440d5a8e9840b/melon/resize/120/quality/80/optimize",
    "songId": "37132313",
    "genre": "POP",
-   "videoId": "Oa_RSwwpPaA",
-   "ytTitle": "Benson Boone - Beautiful Things (Official Music Video)",
+   "videoId": "_T2ydRYLt-U",
+   "ytTitle": "Benson Boone - Beautiful Things (Acoustic) [Official Audio]",
    "ytChannel": "Benson Boone",
-   "ytSeconds": 193
+   "ytSeconds": 202
   },
   {
    "rank": 42,
@@ -549,10 +549,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/25/777/10725777_20220120142331_500.jpg?4bd73261284b8721a4c94082b193cea0/melon/resize/120/quality/80/optimize",
    "songId": "34018465",
    "genre": "POP",
-   "videoId": "R8FHtIhWqNo",
-   "ytTitle": "Dhruv - double take (Official Video)",
+   "videoId": "uQiF1yOnzDg",
+   "ytTitle": "Dhruv - double take (Official Audio)",
    "ytChannel": "Dhruv",
-   "ytSeconds": 170
+   "ytSeconds": 173
   },
   {
    "rank": 43,
@@ -562,10 +562,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/36/926/2336926_500.jpg?0509b02cc286b04df67d2ba6b477256f/melon/resize/120/quality/80/optimize",
    "songId": "5832034",
    "genre": "POP",
-   "videoId": "BxuY9FET9Y4",
-   "ytTitle": "Charlie Puth - One Call Away [Official Video]",
-   "ytChannel": "Charlie Puth",
-   "ytSeconds": 242
+   "videoId": "3lcSFAItC4E",
+   "ytTitle": "Charlie Puth - One Call Away Official Audio",
+   "ytChannel": "Irwanda",
+   "ytSeconds": 193
   },
   {
    "rank": 44,
@@ -601,10 +601,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/09/752/10209752_500.jpg?cd233777e5c3a5549f555bdf544b5a30/melon/resize/120/quality/80/optimize",
    "songId": "31341518",
    "genre": "POP",
-   "videoId": "kOCkne-Bku4",
-   "ytTitle": "Lauv - Paris in the Rain [Official Video]",
-   "ytChannel": "Lauv",
-   "ytSeconds": 217
+   "videoId": "kkLb6GIA2Hw",
+   "ytTitle": "Lauv~ Paris in the rain [Audio]",
+   "ytChannel": "Lyric Land",
+   "ytSeconds": 218
   },
   {
    "rank": 47,
@@ -614,10 +614,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/04/572/10504572_20201016105449_500.jpg?388306009f4f19991847aaa19c1bf153/melon/resize/120/quality/80/optimize",
    "songId": "32995675",
    "genre": "POP",
-   "videoId": "5W6Is98o510",
-   "ytTitle": "Ava Max - Christmas Without You (Official Video)",
+   "videoId": "L1KEJzfsQEY",
+   "ytTitle": "Ava Max - Christmas Without You [Official Audio]",
    "ytChannel": "Ava Max",
-   "ytSeconds": 175
+   "ytSeconds": 170
   },
   {
    "rank": 48,
@@ -627,10 +627,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/52/905/10252905_500.jpg?41d67dfc4201e2e1a77d4bbe180ae13a/melon/resize/120/quality/80/optimize",
    "songId": "31621518",
    "genre": "POP",
-   "videoId": "jO2viLEW-1A",
-   "ytTitle": "Jeremy Zucker - comethru (Official Video)",
+   "videoId": "Yp4yF5hb89I",
+   "ytTitle": "Jeremy Zucker - comethru (Official Audio)",
    "ytChannel": "Jeremy Zucker",
-   "ytSeconds": 181
+   "ytSeconds": 183
   },
   {
    "rank": 49,
@@ -640,10 +640,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/50/433/2650433_500.jpg?490bdcf53adce5304ac279dac9f832e3/melon/resize/120/quality/80/optimize",
    "songId": "7928705",
    "genre": "POP",
-   "videoId": "XYAghEq5Lfw",
-   "ytTitle": "Troye Sivan - YOUTH (Official Video)",
-   "ytChannel": "Troye Sivan",
-   "ytSeconds": 198
+   "videoId": "npTonlAcxLI",
+   "ytTitle": "Troye Sivan - YOUTH (Audio)",
+   "ytChannel": "Santiago Alex",
+   "ytSeconds": 187
   },
   {
    "rank": 50,
@@ -679,10 +679,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/16/394/10316394_500.jpg?dfcde9cdfbd1175ffdc76652c1950511/melon/resize/120/quality/80/optimize",
    "songId": "31979846",
    "genre": "POP",
-   "videoId": "q0hyYWKXF0Q",
-   "ytTitle": "TONES AND I - DANCE MONKEY (OFFICIAL VIDEO)",
-   "ytChannel": "Tones And I",
-   "ytSeconds": 237
+   "videoId": "YKK3BmE-Hvw",
+   "ytTitle": "TONES AND I - DANCE MONKEY (Best Audio) HQ",
+   "ytChannel": "Sound Mason",
+   "ytSeconds": 214
   },
   {
    "rank": 53,
@@ -692,10 +692,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/30/333/2130333_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3835594",
    "genre": "POP",
-   "videoId": "KRaWnd3LJfs",
-   "ytTitle": "Maroon 5 - Payphone ft. Wiz Khalifa (Explicit) (Official Music Video)",
-   "ytChannel": "Maroon 5",
-   "ytSeconds": 280
+   "videoId": "QmKi6S6uNsY",
+   "ytTitle": "Maroon 5 - Payphone feat. Wiz Khalifa (Audio)",
+   "ytChannel": "songopedia",
+   "ytSeconds": 232
   },
   {
    "rank": 54,
@@ -705,10 +705,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/26/914/2126914_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3827571",
    "genre": "POP",
-   "videoId": "Ys7-6_t7OEQ",
-   "ytTitle": "Justin Bieber - Beauty And A Beat (Official Music Video) ft. Nicki Minaj",
+   "videoId": "Lf9OgcXV5cE",
+   "ytTitle": "Justin Bieber - Beauty And A Beat ft. Nicki Minaj (Official Audio) ft. Nicki Minaj",
    "ytChannel": "Justin Bieber",
-   "ytSeconds": 293
+   "ytSeconds": 229
   },
   {
    "rank": 55,
@@ -718,10 +718,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/023/36/926/2336926_500.jpg?0509b02cc286b04df67d2ba6b477256f/melon/resize/120/quality/80/optimize",
    "songId": "8037846",
    "genre": "POP",
-   "videoId": "3AtDnEC4zak",
-   "ytTitle": "Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) [Official Video]",
-   "ytChannel": "Charlie Puth",
-   "ytSeconds": 231
+   "videoId": "Pvcc5yEPpTc",
+   "ytTitle": "Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) (Audio)",
+   "ytChannel": "CharliePuthVEVO",
+   "ytSeconds": 218
   },
   {
    "rank": 56,
@@ -731,10 +731,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/004/75/556/475556_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "2030698",
    "genre": "POP",
-   "videoId": "aXzVF3XeS8M",
-   "ytTitle": "Taylor Swift - Love Story (Taylor’s Version) [Official Lyric Video]",
+   "videoId": "kO9PkyWTZNw",
+   "ytTitle": "Taylor Swift - Love Story (Pop Mix / Audio)",
    "ytChannel": "Taylor Swift",
-   "ytSeconds": 241
+   "ytSeconds": 235
   },
   {
    "rank": 57,
@@ -744,10 +744,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/44/485/10844485_20221006154824_500.jpg?b752b5ed8fad66b79e2705840630dd94/melon/resize/120/quality/80/optimize",
    "songId": "34864406",
    "genre": "POP",
-   "videoId": "Nq3x1AkwgpY",
-   "ytTitle": "Charlie Puth - That's Hilarious [Official Video]",
-   "ytChannel": "Charlie Puth",
-   "ytSeconds": 146
+   "videoId": "eFALvbCV-ro",
+   "ytTitle": "Charlie Puth - That's Hilarious (Official Audio)",
+   "ytChannel": "MG Nation",
+   "ytSeconds": 150
   },
   {
    "rank": 58,
@@ -757,10 +757,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/57/083/10057083_500.jpg?733e70cf7019ac8b544ab212b4690565/melon/resize/120/quality/80/optimize",
    "songId": "30380968",
    "genre": "POP",
-   "videoId": "nfs8NYg7yQM",
-   "ytTitle": "Charlie Puth - Attention [Official Video]",
+   "videoId": "rolCnUu8m-I",
+   "ytTitle": "Charlie Puth - Attention (Acoustic) [Official Audio]",
    "ytChannel": "Charlie Puth",
-   "ytSeconds": 232
+   "ytSeconds": 207
   },
   {
    "rank": 59,
@@ -770,9 +770,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/117/95/051/11795051_20250430175106_500.jpg?e6f47310ccc2211d0322a8709cbc5521/melon/resize/120/quality/80/optimize",
    "songId": "38887291",
    "genre": "POP",
-   "videoId": "WWEs82u37Mw",
-   "ytTitle": "Don Toliver - Lose My Mind (feat. Doja Cat) [From F1® The Movie] [Official Music Video]",
-   "ytChannel": "Don Toliver",
+   "videoId": "VJxppgsHjF8",
+   "ytTitle": "Don Toliver - Lose My Mind (feat. Doja Cat) [From F1® The Movie] [Official Audio]",
+   "ytChannel": "F1 The Album",
    "ytSeconds": 210
   },
   {
@@ -783,10 +783,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/28/835/10028835_500.jpg?04c512789afde51c5356d672f1991a6d/melon/resize/120/quality/80/optimize",
    "songId": "30208025",
    "genre": "POP",
-   "videoId": "2Vv-BfVoq4g",
-   "ytTitle": "Ed Sheeran - Perfect (Official Music Video)",
+   "videoId": "817P8W8-mGE",
+   "ytTitle": "Ed Sheeran - Perfect Duet (with Beyoncé) [Official Audio]",
    "ytChannel": "Ed Sheeran",
-   "ytSeconds": 282
+   "ytSeconds": 259
   },
   {
    "rank": 61,
@@ -796,9 +796,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/020/26/376/2026376_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3592400",
    "genre": "POP",
-   "videoId": "LUjn3RpkcKY",
-   "ytTitle": "Justin Bieber - Mistletoe (Official Music Video)",
-   "ytChannel": "Justin Bieber",
+   "videoId": "s5Zdu-uQtzE",
+   "ytTitle": "Justin Bieber - Mistletoe",
+   "ytChannel": "Justin Bieber Topic",
    "ytSeconds": 184
   },
   {
@@ -809,9 +809,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/28/037/10428037_20200508132512_500.jpg?a05e759ac5fdb79dff6ce1c533937515/melon/resize/120/quality/80/optimize",
    "songId": "32584913",
    "genre": "POP",
-   "videoId": "h2jvHynuMjI",
-   "ytTitle": "Ariana Grande, Justin Bieber - Stuck with U (Lyric Video)",
-   "ytChannel": "Justin Bieber",
+   "videoId": "8AB1vLoNUV4",
+   "ytTitle": "Ariana Grande, Justin Bieber - Stuck with U (Official Audio)",
+   "ytChannel": "Nightly",
    "ytSeconds": 230
   },
   {
@@ -822,10 +822,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/50/112/2150112_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3904560",
    "genre": "POP",
-   "videoId": "QJO3ROT-A4E",
-   "ytTitle": "One Direction - What Makes You Beautiful (Official Video)",
+   "videoId": "UlANZSYZ2Js",
+   "ytTitle": "One Direction - What Makes You Beautiful (Audio)",
    "ytChannel": "One Direction",
-   "ytSeconds": 207
+   "ytSeconds": 201
   },
   {
    "rank": 64,
@@ -835,9 +835,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/04/101/10504101_20201015145358_500.jpg?3e2aa900ddd91a23ffecf034700bab10/melon/resize/120/quality/80/optimize",
    "songId": "32993141",
    "genre": "POP",
-   "videoId": "wH3JmLBOnMU",
-   "ytTitle": "Ashes - Stellar (Official Lyric Video)",
-   "ytChannel": "Stellar",
+   "videoId": "LwxwLEsVFSU",
+   "ytTitle": "Stellar - Ashes ( music audio )",
+   "ytChannel": "Trap Sound",
    "ytSeconds": 167
   },
   {
@@ -848,8 +848,8 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/01/422/11401422_20240930152842_500.jpg?9b425eda5c787024d19440d5a8e9840b/melon/resize/120/quality/80/optimize",
    "songId": "37386352",
    "genre": "POP",
-   "videoId": "prYbXj3zPfs",
-   "ytTitle": "Benson Boone - Ghost Town (Official Music Video)",
+   "videoId": "DtbnYAZIwKc",
+   "ytTitle": "Benson Boone - GHOST TOWN (cassette version) [Official Audio]",
    "ytChannel": "Benson Boone",
    "ytSeconds": 195
   },
@@ -861,8 +861,8 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/06/483/10906483_20220519173506_500.jpg?b0e936124f59e669ddba02ebe5893f95/melon/resize/120/quality/80/optimize",
    "songId": "34836243",
    "genre": "POP",
-   "videoId": "H5v3kku4y6Q",
-   "ytTitle": "Harry Styles - As It Was (Official Video)",
+   "videoId": "V1Z586zoeeE",
+   "ytTitle": "Harry Styles - As It Was (Audio)",
    "ytChannel": "Harry Styles",
    "ytSeconds": 166
   },
@@ -874,10 +874,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/49/112/10349112_500.jpg?4ece1345f6880531bd1534da2058c5c4/melon/resize/120/quality/80/optimize",
    "songId": "32158103",
    "genre": "POP",
-   "videoId": "tIyE3IrC7r0",
-   "ytTitle": "Jonas Brothers - Like It's Christmas (Official Lyric Video)",
+   "videoId": "d_Bb8wRx_T4",
+   "ytTitle": "Jonas Brothers - Like It's Christmas (Official Audio)",
    "ytChannel": "Jonas Brothers",
-   "ytSeconds": 203
+   "ytSeconds": 202
   },
   {
    "rank": 68,
@@ -900,10 +900,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/020/76/213/2076213_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3699046",
    "genre": "POP",
-   "videoId": "Xn676-fLq7I",
-   "ytTitle": "Kelly Clarkson - Stronger (What Doesn't Kill You) [Official Video]",
+   "videoId": "avYxiIRG4xQ",
+   "ytTitle": "Kelly Clarkson - Stronger (What Doesn't Kill You) (Audio)",
    "ytChannel": "Kelly Clarkson",
-   "ytSeconds": 221
+   "ytSeconds": 223
   },
   {
    "rank": 70,
@@ -913,10 +913,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/43/276/10343276_500.jpg?258d334e01c22e9d10af3976f807ee0f/melon/resize/120/quality/80/optimize",
    "songId": "32122539",
    "genre": "POP",
-   "videoId": "-E-_IRJU5w0",
-   "ytTitle": "Conan Gray - Maniac (Official Video)",
-   "ytChannel": "Conan Gray",
-   "ytSeconds": 213
+   "videoId": "JOYr4x12zUY",
+   "ytTitle": "Conan Gray - Maniac (Audio)",
+   "ytChannel": "FARIS907",
+   "ytSeconds": 200
   },
   {
    "rank": 71,
@@ -926,10 +926,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/136/95/931/13695931_20260529140723_500.jpg?YUV444/melon/resize/120",
    "songId": "602124379",
    "genre": "POP",
-   "videoId": "82-jTNka3uc",
-   "ytTitle": "Ariana Grande - hate that i made you love me (official music video)",
-   "ytChannel": "Ariana Grande",
-   "ytSeconds": 301
+   "videoId": "mucC3POGUyE",
+   "ytTitle": "Ariana Grande - hate that i made you love me (Official Audio)",
+   "ytChannel": " Too Much Music",
+   "ytSeconds": 198
   },
   {
    "rank": 72,
@@ -965,10 +965,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/109/49/407/10949407_20230407161008_500.jpg?YUV444-90/melon/resize/120",
    "songId": "35072232",
    "genre": "POP",
-   "videoId": "Aw1eOFJiDtE",
-   "ytTitle": "Stacey Ryan - Fall In Love Alone (Official Music Video)",
-   "ytChannel": "Stacey Ryan",
-   "ytSeconds": 222
+   "videoId": "lttW8371S2k",
+   "ytTitle": "Stacey Ryan - Fall In Love Alone (Audio) (2022)",
+   "ytChannel": "Florian S.",
+   "ytSeconds": 206
   },
   {
    "rank": 75,
@@ -991,8 +991,8 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/90/446/2290446_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "5459268",
    "genre": "POP",
-   "videoId": "OPf0YbXqDm0",
-   "ytTitle": "Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars",
+   "videoId": "7Ya2U8XN_Zw",
+   "ytTitle": "Mark Ronson - Uptown Funk (Official Audio) ft. Bruno Mars",
    "ytChannel": "Mark Ronson",
    "ytSeconds": 271
   },
@@ -1017,10 +1017,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/37/411/10637411_20220602170030_500.jpg?bb9914ea607eb6b295288d2ffa7ed04f/melon/resize/120/quality/80/optimize",
    "songId": "33623210",
    "genre": "POP",
-   "videoId": "orJSJGHjBLI",
-   "ytTitle": "Ed Sheeran - Bad Habits [Official Video]",
-   "ytChannel": "Ed Sheeran",
-   "ytSeconds": 241
+   "videoId": "IxcxyGDD38E",
+   "ytTitle": "Ed Sheeran - Bad Habits feat. Bring Me The Horizon (official audio)",
+   "ytChannel": "Bring Me The Horizon",
+   "ytSeconds": 251
   },
   {
    "rank": 79,
@@ -1043,10 +1043,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/62/785/11062785_20220923102501_500.jpg?b0199443229348015041b6989306341c/melon/resize/120/quality/80/optimize",
    "songId": "35667403",
    "genre": "POP",
-   "videoId": "Ip6cw8gfHHI",
-   "ytTitle": "d4vd - Here With Me [Official Music Video]",
+   "videoId": "B7Y4LHbpXv0",
+   "ytTitle": "d4vd - Here With Me (Official Audio)",
    "ytChannel": "d4vd",
-   "ytSeconds": 222
+   "ytSeconds": 243
   },
   {
    "rank": 81,
@@ -1056,10 +1056,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/110/27/209/11027209_20230126154137_500.jpg?ab437f1e15df7e7ae1bb00b8f46dfd64/melon/resize/120/quality/80/optimize",
    "songId": "36078596",
    "genre": "POP",
-   "videoId": "OqEc_169ywY",
-   "ytTitle": "Henry Moodie - drunk text (official video)",
-   "ytChannel": "Henry Moodie",
-   "ytSeconds": 201
+   "videoId": "PFIu7_YSEVQ",
+   "ytTitle": "Henry Moodie - drunk text (Official Audio)",
+   "ytChannel": "Tune Discovery ",
+   "ytSeconds": 193
   },
   {
    "rank": 82,
@@ -1069,10 +1069,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/08/680/10408680_20200326114804_500.jpg?e9ec22b6f89ec23399b6ad19a315c19e/melon/resize/120/quality/80/optimize",
    "songId": "32489491",
    "genre": "POP",
-   "videoId": "JWeJHN5P-E8",
-   "ytTitle": "5 Seconds of Summer - Teeth (Official Video)",
+   "videoId": "ZYkoa63zICQ",
+   "ytTitle": "5 Seconds of Summer - Teeth (Official Audio) [Live from The Royal Albert Hall]",
    "ytChannel": "5SOS",
-   "ytSeconds": 219
+   "ytSeconds": 220
   },
   {
    "rank": 83,
@@ -1108,9 +1108,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/10/540/10710540_20210910065243_500.jpg?fc4b0abe0b4577cbd3e1b2552a2c343f/melon/resize/120/quality/80/optimize",
    "songId": "33939890",
    "genre": "POP",
-   "videoId": "IR-6KE8C4VQ",
-   "ytTitle": "Troye Sivan - Angel Baby (Official Video)",
-   "ytChannel": "Troye Sivan",
+   "videoId": "fV6JLXoBHR0",
+   "ytTitle": "Troye Sivan 'Angel Baby' (Official Audio)",
+   "ytChannel": "JUST_MUSIC",
    "ytSeconds": 221
   },
   {
@@ -1134,10 +1134,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/45/880/10345880_20260307020926_500.jpg?40f951e444e45d1d626d49b70122800f/melon/resize/120/quality/80/optimize",
    "songId": "32137576",
    "genre": "POP",
-   "videoId": "oygrmJFKYZY",
-   "ytTitle": "Dua Lipa - Don't Start Now (Official Music Video)",
-   "ytChannel": "Dua Lipa",
-   "ytSeconds": 182
+   "videoId": "LcrahEiFuUM",
+   "ytTitle": "Dua Lipa - Don’t Start Now (Official Audio)",
+   "ytChannel": "slidesubs",
+   "ytSeconds": 180
   },
   {
    "rank": 88,
@@ -1160,10 +1160,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/72/052/2672052_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "8124376",
    "genre": "POP",
-   "videoId": "LHCob76kigA",
-   "ytTitle": "Lukas Graham - 7 Years [Official Music Video]",
-   "ytChannel": "Lukas Graham",
-   "ytSeconds": 240
+   "videoId": "nwkgrqFnzvE",
+   "ytTitle": "7 Years- Lukas Graham (Audio)",
+   "ytChannel": "M Letter",
+   "ytSeconds": 234
   },
   {
    "rank": 90,
@@ -1173,10 +1173,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/104/98/123/10498123_20201002094556_500.jpg?dd0ce9e21ea33a493386d95f974ab8d5/melon/resize/120/quality/80/optimize",
    "songId": "32962258",
    "genre": "POP",
-   "videoId": "8HjxqrZrZR4",
-   "ytTitle": "Jawsh 685, Jason Derulo, BTS - Savage Love (Laxed - Siren Beat) (BTS Remix - Visualizer)",
+   "videoId": "mUuyEX2M0gc",
+   "ytTitle": "Jawsh 685 x Jason Derulo - Savage Love (Laxed - Siren Beat) (Official Audio)",
    "ytChannel": "Jawsh 685 ",
-   "ytSeconds": 185
+   "ytSeconds": 178
   },
   {
    "rank": 91,
@@ -1186,10 +1186,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/112/12/508/11212508_20230329095440_500.jpg?62451496cac4a985692e2ae25a9757aa/melon/resize/120/quality/80/optimize",
    "songId": "36322781",
    "genre": "POP",
-   "videoId": "PAKFzFqJa58",
-   "ytTitle": "CHARLIE PUTH - THAT'S NOT HOW THIS WORKS (FEAT. DAN + SHAY) [official music video]",
-   "ytChannel": "Charlie Puth",
-   "ytSeconds": 211
+   "videoId": "bMSgCN4M-ho",
+   "ytTitle": "Charlie Puth - That’s Not How This Works (feat. Dan + Shay) (Official Audio)",
+   "ytChannel": "J4X9",
+   "ytSeconds": 166
   },
   {
    "rank": 92,
@@ -1199,10 +1199,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/03/672/10603672_20211014182910_500.jpg?e0224621ebb437590f93826d250d1374/melon/resize/120/quality/80/optimize",
    "songId": "33722737",
    "genre": "POP",
-   "videoId": "3YqPKLZF_WU",
-   "ytTitle": "Coldplay X BTS - My Universe (Official Video)",
-   "ytChannel": "Coldplay",
-   "ytSeconds": 283
+   "videoId": "KGlZ2cf0K8M",
+   "ytTitle": "BTS x Coldplay - My Universe (Audio Official)",
+   "ytChannel": "KpopMusicaVEVO",
+   "ytSeconds": 228
   },
   {
    "rank": 93,
@@ -1238,8 +1238,8 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/102/19/179/10219179_500.jpg?15ce937f0c5d09e7311f9dfb6ae41f66/melon/resize/120/quality/80/optimize",
    "songId": "31402611",
    "genre": "POP",
-   "videoId": "EEhZAHZQyf4",
-   "ytTitle": "Ariana Grande - thank u, next (Official Lyric Video)",
+   "videoId": "5OeR5XBEahU",
+   "ytTitle": "Ariana Grande - thank u, next (audio)",
    "ytChannel": "Ariana Grande",
    "ytSeconds": 208
   },
@@ -1251,10 +1251,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/19/067/2219067_500.jpg?75f377ead30f058c9c826c98002b5441/melon/resize/120/quality/80/optimize",
    "songId": "4342899",
    "genre": "POP",
-   "videoId": "YVVTZgwYwVo",
-   "ytTitle": "Idina Menzel - Let It Go (from Frozen) (Official Video)",
-   "ytChannel": "DisneyMusicVEVO",
-   "ytSeconds": 226
+   "videoId": "uSRmZuL2URU",
+   "ytTitle": "Idina Menzel - Let It Go (From: Frozen) [HQ Audio]",
+   "ytChannel": "Kingdom of Princesses & Queens",
+   "ytSeconds": 221
   },
   {
    "rank": 97,
@@ -1264,10 +1264,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/102/70/660/10270660_20200821154157_500.jpg?5b1e8e826ed4f1df4f107fe07202d68c/melon/resize/120/quality/80/optimize",
    "songId": "31719821",
    "genre": "POP",
-   "videoId": "sgNkCrAhTGc",
-   "ytTitle": "Johnny Stimson - Flower (Official Lyric Video)",
-   "ytChannel": "Johnny Stimson",
-   "ytSeconds": 180
+   "videoId": "o605RVTM1nY",
+   "ytTitle": "Johnny Stimson - Flower [audio]",
+   "ytChannel": "Chill Time",
+   "ytSeconds": 174
   },
   {
    "rank": 98,
@@ -1277,10 +1277,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/43/842/2243842_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4534974",
    "genre": "POP",
-   "videoId": "2vjPBrBU-TM",
-   "ytTitle": "Sia - Chandelier (Official Video)",
-   "ytChannel": "Sia",
-   "ytSeconds": 232
+   "videoId": "bZ0ZMLQSAWU",
+   "ytTitle": "Sia - Chandelier (Audio)",
+   "ytChannel": "SiaOnYouTube",
+   "ytSeconds": 216
   },
   {
    "rank": 99,
@@ -1290,9 +1290,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/01/010/10301010_500.jpg?e1e651377e6dd7bf90a0131e81cd79e7/melon/resize/120/quality/80/optimize",
    "songId": "31889301",
    "genre": "POP",
-   "videoId": "Qzc_aX8c8g4",
-   "ytTitle": "Sasha Alex Sloan - Dancing With Your Ghost (Lyric Video)",
-   "ytChannel": "Sasha Alex Sloan",
+   "videoId": "4WM5QsKD6Q0",
+   "ytTitle": "Sasha Alex Sloan - Dancing With Your Ghost (Audio)",
+   "ytChannel": "musicinthemorning",
    "ytSeconds": 200
   },
   {

@@ -4,7 +4,7 @@
  "chartId": "GN0100",
  "code": "GN0100",
  "date": "2027-01-01",
- "updatedAt": "2027-01-02T18:20:16+09:00",
+ "updatedAt": "2027-01-02T23:52:53+09:00",
  "count": 100,
  "matched": 100,
  "songs": [
@@ -55,10 +55,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/121/60/000/12160000_20251014164646_500.jpg?131bde718bd1578a1b34b12adabfa153/melon/resize/120/quality/80/optimize",
    "songId": "600287375",
    "genre": "발라드",
-   "videoId": "Qe8fa4b5xNU",
-   "ytTitle": "화사 (HWASA) - 'Good Goodbye' MV",
-   "ytChannel": "HWASA",
-   "ytSeconds": 226
+   "videoId": "-COVx822UK0",
+   "ytTitle": "HWASA 화사 'Good Goodbye' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 224
   },
   {
    "rank": 5,
@@ -94,10 +94,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/19/671/2219671_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "4352438",
    "genre": "발라드",
-   "videoId": "qxrpa1mKpAk",
-   "ytTitle": "EXO 엑소 '첫 눈 The First Snow' MV",
-   "ytChannel": "Cosmic Futurism",
-   "ytSeconds": 209
+   "videoId": "6dWwRReBw9A",
+   "ytTitle": "First Snow (첫 눈) - EXO-K Audio",
+   "ytChannel": "Salami Meets K-Pop",
+   "ytSeconds": 207
   },
   {
    "rank": 8,
@@ -120,10 +120,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/133/12/398/13312398_20260406142544_500.jpg?f30cb025baa0cc9d840d16c30d53259f/melon/resize/120/quality/80/optimize",
    "songId": "601719416",
    "genre": "발라드",
-   "videoId": "SNn_H_Q2moo",
-   "ytTitle": "AKMU - '기쁨, 슬픔, 아름다운 마음 (Joy, Sorrow, A Beautiful Heart)' M/V",
-   "ytChannel": "AKMU",
-   "ytSeconds": 276
+   "videoId": "r0Wwn19YNas",
+   "ytTitle": "AKMU (악뮤) - \"기쁨, 슬픔, 아름다운 마음 (Joy, Sorrow, A Beautiful Heart)\" Audio | K.A.C",
+   "ytChannel": "K A C",
+   "ytSeconds": 275
   },
   {
    "rank": 10,
@@ -159,10 +159,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/77/689/11477689_20240507151429_500.jpg?da59e0849d54eb7e6ccff961e44f8d70/melon/resize/120/quality/80/optimize",
    "songId": "37473973",
    "genre": "발라드",
-   "videoId": "3AoruwUKQ3I",
-   "ytTitle": "도경수 Doh Kyung Soo 'Popcorn' MV",
-   "ytChannel": "컴퍼니수수 Company Soosoo",
-   "ytSeconds": 208
+   "videoId": "Geso4THMVik",
+   "ytTitle": "DOH KYUNG SOO (도경수) 'Popcorn' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 182
   },
   {
    "rank": 13,
@@ -172,10 +172,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/105/92/109/10592109_20210413181735_500.jpg?fa092ba912e527a05fc53fcb31ffe6c4/melon/resize/120/quality/80/optimize",
    "songId": "33411344",
    "genre": "발라드",
-   "videoId": "RaTCjhIS4AY",
-   "ytTitle": "[MV] KimNaYoung(김나영) _ A Letter For You(봄 내음보다 너를)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 228
+   "videoId": "-a230foB3p4",
+   "ytTitle": "KimNaYoung(김나영) - A Letter For You(봄 내음보다 너를) ~ MP3 Audio",
+   "ytChannel": "KPOP JQ",
+   "ytSeconds": 215
   },
   {
    "rank": 14,
@@ -198,10 +198,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/49/492/10149492_500.jpg?fa24fa8eabdd1e9e13759225831e2eec/melon/resize/120/quality/80/optimize",
    "songId": "30962526",
    "genre": "발라드",
-   "videoId": "__42NedgjrQ",
-   "ytTitle": "[MV] 폴 킴(Paul Kim) - 모든 날 모든 순간(Every Day, Every Moment)[UNOFFICIAL]",
-   "ytChannel": "달보드레 프로덕션",
-   "ytSeconds": 234
+   "videoId": "cUlXONiRMmA",
+   "ytTitle": "[AUDIO] PAUL KIM (폴킴) - EVERY DAY, EVERY MOMENT (모든 날, 모든 순간)",
+   "ytChannel": "Teh Botol Sosro",
+   "ytSeconds": 213
   },
   {
    "rank": 16,
@@ -237,10 +237,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/107/35/654/10735654_20211008114339_500.jpg?7eeae0e5c1f24c5ae9fa04f626e74c34/melon/resize/120/quality/80/optimize",
    "songId": "34061322",
    "genre": "발라드",
-   "videoId": "LKQ-18LoFQk",
-   "ytTitle": "[M/V] 임영웅 - 사랑은 늘 도망가 :: 신사와 아가씨(Young Lady and Gentleman) OST Part.2",
+   "videoId": "0ccff10h7y4",
+   "ytTitle": "[OFFICIAL AUDIO] 임영웅 - 사랑은 늘 도망가 :: 신사와 아가씨(Young Lady and Gentleman) OST Part.2",
    "ytChannel": "모스트콘텐츠 MOSTCONTENTS",
-   "ytSeconds": 243
+   "ytSeconds": 244
   },
   {
    "rank": 19,
@@ -328,10 +328,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/36/251/10136251_500.jpg?ee6449dbf9f72573726a8f0b7ca56651/melon/resize/120/quality/80/optimize",
    "songId": "30877002",
    "genre": "발라드",
-   "videoId": "gPNu9OIj4Zo",
-   "ytTitle": "[MV] Jung Seung Hwan(정승환) _ The Snowman(눈사람)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 280
+   "videoId": "ruxn3hNS6ig",
+   "ytTitle": "[Audio] 정승환 - 눈사람, Jung Seung Hwan - The Snowman",
+   "ytChannel": "양재성",
+   "ytSeconds": 240
   },
   {
    "rank": 26,
@@ -367,10 +367,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/106/10/525/10610525_20210518143433_500.jpg?e8c5aa44ff6608c13fa48eb6a20e81af/melon/resize/120/quality/80/optimize",
    "songId": "33496587",
    "genre": "발라드",
-   "videoId": "etugD1bQkoA",
-   "ytTitle": "다정히 내 이름을 부르면 (여자ver)  (MV) - 경서예지",
+   "videoId": "s_9wW2vunAE",
+   "ytTitle": "[Official Audio] 경서예지×전건호 - 다정히 내 이름을 부르면 If you lovingly call my name (GyeongseoYeji, Jeon Gunho)",
    "ytChannel": "경서예지 GyeongseoYeji Channel",
-   "ytSeconds": 235
+   "ytSeconds": 232
   },
   {
    "rank": 29,
@@ -432,10 +432,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/021/68/409/2168409_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "3973781",
    "genre": "발라드",
-   "videoId": "JkRKxxLiDNI",
-   "ytTitle": "성시경, 박효신, 이석훈, 서인국, 빅스 - 크리스마스니까 Music Video",
-   "ytChannel": "Jellyfishenter",
-   "ytSeconds": 229
+   "videoId": "0mByaeIxFNU",
+   "ytTitle": "[Audio] 박효신 (Park Hyo Shin) - 크리스마스니까 (With. 성시경, 이석훈, 서인국, 빅스 (VIXX))",
+   "ytChannel": "땅도라의 음악상자 Ddangdora music box",
+   "ytSeconds": 226
   },
   {
    "rank": 34,
@@ -484,10 +484,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/14/795/314795_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "1121123",
    "genre": "발라드",
-   "videoId": "-tZLeo-TWEk",
-   "ytTitle": "[임현정 - 사랑은 봄비처럼... 이별은 겨울비처럼 M/V] ",
-   "ytChannel": "먼지민",
-   "ytSeconds": 340
+   "videoId": "tpQsYHVUxdA",
+   "ytTitle": "[Official Audio] 임현정 - 사랑은 봄비처럼...이별은 겨울비처럼",
+   "ytChannel": "OGAM Entertainment",
+   "ytSeconds": 281
   },
   {
    "rank": 38,
@@ -549,10 +549,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/144/98/154/14498154_20260910102107_500.jpg?0276413be119ceca5ac0a4814b926a09/melon/resize/120/quality/80/optimize",
    "songId": "602951447",
    "genre": "발라드",
-   "videoId": "jHQF6OeLlB4",
-   "ytTitle": "임영웅 '부디 행복해질 것' Official M/V",
-   "ytChannel": "임영웅",
-   "ytSeconds": 285
+   "videoId": "wYmNeFhkh0M",
+   "ytTitle": "부디 행복해질 것",
+   "ytChannel": "KillingVoice LimYoungWoong - Topic",
+   "ytSeconds": 183
   },
   {
    "rank": 43,
@@ -588,10 +588,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/108/21/699/10821699_20231205103724_500.jpg?94428ad48cc1e9a6f6d1cc6f2b69c50a/melon/resize/120/quality/80/optimize",
    "songId": "34451383",
    "genre": "발라드",
-   "videoId": "H0lQwJPdoBU",
-   "ytTitle": "[MV] 범진(BUMJIN) - 인사 (A Letter)",
+   "videoId": "q0oUosezzSg",
+   "ytTitle": "인사 (A Letter) - 범진 (BUMJIN) Official Audio",
    "ytChannel": " 더블엑스엔터테인먼트 xxentertainment",
-   "ytSeconds": 231
+   "ytSeconds": 216
   },
   {
    "rank": 46,
@@ -614,10 +614,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/12/193/312193_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "1085869",
    "genre": "발라드",
-   "videoId": "B2_B6p6-Rs4",
-   "ytTitle": "[MV] 에스파파(S.Papa.) - 참다행이야 (That's a relief) | Official Music Video",
+   "videoId": "tCumbnunrug",
+   "ytTitle": "[OA] 에스파파 (S.Papa.) - 참다행이야 (That's a relief) | Official Audio",
    "ytChannel": "VOSTOK_MUSIC / 보스토크뮤직",
-   "ytSeconds": 307
+   "ytSeconds": 289
   },
   {
    "rank": 48,
@@ -640,10 +640,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/113/82/496/11382496_20231211180054_500.jpg?01af96989937f238bce45b0e4f00b68f/melon/resize/120/quality/80/optimize",
    "songId": "37051616",
    "genre": "발라드",
-   "videoId": "cMB4cQHJt6Y",
-   "ytTitle": "[MV] BOL4(볼빨간사춘기) - Eternal love(사랑할 수밖에)",
-   "ytChannel": "SUPER SOUND Bugs!",
-   "ytSeconds": 232
+   "videoId": "yFpbKY0HWHQ",
+   "ytTitle": "BOL4 (볼빨간사춘기) '사랑할 수밖에' Official Audio",
+   "ytChannel": "JXS_BP Official",
+   "ytSeconds": 226
   },
   {
    "rank": 50,
@@ -744,10 +744,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/69/778/2669778_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "8071102",
    "genre": "발라드",
-   "videoId": "XyzaMpAVm3s",
-   "ytTitle": "[MV] DAVICHI(다비치) - This Love(이 사랑) l Descendants of the Sun 태양의 후예 OST",
-   "ytChannel": "MUSIC&NEW 뮤직앤뉴",
-   "ytSeconds": 230
+   "videoId": "j2nXpnXMQGw",
+   "ytTitle": "다비치 (Davichi) - 이 사랑 (This Love) 태양의 후예 OST [MP3 Audio]",
+   "ytChannel": "jiny__ lim",
+   "ytSeconds": 227
   },
   {
    "rank": 58,
@@ -757,10 +757,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/87/963/2687963_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "8203900",
    "genre": "발라드",
-   "videoId": "D0_9KxhyJns",
-   "ytTitle": "[또 오해영 (Another Miss Oh) OST Part 5] 정승환 (Jung Seung-Hwan) 너였다면 (If It Is You) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 273
+   "videoId": "eHypVFg22VU",
+   "ytTitle": "[HQ] [AUDIO] 정승환 (Jung Seung Hwan) - 너였다면 @ Oh Hae Young Again OST Part.5 (또 오해영 OST Part.5)",
+   "ytChannel": "kpop music",
+   "ytSeconds": 278
   },
   {
    "rank": 59,
@@ -770,9 +770,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/114/49/278/11449278_20240322170237_500.jpg?4419129e6b95fac2cb5bf541b8528a78/melon/resize/120/quality/80/optimize",
    "songId": "37344905",
    "genre": "발라드",
-   "videoId": "Z4qVfCi_lUI",
-   "ytTitle": "[MV] Crush - Love You With All My Heart(미안해 미워해 사랑해)",
-   "ytChannel": "SUPER SOUND Bugs!",
+   "videoId": "fpgOOFMSXZE",
+   "ytTitle": "미안해 미워해 사랑해 - Crush",
+   "ytChannel": "오디오 적당히 하자",
    "ytSeconds": 245
   },
   {
@@ -848,10 +848,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/52/984/10152984_500.jpg?abf44dc79206b79a48080a7538b0cc9b/melon/resize/120/quality/80/optimize",
    "songId": "30985406",
    "genre": "발라드",
-   "videoId": "5a-tqIQc8RM",
-   "ytTitle": "[나의 아저씨 OST] Sondia - 어른 (Grown Ups) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 284
+   "videoId": "9u8zZmRvwvI",
+   "ytTitle": "(ONLY AUDIO) 나의 아저씨 ost / 어른 - Sondia",
+   "ytChannel": "fourelli 포렐리",
+   "ytSeconds": 246
   },
   {
    "rank": 66,
@@ -861,10 +861,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/02/658/10102658_500.jpg?6cec8d222561d42eb5d87c6d77cefd68/melon/resize/120/quality/80/optimize",
    "songId": "30672529",
    "genre": "발라드",
-   "videoId": "wDkjWSt3HOM",
-   "ytTitle": "BTOB(비투비) - '그리워하다' Official Music Video",
-   "ytChannel": "BTOB 비투비 (Official YouTube Channel)",
-   "ytSeconds": 295
+   "videoId": "3iij9JbgBp4",
+   "ytTitle": "[Audio/DL] 비투비 (BTOB) - 그리워하다 (Missing You)",
+   "ytChannel": "Listen To K-POP",
+   "ytSeconds": 237
   },
   {
    "rank": 67,
@@ -900,10 +900,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/103/48/811/10348811_500.jpg?ad8ce3088dc2586de4e6b13900b80b44/melon/resize/120/quality/80/optimize",
    "songId": "32156286",
    "genre": "발라드",
-   "videoId": "kFhf7pjRRjA",
-   "ytTitle": "[MV] Noel(노을) _ Late Night(늦은 밤 너의 집 앞 골목길에서)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 216
+   "videoId": "1QPuDoFiQhQ",
+   "ytTitle": "[Audio] 노을 - 늦은 밤 너의 짚 앞 골목길에서, Noel - Late Night",
+   "ytChannel": "fmuzi",
+   "ytSeconds": 217
   },
   {
    "rank": 70,
@@ -913,10 +913,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/007/41/758/741758_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "2425149",
    "genre": "발라드",
-   "videoId": "j2t_VmzuZSc",
-   "ytTitle": "[MV] ZIA(지아) _ Have a drink(술 한잔 해요)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 219
+   "videoId": "pM7GTZVJQ5A",
+   "ytTitle": "[Audio] Zia (지아) – 오늘 술 한잔해요 (Miss You)",
+   "ytChannel": "GonnaFix",
+   "ytSeconds": 205
   },
   {
    "rank": 71,
@@ -939,9 +939,9 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/103/14/289/10314289_500.jpg?a1e0354088a2d1f4dba6cc9cc82f2c52/melon/resize/120/quality/80/optimize",
    "songId": "31967064",
    "genre": "발라드",
-   "videoId": "thxedKhIOUk",
-   "ytTitle": "[MV] (GUMMY)거미- Remember Me (기억해줘요 내 모든 날과 그때를) 호텔 델루나 Hotel Del Luna OST Part 7",
-   "ytChannel": "Windz Oz",
+   "videoId": "V2-jOtonYy0",
+   "ytTitle": "[Audio] 거미(Gummy) - 기억해줘요 내 모든 날과 그때를",
+   "ytChannel": "fmuzi",
    "ytSeconds": 229
   },
   {
@@ -978,10 +978,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/78/176/10078176_500.jpg?fc3fe8c6bd74c16bce7ffd971a930ffa/melon/resize/120/quality/80/optimize",
    "songId": "30514366",
    "genre": "발라드",
-   "videoId": "qYYJqWsBb1U",
-   "ytTitle": "[MV] MeloMance(멜로망스) _ Gift(선물)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 259
+   "videoId": "-cDyNdIABao",
+   "ytTitle": "[Audio/DL] 멜로망스(Melomance) - 선물",
+   "ytChannel": "Listen To K-POP",
+   "ytSeconds": 262
   },
   {
    "rank": 76,
@@ -991,10 +991,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/47/890/10047890_500.jpg?fe3170fcb1ac397fc072be5877d5f1b9/melon/resize/120/quality/80/optimize",
    "songId": "30314784",
    "genre": "발라드",
-   "videoId": "BzYnNdJhZQw",
-   "ytTitle": "[MV] IU(아이유) _ Through the Night(밤편지)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 283
+   "videoId": "-yy3yonrfF8",
+   "ytTitle": "아이유(IU)-밤편지(Through the Night)[Official Audio]",
+   "ytChannel": "직장헬스인",
+   "ytSeconds": 253
   },
   {
    "rank": 77,
@@ -1017,10 +1017,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/64/299/2664299_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "8033528",
    "genre": "발라드",
-   "videoId": "va5rf20Un24",
-   "ytTitle": "[MV] M.C THE MAX(엠씨더맥스) - No matter where(어디에도)",
+   "videoId": "KMfiVpChv4g",
+   "ytTitle": "[Official Audio] M.C THE MAX(엠씨더맥스) - 어디에도",
    "ytChannel": "MUSIC&NEW 뮤직앤뉴",
-   "ytSeconds": 346
+   "ytSeconds": 702
   },
   {
    "rank": 79,
@@ -1030,10 +1030,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/022/90/324/2290324_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "5458267",
    "genre": "발라드",
-   "videoId": "rUbq_IXBaYg",
-   "ytTitle": "KYUHYUN 규현 '광화문에서 (At Gwanghwamun)' MV",
-   "ytChannel": "SMTOWN",
-   "ytSeconds": 286
+   "videoId": "AVqkMQXyHzE",
+   "ytTitle": "[3D Audio] 규현 KyuHyun 광화문에서 At Gwanghwamun",
+   "ytChannel": "BurgundyStripe",
+   "ytSeconds": 288
   },
   {
    "rank": 80,
@@ -1147,10 +1147,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/52/150/2652150_500.jpg?32fc4fdfb07373ab9de088397fdc1f4e/melon/resize/120/quality/80/optimize",
    "songId": "7942948",
    "genre": "발라드",
-   "videoId": "bLoO0FSXncg",
-   "ytTitle": "[응답하라 1988 Part 3] 오혁 (OH HYUK) - 소녀 (A Little Girl) MV",
-   "ytChannel": "STONE MUSIC",
-   "ytSeconds": 214
+   "videoId": "ur7WWVw3HZY",
+   "ytTitle": "[AUDIO] A Little Girl (소녀) - Oh Hyuk (오혁)",
+   "ytChannel": "MusicForYou Asia",
+   "ytSeconds": 227
   },
   {
    "rank": 89,
@@ -1160,10 +1160,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/73/513/10073513_500.jpg?a30879f3ce208bbbf0c3feca712f70b8/melon/resize/120/quality/80/optimize",
    "songId": "30486509",
    "genre": "발라드",
-   "videoId": "b1kQvZhQ6_M",
-   "ytTitle": "[MV] Jong Shin Yoon(윤종신) _ Like it(좋니)",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 329
+   "videoId": "sk9Hu6jkl5A",
+   "ytTitle": "[Audio] 윤종신 (Yoon Jong Shin) - 좋니",
+   "ytChannel": "에브리 SONG _Every SONG",
+   "ytSeconds": 328
   },
   {
    "rank": 90,
@@ -1199,10 +1199,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/100/22/709/10022709_500.jpg?d23864800fca0b6e0cc88ed61d5c0525/melon/resize/120/quality/80/optimize",
    "songId": "30147446",
    "genre": "발라드",
-   "videoId": "--zku6TB5NY",
-   "ytTitle": "BIGBANG - ‘LAST DANCE’ M/V",
-   "ytChannel": "BIGBANG",
-   "ytSeconds": 297
+   "videoId": "czVY59-0sW4",
+   "ytTitle": "[Full Audio] BIGBANG - LAST DANCE",
+   "ytChannel": "YG Family Tube",
+   "ytSeconds": 280
   },
   {
    "rank": 93,
@@ -1225,10 +1225,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/103/09/213/10309213_500.jpg?587fb02d93ee12ac9d0e2d25fdb82575/melon/resize/120/quality/80/optimize",
    "songId": "31938460",
    "genre": "발라드",
-   "videoId": "XyuXkbM3oL4",
-   "ytTitle": "[MV] TAEYEON (태연) - 그대라는 시 (All About You) (호텔 델루나 OST Part. 3)",
-   "ytChannel": "Changie's World",
-   "ytSeconds": 211
+   "videoId": "o3XK28nY6es",
+   "ytTitle": "[Audio] 태연 (TAEYEON) - 그대라는 시",
+   "ytChannel": "fmuzi",
+   "ytSeconds": 210
   },
   {
    "rank": 95,
@@ -1251,10 +1251,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/101/14/798/10114798_500.jpg?07b84f5713dae3b06aabefe13bceda56/melon/resize/120/quality/80/optimize",
    "songId": "30753021",
    "genre": "발라드",
-   "videoId": "fiGSDywrX1Y",
-   "ytTitle": "Zion.T – '눈(SNOW) (feat.이문세)' M/V",
-   "ytChannel": "YG ENTERTAINMENT",
-   "ytSeconds": 434
+   "videoId": "3UfhzrrOlGA",
+   "ytTitle": "[Full Audio] Zion.T - 눈 (Feat. 이문세)",
+   "ytChannel": "YG Family Tube",
+   "ytSeconds": 245
   },
   {
    "rank": 97,
@@ -1264,10 +1264,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm2/album/images/151/43/073/15143073_20261109173434_500.jpg?7d844c72d406c079ab237b76d92f49ae/melon/resize/120/quality/80/optimize",
    "songId": "603882945",
    "genre": "발라드",
-   "videoId": "KSeciQOgsWM",
-   "ytTitle": "도경수(D.O.) l 'Darling' MV",
-   "ytChannel": "도경수(DOH KYUNG SOO)",
-   "ytSeconds": 254
+   "videoId": "9-gWMA9xqOU",
+   "ytTitle": "D.O. (도경수) - \"Darling\" Audio | K.A.C",
+   "ytChannel": "K A C",
+   "ytSeconds": 248
   },
   {
    "rank": 98,
@@ -1290,10 +1290,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/003/20/278/320278_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "1264830",
    "genre": "발라드",
-   "videoId": "zmJ4aBsD-t0",
-   "ytTitle": "[MV] 하동균 _ 그녀를 사랑해줘요",
-   "ytChannel": "1theK (원더케이)",
-   "ytSeconds": 262
+   "videoId": "nug83-qp59w",
+   "ytTitle": "please love her (Part.2) (그녀를 사랑해 줘요 (Part.2))",
+   "ytChannel": "Ha Dong Qn - Topic",
+   "ytSeconds": 254
   },
   {
    "rank": 100,
@@ -1303,10 +1303,10 @@
    "albumArt": "https://cdnimg.melon.co.kr/cm/album/images/026/90/838/2690838_500.jpg/melon/resize/120/quality/80/optimize",
    "songId": "8224585",
    "genre": "발라드",
-   "videoId": "BCWBK4N7nlQ",
-   "ytTitle": "검정 치마 - 기다린 만큼, 더 (또 오해영 ost) MV",
-   "ytChannel": "DDGG",
-   "ytSeconds": 273
+   "videoId": "tC1Avt1bp9k",
+   "ytTitle": "기다린만큼, 더 (백발백중 명사수)",
+   "ytChannel": "Tei - Topic",
+   "ytSeconds": 317
   }
  ]
 }
